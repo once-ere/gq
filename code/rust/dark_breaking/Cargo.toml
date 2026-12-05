@@ -1,0 +1,11 @@
+[package]
+name = "dark_breaking"
+version = "1.0.0"
+edition = "2021"
+description = "PROJECT gq, items [1]-[3]: the first symmetry breaking of the dark spinor (standard library only)"
+publish = false
+
+[dependencies]
+
+# its own workspace, so that cargo does not search the folders above the repository
+[workspace]

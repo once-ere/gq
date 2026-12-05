@@ -1,0 +1,12 @@
+quantity	value
+m_ds	5.000000000000e-02
+G_crit(m_ds) from the curvature of V	2.003949875863e+01
+G_crit(m_ds) from the formula	2.003949875863e+01
+G_P (broken benchmark)	3.000000000000e+01
+upsilon_star (minimum of V)	4.254170718947e-01
+m_star	4.283452871918e-01
+V(upsilon_star) - V(0)	-5.834154960157e-04
+f(m_star)	6.882274396890e-02
+m_Y / g_I	6.835226415342e-02
+check: residual of the gap equation at the minimum	-2.977428720241e-11
+all checks pass (1 = yes)	1
