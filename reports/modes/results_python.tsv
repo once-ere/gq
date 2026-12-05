@@ -7,27 +7,29 @@ I. Z_amp	5.016961431801e-01
 I. Z_amp: relative difference from the Rust program	4.696243394164e-14
 I. frequency sqrt(V''/Z_amp) in units of Delta_0	3.420630640953e+00
 I. frequency sqrt(V''/Z_amp) in units of Delta_0: relative difference from the Rust program	8.859579736509e-14
+I. kinetic coefficient of the phase from the kernels: Delta_0^2 J(0) + M(0)^2/(4 J(0))	8.836648950262e-03
+I. kinetic coefficient of the phase from the kernels: Delta_0^2 J(0) + M(0)^2/(4 J(0)): relative difference from the Rust program	1.909583602355e-14
 II. small system: gap for G_i = 11.8	8.940412816241e-02
 II. small system: gap for G_i = 11.8: relative difference from the Rust program	2.575717417130e-14
 II. small system: |Delta| at t = 0	9.091945236855e-02
 II. small system: |Delta| at t = 0: relative difference from the Rust program	5.373479439186e-14
-II. small system: |Delta| at t = 5	9.250513579089e-02
-II. small system: |Delta| at t = 5: relative difference from the Rust program	2.738853588369e-11
-II. small system: |Delta| at t = 10	9.369178488417e-02
-II. small system: |Delta| at t = 10: relative difference from the Rust program	1.403099858521e-11
-II. small system: |Delta| at t = 15	9.383123354031e-02
-II. small system: |Delta| at t = 15: relative difference from the Rust program	1.725730669477e-12
-II. small system: |Delta| at t = 20	9.316100961517e-02
-II. small system: |Delta| at t = 20: relative difference from the Rust program	3.934808034955e-11
-II. small system: |Delta| at t = 25	9.242665622585e-02
-II. small system: |Delta| at t = 25: relative difference from the Rust program	3.271416471051e-11
-II. small system: |Delta| at t = 30	9.216126823628e-02
-II. small system: |Delta| at t = 30: relative difference from the Rust program	3.293931793991e-11
-II. small system: |Delta| at t = 35	9.245904666436e-02
-II. small system: |Delta| at t = 35: relative difference from the Rust program	6.848677180926e-11
-II. small system: |Delta| at t = 40	9.303564439811e-02
-II. small system: |Delta| at t = 40: relative difference from the Rust program	5.239919609323e-12
-II. small system: largest difference between the runs with N and 2N steps, divided by 3	2.937353763000e-09
+II. small system: |Delta| at t = 5	9.264286928176e-02
+II. small system: |Delta| at t = 5: relative difference from the Rust program	4.467204384184e-11
+II. small system: |Delta| at t = 10	9.396661736047e-02
+II. small system: |Delta| at t = 10: relative difference from the Rust program	5.515510270726e-11
+II. small system: |Delta| at t = 15	9.403660785516e-02
+II. small system: |Delta| at t = 15: relative difference from the Rust program	8.173239862685e-12
+II. small system: |Delta| at t = 20	9.333202935186e-02
+II. small system: |Delta| at t = 20: relative difference from the Rust program	3.316369401318e-11
+II. small system: |Delta| at t = 25	9.260765057225e-02
+II. small system: |Delta| at t = 25: relative difference from the Rust program	2.399280774057e-11
+II. small system: |Delta| at t = 30	9.231177812730e-02
+II. small system: |Delta| at t = 30: relative difference from the Rust program	3.095479428339e-11
+II. small system: |Delta| at t = 35	9.262880783440e-02
+II. small system: |Delta| at t = 35: relative difference from the Rust program	5.341482811616e-11
+II. small system: |Delta| at t = 40	9.324203157413e-02
+II. small system: |Delta| at t = 40: relative difference from the Rust program	1.711342179078e-11
+II. small system: largest difference between the runs with N and 2N steps, divided by 3	1.058214636288e-08
 III. g_I = 3: G_zeugon with the angular average done numerically	3.132681915359e+00
 III. g_I = 3: G_zeugon with the angular average done numerically: relative difference from the Rust program	4.896083538597e-14
 III. C0 from the gap equation at Delta = 1e-3	2.347978540177e-02

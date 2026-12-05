@@ -8,7 +8,8 @@ I. the same in units of Delta_0 (weak-coupling value: sqrt(12) = 3.4641)	3.42063
 I. exact zero of the amplitude channel: 2 Delta_0	1.887426796546e-1
 I. check: K11(0) - (1/2) V''	0.000000000000e0
 I. check: Z_amp from the difference quotient of K11, relative difference	3.924996079330e-5
-I. mixing with the phase channel at omega = 0: M(0)^2/(4 Delta_0^2 J(0)^2)	4.247417179415e-1
+I. mixing with the phase channel at omega = 0: M(0)^2/(4 Delta_0^2 J(0)^2)	3.522102438706e-1
+I. kinetic coefficient of the phase from the kernels: Delta_0^2 J(0) + M(0)^2/(4 J(0))	8.836648950262e-3
 I. K11/K11(0) / sqrt(1 - x^2) at x = omega/(2 Delta_0) = 0.99	1.416304251994e0
 I. K11/K11(0) / sqrt(1 - x^2) at x = omega/(2 Delta_0) = 0.999	1.494570526253e0
 I. K11/K11(0) / sqrt(1 - x^2) at x = omega/(2 Delta_0) = 0.9999	1.521807792941e0
@@ -18,28 +19,35 @@ I. K11/K11(0) at omega = 0.98 * 2 Delta_0	2.734338098775e-1
 II. small system (20 + 20 nodes): gap for G_i = 11.8	8.940412816241e-2
 II. small system: gap for G_f = 12	9.437133982730e-2
 II. small system: |Delta| at t = 0	9.091945236855e-2
-II. small system: |Delta| at t = 5	9.250513578836e-2
-II. small system: |Delta| at t = 10	9.369178488548e-2
-II. small system: |Delta| at t = 15	9.383123354047e-2
-II. small system: |Delta| at t = 20	9.316100961150e-2
-II. small system: |Delta| at t = 25	9.242665622887e-2
-II. small system: |Delta| at t = 30	9.216126823932e-2
-II. small system: |Delta| at t = 35	9.245904665803e-2
-II. small system: |Delta| at t = 40	9.303564439860e-2
-II. small system: largest extrapolation error estimate	7.300724469417e-10
+II. small system: |Delta| at t = 5	9.264286927762e-2
+II. small system: |Delta| at t = 10	9.396661736565e-2
+II. small system: |Delta| at t = 15	9.403660785439e-2
+II. small system: |Delta| at t = 20	9.333202934876e-2
+II. small system: |Delta| at t = 25	9.260765057447e-2
+II. small system: |Delta| at t = 30	9.231177813016e-2
+II. small system: |Delta| at t = 35	9.262880782945e-2
+II. small system: |Delta| at t = 40	9.324203157253e-2
+II. small system: largest extrapolation error estimate	2.644759702908e-9
 II. large system (400 + 400 nodes): gap for G_i = 11.8	8.940412816246e-2
 II. large system: gap for G_f = 12	9.437133982729e-2
-II. large system: largest extrapolation error estimate of |Delta(t)|	1.149380597180e-8
-II. large system: late-time mean of |Delta|, Delta_inf	9.286978611870e-2
-II. large system: Delta_inf / (gap of the final coupling) - 1	-1.591111995806e-2
-II. large system: number of maxima used (100 <= t <= 400)	9.000000000000e0
-II. large system: frequency of the oscillation	1.857255599138e-1
-II. large system: frequency / (2 Delta_inf)	9.999245592984e-1
-II. large system: power p of the decay, amplitude ~ t^(-p) (expected 0.5)	4.994330749999e-1
-II. large system: first extremum used, time	1.141662322144e2
-II. large system: last extremum used, time	3.848100923313e2
+II. large system: largest extrapolation error estimate of |Delta(t)|	1.773454016048e-8
+II. large system: late-time mean of |Delta|, Delta_inf (100 <= t <= 800)	9.305278055038e-2
+II. large system: Delta_inf / (gap of the final coupling) - 1	-1.397203090816e-2
+II. large system, 100 <= t <= 400: number of maxima	9.000000000000e0
+II. large system, 100 <= t <= 400: frequency of the oscillation	1.858289883359e-1
+II. large system, 100 <= t <= 400: frequency / (2 Delta_inf)	9.985138930658e-1
+II. large system, 400 <= t <= 800: number of maxima	1.200000000000e1
+II. large system, 400 <= t <= 800: frequency of the oscillation	1.861167897126e-1
+II. large system, 400 <= t <= 800: frequency / (2 Delta_inf)	1.000060334639e0
+II. large system: power p of the decay, amplitude ~ t^(-p) (expected 0.5), 100 <= t <= 800	4.987562077779e-1
+II. large system: amplitude times sqrt(t) at the first extremum used	4.156109396244e-3
+II. large system: amplitude times sqrt(t) at the last extremum used	4.154608356042e-3
+II. large system: first extremum used, time	1.136360375346e2
+II. large system: last extremum used, time	7.892248793464e2
 III. density n_N of the superfluid (benchmark)	7.038361759118e-3
 III. dn_N/dmu_N	7.069318923827e-2
+III. check: (1/8) dn_N/dmu_N	8.836648654784e-3
+III. check: kinetic coefficient of the phase from the kernels / ((1/8) dn_N/dmu_N) - 1	3.343774257480e-8
 III. electric mass of the boson B in the superfluid, m_el/g_N = sqrt(dn_N/dmu_N)	2.658819084448e-1
 III. magnetic mass of the boson B in the superfluid, m_mag/g_N = sqrt(n_N/mu_N)	1.083079079840e-1
 III. penetration depth of the field of B, g_N/m_mag (units 1/k_max)	9.232936159639e0

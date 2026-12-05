@@ -9,14 +9,14 @@ L8  verified  Fermi-surface average of 1/(q^2 + m^2) = Log[1 + 4 kF^2/m^2]/(4 kF
 L9  verified  gauge boson B in the superfluid: mass terms (1/2) gN^2 chi B0^2 - (1/2) gN^2 rho_s B^2 (electric mass^2 gN^2 dn/dmu, magnetic mass^2 gN^2 n/mu)
 II. small system: gap for G_i = 11.8        0.08940412816241289      relative difference from the Rust program: 3.219646771412954*^-14
 II. small system: |Delta| at t = 0          0.09091945236855545      relative difference from the Rust program: 5.995204332975845*^-14
-II. small system: |Delta| at t = 5          0.09250513579053919      relative difference from the Rust program: 2.355760031491627*^-11
-II. small system: |Delta| at t = 10         0.09369178488930352      relative difference from the Rust program: 4.0809577939171504*^-11
-II. small system: |Delta| at t = 15         0.09383123353919559      relative difference from the Rust program: 1.3581913371751853*^-11
-II. small system: |Delta| at t = 20         0.09316100960954267      relative difference from the Rust program: 2.1010304607216312*^-11
-II. small system: |Delta| at t = 25         0.09242665623032462      relative difference from the Rust program: 1.573807750787637*^-11
-II. small system: |Delta| at t = 30         0.09216126824067727      relative difference from the Rust program: 1.4727330466257627*^-11
-II. small system: |Delta| at t = 35         0.09245904665582037      relative difference from the Rust program: 2.3898327761173732*^-11
-II. small system: |Delta| at t = 40         0.09303564439835423      relative difference from the Rust program: 2.64177568709556*^-12
+II. small system: |Delta| at t = 5          0.09264286928216636      relative difference from the Rust program: 4.907407813448117*^-11
+II. small system: |Delta| at t = 10         0.09396661735923637      relative difference from the Rust program: 6.825440213020784*^-11
+II. small system: |Delta| at t = 15         0.09403660785217935      relative difference from the Rust program: 2.3508417434925377*^-11
+II. small system: |Delta| at t = 20         0.0933320293520653       relative difference from the Rust program: 3.541456017330802*^-11
+II. small system: |Delta| at t = 25         0.09260765057006226      relative difference from the Rust program: 4.7595927199495236*^-11
+II. small system: |Delta| at t = 30         0.0923117781314835       relative difference from the Rust program: 1.4337198095404347*^-11
+II. small system: |Delta| at t = 35         0.09262880783349343      relative difference from the Rust program: 4.365197092681683*^-11
+II. small system: |Delta| at t = 40         0.0932420315666655       relative difference from the Rust program: 6.28953555903422*^-11
 ALL EXACT CHECKS VERIFIED AND AGREES WITH THE RUST PROGRAM: True
 
 RegisterFormat::interr: An internal error occurred: ImageMetadataTools could not be installed.

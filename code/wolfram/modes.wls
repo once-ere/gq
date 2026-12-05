@@ -10,8 +10,9 @@ If[$InstallationDirectory =!= "/Applications/Wolfram.app/Contents",
    dark spinors: the algebra checked exactly, the motion in time computed a third time
    with the solver IDA, and the three figures of this part of the project.
 
-   THE MODEL (units kmax = 1).  For every node of the momentum integral and for the two branches
-   (particles, xi = eps - muN; antiparticles, xi = eps + muN) a pseudospin s = {sx, sy, sz} with
+   THE MODEL (units kmax = 1).  For every node of the momentum integral a pair of particles (xi = eps - muN)
+   and a pair of antiparticles (xi = -(eps + muN); the sign is explained in the Rust program modes), each with
+   a pseudospin s = {sx, sy, sz} with
        s' = s x b,   b = {2 d1, -2 d2, -2 xi},   d1 = G Sum W sx,   d2 = -G Sum W sy
    (d1 + I d2 is the pair field; W = 2 w k^2/(2 Pi^2)).  Ground state: s0 = {d/(2E), 0, -xi/(2E)},
    E = Sqrt[xi^2 + d^2], with the gap equation 1/G = Sum W/(2E).
@@ -117,7 +118,7 @@ glNodes[n_, a_, b_] := Module[{x, w}, {x, w} = Transpose[NIntegrate`GaussRuleDat
 modesOf[n_] := Module[{xi = {}, wt = {}, ks, ws, eps, weight},
    Do[{ks, ws} = glNodes[n, seg[[1]], seg[[2]]];
     Do[eps = Sqrt[ks[[i]]^2 + mStar^2]; weight = 2 ws[[i]] ks[[i]]^2/(2 Pi^2);
-     xi = Join[xi, {eps - muN, eps + muN}]; wt = Join[wt, {weight, weight}], {i, n}], {seg, {{0, kF}, {kF, 1}}}];
+     xi = Join[xi, {eps - muN, -(eps + muN)}]; wt = Join[wt, {weight, weight}], {i, n}], {seg, {{0, kF}, {kF, 1}}}];
    {N[xi], N[wt]}];
 {xiS, wS} = modesOf[20]; nS = Length[xiS];
 gapOf[g_] := Module[{dd}, dd /. FindRoot[Total[wS/(2 Sqrt[xiS^2 + dd^2])] == 1/g, {dd, 0.09}, AccuracyGoal -> 14, PrecisionGoal -> 14]];
@@ -158,16 +159,16 @@ fig1 = Show[
 Export["figures/fig_amplitude_kernel.pdf", fig1]; Export["figures/fig_amplitude_kernel.png", fig1, ImageResolution -> 200];
 (* figure 2: the gap after a small change of the coupling *)
 q = numeric[Import["reports/modes/quench_rust.tsv", "TSV"]];
-dInf = rust["II. large system: late-time mean of |Delta|, Delta_inf"]; d0 = rust["II. large system: gap for G_f = 12"];
-(* the envelope a/Sqrt[t]: a from the extrema between t = 100 and 400 *)
+dInf = rust["II. large system: late-time mean of |Delta|, Delta_inf (100 <= t <= 800)"]; d0 = rust["II. large system: gap for G_f = 12"];
+(* the envelope a/Sqrt[t]: a from the extrema after t = 100 *)
 late = Select[q, #[[1]] >= 100 &];
 aFit = Mean[Table[Abs[late[[i, 2]] - dInf] Sqrt[late[[i, 1]]], {i, Select[Range[2, Length[late] - 1], (late[[#, 2]] - late[[# - 1, 2]]) (late[[#, 2]] - late[[# + 1, 2]]) >= 0 &]}]];
 fig2 = Show[
-   ListLinePlot[q, PlotStyle -> Directive[blue, AbsoluteThickness[1.2]], PlotRange -> {{0, 400}, {0.0885, 0.0955}},
+   ListLinePlot[q, PlotStyle -> Directive[blue, AbsoluteThickness[1.2]], PlotRange -> {{0, 500}, {0.0885, 0.0955}},
     FrameLabel -> {lab[Row[{"time  ", it["t"], "  (units 1/", Subscript[Style["k", FontFamily -> "Helvetica"], "max"], ")"}]], lab[Row[{"size of the pair field  |", "\[CapitalDelta]", "(", it["t"], ")|  (units ", Subscript[Style["k", FontFamily -> "Helvetica"], "max"], ")"}]]}, common],
-   Plot[{dInf + aFit/Sqrt[t], dInf - aFit/Sqrt[t]}, {t, 8, 400}, PlotStyle -> Directive[verm, AbsoluteThickness[1.5], Dashed], PlotRange -> All],
-   Graphics[{GrayLevel[0.35], Dotted, Line[{{0, d0}, {400, d0}}], Black,
-     Text[lab["gap of the final coupling"], {290, d0 + 0.00035}], Text[lab[Row[{"dashed: late-time mean \[PlusMinus] ", it["a"], " ", Superscript[it["t"], "\[Minus]1/2"]}]], {250, 0.0898}]}]];
+   Plot[{dInf + aFit/Sqrt[t], dInf - aFit/Sqrt[t]}, {t, 8, 500}, PlotStyle -> Directive[verm, AbsoluteThickness[1.5], Dashed], PlotRange -> All],
+   Graphics[{GrayLevel[0.35], Dotted, Line[{{0, d0}, {500, d0}}], Black,
+     Text[lab["gap of the final coupling"], {360, d0 + 0.00035}], Text[lab[Row[{"dashed: late-time mean \[PlusMinus] ", it["a"], " ", Superscript[it["t"], "\[Minus]1/2"]}]], {310, 0.0898}]}]];
 Export["figures/fig_gap_oscillation.pdf", fig2]; Export["figures/fig_gap_oscillation.png", fig2, ImageResolution -> 200];
 (* figure 3: the gap from the exchange of zeugons *)
 zt = numeric[Import["reports/modes/zeugon_rust.tsv", "TSV"]];       (* g_I, alpha_Z, m_D, G_zeugon, gap, log10(gap) *)

@@ -7,7 +7,8 @@ I. the same in units of Delta_0 (weak-coupling value: sqrt(12) = 3.4641)        
 I. exact zero of the amplitude channel: 2 Delta_0                                                         0.1887426797
 I. check: K11(0) - (1/2) V''                                                                              0.0000000000
 I. check: Z_amp from the difference quotient of K11, relative difference                                 3.92499608e-5
-I. mixing with the phase channel at omega = 0: M(0)^2/(4 Delta_0^2 J(0)^2)                                0.4247417179
+I. mixing with the phase channel at omega = 0: M(0)^2/(4 Delta_0^2 J(0)^2)                                0.3522102439
+I. kinetic coefficient of the phase from the kernels: Delta_0^2 J(0) + M(0)^2/(4 J(0))                    0.0088366490
 I. K11/K11(0) / sqrt(1 - x^2) at x = omega/(2 Delta_0) = 0.99                                             1.4163042520
 I. K11/K11(0) / sqrt(1 - x^2) at x = omega/(2 Delta_0) = 0.999                                            1.4945705263
 I. K11/K11(0) / sqrt(1 - x^2) at x = omega/(2 Delta_0) = 0.9999                                           1.5218077929
@@ -17,28 +18,35 @@ I. K11/K11(0) at omega = 0.98 * 2 Delta_0                                       
 II. small system (20 + 20 nodes): gap for G_i = 11.8                                                      0.0894041282
 II. small system: gap for G_f = 12                                                                        0.0943713398
 II. small system: |Delta| at t = 0                                                                        0.0909194524
-II. small system: |Delta| at t = 5                                                                        0.0925051358
-II. small system: |Delta| at t = 10                                                                       0.0936917849
-II. small system: |Delta| at t = 15                                                                       0.0938312335
-II. small system: |Delta| at t = 20                                                                       0.0931610096
-II. small system: |Delta| at t = 25                                                                       0.0924266562
-II. small system: |Delta| at t = 30                                                                       0.0921612682
-II. small system: |Delta| at t = 35                                                                       0.0924590467
-II. small system: |Delta| at t = 40                                                                       0.0930356444
-II. small system: largest extrapolation error estimate                                                  7.30072447e-10
+II. small system: |Delta| at t = 5                                                                        0.0926428693
+II. small system: |Delta| at t = 10                                                                       0.0939666174
+II. small system: |Delta| at t = 15                                                                       0.0940366079
+II. small system: |Delta| at t = 20                                                                       0.0933320293
+II. small system: |Delta| at t = 25                                                                       0.0926076506
+II. small system: |Delta| at t = 30                                                                       0.0923117781
+II. small system: |Delta| at t = 35                                                                       0.0926288078
+II. small system: |Delta| at t = 40                                                                       0.0932420316
+II. small system: largest extrapolation error estimate                                                   2.64475970e-9
 II. large system (400 + 400 nodes): gap for G_i = 11.8                                                    0.0894041282
 II. large system: gap for G_f = 12                                                                        0.0943713398
-II. large system: largest extrapolation error estimate of |Delta(t)|                                     1.14938060e-8
-II. large system: late-time mean of |Delta|, Delta_inf                                                    0.0928697861
-II. large system: Delta_inf / (gap of the final coupling) - 1                                            -0.0159111200
-II. large system: number of maxima used (100 <= t <= 400)                                                 9.0000000000
-II. large system: frequency of the oscillation                                                            0.1857255599
-II. large system: frequency / (2 Delta_inf)                                                               0.9999245593
-II. large system: power p of the decay, amplitude ~ t^(-p) (expected 0.5)                                 0.4994330750
-II. large system: first extremum used, time                                                             114.1662322144
-II. large system: last extremum used, time                                                              384.8100923313
+II. large system: largest extrapolation error estimate of |Delta(t)|                                     1.77345402e-8
+II. large system: late-time mean of |Delta|, Delta_inf (100 <= t <= 800)                                  0.0930527806
+II. large system: Delta_inf / (gap of the final coupling) - 1                                            -0.0139720309
+II. large system, 100 <= t <= 400: number of maxima                                                       9.0000000000
+II. large system, 100 <= t <= 400: frequency of the oscillation                                           0.1858289883
+II. large system, 100 <= t <= 400: frequency / (2 Delta_inf)                                              0.9985138931
+II. large system, 400 <= t <= 800: number of maxima                                                      12.0000000000
+II. large system, 400 <= t <= 800: frequency of the oscillation                                           0.1861167897
+II. large system, 400 <= t <= 800: frequency / (2 Delta_inf)                                              1.0000603346
+II. large system: power p of the decay, amplitude ~ t^(-p) (expected 0.5), 100 <= t <= 800                0.4987562078
+II. large system: amplitude times sqrt(t) at the first extremum used                                      0.0041561094
+II. large system: amplitude times sqrt(t) at the last extremum used                                       0.0041546084
+II. large system: first extremum used, time                                                             113.6360375346
+II. large system: last extremum used, time                                                              789.2248793464
 III. density n_N of the superfluid (benchmark)                                                            0.0070383618
 III. dn_N/dmu_N                                                                                           0.0706931892
+III. check: (1/8) dn_N/dmu_N                                                                              0.0088366487
+III. check: kinetic coefficient of the phase from the kernels / ((1/8) dn_N/dmu_N) - 1                   3.34377426e-8
 III. electric mass of the boson B in the superfluid, m_el/g_N = sqrt(dn_N/dmu_N)                          0.2658819084
 III. magnetic mass of the boson B in the superfluid, m_mag/g_N = sqrt(n_N/mu_N)                           0.1083079080
 III. penetration depth of the field of B, g_N/m_mag (units 1/k_max)                                       9.2329361596

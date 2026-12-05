@@ -6,10 +6,20 @@
 //!
 //! THE MODEL (units: momentum cutoff k_max = 1).  Two members (+), (-) of mass
 //! m_star, two spin states each; chemical potential mu_N; eps(k) = sqrt(k^2 + m_star^2);
-//! particle branch xi_- = eps - mu_N, antiparticle branch xi_+ = eps + mu_N;
-//! reduced pairing interaction of strength G_pair.  For each momentum and each
-//! branch the pair is described by a "pseudospin" s = (sx, sy, sz):
-//!     sz = (occupation of the pair) - 1/2,      sx - i sy = pair amplitude.
+//! reduced pairing interaction of strength G_pair.  For each momentum there are two kinds of
+//! pairs: a pair of particles (energy 2 (eps - mu_N), dark fermion number +2) and a pair of
+//! antiparticles (energy 2 (eps + mu_N), dark fermion number -2).  Each is described by a
+//! "pseudospin" s = (sx, sy, sz) with sx - i sy = pair amplitude and
+//!     particles:      sz = (occupation of the pair) - 1/2,     xi = eps - mu_N,
+//!     antiparticles:  sz = 1/2 - (occupation of the pair),     xi = -(eps + mu_N).
+//! The opposite definition for the antiparticles is forced by the dark fermion number: to
+//! create a pair of antiparticles lowers it by 2, as to remove a pair of particles does, so
+//! both couple to the pair field in the same way only with this definition; and then
+//! 2 Sum_j W_j sz_j is the density of dark fermion number (up to a constant) for both kinds.
+//! (CORRECTION, 5 December 2026: the first version of this program gave the antiparticles
+//! xi = +(eps + mu_N).  The static quantities, which contain xi^2 only, were right; the mixing
+//! of amplitude and phase and the motion in time were not.  Found by the check of Part I that
+//! compares the kinetic coefficient of the phase with the thermodynamic value (1/8) dn_N/dmu_N.)
 //! With the pair field Delta = Delta_1 + i Delta_2 the mean-field equations of motion are
 //!     ds/dt = s x b,      b = (2 Delta_1, -2 Delta_2, -2 xi),
 //!     Delta_1 =  G_pair * Sum_j W_j sx_j,     Delta_2 = -G_pair * Sum_j W_j sy_j,
@@ -17,6 +27,7 @@
 //! W_j = 2 * (weight of the node) * k_j^2/(2 pi^2)   (the 2 counts the two spin orders of a pair).
 //! Ground state: s = (Delta/(2E), 0, -xi/(2E)), E = sqrt(xi^2 + Delta^2), with the gap equation
 //!     1/G_pair = Sum_j W_j/(2 E_j)        ( = Int_k [1/E_- + 1/E_+] ).
+//! A change of the chemical potential shifts every xi by the same amount, xi -> xi - d(mu_N).
 //!
 //! PART I.  LINEAR RESPONSE OF THE GROUND STATE (frequency omega).  A small change (d1, d2) of
 //! (Delta_1, Delta_2) obeys  K11 d1 + K12 d2 = 0,  K21 d1 + K22 d2 = 0  with
@@ -30,7 +41,10 @@
 //!     kinetic term (1/2) Z_amp (d|Delta|/dt)^2 of the amplitude in a local Lagrangian;
 //!   - the frequency sqrt(V''/Z_amp) that this local Lagrangian would give, against the exact
 //!     zero of K11 at omega = 2 Delta_0;
-//!   - the curve K11(omega)/K11(0), and the size of the mixing M with the phase channel.
+//!   - the curve K11(omega)/K11(0), and the size of the mixing M with the phase channel;
+//!   - a check of the whole construction: the kinetic coefficient of the phase that follows from the
+//!     kernels after the amplitude is eliminated, Delta_0^2 J(0) + M(0)^2/(4 J(0)), must equal the
+//!     thermodynamic value (1/8) dn_N/dmu_N.
 //!
 //! PART II.  MOTION AFTER A SMALL DISTURBANCE.  The system starts in the ground state that
 //! belongs to the coupling G_i and moves with the coupling G_f = G_pair.  The equations above
@@ -94,8 +108,8 @@ fn gauss_legendre(n: usize, a: f64, b: f64) -> (Vec<f64>, Vec<f64>) {
     (xs, ws)
 }
 
-/// The modes of the model: for each node of the momentum integral two entries (particle and
-/// antiparticle branch), with xi and the weight W = 2 w k^2/(2 pi^2).
+/// The modes of the model: for each node of the momentum integral two entries (a pair of particles
+/// and a pair of antiparticles), with xi and the weight W = 2 w k^2/(2 pi^2).
 struct Modes {
     xi: Vec<f64>,
     w: Vec<f64>,
@@ -109,9 +123,9 @@ fn modes(n: usize) -> Modes {
         for (k, wk) in ks.iter().zip(ws.iter()) {
             let eps = (k * k + M_STAR * M_STAR).sqrt();
             let weight = 2.0 * wk * k * k / (2.0 * PI * PI);
-            xi.push(eps - MU);
+            xi.push(eps - MU); // pair of particles
             w.push(weight);
-            xi.push(eps + MU);
+            xi.push(-(eps + MU)); // pair of antiparticles (see the header)
             w.push(weight);
         }
     }
@@ -314,6 +328,8 @@ fn main() {
     show("I. check: Z_amp from the difference quotient of K11, relative difference", z_num / z_amp - 1.0, &mut res);
     ok &= (z_num / z_amp - 1.0).abs() < 1e-3;
     show("I. mixing with the phase channel at omega = 0: M(0)^2/(4 Delta_0^2 J(0)^2)", mm(0.0).powi(2) / (4.0 * d0 * d0 * jj(0.0).powi(2)), &mut res);
+    let phase_kin = d0 * d0 * jj(0.0) + mm(0.0).powi(2) / (4.0 * jj(0.0));
+    show("I. kinetic coefficient of the phase from the kernels: Delta_0^2 J(0) + M(0)^2/(4 J(0))", phase_kin, &mut res);
     let mut kern = String::from("omega/(2 Delta_0)\tK11/K11(0)\tlocal approximation 1 - Z omega^2/V''\tM^2/((4 Delta_0^2 - omega^2) J^2)\n");
     // equal steps up to 0.98, then points that approach the threshold (the kernel falls there like a square root)
     let mut xs: Vec<f64> = (0..=98).map(|i| i as f64 * 0.01).collect();
@@ -355,7 +371,7 @@ fn main() {
     let (di, df) = (big.gap(g_i), big.gap(g_f));
     show("II. large system (400 + 400 nodes): gap for G_i = 11.8", di, &mut res);
     show("II. large system: gap for G_f = 12", df, &mut res);
-    let (t_end, steps, every) = (400.0, 80000, 50); // output every 0.25
+    let (t_end, steps, every) = (800.0, 160000, 50); // output every 0.25
     let (series, err) = evolve_extrapolated(&big, g_i, g_f, t_end, steps, every);
     show("II. large system: largest extrapolation error estimate of |Delta(t)|", err, &mut res);
     ok &= err < 1e-6;
@@ -365,7 +381,7 @@ fn main() {
         let _ = writeln!(q, "{:.2}\t{:.10e}", i as f64 * dt, v);
     }
     std::fs::write(format!("{dir}quench_rust.tsv"), q).expect("write");
-    // late-time analysis on 100 <= t <= 400: local maxima and minima by parabolic interpolation
+    // late-time analysis: local maxima and minima by parabolic interpolation
     let mut ext: Vec<(f64, f64, bool)> = Vec::new(); // (time, value, is maximum)
     for i in 1..series.len() - 1 {
         let (a, b, c) = (series[i - 1], series[i], series[i + 1]);
@@ -379,18 +395,21 @@ fn main() {
             }
         }
     }
-    let maxima: Vec<&(f64, f64, bool)> = ext.iter().filter(|e| e.2).collect();
-    let period = (maxima.last().unwrap().0 - maxima[0].0) / (maxima.len() - 1) as f64;
-    let omega = 2.0 * PI / period;
     // the mean value: average of the mid-points of neighbouring extrema
     let mids: Vec<f64> = ext.windows(2).map(|p| 0.5 * (p[0].1 + p[1].1)).collect();
     let d_inf = mids.iter().sum::<f64>() / mids.len() as f64;
-    show("II. large system: late-time mean of |Delta|, Delta_inf", d_inf, &mut res);
+    show("II. large system: late-time mean of |Delta|, Delta_inf (100 <= t <= 800)", d_inf, &mut res);
     show("II. large system: Delta_inf / (gap of the final coupling) - 1", d_inf / df - 1.0, &mut res);
-    show("II. large system: number of maxima used (100 <= t <= 400)", maxima.len() as f64, &mut res);
-    show("II. large system: frequency of the oscillation", omega, &mut res);
-    show("II. large system: frequency / (2 Delta_inf)", omega / (2.0 * d_inf), &mut res);
-    ok &= (omega / (2.0 * d_inf) - 1.0).abs() < 0.01;
+    // the frequency in two windows: it must approach 2 Delta_inf
+    for (lo, hi) in [(100.0, 400.0), (400.0, 800.0)] {
+        let maxima: Vec<&(f64, f64, bool)> = ext.iter().filter(|e| e.2 && e.0 >= lo && e.0 <= hi).collect();
+        let period = (maxima.last().unwrap().0 - maxima[0].0) / (maxima.len() - 1) as f64;
+        let omega = 2.0 * PI / period;
+        show(&format!("II. large system, {lo} <= t <= {hi}: number of maxima"), maxima.len() as f64, &mut res);
+        show(&format!("II. large system, {lo} <= t <= {hi}: frequency of the oscillation"), omega, &mut res);
+        show(&format!("II. large system, {lo} <= t <= {hi}: frequency / (2 Delta_inf)"), omega / (2.0 * d_inf), &mut res);
+        ok &= (omega / (2.0 * d_inf) - 1.0).abs() < 0.01;
+    }
     // decay: half the difference of neighbouring extrema against the time, least squares in logarithms
     let (mut s1, mut sx, mut sxx, mut sy, mut sxy) = (0.0, 0.0, 0.0, 0.0, 0.0);
     for p in ext.windows(2) {
@@ -403,12 +422,13 @@ fn main() {
         sxy += x * y;
     }
     let slope = (s1 * sxy - sx * sy) / (s1 * sxx - sx * sx);
-    show("II. large system: power p of the decay, amplitude ~ t^(-p) (expected 0.5)", -slope, &mut res);
+    show("II. large system: power p of the decay, amplitude ~ t^(-p) (expected 0.5), 100 <= t <= 800", -slope, &mut res);
     ok &= (-slope - 0.5).abs() < 0.05;
-    let first = ext[0];
-    let last = ext[ext.len() - 1];
-    show("II. large system: first extremum used, time", first.0, &mut res);
-    show("II. large system: last extremum used, time", last.0, &mut res);
+    show("II. large system: amplitude times sqrt(t) at the first extremum used", 0.5 * (ext[0].1 - ext[1].1).abs() * (0.5 * (ext[0].0 + ext[1].0)).sqrt(), &mut res);
+    let m = ext.len();
+    show("II. large system: amplitude times sqrt(t) at the last extremum used", 0.5 * (ext[m - 2].1 - ext[m - 1].1).abs() * (0.5 * (ext[m - 2].0 + ext[m - 1].0)).sqrt(), &mut res);
+    show("II. large system: first extremum used, time", ext[0].0, &mut res);
+    show("II. large system: last extremum used, time", ext[m - 1].0, &mut res);
 
     // ---------------- Part III ----------------
     // density and its derivative in the paired state (benchmark); modes for another chemical potential
@@ -445,6 +465,9 @@ fn main() {
     let dn = (dens(MU + hh) - dens(MU - hh)) / (2.0 * hh);
     show("III. density n_N of the superfluid (benchmark)", n0, &mut res);
     show("III. dn_N/dmu_N", dn, &mut res);
+    show("III. check: (1/8) dn_N/dmu_N", dn / 8.0, &mut res);
+    show("III. check: kinetic coefficient of the phase from the kernels / ((1/8) dn_N/dmu_N) - 1", phase_kin / (dn / 8.0) - 1.0, &mut res);
+    ok &= (phase_kin / (dn / 8.0) - 1.0).abs() < 1e-6;
     show("III. electric mass of the boson B in the superfluid, m_el/g_N = sqrt(dn_N/dmu_N)", dn.sqrt(), &mut res);
     show("III. magnetic mass of the boson B in the superfluid, m_mag/g_N = sqrt(n_N/mu_N)", (n0 / MU).sqrt(), &mut res);
     show("III. penetration depth of the field of B, g_N/m_mag (units 1/k_max)", (MU / n0).sqrt(), &mut res);

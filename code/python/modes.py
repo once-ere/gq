@@ -5,8 +5,9 @@ modes.py -- PROJECT gq, item [5]: independent check of the Rust program "modes"
 time after a small disturbance, and the pairing strength from zeugon exchange).
 
 THE MODEL (units k_max = 1): see the header of the Rust program.  In short: for every
-node k of the momentum integral and for the two branches xi_- = eps - mu_N and
-xi_+ = eps + mu_N there is a pseudospin s = (sx, sy, sz) with the equation of motion
+node k of the momentum integral there is a pair of particles (xi = eps - mu_N) and a pair
+of antiparticles (xi = -(eps + mu_N); the sign is explained in the Rust program), each
+with a pseudospin s = (sx, sy, sz) and the equation of motion
     ds/dt = s x b,   b = (2 Delta_1, -2 Delta_2, -2 xi),
     Delta_1 = G Sum_j W_j sx_j,   Delta_2 = -G Sum_j W_j sy_j,   W_j = 2 w_j k_j^2/(2 pi^2).
 
@@ -64,7 +65,7 @@ def modes(n):
         for k, wk in zip(ks, ws):
             eps = math.sqrt(k * k + M_STAR * M_STAR)
             weight = 2.0 * wk * k * k / (2.0 * math.pi ** 2)
-            xi += [eps - MU, eps + MU]
+            xi += [eps - MU, -(eps + MU)]
             w += [weight, weight]
     return xi, w
 
@@ -79,7 +80,7 @@ def simpson_modes(n):
             c = 1.0 if i in (0, n) else (4.0 if i % 2 == 1 else 2.0)
             eps = math.sqrt(k * k + M_STAR * M_STAR)
             weight = 2.0 * c * h / 3.0 * k * k / (2.0 * math.pi ** 2)
-            xi += [eps - MU, eps + MU]
+            xi += [eps - MU, -(eps + MU)]
             w += [weight, weight]
     return xi, w
 
@@ -188,6 +189,10 @@ def main():
     compare("I. Z_amp", z_amp, rust["I. Z_amp = Sum W xi^2/(4 E^5): coefficient of the kinetic term of the amplitude"], 1e-7)
     compare("I. frequency sqrt(V''/Z_amp) in units of Delta_0", math.sqrt(2.0 * half_vpp / z_amp) / d0,
             rust["I. the same in units of Delta_0 (weak-coupling value: sqrt(12) = 3.4641)"], 1e-7)
+    j0 = sum(wj / (8.0 * ej ** 3) for wj, ej in zip(w, e))
+    m0 = sum(wj * x / (4.0 * ej ** 3) for wj, x, ej in zip(w, xi, e))
+    compare("I. kinetic coefficient of the phase from the kernels: Delta_0^2 J(0) + M(0)^2/(4 J(0))", d0 * d0 * j0 + m0 * m0 / (4.0 * j0),
+            rust["I. kinetic coefficient of the phase from the kernels: Delta_0^2 J(0) + M(0)^2/(4 J(0))"], 1e-7)
 
     # ---- Part II (trapezoidal rule, small system) ----
     xi, w = modes(20)
