@@ -33,6 +33,8 @@ Q3 F = 1.000000, w today -0.9: trapezoidal rule: h^2 today, w today, fitted w0, 
 Q3 F = 1.000000, w today -0.82: trapezoidal rule: h^2 today, w today, fitted w0, wa (extrapolated); Rust fit minus this	1.0000000000  -0.8200000000  -0.8304399  -0.2711778  +4.78e-13  -1.48e-11
 Q3 F = 1.000000, w today -0.7: trapezoidal rule: h^2 today, w today, fitted w0, wa (extrapolated); Rust fit minus this	1.0000000001  -0.7000000001  -0.7205044  -0.4489809  +5.25e-11  -1.33e-10
 check Q3	verified -- the 20 solutions of the Rust program integrated again with the implicit trapezoidal rule: h^2 and w today within 1.05e-07; fitted w0, wa within 8.20e-08
+Q7 smallest w over all points of the 20 histories	-1.000000000000e+00
+check Q7	verified -- w >= -1 at every point of the 20 histories: smallest w = -1.000000000000000
 Q5 n = 1: first zero (exact pi)	3.141592656759e+00
 Q5 n = 1: theta' there (exact -1/pi)	-3.183098865045e-01
 Q5 n = 3/2: first zero xi_1	3.653753732489e+00

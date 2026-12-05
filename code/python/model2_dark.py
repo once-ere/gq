@@ -66,6 +66,9 @@ WHAT THIS PROGRAM DOES
      whose solution sin(xi)/xi has the first zero pi and theta'(pi) = -1/pi (1e-8); then n = 3/2 for the
      phase-space estimate of a gas of fermions in a small galaxy.
  Q6  numbers in ordinary units (no check; the inputs are the cited values below).
+ Q7  along all 20 histories of Q3 (every point of the trajectories with 2n steps, from z = 99 to today) the
+     equation of state w is never below -1 (within 1e-12): w = (K - V)/(K + V) with the kinetic energy
+     K = h^2 y^2/6 >= 0 and the potential V >= 0, so w >= -1 must hold; the smallest w found is printed.
 
 CITED VALUES (read from the abstracts on 5 December 2026; each is typed into this program once)
   Planck Collaboration, Astron. Astrophys. 641, A6 (2020), arXiv:1807.06209, abstract: H_0 = (67.4 +- 0.5) km/s/Mpc,
@@ -479,6 +482,7 @@ def main():
             rows.setdefault((fkey, float(wpart)), {})[what] = float(val)
     dev3 = 0.0
     dev3fit = 0.0
+    wmin = 1.0
     for (fval, target), d in sorted(rows.items()):
         delta, v0r = d["delta"], d["v0"]
         n = 16000 if fval < 0.1 else 4000
@@ -488,6 +492,7 @@ def main():
         ha_, hb_ = hub2(fval, v0r, *ta[-1]), hub2(fval, v0r, *tb[-1])
         w_today = (4 * wb_ - wa_) / 3
         h2_today = (4 * hb_ - ha_) / 3
+        wmin = min(wmin, min(w_of(fval, v0r, l, th, y) for (l, th, y) in tb))
         a0, a1 = fit_w(fval, v0r, ta)
         b0, b1 = fit_w(fval, v0r, tb)
         c0, c1 = (4 * b0 - a0) / 3, (4 * b1 - a1) / 3
@@ -498,6 +503,9 @@ def main():
             f"the 20 solutions of the Rust program integrated again with the implicit trapezoidal rule: h^2 and w today within {dev3:.2e}; fitted w0, wa within {dev3fit:.2e}")
 
     # ---------------- Q4
+    put("Q7 smallest w over all points of the 20 histories", wmin)
+    verdict("Q7", wmin >= -1 - 1e-12, f"w >= -1 at every point of the 20 histories: smallest w = {wmin:.15f}")
+
     # ---------------- Q5 (first, because Q4 uses its constant)
     xi1, dth1 = lane_emden_extrap(1.0)
     ok5 = abs(xi1 - math.pi) < 1e-8 and abs(dth1 + 1 / math.pi) < 1e-8
