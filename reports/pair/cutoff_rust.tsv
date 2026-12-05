@@ -1,0 +1,264 @@
+quantity	value
+m_star	4.283452878650e-1
+sine squared of the mixing angle	9.863745133892e-1
+G_P	3.000000000000e1
+decay constant f	6.882274400129e-2
+mass of the heavy bosons divided by g_I	6.835226418707e-2
+1/(2 f^2), the strength of the term of the heavy bosons that grows with the momentum	1.055616174367e2
+threshold 2 m_star	8.566905757300e-1
+check C1: functions of the direction, largest deviation from orthonormality	7.550e-15
+check C2: interpolation of the numerators against direct values, largest relative difference	7.249e-16
+check C5: largest relative element between spin zero and spin one	1.021e-16
+check C7: factors for moving particles against the table of the program pair_spin1, largest difference	3.688e-13
+check C8: any speed minus slow for the mass 40, same orbital parity, relative	9.455e-4
+check C8: ratio of that difference for the masses 20 and 40 (4: second order in the speed)	3.992519e0
+check C8: ratio of the difference between an even and an odd state for the masses 20 and 40 (2: first order in the speed)	1.998121e0
+check C3: largest imaginary part of a numerator	5.156e-16
+check C3: largest asymmetry of a kernel relative to the largest element	3.414e-16
+check C4: slow-particle kernels of 1S0 and 3P0 against their closed forms, largest relative difference	9.427e-12
+g_I = 0.5, block 1S0: lowest eigenvalue minus 2 m_star, any speed	5.636363786810e-8
+g_I = 0.5, block 1S0: lowest eigenvalue minus 2 m_star, slow particles, kinetic energy 2 eps	5.636740640913e-8
+g_I = 0.5, block 1S0: lowest eigenvalue minus 2 m_star, slow particles, kinetic energy k^2/m_star	5.636893785077e-8
+g_I = 0.5, block 1S0: number of states below 2 m_star, any speed	0
+g_I = 0.5, block 3P0: lowest eigenvalue minus 2 m_star, any speed	5.626758514676e-8
+g_I = 0.5, block 3P0: lowest eigenvalue minus 2 m_star, slow particles, kinetic energy 2 eps	-6.612194728623e-1
+g_I = 0.5, block 3P0: lowest eigenvalue minus 2 m_star, slow particles, kinetic energy k^2/m_star	-3.080128740846e-1
+g_I = 0.5, block 3P0: number of states below 2 m_star, any speed	0
+g_I = 0.5, block 1P1: lowest eigenvalue minus 2 m_star, any speed	5.626761256927e-8
+g_I = 0.5, block 1P1: lowest eigenvalue minus 2 m_star, slow particles, kinetic energy 2 eps	5.626760701816e-8
+g_I = 0.5, block 1P1: lowest eigenvalue minus 2 m_star, slow particles, kinetic energy k^2/m_star	5.626762722422e-8
+g_I = 0.5, block 1P1: number of states below 2 m_star, any speed	0
+g_I = 0.5, block 3S1-3D1-3P1: lowest eigenvalue minus 2 m_star, any speed	-3.517292244781e-3
+g_I = 0.5, block 3S1-3D1-3P1: lowest eigenvalue minus 2 m_star, slow particles, kinetic energy 2 eps	-1.850443530214e-2
+g_I = 0.5, block 3S1-3D1-3P1: lowest eigenvalue minus 2 m_star, slow particles, kinetic energy k^2/m_star	5.534865488155e-8
+g_I = 0.5, block 3S1-3D1-3P1: number of states below 2 m_star, any speed	1
+g_I = 0.5, block 3S1-3D1-3P1: binding energy divided by m_star, any speed	8.211348051270e-3
+g_I = 0.5, block 1D2: lowest eigenvalue minus 2 m_star, any speed	5.626760157806e-8
+g_I = 0.5, block 1D2: lowest eigenvalue minus 2 m_star, slow particles, kinetic energy 2 eps	5.626756749422e-8
+g_I = 0.5, block 1D2: lowest eigenvalue minus 2 m_star, slow particles, kinetic energy k^2/m_star	5.626762200617e-8
+g_I = 0.5, block 1D2: number of states below 2 m_star, any speed	0
+g_I = 0.5, block 3P2-3F2-3D2: lowest eigenvalue minus 2 m_star, any speed	5.626756027777e-8
+g_I = 0.5, block 3P2-3F2-3D2: lowest eigenvalue minus 2 m_star, slow particles, kinetic energy 2 eps	5.626757959565e-8
+g_I = 0.5, block 3P2-3F2-3D2: lowest eigenvalue minus 2 m_star, slow particles, kinetic energy k^2/m_star	5.626757892951e-8
+g_I = 0.5, block 3P2-3F2-3D2: number of states below 2 m_star, any speed	0
+g_I = 1, block 1S0: lowest eigenvalue minus 2 m_star, any speed	5.635323618858e-8
+g_I = 1, block 1S0: lowest eigenvalue minus 2 m_star, slow particles, kinetic energy 2 eps	5.635620337063e-8
+g_I = 1, block 1S0: lowest eigenvalue minus 2 m_star, slow particles, kinetic energy k^2/m_star	5.635741995302e-8
+g_I = 1, block 1S0: number of states below 2 m_star, any speed	0
+g_I = 1, block 3P0: lowest eigenvalue minus 2 m_star, any speed	5.626760801736e-8
+g_I = 1, block 3P0: lowest eigenvalue minus 2 m_star, slow particles, kinetic energy 2 eps	-6.598928799346e-1
+g_I = 1, block 3P0: lowest eigenvalue minus 2 m_star, slow particles, kinetic energy k^2/m_star	-3.066900297665e-1
+g_I = 1, block 3P0: number of states below 2 m_star, any speed	0
+g_I = 1, block 1P1: lowest eigenvalue minus 2 m_star, any speed	5.626761689914e-8
+g_I = 1, block 1P1: lowest eigenvalue minus 2 m_star, slow particles, kinetic energy 2 eps	5.626758459165e-8
+g_I = 1, block 1P1: lowest eigenvalue minus 2 m_star, slow particles, kinetic energy k^2/m_star	5.626759214117e-8
+g_I = 1, block 1P1: number of states below 2 m_star, any speed	0
+g_I = 1, block 3S1-3D1-3P1: lowest eigenvalue minus 2 m_star, any speed	-2.434144865650e-3
+g_I = 1, block 3S1-3D1-3P1: lowest eigenvalue minus 2 m_star, slow particles, kinetic energy 2 eps	-1.453658587301e-2
+g_I = 1, block 3S1-3D1-3P1: lowest eigenvalue minus 2 m_star, slow particles, kinetic energy k^2/m_star	5.588944651524e-8
+g_I = 1, block 3S1-3D1-3P1: number of states below 2 m_star, any speed	1
+g_I = 1, block 3S1-3D1-3P1: binding energy divided by m_star, any speed	5.682669880139e-3
+g_I = 1, block 1D2: lowest eigenvalue minus 2 m_star, any speed	5.626761856448e-8
+g_I = 1, block 1D2: lowest eigenvalue minus 2 m_star, slow particles, kinetic energy 2 eps	5.626761678812e-8
+g_I = 1, block 1D2: lowest eigenvalue minus 2 m_star, slow particles, kinetic energy k^2/m_star	5.626757193511e-8
+g_I = 1, block 1D2: number of states below 2 m_star, any speed	0
+g_I = 1, block 3P2-3F2-3D2: lowest eigenvalue minus 2 m_star, any speed	5.626761445665e-8
+g_I = 1, block 3P2-3F2-3D2: lowest eigenvalue minus 2 m_star, slow particles, kinetic energy 2 eps	5.626762777933e-8
+g_I = 1, block 3P2-3F2-3D2: lowest eigenvalue minus 2 m_star, slow particles, kinetic energy k^2/m_star	5.626759624899e-8
+g_I = 1, block 3P2-3F2-3D2: number of states below 2 m_star, any speed	0
+g_I = 1.5, block 1S0: lowest eigenvalue minus 2 m_star, any speed	5.634507582730e-8
+g_I = 1.5, block 1S0: lowest eigenvalue minus 2 m_star, slow particles, kinetic energy 2 eps	5.634756550243e-8
+g_I = 1.5, block 1S0: lowest eigenvalue minus 2 m_star, slow particles, kinetic energy k^2/m_star	5.634868716076e-8
+g_I = 1.5, block 1S0: number of states below 2 m_star, any speed	0
+g_I = 1.5, block 3P0: lowest eigenvalue minus 2 m_star, any speed	5.626758270427e-8
+g_I = 1.5, block 3P0: lowest eigenvalue minus 2 m_star, slow particles, kinetic energy 2 eps	-6.568049798011e-1
+g_I = 1.5, block 3P0: lowest eigenvalue minus 2 m_star, slow particles, kinetic energy k^2/m_star	-3.036241843971e-1
+g_I = 1.5, block 3P0: number of states below 2 m_star, any speed	0
+g_I = 1.5, block 1P1: lowest eigenvalue minus 2 m_star, any speed	5.626758381450e-8
+g_I = 1.5, block 1P1: lowest eigenvalue minus 2 m_star, slow particles, kinetic energy 2 eps	5.626758781130e-8
+g_I = 1.5, block 1P1: lowest eigenvalue minus 2 m_star, slow particles, kinetic energy k^2/m_star	5.626763555089e-8
+g_I = 1.5, block 1P1: number of states below 2 m_star, any speed	0
+g_I = 1.5, block 3S1-3D1-3P1: lowest eigenvalue minus 2 m_star, any speed	-1.241149160057e-3
+g_I = 1.5, block 3S1-3D1-3P1: lowest eigenvalue minus 2 m_star, slow particles, kinetic energy 2 eps	-9.345770934222e-3
+g_I = 1.5, block 3S1-3D1-3P1: lowest eigenvalue minus 2 m_star, slow particles, kinetic energy k^2/m_star	5.607439246269e-8
+g_I = 1.5, block 3S1-3D1-3P1: number of states below 2 m_star, any speed	1
+g_I = 1.5, block 3S1-3D1-3P1: binding energy divided by m_star, any speed	2.897543629448e-3
+g_I = 1.5, block 1D2: lowest eigenvalue minus 2 m_star, any speed	5.626757348942e-8
+g_I = 1.5, block 1D2: lowest eigenvalue minus 2 m_star, slow particles, kinetic energy 2 eps	5.626759624899e-8
+g_I = 1.5, block 1D2: lowest eigenvalue minus 2 m_star, slow particles, kinetic energy k^2/m_star	5.626755528176e-8
+g_I = 1.5, block 1D2: number of states below 2 m_star, any speed	0
+g_I = 1.5, block 3P2-3F2-3D2: lowest eigenvalue minus 2 m_star, any speed	5.626758026178e-8
+g_I = 1.5, block 3P2-3F2-3D2: lowest eigenvalue minus 2 m_star, slow particles, kinetic energy 2 eps	5.626761956368e-8
+g_I = 1.5, block 3P2-3F2-3D2: lowest eigenvalue minus 2 m_star, slow particles, kinetic energy k^2/m_star	5.626759713717e-8
+g_I = 1.5, block 3P2-3F2-3D2: number of states below 2 m_star, any speed	0
+g_I = 2, block 1S0: lowest eigenvalue minus 2 m_star, any speed	5.633845379105e-8
+g_I = 2, block 1S0: lowest eigenvalue minus 2 m_star, slow particles, kinetic energy 2 eps	5.634071531535e-8
+g_I = 2, block 1S0: lowest eigenvalue minus 2 m_star, slow particles, kinetic energy k^2/m_star	5.634183819492e-8
+g_I = 2, block 1S0: number of states below 2 m_star, any speed	0
+g_I = 2, block 3P0: lowest eigenvalue minus 2 m_star, any speed	5.626757626498e-8
+g_I = 2, block 3P0: lowest eigenvalue minus 2 m_star, slow particles, kinetic energy 2 eps	-6.515629256411e-1
+g_I = 2, block 3P0: lowest eigenvalue minus 2 m_star, slow particles, kinetic energy k^2/m_star	-2.984535493680e-1
+g_I = 2, block 3P0: number of states below 2 m_star, any speed	0
+g_I = 2, block 1P1: lowest eigenvalue minus 2 m_star, any speed	5.626758514676e-8
+g_I = 2, block 1P1: lowest eigenvalue minus 2 m_star, slow particles, kinetic energy 2 eps	5.626757637600e-8
+g_I = 2, block 1P1: lowest eigenvalue minus 2 m_star, slow particles, kinetic energy k^2/m_star	5.626756582888e-8
+g_I = 2, block 1P1: number of states below 2 m_star, any speed	0
+g_I = 2, block 3S1-3D1-3P1: lowest eigenvalue minus 2 m_star, any speed	-3.088608159022e-4
+g_I = 2, block 3S1-3D1-3P1: lowest eigenvalue minus 2 m_star, slow particles, kinetic energy 2 eps	-4.157655345689e-3
+g_I = 2, block 3S1-3D1-3P1: lowest eigenvalue minus 2 m_star, slow particles, kinetic energy k^2/m_star	5.615641807122e-8
+g_I = 2, block 3S1-3D1-3P1: number of states below 2 m_star, any speed	1
+g_I = 2, block 3S1-3D1-3P1: binding energy divided by m_star, any speed	7.210557105499e-4
+g_I = 2, block 1D2: lowest eigenvalue minus 2 m_star, any speed	5.626756871546e-8
+g_I = 2, block 1D2: lowest eigenvalue minus 2 m_star, slow particles, kinetic energy 2 eps	5.626760801736e-8
+g_I = 2, block 1D2: lowest eigenvalue minus 2 m_star, slow particles, kinetic energy k^2/m_star	5.626759758126e-8
+g_I = 2, block 1D2: number of states below 2 m_star, any speed	0
+g_I = 2, block 3P2-3F2-3D2: lowest eigenvalue minus 2 m_star, any speed	5.626759214117e-8
+g_I = 2, block 3P2-3F2-3D2: lowest eigenvalue minus 2 m_star, slow particles, kinetic energy 2 eps	5.626756360844e-8
+g_I = 2, block 3P2-3F2-3D2: lowest eigenvalue minus 2 m_star, slow particles, kinetic energy k^2/m_star	5.626758492472e-8
+g_I = 2, block 3P2-3F2-3D2: number of states below 2 m_star, any speed	0
+g_I = 3, block 1S0: lowest eigenvalue minus 2 m_star, any speed	5.632840338610e-8
+g_I = 3, block 1S0: lowest eigenvalue minus 2 m_star, slow particles, kinetic energy 2 eps	5.633037780672e-8
+g_I = 3, block 1S0: lowest eigenvalue minus 2 m_star, slow particles, kinetic energy k^2/m_star	5.633156308082e-8
+g_I = 3, block 1S0: number of states below 2 m_star, any speed	0
+g_I = 3, block 3P0: lowest eigenvalue minus 2 m_star, any speed	5.626758992072e-8
+g_I = 3, block 3P0: lowest eigenvalue minus 2 m_star, slow particles, kinetic energy 2 eps	-6.339829117994e-1
+g_I = 3, block 3P0: lowest eigenvalue minus 2 m_star, slow particles, kinetic energy k^2/m_star	-2.813253466411e-1
+g_I = 3, block 3P0: number of states below 2 m_star, any speed	0
+g_I = 3, block 1P1: lowest eigenvalue minus 2 m_star, any speed	5.626761523381e-8
+g_I = 3, block 1P1: lowest eigenvalue minus 2 m_star, slow particles, kinetic energy 2 eps	5.626756915955e-8
+g_I = 3, block 1P1: lowest eigenvalue minus 2 m_star, slow particles, kinetic energy k^2/m_star	5.626754895349e-8
+g_I = 3, block 1P1: number of states below 2 m_star, any speed	0
+g_I = 3, block 3S1-3D1-3P1: lowest eigenvalue minus 2 m_star, any speed	5.553313953133e-8
+g_I = 3, block 3S1-3D1-3P1: lowest eigenvalue minus 2 m_star, slow particles, kinetic energy 2 eps	5.562395954950e-8
+g_I = 3, block 3S1-3D1-3P1: lowest eigenvalue minus 2 m_star, slow particles, kinetic energy k^2/m_star	5.622507159853e-8
+g_I = 3, block 3S1-3D1-3P1: number of states below 2 m_star, any speed	0
+g_I = 3, block 1D2: lowest eigenvalue minus 2 m_star, any speed	5.626758825539e-8
+g_I = 3, block 1D2: lowest eigenvalue minus 2 m_star, slow particles, kinetic energy 2 eps	5.626756649502e-8
+g_I = 3, block 1D2: lowest eigenvalue minus 2 m_star, slow particles, kinetic energy k^2/m_star	5.626758514676e-8
+g_I = 3, block 1D2: number of states below 2 m_star, any speed	0
+g_I = 3, block 3P2-3F2-3D2: lowest eigenvalue minus 2 m_star, any speed	5.626756738319e-8
+g_I = 3, block 3P2-3F2-3D2: lowest eigenvalue minus 2 m_star, slow particles, kinetic energy 2 eps	5.626761556687e-8
+g_I = 3, block 3P2-3F2-3D2: lowest eigenvalue minus 2 m_star, slow particles, kinetic energy k^2/m_star	5.626759425059e-8
+g_I = 3, block 3P2-3F2-3D2: number of states below 2 m_star, any speed	0
+g_I = 4, block 1S0: lowest eigenvalue minus 2 m_star, any speed	5.632105715137e-8
+g_I = 4, block 1S0: lowest eigenvalue minus 2 m_star, slow particles, kinetic energy 2 eps	5.632292510160e-8
+g_I = 4, block 1S0: lowest eigenvalue minus 2 m_star, slow particles, kinetic energy k^2/m_star	5.632420008173e-8
+g_I = 4, block 1S0: number of states below 2 m_star, any speed	0
+g_I = 4, block 3P0: lowest eigenvalue minus 2 m_star, any speed	5.626758536881e-8
+g_I = 4, block 3P0: lowest eigenvalue minus 2 m_star, slow particles, kinetic energy 2 eps	-6.070764210032e-1
+g_I = 4, block 3P0: lowest eigenvalue minus 2 m_star, slow particles, kinetic energy k^2/m_star	-2.555663236959e-1
+g_I = 4, block 3P0: number of states below 2 m_star, any speed	0
+g_I = 4, block 1P1: lowest eigenvalue minus 2 m_star, any speed	5.626761867550e-8
+g_I = 4, block 1P1: lowest eigenvalue minus 2 m_star, slow particles, kinetic energy 2 eps	5.626762578093e-8
+g_I = 4, block 1P1: lowest eigenvalue minus 2 m_star, slow particles, kinetic energy k^2/m_star	5.626763244226e-8
+g_I = 4, block 1P1: number of states below 2 m_star, any speed	0
+g_I = 4, block 3S1-3D1-3P1: lowest eigenvalue minus 2 m_star, any speed	5.604217412358e-8
+g_I = 4, block 3S1-3D1-3P1: lowest eigenvalue minus 2 m_star, slow particles, kinetic energy 2 eps	5.617068765673e-8
+g_I = 4, block 3S1-3D1-3P1: lowest eigenvalue minus 2 m_star, slow particles, kinetic energy k^2/m_star	5.625208954196e-8
+g_I = 4, block 3S1-3D1-3P1: number of states below 2 m_star, any speed	0
+g_I = 4, block 1D2: lowest eigenvalue minus 2 m_star, any speed	5.626761001576e-8
+g_I = 4, block 1D2: lowest eigenvalue minus 2 m_star, slow particles, kinetic energy 2 eps	5.626759669308e-8
+g_I = 4, block 1D2: lowest eigenvalue minus 2 m_star, slow particles, kinetic energy k^2/m_star	5.626763710520e-8
+g_I = 4, block 1D2: number of states below 2 m_star, any speed	0
+g_I = 4, block 3P2-3F2-3D2: lowest eigenvalue minus 2 m_star, any speed	5.626761734323e-8
+g_I = 4, block 3P2-3F2-3D2: lowest eigenvalue minus 2 m_star, slow particles, kinetic energy 2 eps	5.626758781130e-8
+g_I = 4, block 3P2-3F2-3D2: lowest eigenvalue minus 2 m_star, slow particles, kinetic energy k^2/m_star	5.626759924660e-8
+g_I = 4, block 3P2-3F2-3D2: number of states below 2 m_star, any speed	0
+check C6: largest change of the lowest eigenvalue of a bound state between 64 and 96 momenta	6.180e-10
+g_I = 0.5, block 3S1-3D1-3P1: factor on the force of the heavy bosons at which the bound state disappears	8.598410931786e-1
+g_I = 1, block 3S1-3D1-3P1: factor on the force of the heavy bosons at which the bound state disappears	8.899248619696e-1
+g_I = 1.5, block 3S1-3D1-3P1: factor on the force of the heavy bosons at which the bound state disappears	9.259781060769e-1
+g_I = 2, block 3S1-3D1-3P1: factor on the force of the heavy bosons at which the bound state disappears	9.653787819439e-1
+g_I = 0.5, block 1S0: factor on the force of the heavy bosons at which a bound state appears	5.431447578509e0
+g_I = 0.5, block 3P0: factor on the force of the heavy bosons at which a bound state appears	1.312900952537e0
+g_I = 0.5, block 1P1: factor on the force of the heavy bosons at which a bound state appears	1.038628528312e1
+g_I = 0.5, block 1D2: no bound state even with 64 times the force of the heavy bosons (1 = yes)	1
+g_I = 0.5, block 3P2-3F2-3D2: factor on the force of the heavy bosons at which a bound state appears	3.752249779080e0
+g_I = 1, block 1S0: factor on the force of the heavy bosons at which a bound state appears	6.793479908164e0
+g_I = 1, block 3P0: factor on the force of the heavy bosons at which a bound state appears	1.377938866286e0
+g_I = 1, block 1P1: factor on the force of the heavy bosons at which a bound state appears	8.472640471692e0
+g_I = 1, block 1D2: no bound state even with 64 times the force of the heavy bosons (1 = yes)	1
+g_I = 1, block 3P2-3F2-3D2: factor on the force of the heavy bosons at which a bound state appears	3.682659200057e0
+g_I = 1.5, block 1S0: factor on the force of the heavy bosons at which a bound state appears	8.822813812047e0
+g_I = 1.5, block 3P0: factor on the force of the heavy bosons at which a bound state appears	1.492013689594e0
+g_I = 1.5, block 1P1: factor on the force of the heavy bosons at which a bound state appears	6.906366076774e0
+g_I = 1.5, block 1D2: no bound state even with 64 times the force of the heavy bosons (1 = yes)	1
+g_I = 1.5, block 3P2-3F2-3D2: factor on the force of the heavy bosons at which a bound state appears	3.615674034314e0
+g_I = 2, block 1S0: factor on the force of the heavy bosons at which a bound state appears	1.185010357845e1
+g_I = 2, block 3P0: factor on the force of the heavy bosons at which a bound state appears	1.668573966501e0
+g_I = 2, block 1P1: factor on the force of the heavy bosons at which a bound state appears	5.800761215093e0
+g_I = 2, block 1D2: no bound state even with 64 times the force of the heavy bosons (1 = yes)	1
+g_I = 2, block 3P2-3F2-3D2: factor on the force of the heavy bosons at which a bound state appears	3.559927487604e0
+g_I = 3, block 1S0: factor on the force of the heavy bosons at which a bound state appears	2.413868643661e1
+g_I = 3, block 3P0: factor on the force of the heavy bosons at which a bound state appears	2.342365696110e0
+g_I = 3, block 1P1: factor on the force of the heavy bosons at which a bound state appears	4.460288929351e0
+g_I = 3, block 3S1-3D1-3P1: factor on the force of the heavy bosons at which a bound state appears	1.049488224038e0
+g_I = 3, block 1D2: no bound state even with 64 times the force of the heavy bosons (1 = yes)	1
+g_I = 3, block 3P2-3F2-3D2: factor on the force of the heavy bosons at which a bound state appears	3.485544667926e0
+g_I = 4, block 1S0: factor on the force of the heavy bosons at which a bound state appears	6.299392861078e1
+g_I = 4, block 3P0: factor on the force of the heavy bosons at which a bound state appears	4.027618597116e0
+g_I = 4, block 1P1: factor on the force of the heavy bosons at which a bound state appears	3.725962193025e0
+g_I = 4, block 3S1-3D1-3P1: factor on the force of the heavy bosons at which a bound state appears	1.136921284021e0
+g_I = 4, block 1D2: no bound state even with 64 times the force of the heavy bosons (1 = yes)	1
+g_I = 4, block 3P2-3F2-3D2: factor on the force of the heavy bosons at which a bound state appears	3.456144765465e0
+g_I = 0.5, block 3S1-3D1-3P1, any speed: binding energy	3.517292244781e-3
+g_I = 0.5, block 3S1-3D1-3P1, any speed: binding energy in Rydberg energies of the zeugon	1.327804528487e3
+g_I = 0.5, block 3S1-3D1-3P1, any speed: part 3S1 of the bound state	9.329490599020e-1
+g_I = 0.5, block 3S1-3D1-3P1, any speed: part 3D1 of the bound state	6.683892672254e-2
+g_I = 0.5, block 3S1-3D1-3P1, any speed: part 3P1 of the bound state	2.120133754887e-4
+g_I = 0.5, block 3S1-3D1-3P1, any speed: root mean square momentum of the bound state	2.026336050950e-1
+g_I = 1, block 3S1-3D1-3P1, any speed: binding energy	2.434144865650e-3
+g_I = 1, block 3S1-3D1-3P1, any speed: binding energy in Rydberg energies of the zeugon	5.743176054677e1
+g_I = 1, block 3S1-3D1-3P1, any speed: part 3S1 of the bound state	9.394063827322e-1
+g_I = 1, block 3S1-3D1-3P1, any speed: part 3D1 of the bound state	6.043863325049e-2
+g_I = 1, block 3S1-3D1-3P1, any speed: part 3P1 of the bound state	1.549840172749e-4
+g_I = 1, block 3S1-3D1-3P1, any speed: root mean square momentum of the bound state	1.918664149591e-1
+g_I = 1.5, block 3S1-3D1-3P1, any speed: binding energy	1.241149160057e-3
+g_I = 1.5, block 3S1-3D1-3P1, any speed: binding energy in Rydberg energies of the zeugon	5.784484342148e0
+g_I = 1.5, block 3S1-3D1-3P1, any speed: part 3S1 of the bound state	9.518299982065e-1
+g_I = 1.5, block 3S1-3D1-3P1, any speed: part 3D1 of the bound state	4.807751463664e-2
+g_I = 1.5, block 3S1-3D1-3P1, any speed: part 3P1 of the bound state	9.248715687858e-5
+g_I = 1.5, block 3S1-3D1-3P1, any speed: root mean square momentum of the bound state	1.701851787376e-1
+g_I = 2, block 3S1-3D1-3P1, any speed: binding energy	3.088608159022e-4
+g_I = 2, block 3S1-3D1-3P1, any speed: binding energy in Rydberg energies of the zeugon	4.554582153135e-1
+g_I = 2, block 3S1-3D1-3P1, any speed: part 3S1 of the bound state	9.727091237456e-1
+g_I = 2, block 3S1-3D1-3P1, any speed: part 3D1 of the bound state	2.725334294137e-2
+g_I = 2, block 3S1-3D1-3P1, any speed: part 3P1 of the bound state	3.753331305287e-5
+g_I = 2, block 3S1-3D1-3P1, any speed: root mean square momentum of the bound state	1.274179655120e-1
+24 momenta: g_I = 0.5, block 1S0: lowest eigenvalue minus 2 m_star, any speed	1.388093413768e-5
+24 momenta: g_I = 0.5, block 3P0: lowest eigenvalue minus 2 m_star, any speed	1.351593680121e-5
+24 momenta: g_I = 0.5, block 1P1: lowest eigenvalue minus 2 m_star, any speed	1.351743035261e-5
+24 momenta: g_I = 0.5, block 3S1-3D1-3P1: lowest eigenvalue minus 2 m_star, any speed	-3.516083581992e-3
+24 momenta: g_I = 0.5, block 1D2: lowest eigenvalue minus 2 m_star, any speed	1.351869483812e-5
+24 momenta: g_I = 0.5, block 3P2-3F2-3D2: lowest eigenvalue minus 2 m_star, any speed	1.351805727368e-5
+24 momenta: g_I = 1, block 1S0: lowest eigenvalue minus 2 m_star, any speed	1.384308310859e-5
+24 momenta: g_I = 1, block 3P0: lowest eigenvalue minus 2 m_star, any speed	1.351792743476e-5
+24 momenta: g_I = 1, block 1P1: lowest eigenvalue minus 2 m_star, any speed	1.351836763785e-5
+24 momenta: g_I = 1, block 3S1-3D1-3P1: lowest eigenvalue minus 2 m_star, any speed	-2.434061833542e-3
+24 momenta: g_I = 1, block 1D2: lowest eigenvalue minus 2 m_star, any speed	1.351869027977e-5
+24 momenta: g_I = 1, block 3P2-3F2-3D2: lowest eigenvalue minus 2 m_star, any speed	1.351852480036e-5
+24 momenta: g_I = 1.5, block 1S0: lowest eigenvalue minus 2 m_star, any speed	1.381191355943e-5
+24 momenta: g_I = 1.5, block 3P0: lowest eigenvalue minus 2 m_star, any speed	1.351833775787e-5
+24 momenta: g_I = 1.5, block 1P1: lowest eigenvalue minus 2 m_star, any speed	1.351854526332e-5
+24 momenta: g_I = 1.5, block 3S1-3D1-3P1: lowest eigenvalue minus 2 m_star, any speed	-1.240917898073e-3
+24 momenta: g_I = 1.5, block 1D2: lowest eigenvalue minus 2 m_star, any speed	1.351869000854e-5
+24 momenta: g_I = 1.5, block 3P2-3F2-3D2: lowest eigenvalue minus 2 m_star, any speed	1.351861438981e-5
+24 momenta: g_I = 2, block 1S0: lowest eigenvalue minus 2 m_star, any speed	1.378659720996e-5
+24 momenta: g_I = 2, block 3P0: lowest eigenvalue minus 2 m_star, any speed	1.351849474462e-5
+24 momenta: g_I = 2, block 1P1: lowest eigenvalue minus 2 m_star, any speed	1.351860793586e-5
+24 momenta: g_I = 2, block 3S1-3D1-3P1: lowest eigenvalue minus 2 m_star, any speed	-3.101285169439e-4
+24 momenta: g_I = 2, block 1D2: lowest eigenvalue minus 2 m_star, any speed	1.351869002308e-5
+24 momenta: g_I = 2, block 3P2-3F2-3D2: lowest eigenvalue minus 2 m_star, any speed	1.351864637467e-5
+24 momenta: g_I = 3, block 1S0: lowest eigenvalue minus 2 m_star, any speed	1.374804165388e-5
+24 momenta: g_I = 3, block 3P0: lowest eigenvalue minus 2 m_star, any speed	1.351861432319e-5
+24 momenta: g_I = 3, block 1P1: lowest eigenvalue minus 2 m_star, any speed	1.351865321575e-5
+24 momenta: g_I = 3, block 3S1-3D1-3P1: lowest eigenvalue minus 2 m_star, any speed	1.118103551045e-5
+24 momenta: g_I = 3, block 1D2: lowest eigenvalue minus 2 m_star, any speed	1.351868996724e-5
+24 momenta: g_I = 3, block 3P2-3F2-3D2: lowest eigenvalue minus 2 m_star, any speed	1.351866982502e-5
+24 momenta: g_I = 4, block 1S0: lowest eigenvalue minus 2 m_star, any speed	1.371997597943e-5
+24 momenta: g_I = 4, block 3P0: lowest eigenvalue minus 2 m_star, any speed	1.351865644883e-5
+24 momenta: g_I = 4, block 1P1: lowest eigenvalue minus 2 m_star, any speed	1.351866921406e-5
+24 momenta: g_I = 4, block 3S1-3D1-3P1: lowest eigenvalue minus 2 m_star, any speed	1.272051852708e-5
+24 momenta: g_I = 4, block 1D2: lowest eigenvalue minus 2 m_star, any speed	1.351868995825e-5
+24 momenta: g_I = 4, block 3P2-3F2-3D2: lowest eigenvalue minus 2 m_star, any speed	1.351867831978e-5
+all checks pass (1 = yes)	1

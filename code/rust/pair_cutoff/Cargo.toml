@@ -1,0 +1,16 @@
+# PROJECT gq: one member (+) and one member (-) of the dark spinor with the momentum
+# cutoff of the model in place of a hard core, and with the forces for particles of
+# any speed: do the forces of short range alone bind a pair, and how strongly?
+# The program uses the Rust standard library only (no dependency).
+[package]
+name = "pair_cutoff"
+version = "1.0.0"
+edition = "2021"
+
+[dependencies]
+
+[profile.release]
+opt-level = 3
+
+# its own workspace, so that cargo does not search the folders above the repository
+[workspace]
