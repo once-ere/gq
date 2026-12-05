@@ -7,6 +7,8 @@ Q1 m_star = 0.3: 2 m^2 J(m)                                                     
 Q1 m_star = 0.5: chi_5 by Jacobi diagonalization (momentum along axis 1)                                  1.3911608352e-02
 Q1 m_star = 0.5: 2 m^2 J(m)                                                                               1.3911608355e-02
 check Q1 verified -- chi_5 from the numerically diagonalized Hamiltonian against 2 m^2 J(m): largest relative deviation 1.687e-08
+Q8 largest deviation of the CX properties (complex 8 x 8 matrices, floating point)                        8.8817841970e-16
+check Q8 verified -- CX: C^T = -C, g0 C^dagger g0 = -C^-1, C gamma^T C^-1 = -gamma; vector currents even, axial currents odd; S+ <-> S-, P+ <-> P-; S+ + S- even; P+ + P- even; P+ - P- odd; kinetic matrices odd; V2 invariant at 1000 random points: largest deviation 8.9e-16
 Q2 largest difference of E at fixed m for (phi_+, phi_-) = (Phi/2, Phi/2) and (Phi, 0)                    8.6736173799e-19
 Q2 m_star = 0.3, G_x/G_1 = 1e-3: largest |V - V_0 (1 - cos Phi) - second-order term| / (2 V_0)            2.5134054784e-06
 Q2 at Phi = pi/2: (V - V_0 (1 - cos Phi)) / second-order term                                             9.9973200205e-01
@@ -269,4 +271,3 @@ Q6 dark ball, k_max = 4.5e+05 GeV: its radius (m)                               
 Q6 dark ball, k_max = 4.5e+08 GeV: largest mass (solar masses)                                            2.4324287679e-17
 Q6 dark ball, k_max = 4.5e+08 GeV: its radius (m)                                                         3.1378837404e-13
 ALL CHECKS VERIFIED
-exit 0

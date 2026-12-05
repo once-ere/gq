@@ -66,6 +66,14 @@ WHAT THIS PROGRAM DOES
      whose solution sin(xi)/xi has the first zero pi and theta'(pi) = -1/pi (1e-8); then n = 3/2 for the
      phase-space estimate of a gas of fermions in a small galaxy.
  Q6  numbers in ordinary units (no check; the inputs are the cited values below).
+ Q8  the symmetry CX (charge conjugation C times the exchange X of the members), with complex 8 x 8 matrices in
+     floating point (the Wolfram program checks the same exactly): with C = i gamma^2 gamma^0 (chiral basis,
+     gamma^0 = [[0,1],[1,0]], gamma^j = [[0,sigma_j],[-sigma_j,0]]): C^T = -C, gamma^0 C^dagger gamma^0 = -C^-1,
+     C gamma^mu^T C^-1 = -gamma^mu; a bilinear Psibar M Psi turns under C into Psibar C M^T C^-1 Psi and under X into
+     Psibar (1 (x) tau_1) M (1 (x) tau_1) Psi.  Tested (largest deviation below 1e-14): the vector currents
+     gamma^mu (x) tau_3/2 are even, the axial currents gamma^mu gammaCh (x) tau_3/2 odd; S_+ <-> S_-, P_+ <-> P_-;
+     S_+ + S_- even; P_+ + P_- even; P_+ - P_- odd; the kinetic matrices gamma^mu (x) 1 odd (even after the
+     integration by parts); V2 unchanged by S_+ <-> S_-, P_+ <-> P_- at 1000 random points.
  Q7  along all 20 histories of Q3 (every point of the trajectories with 2n steps, from z = 99 to today) the
      equation of state w is never below -1 (within 1e-12): w = (K - V)/(K + V) with the kinetic energy
      K = h^2 y^2/6 >= 0 and the potential V >= 0, so w >= -1 must hold; the smallest w found is printed.
@@ -187,6 +195,95 @@ def chi5(m):
     o0 = omega5(m, 0.0)
     d = lambda h: 2 * (o0 - omega5(m, h)) / (h * h)
     return (4 * d(2e-3) - d(4e-3)) / 3
+
+
+# ------------------------------------------------------------------ Q8 (matrices with complex entries)
+def mmul(a, b):
+    return [[sum(a[i][k] * b[k][j] for k in range(len(b))) for j in range(len(b[0]))] for i in range(len(a))]
+
+
+def mtr(a):
+    return [list(r) for r in zip(*a)]
+
+
+def mdag(a):
+    return [[x.conjugate() for x in r] for r in zip(*a)]
+
+
+def kron(a, b):
+    return [[a[i // len(b)][j // len(b[0])] * b[i % len(b)][j % len(b[0])] for j in range(len(a[0]) * len(b[0]))]
+            for i in range(len(a) * len(b))]
+
+
+def madd(a, b, sa=1, sb=1):
+    return [[sa * x + sb * y for x, y in zip(ra, rb)] for ra, rb in zip(a, b)]
+
+
+def mdev(a, b):
+    return max(abs(x - y) for ra, rb in zip(a, b) for x, y in zip(ra, rb))
+
+
+def minv(a):
+    n = len(a)
+    m = [list(row) + [complex(1 if i == j else 0) for j in range(n)] for i, row in enumerate(a)]
+    for col in range(n):
+        piv = max(range(col, n), key=lambda r: abs(m[r][col]))
+        m[col], m[piv] = m[piv], m[col]
+        p = m[col][col]
+        m[col] = [x / p for x in m[col]]
+        for r in range(n):
+            if r != col:
+                fac = m[r][col]
+                m[r] = [x - fac * y for x, y in zip(m[r], m[col])]
+    return [row[n:] for row in m]
+
+
+def check_cx():
+    """largest deviation of the CX properties listed in Q8"""
+    import random
+    z2 = [[0j, 0j], [0j, 0j]]
+    i2 = [[1 + 0j, 0j], [0j, 1 + 0j]]
+    sig = [[[0j, 1 + 0j], [1 + 0j, 0j]], [[0j, -1j], [1j, 0j]], [[1 + 0j, 0j], [0j, -1 + 0j]]]
+    blk = lambda a, b, c, d: [ra + rb for ra, rb in zip(a, b)] + [rc + rd for rc, rd in zip(c, d)]
+    neg = lambda a: [[-x for x in r] for r in a]
+    g0 = blk(z2, i2, i2, z2)
+    gs = [blk(z2, sg, neg(sg), z2) for sg in sig]
+    gam = [g0] + gs
+    gch = mmul(mmul(mmul(g0, gs[0]), gs[1]), gs[2])
+    gch = [[1j * x for x in r] for r in gch]
+    i4 = [[complex(1 if i == j else 0) for j in range(4)] for i in range(4)]
+    cc = [[1j * x for x in r] for r in mmul(gs[1], g0)]
+    ci = minv(cc)
+    dev = 0.0
+    dev = max(dev, mdev(mtr(cc), neg(cc)))
+    dev = max(dev, mdev(mmul(mmul(g0, mdag(cc)), g0), neg(ci)))
+    for g in gam:
+        dev = max(dev, mdev(mmul(mmul(cc, mtr(g)), ci), neg(g)))
+    t1 = [[0j, 1 + 0j], [1 + 0j, 0j]]
+    t3h = [[0.5 + 0j, 0j], [0j, -0.5 + 0j]]
+    cbig, cibig, xbig = kron(cc, i2), kron(ci, i2), kron(i4, t1)
+    cx = lambda m8: mmul(mmul(xbig, mmul(mmul(cbig, mtr(m8)), cibig)), xbig)
+    for g in gam:
+        jv = kron(g, t3h)
+        ja = kron(mmul(g, gch), t3h)
+        dev = max(dev, mdev(cx(jv), jv), mdev(cx(ja), neg(ja)))
+        kin = kron(g, i2)
+        dev = max(dev, mdev(cx(kin), neg(kin)))
+    pp = [[1 + 0j, 0j], [0j, 0j]]
+    pm = [[0j, 0j], [0j, 1 + 0j]]
+    sp, sm = kron(i4, pp), kron(i4, pm)
+    igch = [[1j * x for x in r] for r in gch]
+    pP, pM = kron(igch, pp), kron(igch, pm)
+    dev = max(dev, mdev(cx(sp), sm), mdev(cx(sm), sp), mdev(cx(pP), pM), mdev(cx(pM), pP))
+    dev = max(dev, mdev(cx(madd(sp, sm)), madd(sp, sm)), mdev(cx(madd(pP, pM)), madd(pP, pM)),
+              mdev(cx(madd(pP, pM, 1, -1)), madd(pP, pM, -1, 1)))
+    rnd = random.Random(20261205)
+    g1, gx = 1.3, 0.01
+    v2 = lambda a, b, c, d: -g1 * (a * a + b * b + c * c + d * d) - 2 * gx * (a * c - b * d)   # (S+, P+, S-, P-)
+    for _ in range(1000):
+        a, b, c, d = (rnd.uniform(-1, 1) for _ in range(4))
+        dev = max(dev, abs(v2(a, b, c, d) - v2(c, d, a, b)))
+    return dev
 
 
 # ------------------------------------------------------------------ Q2
@@ -437,6 +534,11 @@ def main():
         put(f"Q1 m_star = {ms}: chi_5 by Jacobi diagonalization (momentum along axis 1)", c)
         put(f"Q1 m_star = {ms}: 2 m^2 J(m)", form)
     verdict("Q1", dev1 < 1e-7, f"chi_5 from the numerically diagonalized Hamiltonian against 2 m^2 J(m): largest relative deviation {dev1:.3e}")
+
+    # ---------------- Q8
+    dev8 = check_cx()
+    put("Q8 largest deviation of the CX properties (complex 8 x 8 matrices, floating point)", dev8)
+    verdict("Q8", dev8 < 1e-14, f"CX: C^T = -C, g0 C^dagger g0 = -C^-1, C gamma^T C^-1 = -gamma; vector currents even, axial currents odd; S+ <-> S-, P+ <-> P-; S+ + S- even; P+ + P- even; P+ - P- odd; kinetic matrices odd; V2 invariant at 1000 random points: largest deviation {dev8:.1e}")
 
     # ---------------- Q2
     ms = 0.3
