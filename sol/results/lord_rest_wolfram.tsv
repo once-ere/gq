@@ -1,0 +1,7 @@
+kernel	/Applications/Wolfram.app/Contents
+id	verdict	detail
+SR2-L7	verified	Lord 4.50 holds as printed in these conventions: the cyclic covariant derivative of his curvature equals minus the cyclic torsion contraction, at an exact rational point of the polynomial family; the opposite sign fails
+SR2-L8	verified	The bivector projection with the fixed Clifford normalization reconstructs the potentials exactly on the position-dependent frame
+SR2-L9	verified	The rational boost satisfies Lord 4.22 exactly: the frame is invariant under the combined Lorentz and spinor action
+SR2-L9b	verified	Exactly one lower-index contraction convention reproduces the projected conjugated tensor part, fixing the transcription of Lord's Lorentz factors
+SR2-L10	verified	Lord 4.16 holds in the corrected form, with the inverse Lorentz factors, the coefficient -1/(4g) and the transformed derivation acting on L; the printed coefficient and derivative order fail at the exact rational point
