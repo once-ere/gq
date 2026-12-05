@@ -10,8 +10,11 @@
 \usepackage{xcolor}
 \usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
 \usepackage{fancyvrb}
+\usepackage{fvextra}
+\DefineVerbatimEnvironment{GQListing}{Verbatim}{fontsize=\footnotesize,frame=single,numbers=left,numbersep=4pt,xleftmargin=7mm,breaklines=true,breakanywhere=true}
 \setlength{\parskip}{0.5ex}
 \setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{3em}
 \setcounter{tocdepth}{2}
 \renewcommand{\arraystretch}{1.25}
 \title{MASTER provenance of PROJECT gq: the symbols of the input files, their identification, and the unique symbols of gq}
@@ -477,7 +480,7 @@ Each row lists the different objects that one symbol denotes in the input files,
 \end{longtable}}
 \textbf{How to repeat the audit.} From the top folder of the repository, with the input files present:
 
-\begin{Verbatim}[fontsize=\small,frame=single]
+\begin{Verbatim}[fontsize=\small,frame=single,breaklines=true,breakanywhere=true]
 mkdir -p build/text build/nbtext build/ocr
 for f in *.pdf; do pdftotext -layout "$f" "build/text/${f%.pdf}.txt"; done
 # the four scans: render and recognize

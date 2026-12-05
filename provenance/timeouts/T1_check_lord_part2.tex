@@ -6,11 +6,15 @@
 \usepackage{amsmath,amssymb,amsfonts,mathrsfs,bm}
 \usepackage{longtable,booktabs,array}
 \usepackage{graphicx}
+\usepackage{caption}
 \usepackage{xcolor}
 \usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
 \usepackage{fancyvrb}
+\usepackage{fvextra}
+\DefineVerbatimEnvironment{GQListing}{Verbatim}{fontsize=\footnotesize,frame=single,numbers=left,numbersep=4pt,xleftmargin=7mm,breaklines=true,breakanywhere=true}
 \setlength{\parskip}{0.5ex}
 \setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{3em}
 \setcounter{tocdepth}{2}
 \renewcommand{\arraystretch}{1.25}
 \title{Provenance note T1: the run of check\_lord\_part2.wls exceeded 360 seconds}
@@ -27,7 +31,7 @@ Rule 0 of PROJECT gq says: if any agent or stage takes more than 360 seconds, st
 
 \textbf{The command} (run from the top folder of the repository on the computer M5MAX, 4 December 2026):
 
-\begin{Verbatim}[fontsize=\small,frame=single]
+\begin{Verbatim}[fontsize=\small,frame=single,breaklines=true,breakanywhere=true]
 time timeout 360 wolframscript -file code/wolfram/check_lord_part2.wls 2>&1 | tail -25
 \end{Verbatim}
 \textbf{What it should have done.} The program \texttt{code/\allowbreak{}wolfram/\allowbreak{}check\_\allowbreak{}lord\_\allowbreak{}part2.wls} (Wolfram Language, run by WolframScript 1.14.0 with Mathematica 15.0.1) checks, in exact arithmetic, the equations of Section 4 of E. A. Lord, "General relativity from gauge invariance", Proc. Camb. Phil. Soc. 69, 423 (1971) that involve fields varying in space-time: the Jacobi identity (4.7a); the metric relations (4.34) to (4.36); the commutator coefficients (4.39); their transformation (4.40) and (4.41); the definition of the affine connection (4.37), (4.38) and its transformation law (4.42); the symmetric and skew parts (4.43), (4.44); the commutator of covariant derivatives on vectors and on spinors (4.45) to (4.48); and the Bianchi identities with torsion (4.49) to (4.51).

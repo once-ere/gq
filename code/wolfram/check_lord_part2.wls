@@ -32,7 +32,7 @@ SeedRandom[19710423];
 results = {};
 record[id_, eq_, what_, verdict_, detail_] := (
    AppendTo[results, {id, eq, what, verdict, detail}];
-   Print[StringPadRight[id, 6], StringPadRight[eq, 14], StringPadRight[verdict, 44], what]);
+   Print[StringPadRight[id, 6], StringPadRight[eq, 14], StringPadRight[verdict, 50], what]);
 zeroQ[x_] := Union[Flatten[{Together[x]}]] === {0};
 
 X = {x1, x2, x3, x4};

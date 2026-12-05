@@ -32,9 +32,9 @@ although its content stays the same.
 <!-- GQ:HASH docs/S4_superfluid.md docs/S4_superfluid.tex reports/superfluid/results_rust.tsv reports/superfluid/recursion_rust.tsv reports/superfluid/potentials_rust.tsv reports/superfluid/results_python.tsv reports/superfluid/results_wolfram.tsv -->
 ```
 docs/S4_superfluid.md   (56894 bytes)
-    sha256 08c35f9d6f54c95f95c579d1f2c9b7fac8b142b91b7c97937cba79c7f3e81a28
+    sha256 69623ff5d427a777e28649b0463695b2ad177c4893498acb17fc41fb05d71801
 docs/S4_superfluid.tex   (61966 bytes)
-    sha256 fdbcd395565c93d3f1852eba3c7712051dae098ec2da190fa65797726f2f74ec
+    sha256 cda9d305dbab47488c2cb61f46a0d62ff0936dd31f82156a38a37e12fae7e547
 reports/superfluid/results_rust.tsv   (1185 bytes)
     sha256 3b9752235ecd2b7a3763552c1e789d41645a7197e7a4b42357db533ba1b64b98
 reports/superfluid/recursion_rust.tsv   (382 bytes)
@@ -656,8 +656,8 @@ Execution record of the program `superfluid_rust`:
 program         superfluid_rust
 language        Rust
 command         cd code/rust/superfluid && timeout -k 10 360 cargo run --release -q
-started (UTC)   2026-12-05T01:24:26Z
-run time        0 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T01:33:46Z
+run time        1 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    33
 output sha256   07b0ee95a1249d1c4acf167e05d5c5550eb97036e01ad16ed8a88a0d62df7d1a
@@ -845,7 +845,7 @@ Execution record of the program `superfluid_python`:
 program         superfluid_python
 language        Python
 command         timeout -k 10 360 python3 code/python/superfluid.py
-started (UTC)   2026-12-05T01:24:26Z
+started (UTC)   2026-12-05T01:33:47Z
 run time        0 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    9
@@ -947,8 +947,8 @@ Execution record of the program `superfluid_wolfram`:
 program         superfluid_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/superfluid.wls
-started (UTC)   2026-12-05T01:24:26Z
-run time        5 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T01:33:47Z
+run time        4 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    11
 output sha256   c9134e1f7cb57cb7571cb96e91d43a65d8c7714c835d0ff19c684234abf42d29

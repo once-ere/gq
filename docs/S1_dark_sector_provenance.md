@@ -32,9 +32,9 @@ content stays the same.
 <!-- GQ:HASH docs/S1_dark_sector.md docs/S1_dark_sector.tex reports/dark/algebra_wolfram.tsv reports/dark/first_breaking_rust.tsv reports/dark/first_breaking_python.tsv reports/dark/first_breaking_wolfram.tsv reports/dark/potential_rust.tsv -->
 ```
 docs/S1_dark_sector.md   (69343 bytes)
-    sha256 eaf04c57c4b4126460b1f66e957d3c2867e02d70703120ed807613b1c68ec2f7
+    sha256 e307f6ebca8ad6989222993606559cba99a252b2edc101a2964ee7f571016d3d
 docs/S1_dark_sector.tex   (75439 bytes)
-    sha256 2d456f9eba77b2ea0517e764281fa8e7211605a43c99d8e3646388af6a187147
+    sha256 8f52286cfce81301e3277035f506cb040f2903676886d89aff43ad2b5d0ffad1
 reports/dark/algebra_wolfram.tsv   (1112 bytes)
     sha256 5542858d4c2442a7dd23d93dc046ee073d8bb90b4dfeb309241df62f316233ca
 reports/dark/first_breaking_rust.tsv   (647 bytes)
@@ -468,8 +468,8 @@ Execution record of the program `dark_algebra_wolfram`:
 program         dark_algebra_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/check_dark_sector.wls
-started (UTC)   2026-12-05T01:24:17Z
-run time        2 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T01:33:38Z
+run time        1 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    10
 output sha256   87ff9b3f504bd6dcf2893e79eed2eb66d03a28d431add2eaf840028b2d465eed
@@ -698,7 +698,7 @@ Execution record of the program `dark_breaking_rust`:
 program         dark_breaking_rust
 language        Rust
 command         cd code/rust/dark_breaking && timeout -k 10 360 cargo run --release -q
-started (UTC)   2026-12-05T01:24:19Z
+started (UTC)   2026-12-05T01:33:39Z
 run time        0 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    15
@@ -852,7 +852,7 @@ Execution record of the program `dark_breaking_python`:
 program         dark_breaking_python
 language        Python
 command         timeout -k 10 360 python3 code/python/dark_breaking.py
-started (UTC)   2026-12-05T01:24:19Z
+started (UTC)   2026-12-05T01:33:39Z
 run time        0 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    11
@@ -953,7 +953,7 @@ Execution record of the program `dark_breaking_wolfram`:
 program         dark_breaking_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/dark_breaking.wls
-started (UTC)   2026-12-05T01:24:19Z
+started (UTC)   2026-12-05T01:33:39Z
 run time        7 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    13

@@ -10,8 +10,11 @@
 \usepackage{xcolor}
 \usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
 \usepackage{fancyvrb}
+\usepackage{fvextra}
+\DefineVerbatimEnvironment{GQListing}{Verbatim}{fontsize=\footnotesize,frame=single,numbers=left,numbersep=4pt,xleftmargin=7mm,breaklines=true,breakanywhere=true}
 \setlength{\parskip}{0.5ex}
 \setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{3em}
 \setcounter{tocdepth}{2}
 \renewcommand{\arraystretch}{1.25}
 \title{Handoff of PROJECT gq: how to continue}
@@ -40,7 +43,7 @@ State of the last two stages (5 December 2026). (a) Dark matter and dark energy:
 \end{enumerate}
 \section*{3. Commands}
 \addcontentsline{toc}{section}{3. Commands}
-\begin{Verbatim}[fontsize=\small,frame=single]
+\begin{Verbatim}[fontsize=\small,frame=single,breaklines=true,breakanywhere=true]
 code/scripts/build_doc.sh docs/NAME.md          # .md -> .tex -> .pdf (latexmk, 360 s limit)
 timeout -k 10 360 wolframscript -file code/wolfram/FILE.wls
 cd code/rust/CRATE && cargo run --release        # each crate has its own [workspace] section

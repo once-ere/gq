@@ -6,11 +6,15 @@
 \usepackage{amsmath,amssymb,amsfonts,mathrsfs,bm}
 \usepackage{longtable,booktabs,array}
 \usepackage{graphicx}
+\usepackage{caption}
 \usepackage{xcolor}
 \usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
 \usepackage{fancyvrb}
+\usepackage{fvextra}
+\DefineVerbatimEnvironment{GQListing}{Verbatim}{fontsize=\footnotesize,frame=single,numbers=left,numbersep=4pt,xleftmargin=7mm,breaklines=true,breakanywhere=true}
 \setlength{\parskip}{0.5ex}
 \setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{3em}
 \setcounter{tocdepth}{2}
 \renewcommand{\arraystretch}{1.25}
 \title{Handoff T1: how to continue the second check of Lord's Section 4}
@@ -34,7 +38,7 @@
 \item Keep the random seed (\texttt{SeedRandom[19710423]}), the list of checks (S4-18 to S4-32) and the verdict rules.
 \item Run the program with a limit that also ends a kernel that ignores the stop signal:
 \end{enumerate}
-\begin{Verbatim}[fontsize=\small,frame=single]
+\begin{Verbatim}[fontsize=\small,frame=single,breaklines=true,breakanywhere=true]
 timeout -k 10 360 wolframscript -file code/wolfram/check_lord_part2.wls
 \end{Verbatim}
 \begin{enumerate}
