@@ -34,7 +34,15 @@ def build_saddle():
 
 
 def coupled_operator(kernel, grid, xi, field, omega):
-    """Real form of the 2x2-block operator 1 - K chi(omega) with the radial measure."""
+    """Real symmetric-form 2x2-block operator 1 - K chi(omega) with the measure.
+
+    Conjugating the phase block by the imaginary unit turns the blocks
+    [[A, iB], [-iB, C]] into [[A, -B], [-B, C]], with the cross block carrying
+    the SAME sign on both sides, so that the determinant is det(AC - B^2)-like.
+    An earlier form placed the cross blocks antisymmetrically, which flips the
+    sign of the coupling contribution; the correction is recorded in the
+    provenance and the committed conclusions were re-verified after it.
+    """
     n = len(grid)
     energies = [hypot(x, d) for x, d in zip(xi, field)]
     amplitude, phase, cross = [], [], []
@@ -49,7 +57,7 @@ def coupled_operator(kernel, grid, xi, field, omega):
             coupling = kernel[i][j] * w * k * k
             matrix[i][j] = (1.0 if i == j else 0.0) - coupling * amplitude[j]
             matrix[i][n + j] = -coupling * cross[j]
-            matrix[n + i][j] = coupling * cross[j]
+            matrix[n + i][j] = -coupling * cross[j]
             matrix[n + i][n + j] = (1.0 if i == j else 0.0) - coupling * phase[j]
     return matrix, energies
 

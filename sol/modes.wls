@@ -33,9 +33,11 @@ coupled[w_?NumericQ] := Module[{den = 4 energy^2 - w^2, c11, c22, c12, kc},
  c11 = (xi/energy)^2 2 energy/den; c22 = 2 energy/den;
  c12 = (xi/energy) w/den;
  kc = kernel Table[measure[[j]], {i, n}, {j, n}];
+ (* Real symmetric form: conjugating the phase block by the imaginary unit
+  carries the cross block with the SAME sign to both off-diagonal positions. *)
  ArrayFlatten[{{IdentityMatrix[n] - kc Table[c11[[j]], {i, n}, {j, n}],
     -kc Table[c12[[j]], {i, n}, {j, n}]},
-   {kc Table[c12[[j]], {i, n}, {j, n}],
+   {-kc Table[c12[[j]], {i, n}, {j, n}],
     IdentityMatrix[n] - kc Table[c22[[j]], {i, n}, {j, n}]}}]];
 phaseOp[w_?NumericQ] := Module[{den = 4 energy^2 - w^2, c22},
  c22 = 2 energy/den;

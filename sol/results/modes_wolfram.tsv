@@ -1,5 +1,5 @@
 kernel	/Applications/Wolfram.app/Contents
 id	verdict	detail
 SR2-W4	verified	Goldstone null direction at zero frequency (smallest singular value 5.133091223707528*^-12), regular at 0.3 threshold (0.0066072177999890345)
-SR2-W5	verified	The coupled determinant keeps one sign at the 48 sampled sub-threshold frequencies with magnitude at least 7.804504739286574*^-6: no sign-crossing collective zero beyond the Goldstone on the sampled window
+SR2-W5	verified	The coupled determinant keeps one sign at the 48 sampled sub-threshold frequencies with magnitude at least 0.000011974842742752794: no sign-crossing collective zero beyond the Goldstone on the sampled window
 SR2-W6	verified	The decoupled amplitude block alone crosses once below threshold, at 0.03195986656242746 = 0.9683468627393608 of threshold

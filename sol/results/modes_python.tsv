@@ -1,5 +1,5 @@
 id	verdict	detail
 SR2-M1	verified	Static phase-channel operator has a null direction to saddle precision (smallest singular value 3.73e-09 against unit identity scale): the Goldstone zero of the projected phase symmetry
 SR2-M2	verified	At 0.3 of the pair-breaking threshold the decoupled phase operator is regular (smallest singular value 0.00600353): the zero sits at zero frequency
-SR2-M3	verified	The coupled amplitude-phase determinant keeps one sign at the 48 sampled frequencies up to 0.9975 of the pair-breaking threshold 0.03299787286, with its log10 magnitude never below -5.108: no sign-crossing collective zero beyond the Goldstone on the sampled window of this projected zero-momentum linearization
+SR2-M3	verified	The coupled amplitude-phase determinant keeps one sign at the 48 sampled frequencies up to 0.9975 of the pair-breaking threshold 0.03299787286, with its log10 magnitude never below -4.922: no sign-crossing collective zero beyond the Goldstone on the sampled window of this projected zero-momentum linearization
 SR2-M4	verified	The amplitude channel decoupled from the phase has one sub-threshold sign change, at omega=0.03195976373 (ratio 0.96854 of threshold); the coupling removes it
