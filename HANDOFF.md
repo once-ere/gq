@@ -13,6 +13,16 @@ Not done: the rest of item [5] (amplitude-mode kinetic term, gauge-boson masses 
 derivation of the pairing coupling), items [3] and [6] (dark matter and dark energy), [7](v)-(vi), [8]. Steps 1 and 2 of
 Section 2 below are therefore done in their first part; continue with what is listed here as not done.
 
+State of the last two stages (5 December 2026). (a) Dark matter and dark energy: preliminary document
+`docs/S6_dark_matter_dark_energy_preliminary.md` with the Rust program `code/rust/eos`; result: the dilute superfluid is a
+dark matter candidate, and no viable dark energy candidate was found; the author was asked whether to change the potential
+or the group now, with the recommendation to finish the gravity stage first; still to add: Python and Wolfram cross-checks
+and a figure of the equation of state. (b) Gravity: `code/wolfram/check_gravity_flrw.wls` (6 exact checks verified: spin
+connection, Dirac operator $\gamma^0(\partial_t+\tfrac32H_{\rm FL})+\tfrac1a\gamma^j\partial_j$ in the flat FLRW universe with scale factor $a$ and
+Hubble rate $H_{\rm FL}$, spinor curvature coefficient $\tfrac14$); the gravity document itself (covariant derivative with the dark
+gauge fields, field equation, square of the Dirac operator, energy-momentum tensors, Friedmann equations with the
+superfluid as source, a static example, torsion) is not written yet.
+
 ## 2. Next steps, in order
 
 1. Dark-sector document (items [1]-[3]): the dark spinor $\hat\Psi_{\rm ds}$ (a four-component Dirac field that is a doublet of
