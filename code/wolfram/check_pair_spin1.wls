@@ -8,8 +8,8 @@ If[$InstallationDirectory =!= "/Applications/Wolfram.app/Contents",
 (* ===========================================================================
    check_pair_spin1.wls  --  PROJECT gq: the forces between a member (+) and a
    member (-) of the dark spinor in the state of SPIN ONE, after the first
-   symmetry breaking.  Exact (symbolic) algebra, checks W1 to W8 and W10; and
-   one numerical comparison with the Rust program pair_spin1 for moving
+   symmetry breaking.  Exact (symbolic) algebra, checks W1 to W8, W10, W11 and W12;
+   and one numerical comparison with the Rust program pair_spin1 for moving
    particles, check W9.
 
    WHY THIS PROGRAM EXISTS.  Until 5 December 2026 the documents of the project
@@ -98,6 +98,42 @@ If[$InstallationDirectory =!= "/Applications/Wolfram.app/Contents",
          this for tau_3 only.)  It is unchanged by the rotation R of check F1 of check_pair_forces.wls that leads
          to the field of mass m_star:  R^T P1_a R = P1_a.  And between two particles at rest it gives the three
          states of spin one:  Lam(0)^T (Sing.Sig_a) Lam(0) = -sqrt2 conj(Phi1_a).
+     W11 the states of spin one with orbital angular momentum one.  THE SIGN.  The heavy bosons have no direct
+         term (W5): the matrix element of their force between a pair with the relative momentum k and a pair with
+         the relative momentum q is  -D(q+k) E,  where D is the function of the momentum transferred and E the
+         exchange factor in the spin states, which for slow particles does not depend on the momenta.  For a state
+         that is even under k -> -k this is the matrix element of a force  -D E  that acts at the distance r; for
+         a state that is odd under k -> -k (odd orbital angular momentum) it is that of the force  +D E.  So for
+         odd orbital angular momentum the force of the heavy bosons has the opposite sign: its central part
+         attracts, and the tensor operator is multiplied by  -V_ten.  THE VALUES OF THE TENSOR OPERATOR.  A state
+         of spin one is a vector function psi_a(n) of the direction n; orbital angular momentum one means that its
+         components are linear in n.  Total angular momentum zero: psi = n, and Ten.n = -4 n.  Total angular
+         momentum one: psi = e x n with a constant vector e, and Ten.(e x n) = +2 (e x n).  Total angular momentum
+         two: psi_P = S.n with a constant symmetric traceless matrix S; the tensor operator couples it to the
+         function psi_F = n (n.S.n) - (2/5) S.n, which has orbital angular momentum three:
+             Ten.psi_P = -(2/5) psi_P - 6 psi_F ,      Ten.psi_F = -(8/5) psi_F - (36/25) psi_P ,
+         and the average of psi_F.psi_F over the directions is 6/25 of that of psi_P.psi_P, so that between the
+         two normalized functions the tensor operator is the matrix {{-2/5, -6 sqrt6/5}, {-6 sqrt6/5, -8/5}},
+         whose eigenvalues are 2 and -4.  THE RADIAL EQUATION.  x, e x x and S.x solve Laplace's equation (orbital
+         angular momentum one), and so does x (x.S.x) - (2/5) r^2 S.x (orbital angular momentum three);
+         Laplace[(f(r)/r) psi] = ((f'' - L(L+1) f/r^2)/r) psi  with L(L+1) = 2 and 12.
+     W12 the states of spin one with orbital angular momentum two, and the general rule.  THE RULE: the tensor
+         operator is the matrix Ten = 2 - 6 n n; on a vector along n it is -4, on a vector perpendicular to n it is +2.
+         So, whatever the orbital angular momentum, a state whose spin vector points along n everywhere has the
+         value -4 and a state whose spin vector is perpendicular to n everywhere has the value +2; every state is a
+         sum of the two kinds.  Total angular momentum two, orbital angular momentum two (the state 3D2):
+         psi = n x (S.n) with a constant symmetric traceless matrix S; it is perpendicular to n, so Ten.psi = +2 psi.
+         Total angular momentum three (the coupled state 3D3-3G3): psi_D = T.n.n with a constant symmetric traceless
+         tensor T of three indices, and psi_G = n (T.n.n.n) - (3/7) T.n.n with orbital angular momentum four:
+             Ten.psi_D = -(4/7) psi_D - 6 psi_G ,      Ten.psi_G = -(10/7) psi_G - (72/49) psi_D ,
+         the average of psi_G.psi_G over the directions is 12/49 of that of psi_D.psi_D, so that between the two
+         normalized functions the tensor operator is {{-4/7, -6 sqrt12/7}, {-6 sqrt12/7, -10/7}}.  The general
+         matrix for the total angular momentum J,
+             {{-2(J-1)/(2J+1), 6 sqrt(J(J+1))/(2J+1)}, {6 sqrt(J(J+1))/(2J+1), -2(J+2)/(2J+1)}},
+         has the trace -2 and the determinant -8 for every J, hence the eigenvalues 2 and -4, and it gives the
+         matrices of the checks W8 (J = 1), W11 (J = 2) and of this check (J = 3), up to the sign of the function
+         psi_G or psi_F, which is a matter of convention.  THE RADIAL EQUATION: the functions solve Laplace's
+         equation, and Laplace[(f(r)/r) psi] = ((f'' - L(L+1) f/r^2)/r) psi with L(L+1) = 6 and 20.
    RUN: code/scripts/wolfram_run.sh code/wolfram/check_pair_spin1.wls   (from the top folder of the repository)
    OUTPUT: reports/pair/spin1_checks_wolfram.tsv  (columns: id, what, verdict)
    =========================================================================== *)
@@ -291,6 +327,71 @@ Module[{e2 = {{0, 1}, {-1, 0}}, p1, p0, gen, rr, okA, okB, okC, okD, okE},
   okE = And @@ Table[zeroQ[Transpose[lam0] . sing . sig[[a]] . lam0 + Sqrt[2] Conjugate[phi1[[a]]]], {a, 3}];
   record["W10", "pair matrix of spin one, P1_a = (Sing.Sig_a) (x) E: antisymmetric; unchanged by all three generators of dark isospin (no charge of the zeugon, none of the heavy bosons), whereas the pair matrix of spin zero is unchanged by tau_3 only; unchanged by the rotation to the field of mass m_star; between two particles at rest it gives the three states of spin one, Lam(0)^T (Sing.Sig_a) Lam(0) = -sqrt2 conj(Phi1_a)",
    ok[okA && okB && okC && okD && okE]]];
+
+(* ---- W11: the states of spin one with orbital angular momentum one ---- *)
+Module[{nv, xv = {x1, x2, x3}, ev = {e1, e2, e3}, r, ten, sm, psiP, psiF, avg, nP, nF, polyF, zer, f, lap, okA, okB, okC, okD, okE, okF, okG},
+  nv = {Sin[tha] Cos[pha], Sin[tha] Sin[pha], Cos[tha]};
+  ten = Table[2 kd[a, b] - 6 nv[[a]] nv[[b]], {a, 3}, {b, 3}];
+  zer[x_] := Union[Flatten[{Simplify[x]}]] === {0};
+  okA = zer[ten . nv + 4 nv];
+  okB = zer[ten . Cross[ev, nv] - 2 Cross[ev, nv]];
+  sm = {{s11, s12, s13}, {s12, s22, s23}, {s13, s23, -s11 - s22}};
+  psiP = sm . nv; psiF = nv (nv . sm . nv) - (2/5) sm . nv;
+  okC = zer[ten . psiP - (-(2/5) psiP - 6 psiF)] && zer[ten . psiF - (-(8/5) psiF - (36/25) psiP)];
+  avg[x_] := Integrate[x Sin[tha], {tha, 0, Pi}, {pha, 0, 2 Pi}]/(4 Pi);
+  nP = avg[Expand[psiP . psiP]]; nF = avg[Expand[psiF . psiF]];
+  okD = Simplify[nF - (6/25) nP] === 0 && Simplify[avg[Expand[psiP . psiF]]] === 0;
+  (* between the normalized functions: off-diagonal elements -6 sqrt(nF/nP) and -(36/25) sqrt(nP/nF), both -6 sqrt6/5 *)
+  okE = Simplify[-6 Sqrt[6/25] + 6 Sqrt[6]/5] === 0 && Simplify[-(36/25) Sqrt[25/6] + 6 Sqrt[6]/5] === 0 &&
+        Sort[Eigenvalues[{{-2/5, -6 Sqrt[6]/5}, {-6 Sqrt[6]/5, -8/5}}]] === {-4, 2};
+  (* Laplace's equation, and the radial Laplacian *)
+  r = Sqrt[x1^2 + x2^2 + x3^2];
+  polyF = xv (xv . sm . xv) - (2/5) (xv . xv) sm . xv;
+  lap[v_] := Table[Sum[D[v[[a]], {xv[[i]], 2}], {i, 3}], {a, 3}];
+  okF = zer[lap[xv]] && zer[lap[Cross[ev, xv]]] && zer[lap[sm . xv]] && zer[lap[polyF]];
+  okG = Union[Flatten[Simplify[lap[(f[r]/r) xv/r] - ((f''[r] - 2 f[r]/r^2)/r) xv/r, Element[{x1, x2, x3}, Reals]]]] === {0} &&
+        Union[Flatten[Simplify[lap[(f[r]/r) polyF/r^3] - ((f''[r] - 12 f[r]/r^2)/r) polyF/r^3, Element[{x1, x2, x3, s11, s12, s13, s22, s23}, Reals]]]] === {0};
+  record["W11", "spin one with orbital angular momentum one: the tensor operator is -4 for total angular momentum zero (psi = n), +2 for total angular momentum one (psi = e x n), and for total angular momentum two it couples psi_P = S.n to psi_F = n (n.S.n) - (2/5) S.n: Ten.psi_P = -(2/5) psi_P - 6 psi_F, Ten.psi_F = -(8/5) psi_F - (36/25) psi_P, norms in the ratio 6/25, so that between normalized functions it is {{-2/5, -6 sqrt6/5}, {-6 sqrt6/5, -8/5}} with the eigenvalues 2 and -4; the functions solve Laplace's equation with orbital angular momentum one and three, and Laplace[(f/r) psi] = ((f'' - L(L+1) f/r^2)/r) psi with L(L+1) = 2 and 12",
+   ok[okA && okB && okC && okD && okE && okF && okG]]];
+
+(* ---- W12: the states of spin one with orbital angular momentum two, and the general rule ---- *)
+Module[{nv, xv = {x1, x2, x3}, vv = {v1, v2, v3}, r, ten, sm, tsym, t3, psi2, psiD, psiG, tnnn, avg, nD, nG, polyD, polyG, poly2, zer, f, lap, jj, mat,
+   okA, okB, okC, okD, okE, okF, okG},
+  nv = {Sin[tha] Cos[pha], Sin[tha] Sin[pha], Cos[tha]};
+  ten = Table[2 kd[a, b] - 6 nv[[a]] nv[[b]], {a, 3}, {b, 3}];
+  zer[x_] := Union[Flatten[{Simplify[x]}]] === {0};
+  (* the rule: -4 along n, +2 perpendicular to n, for an arbitrary vector v *)
+  okA = zer[ten . (nv (nv . vv)) + 4 nv (nv . vv)] && zer[ten . (vv - nv (nv . vv)) - 2 (vv - nv (nv . vv))];
+  (* 3D2 *)
+  sm = {{s11, s12, s13}, {s12, s22, s23}, {s13, s23, -s11 - s22}};
+  psi2 = Cross[nv, sm . nv];
+  okB = zer[nv . psi2] && zer[ten . psi2 - 2 psi2];
+  (* 3D3-3G3: a symmetric traceless tensor of three indices has seven independent components *)
+  tsym = Table[tt @@ Sort[{a, b, c}], {a, 3}, {b, 3}, {c, 3}];
+  t3 = tsym /. First[Solve[Table[Sum[tsym[[a, a, b]], {a, 3}], {b, 3}] == {0, 0, 0}, {tt[1, 3, 3], tt[2, 3, 3], tt[3, 3, 3]}]];
+  psiD = (t3 . nv) . nv; tnnn = psiD . nv; psiG = nv tnnn - (3/7) psiD;
+  okC = zer[ten . psiD - (-(4/7) psiD - 6 psiG)] && zer[ten . psiG - (-(10/7) psiG - (72/49) psiD)];
+  avg[x_] := Integrate[x Sin[tha], {tha, 0, Pi}, {pha, 0, 2 Pi}]/(4 Pi);
+  nD = avg[Expand[psiD . psiD]]; nG = avg[Expand[psiG . psiG]];
+  okD = Simplify[nG - (12/49) nD] === 0 && Simplify[avg[Expand[psiD . psiG]]] === 0 &&
+        Simplify[-6 Sqrt[12/49] + 6 Sqrt[12]/7] === 0 && Simplify[-(72/49) Sqrt[49/12] + 6 Sqrt[12]/7] === 0;
+  (* the general matrix: trace -2 and determinant -8 for every J; its values for J = 1, 2, 3 *)
+  mat[j_] := {{-2 (j - 1)/(2 j + 1), 6 Sqrt[j (j + 1)]/(2 j + 1)}, {6 Sqrt[j (j + 1)]/(2 j + 1), -2 (j + 2)/(2 j + 1)}};
+  okE = Simplify[Tr[mat[jj]] + 2] === 0 && Simplify[Det[mat[jj]] + 8, jj > 0] === 0 &&
+        Simplify[mat[1] - {{0, Sqrt[8]}, {Sqrt[8], -2}}] === {{0, 0}, {0, 0}} &&
+        Simplify[mat[2] - {{-2/5, 6 Sqrt[6]/5}, {6 Sqrt[6]/5, -8/5}}] === {{0, 0}, {0, 0}} &&
+        Simplify[mat[3] - {{-4/7, 6 Sqrt[12]/7}, {6 Sqrt[12]/7, -10/7}}] === {{0, 0}, {0, 0}};
+  (* Laplace's equation, and the radial Laplacian *)
+  r = Sqrt[x1^2 + x2^2 + x3^2];
+  poly2 = Cross[xv, sm . xv]; polyD = (t3 . xv) . xv; polyG = xv (polyD . xv) - (3/7) (xv . xv) polyD;
+  lap[v_] := Table[Sum[D[v[[a]], {xv[[i]], 2}], {i, 3}], {a, 3}];
+  okF = zer[lap[poly2]] && zer[lap[polyD]] && zer[lap[polyG]];
+  okG = Union[Flatten[Simplify[lap[(f[r]/r) polyD/r^2] - ((f''[r] - 6 f[r]/r^2)/r) polyD/r^2]]] === {0} &&
+        Union[Flatten[Simplify[lap[(f[r]/r) poly2/r^2] - ((f''[r] - 6 f[r]/r^2)/r) poly2/r^2]]] === {0} &&
+        Union[Flatten[Simplify[lap[(f[r]/r) polyG/r^4] - ((f''[r] - 20 f[r]/r^2)/r) polyG/r^4]]] === {0};
+  record["W12", "spin one with orbital angular momentum two, and the rule: Ten = 2 - 6 n n is -4 on a vector along n and +2 on a vector perpendicular to n; the state 3D2, psi = n x (S.n), is perpendicular to n and has Ten = +2; for the total angular momentum three, psi_D = T.n.n and psi_G = n (T.n.n.n) - (3/7) T.n.n obey Ten.psi_D = -(4/7) psi_D - 6 psi_G, Ten.psi_G = -(10/7) psi_G - (72/49) psi_D, norms in the ratio 12/49, so that between normalized functions the matrix is {{-4/7, -6 sqrt12/7}, {-6 sqrt12/7, -10/7}}; the general matrix for the total angular momentum J has the trace -2 and the determinant -8 and gives the matrices for J = 1, 2, 3; the functions solve Laplace's equation, and Laplace[(f/r) psi] = ((f'' - L(L+1) f/r^2)/r) psi with L(L+1) = 6 and 20",
+   ok[okA && okB && okC && okD && okE && okF && okG]];
+  If[! (okA && okB && okC && okD && okE && okF && okG), Print["   parts of W12: ", {okA, okB, okC, okD, okE, okF, okG}]]];
 
 If[! DirectoryQ["reports/pair"], CreateDirectory["reports/pair"]];
 Export["reports/pair/spin1_checks_wolfram.tsv", Prepend[results, {"id", "what", "verdict"}], "TSV"];

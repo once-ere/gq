@@ -12,7 +12,7 @@ If[$InstallationDirectory =!= "/Applications/Wolfram.app/Contents",
      Part 1: exact checks U1 to U9 of the formulas;
      Part 2: the binding energies by a third method (the solver IDA), compared
              with the Rust program pair_bound;
-     Part 3: the four figures.
+     Part 3: the five figures.
 
    SYMBOLS (registry of the MASTER provenance; names inside this program in brackets)
      m_star [m]      mass of the dark spinor after the first breaking
@@ -38,6 +38,16 @@ If[$InstallationDirectory =!= "/Applications/Wolfram.app/Contents",
        V_T(r) = -(2/3) sin^2 theta_star (alpha_Z/r)(1 + 3/(m_Y r) + 3/(m_Y r)^2) exp(-m_Y r):
        u'' = [ v_C + eps ] u + sqrt8 v_T w ,     w'' = [ 6/rho^2 + v_C - 2 v_T + eps ] w + sqrt8 v_T u ,
        v_C = -(2/rho)(1 - gamma exp(-sigma rho)),  v_T = -(4/3) sin^2 theta_star (1/rho)(1 + 3/(sigma rho) + 3/(sigma rho)^2) exp(-sigma rho).
+
+     States with orbital angular momentum (checks W11, W12 of check_pair_spin1.wls).  The force of the heavy bosons
+       exchanges the two particles, so that it has the opposite sign in a state with odd orbital angular momentum; the
+       contact terms do not act there.  With L for the orbital angular momentum:
+       u'' = [ L(L+1)/rho^2 + v_C + t v_T + eps ] u ,   v_C = -(2/rho)(1 -/+ gamma exp(-sigma rho))  (upper sign: L even),
+       where t is the value of the tensor operator in the state, with the opposite sign for odd L: for spin zero t = 0;
+       for spin one  -Ten = +4 in the state 3P0,  -Ten = -2 in 3P1,  +Ten = +2 in 3D2;  and two coupled equations with
+       the matrix  -{{-2/5, 6 sqrt6/5}, {6 sqrt6/5, -8/5}}  for 3P2-3F2  and  +{{-4/7, 6 sqrt12/7}, {6 sqrt12/7, -10/7}}
+       for 3D3-3G3.  Names of the states as in spectroscopy: 2 x (spin) + 1, a letter for the orbital angular momentum
+       (S, P, D, F, G for 0 to 4), the total angular momentum.
 
    CHECKS (exact or with 30 digits)
      U1  the change to the units of the pair gives the equation for one state
@@ -284,8 +294,106 @@ Print["largest difference of a binding energy of the coupled problem from the Ru
 Print["largest difference of a binding energy of one state (all cases above that are not coupled) from the Rust program: ", ToString[worstOne, InputForm]];
 AppendTo[rows, {"spin one with the tensor force: largest difference of a binding energy from the Rust program", worst2}];
 AppendTo[rows, {"one state: largest difference of a binding energy from the Rust program", worstOne}];
-allok = worst <= 1. && AllTrue[results, #[[3]] === "verified" &];
-Print["ALL EXACT CHECKS VERIFIED AND AGREES WITH THE RUST PROGRAM (one state: to 2 x 10^-8; two coupled states: to 10^-6): ", allok];
+(* ---- states with orbital angular momentum ---- *)
+(* One state: centrifugal term cen = L(L+1), central strength gam and value tv of the tensor operator, both with
+   their sign (see the head of the file).  The radius at which the outward and the inward solution are fitted moves
+   with the trial value eps (not farther than 3/sqrt(eps) from the hard core), so that it stays in the small region
+   in which a strongly bound state lives.  The eigenvalue is the first change of sign of the mismatch on a list of
+   trial values that starts far above every binding energy found, so that the state found is the lowest one. *)
+vcen[rho_, gam_, sig_, zeu_] := -(2/rho) (zeu - gam Exp[-sig rho]);
+mismatchL[eps_?NumericQ, cen_, gam_, tv_, sig_, core_, rm_] := Module[{kap = Sqrt[eps], rhoM, r1, eqs, so, si, uo, vo, ui, vi, u, v, r},
+   rhoM = core + Min[rm, 3./kap]; r1 = rhoM + 22./kap;
+   eqs = {u'[r] == v[r], v'[r] == (cen/r^2 + vcen[r, gam, sig, 1] + tv vten[r, sig] + eps) u[r]};
+   so = idaSolve[Join[eqs, {u[core] == 0., v[core] == 1.}], {u, v}, r, core, rhoM];
+   si = idaSolve[Join[eqs, {u[r1] == 1., v[r1] == -(kap - 1./(kap r1))}], {u, v}, r, r1, rhoM];
+   {uo, vo} = {u[rhoM], v[rhoM]} /. so; {ui, vi} = {u[rhoM], v[rhoM]} /. si;
+   (uo vi - vo ui)/Sqrt[(uo^2 + vo^2) (ui^2 + vi^2)]];
+(* two coupled states: centrifugal terms cen = {c0, c1}, matrix tm = {t0, t1, t2} of the tensor operator with its sign *)
+mismatch2g[eps_?NumericQ, cen_, gam_, tm_, sig_, core_, rm_] := Module[{eqs, piece, follow, kap = Sqrt[eps], rhoM, r1, outs, ins, u, p, w, q, r},
+   rhoM = core + Min[rm, 3./kap]; r1 = rhoM + 22./kap;
+   eqs = {u'[r] == p[r], p'[r] == (cen[[1]]/r^2 + vcen[r, gam, sig, 1] + tm[[1]] vten[r, sig] + eps) u[r] + tm[[2]] vten[r, sig] w[r],
+          w'[r] == q[r], q'[r] == (cen[[2]]/r^2 + vcen[r, gam, sig, 1] + tm[[3]] vten[r, sig] + eps) w[r] + tm[[2]] vten[r, sig] u[r]};
+   piece[c_, ra_, rb_] := {u[rb], p[rb], w[rb], q[rb]} /. idaSolve[Join[eqs, {u[ra] == c[[1]], p[ra] == c[[2]], w[ra] == c[[3]], q[ra] == c[[4]]}], {u, p, w, q}, r, ra, rb];
+   follow[cols_, ra_, rb_, n_] := Fold[Function[{cc, j}, Orthogonalize[piece[#, ra (rb/ra)^((j - 1)/n), ra (rb/ra)^(j/n)] & /@ cc]], cols, Range[n]];
+   outs = follow[{{0., 1., 0., 0.}, {0., 0., 0., 1.}}, core, rhoM, 14];
+   ins = follow[{{1., -(kap - 1./(kap r1)), 0., 0.}, {0., 0., 1., -kap}}, r1, rhoM, 4];
+   det4[Transpose[Join[outs, ins]]]];
+firstRoot[fun_, grid_] := Module[{vals = fun /@ grid, pos, e},
+   pos = Flatten[Position[Sign[Most[vals]] Sign[Rest[vals]], -1]];
+   If[pos === {}, Print["STOP: no eigenvalue in the range scanned"]; Exit[1]];
+   e /. FindRoot[fun[e], {e, grid[[pos[[1]]]], grid[[pos[[1]] + 1]]}, Method -> "Brent", AccuracyGoal -> 9, PrecisionGoal -> 10]];
+(* the same by plain bisection, for a function that jumps from one sign to the other within a very small interval *)
+firstRootBisect[fun_, grid_] := Module[{vals = fun /@ grid, pos, a, b, sa, mid},
+   pos = Flatten[Position[Sign[Most[vals]] Sign[Rest[vals]], -1]];
+   If[pos === {}, Print["STOP: no change of sign in the range scanned"]; Exit[1]];
+   a = grid[[pos[[1]]]]; b = grid[[pos[[1]] + 1]]; sa = Sign[vals[[pos[[1]]]]];
+   Do[mid = (a + b)/2; If[Sign[fun[mid]] == sa, a = mid, b = mid], {44}];
+   (a + b)/2];
+gridP = Table[0.62 0.95^j, {j, 0, 22}];            (* from 0.62 down to 0.2 *)
+gridD = Table[0.2 0.95^j, {j, 0, 18}];             (* from 0.2 down to 0.08 *)
+gridHigh = Table[10.^6 0.6^j, {j, 0, 27}];         (* from 10^6 down to 1 *)
+root6 = Sqrt[6.]; root12 = Sqrt[12.];
+(* the lowest state of each kind: {name, function of (sig, core)} *)
+kinds = {
+   {"1P1", Function[{sig, core}, firstRoot[Function[e, mismatchL[e, 2, -gamma0, 0, sig, core, 4.]], Join[{100., 10., 1.5}, gridP]]]},
+   {"3P0", Function[{sig, core}, firstRoot[Function[e, mismatchL[e, 2, -gamma1, 4, sig, core, 4.]], Join[gridHigh, gridP]]]},
+   {"3P1", Function[{sig, core}, firstRoot[Function[e, mismatchL[e, 2, -gamma1, -2, sig, core, 4.]], Join[{100., 10., 1.5}, gridP]]]},
+   {"3P2-3F2", Function[{sig, core}, firstRoot[Function[e, mismatch2g[e, {2, 12}, -gamma1, {0.4, -1.2 root6, 1.6}, sig, core, 4.]], Join[{30., 3.}, gridP]]]},
+   {"1D2", Function[{sig, core}, firstRoot[Function[e, mismatchL[e, 6, gamma0, 0, sig, core, 9.]], Join[{100., 10., 1.5, 0.5}, gridD]]]},
+   {"3D2", Function[{sig, core}, firstRoot[Function[e, mismatchL[e, 6, gamma1, 2, sig, core, 9.]], Join[{100., 10., 1.5, 0.5}, gridD]]]},
+   {"3D3-3G3", Function[{sig, core}, firstRoot[Function[e, mismatch2g[e, {6, 20}, gamma1, {-4/7., 6 root12/7, -10/7.}, sig, core, 9.]], Join[{30., 3., 0.5}, gridD]]]}};
+Print[];
+Print["States with orbital angular momentum, lowest state of each kind, with the same hard cores (the kinds with orbital angular momentum two: for g_I = 1 and 2)"];
+worstL1 = 0.; worstL2 = 0.; worstL3 = 0.;
+(* which: 1 one radial function, 2 two coupled ones, 3 the state 3P0 below its critical radius *)
+compareRel[name_, value_, which_] := Module[{ref = rustB[name], diff},
+   diff = Abs[value - ref]/Max[1., Abs[ref]];
+   Switch[which, 1, worstL1 = Max[worstL1, diff], 2, worstL2 = Max[worstL2, diff], 3, worstL3 = Max[worstL3, diff]];
+   AppendTo[rows, {name, value}]; AppendTo[rows, {name <> ": difference from the Rust program, relative to the larger of the value and 1", diff}];
+   Print[StringPadRight[name, 62], StringPadRight[ToString[NumberForm[value, {16, 9}]], 22], " relative difference from the Rust program: ", ToString[diff, InputForm]]];
+Do[Module[{g = gg, rc = rr, sig, tag, core},
+   sig = sigmaG/g; tag = "g_I = " <> ToString[g] <> ", hard core " <> ToString[rc] <> "/k_max: ";
+   core = rustB[tag <> "radius of the core in units of r_B"];
+   Do[If[k <= 4 || g == 1 || g == 2,
+     compareRel[tag <> "state " <> kinds[[k, 1]] <> ": E_b/E_Ry", kinds[[k, 2]][sig, core], If[k == 4 || k == 7, 2, 1]]], {k, 7}]],
+  {gg, {0.5, 1, 1.5, 2, 3, 4}}, {rr, {1, 1.5, 2, 3}}];
+(* the state 3P0 for hard cores below its critical radius: there its binding energy changes very fast with the
+   radius of the core (by a factor of ten between 1.4/k_max and 1.3/k_max), and the three programs agree less closely *)
+Do[Module[{g = gg, rc = rr, sig, rb},
+   sig = sigmaG/g; rb = rustB["Bohr radius times g_I^2: 32 pi/m_star"]/g^2;
+   compareRel["g_I = " <> ToString[g] <> ", hard core " <> ToString[rc] <> "/k_max: state 3P0: E_b/E_Ry", kinds[[2, 2]][sig, rc/rb], 3]],
+  {gg, {1, 2}}, {rr, {1.4, 1.3, 1.2, 1.1}}];
+Print["largest relative difference from the Rust program: one state ", ToString[worstL1, InputForm], ", two coupled states ", ToString[worstL2, InputForm], ", the state 3P0 below its critical radius ", ToString[worstL3, InputForm]];
+AppendTo[rows, {"state 3P0 below its critical radius: largest relative difference of a binding energy from the Rust program", worstL3}];
+AppendTo[rows, {"states with orbital angular momentum, one radial function: largest relative difference of a binding energy from the Rust program", worstL1}];
+AppendTo[rows, {"states with orbital angular momentum, two coupled radial functions: largest relative difference of a binding energy from the Rust program", worstL2}];
+(* The radius of the hard core below which the forces of short range alone (zeugon switched off) bind a state with
+   one radial function.  At zero energy, beyond the range of the forces, u = A rho^(L+1) + B rho^(-L); the state of
+   zero binding energy has A = 0, that is rho u' + L u = 0.  The solution is followed from the hard core to the radius
+   60/sigma; the radius of the core is lowered from 3/k_max until this quantity changes its sign for the first time.
+   (Divided by its size, the quantity is +1 or -1 except in a very small interval around the radius sought, because
+   the growing part exceeds the decaying one by the factor (radius reached/radius of the core)^(2L+1); hence bisection.) *)
+growing[core_?NumericQ, ell_, gam_, tv_, sig_] := Module[{far = 60./sig, so, u, v, r},
+   so = idaSolve[{u'[r] == v[r], v'[r] == (ell (ell + 1)/r^2 + vcen[r, gam, sig, 0] + tv vten[r, sig]) u[r], u[core] == 0., v[core] == 1.}, {u, v}, r, core, far];
+   ((far v[far] + ell u[far])/Sqrt[u[far]^2 + (far v[far])^2]) /. so];
+Print[];
+Print["The radius of the hard core below which the forces of short range alone bind a state (units of 1/k_max)"];
+worstCrit = 0.;
+Do[Module[{g = gg, sig, rb, grid, val, name, ref},
+   sig = sigmaG/g; rb = rustB["Bohr radius times g_I^2: 32 pi/m_star"]/g^2;
+   grid = Table[3. 0.97^j, {j, 0, 80}]/rb;          (* from 3/k_max down to 0.26/k_max *)
+   Do[
+    val = rb firstRootBisect[Function[c, growing[c, st[[2]], st[[3]], st[[4]], sig]], grid];
+    name = "g_I = " <> ToString[g] <> ": state " <> st[[1]] <> ": radius of the hard core below which the forces of short range alone bind the pair (units of 1/k_max)";
+    ref = rustB[name]; worstCrit = Max[worstCrit, Abs[val/ref - 1.]];
+    AppendTo[rows, {name, val}];
+    Print["g_I = ", g, "   ", st[[1]], "   ", ToString[NumberForm[val, {10, 7}]], "   Rust program ", ToString[NumberForm[ref, {10, 7}]]],
+    {st, {{"3P0", 1, -gamma1, 4}, {"3D2", 2, gamma1, 2}}}]],
+  {gg, {0.5, 1, 1.5, 2, 3, 4}}];
+Print["largest relative difference of such a radius from the Rust program: ", ToString[worstCrit, InputForm]];
+AppendTo[rows, {"critical radii of the hard core (states 3P0 and 3D2): largest relative difference from the Rust program", worstCrit}];
+allok = worst <= 1. && worstL1 <= 2.*10^-8 && worstL2 <= 10.^-6 && worstL3 <= 2.*10^-7 && worstCrit <= 10.^-6 && AllTrue[results, #[[3]] === "verified" &];
+Print["ALL EXACT CHECKS VERIFIED AND AGREES WITH THE RUST PROGRAM (one state: to 2 x 10^-8; two coupled states: to 10^-6; the state 3P0 below its critical radius: to 2 x 10^-7; critical radii: to 10^-6): ", allok];
 Export["reports/pair/bound_wolfram.tsv", Join[{{"quantity", "value"}}, Map[{#[[1]], ToString[#[[2]], InputForm]} &, rows],
    {{"all exact checks verified and agreement with the Rust values (1 = yes)", If[allok, 1, 0]}}], "TSV"];
 
@@ -343,5 +451,33 @@ panel[g_, withLegend_] := Module[{d = Select[cs, Abs[#[[1]] - g] < 10^-9 &], rst
     If[withLegend, Graphics[Table[{bigStyles[[j]], Line[{{1.3, entries[[j, 2]]}, {1.75, entries[[j, 2]]}}], Text[big[entries[[j, 1]]], {1.85, entries[[j, 2]]}, {-1, 0}]}, {j, 3}]], Graphics[{}]]]];
 fig4 = GraphicsRow[{panel[1, True], panel[2, False]}, ImageSize -> 980, Spacings -> 10];
 Export["figures/fig_pair_spin.pdf", fig4]; Export["figures/fig_pair_spin.png", fig4, ImageResolution -> 200];
-Print["written figures/fig_pair_potential, fig_pair_density, fig_pair_binding, fig_pair_spin (.pdf and .png)"];
+(* figure 5: the lowest state of every kind as a function of the radius of the hard core, on a logarithmic scale *)
+os = numeric[Import["reports/pair/bound_orbital_scan_rust.tsv", "TSV"]];       (* g_I, core, 1S0, 3S1-3D1, 1P1, 3P0, 3P1, 3P2-3F2, 1D2, 3D2, 3D3-3G3 *)
+purple = RGBColor[0.8, 0.475, 0.655];
+orbStyles = {Directive[blue, AbsoluteThickness[2.6]], Directive[verm, AbsoluteThickness[2.6], Dashing[{0.03, 0.02}]],
+   Directive[green, AbsoluteThickness[2.6]], Directive[purple, AbsoluteThickness[2.6], Dashing[{0.045, 0.015, 0.008, 0.015}]],
+   Directive[GrayLevel[0.35], AbsoluteThickness[1.8]], Directive[GrayLevel[0.35], AbsoluteThickness[1.8], Dotted]};
+mOverRy[g_] := rustB["m_star"]/(rustB["Rydberg energy divided by g_I^4: m_star/(1024 pi^2)"] g^4);       (* the mass in units of the Rydberg energy *)
+term[a_, b_, c_] := Row[{Superscript["", a], Subscript[b, c]}];
+orbPanel[g_, withLegend_] := Module[{d = Select[os, Abs[#[[1]] - g] < 10^-9 &], limit, entries},
+   limit = 0.1 mOverRy[g];
+   (* the names of the states: number 2 x spin + 1, letter of the orbital angular momentum, total angular momentum *)
+   entries = {{term[1, "S", 0], 1}, {Row[{term[3, "S", 1], "\[Dash]", term[3, "D", 1]}], 2}, {term[3, "P", 0], 3},
+      {Row[{term[3, "P", 2], "\[Dash]", term[3, "F", 2]}], 4}, {Row[{term[1, "P", 1], " and ", term[3, "P", 1]}], 5},
+      {Row[{term[1, "D", 2], ", ", term[3, "D", 2], ", ", term[3, "D", 3], "\[Dash]", term[3, "G", 3]}], 6}};
+   Show[
+    ListLogPlot[{d[[All, {2, 3}]], d[[All, {2, 4}]], d[[All, {2, 6}]], d[[All, {2, 8}]], d[[All, {2, 5}]], d[[All, {2, 9}]]},
+     Joined -> True, PlotStyle -> orbStyles, PlotRange -> {{0.5, 4.05}, {0.05, 2. 10^6}},
+     FrameLabel -> {big[Row[{"radius of the core  (units 1/", Subscript[it["k"], "max"], ")"}]], big[Row[{"binding energy  ", eBs, " / ", eRys}]]},
+     PlotLabel -> big[Row[{gI, " = ", g}]],
+     Frame -> True, FrameStyle -> Directive[Black, AbsoluteThickness[1.1]], LabelStyle -> Directive[Black, 18, FontFamily -> "Helvetica"], ImageSize -> 480,
+     ImagePadding -> {{92, 14}, {76, 40}}, AspectRatio -> 0.95],
+    Graphics[{GrayLevel[0.4], AbsoluteThickness[1.4], Dashing[{0.012, 0.012}], Line[{{0.5, Log[limit]}, {4.05, Log[limit]}}],
+      Text[big[Row[{eBs, " = ", Subscript[it["m"], "\[FivePointedStar]"], " / 10"}]], {3.95, Log[limit]}, {1, 1.4}]}],
+    (* the legend is drawn by hand inside the second panel, where the space above the dashed line is free *)
+    If[withLegend, Graphics[Table[{orbStyles[[e[[2]]]], Line[{{1.9, Log[10.^(6.1 - 0.55 e[[2]])]}, {2.35, Log[10.^(6.1 - 0.55 e[[2]])]}}],
+        Text[big[e[[1]]], {2.45, Log[10.^(6.1 - 0.55 e[[2]])]}, {-1, 0}]}, {e, entries}]], Graphics[{}]]]];
+fig5 = GraphicsRow[{orbPanel[1, False], orbPanel[2, True]}, ImageSize -> 980, Spacings -> 10];
+Export["figures/fig_pair_orbital.pdf", fig5]; Export["figures/fig_pair_orbital.png", fig5, ImageResolution -> 200];
+Print["written figures/fig_pair_potential, fig_pair_density, fig_pair_binding, fig_pair_spin, fig_pair_orbital (.pdf and .png)"];
 If[! allok, Exit[1]];

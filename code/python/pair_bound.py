@@ -40,6 +40,26 @@ polynomials on each interval that are fixed by the values and the slopes of y at
 finite elements).  The eigenvalue problem  A c = E B c,  A = Int (y'.y' + y.P y) dx,  B = Int rho^2 y.y dx,
 has matrices with a narrow band.  The same method with the tensor force switched off treats one state.
 
+STATES WITH ORBITAL ANGULAR MOMENTUM (method B; checks W11 and W12 of check_pair_spin1.wls).  The force of the heavy
+bosons exchanges the two particles, so that it has the opposite sign in a state with odd orbital angular momentum;
+the contact terms do not act there.  With L for the orbital angular momentum the radial equation has the centrifugal
+term L(L+1)/rho^2, the central force v_C = -(2/rho)(1 -/+ gamma exp(-sigma rho)) (upper sign: L even, lower sign:
+L odd; gamma of spin zero or of spin one), and for spin one the tensor force +/- v_T Ten, where the tensor operator
+Ten has the value -4 in the state 3P0, +2 in 3P1 and in 3D2, and between the two parts (orbital angular momentum
+J-1 and J+1) of a coupled state with the total angular momentum J the matrix
+    {{-2(J-1)/(2J+1), 6 sqrt(J(J+1))/(2J+1)}, {6 sqrt(J(J+1))/(2J+1), -2(J+2)/(2J+1)}} .
+NAMES OF THE STATES, in the usual way of spectroscopy: first the number 2 x (spin) + 1, then a letter for the orbital
+angular momentum (S, P, D, F, G for 0, 1, 2, 3, 4), then the total angular momentum J; two names joined by a dash
+are two radial functions coupled by the tensor force: 1S0 (the pair of the project), 3S1-3D1, 1P1, 3P0, 3P1,
+3P2-3F2, 1D2, 3D2, 3D3-3G3.  In method B the general problem is
+    P = rho^2 {{v_C + t0 v_T + c0/rho^2, t1 v_T}, {t1 v_T, v_C + t2 v_T + c1/rho^2}} + 1/4
+with the centrifugal terms (c0, c1) and the matrix (t0, t1, t2) of the tensor operator (with its sign); for one
+radial function only the first row and column are kept.
+THE RADIUS OF THE HARD CORE BELOW WHICH THE FORCES OF SHORT RANGE ALONE BIND A STATE (zeugon switched off): the
+matrix A of method B, built out to a very large radius, has a negative eigenvalue if and only if a trial function
+with negative energy exists; the radius of the core at which this begins is found by bisection.  (A trial function
+with negative energy proves a bound state, so the radius found here cannot exceed the true one.)
+
 IN BOTH METHODS the eigenvalues are found by bisection: the number of eigenvalues below a trial value E is
 the number of negative pivots in the elimination of H - E O (Sylvester's law of inertia).  The lowest
 eigenvalue of a variational calculation lies above the true energy, so the binding energy found here is a
@@ -56,6 +76,19 @@ CHECKS
   V6  spin zero and spin one with the same hard core (1, 1.5, 2 and 3 times 1/k_max), spin one with and
       without the tensor force (method B): every value agrees with the Rust program to 2e-7, none exceeds it
       by more than 2e-9, and none falls when the grid is made finer
+  V7  method B with a centrifugal term on the hydrogen problem: eps = 1/4, 1/9, 1/16 for the orbital angular
+      momentum one, two, three (to 1e-8)
+  V8  the seven kinds of state with orbital angular momentum, with the same four hard cores: every value agrees
+      with the Rust program to 2e-7 of the larger of the value and 1, and none exceeds it by more than 2e-9
+      of that
+  V9  the state 3P0 for hard cores below its critical radius: agreement with the Rust program to 2e-7 of the
+      value; and the radius at which the states 3P0 and 3S1-3D1 are bound equally lies within one part in a
+      million of the radius of the Rust program (at 0.999999 times that radius 3P0 is bound more strongly than
+      3S1-3D1, at 1.000001 times less strongly; the binding energy of 3P0 changes so fast with the radius there
+      that the two energies themselves need not agree closely at one given radius)
+  V10 the radius of the hard core below which the forces of short range alone bind a state, for the five
+      kinds of state with an attraction of short range and g_I = 1 and 2: agreement with the Rust program to
+      1e-6 of the value
 
 The scale beta of the basis A is 5 for the ground states and 2.5 for the next state: a basis function then
 falls off faster than the wave function, which costs more functions at large distances but resolves the
@@ -66,7 +99,7 @@ far more functions than can be handled here, because the tensor force acts at di
 smaller than the size of the pair (with 64 functions the binding energy was still 0.005 too low for
 g_I = 0.5); this is the reason for method B, whose grid is uniform in the logarithm of the radius.
 
-USE:    python3 code/python/pair_bound.py      (standard library only; about one minute)
+USE:    python3 code/python/pair_bound.py      (standard library only; about two minutes)
 OUTPUT: reports/pair/bound_python.tsv  (quantity, value)
 """
 import math
@@ -236,14 +269,23 @@ GL6_X, GL6_W = gauss_legendre(6)
 BAND = 7        # each grid point has four unknowns (two functions, value and slope), coupled to those of its neighbours
 
 
-def banded_matrices(gamma: float, ten: float, sigma: float, core: float, rho_max: float, dx: float):
-    """The band matrices A and B of method B; a[i][k] is the element (i, i+k)."""
+SD_CEN = (0.0, 6.0)             # the coupled state 3S1-3D1: centrifugal terms of its two parts
+SD_TM = (0.0, ROOT8, -2.0)      # and the matrix of the tensor operator between them
+
+
+def banded_matrices(gamma: float, ten: float, sigma: float, core: float, rho_max: float, dx: float,
+                    cen: tuple[float, float] = SD_CEN, tm: tuple[float, float, float] = SD_TM,
+                    zeugon: float = 1.0, n_fn: int = 2):
+    """The band matrices A and B of method B; a[i][k] is the element (i, i+k).
+    cen: the centrifugal terms L(L+1) of the radial functions; tm = (t0, t1, t2): the matrix {{t0, t1}, {t1, t2}}
+    that multiplies v_T; zeugon: 1 with the attraction of the zeugon, 0 without; n_fn: number of radial functions."""
     n_el = int(round(math.log(rho_max / core) / dx))
     dx = math.log(rho_max / core) / n_el
+    fns = tuple(range(n_fn))
     # unknown number of (grid point, function, kind); kind 0: value, 1: slope; the values at the two ends are zero
     index: dict[tuple[int, int, int], int] = {}
     for node in range(n_el + 1):
-        for fn in (0, 1):
+        for fn in fns:
             for kind in (0, 1):
                 if kind == 0 and node in (0, n_el):
                     continue
@@ -257,15 +299,16 @@ def banded_matrices(gamma: float, ten: float, sigma: float, core: float, rho_max
             weight = 0.5 * wg * dx
             rho = core * math.exp((el + xi) * dx)
             e = math.exp(-sigma * rho)
-            v_c = -(2.0 / rho) * (1.0 - gamma * e)
+            v_c = -(2.0 / rho) * (zeugon - gamma * e)
             sr = sigma * rho
             v_t = -ten * (1.0 / rho) * (1.0 + 3.0 / sr + 3.0 / (sr * sr)) * e
             r2 = rho * rho
-            pot = ((r2 * v_c + 0.25, r2 * ROOT8 * v_t), (r2 * ROOT8 * v_t, r2 * (v_c - 2.0 * v_t) + 6.25))
+            pot = ((r2 * (v_c + tm[0] * v_t) + (cen[0] + 0.25), r2 * tm[1] * v_t),
+                   (r2 * tm[1] * v_t, r2 * (v_c + tm[2] * v_t) + (cen[1] + 0.25)))
             # the four cubic functions of one interval and their derivatives: value and slope at the left end, at the right end
             hv = (1 - 3 * xi ** 2 + 2 * xi ** 3, dx * (xi - 2 * xi ** 2 + xi ** 3), 3 * xi ** 2 - 2 * xi ** 3, dx * (-xi ** 2 + xi ** 3))
             hd = ((-6 * xi + 6 * xi ** 2) / dx, 1 - 4 * xi + 3 * xi ** 2, (6 * xi - 6 * xi ** 2) / dx, -2 * xi + 3 * xi ** 2)
-            local = [(index.get((el + s // 2, fn, s % 2), -1), s, fn) for fn in (0, 1) for s in range(4)]
+            local = [(index.get((el + s // 2, fn, s % 2), -1), s, fn) for fn in fns for s in range(4)]
             for i, si, fi in local:
                 if i < 0:
                     continue
@@ -303,7 +346,14 @@ def count_below_banded(a, b, energy: float) -> int:
 
 def eigenvalue_banded(a, b, level: int) -> float:
     lo, hi = -8.0, 0.0
-    for _ in range(46):
+    steps = 46
+    # a strongly bound state can lie below -8: widen the interval until at most `level` eigenvalues lie below lo
+    while count_below_banded(a, b, lo) > level:
+        lo *= 4.0
+        steps += 2
+        if lo < -1e12:
+            raise ArithmeticError("no lower limit of the eigenvalue found")
+    for _ in range(steps):
         mid = 0.5 * (lo + hi)
         if count_below_banded(a, b, mid) > level:
             hi = mid
@@ -313,10 +363,59 @@ def eigenvalue_banded(a, b, level: int) -> float:
 
 
 def binding_b(gamma: float, ten: float, sigma: float, core: float, level: int, dx: float) -> float:
-    """Binding energy number `level` by method B."""
+    """Binding energy number `level` of the coupled state 3S1-3D1 by method B (with ten = 0: of one state
+    without orbital angular momentum)."""
     rho_max = 45.0 if level == 0 else 90.0
     a, b = banded_matrices(gamma, ten, sigma, core, rho_max, dx)
     return -eigenvalue_banded(a, b, level)
+
+
+# the seven kinds of state with orbital angular momentum: name -> (number of radial functions, centrifugal terms,
+# matrix of the tensor operator with its sign, which gamma (0: spin zero, 1: spin one), sign of gamma, outer radius)
+ROOT6 = math.sqrt(6.0)
+ROOT12 = math.sqrt(12.0)
+KINDS = {
+    "1P1": (1, (2.0, 0.0), (0.0, 0.0, 0.0), 0, -1.0, 90.0),
+    "3P0": (1, (2.0, 0.0), (4.0, 0.0, 0.0), 1, -1.0, 90.0),
+    "3P1": (1, (2.0, 0.0), (-2.0, 0.0, 0.0), 1, -1.0, 90.0),
+    "3P2-3F2": (2, (2.0, 12.0), (0.4, -1.2 * ROOT6, 1.6), 1, -1.0, 90.0),
+    "1D2": (1, (6.0, 0.0), (0.0, 0.0, 0.0), 0, 1.0, 160.0),
+    "3D2": (1, (6.0, 0.0), (2.0, 0.0, 0.0), 1, 1.0, 160.0),
+    "3D3-3G3": (2, (6.0, 20.0), (-4.0 / 7.0, 6.0 * ROOT12 / 7.0, -10.0 / 7.0), 1, 1.0, 160.0),
+}
+
+
+def binding_kind(name: str, gammas: tuple[float, float], ten: float, sigma: float, core: float, dx: float) -> float:
+    """Binding energy of the lowest state of the kind `name` (gammas: gamma of spin zero and of spin one)."""
+    n_fn, cen, tm, which, sign, rho_max = KINDS[name]
+    a, b = banded_matrices(sign * gammas[which], ten, sigma, core, rho_max, dx, cen=cen, tm=tm, n_fn=n_fn)
+    return -eigenvalue_banded(a, b, 0)
+
+
+def critical_core(name: str, gammas: tuple[float, float], ten: float, sigma: float, dx: float, far: float,
+                  lo: float, hi: float) -> float:
+    """The radius of the hard core (units of r_B) below which the forces of short range alone bind a state of the
+    kind `name` (or 3S1-3D1): bisection between lo (bound) and hi (not bound) on the question whether the matrix A,
+    built out to the radius far/sigma without the zeugon, has a negative eigenvalue."""
+    if name == "3S1-3D1":
+        n_fn, cen, tm, gam = 2, SD_CEN, SD_TM, gammas[1]
+    else:
+        n_fn, cen, tm, which, sign, _ = KINDS[name]
+        gam = sign * gammas[which]
+
+    def bound(core: float) -> bool:
+        a, b = banded_matrices(gam, ten, sigma, core, far / sigma, dx, cen=cen, tm=tm, zeugon=0.0, n_fn=n_fn)
+        return count_below_banded(a, b, 0.0) > 0
+
+    if not bound(lo) or bound(hi):
+        return float("nan")
+    while hi / lo - 1.0 > 2e-8:
+        mid = math.sqrt(lo * hi)
+        if bound(mid):
+            lo = mid
+        else:
+            hi = mid
+    return math.sqrt(lo * hi)
 
 
 def read_table(path: Path) -> dict[str, float]:
@@ -514,6 +613,111 @@ def main() -> int:
     print(f"V6  {'verified' if v6 else 'FAILS'}  spin zero and spin one with the same hard core: largest difference from the Rust program {w6_diff:.2e}; largest excess over it {max(w6_above, 0.0):.2e}; no value falls on the finer grid (largest fall {max(w6_fall, 0.0):.1e})")
     all_ok = all_ok and v6
     rows.append(("check V6: spin zero and spin one with the same hard core, largest difference of a binding energy from the Rust program", f"{w6_diff:.3e}"))
+
+    # ---- V7: method B with a centrifugal term, hydrogen ----
+    print()
+    v7 = 0.0
+    vals7 = []
+    for cen_l, exact, far in ((2.0, 0.25, 90.0), (6.0, 1.0 / 9.0, 160.0), (12.0, 1.0 / 16.0, 250.0)):
+        a, b = banded_matrices(0.0, 0.0, 1.0, 1.0e-3, far, fine, cen=(cen_l, 0.0), tm=(0.0, 0.0, 0.0), n_fn=1)
+        e_h = -eigenvalue_banded(a, b, 0)
+        vals7.append(e_h)
+        v7 = max(v7, abs(e_h - exact))
+    print(f"V7  {'verified' if v7 < 1e-8 else 'FAILS'}  method B with a centrifugal term, hydrogen: eps = {vals7[0]:.12f}, {vals7[1]:.12f}, {vals7[2]:.12f} (exact 1/4, 1/9, 1/16); largest error {v7:.2e}")
+    all_ok = all_ok and v7 < 1e-8
+    rows.append(("check V7: method B with a centrifugal term, hydrogen, largest error", f"{v7:.3e}"))
+
+    # ---- V8: the seven kinds of state with orbital angular momentum, same hard cores ----
+    print()
+    print("States with orbital angular momentum, lowest state of each kind, with the same hard cores (method B); E_b/E_Ry")
+    print(f"{'g_I':<5} {'core':<5} " + " ".join(f"{k:>16}" for k in KINDS))
+    gammas = (gamma, gamma1)
+    w8_diff, w8_above = 0.0, 0.0
+    for g in (0.5, 1.0, 1.5, 2.0, 3.0, 4.0):
+        sigma = sigma_g / g
+        rb = rb_g2 / (g * g)
+        for rc in (1.0, 1.5, 2.0, 3.0):
+            core = rc / rb
+            line = f"{g:<5g} {rc:<5g}"
+            for kname in KINDS:
+                val = binding_kind(kname, gammas, ten, sigma, core, fine)
+                line += f" {val:16.9f}"
+                key = f"g_I = {g:g}, hard core {rc:g}/k_max: state {kname}: E_b/E_Ry"
+                rows.append((key, f"{val:.12e}"))
+                if key in rust:
+                    scale = max(1.0, rust[key])
+                    w8_diff = max(w8_diff, abs(val - rust[key]) / scale)
+                    w8_above = max(w8_above, (val - rust[key]) / scale)
+                else:
+                    all_ok = False
+            print(line)
+    v8 = w8_diff < 2e-7 and w8_above < 2e-9
+    print(f"V8  {'verified' if v8 else 'FAILS'}  states with orbital angular momentum: largest difference from the Rust program {w8_diff:.2e}; largest excess over it {max(w8_above, 0.0):.2e} (both relative to the larger of the value and 1)")
+    all_ok = all_ok and v8
+    rows.append(("check V8: states with orbital angular momentum, largest relative difference of a binding energy from the Rust program", f"{w8_diff:.3e}"))
+
+    # ---- V9: the state 3P0 below its critical radius; the radius at which 3P0 and 3S1-3D1 are bound equally ----
+    print()
+    w9_diff = 0.0
+    for g in (1.0, 2.0):
+        sigma = sigma_g / g
+        rb = rb_g2 / (g * g)
+        for rc in (1.4, 1.3, 1.2, 1.1):
+            val = binding_kind("3P0", gammas, ten, sigma, rc / rb, fine)
+            key = f"g_I = {g:g}, hard core {rc:g}/k_max: state 3P0: E_b/E_Ry"
+            print(f"g_I = {g:<4g} core {rc:g}/k_max: state 3P0: E_b/E_Ry = {val:.6f}")
+            rows.append((key, f"{val:.12e}"))
+            if key in rust:
+                w9_diff = max(w9_diff, abs(val / rust[key] - 1.0))
+            else:
+                all_ok = False
+    w9_cross = True
+    for g in (0.5, 1.0, 1.5, 2.0, 3.0, 4.0):
+        sigma = sigma_g / g
+        rb = rb_g2 / (g * g)
+        key = f"g_I = {g:g}: radius of the hard core at which the states 3P0 and 3S1-3D1 are bound equally (units of 1/k_max)"
+        if key in rust:
+            diffs = []
+            for factor in (0.999999, 1.000001):
+                core = factor * rust[key] / rb
+                e_p = binding_kind("3P0", gammas, ten, sigma, core, fine)
+                e_s = binding_b(gamma1, ten, sigma, core, 0, fine)
+                diffs.append(e_p - e_s)
+                rows.append((f"g_I = {g:g}: at {factor:.6f} times the radius of the Rust program at which 3P0 and 3S1-3D1 are bound equally: E_b/E_Ry of 3P0 minus that of 3S1-3D1", f"{e_p - e_s:.6e}"))
+            print(f"g_I = {g:<4g} radius of equal binding of the Rust program {rust[key]:.6f}/k_max: E_b/E_Ry of 3P0 minus that of 3S1-3D1 is {diffs[0]:+.3e} at 0.999999 times that radius and {diffs[1]:+.3e} at 1.000001 times")
+            w9_cross = w9_cross and diffs[0] > 0.0 and diffs[1] < 0.0
+        else:
+            all_ok = False
+    v9 = w9_diff < 2e-7 and w9_cross
+    print(f"V9  {'verified' if v9 else 'FAILS'}  3P0 below its critical radius: largest relative difference from the Rust program {w9_diff:.2e}; the radius of equal binding lies within one part in a million of that of the Rust program: {'yes' if w9_cross else 'NO'}")
+    all_ok = all_ok and v9
+    rows.append(("check V9: state 3P0 below its critical radius, largest relative difference from the Rust program", f"{w9_diff:.3e}"))
+    rows.append(("check V9: the radius of equal binding of 3P0 and 3S1-3D1 lies within one part in a million of that of the Rust program (1 = yes)", f"{1 if w9_cross else 0}"))
+
+    # ---- V10: the radius of the hard core below which the forces of short range alone bind a state ----
+    print()
+    print("The radius of the hard core below which the forces of short range alone bind a state (units of 1/k_max), method B")
+    w10 = 0.0
+    far = 4.0e7
+    for g in (1.0, 2.0):
+        sigma = sigma_g / g
+        rb = rb_g2 / (g * g)
+        for kname in ("3P0", "3S1-3D1", "3P2-3F2", "3D2", "3D3-3G3"):
+            if kname == "3S1-3D1":
+                key = f"g_I = {g:g}: spin one: radius of the hard core below which the forces of short range alone bind the pair (units of 1/k_max)"
+            else:
+                key = f"g_I = {g:g}: state {kname}: radius of the hard core below which the forces of short range alone bind the pair (units of 1/k_max)"
+            val = critical_core(kname, gammas, ten, sigma, 0.06, far, 0.1 / rb, 3.0 / rb) * rb
+            rows.append((key, f"{val:.12e}"))
+            if key in rust:
+                w10 = max(w10, abs(val / rust[key] - 1.0))
+                print(f"g_I = {g:<4g} {kname:<8} {val:.7f}   Rust program {rust[key]:.7f}")
+            else:
+                all_ok = False
+    v10 = w10 < 1e-6
+    print(f"V10 {'verified' if v10 else 'FAILS'}  critical radii of the hard core: largest relative difference from the Rust program {w10:.2e}")
+    all_ok = all_ok and v10
+    rows.append(("check V10: critical radii of the hard core, largest relative difference from the Rust program", f"{w10:.3e}"))
 
     out = root / "reports" / "pair"
     out.mkdir(parents=True, exist_ok=True)

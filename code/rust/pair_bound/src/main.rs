@@ -63,6 +63,33 @@
 //! is the number of negative eigenvalues of all the R[n] together (for one state: the number of nodes).
 //! No Runge-Kutta method is used.
 //!
+//! STATES WITH ORBITAL ANGULAR MOMENTUM (checks W11 and W12 of check_pair_spin1.wls).  The heavy bosons turn a
+//! member (+) into a member (-): their force exchanges the two particles.  Between two states of the relative
+//! motion that are even under the exchange of the two places it is the force written above; between two states
+//! that are odd (odd orbital angular momentum) it has the opposite sign.  The contact terms do not act on slow
+//! particles in a state with orbital angular momentum (the wave function vanishes where the particles touch).
+//! With L for the orbital angular momentum, the radial equation has the centrifugal term L(L+1)/rho^2 and
+//!     spin zero, L even:  v_C = -(2/rho)(1 - gamma_0 exp(-sigma rho)) ;
+//!     spin zero, L odd:   v_C = -(2/rho)(1 + gamma_0 exp(-sigma rho)) ;
+//!     spin one,  L even:  v_C = -(2/rho)(1 - gamma_1 exp(-sigma rho))  and the tensor force  +v_T Ten ;
+//!     spin one,  L odd:   v_C = -(2/rho)(1 + gamma_1 exp(-sigma rho))  and the tensor force  -v_T Ten .
+//! On the three states of spin one the tensor operator is the matrix Ten = 2 - 6 n n (n: the direction from one
+//! particle to the other): it has the value -4 where the spin vector points along n, and +2 where it is
+//! perpendicular to n.  NAMES OF THE STATES, in the usual way of spectroscopy: first the number 2 x (spin) + 1,
+//! then a letter for the orbital angular momentum (S, P, D, F, G for 0, 1, 2, 3, 4), then the total angular
+//! momentum J; two names joined by a dash are two radial functions coupled by the tensor force:
+//!     1S0 (the pair of the project), 3S1-3D1, 1P1, 3P0, 3P1, 3P2-3F2, 1D2, 3D2, 3D3-3G3
+//! are all the states in which a part has the orbital angular momentum zero, one or two.  Values of Ten:
+//! 3P0: -4;  3P1: +2;  3D2: +2;  between the two parts (orbital angular momentum J-1 and J+1) of a coupled state:
+//!     {{-2(J-1)/(2J+1), 6 sqrt(J(J+1))/(2J+1)}, {6 sqrt(J(J+1))/(2J+1), -2(J+2)/(2J+1)}} ,
+//! which is {{0, sqrt8}, {sqrt8, -2}} for J = 1, {{-2/5, 6 sqrt6/5}, {6 sqrt6/5, -8/5}} for J = 2 and
+//! {{-4/7, 6 sqrt12/7}, {6 sqrt12/7, -10/7}} for J = 3.  The attraction of the tensor force is therefore
+//! 4 |v_T| in the state 3P0 and in one mixture of 3P2-3F2 (odd L), and 2 |v_T| in one mixture of 3S1-3D1, in 3D2
+//! and in one mixture of 3D3-3G3 (even L).  Because |v_T| grows like 1/rho^3, each of these states is bound by
+//! the forces of short range alone when the hard core is small enough; the program finds that radius for each.
+//! METHOD, ONE STATE WITH ORBITAL ANGULAR MOMENTUM: the same recurrence in the form of Johnson for one function,
+//! R[n] = U[n] - 1/R[n-1]; the number of states bound more strongly than eps is the number of negative R[n].
+//!
 //! CHECKS printed by the program:
 //!   K1  gamma = 0 (hydrogen): eps = 1 and 1/4
 //!   K2  a weak heavy-boson term (gamma = 0.01): eps = 1 - 8 gamma/(2 + sigma)^2 to first order
@@ -75,6 +102,19 @@
 //!   K6  for every gauge coupling and every radius of the hard core the pair of spin one is bound more
 //!       strongly than the pair of spin zero, already without the tensor force; and the tensor force
 //!       increases its binding energy further (as the variational principle demands)
+//!   K7  the program for one state with orbital angular momentum: hydrogen, eps = 1/4, 1/9, 1/16 for the lowest
+//!       state with the orbital angular momentum one, two, three; and without orbital angular momentum it gives
+//!       the same eigenvalues as the first program for one state with a hard core (to 2e-9)
+//!   K8  a pure force -beta/rho^3 with the centrifugal term L(L+1)/rho^2 and no other force: the radius of the
+//!       hard core at which a state of zero binding energy appears is 4 beta/j^2, where j is the first zero of
+//!       the Bessel function of the order 2L+1 (L = 1 and 2)
+//!   K9  the program for two coupled states with centrifugal terms: hydrogen gives 1/4, 1/9, 1/16, 1/16 for the
+//!       parts with the orbital angular momentum one and three; and with the tensor force switched off the
+//!       coupled state 3P2-3F2 gives the eigenvalue of the program for one state
+//!   K10 accuracy of the eigenvalues of the states with orbital angular momentum in the table (difference of
+//!       two extrapolations and change by a larger outer radius, relative to the eigenvalue): below 2e-8
+//!   K11 the radii of the hard core below which the forces of short range alone bind a state do not change by
+//!       more than 1e-7 of their value when the outer radius of the search is made ten times smaller
 //!
 //! RUN (from the folder code/rust/pair_bound):  cargo run --release
 //! OUTPUT: reports/pair/bound_rust.tsv (quantity, value), reports/pair/bound_table_rust.tsv (one row for each
@@ -82,7 +122,11 @@
 //! reports/pair/bound_wave_rust.tsv (potential and radial function for the figure),
 //! reports/pair/bound_spin_rust.tsv (spin zero and spin one for each gauge coupling and each radius of the core),
 //! reports/pair/bound_spin1_central_rust.tsv (spin one with the central force only, one row for each gauge coupling),
-//! reports/pair/bound_core_scan_rust.tsv (the binding energies as functions of the radius of the hard core, for a figure).
+//! reports/pair/bound_core_scan_rust.tsv (the binding energies as functions of the radius of the hard core, for a figure),
+//! reports/pair/bound_orbital_rust.tsv (the seven kinds of state with orbital angular momentum, for each gauge
+//! coupling and each radius of the core), reports/pair/bound_orbital_scan_rust.tsv (all nine kinds of state as
+//! functions of the radius of the hard core, for a figure), reports/pair/bound_critical_rust.tsv (the radius of
+//! the hard core below which the forces of short range alone bind each kind of state).
 //! The program uses the Rust standard library only.
 
 use std::fs;
@@ -322,10 +366,24 @@ impl State {
     }
 }
 
+/// The central force and the function v_T of the tensor force, in units of the Rydberg energy:
+/// v_C = -(2/rho)(zeugon - gamma exp(-sigma rho)),  v_T = -ten (1/rho)(1 + 3/(sigma rho) + 3/(sigma rho)^2) exp(-sigma rho).
+/// `zeugon` is a switch for the attraction of the zeugon (1: on; 0: off, to ask whether the forces of short
+/// range alone bind the pair).  For odd orbital angular momentum the force of the heavy bosons has the opposite
+/// sign: then gamma is given with a minus sign, and so is the value of the tensor operator.
+fn v_central(gamma: f64, zeugon: f64, sigma: f64, rho: f64) -> f64 {
+    -(2.0 / rho) * (zeugon - gamma * (-sigma * rho).exp())
+}
+fn v_tensor(ten: f64, sigma: f64, rho: f64) -> f64 {
+    let x = sigma * rho;
+    -ten * (1.0 / rho) * (1.0 + 3.0 / x + 3.0 / (x * x)) * (-x).exp()
+}
+
 /// The problem of two coupled states (spin one with the tensor force): central strength gamma, strength
-/// `ten` of the tensor force (v_T = -ten (1/rho)(1 + 3/(sigma rho) + 3/(sigma rho)^2) exp(-sigma rho)),
-/// inverse range sigma, radius of the hard core (it must be positive), and a switch for the attraction of
-/// the zeugon (1: on; 0: off, to ask whether the forces of short range alone bind the pair).
+/// `ten` of the tensor force, inverse range sigma, radius of the hard core (it must be positive), the switch
+/// for the zeugon, the centrifugal terms cen[0], cen[1] (L(L+1) of the two radial functions), and the matrix
+/// {{tm[0], tm[1]}, {tm[1], tm[2]}} that multiplies v_T: the matrix of the tensor operator between the two
+/// parts, with the opposite sign for odd orbital angular momentum (see the head of the file).
 #[derive(Clone, Copy)]
 struct Coupled {
     gamma: f64,
@@ -333,15 +391,12 @@ struct Coupled {
     sigma: f64,
     core: f64,
     zeugon: f64,
+    cen: [f64; 2],
+    tm: [f64; 3],
 }
-impl Coupled {
-    fn v_c(&self, rho: f64) -> f64 {
-        -(2.0 / rho) * (self.zeugon - self.gamma * (-self.sigma * rho).exp())
-    }
-    fn v_t(&self, rho: f64) -> f64 {
-        let x = self.sigma * rho;
-        -self.ten * (1.0 / rho) * (1.0 + 3.0 / x + 3.0 / (x * x)) * (-x).exp()
-    }
+/// The coupled state 3S1-3D1: orbital angular momentum zero and two, tensor matrix {{0, sqrt8}, {sqrt8, -2}}.
+fn sd(gamma: f64, ten: f64, sigma: f64, core: f64, zeugon: f64) -> Coupled {
+    Coupled { gamma, ten, sigma, core, zeugon, cen: [0.0, 6.0], tm: [0.0, 8.0_f64.sqrt(), -2.0] }
 }
 /// The number of states of the coupled problem that are bound more strongly than eps: the number of
 /// negative eigenvalues of the matrices R[n] of Johnson's form of Numerov's recurrence (see the head of the file).
@@ -349,17 +404,18 @@ fn count_coupled(p: &Coupled, eps: f64, dt: f64, rho_max: f64) -> usize {
     let t0 = p.core.ln();
     let m = ((rho_max.ln() - t0) / dt).round() as usize;
     let h2 = dt * dt / 12.0;
-    let root8 = 8.0_f64.sqrt();
+    let (ca, cd) = (p.cen[0] + 0.25, p.cen[1] + 0.25);
     let mut count = 0usize;
     // the inverse of R[0] is zero, because the solutions vanish at the hard core
     let (mut ia, mut ib, mut id) = (0.0_f64, 0.0_f64, 0.0_f64);
     for i in 1..=m {
         let rho = (t0 + (i as f64) * dt).exp();
-        let (vc, vt) = (p.v_c(rho), p.v_t(rho));
-        // Q = rho^2 (V + eps) + 1/4, V = {{vc, sqrt8 vt}, {sqrt8 vt, vc - 2 vt + 6/rho^2}}
-        let qa = rho * rho * (vc + eps) + 0.25;
-        let qb = rho * rho * root8 * vt;
-        let qd = rho * rho * (vc - 2.0 * vt + eps) + 6.25;
+        let (vc, vt) = (v_central(p.gamma, p.zeugon, p.sigma, rho), v_tensor(p.ten, p.sigma, rho));
+        // Q = rho^2 (V + eps) + 1/4,
+        // V = {{vc + tm[0] vt + cen[0]/rho^2, tm[1] vt}, {tm[1] vt, vc + tm[2] vt + cen[1]/rho^2}}
+        let qa = rho * rho * (vc + p.tm[0] * vt + eps) + ca;
+        let qb = rho * rho * p.tm[1] * vt;
+        let qd = rho * rho * (vc + p.tm[2] * vt + eps) + cd;
         // Far outside, for a large trial binding energy, dt^2 Q/12 approaches 1 and the recurrence loses its
         // meaning.  There both solutions only grow (Q is huge and positive), no further bound state can be
         // counted, and the count ends.  (For the binding energies of the tables this point is never reached.)
@@ -383,12 +439,52 @@ fn count_coupled(p: &Coupled, eps: f64, dt: f64, rho_max: f64) -> usize {
     }
     count
 }
-/// Eigenvalue number `level` of the coupled problem for the step dt.
-fn eigen_coupled_h(p: &Coupled, level: usize, dt: f64, rho_max: f64) -> f64 {
+
+/// One state with orbital angular momentum: centrifugal term cen = L(L+1), central strength gamma, and the
+/// tensor force tval * v_T, where tval is the value of the tensor operator in the state (gamma and tval with
+/// the opposite sign for odd orbital angular momentum).  The radius of the hard core must be positive.
+#[derive(Clone, Copy)]
+struct Single {
+    gamma: f64,
+    ten: f64,
+    sigma: f64,
+    core: f64,
+    zeugon: f64,
+    cen: f64,
+    tval: f64,
+}
+/// The number of states of the problem `Single` that are bound more strongly than eps: Johnson's form of
+/// Numerov's recurrence for one function, R[n] = U[n] - 1/R[n-1]; every negative R[n] is one node.
+fn count_single(p: &Single, eps: f64, dt: f64, rho_max: f64) -> usize {
+    let t0 = p.core.ln();
+    let m = ((rho_max.ln() - t0) / dt).round() as usize;
+    let h2 = dt * dt / 12.0;
+    let c = p.cen + 0.25;
+    let mut count = 0usize;
+    let mut inv = 0.0_f64; // the inverse of R[0] is zero, because the solution vanishes at the hard core
+    for i in 1..=m {
+        let rho = (t0 + (i as f64) * dt).exp();
+        let q = rho * rho * (v_central(p.gamma, p.zeugon, p.sigma, rho) + p.tval * v_tensor(p.ten, p.sigma, rho) + eps) + c;
+        if h2 * q > 0.5 {
+            break; // as in the coupled problem: far outside the solution only grows
+        }
+        let r = 12.0 / (1.0 - h2 * q) - 10.0 - inv;
+        if r < 0.0 {
+            count += 1;
+        }
+        inv = 1.0 / r;
+    }
+    count
+}
+
+/// A count of the states that are bound more strongly than eps, as a function of (eps, dt, rho_max).
+type Count<'a> = &'a dyn Fn(f64, f64, f64) -> usize;
+/// Eigenvalue number `level` for the step dt, by bisection on such a count.
+fn eigen_count_h(count: Count, level: usize, dt: f64, rho_max: f64) -> f64 {
     let mut lo = 1e-6;
     let mut hi = 4.0;
     // a strongly bound state can lie above 4: widen the interval until no more than `level` states lie above hi
-    while count_coupled(p, hi, dt, rho_max) > level {
+    while count(hi, dt, rho_max) > level {
         hi *= 4.0;
         if hi > 1e12 {
             return f64::INFINITY;
@@ -396,7 +492,7 @@ fn eigen_coupled_h(p: &Coupled, level: usize, dt: f64, rho_max: f64) -> f64 {
     }
     for _ in 0..200 {
         let mid = 0.5 * (lo + hi);
-        if count_coupled(p, mid, dt, rho_max) <= level {
+        if count(mid, dt, rho_max) <= level {
             hi = mid;
         } else {
             lo = mid;
@@ -407,31 +503,47 @@ fn eigen_coupled_h(p: &Coupled, level: usize, dt: f64, rho_max: f64) -> f64 {
     }
     0.5 * (lo + hi)
 }
-/// Eigenvalue of the coupled problem with extrapolation in the step (as in `eigen`): the value, the difference
-/// of the two extrapolated values, and the change by a larger outer radius.
-fn eigen_coupled(p: &Coupled, level: usize, dt: f64) -> (f64, f64, f64) {
-    let rough = eigen_coupled_h(p, level, 2.0 * dt, 60.0);
+/// Eigenvalue with extrapolation in the step (as in `eigen`): the value, the difference of the two
+/// extrapolated values, and the change by a larger outer radius.
+fn eigen_count(count: Count, level: usize, dt: f64) -> (f64, f64, f64) {
+    let rough = eigen_count_h(count, level, 2.0 * dt, 60.0);
     let rho_max = (34.0 / rough.sqrt()).max(40.0);
-    let e1 = eigen_coupled_h(p, level, dt, rho_max);
-    let e2 = eigen_coupled_h(p, level, 0.5 * dt, rho_max);
-    let e4 = eigen_coupled_h(p, level, 0.25 * dt, rho_max);
+    let e1 = eigen_count_h(count, level, dt, rho_max);
+    let e2 = eigen_count_h(count, level, 0.5 * dt, rho_max);
+    let e4 = eigen_count_h(count, level, 0.25 * dt, rho_max);
     let ex_a = e2 + (e2 - e1) / 15.0;
     let ex_b = e4 + (e4 - e2) / 15.0;
-    let e2_far = eigen_coupled_h(p, level, 0.5 * dt, 1.25 * rho_max);
+    let e2_far = eigen_count_h(count, level, 0.5 * dt, 1.25 * rho_max);
     (ex_b, (ex_b - ex_a).abs(), (e2_far - e2).abs())
 }
-/// The radius of the hard core (in units of r_B) below which the forces of short range alone, without the
-/// attraction of the zeugon, bind the pair of spin one: the radius at which a state of zero binding energy
-/// appears.  Found by bisection on the count of states at a very small binding energy.
-fn critical_core(gamma: f64, ten: f64, sigma: f64, dt: f64) -> f64 {
-    let bound = |core: f64| -> bool {
-        let p = Coupled { gamma, ten, sigma, core, zeugon: 0.0 };
-        // without the zeugon the forces end at a few times 1/sigma; a state of almost zero energy is seen
-        // as a node of the solution far outside
-        count_coupled(&p, 1e-12, dt, 4000.0 / sigma) > 0
-    };
-    let mut lo = 1e-3 / sigma; // bound
-    let mut hi = 20.0 / sigma; // not bound
+fn eigen_coupled(p: &Coupled, level: usize, dt: f64) -> (f64, f64, f64) {
+    eigen_count(&|eps, d, r| count_coupled(p, eps, d, r), level, dt)
+}
+fn eigen_single(p: &Single, level: usize, dt: f64) -> (f64, f64, f64) {
+    eigen_count(&|eps, d, r| count_single(p, eps, d, r), level, dt)
+}
+/// One of the kinds of state with orbital angular momentum: one radial function, or two coupled ones.
+#[derive(Clone, Copy)]
+enum Kind {
+    One(Single),
+    Two(Coupled),
+}
+impl Kind {
+    fn count(&self, eps: f64, dt: f64, rho_max: f64) -> usize {
+        match self {
+            Kind::One(s) => count_single(s, eps, dt, rho_max),
+            Kind::Two(c) => count_coupled(c, eps, dt, rho_max),
+        }
+    }
+    fn eigen(&self, level: usize, dt: f64) -> (f64, f64, f64) {
+        eigen_count(&|eps, d, r| self.count(eps, d, r), level, dt)
+    }
+}
+
+/// The radius of the hard core at which a state of zero binding energy appears.  `bound(core)` says whether a
+/// bound state exists for that radius; it must be true at `lo` and false at `hi`.  Bisection on a logarithmic scale.
+fn critical_radius(bound: &dyn Fn(f64) -> bool, lo0: f64, hi0: f64) -> f64 {
+    let (mut lo, mut hi) = (lo0, hi0);
     if !bound(lo) || bound(hi) {
         return f64::NAN;
     }
@@ -447,6 +559,53 @@ fn critical_core(gamma: f64, ten: f64, sigma: f64, dt: f64) -> f64 {
         }
     }
     (lo * hi).sqrt()
+}
+/// A state of almost zero binding energy is seen as a node of the solution far outside: the states are counted
+/// at the binding energy CRIT_EPS, and the solution is followed out to the radius `far`/sigma (without the zeugon
+/// the forces end at a few times 1/sigma).  For a state that has a part without orbital angular momentum the radius
+/// of the core found in this way differs from the true one by about (range of the forces)/(outer radius), so the
+/// outer radius must be very large: CRIT_FAR.  (The first version of this program used 4000/sigma and the binding
+/// energy 1e-12; its radii for the state 3S1-3D1 were too small by 1 to 4 units in the fifth decimal.  Check K11.)
+const CRIT_EPS: f64 = 1.0e-18;
+const CRIT_FAR: f64 = 4.0e7;
+/// The radius of the hard core (in units of r_B) below which the forces of short range alone, without the
+/// attraction of the zeugon, bind the pair of spin one in the state 3S1-3D1.
+fn critical_core(gamma: f64, ten: f64, sigma: f64, dt: f64, far: f64) -> f64 {
+    let bound = |core: f64| -> bool { count_coupled(&sd(gamma, ten, sigma, core, 0.0), CRIT_EPS, dt, far / sigma) > 0 };
+    critical_radius(&bound, 1e-3 / sigma, 20.0 / sigma)
+}
+
+/// The Bessel function J_n(x) of whole order n by its power series (for the check K8 only; x below 12).
+fn bessel_j(n: usize, x: f64) -> f64 {
+    let half = 0.5 * x;
+    let mut term = 1.0;
+    for k in 1..=n {
+        term *= half / (k as f64); // (x/2)^n / n!
+    }
+    let mut sum = term;
+    for k in 1..80 {
+        term *= -half * half / ((k as f64) * ((k + n) as f64));
+        sum += term;
+    }
+    sum
+}
+/// The first positive zero of J_n: J_n is positive between 0 and that zero, which lies above n.
+fn bessel_zero(n: usize) -> f64 {
+    let mut a = n as f64;
+    let mut b = a + 0.25;
+    while bessel_j(n, b) > 0.0 {
+        a = b;
+        b += 0.25;
+    }
+    for _ in 0..80 {
+        let mid = 0.5 * (a + b);
+        if bessel_j(n, mid) > 0.0 {
+            a = mid;
+        } else {
+            b = mid;
+        }
+    }
+    0.5 * (a + b)
 }
 
 fn read_value(text: &str, key: &str) -> f64 {
@@ -626,7 +785,7 @@ fn main() {
         let mut k5: f64 = 0.0;
         for &gam in [gamma, gamma1].iter() {
             let one = Problem { gamma: gam, sigma, core };
-            let two = Coupled { gamma: gam, ten: 0.0, sigma, core, zeugon: 1.0 };
+            let two = sd(gam, 0.0, sigma, core, 1.0);
             for level in 0..2 {
                 let (ea, _, _) = eigen(&one, level, h);
                 let (eb, _, _) = eigen_coupled(&two, level, h);
@@ -635,7 +794,7 @@ fn main() {
         }
         // hydrogen with a small hard core: the levels are 1 (1s), 1/4 (2s), then the state with orbital angular
         // momentum two at 1/9 (the hard core lowers the third state without orbital angular momentum below it)
-        let hyd2 = Coupled { gamma: 0.0, ten: 0.0, sigma: 1.0, core: 1.0e-3, zeugon: 1.0 };
+        let hyd2 = sd(0.0, 0.0, 1.0, 1.0e-3, 1.0);
         let (ed, _, _) = eigen_coupled(&hyd2, 2, h);
         let k5d = (ed - 1.0 / 9.0).abs();
         let good = k5 < 2e-9 && k5d < 2e-9;
@@ -693,7 +852,7 @@ fn main() {
             let core = rc / rb;
             let (e_s0, a0, b0) = eigen(&Problem { gamma, sigma, core }, 0, h);
             let (e_s1, a1, b1) = eigen(&Problem { gamma: gamma1, sigma, core }, 0, h);
-            let cp = Coupled { gamma: gamma1, ten, sigma, core, zeugon: 1.0 };
+            let cp = sd(gamma1, ten, sigma, core, 1.0);
             let (e_t0, at0, bt0) = eigen_coupled(&cp, 0, h);
             let (e_t1, at1, bt1) = eigen_coupled(&cp, 1, h);
             worst_num = worst_num.max(a0).max(b0).max(a1).max(b1);
@@ -723,7 +882,7 @@ fn main() {
     for &g in couplings.iter() {
         let sigma = sigma_g / g;
         let rb = rb_g2 / (g * g);
-        let rstar = critical_core(gamma1, ten, sigma, h) * rb;
+        let rstar = critical_core(gamma1, ten, sigma, h, CRIT_FAR) * rb;
         println!("g_I = {:<4} critical radius of the core = {:.6} / k_max", g, rstar);
         rows.push((format!("g_I = {}: spin one: radius of the hard core below which the forces of short range alone bind the pair (units of 1/k_max)", g), format!("{:.12e}", rstar)));
     }
@@ -736,7 +895,7 @@ fn main() {
         let rb = rb_g2 / (g * g);
         let ery = ery_g4 * g.powi(4);
         for &rc in [0.9_f64, 0.8, 0.7].iter() {
-            let (e, _, _) = eigen_coupled(&Coupled { gamma: gamma1, ten, sigma, core: rc / rb, zeugon: 1.0 }, 0, h);
+            let (e, _, _) = eigen_coupled(&sd(gamma1, ten, sigma, rc / rb, 1.0), 0, h);
             println!("g_I = {:<4} core {:.1}/k_max:  E_b/E_Ry = {:>14.4}   E_b = {:.6} k_max = {:.4} m_star", g, rc, e, e * ery, e * ery / m);
             let tag = format!("g_I = {}, hard core {}/k_max: spin one with the tensor force: ", g, rc);
             rows.push((format!("{}E_b/E_Ry", tag), format!("{:.12e}", e)));
@@ -750,6 +909,247 @@ fn main() {
         if worst_num < 2e-9 { "verified" } else { "FAILS  " }, worst_num);
     all_ok &= worst_num < 2e-9;
     rows.push(("check K3: largest difference of the two extrapolated values of an eigenvalue, or change by a larger outer radius".into(), format!("{:.3e}", worst_num)));
+
+    // ---------------- states with orbital angular momentum one and two ----------------
+    println!();
+    println!("STATES WITH ORBITAL ANGULAR MOMENTUM (one member (+) and one member (-); the names are explained at the head of the program)");
+    let root6 = 6.0_f64.sqrt();
+    let root12 = 12.0_f64.sqrt();
+    let names = ["1P1", "3P0", "3P1", "3P2-3F2", "1D2", "3D2", "3D3-3G3"];
+    // the state number `which` (in the order of `names`); for odd orbital angular momentum the central term of
+    // the heavy bosons and the tensor operator enter with the opposite sign
+    let kind = |which: usize, sigma: f64, core: f64, zeugon: f64| -> Kind {
+        match which {
+            0 => Kind::One(Single { gamma: -gamma, ten, sigma, core, zeugon, cen: 2.0, tval: 0.0 }),
+            1 => Kind::One(Single { gamma: -gamma1, ten, sigma, core, zeugon, cen: 2.0, tval: 4.0 }),
+            2 => Kind::One(Single { gamma: -gamma1, ten, sigma, core, zeugon, cen: 2.0, tval: -2.0 }),
+            3 => Kind::Two(Coupled { gamma: -gamma1, ten, sigma, core, zeugon, cen: [2.0, 12.0], tm: [0.4, -1.2 * root6, 1.6] }),
+            4 => Kind::One(Single { gamma, ten, sigma, core, zeugon, cen: 6.0, tval: 0.0 }),
+            5 => Kind::One(Single { gamma: gamma1, ten, sigma, core, zeugon, cen: 6.0, tval: 2.0 }),
+            _ => Kind::Two(Coupled { gamma: gamma1, ten, sigma, core, zeugon, cen: [6.0, 20.0], tm: [-4.0 / 7.0, 6.0 * root12 / 7.0, -10.0 / 7.0] }),
+        }
+    };
+
+    // K7: the program for one state with a centrifugal term
+    {
+        let mut k7a: f64 = 0.0;
+        let mut vals = [0.0_f64; 3];
+        for (i, (cen, exact)) in [(2.0, 0.25), (6.0, 1.0 / 9.0), (12.0, 1.0 / 16.0)].iter().enumerate() {
+            let (e, _, _) = eigen_single(&Single { gamma: 0.0, ten: 0.0, sigma: 1.0, core: 1.0e-3, zeugon: 1.0, cen: *cen, tval: 0.0 }, 0, h);
+            vals[i] = e;
+            k7a = k7a.max((e - exact).abs());
+        }
+        let mut k7b: f64 = 0.0;
+        let core = 1.0 / rb_g2; // g_I = 1, a hard core of the radius 1/k_max
+        for &gam in [gamma, gamma1].iter() {
+            for level in 0..2 {
+                let (ea, _, _) = eigen(&Problem { gamma: gam, sigma: sigma_g, core }, level, h);
+                let (eb, _, _) = eigen_single(&Single { gamma: gam, ten: 0.0, sigma: sigma_g, core, zeugon: 1.0, cen: 0.0, tval: 0.0 }, level, h);
+                k7b = k7b.max((ea - eb).abs());
+            }
+        }
+        let good = k7a < 2e-9 && k7b < 2e-9;
+        println!("K7  {}  one state with orbital angular momentum: hydrogen eps = {:.12}, {:.12}, {:.12} (exact 1/4, 1/9, 1/16), largest error {:.2e}; without orbital angular momentum against the first program: largest difference {:.2e}",
+            if good { "verified" } else { "FAILS  " }, vals[0], vals[1], vals[2], k7a, k7b);
+        all_ok &= good;
+        rows.push(("check K7: hydrogen, lowest states with the orbital angular momentum one, two, three: largest error".into(), format!("{:.3e}", k7a)));
+        rows.push(("check K7: program for one state with orbital angular momentum, set to zero, minus the first program for one state: largest difference".into(), format!("{:.3e}", k7b)));
+    }
+    // K8: a pure force -beta/rho^3 (beta = 1) with the centrifugal term: critical radius of the hard core 4 beta/j^2
+    {
+        let mut k8: f64 = 0.0;
+        let mut text = String::new();
+        let sig = 1.0e-4; // v_T -> -(3 ten/sigma^2)/rho^3 for sigma rho << 1; ten = sigma^2/3 gives beta = 1
+        for &(ell, cen) in [(1usize, 2.0_f64), (2usize, 6.0_f64)].iter() {
+            let j = bessel_zero(2 * ell + 1);
+            let exact = 4.0 / (j * j);
+            let bound = |core: f64| -> bool {
+                count_single(&Single { gamma: 0.0, ten: sig * sig / 3.0, sigma: sig, core, zeugon: 0.0, cen, tval: 1.0 }, 1e-12, h, 1.0e7) > 0
+            };
+            let found = critical_radius(&bound, 1.0e-2, 1.0);
+            k8 = k8.max((found / exact - 1.0).abs());
+            text.push_str(&format!(" L = {}: first zero of J_{} = {:.12}, 4/j^2 = {:.10}, found {:.10};", ell, 2 * ell + 1, j, exact, found));
+            rows.push((format!("check K8: first zero of the Bessel function of the order {}", 2 * ell + 1), format!("{:.12e}", j)));
+            rows.push((format!("check K8: pure force -1/rho^3 with orbital angular momentum {}: critical radius of the hard core, found", ell), format!("{:.12e}", found)));
+        }
+        println!("K8  {}  a pure force -1/rho^3 with a centrifugal term:{} largest relative difference {:.2e} (allowed: 1e-6)",
+            if k8 < 1e-6 { "verified" } else { "FAILS  " }, text, k8);
+        all_ok &= k8 < 1e-6;
+        rows.push(("check K8: critical radius of the hard core for a pure force -1/rho^3, largest relative difference from 4/j^2".into(), format!("{:.3e}", k8)));
+    }
+    // K9: the program for two coupled states with centrifugal terms
+    {
+        let hyd3 = Coupled { gamma: 0.0, ten: 0.0, sigma: 1.0, core: 1.0e-3, zeugon: 1.0, cen: [2.0, 12.0], tm: [0.0, 0.0, 0.0] };
+        let exact = [0.25, 1.0 / 9.0, 1.0 / 16.0, 1.0 / 16.0];
+        let mut k9a: f64 = 0.0;
+        for (level, ex) in exact.iter().enumerate() {
+            let (e, _, _) = eigen_coupled(&hyd3, level, h);
+            k9a = k9a.max((e - ex).abs());
+        }
+        let core = 1.0 / rb_g2;
+        let mut k9b: f64 = 0.0;
+        for level in 0..2 {
+            let (ea, _, _) = eigen_coupled(&Coupled { gamma: -gamma1, ten: 0.0, sigma: sigma_g, core, zeugon: 1.0, cen: [2.0, 12.0], tm: [0.4, -1.2 * root6, 1.6] }, level, h);
+            let (eb, _, _) = eigen_single(&Single { gamma: -gamma1, ten: 0.0, sigma: sigma_g, core, zeugon: 1.0, cen: 2.0, tval: 0.0 }, level, h);
+            k9b = k9b.max((ea - eb).abs());
+        }
+        let good = k9a < 2e-9 && k9b < 2e-9;
+        println!("K9  {}  two coupled states with centrifugal terms: hydrogen (1/4, 1/9, 1/16, 1/16), largest error {:.2e}; 3P2-3F2 with the tensor force switched off against one state: largest difference {:.2e}",
+            if good { "verified" } else { "FAILS  " }, k9a, k9b);
+        all_ok &= good;
+        rows.push(("check K9: hydrogen by the coupled program with the orbital angular momentum one and three, largest error".into(), format!("{:.3e}", k9a)));
+        rows.push(("check K9: 3P2-3F2 with the tensor force off minus the program for one state, largest difference".into(), format!("{:.3e}", k9b)));
+    }
+
+    // the table: every kind of state with the same hard cores as above
+    println!();
+    println!("Lowest state of each kind, E_b/E_Ry, with the same hard cores (radius in units of 1/k_max)");
+    println!("{:<6} {:<6} {:>16} {:>16} {:>16} {:>16} {:>16} {:>16} {:>16}", "g_I", "core", names[0], names[1], names[2], names[3], names[4], names[5], names[6]);
+    let mut orbital_table: Vec<Vec<f64>> = Vec::new();
+    let mut worst_orb: f64 = 0.0;
+    for &g in couplings.iter() {
+        let sigma = sigma_g / g;
+        let rb = rb_g2 / (g * g);
+        let ery = ery_g4 * g.powi(4);
+        for &rc in cores.iter() {
+            let core = rc / rb;
+            let mut line = vec![g, rc, core];
+            let mut text = format!("{:<6} {:<6}", g, rc);
+            for (which, name) in names.iter().enumerate() {
+                let (e, a, b) = kind(which, sigma, core, 1.0).eigen(0, h);
+                worst_orb = worst_orb.max(a.max(b) / e.max(1.0));
+                text.push_str(&format!(" {:>16.9}", e));
+                line.push(e);
+                rows.push((format!("g_I = {}, hard core {}/k_max: state {}: E_b/E_Ry", g, rc, name), format!("{:.12e}", e)));
+                rows.push((format!("g_I = {}, hard core {}/k_max: state {}: E_b", g, rc, name), format!("{:.12e}", e * ery)));
+            }
+            println!("{}", text);
+            orbital_table.push(line);
+        }
+    }
+    println!("K10 {}  accuracy of these eigenvalues (difference of two extrapolations and change by a larger outer radius, relative to the eigenvalue where it exceeds 1): {:.2e}",
+        if worst_orb < 2e-8 { "verified" } else { "FAILS  " }, worst_orb);
+    all_ok &= worst_orb < 2e-8;
+    rows.push(("check K10: accuracy of the eigenvalues of the states with orbital angular momentum".into(), format!("{:.3e}", worst_orb)));
+
+    // the radius of the hard core below which the forces of short range alone bind each kind of state
+    println!();
+    println!("The radius of the hard core below which the forces of short range alone (zeugon switched off) bind the pair, in units of 1/k_max");
+    println!("{:<6} {:>12} {:>12} {:>12} {:>12} {:>12}", "g_I", "3P0", "3S1-3D1", "3P2-3F2", "3D2", "3D3-3G3");
+    let mut critical_table: Vec<Vec<f64>> = Vec::new();
+    let mut k11: f64 = 0.0;
+    for &g in couplings.iter() {
+        let sigma = sigma_g / g;
+        let rb = rb_g2 / (g * g);
+        let crit_far = |which: usize, far: f64| -> f64 {
+            let bound = |core: f64| -> bool { kind(which, sigma, core, 0.0).count(CRIT_EPS, h, far / sigma) > 0 };
+            critical_radius(&bound, 1e-3 / sigma, 20.0 / sigma) * rb
+        };
+        let crit = |which: usize| -> f64 { crit_far(which, CRIT_FAR) };
+        let c_sd = critical_core(gamma1, ten, sigma, h, CRIT_FAR) * rb;
+        let (c_p0, c_pf, c_d2, c_dg) = (crit(1), crit(3), crit(5), crit(6));
+        // K11: the same radii with a ten times smaller outer radius
+        k11 = k11.max((critical_core(gamma1, ten, sigma, h, 0.1 * CRIT_FAR) * rb / c_sd - 1.0).abs());
+        for (which, c) in [(1usize, c_p0), (3, c_pf), (5, c_d2), (6, c_dg)].iter() {
+            k11 = k11.max((crit_far(*which, 0.1 * CRIT_FAR) / c - 1.0).abs());
+        }
+        println!("{:<6} {:>12.6} {:>12.6} {:>12.6} {:>12.6} {:>12.6}", g, c_p0, c_sd, c_pf, c_d2, c_dg);
+        for (name, x) in [("3P0", c_p0), ("3P2-3F2", c_pf), ("3D2", c_d2), ("3D3-3G3", c_dg)].iter() {
+            rows.push((format!("g_I = {}: state {}: radius of the hard core below which the forces of short range alone bind the pair (units of 1/k_max)", g, name), format!("{:.12e}", x)));
+        }
+        // the states without an attraction of short range: no bound state without the zeugon even for a very small core
+        let none = [0usize, 2, 4].iter().all(|&w| kind(w, sigma, 1e-3 / sigma, 0.0).count(CRIT_EPS, h, CRIT_FAR / sigma) == 0);
+        rows.push((format!("g_I = {}: the states 1P1, 3P1, 1D2 have no bound state without the zeugon for a hard core of 0.001/sigma (1 = yes)", g), format!("{}", if none { 1 } else { 0 })));
+        all_ok &= none;
+        critical_table.push(vec![g, c_p0, c_sd, c_pf, c_d2, c_dg]);
+    }
+    println!("K11 {}  a ten times smaller outer radius changes none of these radii by more than 1e-7 of its value: largest relative change {:.2e}",
+        if k11 < 1e-7 { "verified" } else { "FAILS  " }, k11);
+    all_ok &= k11 < 1e-7;
+    rows.push(("check K11: critical radii of the hard core, largest relative change by a ten times smaller outer radius".into(), format!("{:.3e}", k11)));
+    // the same radii for the pure force 1/rho^3 of the tensor force at short distance, state 3P0 and state 3D2:
+    // 4 beta/j^2 with beta = 4 x (3 ten/sigma^2) and 2 x (3 ten/sigma^2), in units of 1/k_max (the same for every g_I)
+    {
+        let beta_unit = 3.0 * ten / (sigma_g * sigma_g) * rb_g2; // (3 ten/sigma^2) r_B, the same for every g_I
+        let (j3, j5) = (bessel_zero(3), bessel_zero(5));
+        put("pure force 1/r^3 of the tensor force at short distance: its strength m_star |V_T| r^3 in units of 1/k_max", beta_unit, &mut rows);
+        put("pure force 1/r^3: critical radius of the hard core for the state 3P0, 16 x (that strength)/j^2 with the first zero j of J_3", 16.0 * beta_unit / (j3 * j3), &mut rows);
+        put("pure force 1/r^3: critical radius of the hard core for the state 3D2, 8 x (that strength)/j^2 with the first zero j of J_5", 8.0 * beta_unit / (j5 * j5), &mut rows);
+    }
+
+    // the radius of the hard core at which the state 3P0 and the state 3S1-3D1 are bound equally (zeugon on)
+    println!();
+    println!("The radius of the hard core at which the states 3P0 and 3S1-3D1 are bound equally (zeugon switched on)");
+    for &g in couplings.iter() {
+        let sigma = sigma_g / g;
+        let rb = rb_g2 / (g * g);
+        let both = |rc: f64| -> (f64, f64) {
+            let core = rc / rb;
+            let (ep, _, _) = kind(1, sigma, core, 1.0).eigen(0, h);
+            let (es, _, _) = eigen_coupled(&sd(gamma1, ten, sigma, core, 1.0), 0, h);
+            (ep, es)
+        };
+        let (mut lo, mut hi) = (0.95_f64, 1.6_f64);
+        let (pl, sl) = both(lo);
+        let (ph, sh) = both(hi);
+        let good = pl > sl && ph < sh;
+        all_ok &= good;
+        if good {
+            for _ in 0..40 {
+                let mid = 0.5 * (lo + hi);
+                let (pm, sm) = both(mid);
+                if pm > sm {
+                    lo = mid;
+                } else {
+                    hi = mid;
+                }
+            }
+        }
+        let rx = 0.5 * (lo + hi);
+        let (px, sx) = both(rx);
+        println!("g_I = {:<4} radius = {:.6} / k_max   there E_b/E_Ry = {:.6} (3P0) and {:.6} (3S1-3D1)", g, rx, px, sx);
+        rows.push((format!("g_I = {}: radius of the hard core at which the states 3P0 and 3S1-3D1 are bound equally (units of 1/k_max)", g), format!("{:.12e}", rx)));
+        rows.push((format!("g_I = {}: E_b/E_Ry of the state 3S1-3D1 at that radius", g), format!("{:.12e}", sx)));
+    }
+
+    // the state 3P0 below its critical radius: where the treatment for slow particles ends
+    println!();
+    println!("The state 3P0 for hard cores below its critical radius (zeugon switched on)");
+    for &g in [1.0_f64, 2.0].iter() {
+        let sigma = sigma_g / g;
+        let rb = rb_g2 / (g * g);
+        let ery = ery_g4 * g.powi(4);
+        for &rc in [1.4_f64, 1.3, 1.2, 1.1, 1.0].iter() {
+            let (e, _, _) = kind(1, sigma, rc / rb, 1.0).eigen(0, h);
+            println!("g_I = {:<4} core {:.1}/k_max:  E_b/E_Ry = {:>14.4}   E_b = {:.6} k_max = {:.4} m_star", g, rc, e, e * ery, e * ery / m);
+            let tag = format!("g_I = {}, hard core {}/k_max: state 3P0: ", g, rc);
+            if rc != 1.0 {
+                rows.push((format!("{}E_b/E_Ry", tag), format!("{:.12e}", e)));
+                rows.push((format!("{}E_b", tag), format!("{:.12e}", e * ery)));
+            }
+            rows.push((format!("{}E_b divided by m_star", tag), format!("{:.12e}", e * ery / m)));
+        }
+    }
+
+    // all nine kinds of state as functions of the radius of the hard core (for a figure)
+    let mut orbital_scan: Vec<Vec<f64>> = Vec::new();
+    for &g in [1.0_f64, 2.0].iter() {
+        let sigma = sigma_g / g;
+        let rb = rb_g2 / (g * g);
+        let nsc = 96;
+        for i in 0..=nsc {
+            let rc = 0.5 * (8.0_f64).powf(i as f64 / nsc as f64); // from 0.5 to 4 cutoff lengths
+            let core = rc / rb;
+            let (e_s0, _, _) = eigen(&Problem { gamma, sigma, core }, 0, h);
+            let (e_sd, _, _) = eigen_coupled(&sd(gamma1, ten, sigma, core, 1.0), 0, h);
+            let mut line = vec![g, rc, e_s0, e_sd];
+            for which in 0..names.len() {
+                let (e, _, _) = kind(which, sigma, core, 1.0).eigen(0, h);
+                line.push(e);
+            }
+            orbital_scan.push(line);
+        }
+    }
 
     // ---------------- the density at which the pairs overlap, and the benchmark ----------------
     println!();
@@ -790,7 +1190,7 @@ fn main() {
             let core = rc / rb;
             let (e_s0, _, _) = eigen(&Problem { gamma, sigma, core }, 0, h);
             let (e_s1, _, _) = eigen(&Problem { gamma: gamma1, sigma, core }, 0, h);
-            let (e_t0, _, _) = eigen_coupled(&Coupled { gamma: gamma1, ten, sigma, core, zeugon: 1.0 }, 0, h);
+            let (e_t0, _, _) = eigen_coupled(&sd(gamma1, ten, sigma, core, 1.0), 0, h);
             core_scan.push(vec![g, rc, e_s0, e_s1, e_t0]);
         }
     }
@@ -826,6 +1226,24 @@ fn main() {
         let s: Vec<String> = r.iter().map(|x| format!("{:.10e}", x)).collect();
         writeln!(out, "{}", s.join("\t")).unwrap();
     }
+    let mut out = fs::File::create("../../../reports/pair/bound_orbital_rust.tsv").expect("bound_orbital_rust.tsv");
+    writeln!(out, "g_I\tcore_kmax\tcore_rB\teps_1P1\teps_3P0\teps_3P1\teps_3P2_3F2\teps_1D2\teps_3D2\teps_3D3_3G3").unwrap();
+    for r in orbital_table.iter() {
+        let s: Vec<String> = r.iter().map(|x| format!("{:.10e}", x)).collect();
+        writeln!(out, "{}", s.join("\t")).unwrap();
+    }
+    let mut out = fs::File::create("../../../reports/pair/bound_orbital_scan_rust.tsv").expect("bound_orbital_scan_rust.tsv");
+    writeln!(out, "g_I\tcore_kmax\teps_1S0\teps_3S1_3D1\teps_1P1\teps_3P0\teps_3P1\teps_3P2_3F2\teps_1D2\teps_3D2\teps_3D3_3G3").unwrap();
+    for r in orbital_scan.iter() {
+        let s: Vec<String> = r.iter().map(|x| format!("{:.10e}", x)).collect();
+        writeln!(out, "{}", s.join("\t")).unwrap();
+    }
+    let mut out = fs::File::create("../../../reports/pair/bound_critical_rust.tsv").expect("bound_critical_rust.tsv");
+    writeln!(out, "g_I\tcrit_3P0\tcrit_3S1_3D1\tcrit_3P2_3F2\tcrit_3D2\tcrit_3D3_3G3").unwrap();
+    for r in critical_table.iter() {
+        let s: Vec<String> = r.iter().map(|x| format!("{:.10e}", x)).collect();
+        writeln!(out, "{}", s.join("\t")).unwrap();
+    }
     let mut out = fs::File::create("../../../reports/pair/bound_spin1_central_rust.tsv").expect("bound_spin1_central_rust.tsv");
     writeln!(out, "g_I\teps_ground\teps_next\tmean_radius_rB\tcore_rB\teps_core\teps_core_rel").unwrap();
     for r in central1.iter() {
@@ -852,7 +1270,7 @@ fn main() {
         writeln!(out, "{}", cells.join("\t")).unwrap();
     }
     println!();
-    println!("written reports/pair/bound_rust.tsv, bound_table_rust.tsv, bound_scan_rust.tsv, bound_wave_rust.tsv, bound_spin_rust.tsv, bound_spin1_central_rust.tsv, bound_core_scan_rust.tsv");
+    println!("written reports/pair/bound_rust.tsv, bound_table_rust.tsv, bound_scan_rust.tsv, bound_wave_rust.tsv, bound_spin_rust.tsv, bound_spin1_central_rust.tsv, bound_core_scan_rust.tsv, bound_orbital_rust.tsv, bound_orbital_scan_rust.tsv, bound_critical_rust.tsv");
     println!("{}", if all_ok { "ALL CHECKS VERIFIED" } else { "SOME CHECK FAILS" });
     if !all_ok {
         std::process::exit(1);
