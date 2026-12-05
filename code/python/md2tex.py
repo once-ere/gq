@@ -115,7 +115,9 @@ def inline(s: str, where: str) -> str:
             out.append(p)                                   # mathematics: unchanged
         elif p.startswith("`") and p.endswith("`"):
             # code (file names, commands): allow a line break after "_" and "/"
-            code = escape_text(p[1:-1], where).replace(r"\_", r"\_\allowbreak{}").replace("/", r"/\allowbreak{}")
+            # inside code a dollar sign is a literal character (as in "$InstallationDirectory"), never mathematics
+            code = (escape_text(p[1:-1], where).replace("$", r"\$")
+                    .replace(r"\_", r"\_\allowbreak{}").replace("/", r"/\allowbreak{}"))
             out.append(r"\texttt{" + code + "}")
         else:
             out.append(text_markup(p, where))

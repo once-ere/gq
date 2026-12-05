@@ -30,7 +30,7 @@ Rule 0 of PROJECT gq says that the local applications \texttt{/\allowbreak{}Appl
 \item The command \texttt{wolframscript} that was used in every run is a link to \texttt{/\allowbreak{}Applications/\allowbreak{}WolframScript.app/\allowbreak{}Contents/\allowbreak{}MacOS/\allowbreak{}wolframscript}. This part of the rule was met from the start.
 \item That program, called without further options, started the Wolfram kernel of a \textbf{second installation}, located at \texttt{/\allowbreak{}Users/\allowbreak{}nsh/\allowbreak{}Documents/\allowbreak{}Wolfram/\allowbreak{}15.0.1/\allowbreak{}Wolfram App 15.0 and English Documentation/\allowbreak{}Wolfram.app}, and not the kernel of \texttt{/\allowbreak{}Applications/\allowbreak{}Wolfram.app}. This part of the rule was therefore \textbf{not met} in any Wolfram run of 4 and 5 December before this note: the checks of Lord's paper (parts 1 and 2 and the dictionary), the algebra of the dark sector, the first symmetry breaking, the superfluid, and the first check of gravity.
 \end{enumerate}
-The evidence: the list of processes taken on 4 December when a run had to be stopped shows the kernel under \texttt{/\allowbreak{}Users/\allowbreak{}nsh/\allowbreak{}Documents/\allowbreak{}Wolfram/\allowbreak{}15.0.1/\allowbreak{}...}; and on 5 December the expression \texttt{$InstallationDirectory}, evaluated by a plain call of \texttt{wolframscript}, returned that same folder. Both installations report the same version, 15.0.1 for Mac OS X ARM (64-bit), of 2 July 2026.
+The evidence: the list of processes taken on 4 December when a run had to be stopped shows the kernel under \texttt{/\allowbreak{}Users/\allowbreak{}nsh/\allowbreak{}Documents/\allowbreak{}Wolfram/\allowbreak{}15.0.1/\allowbreak{}...}; and on 5 December the expression \texttt{\$InstallationDirectory}, evaluated by a plain call of \texttt{wolframscript}, returned that same folder. Both installations report the same version, 15.0.1 for Mac OS X ARM (64-bit), of 2 July 2026.
 
 \section*{2. Why it happened}
 \addcontentsline{toc}{section}{2. Why it happened}
@@ -40,7 +40,7 @@ The assistant verified at the start that \texttt{wolframscript} existed and work
 \addcontentsline{toc}{section}{3. What was done}
 \begin{enumerate}
 \item A script \texttt{code/\allowbreak{}scripts/\allowbreak{}wolfram\_\allowbreak{}run.sh} now runs every Wolfram program with \texttt{/\allowbreak{}Applications/\allowbreak{}WolframScript.app/\allowbreak{}Contents/\allowbreak{}MacOS/\allowbreak{}wolframscript -local /\allowbreak{}Applications/\allowbreak{}Wolfram.app/\allowbreak{}Contents/\allowbreak{}MacOS/\allowbreak{}WolframKernel}, under the time limit of rule 0 (stop signal at 360 seconds, kill signal 10 seconds later).
-\item Every Wolfram program of the repository now begins with a test of \texttt{$InstallationDirectory} and stops with exit code 3 if the kernel is not the one of \texttt{/\allowbreak{}Applications/\allowbreak{}Wolfram.app}.
+\item Every Wolfram program of the repository now begins with a test of \texttt{\$InstallationDirectory} and stops with exit code 3 if the kernel is not the one of \texttt{/\allowbreak{}Applications/\allowbreak{}Wolfram.app}.
 \item All seven Wolfram programs were run again on the prescribed kernel, together with all other programs of the project, by \texttt{code/\allowbreak{}scripts/\allowbreak{}run\_\allowbreak{}all.sh}; the record of these runs is the table \texttt{reports/\allowbreak{}runs/\allowbreak{}RUNS.tsv} and the output files beside it.
 \end{enumerate}
 \section*{4. Result of the repetition}
