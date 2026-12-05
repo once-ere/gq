@@ -111,7 +111,13 @@
 //!     NUMERICAL METHOD: the second-order backward differentiation formula (BDF2; the first step by the trapezoidal
 //!     rule), each step solved by Newton's method, with N and 2N steps and Richardson's extrapolation (the error of
 //!     BDF2 is proportional to 1/N^2).  No Runge-Kutta method is used.  w(a) is fitted by w_0 + w_a (1 - a), least
-//!     squares on 0.4 <= a <= 1 with equal weight per interval of a.
+//!     squares on 0.4 <= a <= 1 with equal weight per interval of a: the integrals Int w da and Int (1 - a) w da by the
+//!     trapezoidal rule in a over the points of the trajectory (the end point a = 0.4 by linear interpolation), the
+//!     integrals Int da = 0.6, Int (1-a) da = 0.18, Int (1-a)^2 da = 0.072 exactly; the fit is extrapolated from the
+//!     trajectories of N and 2N steps.  CORRECTION (5 December 2026, before any document used the numbers): the first
+//!     version weighted each point with the step in a to the previous point and fitted one trajectory without
+//!     extrapolation, a rule of the first order whose error reached a few 1e-4 in the fitted w_a; it was found when the
+//!     independent Python program extrapolated its own fits and disagreed with this program by 3.7e-4.
 //!     Translation to the model: the cutoff is k_max = F Mbar/(f/2), so k_max/M_Pl = F/((f/2) sqrt(8 pi)); the
 //!     coupling is G_x = 2 G_1^2 V_0/m_star^2 with V_0/k_max^4 = (3 v0/2)(H_0/Mbar)^2 ((f/2)/F)^4.  This program
 //!     prints the dimensionless G_x/(H_0/Mbar)^2; the Python program multiplies by (H_0/Mbar)^2.
@@ -355,31 +361,37 @@ fn solve_v0(f: f64, delta: f64, n: usize) -> Option<f64> {
     }
     Some(0.5 * (lo + hi))
 }
-/// present w, the fit (w0_fit, wa_fit) on 0.4 <= a <= 1, and the present angle
-fn observables(md: &Model, delta: f64, n: usize) -> (f64, f64, f64, f64) {
-    let tr = evolve(md, delta, n);
-    let last = *tr.last().unwrap();
-    let w0 = w_of(md, 0.0, last.1, last.2);
-    let (mut s1, mut sx, mut sxx, mut sw, mut sxw) = (0.0, 0.0, 0.0, 0.0, 0.0);
-    for k in 1..tr.len() {
-        let (l, th, y) = tr[k];
-        let a = l.exp();
-        if a < 0.4 {
+/// the least-squares fit w(a) = c0 + c1 (1 - a) on 0.4 <= a <= 1 (equal weight per interval of a) for one trajectory:
+/// trapezoidal rule in a, the end point a = 0.4 by linear interpolation, the moments of (1 - a) exact
+fn fit_w(md: &Model, tr: &[(f64, f64, f64)]) -> (f64, f64) {
+    let pts: Vec<(f64, f64)> = tr.iter().map(|&(l, th, y)| (l.exp(), w_of(md, l, th, y))).collect();
+    let (mut sw, mut sxw) = (0.0, 0.0);
+    for k in 1..pts.len() {
+        let (a0, w0) = pts[k - 1];
+        let (a1, w1) = pts[k];
+        if a1 <= 0.4 {
             continue;
         }
-        let da = a - tr[k - 1].0.exp(); // weight: the step in a
-        let x = 1.0 - a;
-        let w = w_of(md, l, th, y);
-        s1 += da;
-        sx += da * x;
-        sxx += da * x * x;
-        sw += da * w;
-        sxw += da * x * w;
+        let (aa, wa) = if a0 < 0.4 { (0.4, w0 + (0.4 - a0) / (a1 - a0) * (w1 - w0)) } else { (a0, w0) };
+        let da = a1 - aa;
+        sw += 0.5 * da * (wa + w1);
+        sxw += 0.5 * da * ((1.0 - aa) * wa + (1.0 - a1) * w1);
     }
+    let (s1, sx, sxx) = (0.6, 0.18, 0.072);
     let det = s1 * sxx - sx * sx;
     let c1 = (s1 * sxw - sx * sw) / det;
     let c0 = (sw - c1 * sx) / s1;
-    (w0, c0, c1, last.1)
+    (c0, c1)
+}
+/// present w, the fit (w0_fit, wa_fit) extrapolated from n and 2n steps, and the present angle (2n steps)
+fn observables(md: &Model, delta: f64, n: usize) -> (f64, f64, f64, f64) {
+    let ta = evolve(md, delta, n);
+    let tb = evolve(md, delta, 2 * n);
+    let last = *tb.last().unwrap();
+    let w0 = w_of(md, 0.0, last.1, last.2);
+    let (a0, a1) = fit_w(md, &ta);
+    let (b0, b1) = fit_w(md, &tb);
+    (w0, (4.0 * b0 - a0) / 3.0, (4.0 * b1 - a1) / 3.0, last.1)
 }
 /// (w today, h^2 today) extrapolated from n and 2n steps
 fn today(f: f64, delta: f64, v0: f64, n: usize) -> (f64, f64) {
@@ -595,7 +607,7 @@ fn main() {
             let nf = if fval < 0.1 { 4 * n } else { n };
             let (delta, v0) = polish(fval, target, delta, v0, nf);
             let md = Model { f: fval, v0 };
-            let (_, c0, c1, th) = observables(&md, delta, 2 * nf);
+            let (_, c0, c1, th) = observables(&md, delta, nf);
             let (w0, h2) = today(fval, delta, v0, nf);
             let ok = (h2 - 1.0).abs() < 1e-8 && (w0 - target).abs() < 1e-8 && th > 0.0 && th < PI;
             dk6 &= ok;

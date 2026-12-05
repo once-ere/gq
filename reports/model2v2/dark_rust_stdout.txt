@@ -124,30 +124,30 @@ check DK4 verified -- a field at rest at the top is a cosmological constant: v0 
 B check: ratio of successive differences of theta today for N, 2N, 4N steps (4 for a second-order method)           3.9950415960e0
 check DK5 verified -- BDF2 converges at second order: ratio 3.9950
 B F = 0.050000: cutoff k_max/M_Pl for m_star = 0.3                                                                 3.0133261003e-1
-B F = 0.050000  w today -0.95 : delta = 6.586977e-8  v0 = 0.687784  w = -0.95000000  fit: w0 = -0.9918, wa = -0.0201  theta today = 0.34195  m_5/H0 = 20.3143  G_x/(H0/Mbar)^2 = 5.6481e2
-B F = 0.050000  w today -0.9  : delta = 9.128495e-8  v0 = 0.690606  w = -0.90000000  fit: w0 = -0.9835, wa = -0.0404  theta today = 0.48522  m_5/H0 = 20.3559  G_x/(H0/Mbar)^2 = 5.6713e2
-B F = 0.050000  w today -0.82 : delta = 1.185228e-7  v0 = 0.695205  w = -0.82000000  fit: w0 = -0.9700, wa = -0.0732  theta today = 0.65463  m_5/H0 = 20.4236  G_x/(H0/Mbar)^2 = 5.7090e2
-B F = 0.050000  w today -0.7  : delta = 1.455479e-7  v0 = 0.702310  w = -0.70000000  fit: w0 = -0.9495, wa = -0.1234  theta today = 0.85252  m_5/H0 = 20.5277  G_x/(H0/Mbar)^2 = 5.7674e2
+B F = 0.050000  w today -0.95 : delta = 6.586977e-8  v0 = 0.687784  w = -0.95000000  fit: w0 = -0.9918, wa = -0.0200  theta today = 0.34195  m_5/H0 = 20.3143  G_x/(H0/Mbar)^2 = 5.6481e2
+B F = 0.050000  w today -0.9  : delta = 9.128495e-8  v0 = 0.690606  w = -0.90000000  fit: w0 = -0.9835, wa = -0.0403  theta today = 0.48522  m_5/H0 = 20.3559  G_x/(H0/Mbar)^2 = 5.6713e2
+B F = 0.050000  w today -0.82 : delta = 1.185228e-7  v0 = 0.695205  w = -0.82000000  fit: w0 = -0.9701, wa = -0.0730  theta today = 0.65463  m_5/H0 = 20.4236  G_x/(H0/Mbar)^2 = 5.7090e2
+B F = 0.050000  w today -0.7  : delta = 1.455479e-7  v0 = 0.702310  w = -0.70000000  fit: w0 = -0.9496, wa = -0.1231  theta today = 0.85252  m_5/H0 = 20.5277  G_x/(H0/Mbar)^2 = 5.7674e2
 B F = 0.100000: cutoff k_max/M_Pl for m_star = 0.3                                                                 6.0266522007e-1
-B F = 0.100000  w today -0.95 : delta = 5.290748e-4  v0 = 0.691099  w = -0.95000000  fit: w0 = -0.9839, wa = -0.0381  theta today = 0.36874  m_5/H0 = 10.1816  G_x/(H0/Mbar)^2 = 3.5471e1
-B F = 0.100000  w today -0.9  : delta = 7.321405e-4  v0 = 0.697287  w = -0.90000000  fit: w0 = -0.9677, wa = -0.0765  theta today = 0.52263  m_5/H0 = 10.2271  G_x/(H0/Mbar)^2 = 3.5788e1
-B F = 0.100000  w today -0.82 : delta = 9.485006e-4  v0 = 0.707377  w = -0.82000000  fit: w0 = -0.9416, wa = -0.1383  theta today = 0.70377  m_5/H0 = 10.3008  G_x/(H0/Mbar)^2 = 3.6306e1
-B F = 0.100000  w today -0.7  : delta = 1.161284e-3  v0 = 0.722984  w = -0.70000000  fit: w0 = -0.9020, wa = -0.2321  theta today = 0.91391  m_5/H0 = 10.4138  G_x/(H0/Mbar)^2 = 3.7107e1
+B F = 0.100000  w today -0.95 : delta = 5.290748e-4  v0 = 0.691099  w = -0.95000000  fit: w0 = -0.9840, wa = -0.0380  theta today = 0.36874  m_5/H0 = 10.1816  G_x/(H0/Mbar)^2 = 3.5471e1
+B F = 0.100000  w today -0.9  : delta = 7.321405e-4  v0 = 0.697287  w = -0.90000000  fit: w0 = -0.9679, wa = -0.0761  theta today = 0.52263  m_5/H0 = 10.2271  G_x/(H0/Mbar)^2 = 3.5788e1
+B F = 0.100000  w today -0.82 : delta = 9.485006e-4  v0 = 0.707377  w = -0.82000000  fit: w0 = -0.9419, wa = -0.1377  theta today = 0.70377  m_5/H0 = 10.3008  G_x/(H0/Mbar)^2 = 3.6306e1
+B F = 0.100000  w today -0.7  : delta = 1.161284e-3  v0 = 0.722984  w = -0.70000000  fit: w0 = -0.9024, wa = -0.2311  theta today = 0.91391  m_5/H0 = 10.4138  G_x/(H0/Mbar)^2 = 3.7107e1
 B F = 0.165930: cutoff k_max/M_Pl for m_star = 0.3                                                                  1.0000000000e0
-B F = 0.165930  w today -0.95 : delta = 1.571187e-2  v0 = 0.696476  w = -0.95000000  fit: w0 = -0.9749, wa = -0.0562  theta today = 0.40812  m_5/H0 = 6.1599  G_x/(H0/Mbar)^2 = 4.7156e0
-B F = 0.165930  w today -0.9  : delta = 2.169243e-2  v0 = 0.708120  w = -0.90000000  fit: w0 = -0.9499, wa = -0.1125  theta today = 0.57726  m_5/H0 = 6.2112  G_x/(H0/Mbar)^2 = 4.7945e0
-B F = 0.165930  w today -0.82 : delta = 2.800683e-2  v0 = 0.727118  w = -0.82000000  fit: w0 = -0.9097, wa = -0.2027  theta today = 0.77478  m_5/H0 = 6.2940  G_x/(H0/Mbar)^2 = 4.9231e0
-B F = 0.165930  w today -0.7  : delta = 3.413355e-2  v0 = 0.756525  w = -0.70000000  fit: w0 = -0.8493, wa = -0.3385  theta today = 1.00123  m_5/H0 = 6.4200  G_x/(H0/Mbar)^2 = 5.1222e0
+B F = 0.165930  w today -0.95 : delta = 1.571187e-2  v0 = 0.696476  w = -0.95000000  fit: w0 = -0.9750, wa = -0.0561  theta today = 0.40812  m_5/H0 = 6.1599  G_x/(H0/Mbar)^2 = 4.7156e0
+B F = 0.165930  w today -0.9  : delta = 2.169243e-2  v0 = 0.708120  w = -0.90000000  fit: w0 = -0.9500, wa = -0.1122  theta today = 0.57726  m_5/H0 = 6.2112  G_x/(H0/Mbar)^2 = 4.7945e0
+B F = 0.165930  w today -0.82 : delta = 2.800683e-2  v0 = 0.727118  w = -0.82000000  fit: w0 = -0.9099, wa = -0.2022  theta today = 0.77478  m_5/H0 = 6.2940  G_x/(H0/Mbar)^2 = 4.9231e0
+B F = 0.165930  w today -0.7  : delta = 3.413355e-2  v0 = 0.756525  w = -0.70000000  fit: w0 = -0.8496, wa = -0.3377  theta today = 1.00123  m_5/H0 = 6.4200  G_x/(H0/Mbar)^2 = 5.1222e0
 B F = 0.340000: cutoff k_max/M_Pl for m_star = 0.3                                                                  2.0490617482e0
 B F = 0.340000  w today -0.95 : delta = 1.866271e-1  v0 = 0.718151  w = -0.95000000  fit: w0 = -0.9613, wa = -0.0740  theta today = 0.53556  m_5/H0 = 3.0526  G_x/(H0/Mbar)^2 = 2.7582e-1
-B F = 0.340000  w today -0.9  : delta = 2.556829e-1  v0 = 0.751714  w = -0.90000000  fit: w0 = -0.9228, wa = -0.1479  theta today = 0.75046  m_5/H0 = 3.1232  G_x/(H0/Mbar)^2 = 2.8871e-1
-B F = 0.340000  w today -0.82 : delta = 3.264661e-1  v0 = 0.806326  w = -0.82000000  fit: w0 = -0.8617, wa = -0.2656  theta today = 0.99304  m_5/H0 = 3.2346  G_x/(H0/Mbar)^2 = 3.0969e-1
-B F = 0.340000  w today -0.7  : delta = 3.923402e-1  v0 = 0.890556  w = -0.70000000  fit: w0 = -0.7710, wa = -0.4415  theta today = 1.25812  m_5/H0 = 3.3994  G_x/(H0/Mbar)^2 = 3.4204e-1
+B F = 0.340000  w today -0.9  : delta = 2.556829e-1  v0 = 0.751714  w = -0.90000000  fit: w0 = -0.9228, wa = -0.1478  theta today = 0.75046  m_5/H0 = 3.1232  G_x/(H0/Mbar)^2 = 2.8871e-1
+B F = 0.340000  w today -0.82 : delta = 3.264661e-1  v0 = 0.806326  w = -0.82000000  fit: w0 = -0.8618, wa = -0.2654  theta today = 0.99304  m_5/H0 = 3.2346  G_x/(H0/Mbar)^2 = 3.0969e-1
+B F = 0.340000  w today -0.7  : delta = 3.923402e-1  v0 = 0.890556  w = -0.70000000  fit: w0 = -0.7712, wa = -0.4411  theta today = 1.25812  m_5/H0 = 3.3994  G_x/(H0/Mbar)^2 = 3.4204e-1
 B F = 1.000000: cutoff k_max/M_Pl for m_star = 0.3                                                                  6.0266522007e0
 B F = 1.000000  w today -0.95 : delta = 9.497424e-1  v0 = 0.924128  w = -0.95000000  fit: w0 = -0.9523, wa = -0.0759  theta today = 1.10916  m_5/H0 = 1.1774  G_x/(H0/Mbar)^2 = 4.7431e-3
-B F = 1.000000  w today -0.9  : delta = 1.225767e0  v0 = 1.164650  w = -0.90000000  fit: w0 = -0.9051, wa = -0.1514  theta today = 1.45302  m_5/H0 = 1.3217  G_x/(H0/Mbar)^2 = 5.9776e-3
+B F = 1.000000  w today -0.9  : delta = 1.225767e0  v0 = 1.164650  w = -0.90000000  fit: w0 = -0.9051, wa = -0.1513  theta today = 1.45302  m_5/H0 = 1.3217  G_x/(H0/Mbar)^2 = 5.9776e-3
 B F = 1.000000  w today -0.82 : delta = 1.460591e0  v0 = 1.552943  w = -0.82000000  fit: w0 = -0.8304, wa = -0.2712  theta today = 1.76930  m_5/H0 = 1.5262  G_x/(H0/Mbar)^2 = 7.9705e-3
-B F = 1.000000  w today -0.7  : delta = 1.639869e0  v0 = 2.145223  w = -0.70000000  fit: w0 = -0.7205, wa = -0.4491  theta today = 2.04560  m_5/H0 = 1.7938  G_x/(H0/Mbar)^2 = 1.1010e-2
+B F = 1.000000  w today -0.7  : delta = 1.639869e0  v0 = 2.145223  w = -0.70000000  fit: w0 = -0.7205, wa = -0.4490  theta today = 2.04560  m_5/H0 = 1.7938  G_x/(H0/Mbar)^2 = 1.1010e-2
 check DK6 verified -- every solution: h = 1 today (1e-8), w today = target (1e-8), 0 < theta < pi today
 ALL CHECKS VERIFIED
 exit 0

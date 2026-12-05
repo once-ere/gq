@@ -127,145 +127,145 @@ check DK5	verified -- BDF2 converges at second order: ratio 3.9950
 B F = 0.050000: cutoff k_max/M_Pl for m_star = 0.3	3.013326100342e-1
 B F = 0.050000, w today -0.95: delta	6.586977039054e-8
 B F = 0.050000, w today -0.95: v0	6.877840443461e-1
-B F = 0.050000, w today -0.95: w0_fit	-9.917757029960e-1
-B F = 0.050000, w today -0.95: wa_fit	-2.008571111734e-2
+B F = 0.050000, w today -0.95: w0_fit	-9.917957875210e-1
+B F = 0.050000, w today -0.95: wa_fit	-2.003636260727e-2
 B F = 0.050000, w today -0.95: theta today	3.419455568285e-1
 B F = 0.050000, w today -0.95: m_5/H0	2.031429119137e1
 B F = 0.050000, w today -0.95: G_x/(H0/Mbar)^2 for m_star = 0.3	5.648079191560e2
 B F = 0.050000, w today -0.9: delta	9.128495284924e-8
 B F = 0.050000, w today -0.9: v0	6.906063349346e-1
-B F = 0.050000, w today -0.9: w0_fit	-9.834757112172e-1
-B F = 0.050000, w today -0.9: wa_fit	-4.035425927882e-2
+B F = 0.050000, w today -0.9: w0_fit	-9.835158392619e-1
+B F = 0.050000, w today -0.9: wa_fit	-4.025567247432e-2
 B F = 0.050000, w today -0.9: theta today	4.852236841185e-1
 B F = 0.050000, w today -0.9: m_5/H0	2.035592790714e1
 B F = 0.050000, w today -0.9: G_x/(H0/Mbar)^2 for m_star = 0.3	5.671255828001e2
 B F = 0.050000, w today -0.82: delta	1.185228474928e-7
 B F = 0.050000, w today -0.82: v0	6.952053416524e-1
-B F = 0.050000, w today -0.82: w0_fit	-9.700304189035e-1
-B F = 0.050000, w today -0.82: wa_fit	-7.318316857319e-2
+B F = 0.050000, w today -0.82: w0_fit	-9.701025271352e-1
+B F = 0.050000, w today -0.82: wa_fit	-7.300604092407e-2
 B F = 0.050000, w today -0.82: theta today	6.546286750086e-1
 B F = 0.050000, w today -0.82: m_5/H0	2.042359432107e1
 B F = 0.050000, w today -0.82: G_x/(H0/Mbar)^2 for m_star = 0.3	5.709022848562e2
 B F = 0.050000, w today -0.7: delta	1.455479397978e-7
 B F = 0.050000, w today -0.7: v0	7.023096093960e-1
-B F = 0.050000, w today -0.7: w0_fit	-9.494531518181e-1
-B F = 0.050000, w today -0.7: wa_fit	-1.234149140497e-1
-B F = 0.050000, w today -0.7: theta today	8.525221113496e-1
+B F = 0.050000, w today -0.7: w0_fit	-9.495730092112e-1
+B F = 0.050000, w today -0.7: wa_fit	-1.231205695403e-1
+B F = 0.050000, w today -0.7: theta today	8.525221113497e-1
 B F = 0.050000, w today -0.7: m_5/H0	2.052768290961e1
 B F = 0.050000, w today -0.7: G_x/(H0/Mbar)^2 for m_star = 0.3	5.767363060353e2
 B F = 0.100000: cutoff k_max/M_Pl for m_star = 0.3	6.026652200683e-1
 B F = 0.100000, w today -0.95: delta	5.290747758895e-4
 B F = 0.100000, w today -0.95: v0	6.910994903396e-1
-B F = 0.100000, w today -0.95: w0_fit	-9.839003782533e-1
-B F = 0.100000, w today -0.95: wa_fit	-3.814692574502e-2
-B F = 0.100000, w today -0.95: theta today	3.687357264481e-1
+B F = 0.100000, w today -0.95: w0_fit	-9.839682910182e-1
+B F = 0.100000, w today -0.95: wa_fit	-3.797389587255e-2
+B F = 0.100000, w today -0.95: theta today	3.687357264482e-1
 B F = 0.100000, w today -0.95: m_5/H0	1.018159729860e1
 B F = 0.100000, w today -0.95: G_x/(H0/Mbar)^2 for m_star = 0.3	3.547066011102e1
 B F = 0.100000, w today -0.9: delta	7.321404562407e-4
 B F = 0.100000, w today -0.9: v0	6.972866693082e-1
-B F = 0.100000, w today -0.9: w0_fit	-9.677162151101e-1
-B F = 0.100000, w today -0.9: wa_fit	-7.649254759979e-2
+B F = 0.100000, w today -0.9: w0_fit	-9.678518764395e-1
+B F = 0.100000, w today -0.9: wa_fit	-7.614688227913e-2
 B F = 0.100000, w today -0.9: theta today	5.226306514383e-1
 B F = 0.100000, w today -0.9: m_5/H0	1.022707193659e1
 B F = 0.100000, w today -0.9: G_x/(H0/Mbar)^2 for m_star = 0.3	3.578821688150e1
 B F = 0.100000, w today -0.82: delta	9.485005991724e-4
 B F = 0.100000, w today -0.82: v0	7.073771672250e-1
-B F = 0.100000, w today -0.82: w0_fit	-9.416336652638e-1
-B F = 0.100000, w today -0.82: wa_fit	-1.382865629075e-1
+B F = 0.100000, w today -0.82: w0_fit	-9.418773597387e-1
+B F = 0.100000, w today -0.82: wa_fit	-1.376655566640e-1
 B F = 0.100000, w today -0.82: theta today	7.037732601730e-1
 B F = 0.100000, w today -0.82: m_5/H0	1.030080458429e1
 B F = 0.100000, w today -0.82: G_x/(H0/Mbar)^2 for m_star = 0.3	3.630611137711e1
 B F = 0.100000, w today -0.7: delta	1.161284123610e-3
 B F = 0.100000, w today -0.7: v0	7.229842405505e-1
-B F = 0.100000, w today -0.7: w0_fit	-9.020337680825e-1
-B F = 0.100000, w today -0.7: wa_fit	-2.320931790092e-1
-B F = 0.100000, w today -0.7: theta today	9.139108208303e-1
+B F = 0.100000, w today -0.7: w0_fit	-9.024385898905e-1
+B F = 0.100000, w today -0.7: wa_fit	-2.310613775637e-1
+B F = 0.100000, w today -0.7: theta today	9.139108208304e-1
 B F = 0.100000, w today -0.7: m_5/H0	1.041381947619e1
 B F = 0.100000, w today -0.7: G_x/(H0/Mbar)^2 for m_star = 0.3	3.710714393609e1
 B F = 0.165930: cutoff k_max/M_Pl for m_star = 0.3	1.000000000000e0
 B F = 0.165930, w today -0.95: delta	1.571186913423e-2
 B F = 0.165930, w today -0.95: v0	6.964755153816e-1
-B F = 0.165930, w today -0.95: w0_fit	-9.749364616467e-1
-B F = 0.165930, w today -0.95: wa_fit	-5.620808150374e-2
+B F = 0.165930, w today -0.95: w0_fit	-9.749865959901e-1
+B F = 0.165930, w today -0.95: wa_fit	-5.607846546690e-2
 B F = 0.165930, w today -0.95: theta today	4.081185581613e-1
 B F = 0.165930, w today -0.95: m_5/H0	6.159914514484e0
 B F = 0.165930, w today -0.95: G_x/(H0/Mbar)^2 for m_star = 0.3	4.715622892557e0
 B F = 0.165930, w today -0.9: delta	2.169242996577e-2
 B F = 0.165930, w today -0.9: v0	7.081197266631e-1
-B F = 0.165930, w today -0.9: w0_fit	-9.498615665256e-1
-B F = 0.165930, w today -0.9: wa_fit	-1.124772118475e-1
+B F = 0.165930, w today -0.9: w0_fit	-9.499618157213e-1
+B F = 0.165930, w today -0.9: wa_fit	-1.122180181793e-1
 B F = 0.165930, w today -0.9: theta today	5.772565247058e-1
 B F = 0.165930, w today -0.9: m_5/H0	6.211194155022e0
 B F = 0.165930, w today -0.9: G_x/(H0/Mbar)^2 for m_star = 0.3	4.794462289022e0
 B F = 0.165930, w today -0.82: delta	2.800683475001e-2
 B F = 0.165930, w today -0.82: v0	7.271182545899e-1
-B F = 0.165930, w today -0.82: w0_fit	-9.097007348875e-1
-B F = 0.165930, w today -0.82: wa_fit	-2.026698220510e-1
+B F = 0.165930, w today -0.82: w0_fit	-9.098810940812e-1
+B F = 0.165930, w today -0.82: wa_fit	-2.022034651817e-1
 B F = 0.165930, w today -0.82: theta today	7.747849844576e-1
 B F = 0.165930, w today -0.82: m_5/H0	6.293964404806e0
 B F = 0.165930, w today -0.82: G_x/(H0/Mbar)^2 for m_star = 0.3	4.923095516232e0
 B F = 0.165930, w today -0.7: delta	3.413355488431e-2
 B F = 0.165930, w today -0.7: v0	7.565245233755e-1
-B F = 0.165930, w today -0.7: w0_fit	-8.493050733627e-1
-B F = 0.165930, w today -0.7: wa_fit	-3.384542894487e-1
+B F = 0.165930, w today -0.7: w0_fit	-8.496053131252e-1
+B F = 0.165930, w today -0.7: wa_fit	-3.376778379040e-1
 B F = 0.165930, w today -0.7: theta today	1.001228818097e0
 B F = 0.165930, w today -0.7: m_5/H0	6.419973919576e0
 B F = 0.165930, w today -0.7: G_x/(H0/Mbar)^2 for m_star = 0.3	5.122196376503e0
 B F = 0.340000: cutoff k_max/M_Pl for m_star = 0.3	2.049061748232e0
 B F = 0.340000, w today -0.95: delta	1.866271025679e-1
 B F = 0.340000, w today -0.95: v0	7.181514781603e-1
-B F = 0.340000, w today -0.95: w0_fit	-9.612726529968e-1
-B F = 0.340000, w today -0.95: wa_fit	-7.403790211239e-2
+B F = 0.340000, w today -0.95: w0_fit	-9.612958895818e-1
+B F = 0.340000, w today -0.95: wa_fit	-7.397613365231e-2
 B F = 0.340000, w today -0.95: theta today	5.355593146692e-1
 B F = 0.340000, w today -0.95: m_5/H0	3.052634033684e0
 B F = 0.340000, w today -0.95: G_x/(H0/Mbar)^2 for m_star = 0.3	2.758221177524e-1
 B F = 0.340000, w today -0.9: delta	2.556828528369e-1
 B F = 0.340000, w today -0.9: v0	7.517135529979e-1
-B F = 0.340000, w today -0.9: w0_fit	-9.227879596356e-1
-B F = 0.340000, w today -0.9: wa_fit	-1.478785904682e-1
+B F = 0.340000, w today -0.9: w0_fit	-9.228349140732e-1
+B F = 0.340000, w today -0.9: wa_fit	-1.477538186022e-1
 B F = 0.340000, w today -0.9: theta today	7.504574003385e-1
 B F = 0.340000, w today -0.9: m_5/H0	3.123150427735e0
 B F = 0.340000, w today -0.9: G_x/(H0/Mbar)^2 for m_star = 0.3	2.887123823266e-1
 B F = 0.340000, w today -0.82: delta	3.264660757410e-1
 B F = 0.340000, w today -0.82: v0	8.063261827617e-1
-B F = 0.340000, w today -0.82: w0_fit	-8.616879135114e-1
-B F = 0.340000, w today -0.82: wa_fit	-2.656423053539e-1
+B F = 0.340000, w today -0.82: w0_fit	-8.617737596531e-1
+B F = 0.340000, w today -0.82: wa_fit	-2.654143070314e-1
 B F = 0.340000, w today -0.82: theta today	9.930379588789e-1
 B F = 0.340000, w today -0.82: m_5/H0	3.234611257003e0
 B F = 0.340000, w today -0.82: G_x/(H0/Mbar)^2 for m_star = 0.3	3.096875827621e-1
 B F = 0.340000, w today -0.7: delta	3.923402044523e-1
 B F = 0.340000, w today -0.7: v0	8.905562906825e-1
-B F = 0.340000, w today -0.7: w0_fit	-7.710374877136e-1
-B F = 0.340000, w today -0.7: wa_fit	-4.415116730928e-1
+B F = 0.340000, w today -0.7: w0_fit	-7.711836553673e-1
+B F = 0.340000, w today -0.7: wa_fit	-4.411237377185e-1
 B F = 0.340000, w today -0.7: theta today	1.258117955255e0
 B F = 0.340000, w today -0.7: m_5/H0	3.399361882954e0
 B F = 0.340000, w today -0.7: G_x/(H0/Mbar)^2 for m_star = 0.3	3.420380372996e-1
 B F = 1.000000: cutoff k_max/M_Pl for m_star = 0.3	6.026652200683e0
 B F = 1.000000, w today -0.95: delta	9.497423653241e-1
 B F = 1.000000, w today -0.95: v0	9.241277775952e-1
-B F = 1.000000, w today -0.95: w0_fit	-9.523129268635e-1
-B F = 1.000000, w today -0.95: wa_fit	-7.590377743621e-2
+B F = 1.000000, w today -0.95: w0_fit	-9.523180313885e-1
+B F = 1.000000, w today -0.95: wa_fit	-7.588937846878e-2
 B F = 1.000000, w today -0.95: theta today	1.109156439769e0
 B F = 1.000000, w today -0.95: m_5/H0	1.177366411273e0
 B F = 1.000000, w today -0.95: G_x/(H0/Mbar)^2 for m_star = 0.3	4.743082979575e-3
 B F = 1.000000, w today -0.9: delta	1.225767231291e0
 B F = 1.000000, w today -0.9: v0	1.164650038234e0
-B F = 1.000000, w today -0.9: w0_fit	-9.050774033077e-1
-B F = 1.000000, w today -0.9: wa_fit	-1.513721180332e-1
+B F = 1.000000, w today -0.9: w0_fit	-9.050885096290e-1
+B F = 1.000000, w today -0.9: wa_fit	-1.513410135685e-1
 B F = 1.000000, w today -0.9: theta today	1.453021268117e0
 B F = 1.000000, w today -0.9: m_5/H0	1.321731840182e0
 B F = 1.000000, w today -0.9: G_x/(H0/Mbar)^2 for m_star = 0.3	5.977562743417e-3
 B F = 1.000000, w today -0.82: delta	1.460591205578e0
 B F = 1.000000, w today -0.82: v0	1.552943220972e0
-B F = 1.000000, w today -0.82: w0_fit	-8.304173393406e-1
-B F = 1.000000, w today -0.82: wa_fit	-2.712403358165e-1
+B F = 1.000000, w today -0.82: w0_fit	-8.304398703463e-1
+B F = 1.000000, w today -0.82: wa_fit	-2.711778180709e-1
 B F = 1.000000, w today -0.82: theta today	1.769299331549e0
 B F = 1.000000, w today -0.82: m_5/H0	1.526242061882e0
 B F = 1.000000, w today -0.82: G_x/(H0/Mbar)^2 for m_star = 0.3	7.970476310976e-3
 B F = 1.000000, w today -0.7: delta	1.639868833286e0
 B F = 1.000000, w today -0.7: v0	2.145223023954e0
-B F = 1.000000, w today -0.7: w0_fit	-7.204606606486e-1
-B F = 1.000000, w today -0.7: wa_fit	-4.491009641640e-1
+B F = 1.000000, w today -0.7: w0_fit	-7.205043701142e-1
+B F = 1.000000, w today -0.7: wa_fit	-4.489809297607e-1
 B F = 1.000000, w today -0.7: theta today	2.045602605306e0
 B F = 1.000000, w today -0.7: m_5/H0	1.793832360041e0
 B F = 1.000000, w today -0.7: G_x/(H0/Mbar)^2 for m_star = 0.3	1.101035058029e-2
