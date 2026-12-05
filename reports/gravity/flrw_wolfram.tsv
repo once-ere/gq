@@ -1,0 +1,7 @@
+"id"	"what"	"verdict"
+"G1"	"omega_{IJ mu} antisymmetric in I, J"	"verified"
+"G2"	"[Omega_mu, gamma^K] + omega^K_{J mu} gamma^J = 0"	"verified"
+"G3"	"Omega_t = 0, Omega_j = (a'/2) gamma^0 gamma^j"	"verified"
+"G4"	"Dirac operator = gamma^0 (d_t + 3 H_FL/2) + (1/a) gamma^j d_j"	"verified"
+"G5"	"spinor curvature = (1/4) Rs_{mu nu IJ} (1/2)[gamma^I, gamma^J]  (coefficient 1/4)"	"verified"
+"G6"	"scalar curvature from Rs: magnitude 6 (a''/a + H_FL^2); value found: (-6*(Derivative[1][a][t]^2 + a[t]*Derivative[2][a][t]))/a[t]^2"	"verified"
