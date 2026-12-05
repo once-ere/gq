@@ -48,10 +48,10 @@ This is the provenance file of one document of PROJECT gq: the document with the
 The files of the document and the tables written by its programs, as they were when this provenance was made (SHA-256 is a fingerprint of the content of a file: two files with the same SHA-256 have the same content). The PDF file of the document and the files of its four figures (\texttt{figures/\allowbreak{}fig\_\allowbreak{}axial\_\allowbreak{}potential}, \texttt{fig\_\allowbreak{}dark\_\allowbreak{}energy\_\allowbreak{}w}, \texttt{fig\_\allowbreak{}w0\_\allowbreak{}wa}, \texttt{fig\_\allowbreak{}axial\_\allowbreak{}start}, each as \texttt{.pdf} and \texttt{.png}) are not in the list, because each carries the date and time at which it was made and so changes its fingerprint each time it is made again, although its content stays the same.
 
 \begin{Verbatim}[fontsize=\small,frame=single,breaklines=true,breakanywhere=true]
-docs/S6_dark_matter_dark_energy.md   (253730 bytes)
-    sha256 96cf26bd315bc085b519821b6e164468c2936a3dc6770a23124d19939f41ba49
-docs/S6_dark_matter_dark_energy.tex   (267316 bytes)
-    sha256 6fd8c5188eaa9a6f675e9a5150bfa1e9ad5500cd4431e7fd7aac2efc32b41961
+docs/S6_dark_matter_dark_energy.md   (254511 bytes)
+    sha256 fd318813b77421d2966b9cebcd72ff9fd89af6c104ec7c86bc925e7bb15176c4
+docs/S6_dark_matter_dark_energy.tex   (268123 bytes)
+    sha256 7334b0933fe11d014d00e1d4236f04c88e5be77e5fc48974562b37bcfd60ea7f
 reports/darkenergy/axial_wolfram.tsv   (2021 bytes)
     sha256 f2c78d6100ec167c7dc2525b841fba9af034880f6ad79dd6e562ad3a806c78d3
 reports/darkenergy/results_rust.tsv   (9224 bytes)
@@ -3388,7 +3388,7 @@ if __name__ == "__main__":
 \addcontentsline{toc}{section}{7. What is not verified by a program, said plainly}
 \begin{enumerate}
 \item \textbf{The one-loop approximation with a sharp cutoff.} Everything about the potential and the collective modes is computed in it. Its results depend on the cutoff; the relation $m_{\rm A}=2m_{\rm ds}$ is exact within it, not beyond it.
-\item \textbf{From the trace to the Lagrangian of a mode} (Section 5.4 of the document). The program verifies the trace. By hand: $\int\frac{d^4k}{(2\pi)^4}\frac{1}{k^2-M^2}=-iI_1$ and $\int\frac{d^4k}{(2\pi)^4}\frac{1}{(k^2-M^2)((k+p)^2-M^2)}=iI_2$ (the time component of $k$ is turned to the imaginary axis); the first bracket of the trace then gives $\tfrac i2\cdot4\cdot2\cdot(-iI_1)=4I_1$ and the second $\tfrac i2\cdot(-4)(p^2-\mu^2)\cdot iI_2=2I_2(p^2-\mu^2)$; with $1/G_{\rm P}=8I_1$ the constant terms cancel. A shift of the integration variable is used for one of the two terms of the first bracket; with a sharp cutoff this is correct only up to terms that vanish when the cutoff is large compared with the momentum $p$.
+\item \textbf{From the trace to the Lagrangian of a mode} (Section 5.4 of the document). The program verifies the trace. By hand: $\int\frac{d^4k}{(2\pi)^4}\frac{1}{k^2-M^2}=-iI_1$ and $\int\frac{d^4k}{(2\pi)^4}\frac{1}{(k^2-M^2)((k+p)^2-M^2)}=iI_2$ (the time component of $k$ is turned to the imaginary axis); the first bracket of the trace then gives $\tfrac i2\cdot4\cdot2\cdot(-iI_1)=4I_1$ and the second $\tfrac i2\cdot(-4)(p^2-m_{\rm mode}^2)\cdot iI_2=2I_2(p^2-m_{\rm mode}^2)$ ($m_{\rm mode}$ is the mass of the mode); with $1/G_{\rm P}=8I_1$ the constant terms cancel. A shift of the integration variable is used for one of the two terms of the first bracket; with a sharp cutoff this is correct only up to terms that vanish when the cutoff is large compared with the momentum $p$.
 \item \textbf{The equations of the axial mode in the expanding universe} are the standard ones, quoted; their form in the variables of the document was derived by hand. That the three programs agree shows that the three solve the same equations correctly, not that the equations are right.
 \item \textbf{The starting velocity.} While matter dominates, $d\ln\mathsf h/d\mathsf N=-\tfrac32$ and $1/\mathsf h^2\propto e^{3\mathsf N}$. Trying $\mathsf y=\mathsf c\,\sin\delta_{\rm A}/\mathsf h^2$ with the angle held fixed in the equation for $\mathsf y$ gives $3\mathsf y=-\tfrac32\mathsf y+\tfrac{3\mathsf v_0}{2F_{\rm A}}\sin\delta_{\rm A}/\mathsf h^2$, so $\mathsf c=\mathsf v_0/(3F_{\rm A})$. Here $\mathsf y=F_{\rm A}\,d\vartheta_{\rm A}/d\mathsf N$, $\mathsf N$ is the logarithm of the scale factor, $\mathsf h$ the Hubble rate in units of its present value, and $\mathsf v_0$ the height of the potential in units of the critical density.
 \item \textbf{Radiation and everything else are left out of the expansion histories}: the universe of Section 6 of the document contains matter and the axial mode only. The effect was not computed; it is small because the field does not move at early times.
@@ -3418,7 +3418,7 @@ if __name__ == "__main__":
 \section*{9. How the document meets the rules of the project}
 \addcontentsline{toc}{section}{9. How the document meets the rules of the project}
 {\small
-\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr 0.321\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.679\linewidth-2\tabcolsep\relax}}
+\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr 0.292\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.708\linewidth-2\tabcolsep\relax}}
 \toprule
 \textbf{rule (in brief)} & \textbf{how it is met, or where it is not} \\
 \midrule\endhead
@@ -3428,7 +3428,7 @@ if __name__ == "__main__":
 {}3: Markdown, LaTeX and PDF versions & the document and this file each exist as \texttt{.md}, \texttt{.tex} and \texttt{.pdf} \\
 {}4 and 10: complete in itself, no reference to other files & the document defines every symbol it uses, restates the model, prints every program it relies on, and mentions no other document \\
 {}5: pushed at once & committed and pushed to the repository of the project when made \\
-{}8: unique symbols & the new symbols do not collide with any other of the project: $\Xi^\iota$ for the scalar order parameter (the letter $\Sigma$ is kept for the generators of the Lorentz group); $\alpha_{\rm A}$, $\beta_{\rm A}$, $\vartheta_{\rm A}$ for the three angles; $\mathfrak a$ for the axial mode; $\mathsf N$ for the logarithm of the scale factor; $\mathsf h$, $\mathsf y$, $\mathsf v_0$; $\bar M_{\rm Pl}$ for the reduced Planck mass. The letter $\Omega$ with a roman subscript is a density in units of the critical density; the spinor connection of the project, which is also written with $\Omega$, does not occur in the document \\
+{}8: unique symbols & the new symbols do not collide with any other of the project: $\Xi^\iota$ for the scalar order parameter (the letter $\Sigma$ is kept for the generators of the Lorentz group); $m_{\rm mode}$ for the mass of a collective mode (the letter $\mu$ is an index); $\mathsf K_{\rm gas}$ and $C_{\rm LE}$ for two constants of a cold gas (the letter $K$ is an index, and $C$ with a decoration is the charge-conjugation matrix); $\alpha_{\rm A}$, $\beta_{\rm A}$, $\vartheta_{\rm A}$ for the three angles; $\mathfrak a$ for the axial mode; $\mathsf N$ for the logarithm of the scale factor; $\mathsf h$, $\mathsf y$, $\mathsf v_0$; $\bar M_{\rm Pl}$ for the reduced Planck mass. The letter $\Omega$ with a roman subscript is a density in units of the critical density; the spinor connection of the project, which is also written with $\Omega$, does not occur in the document \\
 {}9: commented source code, instructions, execution, figures & seven programs in three languages (Rust first, as the rules prefer; Python; Wolfram), all executed; four figures, each made by a program: the potential of the angle, the equation of state against redshift, the plane of $w_0$ and $w_a$ with the observations, the required starting angle against the cutoff. The preference of the author for the SUNDIALS solvers over Runge-Kutta methods is met (IDA in the Wolfram program, the backward differentiation formula and the trapezoidal rule in the others) \\
 {}item [3]: change the potential if no viable identification exists & done: version 2; the reading of the condition is stated in Section 2 of this file \\
 \bottomrule

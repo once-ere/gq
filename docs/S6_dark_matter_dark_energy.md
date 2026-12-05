@@ -64,6 +64,7 @@ four-vector $k$, $\gamma\!\cdot\!k=\gamma^\mu k_\mu$ and $k^2=k^\mu k_\mu$.
 | $m_{\rm ds}$, $G_{\rm P}$ | the mass parameter of the dark spinor (it may be zero) and the quartic coupling (dimension mass$^{-2}$, positive) |
 | $\Upsilon^\iota$, $\Xi^\iota$ | the order parameters: $\Upsilon^\iota=-G_{\rm P}\langle P_\iota\rangle$ (pseudoscalar) and, in version 2, $\Xi^\iota=-G_{\rm P}\langle S_\iota\rangle$ (scalar); both have the dimension of a mass |
 | $\upsilon_\star$, $m_\star$ | the length of the order parameter in the vacuum, and the mass $m_\star=\sqrt{m_{\rm ds}^2+\upsilon_\star^2}$ of both members of the dark spinor after the first breaking |
+| $\mathsf M_{\rm op}$, $\mathsf C$, $\mathsf\Gamma$, $\mathsf Z$, $m_{\rm mode}$ | (Sections 5.2 and 5.4) the mass matrix of the dark spinor for given order parameters; the matrix in the numerator of its propagator; the matrix through which a fluctuation of an order parameter couples to the dark spinor; the factor of the kinetic term of that fluctuation; its mass |
 | $I_1(M)$, $I_2(M)$ | the two loop integrals $\int\frac{d^4k}{(2\pi)^4}\frac{1}{k^2+M^2}$ and $\int\frac{d^4k}{(2\pi)^4}\frac{1}{(k^2+M^2)^2}$ over Euclidean four-momenta with $\vert k\vert\le\mathsf k_{\max}$; $I_2(M,p^2)$ is the same as $I_2$ with $(k^2+M^2)((k+p)^2+M^2)$ in the denominator |
 | $\mu_{\rm N}$, $n_{\rm N}$, $\mathsf k_{\rm F}$ | the chemical potential and the density of dark fermion number; the Fermi momentum $\sqrt{\mu_{\rm N}^2-m_\star^2}$ |
 | $G_{\rm pair}$, $\Delta_0$ | the coupling of the pairing interaction and the gap of the superfluid of pairs |
@@ -96,7 +97,8 @@ four-vector $k$, $\gamma\!\cdot\!k=\gamma^\mu k_\mu$ and $k^2=k^\mu k_\mu$.
 | $w_{\rm de}$ | the equation of state of the axial mode as dark energy (pressure over energy density) |
 | $w_0$, $w_a$ | the two numbers of the straight-line description $w_{\rm de}\approx w_0+w_a(1-a_{\rm FL})$ that the surveys report |
 | $\xi_{\mathcal Z}$, $\Delta N_{\rm eff}$ | the temperature of a gas of zeugons divided by the temperature of the photons; the energy density of extra radiation in units of the energy density of one kind of neutrino |
-| $R_{\rm ball}$, $M_{\rm ball}$, $\mu_{\rm c}$ | radius and mass of a static ball of the superfluid ("dark ball"), and the chemical potential at its centre |
+| $R_{\rm ball}$, $M_{\rm ball}$, $\mu_{\rm c}$, $m_{\rm gr}(r)$ | radius and mass of a static ball of the superfluid ("dark ball"), and the chemical potential at its centre; the mass inside the radius $r$ |
+| $\mathsf K_{\rm gas}$, $C_{\rm LE}$ | (Section 4.2) the constant in the pressure of a cold gas of fermions, and the constant in the relation between the mass and the radius of a ball of such a gas |
 | $\Theta_{\mu\nu}$, $\mathcal J^\mu_{\rm ax}$ | the energy-momentum tensor; the axial current $\bar\Psi(\gamma^\mu\gamma^{\rm ch}\otimes1_2)\Psi$ |
 
 **Words.** *Dark matter*: matter that is known only by its gravity; today its pressure is negligible ("cold"), and its
@@ -240,8 +242,8 @@ Criterion (i) is met by a wide margin for every mass above the phase-space bound
 
 **The phase-space bound.** Fermions cannot be packed more densely than the Pauli principle allows. The smallest
 galaxies that are dominated by dark matter hold about $10^7M_\odot$ within about 300 pc. A cold gas of four fermion modes of
-mass $m$, held together by its own gravity, has the pressure $P=K\rho^{5/3}$ with $K=\tfrac15(6\pi^2/4)^{2/3}m^{-8/3}$, and its mass and
-radius obey $M_{\rm ball}R_{\rm ball}^3=C/(G_{\rm Newton}^3m^8)$ with $C=22.967$ (computed in the Python program from the Lane-Emden
+mass $m$, held together by its own gravity, has the pressure $P_{\rm E}=\mathsf K_{\rm gas}\rho_{\rm E}^{5/3}$ with $\mathsf K_{\rm gas}=\tfrac15(6\pi^2/4)^{2/3}m^{-8/3}$, and its mass and
+radius obey $M_{\rm ball}R_{\rm ball}^3=C_{\rm LE}/(G_{\rm Newton}^3m^8)$ with $C_{\rm LE}=22.967$ (computed in the Python program from the Lane-Emden
 function of index $3/2$). The gas fits into such a galaxy only if $m_\star\ge0.30$ keV. This estimate agrees in order of
 magnitude with the published bound from the observed galaxies, $m\ge0.13$ keV (95 per cent confidence, the
 model-independent bound of Alvey and others, 2021; read from the abstract).
@@ -427,17 +429,17 @@ once gives, for a fluctuation of four-momentum $p$, the quadratic term
 $$\mathcal L^{(2)}=-\frac{\delta\phi^2}{2G_{\rm P}}+\frac i2\,\delta\phi^2\int\frac{d^4k}{(2\pi)^4}\,
 \frac{{\rm tr}\big[\mathsf\Gamma(\gamma\!\cdot\!k+\mathsf C)\mathsf\Gamma(\gamma\!\cdot\!k+\gamma\!\cdot\!p+\mathsf C)\big]}{(k^2-m_\star^2)\,((k+p)^2-m_\star^2)} .$$
 Check A8 evaluates the trace exactly for the six fluctuations:
-$${\rm tr}[\dots]=4\big[(k^2-m_\star^2)+((k+p)^2-m_\star^2)\big]-4\,(p^2-\mu^2) ,$$
-with a number $\mu^2$ that depends on $\mathsf\Gamma$ (table below). The first bracket cancels one of the two denominators and gives
-$8\cdot(-iI_1)$; the second term gives $-4(p^2-\mu^2)\cdot iI_2$ (the integrals over $k$ are turned to Euclidean momenta; a shift of the
+$${\rm tr}[\dots]=4\big[(k^2-m_\star^2)+((k+p)^2-m_\star^2)\big]-4\,(p^2-m_{\rm mode}^2) ,$$
+with a number $m_{\rm mode}^2$ that depends on $\mathsf\Gamma$ (table below; the program calls it `mu^2`). The first bracket cancels one of the two denominators and gives
+$8\cdot(-iI_1)$; the second term gives $-4(p^2-m_{\rm mode}^2)\cdot iI_2$ (the integrals over $k$ are turned to Euclidean momenta; a shift of the
 integration variable is used, which a sharp cutoff permits only up to terms that are small when the cutoff is large
 compared with $p$). Together:
-$$\mathcal L^{(2)}=\Big[4I_1(m_\star)-\frac{1}{2G_{\rm P}}\Big]\delta\phi^2+2\,I_2(m_\star,p^2)\,(p^2-\mu^2)\,\delta\phi^2
-=\tfrac12\,\mathsf Z\,(p^2-\mu^2)\,\delta\phi^2,\qquad\mathsf Z=4\,I_2(m_\star,p^2) ,$$
+$$\mathcal L^{(2)}=\Big[4I_1(m_\star)-\frac{1}{2G_{\rm P}}\Big]\delta\phi^2+2\,I_2(m_\star,p^2)\,(p^2-m_{\rm mode}^2)\,\delta\phi^2
+=\tfrac12\,\mathsf Z\,(p^2-m_{\rm mode}^2)\,\delta\phi^2,\qquad\mathsf Z=4\,I_2(m_\star,p^2) ,$$
 because the first bracket vanishes by the gap equation $1/G_{\rm P}=8I_1(m_\star)$. This is the Lagrangian of a field of mass
-$\mu$ with the kinetic term $\tfrac12\mathsf Z\,\partial_\mu\delta\phi\,\partial^\mu\delta\phi$:
+$m_{\rm mode}$ with the kinetic term $\tfrac12\mathsf Z\,\partial_\mu\delta\phi\,\partial^\mu\delta\phi$:
 
-| fluctuation | $\mathsf\Gamma$ | $\mu$ | what it is |
+| fluctuation | $\mathsf\Gamma$ | $m_{\rm mode}$ | what it is |
 |:--|:--|:--|:--|
 | $\delta\Upsilon^1$, $\delta\Upsilon^2$ | $i\gamma^{\rm ch}\otimes\tau_1$, $i\gamma^{\rm ch}\otimes\tau_2$ | 0 | the two Goldstone modes of dark isospin; absorbed by $\mathcal Y^\pm_\mu$, which get the mass $m_{\mathcal Y}=g_{\rm I}\upsilon_\star\sqrt{\mathsf Z}$ |
 | $\delta\Upsilon^3$ | $i\gamma^{\rm ch}\otimes\tau_3$ | $2\upsilon_\star$ | the amplitude mode |

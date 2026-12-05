@@ -1,6 +1,6 @@
 # MASTER provenance of PROJECT gq: the symbols of the input files, their identification, and the unique symbols of gq
 Author: PROJECT gq (prepared for Patrick Lee Nash, Ph.D.)
-Date: 5 December 2026, version 3 (version 1 of 4 December 2026, with the symbols of the Lord study, of the dark-sector document and of the superfluid document added to Sections 2.5 and 2.6)
+Date: 5 December 2026, version 4 (version 1 of 4 December 2026; versions 2 and 3 added the symbols of the study of Lord's paper, of the dark sector and of the superfluid; version 4 adds the symbols of the gravity stage and of the dark energy stage, separates the Planck mass from the reduced Planck mass, and no longer mentions other documents)
 
 ## 0. What this file is, and how to read it
 
@@ -25,7 +25,7 @@ ambiguity, and that the solution be proved by a MASTER provenance. This file is 
 input file (for example "in the notebook `4+4.nb`, $\tau[A]$ is a real $8\times8$ matrix"), the description says what the
 symbol means there; it does not ask the reader to open that file.
 
-**Version.** This is version 1. The registry of Section 2 contains every symbol that gq has fixed so far. Each later stage
+**Version.** This is version 4. The registry of Section 2 contains every symbol that gq has fixed so far. Each later stage
 of the project that needs a new symbol adds it here first, checks it against Section 6, and raises the version number.
 A symbol that is not in this registry may not be used in a gq document.
 
@@ -42,7 +42,10 @@ collision: a translation into the symbols of gq, a renaming, or a rule.
 **Units.** The speed of light $c$, the reduced Planck constant $\hbar$ and the Boltzmann constant $k_{\rm B}$ are set to 1:
 time and length are measured in one unit, and energy, momentum, mass and temperature in its inverse. Newton's constant
 of gravitation is written $G_{\rm Newton}$; the *Einstein coupling* is $\kappa_{\rm E}=8\pi G_{\rm Newton}$ and the
-*reduced Planck mass* is $M_{\rm Pl}=(8\pi G_{\rm Newton})^{-1/2}\approx 2.435\times10^{18}\ {\rm GeV}$.
+*Planck mass* is $M_{\rm Pl}=G_{\rm Newton}^{-1/2}\approx1.2209\times10^{19}\ {\rm GeV}$, and the *reduced Planck mass* is
+$\bar M_{\rm Pl}=(8\pi G_{\rm Newton})^{-1/2}=\kappa_{\rm E}^{-1/2}\approx 2.435\times10^{18}\ {\rm GeV}$. (Versions 1 to 3 of this file gave the name
+$M_{\rm Pl}$ to the reduced mass, while every result of the project used it for $G_{\rm Newton}^{-1/2}$; version 4 removes this
+collision of the project with itself.)
 
 **Space-time and metric.** Flat space-time is M31: the real four-dimensional space of the Hermitian $2\times2$ complex
 matrices $x^\mu\sigma_\mu$ (equivalently, of the Hermitian bi-quaternions, Section 2.3), with the coordinates $x^\mu$,
@@ -70,7 +73,7 @@ $\varepsilon_{{\rm LC}\,0123}=-1$. (Lord 1971 uses a symbol with the *lower* val
 **The cutoff and the cosmological constant** are different symbols: the cosmological constant is $\Lambda$; a momentum
 cutoff is $\mathsf k_{\max}$. The letter $\Lambda$ never denotes a cutoff or a Lorentz matrix in gq.
 
-## 2. The registry of the unique symbols of PROJECT gq (version 1)
+## 2. The registry of the unique symbols of PROJECT gq (version 4)
 
 Each row gives the symbol and its one meaning in gq. Symbols marked "context" in a heading are taken over, with the
 same meaning, from the author's context file on M31 (Section 5.11); they are defined here again, because this file
@@ -90,7 +93,7 @@ must be complete in itself.
 | $(+)$, $(-)$ | the two members of a dark-isospin doublet, with $T^3_{\rm I}=+\tfrac12$ and $-\tfrac12$ |
 | $p$ | index of the octonion units, values $0,\dots,7$ |
 | $a,b$ | row and column of a matrix, or component of a column |
-| $s,r$ | the two spin states of a Dirac particle, values $1,2$ |
+| $s,s'$ | the two spin states of a Dirac particle, values $1,2$ (changed in version 4: the letter $r$ is the radial coordinate, Section 2.4) |
 | $\ell,\ell'$ | labels of modes (of creation and annihilation operators, or of Kohn-Sham orbitals) |
 | ${\rm sgn}(j,k,l)$ | three-dimensional Levi-Civita symbol (Section 1) |
 | $\varepsilon_{\rm LC}^{\mu\nu\rho\kappa}$ | four-dimensional Levi-Civita symbol, $\varepsilon_{\rm LC}^{0123}=+1$ |
@@ -154,11 +157,27 @@ must be complete in itself.
 | $C^{\rm Weyl}_{\mu\nu\rho\kappa}$ | the Weyl (conformal curvature) tensor |
 | $G_{\mu\nu}$ | Einstein tensor $R_{\mu\nu}-\tfrac12g_{\mu\nu}R$ |
 | $\Lambda$ | the cosmological constant (and nothing else) |
-| $T^{\mu\nu}$ | the energy-momentum tensor; with a roman subscript naming the source ($T^{\mu\nu}_{\rm ds}$, $T^{\mu\nu}_{\rm cond}$) |
-| $G_{\rm Newton}$, $\kappa_{\rm E}$, $M_{\rm Pl}$ | Newton's constant, $8\pi G_{\rm Newton}$, reduced Planck mass (Section 1) |
+| $\Theta_{\mu\nu}$ | the energy-momentum tensor, the source in Einstein's equations $G_{\mu\nu}=\kappa_{\rm E}\Theta_{\mu\nu}$ (changed in version 4: versions 1 to 3 reserved $T^{\mu\nu}$, but the letter $T$ is the generator of dark isospin) |
+| $G_{\rm Newton}$, $\kappa_{\rm E}$, $M_{\rm Pl}$, $\bar M_{\rm Pl}$ | Newton's constant; $8\pi G_{\rm Newton}$; the Planck mass $G_{\rm Newton}^{-1/2}$; the reduced Planck mass $\kappa_{\rm E}^{-1/2}$ (Section 1) |
 | $a_{\rm FL}(t)$, $H_{\rm FL}$ | scale factor and Hubble rate $\dot a_{\rm FL}/a_{\rm FL}$ of a Friedmann-Lemaitre-Robertson-Walker universe |
 | $\rho_{\rm E}$, $P_{\rm E}$, $w_{\rm E}$ | energy density, pressure, equation-of-state parameter $P_{\rm E}/\rho_{\rm E}$ |
 | $\alpha_{\rm g}(x)$ | the function of an abelian gauge transformation |
+| $\gamma^\mu$, $\gamma^I$ | Dirac matrices with a coordinate index, $\mathfrak e_I{}^\mu\gamma^I$ (they depend on the point), and with a frame index (the constant matrices $\gamma^I_{\rm LL}$, written without the subscript where frames are used) (version 4) |
+| $\mathsf S(x)$, $\mathsf L(x)$, $\mathsf U(x)$ | a local Lorentz transformation of spinors and its Lorentz matrix, $\mathsf S^{-1}\gamma^I\mathsf S=\mathsf L^I{}_J\gamma^J$; a local transformation of the compact group (version 4) |
+| $\mathcal A_\mu$ | the $2\times2$ matrix $g_{\rm I}\mathcal Y^\iota_\mu\tfrac12\tau_\iota+g_{\rm N}\mathcal B_\mu1_2$ of the compact gauge fields (version 4) |
+| $R^I{}_{J\mu\nu}$ | the curvature of the spin connection (version 4) |
+| $\mathfrak K_{IJM}$ | the contortion: the difference between the spin connection and the torsion-free one (fraktur K; the calligraphic $\hat{\mathcal K}$ is the pair operator) (version 4) |
+| $\mathcal J^I_{\rm ax}$ | the axial current $\bar\Psi(\gamma^I\gamma^{\rm ch}\otimes1_2)\Psi$ of the dark spinor (version 4) |
+| $r$, $\Phi_{\rm gr}(r)$, $m_{\rm gr}(r)$ | the radial coordinate of a static, spherically symmetric space-time, and the two functions of its metric: the gravitational potential and the mass inside the radius $r$ (version 4) |
+| $R_{\rm ball}$, $M_{\rm ball}$, $\mu_{\rm c}$ | radius, mass and central chemical potential of a static ball of the superfluid (version 4) |
+| $c_{\rm s}$ | the speed of sound of a fluid (version 4; the same as the speed of the phase mode of Section 2.5) |
+| $z$, $\mathsf N$, $H_0$, $\mathsf h$ | the redshift $1/a_{\rm FL}-1$; the logarithm $\ln a_{\rm FL}$; the Hubble rate today; $H_{\rm FL}/H_0$ (version 4) |
+| $\rho_{\rm crit}$ | the critical density $3H_0^2\bar M_{\rm Pl}^2$ (version 4) |
+| $\Omega_{\rm mat}$, $\Omega_{\rm rad}$, $\Omega_{\rm cdm}$, $\Omega_{\rm A}$ | present energy densities in units of $\rho_{\rm crit}$: all matter, radiation, cold dark matter, an oscillating axial mode. The letter $\Omega$ with a roman subscript is always such a ratio; with a Greek index it is the spinor connection (version 4) |
+| $w_{\rm de}$, $w_0$, $w_a$ | the equation of state of the dark energy, and the two numbers of its description $w_0+w_a(1-a_{\rm FL})$ (version 4) |
+| $\xi_{\mathcal Z}$, $\Delta N_{\rm eff}$ | the temperature of a gas of zeugons divided by that of the photons; the energy density of extra radiation in units of that of one kind of neutrino (version 4) |
+| $M_\odot$ | the mass of the Sun (version 4) |
+| $\mathsf K_{\rm gas}$, $C_{\rm LE}$ | the constant in the pressure $\mathsf K_{\rm gas}\rho_{\rm E}^{5/3}$ of a cold gas of fermions; the constant in the relation $M_{\rm ball}R_{\rm ball}^3=C_{\rm LE}/(G_{\rm Newton}^3m^8)$ for a ball of such a gas of particles of mass $m$ (version 4) |
 
 ### 2.5 The dark sector (new in gq)
 
@@ -169,8 +188,8 @@ must be complete in itself.
 | $\bar{\hat\Psi}_{\rm ds}$ | the Dirac adjoint $\hat\Psi^\dagger_{\rm ds}(\gamma^0_{\rm LL}\otimes1_2)$ |
 | $\psi$ | a generic (classical) Dirac spinor |
 | $G_{\rm gq}$ | the gauge group of gq, $G_{\rm cg}\times G_{\rm ncg}$ |
-| $G_{\rm cg}$ | the compact part, ${\rm SU}(2)_{\rm I}\times{\rm U}(1)_{\rm N}$ (proposal of version 1; justified in the dark-sector document) |
-| $G_{\rm ncg}$ | the non-compact part, ${\rm ISL}(2,\mathbb C)={\rm SL}(2,\mathbb C)\ltimes\mathbb R^{3,1}$, the covering group of the Poincare group (proposal of version 1) |
+| $G_{\rm cg}$ | the compact part, ${\rm SU}(2)_{\rm I}\times{\rm U}(1)_{\rm N}$ |
+| $G_{\rm ncg}$ | the non-compact part, ${\rm ISL}(2,\mathbb C)={\rm SL}(2,\mathbb C)\ltimes\mathbb R^{3,1}$, the covering group of the Poincare group |
 | ${\rm SU}(2)_{\rm I}$, ${\rm U}(1)_{\rm N}$ | dark isospin; dark fermion number |
 | ${\rm U}(1)_{\rm cust}$ | the custodial group: the subgroup of ${\rm SU}(2)_{\rm I}$ generated by $T^3_{\rm I}$ that survives the first breaking |
 | $T^\iota_{\rm I}$ | dark-isospin generators $1_4\otimes\tfrac12\tau_\iota$ |
@@ -181,10 +200,18 @@ must be complete in itself.
 | $\mathcal Z_\mu$, $\mathcal Z_{\mu\nu}$ | **the zeugon** (from the Greek *zeugos*, a yoked pair): the gauge field $\mathcal Y^3_\mu$ of ${\rm U}(1)_{\rm cust}$, and its field strength |
 | $\mathcal B_\mu$, $\mathcal B_{\mu\nu}$ | gauge field and field strength of dark fermion number |
 | $\mathcal D_\mu$ | the full gauge-covariant derivative of the dark spinor (gravitational and dark parts) |
-| $V_{\rm ds}$ | the self-interaction potential of the dark spinor |
+| $V_{\rm ds}$ | the self-interaction potential of the dark spinor. Version 1: $m_{\rm ds}\bar\Psi\Psi-\tfrac12G_{\rm P}\sum_\iota P_\iota^2$; version 2 (version 4 of this file): $m_{\rm ds}\bar\Psi\Psi-\tfrac12G_{\rm P}\sum_\iota(S_\iota^2+P_\iota^2)$ |
+| $S_\iota$, $P_\iota$ | the bilinears $\bar\Psi(1_4\otimes\tau_\iota)\Psi$ (scalar, isovector) and $\bar\Psi(i\gamma^{\rm ch}\otimes\tau_\iota)\Psi$ (pseudoscalar, isovector) of the dark spinor $\Psi=\hat\Psi_{\rm ds}$ (version 4) |
 | $m_{\rm ds}$ | the mass parameter of the dark spinor in $V_{\rm ds}$ (may be zero) |
 | $G_{\rm P}$ | the coupling of the quartic term of $V_{\rm ds}$ in the pseudoscalar, isovector channel |
-| $\Upsilon^\iota$, $\upsilon_\star$ | the order parameter of the first breaking (a composite isovector of mass dimension 1) and its vacuum value |
+| $\Upsilon^\iota$, $\upsilon_\star$ | the order parameter of the first breaking (a composite isovector of mass dimension 1), $\Upsilon^\iota=-G_{\rm P}\langle P_\iota\rangle$, and its vacuum value |
+| $\Xi^\iota$ | the scalar order parameter of version 2 of the potential, $\Xi^\iota=-G_{\rm P}\langle S_\iota\rangle$ (version 4; the letter $\Sigma$ is the spin matrix) |
+| $I_1(M)$, $I_2(M)$ | the loop integrals $\int\frac{d^4k}{(2\pi)^4}(k^2+M^2)^{-1}$ and $\int\frac{d^4k}{(2\pi)^4}(k^2+M^2)^{-2}$ over Euclidean momenta with $\vert k\vert\le\mathsf k_{\max}$ (version 4) |
+| $\mathsf M_{\rm op}$, $\mathsf C$, $\mathsf\Gamma$, $\mathsf Z$, $m_{\rm mode}$ | the mass matrix of the dark spinor for given order parameters; the matrix in the numerator of its propagator; the matrix through which a fluctuation of an order parameter couples to the dark spinor; the factor of the kinetic term of that fluctuation; its mass (version 4) |
+| $\mathsf R$, $\beta_{\rm A}$ | the axial transformation $\exp(i\beta_{\rm A}\gamma^{\rm ch}\otimes1_2)$ of the dark spinor and its angle (version 4) |
+| $\alpha_{\rm A}$, $\vartheta_{\rm A}$ | the angle between the scalar and the pseudoscalar order parameter (it changes by $2\beta_{\rm A}$ under the axial transformation); the axial angle $2\alpha_{\rm A}$, whose potential has the period $2\pi$ (version 4) |
+| $\mathfrak a$, $f_{\rm A}$, $m_{\rm A}$, $V_{\rm A0}$ | the axial mode $f_{\rm A}\vartheta_{\rm A}$ (fraktur a); its decay constant; its mass; the height of its potential $\tfrac12V_{\rm A0}(1+\cos\vartheta_{\rm A})$ (version 4) |
+| $F_{\rm A}$, $\mathsf v_0$, $\mathsf y$, $\delta_{\rm A}$, $\theta_{\rm i}$ | $f_{\rm A}/\bar M_{\rm Pl}$; $V_{\rm A0}/\rho_{\rm crit}$; $F_{\rm A}\,d\vartheta_{\rm A}/d\mathsf N$; the starting displacement of $\vartheta_{\rm A}$ from the top of its potential; its starting displacement from the bottom (version 4) |
 | $m_\star$ | the mass of the dark spinor after the first breaking |
 | $G_{\rm crit}$ | the critical value of $G_{\rm P}$ above which the first breaking occurs (added in version 2) |
 | $G_{\rm pair}$, $\hat P$, $\chi$ | coupling of the reduced pairing interaction; its pair operator; the anomalous density $\langle\hat P\rangle$ per volume (version 3) |
@@ -218,8 +245,8 @@ must be complete in itself.
 | $\varpi_{\mu\nu}$ | the small antisymmetric parameters of an infinitesimal Lorentz transformation (version 2) |
 | $\sigma^I(x)$, $\gamma^I(x)$ | Lord's local Pauli and Dirac matrices: the matrices of a frame of M31 (version 2) |
 
-Symbols that later stages will need (for example the coefficients of the kinetic parts of the effective Lagrangians,
-the metric functions of the static example, and the remaining symbols of the study of Lord's paper) are added to this
+Symbols that later stages will need (for example the coefficients of the kinetic parts of the effective Lagrangians
+of the superfluid, and the symbols of the manuscript) are added to this
 registry, by the rule of Section 7, when they are fixed.
 
 ## 3. The input files
@@ -309,13 +336,13 @@ overloaded; the table lists each of his symbols that gq needs, with all its mean
 | $e_{\mu\nu\rho\sigma}$, $\epsilon_{\mu\nu\rho\sigma}$ | Levi-Civita symbol with lower value $+1$ at $0123$ | $\varepsilon_{\rm LC}$ with **upper** value $+1$, so $\varepsilon_{{\rm LC}\,0123}=-1$; signs are converted |
 | $e$ | electric charge (Section 1) | not used in gq (the dark spinor has no electric charge) |
 | $\Lambda^\mu{}_\nu$ | a Lorentz matrix | $\mathsf L_{\rm LL}(\mathbf g)$; never $\Lambda$ |
-| $L$ ($2\times2$), $L$ ($4\times4$) | the ${\rm SL}(2,\mathbb C)$ matrix of a Lorentz transformation and its $4\times4$ spinor form | $M_{\rm LL}(\mathbf g)$ and $\mathsf S_{\rm LL}(\mathbf g)$ (the correspondence of the two block conventions is derived in the Lord study) |
+| $L$ ($2\times2$), $L$ ($4\times4$) | the ${\rm SL}(2,\mathbb C)$ matrix of a Lorentz transformation and its $4\times4$ spinor form | $M_{\rm LL}(\mathbf g)$ and $\mathsf S_{\rm LL}(\mathbf g)$ (Lord orders the two blocks of a Dirac spinor the other way round; the two conventions are related by exchanging the blocks) |
 | $S$ ($2\times2$), $S$ ($4\times4$) | a unimodular matrix of a **change of representation**, constant (Section 1) or local (Section 4) | a unit bi-quaternion field $\mathbf g(x)$ acting by change of representation; the letter $S$ is not used |
 | $\gamma^\mu$, $\gamma^5$, $C$ | Dirac matrices in Weyl form, chirality matrix, charge-conjugation matrix | $\gamma^\mu_{\rm LL}$, $\gamma^{\rm ch}_{\rm LL}$, $C_{\rm LL}$, after the block conventions are compared |
-| $\psi_{A_1\dots A_{2s}}$ | Bargmann-Wigner spinor of rank $2s$, capital Latin spinor indices | used only in the Lord study; gq's dark spinor is $\hat\Psi_{\rm ds}$ |
+| $\psi_{A_1\dots A_{2s}}$ | Bargmann-Wigner spinor of rank $2s$, capital Latin spinor indices | used only where Lord's paper is discussed; gq's dark spinor is $\hat\Psi_{\rm ds}$ |
 | $a,b,c,\dots$ (from Section 4) | vector-component (frame) labels | $I,J,K,L$ |
-| $d_a$ | differential operators with $[d_a,d_b]=X_{ab}{}^c d_c$ | written $d_I$ in the Lord study only |
-| $X_{ab}{}^c$, $Y_{\mu\nu}{}^\rho$ | non-commutativity coefficients of $d_a$ and of $d_\mu$ | written with frame or coordinate indices in the Lord study only |
+| $d_a$ | differential operators with $[d_a,d_b]=X_{ab}{}^c d_c$ | written $d_I$, and used only where Lord's paper is discussed |
+| $X_{ab}{}^c$, $Y_{\mu\nu}{}^\rho$ | non-commutativity coefficients of $d_a$ and of $d_\mu$ | written with frame or coordinate indices, and used only where Lord's paper is discussed |
 | $\Gamma_a$ | auxiliary (spinor-connection) fields, $\Gamma_a=\tfrac12 g\,a_{abc}\gamma^{bc}$ | $\Gamma^{\rm Lord}_I$ (Section 2.6); gq's own spinor connection is $\Omega_\mu$ |
 | $g$ | a **coupling constant** (4.15) | $g_{\rm Lord}$, because $g_{\mu\nu}$ is the metric |
 | $g_{\mu\nu}$, $g^{\mu\nu}$ | the metric built from the reference vectors (4.34) | $g_{\mu\nu}$ |
@@ -323,11 +350,11 @@ overloaded; the table lists each of his symbols that gq needs, with all its mean
 | $C_{ba}{}^e$ | connection coefficients of vectors (4.17) | **collision** with $C$ (charge conjugation) and $C_{\mu\nu\rho\sigma}$ (Weyl tensor): $C^{\rm Lord}_{IJ}{}^K$ |
 | $C_{\mu\nu\rho\sigma}$ | the Weyl tensor (5.29) | $C^{\rm Weyl}_{\mu\nu\rho\kappa}$ |
 | $h_a{}^\mu$ | the reference vectors (the vierbein) | $\mathfrak e_I{}^\mu$ |
-| $\Gamma_{\mu\nu}{}^\rho$ | affine connection, with Lord's index order | $\Gamma^\rho{}_{\mu\nu}$, index order converted in the Lord study |
+| $\Gamma_{\mu\nu}{}^\rho$ | affine connection, with Lord's index order | $\Gamma^\rho{}_{\mu\nu}$; Lord writes the upper index last, gq writes it first |
 | $T_{\mu\nu}{}^\rho$ | torsion | $\mathcal T^\rho{}_{\mu\nu}$ |
 | $T_{\mu\nu}$ | stress-energy tensor (Section 3) | $T_{\mu\nu}$ |
-| $R_{\mu\nu\rho}{}^\sigma$ | curvature with Lord's index order and sign (4.46) | $R^\rho{}_{\kappa\mu\nu}$; the sign convention is compared in the Lord study |
-| $A_{\mu\nu\rho\sigma}$, $A_{\mu\nu\rho}$, $A_{\mu\nu}$, $A_\mu$ | four different objects (spin-2 field, its potentials, secondary potentials, electromagnetic potential) distinguished only by the number of indices | not used in gq; the Lord study gives each a distinct name |
+| $R_{\mu\nu\rho}{}^\sigma$ | curvature with Lord's index order and sign (4.46) | $R^\rho{}_{\kappa\mu\nu}$; Lord's sign and index order are kept under the name $R^{\rm Lord}$ of Section 2.6 |
+| $A_{\mu\nu\rho\sigma}$, $A_{\mu\nu\rho}$, $A_{\mu\nu}$, $A_\mu$ | four different objects (spin-2 field, its potentials, secondary potentials, electromagnetic potential) distinguished only by the number of indices | not used in gq; where Lord's paper is discussed each is named in words |
 | $B_{\mu\nu\rho\sigma}$, $B_{\mu\nu\rho}$, $B_{\mu\nu}$, $B$ | likewise four objects | likewise |
 | $j_{\nu\rho\sigma}$, $j_{\mu\nu}$, $j$, $f$ | currents and a coupling of Section 3 | Lord study only |
 | $G^\mu{}_\nu$ | a general linear transformation of the reference vectors (4.40) | $G^{\rm Lord}$ (Section 2.6) |
@@ -521,11 +548,19 @@ numbers are those of the files in Section 3.
 | $\Delta$ | mass-squared difference (14); change of a field $\Delta_{\rm N}$ and two-point function $\Delta_+$ (11) | gap $\Delta$ (undecorated) |
 | $\zeta$ | spin states of antiparticles (11); $8\times8$ matrices (13) | $\zeta^s$ only |
 | $H$ | Hubble rate (15, 16, 18 to 20, 25); quaternions $\mathbb H$ (11); Hamiltonian $\hat H$ (11) | $H_{\rm FL}$; $\mathbb H$; $\hat H$ |
-| $T$ | torsion (1); stress-energy tensor (1); transpose (sans-serif, 11); isospin $T_{\rm LL}$ (11); Dirac matrices $T16$ (13) | $\mathcal T^\rho{}_{\mu\nu}$ torsion; $T^{\mu\nu}$; $X^{\mathsf T}$; $T^\iota_{\rm I}$ |
+| $T$ | torsion (1); stress-energy tensor (1); transpose (sans-serif, 11); isospin $T_{\rm LL}$ (11); Dirac matrices $T16$ (13) | $\mathcal T^\rho{}_{\mu\nu}$ torsion; $\Theta_{\mu\nu}$ energy-momentum tensor; $X^{\mathsf T}$; $T^\iota_{\rm I}$ |
 | tilde | transpose (4, 5, 6); complex conjugate of a unit bi-quaternion (11) | tilde only on $\tilde{\mathbf g}$ |
 | $L$, $S$ | ${\rm SL}(2,\mathbb C)$ matrices and changes of representation (1) | $M_{\rm LL}(\mathbf g)$, $\mathsf S_{\rm LL}(\mathbf g)$; a change of representation by $\mathbf g(x)$ |
 | $A$, $B$ | four objects each, by number of indices (1); spinor indices (1, 5); frame indices (14) | $\mathcal B_\mu$ only; frame indices $I,J,K,L$ |
 | $W$ | (reserved) | not used in gq, to avoid confusion with the W boson of the Standard Model |
+
+**Collisions inside gq itself, found and removed in version 4.** The Planck mass: $M_{\rm Pl}$ had been registered as the
+reduced mass and used as $G_{\rm Newton}^{-1/2}$; now $M_{\rm Pl}$ and $\bar M_{\rm Pl}$ (Section 1). The letter $r$: registered as a spin
+label and used as the radial coordinate; the spin labels are now $s,s'$. The energy-momentum tensor: registered as
+$T^{\mu\nu}$, written $\Theta_{\mu\nu}$ since the gravity stage. The letter $\Omega$: the spinor connection $\Omega_\mu$ and the density ratios
+$\Omega_{\rm mat}$ and so on are told apart by their subscripts (a Greek index against a roman word), and no gq document uses
+both. The letters $\mu$ and $K$ are indices and name no object: the mass of a collective mode is $m_{\rm mode}$ and the
+constant of a cold gas is $\mathsf K_{\rm gas}$.
 
 ## 7. Promulgation: the rules that every later file of gq follows
 
@@ -556,8 +591,10 @@ numbers are those of the files in Section 3.
    $\hat\Psi_{\rm ds}$); C.4 = not needed, because gq checks Lord's Section 4 independently; D.13 = gq's own analysis of
    torsion; E.10 = the handoff file `HANDOFF.md` and the task record `TASK_RECORD.md`; F = the list of supplementary
    documents is chosen by gq; XXX = the compact group $G_{\rm cg}$.
-5. The choices of $G_{\rm cg}$ and $G_{\rm ncg}$ in Section 2.5 are proposals of version 1; they become final only when
-   the dark-sector document shows that they meet every requirement of items [1] to [3] of the task.
+5. The choices of $G_{\rm cg}$ and $G_{\rm ncg}$ in Section 2.5 were proposals in version 1. They were kept: the analysis of the
+   dark sector found that they meet the requirements of items [1] to [3] of the task (a compact part whose breaking
+   leaves a massless gauge boson that attracts the two members of the doublet; a non-compact, non-unitary part that
+   contains the Poincare group).
 
 ## 9. Record of how this file was made
 
@@ -570,6 +607,7 @@ numbers are those of the files in Section 3.
 | occurrence lists | `python3 code/python/audit_symbols.py` (Python 3.15.2, standard library), output in `build/symbol_audit/` (not committed, because it quotes the input files) |
 | fingerprints | `shasum -a 256`, in `provenance/input_files.sha256` |
 | this document | written by hand in Markdown; converted by `code/python/md2tex.py` and compiled by `code/scripts/build_doc.sh` (latexmk 4.88, pdfTeX of TeX Live 2026) |
+| version 4 | 5 December 2026: the registry was compared, symbol by symbol, with the tables of symbols of the gravity stage and of the dark energy stage; four collisions of the project with itself were found and removed (end of Section 6) |
 | author of the audit | the assistant of PROJECT gq, for Patrick Lee Nash, Ph.D. |
 
 **How to repeat the audit.** From the top folder of the repository, with the input files present:
