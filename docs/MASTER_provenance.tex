@@ -489,11 +489,16 @@ for f in "6dim dirac" "A Remarkable Representation" "A new spin-half" "Identitie
   for p in "build/ocr/$f"-*.pgm; do tesseract "$p" "${p%.pgm}"; done
   cat "build/ocr/$f"-*.txt > "build/text/$f.txt"
 done
-# the notebooks (one call per notebook, each limited to 360 s)
-for f in *.nb; do timeout 360 wolframscript -code \
+# the notebooks (one call per notebook, each limited to 360 s), with the two Wolfram applications of
+# /Applications named by their full paths; the bare command "wolframscript" must never be used (see below)
+WS=/Applications/WolframScript.app/Contents/MacOS/wolframscript
+WK=/Applications/Wolfram.app/Contents/MacOS/WolframKernel
+for f in *.nb; do timeout -k 10 360 "$WS" -local "$WK" -code \
   "r=UsingFrontEnd[NotebookImport[\"$f\", Except[\"Output\"|\"Message\"|\"Print\"|\"Graphics\"] -> \"Text\"]];
    Export[\"build/nbtext/${f%.nb}.txt\", StringRiffle[ToString/@r, \"\n----\n\"], \"Text\"]"; done
 python3 code/python/audit_symbols.py
 code/scripts/build_doc.sh docs/MASTER_provenance.md
 \end{Verbatim}
+\textbf{A correction of 5 December 2026 to this step.} On 4 December the text of the notebooks was extracted with the bare command \texttt{wolframscript -code ...}. Without the name of a kernel that command chooses a kernel by itself, and on the computer of the project it started a copy of the Wolfram application that is not licensed and that the owner of the computer has declared off limits (it must never be started, read or listed). The commands above now name the two applications of \texttt{/\allowbreak{}Applications} by their full paths. On 5 December the extraction of all 14 notebooks was repeated with them, on the licensed kernel of \texttt{/\allowbreak{}Applications/\allowbreak{}Wolfram.app}: each notebook took 2 to 3 seconds, each call ended with exit code 0, and each of the 14 extracted text files is identical, byte for byte, to the file extracted on 4 December (compared with the program \texttt{cmp}). The symbol audit of this document therefore rests on text extracted with the licensed kernel, and none of its findings changes.
+
 \end{document}

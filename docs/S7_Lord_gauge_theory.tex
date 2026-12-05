@@ -429,9 +429,9 @@ The Rust program needs only the Rust standard library; \texttt{cargo run --relea
 File \texttt{code/\allowbreak{}scripts/\allowbreak{}wolfram\_\allowbreak{}run.sh}:
 
 \begin{Verbatim}[fontsize=\small,frame=single,breaklines=true,breakanywhere=true]
-lines    27
-bytes    1496
-sha256   d6a04df87ee79320f085c8d4c555cc3bf1d0935e3780c3fc3e725b94843b3a94
+lines    31
+bytes    1832
+sha256   19135d1cdde239282877d98cf596ca225b59bc05ffade2e5c3cb52602296d948
 \end{Verbatim}
 \begin{GQListing}
 #!/usr/bin/env bash
@@ -443,12 +443,16 @@ sha256   d6a04df87ee79320f085c8d4c555cc3bf1d0935e3780c3fc3e725b94843b3a94
 # and with the time limit of the same rule: the stop signal after 360 seconds
 # and the kill signal 10 seconds later (a kernel can ignore the stop signal).
 #
-# WHY THIS SCRIPT EXISTS.  On the project computer the command "wolframscript"
-# is the one of /Applications/WolframScript.app, but by default it starts the
-# kernel of a second Wolfram installation in the home folder.  The option
-# -local with the path of the kernel selects the kernel of /Applications/Wolfram.app.
-# Every Wolfram program of the project also checks $InstallationDirectory and
-# stops if it is not "/Applications/Wolfram.app/Contents".
+# WHY THIS SCRIPT EXISTS.  The program wolframscript, called without the name
+# of a kernel, chooses a kernel by itself (its help text: "the most recent
+# version of the Wolfram Language found on the local system").  On the project
+# computer that choice does not fall on /Applications/Wolfram.app but on another
+# copy, which the owner of the computer has declared off limits: it must never
+# be started, read or listed.  So the bare command "wolframscript" must NEVER be
+# used in this project.  This script names both applications by their full
+# paths: the option -local with the path of the kernel selects the kernel of
+# /Applications/Wolfram.app.  Every Wolfram program of the project also checks
+# $InstallationDirectory and stops if it is not "/Applications/Wolfram.app/Contents".
 #
 # USE (from any folder):   code/scripts/wolfram_run.sh code/wolfram/NAME.wls
 # -----------------------------------------------------------------------------
@@ -469,17 +473,18 @@ Exact arithmetic with matrices whose entries are rational numbers or polynomials
 File \texttt{code/\allowbreak{}wolfram/\allowbreak{}check\_\allowbreak{}lord\_\allowbreak{}part1.wls}:
 
 \begin{Verbatim}[fontsize=\small,frame=single,breaklines=true,breakanywhere=true]
-lines    365
-bytes    26988
-sha256   2650ac9befafd3c2db7fa6f1add82684f9b4c1789bf0734b181bde717c35ad5a
+lines    366
+bytes    27199
+sha256   a3ecdafe5a184b5b5fb47dd014ebfacf5c376339102fdabb494bf83176b4d219
 \end{Verbatim}
 \begin{GQListing}
-#!/usr/bin/env wolframscript
 (* ::Package:: *)
-(* Rule 0 of PROJECT gq: this program must run on the kernel of /Applications/Wolfram.app, started by the
-   wolframscript of /Applications/WolframScript.app.  Run it with: code/scripts/wolfram_run.sh <this file> *)
+(* Rule 0 of PROJECT gq: this program may run only on the kernel of /Applications/Wolfram.app, started by the
+   wolframscript of /Applications/WolframScript.app.  Start it ONLY with: code/scripts/wolfram_run.sh <this file>
+   Never start it with the bare command "wolframscript": without the name of a kernel that command chooses a
+   kernel by itself.  (This file has no "#!" first line, so that it cannot be started as a command.) *)
 If[$InstallationDirectory =!= "/Applications/Wolfram.app/Contents",
-  Print["STOP: wrong Wolfram kernel (", $InstallationDirectory, "). Use code/scripts/wolfram_run.sh"]; Exit[3]];
+  Print["STOP: this is not the kernel of /Applications/Wolfram.app. Start the program with code/scripts/wolfram_run.sh"]; Exit[3]];
 (* ===========================================================================
    check_lord_part1.wls  --  PROJECT gq, item [7](ii)
 
@@ -846,7 +851,7 @@ Execution record of the program \texttt{lord\_\allowbreak{}part1\_\allowbreak{}w
 program         lord_part1_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/check_lord_part1.wls
-started (UTC)   2026-12-05T01:33:17Z
+started (UTC)   2026-12-05T02:56:03Z
 run time        2 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    30
@@ -893,17 +898,18 @@ Exact arithmetic on polynomials in the coordinates, truncated at a fixed degree 
 File \texttt{code/\allowbreak{}wolfram/\allowbreak{}check\_\allowbreak{}lord\_\allowbreak{}part2.wls}:
 
 \begin{Verbatim}[fontsize=\small,frame=single,breaklines=true,breakanywhere=true]
-lines    253
-bytes    20586
-sha256   292eaadd25dc761b96b3e0be44bffe46ed7a733f7450d41d92fa42f17e87b688
+lines    254
+bytes    20797
+sha256   6260731b74a2436c4b5c79aa1e23404a83380d35134697579c0aadcb07c6fb32
 \end{Verbatim}
 \begin{GQListing}
-#!/usr/bin/env wolframscript
 (* ::Package:: *)
-(* Rule 0 of PROJECT gq: this program must run on the kernel of /Applications/Wolfram.app, started by the
-   wolframscript of /Applications/WolframScript.app.  Run it with: code/scripts/wolfram_run.sh <this file> *)
+(* Rule 0 of PROJECT gq: this program may run only on the kernel of /Applications/Wolfram.app, started by the
+   wolframscript of /Applications/WolframScript.app.  Start it ONLY with: code/scripts/wolfram_run.sh <this file>
+   Never start it with the bare command "wolframscript": without the name of a kernel that command chooses a
+   kernel by itself.  (This file has no "#!" first line, so that it cannot be started as a command.) *)
 If[$InstallationDirectory =!= "/Applications/Wolfram.app/Contents",
-  Print["STOP: wrong Wolfram kernel (", $InstallationDirectory, "). Use code/scripts/wolfram_run.sh"]; Exit[3]];
+  Print["STOP: this is not the kernel of /Applications/Wolfram.app. Start the program with code/scripts/wolfram_run.sh"]; Exit[3]];
 (* ===========================================================================
    check_lord_part2.wls  --  PROJECT gq, item [7](ii)
 
@@ -1158,8 +1164,8 @@ Execution record of the program \texttt{lord\_\allowbreak{}part2\_\allowbreak{}w
 program         lord_part2_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/check_lord_part2.wls
-started (UTC)   2026-12-05T01:33:19Z
-run time        17 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T02:56:05Z
+run time        18 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    16
 output sha256   1ba56cdf4d4e9ef7a8b8fa31fa7ccd567d2a963e1515e43aa4f4eee5f6e71326
@@ -1191,17 +1197,18 @@ Exact arithmetic with unit bi-quaternions whose coefficients are complex rationa
 File \texttt{code/\allowbreak{}wolfram/\allowbreak{}check\_\allowbreak{}lord\_\allowbreak{}dictionary.wls}:
 
 \begin{Verbatim}[fontsize=\small,frame=single,breaklines=true,breakanywhere=true]
-lines    106
-bytes    7691
-sha256   cbfe007a97326ec759f29bd3e3a8121579a9e7cb76cf05038eacdb939c6920e3
+lines    107
+bytes    7902
+sha256   733531091ff9f4918b1dce4bb24704acf44056816ad8f513b756135906e5f7a7
 \end{Verbatim}
 \begin{GQListing}
-#!/usr/bin/env wolframscript
 (* ::Package:: *)
-(* Rule 0 of PROJECT gq: this program must run on the kernel of /Applications/Wolfram.app, started by the
-   wolframscript of /Applications/WolframScript.app.  Run it with: code/scripts/wolfram_run.sh <this file> *)
+(* Rule 0 of PROJECT gq: this program may run only on the kernel of /Applications/Wolfram.app, started by the
+   wolframscript of /Applications/WolframScript.app.  Start it ONLY with: code/scripts/wolfram_run.sh <this file>
+   Never start it with the bare command "wolframscript": without the name of a kernel that command chooses a
+   kernel by itself.  (This file has no "#!" first line, so that it cannot be started as a command.) *)
 If[$InstallationDirectory =!= "/Applications/Wolfram.app/Contents",
-  Print["STOP: wrong Wolfram kernel (", $InstallationDirectory, "). Use code/scripts/wolfram_run.sh"]; Exit[3]];
+  Print["STOP: this is not the kernel of /Applications/Wolfram.app. Start the program with code/scripts/wolfram_run.sh"]; Exit[3]];
 (* ===========================================================================
    check_lord_dictionary.wls  --  PROJECT gq, item [7](iv)
 
@@ -1309,8 +1316,8 @@ Execution record of the program \texttt{lord\_\allowbreak{}dictionary\_\allowbre
 program         lord_dictionary_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/check_lord_dictionary.wls
-started (UTC)   2026-12-05T01:33:36Z
-run time        1 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T02:56:23Z
+run time        2 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    9
 output sha256   838ae6c5984818a45a9122c4d12e07d53caaeb7092476ede6b8df88c11a9c2ac
@@ -2378,8 +2385,8 @@ Execution record of the program \texttt{lord\_\allowbreak{}check\_\allowbreak{}r
 program         lord_check_rust
 language        Rust
 command         cd code/rust/lord_check && timeout -k 10 360 cargo run --release -q
-started (UTC)   2026-12-05T01:33:37Z
-run time        1 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T02:56:25Z
+run time        0 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    18
 output sha256   f2e53e90c059026d3989b95165b8cce7f1938460d600d9ef09dcb9157f5f3a4f

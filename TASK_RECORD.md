@@ -1,12 +1,12 @@
 # Task record of PROJECT gq
 Author: PROJECT gq (for Patrick Lee Nash, Ph.D.)
-Date: 5 December 2026, version 1
+Date: 5 December 2026, version 2
 
 ## 1. What this file is
 
 This is the task record of PROJECT gq: what the author asked for, what has been done, where it is, what was decided,
 and what is open. It is written so that a later working session can continue without the conversation in which the work
-was done. The companion file `HANDOFF.md` says how to continue. Every symbol used here is defined here.
+was done. Every symbol used here is defined here.
 
 ## 2. The task, in brief
 
@@ -39,20 +39,21 @@ article "Toward Quantum Gravity" by Patrick Lee Nash, Ph.D. (REVTeX 4.2), with a
 worked examples, supplementary documents, figures, a Data Availability statement, a cover letter and submission
 information; ask the author once, when the bibliography is written, whether his own papers are listed for credit.
 
-## 3. Status (5 December 2026)
+## 3. Status (5 December 2026, 03:00 UTC)
 
-| item | status | where |
+| item | status | files |
 |:--|:--|:--|
-| rule 8: MASTER provenance | done, version 1 | `docs/MASTER_provenance.md` (.tex, .pdf) |
-| [7](i) Lord study | done, version 1 | `docs/S7_Lord_gauge_theory.md` (.tex, .pdf) |
-| [7](ii) checks of Lord's Section 4 | done: 44 exact Wolfram checks, 17 Rust checks, all verdicts agree | `code/wolfram/check_lord_part1.wls`, `check_lord_part2.wls`, `code/rust/lord_check`, `reports/lord/` |
-| [7](iii) remember | done: this file, `HANDOFF.md`, memory note | Section 5 |
-| [7](iv) dictionary | done, 8 exact checks | `code/wolfram/check_lord_dictionary.wls`; study, Section 8 |
-| [1]-[3], first part | done: dark spinor, group, potential, first breaking (three programs agree to 9 digits), zeugon and the pair it binds | `docs/S1_dark_sector.md`; `code/wolfram/check_dark_sector.wls`, `code/rust/dark_breaking`, `code/python/dark_breaking.py`, `code/wolfram/dark_breaking.wls`; `reports/dark/` |
-| [4] and [5], first part | done: superfluid by HS, CJT and KS (three programs agree: gap $0.0943713$ in units of the cutoff), effective potentials, phase-mode Lagrangian | `docs/S4_superfluid.md`; `code/rust/superfluid`, `code/python/superfluid.py`, `code/wolfram/superfluid.wls`; `reports/superfluid/` |
-| [5], rest | not done: kinetic term of the amplitude mode; gauge-boson masses of the second breaking; time evolution; derivation of the pairing coupling from zeugon exchange | |
-| [3] and [6]: dark matter and dark energy | first analysis done (preliminary): the dilute superfluid has the equation of state of cold matter (a dark matter candidate); **no viable dark energy candidate found** (the vacuum energies of both breakings are negative). Open: total vacuum energy, gravitational sector, abundance and bounds; Python and Wolfram cross-checks and a figure for this stage | `docs/S6_dark_matter_dark_energy_preliminary.md`; `code/rust/eos`; `reports/eos/` |
-| [7](v), [7](vi), [8] | not started | |
+| rule 8: MASTER provenance | done, version 3; the symbols of the gravity stage still to be added | `docs/MASTER_provenance.*` |
+| [7](i) Lord study | done, version 2, with its own provenance file | `docs/S7_Lord_gauge_theory.*`, `docs/S7_Lord_gauge_theory_provenance.*` |
+| [7](ii) checks of Lord's Section 4 | done: 44 exact Wolfram checks, 17 Rust checks, all verdicts agree; the failing equations were read a second time from the scan | `code/wolfram/check_lord_part1.wls`, `check_lord_part2.wls`, `code/rust/lord_check` |
+| [7](iii) remember | done: Section 5 of this file, the handoff file, the memory note | |
+| [7](iv) dictionary | done, 8 exact checks | `code/wolfram/check_lord_dictionary.wls` |
+| [1]-[3], first part | done, version 3, with its own provenance file: dark spinor, group, potential, first breaking (three programs agree to 9 digits), zeugon, the pair and why the first breaking is needed for the pairing | `docs/S1_dark_sector.*`, `docs/S1_dark_sector_provenance.*` |
+| [4] and [5], first part | done, version 3, with its own provenance file: superfluid by HS, CJT and KS (gap $0.0943713$), effective potentials, phase-mode Lagrangian | `docs/S4_superfluid.*`, `docs/S4_superfluid_provenance.*` |
+| [7](v), [7](vi) | done, version 1, with its own provenance file: covariant derivative and covariance, field equation, square of the Dirac operator, energy-momentum tensors, Einstein's equations, the expanding universe, static balls, torsion (37 exact checks; Rust, Python and Wolfram agree to 8 digits; three figures) | `docs/S8_gravity.*`, `docs/S8_gravity_provenance.*` |
+| [3] and [6]: dark matter and dark energy | preliminary document only; result so far: the dilute superfluid is a dark matter candidate; **no dark energy candidate in version 1 of the model** (the vacuum energies of both breakings and of torsion are negative); the final analysis with a changed potential is the next step | `docs/S6_dark_matter_dark_energy_preliminary.*` |
+| [5], rest | not done: kinetic term of the amplitude mode; gauge-boson masses of the second breaking; time evolution; the pairing coupling from zeugon exchange | |
+| [8] | not started | |
 
 ## 4. Decisions made, and why
 
@@ -67,8 +68,22 @@ information; ask the author once, when the bibliography is written, whether his 
    group by the dictionary). The zeugon is the gauge field of ${\rm U}(1)_{\rm cust}$, the subgroup of ${\rm SU}(2)_{\rm I}$ generated by the
    third generator $T^3_{\rm I}$, which survives the first breaking. Final only after the dark-sector document shows it meets
    items [1]-[3].
-5. **Time limit.** Long programs run under `timeout -k 10 360` (a Wolfram kernel once ignored the plain stop signal;
-   `provenance/timeouts/T1_check_lord_part2.md`).
+5. **Time limit.** Wolfram programs are started only by the script `code/scripts/wolfram_run.sh`, which applies
+   `timeout -k 10 360` (a Wolfram kernel once ignored the plain stop signal). Two runs have exceeded 360 seconds; each
+   has its provenance note and handoff note in the folder `provenance/timeouts`.
+6. **The Wolfram applications.** By instruction of the owner of the computer (5 December 2026) a second, unlicensed copy
+   of the Wolfram application in the Documents folder must never be started, read or listed. The bare command
+   `wolframscript` starts that copy and is never used; the script named above names the two applications of
+   `/Applications`. Before the correction of 5 December 01:10 UTC the Wolfram runs of the project had used that copy
+   without the assistant's knowing; everything was computed again on the licensed kernel, with identical results.
+7. **Every document is complete in itself** and has its own provenance file; program listings, outputs and execution
+   records are printed inside the documents and kept identical to the repository by the program `fill_blocks.py`.
+8. **The sign of the torsion contact term** is $+\tfrac{3}{16}\kappa_{\rm E}$ times the square of the axial current, in the conventions
+   of the project ($\kappa_{\rm E}=8\pi$ times Newton's constant; signature $(+,-,-,-)$; gravitational action $-R/(2\kappa_{\rm E})$ with $R$
+   negative in an expanding universe filled with matter). It was derived by program; a sign taken from memory had been
+   wrong.
+9. **The pair operator of the superfluid model** contains the two spin orders with opposite signs (the spin singlet);
+   versions 1 and 2 of the superfluid document printed it without the minus sign.
 
 ## 5. What must be remembered about Lord's paper
 
@@ -90,7 +105,9 @@ $[\mathsf L_{\rm LL}(\mathbf g)]_{\mu\nu}=\tfrac12{\rm tr}(\sigma_\mu M_{\rm LL}
    Lorentz factors. [4.20]: $C_{ba}{}^e=2ga_{ab}{}^e+\tfrac14{\rm tr}[(d_a\gamma_b)\gamma^e]$ (printed $g$ and $\tfrac12$). [4.23]: extra term
    $(\Lambda^{-1})_a{}^f{\rm tr}[\gamma_b{}^e(d_fL)L^{-1}]$. [4.38]: index misprint. [4.48]: spinor curvature
    $\tfrac14R_{\mu\nu\alpha\beta}\gamma^{\alpha\beta}$ (printed $\tfrac12$). [4.51]: right side has the opposite sign. The local Pauli matrices
-   must be the matrices of a frame (Lord says "any"). All else in Sections 1 and 4 holds as printed.
+   must be the matrices of a frame (Lord allows arbitrary Hermitian matrices). Slips that change nothing: indices in the
+   parenthesis of [4.12], on the right of [4.14] and in the first term of [4.37]; signs in the first line of [4.25]. All
+   else in Sections 1 and 4 holds as printed.
 4. **Physics.** Lord's theory needs zero torsion; the Lagrangian Einstein-Cartan theory (Sciama, Kibble) has torsion sourced by
    spin, which matters for the dark spinor.
 
@@ -105,4 +122,6 @@ field (gap). $\mu_{\rm N}$: chemical potential. $\mathsf k_{\max}$: momentum cut
 ## 7. Open questions for the author
 
 1. The meaning of PART B.2, C.4, D.13, E.10, F and "XXX" (asked 4 December 2026).
-2. Whether his own published papers are listed in the bibliography (to be asked when it is written).
+2. Whether the history of the repository should be rewritten to remove the files written before 5 December 01:10 UTC
+   with the unlicensed Wolfram copy (asked 5 December 2026).
+3. Whether his own published papers are listed in the bibliography (to be asked when it is written).

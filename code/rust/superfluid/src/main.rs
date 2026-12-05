@@ -8,11 +8,12 @@
 //! has the energy xi_-(k) = eps(k) - mu_N measured from mu_N, and an
 //! antiparticle xi_+(k) = eps(k) + mu_N, with eps(k) = sqrt(k^2 + m_star^2).
 //! The pair operator K of gq pairs a member (+) of momentum k and spin s with
-//! a member (-) of momentum -k and spin -s (spin zero, T3 = 0, N_f = 2): two
-//! pairs for each k among the particles, and two among the antiparticles.
+//! a member (-) of momentum -k and spin -s, the two spin orders with opposite
+//! signs (the spin singlet: spin zero, T3 = 0, N_f = 2): two pairs for each k
+//! among the particles, and two among the antiparticles.
 //! The attraction in this channel (zeugon exchange minus the repulsion of the
 //! fermion-number boson) is represented by the reduced pairing interaction
-//!     H_pair = -(G_pair/Vol) P^dagger P,   P = sum over these pairs of (c_-k,-s^(-) c_k,s^(+)),
+//!     H_pair = -(G_pair/Vol) P^dagger P,   P = sum over k of (c_-k,down^(-) c_k,up^(+) - c_-k,up^(-) c_k,down^(+)),
 //! with a coupling G_pair > 0 (dimension 1/mass^2) and momenta |k| <= k_max.
 //!
 //! HS.  Write H_pair with an auxiliary complex pair field Delta and integrate

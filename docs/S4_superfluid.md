@@ -1,6 +1,6 @@
 # The condensation of dark spinor pairs into a spin-zero superfluid, by the methods of Hubbard-Stratonovich, Cornwall-Jackiw-Tomboulis and Kohn-Sham
 Author: PROJECT gq (prepared for Patrick Lee Nash, Ph.D.)
-Date: 5 December 2026, version 2
+Date: 5 December 2026, version 3
 
 ## 0. What this document is
 
@@ -76,9 +76,16 @@ After the first breaking the dark spinor consists of two Dirac particles $(+)$ a
 operator of gq, $\hat{\mathcal K}=\hat\Psi^{\mathsf T}_{\rm ds}(\mathsf{Sing}\otimes\mathsf E_{\rm LL}\tau_3)\hat\Psi_{\rm ds}$ (a Lorentz scalar built with the
 antisymmetric $4\times4$ pairing matrix $\mathsf{Sing}$ and the symmetric $2\times2$ isospin matrix $\mathsf E_{\rm LL}\tau_3$), pairs a
 member $(+)$ with a member $(-)$ in a state of spin zero. Written with the annihilation operators
-$\hat c^{(\pm)}_{\vec{\mathsf k},s}$ of particles of momentum $\vec{\mathsf k}$ and spin $s=\pm\tfrac12$, its part that pairs opposite momenta is
-$$\hat P=\sum_{\vec{\mathsf k},s}\hat c^{(-)}_{-\vec{\mathsf k},-s}\,\hat c^{(+)}_{\vec{\mathsf k},s}\quad(\text{and the same for antiparticles}),$$
-two pairs for each $\vec{\mathsf k}$. The zeugon attracts $(+)$ and $(-)$, and the fermion-number boson repels them; at
+$\hat c^{(\pm)}_{\vec{\mathsf k},s}$ of particles of momentum $\vec{\mathsf k}$ and spin component $s=\uparrow,\downarrow$ (that is, $\pm\tfrac12$), its part that
+pairs opposite momenta is, for slow particles and up to a constant factor,
+$$\hat P=\sum_{\vec{\mathsf k}}\Big(\hat c^{(-)}_{-\vec{\mathsf k},\downarrow}\,\hat c^{(+)}_{\vec{\mathsf k},\uparrow}-\hat c^{(-)}_{-\vec{\mathsf k},\uparrow}\,\hat c^{(+)}_{\vec{\mathsf k},\downarrow}\Big)\quad(\text{and the same for antiparticles}),$$
+two pairs for each $\vec{\mathsf k}$. **The relative minus sign matters:** it makes the pair antisymmetric in the two spins, which is
+the state of total spin zero (the spin *singlet*). The same sum with a plus sign would be the member with zero spin
+component of the pairs of total spin one. The sign follows from the pairing matrix: for two slow particles
+$\psi^{(+)\mathsf T}\,\mathsf{Sing}\,\psi^{(-)}=-(\phi^{(+)}_\uparrow\phi^{(-)}_\downarrow-\phi^{(+)}_\downarrow\phi^{(-)}_\uparrow)$, where $\phi$ are the two spin components of
+each particle. (Version 2 of this document printed the sum without the minus sign. That was an error in the formula;
+no number changes, because the energies of the quasi-particles and the three effective potentials depend only on
+$\vert\Delta\vert$, and the sign can be moved into the definition of one of the operators.) The zeugon attracts $(+)$ and $(-)$, and the fermion-number boson repels them; at
 distances larger than the screening length of the medium their net effect in this channel is represented by the *reduced
 pairing interaction*
 $$\hat H=\sum_{\vec{\mathsf k},s,\pm}\xi^-_k\,\hat c^{(\pm)\dagger}_{\vec{\mathsf k},s}\hat c^{(\pm)}_{\vec{\mathsf k},s}+(\text{antiparticles with }\xi^+_k)-\frac{G_{\rm pair}}{{\rm Vol}}\hat P^\dagger\hat P,\qquad G_{\rm pair}>0 ,$$
@@ -234,6 +241,7 @@ to the gauge fields; finite temperature; the time evolution of the superfluid.
 | a correction made | the first run of the Wolfram program compared against a table row that was not numeric; the import now keeps numeric rows only |
 | a deviation from a rule of the project, corrected | until 5 December 2026 the Wolfram program was executed on the kernel of a second Wolfram installation of the computer and not, as the project requires, on the kernel of the application Wolfram of the folder `/Applications`; the program now refuses any other kernel; it was executed again on the required kernel and printed the same results |
 | version 2 of this document | states in Section 1 what is taken as given and defines every symbol used; prints the programs and their outputs in Appendix A |
+| version 3 of this document | corrects the formula for the pair operator $\hat P$ in Section 2: the two spin orders enter with opposite signs (the spin singlet). The spin structure was checked in exact arithmetic for slow particles (the antisymmetric spin state has total spin zero). No number of the document changes |
 | written by | the assistant of PROJECT gq (an artificial-intelligence model), for Patrick Lee Nash, Ph.D.; 5 December 2026 |
 
 **References** (for credit; nothing in this document depends on the reader consulting them). J. Bardeen, L. N. Cooper and
@@ -303,9 +311,9 @@ runs longer than 360 seconds. The Wolfram program checks the kernel itself and r
 File `code/scripts/wolfram_run.sh`:
 
 ```
-lines    27
-bytes    1496
-sha256   d6a04df87ee79320f085c8d4c555cc3bf1d0935e3780c3fc3e725b94843b3a94
+lines    31
+bytes    1832
+sha256   19135d1cdde239282877d98cf596ca225b59bc05ffade2e5c3cb52602296d948
 ```
 
 ~~~~
@@ -318,12 +326,16 @@ sha256   d6a04df87ee79320f085c8d4c555cc3bf1d0935e3780c3fc3e725b94843b3a94
 # and with the time limit of the same rule: the stop signal after 360 seconds
 # and the kill signal 10 seconds later (a kernel can ignore the stop signal).
 #
-# WHY THIS SCRIPT EXISTS.  On the project computer the command "wolframscript"
-# is the one of /Applications/WolframScript.app, but by default it starts the
-# kernel of a second Wolfram installation in the home folder.  The option
-# -local with the path of the kernel selects the kernel of /Applications/Wolfram.app.
-# Every Wolfram program of the project also checks $InstallationDirectory and
-# stops if it is not "/Applications/Wolfram.app/Contents".
+# WHY THIS SCRIPT EXISTS.  The program wolframscript, called without the name
+# of a kernel, chooses a kernel by itself (its help text: "the most recent
+# version of the Wolfram Language found on the local system").  On the project
+# computer that choice does not fall on /Applications/Wolfram.app but on another
+# copy, which the owner of the computer has declared off limits: it must never
+# be started, read or listed.  So the bare command "wolframscript" must NEVER be
+# used in this project.  This script names both applications by their full
+# paths: the option -local with the path of the kernel selects the kernel of
+# /Applications/Wolfram.app.  Every Wolfram program of the project also checks
+# $InstallationDirectory and stops if it is not "/Applications/Wolfram.app/Contents".
 #
 # USE (from any folder):   code/scripts/wolfram_run.sh code/wolfram/NAME.wls
 # -----------------------------------------------------------------------------
@@ -374,9 +386,9 @@ publish = false
 File `code/rust/superfluid/src/main.rs`:
 
 ```
-lines    297
-bytes    12392
-sha256   4904ec68c817fec4243fe607815e9c28709c12554fcbcd9675687a9f080f9f64
+lines    298
+bytes    12475
+sha256   0a1525727e40971ec5933fedcf33699c1c58c32076546d50f5c06a7fd6619a19
 ```
 
 ~~~~
@@ -390,11 +402,12 @@ sha256   4904ec68c817fec4243fe607815e9c28709c12554fcbcd9675687a9f080f9f64
 //! has the energy xi_-(k) = eps(k) - mu_N measured from mu_N, and an
 //! antiparticle xi_+(k) = eps(k) + mu_N, with eps(k) = sqrt(k^2 + m_star^2).
 //! The pair operator K of gq pairs a member (+) of momentum k and spin s with
-//! a member (-) of momentum -k and spin -s (spin zero, T3 = 0, N_f = 2): two
-//! pairs for each k among the particles, and two among the antiparticles.
+//! a member (-) of momentum -k and spin -s, the two spin orders with opposite
+//! signs (the spin singlet: spin zero, T3 = 0, N_f = 2): two pairs for each k
+//! among the particles, and two among the antiparticles.
 //! The attraction in this channel (zeugon exchange minus the repulsion of the
 //! fermion-number boson) is represented by the reduced pairing interaction
-//!     H_pair = -(G_pair/Vol) P^dagger P,   P = sum over these pairs of (c_-k,-s^(-) c_k,s^(+)),
+//!     H_pair = -(G_pair/Vol) P^dagger P,   P = sum over k of (c_-k,down^(-) c_k,up^(+) - c_-k,up^(-) c_k,down^(+)),
 //! with a coupling G_pair > 0 (dimension 1/mass^2) and momenta |k| <= k_max.
 //!
 //! HS.  Write H_pair with an auxiliary complex pair field Delta and integrate
@@ -687,7 +700,7 @@ Execution record of the program `superfluid_rust`:
 program         superfluid_rust
 language        Rust
 command         cd code/rust/superfluid && timeout -k 10 360 cargo run --release -q
-started (UTC)   2026-12-05T01:33:46Z
+started (UTC)   2026-12-05T02:56:34Z
 run time        1 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    33
@@ -878,7 +891,7 @@ Execution record of the program `superfluid_python`:
 program         superfluid_python
 language        Python
 command         timeout -k 10 360 python3 code/python/superfluid.py
-started (UTC)   2026-12-05T01:33:47Z
+started (UTC)   2026-12-05T02:56:35Z
 run time        0 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    9
@@ -909,18 +922,19 @@ values of $V^{\rm HS}_{\rm eff}$ and $V^{\rm CJT}_{\rm eff}$ with the table of t
 File `code/wolfram/superfluid.wls`:
 
 ```
-lines    58
-bytes    5053
-sha256   f45f078dfe4c20eb5f54319b367c9c2368ef0546be48835798cab59c6651f2b9
+lines    59
+bytes    5264
+sha256   278d2f09bdf0a1fadf35ea016518127f91e15abb0c81febfbb90ac7bcb89afe4
 ```
 
 ~~~~
-#!/usr/bin/env wolframscript
 (* ::Package:: *)
-(* Rule 0 of PROJECT gq: this program must run on the kernel of /Applications/Wolfram.app, started by the
-   wolframscript of /Applications/WolframScript.app.  Run it with: code/scripts/wolfram_run.sh <this file> *)
+(* Rule 0 of PROJECT gq: this program may run only on the kernel of /Applications/Wolfram.app, started by the
+   wolframscript of /Applications/WolframScript.app.  Start it ONLY with: code/scripts/wolfram_run.sh <this file>
+   Never start it with the bare command "wolframscript": without the name of a kernel that command chooses a
+   kernel by itself.  (This file has no "#!" first line, so that it cannot be started as a command.) *)
 If[$InstallationDirectory =!= "/Applications/Wolfram.app/Contents",
-  Print["STOP: wrong Wolfram kernel (", $InstallationDirectory, "). Use code/scripts/wolfram_run.sh"]; Exit[3]];
+  Print["STOP: this is not the kernel of /Applications/Wolfram.app. Start the program with code/scripts/wolfram_run.sh"]; Exit[3]];
 (* ===========================================================================
    superfluid.wls -- PROJECT gq, items [4],[5]: third, independent computation
    of the spin-zero superfluid of pairs of dark spinors, and the figure of the
@@ -983,7 +997,7 @@ Execution record of the program `superfluid_wolfram`:
 program         superfluid_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/superfluid.wls
-started (UTC)   2026-12-05T01:33:47Z
+started (UTC)   2026-12-05T02:56:35Z
 run time        4 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    11

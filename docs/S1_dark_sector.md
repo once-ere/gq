@@ -1,6 +1,6 @@
 # The dark spinor, its gauge group, its potential, and the two symmetry breakings
 Author: PROJECT gq (prepared for Patrick Lee Nash, Ph.D.)
-Date: 5 December 2026, version 2
+Date: 5 December 2026, version 3
 
 ## 0. What this document is
 
@@ -267,7 +267,9 @@ $$\hat{\mathcal K}=\hat\Psi^{\mathsf T}_{\rm ds}\big(\mathsf{Sing}\otimes\mathsf
 since $\mathsf E_{\rm LL}\tau_3=-\sigma_1$ pairs the member $(+)$ with the member $(-)$ (the two terms of the sum are equal because
 $\mathsf{Sing}$ is antisymmetric and the fields anticommute). It is a Lorentz scalar (spin $S=0$), has $T^3_{\rm I}=0$ and
 $N_{\rm f}=2$ (check P2), and is unchanged by the axial rotation of Section 5.4 (check B4), so pairing in this channel is
-compatible with the first breaking.
+compatible with the first breaking. For two slow particles, whose Dirac spinors have the form $(\phi,\phi)/\sqrt2$ with a
+two-component $\phi$, the pair is $\psi^{(+)\mathsf T}\mathsf{Sing}\,\psi^{(-)}=-(\phi^{(+)}_\uparrow\phi^{(-)}_\downarrow-\phi^{(+)}_\downarrow\phi^{(-)}_\uparrow)$: antisymmetric in the
+two spins, the state of total spin zero (check P4).
 
 **Why the zeugon attracts this pair.** The exchange of one massless vector boson between two slow particles with charges
 $q_1$, $q_2$ under its ${\rm U}(1)$ gives the potential energy $+q_1q_2/(4\pi r)$ at distance $r$: like charges repel, unlike
@@ -318,7 +320,7 @@ mode). The zeugon remains massless at both stages.
 
 ## 9. What is established here, and what is not
 
-**Established (by exact algebra or by three agreeing programs).** The algebra of the pairs (checks P0-P2); the values of
+**Established (by exact algebra or by three agreeing programs).** The algebra of the pairs (checks P0-P2, P4); the values of
 the one-boson exchange in isospin space (check P3); the spectrum and the pattern of the first breaking (checks B1-B4);
 the gap equation, the critical coupling and the numbers of Section 5.3; the sign of the zeugon force.
 
@@ -337,15 +339,16 @@ repulsion at distances below $1/m_{\mathcal Y}$ matters.
 
 | item | value |
 |:--|:--|
-| programs | four programs, printed in full in Appendix A: `check_dark_sector.wls` (Wolfram Language, 9 exact checks), `dark_breaking` (Rust), `dark_breaking.py` (Python), `dark_breaking.wls` (Wolfram Language; it also draws the figure) |
+| programs | four programs, printed in full in Appendix A: `check_dark_sector.wls` (Wolfram Language, 10 exact checks), `dark_breaking` (Rust), `dark_breaking.py` (Python), `dark_breaking.wls` (Wolfram Language; it also draws the figure) |
 | the numbers of Section 5.3 | the three columns of the table are the outputs of the three programs of Appendix A.3, A.4 and A.5 |
-| the checks P0 to P3 and B1 to B4 | the output of the program of Appendix A.2 |
+| the checks P0 to P4 and B1 to B4 | the output of the program of Appendix A.2 |
 | the figure | drawn by the program of Appendix A.5 |
 | derived by hand in the text, not by a program | the formulas for $V(\upsilon)$, for the gap equation and for $G_{\rm crit}$ (the programs evaluate them by three different numerical methods and agree); the Coulomb law and its signs |
 | taken from the literature, not re-derived | the formula for the decay constant $f$; the absence of anomalies for vector-like gauge couplings. These, and the works listed under References, are quoted from the assistant's knowledge of the literature; of the works listed only Lord's paper was opened during this work |
 | a correction made | the first version of the Wolfram figure recomputed a constant inside the plot and produced warnings; the constant is now computed before the plot, and the figure was inspected |
 | a deviation from a rule of the project, corrected | until 5 December 2026 the two Wolfram programs were executed on the kernel of a second Wolfram installation of the computer and not, as the project requires, on the kernel of the application Wolfram of the folder `/Applications`; each program now refuses any other kernel; both were executed again on the required kernel and printed the same results |
 | version 2 of this document | adds the paragraph on the role of the first breaking in the pairing (check P3), removes every mention of other documents, and prints the programs and their outputs in Appendix A |
+| version 3 of this document | adds the statement that the pair is the spin singlet for slow particles, with check P4 |
 | written by | the assistant of PROJECT gq (an artificial-intelligence model), for Patrick Lee Nash, Ph.D.; 5 December 2026 |
 
 **References** (for credit; nothing in this document depends on the reader consulting them). Y. Nambu and G. Jona-Lasinio,
@@ -415,9 +418,9 @@ runs longer than 360 seconds. Each Wolfram program checks the kernel itself and 
 File `code/scripts/wolfram_run.sh`:
 
 ```
-lines    27
-bytes    1496
-sha256   d6a04df87ee79320f085c8d4c555cc3bf1d0935e3780c3fc3e725b94843b3a94
+lines    31
+bytes    1832
+sha256   19135d1cdde239282877d98cf596ca225b59bc05ffade2e5c3cb52602296d948
 ```
 
 ~~~~
@@ -430,12 +433,16 @@ sha256   d6a04df87ee79320f085c8d4c555cc3bf1d0935e3780c3fc3e725b94843b3a94
 # and with the time limit of the same rule: the stop signal after 360 seconds
 # and the kill signal 10 seconds later (a kernel can ignore the stop signal).
 #
-# WHY THIS SCRIPT EXISTS.  On the project computer the command "wolframscript"
-# is the one of /Applications/WolframScript.app, but by default it starts the
-# kernel of a second Wolfram installation in the home folder.  The option
-# -local with the path of the kernel selects the kernel of /Applications/Wolfram.app.
-# Every Wolfram program of the project also checks $InstallationDirectory and
-# stops if it is not "/Applications/Wolfram.app/Contents".
+# WHY THIS SCRIPT EXISTS.  The program wolframscript, called without the name
+# of a kernel, chooses a kernel by itself (its help text: "the most recent
+# version of the Wolfram Language found on the local system").  On the project
+# computer that choice does not fall on /Applications/Wolfram.app but on another
+# copy, which the owner of the computer has declared off limits: it must never
+# be started, read or listed.  So the bare command "wolframscript" must NEVER be
+# used in this project.  This script names both applications by their full
+# paths: the option -local with the path of the kernel selects the kernel of
+# /Applications/Wolfram.app.  Every Wolfram program of the project also checks
+# $InstallationDirectory and stops if it is not "/Applications/Wolfram.app/Contents".
 #
 # USE (from any folder):   code/scripts/wolfram_run.sh code/wolfram/NAME.wls
 # -----------------------------------------------------------------------------
@@ -451,7 +458,7 @@ exec timeout -k 10 360 "$WS" -local "$WK" -file "$1"
 ~~~~
 <!-- GQ:END -->
 
-### A.2 The exact algebra (checks P0 to P3, B1 to B4): the Wolfram program `check_dark_sector.wls`
+### A.2 The exact algebra (checks P0 to P4, B1 to B4): the Wolfram program `check_dark_sector.wls`
 
 The program builds the Dirac matrices, the pairing matrix and the isospin matrices as exact matrices and tests each
 statement of Sections 5 and 6 as an exact identity. It prints one line per check, with the verdict.
@@ -460,18 +467,19 @@ statement of Sections 5 and 6 as an exact identity. It prints one line per check
 File `code/wolfram/check_dark_sector.wls`:
 
 ```
-lines    113
-bytes    8005
-sha256   dd7892110ec8cdbfb61cfb2629b3692c7317d355774cdf2e2eb0bd1894d99c85
+lines    128
+bytes    9708
+sha256   7975de3add4f3addd7693050b31b697dfce3fc4af17fe48e7814306da265d8ce
 ```
 
 ~~~~
-#!/usr/bin/env wolframscript
 (* ::Package:: *)
-(* Rule 0 of PROJECT gq: this program must run on the kernel of /Applications/Wolfram.app, started by the
-   wolframscript of /Applications/WolframScript.app.  Run it with: code/scripts/wolfram_run.sh <this file> *)
+(* Rule 0 of PROJECT gq: this program may run only on the kernel of /Applications/Wolfram.app, started by the
+   wolframscript of /Applications/WolframScript.app.  Start it ONLY with: code/scripts/wolfram_run.sh <this file>
+   Never start it with the bare command "wolframscript": without the name of a kernel that command chooses a
+   kernel by itself.  (This file has no "#!" first line, so that it cannot be started as a command.) *)
 If[$InstallationDirectory =!= "/Applications/Wolfram.app/Contents",
-  Print["STOP: wrong Wolfram kernel (", $InstallationDirectory, "). Use code/scripts/wolfram_run.sh"]; Exit[3]];
+  Print["STOP: this is not the kernel of /Applications/Wolfram.app. Start the program with code/scripts/wolfram_run.sh"]; Exit[3]];
 (* ===========================================================================
    check_dark_sector.wls  --  PROJECT gq, items [1]-[3]: exact algebra of the
    dark spinor, of its spin-zero pairs and of the first symmetry breaking.
@@ -511,6 +519,12 @@ If[$InstallationDirectory =!= "/Applications/Wolfram.app/Contents",
          mixture cos(theta) T^1 +- sin(theta) gammaCh(x)tau2/2 of a vector and
          an axial generator (used for the mass of Y^1, Y^2).
      B4  the iota = 3 pair is invariant under this axial rotation.
+     P4  the spin of the pair.  For two slow particles, psi = (phi, phi)/sqrt 2 with two-component phi (the
+         form of a Dirac spinor at rest in the chiral basis), psi_+^T Sing psi_- = - phi_+^T E phi_-
+         = -(phi_+up phi_-down - phi_+down phi_-up): the pair is antisymmetric in the two spins.  The
+         antisymmetric spin state (up down - down up) has total spin 0 (sigma_1.sigma_2 = -3, (S_1 + S_2)^2 = 0);
+         the symmetric state (up down + down up) has total spin 1 (sigma_1.sigma_2 = +1, (S_1 + S_2)^2 = 2).
+         So the pair operator contains the two spin orders with OPPOSITE signs: it is the spin singlet.
    RUN: code/scripts/wolfram_run.sh code/wolfram/check_dark_sector.wls   (from the top folder of the repository)
    OUTPUT: reports/dark/algebra_wolfram.tsv  (columns: id, what, verdict)
    =========================================================================== *)
@@ -555,6 +569,14 @@ Module[{tt = Sum[kp[s[[a]]/2, s[[a]]/2], {a, 3}], t33 = kp[s[[3]]/2, s[[3]]/2],
       t33 . sym0 == -sym0/4 && t33 . anti0 == -anti0/4 && t33 . pp == pp/4 && t33 . mm == mm/4 &&
       (tt - t33) . sym0 == sym0/2, "verified", "FAILS"]]];
 
+Module[{pp = {pu, pd}, qq = {qu, qd}, up, um, ss, stot2, anti = {0, 1, -1, 0}, symm = {0, 1, 1, 0}},
+  up = Join[pp, pp]/Sqrt[2]; um = Join[qq, qq]/Sqrt[2];                      (* slow particles of the members (+) and (-) *)
+  ss = Sum[kp[s[[j]], s[[j]]], {j, 3}];                                        (* sigma_1 . sigma_2 on the two spins *)
+  stot2 = Sum[MatrixPower[(kp[s[[j]], s0] + kp[s0, s[[j]]])/2, 2], {j, 3}];    (* the square of the total spin *)
+  record["P4", "slow particles: psi_+^T Sing psi_- = -(phi_+up phi_-down - phi_+down phi_-up); the antisymmetric spin state has total spin 0, the symmetric one total spin 1: the pair is the spin singlet",
+   If[zeroQ[up . Sing . um + (pu qd - pd qu)] && zeroQ[ss . anti + 3 anti] && zeroQ[stot2 . anti] &&
+      zeroQ[ss . symm - symm] && zeroQ[stot2 . symm - 2 symm], "verified", "FAILS"]]];
+
 Module[{m, u, k0, k1, k2, k3, Mop, Dk, det, A, th, R, newM, t1, P, Msq},
   A = kp[gCh, s[[3]]];
   Mop = m id8 + I u A;
@@ -589,11 +611,11 @@ Execution record of the program `dark_algebra_wolfram`:
 program         dark_algebra_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/check_dark_sector.wls
-started (UTC)   2026-12-05T01:33:38Z
-run time        1 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T02:56:25Z
+run time        2 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
-output lines    10
-output sha256   87ff9b3f504bd6dcf2893e79eed2eb66d03a28d431add2eaf840028b2d465eed
+output lines    11
+output sha256   77bf7d15980b5ce27a8216b7fe6a385c7a27c1c52c98abad3ddfbb14b6b92591
 ```
 
 Complete output of this execution (standard output and error output):
@@ -603,6 +625,7 @@ P0   verified  gammaCh = diag(-1,-1,1,1); Sing = -diag(E,E)
 P1   verified  Sing(x)E tau_i antisymmetric and Lorentz invariant; Sing(x)E symmetric (its pair of anticommuting fields vanishes)
 P2   verified  the iota=3 pair has T3 charge 0 and fermion number 2; the iota=1 pair is moved by T3 (isovector)
 P3   verified  one-boson exchange in isospin space: all three bosons +1/4 (isovector), -3/4 (isosinglet); zeugon alone -1/4 on (+)(-), +1/4 on (+)(+) and (-)(-); Y1 and Y2 give +1/2 on the symmetric (+)(-) state
+P4   verified  slow particles: psi_+^T Sing psi_- = -(phi_+up phi_-down - phi_+down phi_-up); the antisymmetric spin state has total spin 0, the symmetric one total spin 1: the pair is the spin singlet
 B1   verified  det(gamma.k - Mop) = (k^2 - m^2 - upsilon^2)^4: both isospin members have mass sqrt(m^2+upsilon^2)
 B2   verified  [T3, gammaCh(x)tau3] = 0, [T1, .] != 0, [T2, .] != 0  (SU(2)_I -> U(1)_cust)
 B3   verified  an axial rotation exp(+-i theta gammaCh tau3/2), tan theta = upsilon/m, turns Mop into sqrt(m^2+upsilon^2) 1_8
@@ -822,7 +845,7 @@ Execution record of the program `dark_breaking_rust`:
 program         dark_breaking_rust
 language        Rust
 command         cd code/rust/dark_breaking && timeout -k 10 360 cargo run --release -q
-started (UTC)   2026-12-05T01:33:39Z
+started (UTC)   2026-12-05T02:56:27Z
 run time        0 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    15
@@ -979,7 +1002,7 @@ Execution record of the program `dark_breaking_python`:
 program         dark_breaking_python
 language        Python
 command         timeout -k 10 360 python3 code/python/dark_breaking.py
-started (UTC)   2026-12-05T01:33:39Z
+started (UTC)   2026-12-05T02:56:27Z
 run time        0 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    11
@@ -1012,18 +1035,19 @@ Section 5.3.
 File `code/wolfram/dark_breaking.wls`:
 
 ```
-lines    55
-bytes    4249
-sha256   d36faeb39b6e2ed09e49d63a584d2fc5753bce8415619744957a387ef7adcf65
+lines    56
+bytes    4460
+sha256   33096b10e0907ad28cffe82c8b657b3dc46a4d6532b8eaa222e5d39d959186fd
 ```
 
 ~~~~
-#!/usr/bin/env wolframscript
 (* ::Package:: *)
-(* Rule 0 of PROJECT gq: this program must run on the kernel of /Applications/Wolfram.app, started by the
-   wolframscript of /Applications/WolframScript.app.  Run it with: code/scripts/wolfram_run.sh <this file> *)
+(* Rule 0 of PROJECT gq: this program may run only on the kernel of /Applications/Wolfram.app, started by the
+   wolframscript of /Applications/WolframScript.app.  Start it ONLY with: code/scripts/wolfram_run.sh <this file>
+   Never start it with the bare command "wolframscript": without the name of a kernel that command chooses a
+   kernel by itself.  (This file has no "#!" first line, so that it cannot be started as a command.) *)
 If[$InstallationDirectory =!= "/Applications/Wolfram.app/Contents",
-  Print["STOP: wrong Wolfram kernel (", $InstallationDirectory, "). Use code/scripts/wolfram_run.sh"]; Exit[3]];
+  Print["STOP: this is not the kernel of /Applications/Wolfram.app. Start the program with code/scripts/wolfram_run.sh"]; Exit[3]];
 (* ===========================================================================
    dark_breaking.wls -- PROJECT gq, items [1]-[3]: the first symmetry breaking
    of the dark spinor; third, independent computation (after Rust and Python)
@@ -1083,7 +1107,7 @@ Execution record of the program `dark_breaking_wolfram`:
 program         dark_breaking_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/dark_breaking.wls
-started (UTC)   2026-12-05T01:33:39Z
+started (UTC)   2026-12-05T02:56:27Z
 run time        7 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    13

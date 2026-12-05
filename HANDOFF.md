@@ -1,111 +1,210 @@
 # Handoff of PROJECT gq: how to continue
 Author: PROJECT gq (for Patrick Lee Nash, Ph.D.)
-Date: 5 December 2026, version 1
+Date: 5 December 2026, version 2
 
-## 1. Where things stand
+## 1. The first things to know
 
-Repository `https://github.com/once-ere/gq.git`, branch `main`, folder `/Users/nsh/Developer/github/gq` on the computer
-M5MAX. Done: the MASTER provenance of symbols (version 1); Lord's study with program checks and the dictionary (item [7]
-(i)-(iv)); the task record `TASK_RECORD.md` (read it first: it states the task, the decisions and what must be remembered
-about Lord's paper); the dark-sector document `docs/S1_dark_sector.md` (items [1]-[3], first part) and the superfluid
-document `docs/S4_superfluid.md` (items [4], [5], first part), each with programs in Rust, Python and Wolfram that agree.
-Not done: the rest of item [5] (amplitude-mode kinetic term, gauge-boson masses of the second breaking, time evolution,
-derivation of the pairing coupling), items [3] and [6] (dark matter and dark energy), [7](v)-(vi), [8]. Steps 1 and 2 of
-Section 2 below are therefore done in their first part; continue with what is listed here as not done.
+**1.1 An instruction of the owner of the computer (5 December 2026) that overrides convenience.** The computer holds a
+second copy of the Wolfram application, in the Documents folder of the home folder. It is not licensed and it is off
+limits: it must NEVER be started, read, listed or probed, for any reason. The plain command `wolframscript` starts exactly
+that copy, because without the name of a kernel it chooses one by itself ("the most recent version of the Wolfram
+Language found on the local system", in the words of its help text). Therefore:
 
-State of the last two stages (5 December 2026). (a) Dark matter and dark energy: preliminary document
-`docs/S6_dark_matter_dark_energy_preliminary.md` with the Rust program `code/rust/eos`; result: the dilute superfluid is a
-dark matter candidate, and no viable dark energy candidate was found; the author was asked whether to change the potential
-or the group now, with the recommendation to finish the gravity stage first; still to add: Python and Wolfram cross-checks
-and a figure of the equation of state. (b) Gravity: `code/wolfram/check_gravity_flrw.wls` (6 exact checks verified: spin
-connection, Dirac operator $\gamma^0(\partial_t+\tfrac32H_{\rm FL})+\tfrac1a\gamma^j\partial_j$ in the flat FLRW universe with scale factor $a$ and
-Hubble rate $H_{\rm FL}$, spinor curvature coefficient $\tfrac14$); the gravity document itself (covariant derivative with the dark
-gauge fields, field equation, square of the Dirac operator, energy-momentum tensors, Friedmann equations with the
-superfluid as source, a static example, torsion) is not written yet.
+1. Never type the bare command `wolframscript`. Start every Wolfram program with `code/scripts/wolfram_run.sh FILE.wls`,
+   which names `/Applications/WolframScript.app` and `/Applications/Wolfram.app` by their full paths.
+2. Run `code/scripts/check_wolfram_lock.sh` after any change of a script. The script `code/scripts/run_all.sh` runs it
+   first and runs nothing if it fails.
+3. Never write a "#!" first line into a Wolfram program. Every Wolfram program begins with the test of
+   `$InstallationDirectory` that stops it on any kernel other than the one of `/Applications/Wolfram.app`.
+4. Stay inside the folder of the project. Do not list, read or search any other folder of the computer without the
+   owner's explicit permission.
 
-## 2. Next steps, in order
+**1.2 The rules of the author, in brief.** (0) The Wolfram applications of `/Applications`; all computation on this
+computer; a stage that runs longer than 360 seconds is stopped, and a provenance note with the command, a named handoff
+file and a message to the author are written; the other stages continue. (1) Write for first-year physics Ph.D.
+students; every document has its own provenance file. (2) Never invent a result; no shortcuts; if an instruction cannot
+be followed, say so in a provenance and stop for instructions. (3) Every document and provenance exists as `.md`, `.tex`
+and `.pdf`. (4), (10) Every file is complete in itself: every equation, symbol and definition that it uses is in it; it
+never sends the reader to another file. (5) Push to the repository as soon as anything is made or changed. (8) One
+symbol, one meaning: the registry of symbols is the MASTER provenance. (9) Commented source code for every computed
+value (Rust first, then C, Python, Wolfram), executed, with the outputs recorded; a designed figure for each prediction.
+The author's standing preference for differential equations: the SUNDIALS solvers (IDA in the Wolfram function
+NDSolve), never the classical fourth-order Runge-Kutta method.
 
-1. Dark-sector document (items [1]-[3]): the dark spinor $\hat\Psi_{\rm ds}$ (a four-component Dirac field that is a doublet of
-   dark isospin), the group cg $={\rm SU}(2)_{\rm I}\times{\rm U}(1)_{\rm N}$ and ncg $={\rm ISL}(2,\mathbb C)$, the potential $V_{\rm ds}$ with a mass
-   term and a quartic term in the pseudoscalar isovector channel, the first breaking ${\rm SU}(2)_{\rm I}\to{\rm U}(1)_{\rm cust}$ (the
-   zeugon is the surviving gauge field), the pairing channel $\hat\Psi^{\mathsf T}_{\rm ds}(\mathsf{Sing}\otimes\mathsf E_{\rm LL}\tau_3)\hat\Psi_{\rm ds}$
-   (spin zero, dark-isospin triplet with third component zero), the second breaking of ${\rm U}(1)_{\rm N}$. Here $\mathsf{Sing}$ is the
-   antisymmetric Lorentz-invariant $4\times4$ pairing matrix $C_{\rm LL}\gamma^{\rm ch}_{\rm LL}$, $\mathsf E_{\rm LL}=\begin{pmatrix}0&1\\-1&0\end{pmatrix}$ and
-   $\tau_3$ the third Pauli matrix on dark isospin. A spin-zero, isospin-singlet pair of one doublet vanishes identically for
-   anticommuting fields, so the pair must be an isospin triplet.
-2. Condensation by CJT, HS and KS (item [4]); effective Lagrangians and code in Rust, Python and Wolfram (item [5]).
-3. Dark matter and dark energy (items [3], [6]).
-4. Coupling to gravity, the flat FLRW universe and a static example, torsion (item [7](v)-(vi)).
-5. The manuscript and its supplements (item [8]); ask the author about his own papers in the bibliography.
-6. After each step: add new symbols to `docs/MASTER_provenance.md` (raise its version), rebuild, commit, push.
+**1.3 Where.** Repository `https://github.com/once-ere/gq.git`, branch `main`; folder `/Users/nsh/Developer/github/gq`. The
+input files of the author at the top of the folder (PDF files, Mathematica notebooks, `context_M31.*`, `prompt*.txt`) are
+never committed; the list of ignored files enforces it. One of them, a scan of a paper of 1963, carries a cover sheet
+with a private postal address, which must not be copied anywhere. E. A. Lord's paper is copyrighted: never commit it,
+quote at most a short phrase.
 
-## 3. Commands
+## 2. State of the work
+
+| item of the task | state | files |
+|:--|:--|:--|
+| rule 8: registry of symbols | done (version 3); the symbols of the gravity stage are still to be added | `docs/MASTER_provenance.*` |
+| [7](i)-(iv): Lord's paper | done, version 2, with its provenance file | `docs/S7_Lord_gauge_theory.*`, `docs/S7_Lord_gauge_theory_provenance.*` |
+| [1]-[3], first part: dark spinor, group, potential, first breaking, the pair | done, version 3, with its provenance file | `docs/S1_dark_sector.*`, `docs/S1_dark_sector_provenance.*` |
+| [4], [5] first part: the superfluid by three methods | done, version 3, with its provenance file | `docs/S4_superfluid.*`, `docs/S4_superfluid_provenance.*` |
+| [7](v)-(vi): coupling to gravity | done, version 1, with its provenance file | `docs/S8_gravity.*`, `docs/S8_gravity_provenance.*` |
+| [3], [6]: dark matter and dark energy | only a preliminary document exists; the final analysis is the next step (Section 5.1) | `docs/S6_dark_matter_dark_energy_preliminary.*` |
+| [5], rest | not done (Section 5.2) | |
+| [8]: the manuscript | not started (Section 5.3) | |
+| incidents | two runs exceeded 360 seconds (notes T1, T2, each with a handoff); one deviation from rule 0 (note D1) | `provenance/timeouts/`, `provenance/deviations/` |
+
+All 19 programs of the repository are executed by `code/scripts/run_all.sh` (about one minute), which records each
+execution in `reports/runs/`. All documents are rebuilt by `code/scripts/build_all.sh`.
+
+## 3. What must be remembered about Lord's paper
+
+The paper: E. A. Lord, "General relativity from gauge invariance", Proc. Camb. Phil. Soc. 69, 423 (1971). SHA-256 of the
+PDF file in the project folder: c928b11e5721bb37093f9b19b19e8e9d4a743fcd3f8f4779e804845fcaff2275.
+
+**Symbols of this section.** $\eta={\rm diag}(1,-1,-1,-1)$; Pauli matrices $\sigma_\mu$ with $\sigma_0=1_2$;
+$\mathsf E_{\rm LL}=\begin{pmatrix}0&1\\-1&0\end{pmatrix}$; Dirac matrices $\gamma^\mu_{\rm LL}$ with the blocks $\sigma^\mu$ (upper right) and
+$\bar\sigma^\mu=(\sigma_0,-\sigma_j)$ (lower left); chirality matrix $\gamma^{\rm ch}_{\rm LL}=i\gamma^0_{\rm LL}\gamma^1_{\rm LL}\gamma^2_{\rm LL}\gamma^3_{\rm LL}$; a unit
+bi-quaternion $\mathbf g$ (a quaternion with complex coefficients and norm 1), its complex conjugate $\tilde{\mathbf g}$, its
+$2\times2$ matrix $M_{\rm LL}(\mathbf g)$ (with $M_{\rm LL}(\mathbf e_0)=\sigma_0$, $M_{\rm LL}(\mathbf e_j)=-i\sigma_j$ for the quaternion units), the spinor
+matrix $\mathsf S_{\rm LL}(\mathbf g)={\rm diag}(M_{\rm LL}(\tilde{\mathbf g}),M_{\rm LL}(\mathbf g))$ and the Lorentz matrix
+$[\mathsf L_{\rm LL}(\mathbf g)]_{\mu\nu}=\tfrac12{\rm tr}(\sigma_\mu M_{\rm LL}(\mathbf g)\sigma_\nu M_{\rm LL}(\mathbf g)^\dagger)$. Lord's symbols: $S$ (a $2\times2$ matrix of determinant 1,
+a change of representation), $L$ and $\Lambda$ (the matrix of a Lorentz rotation of spinors and its Lorentz matrix), $d_a$
+(derivations), $\Gamma_a$ (spinor connection), $g$ (coupling), $a_{abc}$ (potentials), $C_{ba}{}^e$ (connection for vectors),
+$h_a{}^\mu$ (frame), $\Gamma_{\mu\nu}{}^\rho$, $T_{\mu\nu}{}^\rho$, $R_{\mu\nu\rho}{}^\sigma$ (affine connection, torsion, curvature).
+
+1. **Idea.** The Pauli matrices may be replaced by $S\sigma^\mu S^\dagger$; Lord makes $S$ depend on the point and finds that the
+   fields needed to keep the equations invariant are a spinor connection, a connection for vectors and a field of
+   frames, which obey Einstein's equations. Gravitation is the gauge theory of this local ${\rm SL}(2,\mathbb C)$.
+2. **Conventions.** Lord's metric and Dirac matrices are those of the project; his $\gamma^5=-\gamma^{\rm ch}_{\rm LL}$; his Levi-Civita
+   symbol is $+1$ at lower indices $0123$ (the project: $+1$ at upper indices); his affine connection has the derivative
+   as its second lower index; his curvature has the opposite sign to the convention of the project.
+3. **Dictionary** (each line proved and checked in exact arithmetic). $S=M_{\rm LL}(\tilde{\mathbf g})$;
+   ${\rm diag}(S,(S^\dagger)^{-1})=\mathsf S_{\rm LL}(\mathbf g)$; his change of representation is the turning of a frame of the space-time M31
+   by $\tilde{\mathbf g}$; his $\Lambda_\nu{}^\mu$ for $L=M_{\rm LL}(\tilde{\mathbf h})$ is $[\mathsf L_{\rm LL}(\mathbf h)]_{\mu\nu}$; on the spinor charges of the
+   Lorentz super-loop $\mathbf g$ acts by $M_{\rm LL}(\mathbf g)$, the lower block. His spinor connection is minus the spinor
+   connection of the project, $\Gamma_\mu=-\Omega_\mu$ with $\Omega_\mu=\tfrac14\omega_{IJ\mu}\gamma^I\gamma^J$, and $a_{\mu IJ}=-\omega_{IJ\mu}/(2g)$.
+4. **Equations of his Section 4 that do not hold as printed** (found by two independent programs; read twice from the
+   scan). (4.14), (4.31): the inhomogeneous term is $+(dS)S^{-1}$, opposite to the printed sign, in (4.14) with the
+   transformed derivative. (4.16), (4.32): coefficient $1/(4g)$, printed $1/g$; (4.16) needs three inverse Lorentz
+   factors. (4.20): $C_{ba}{}^e=2g\,a_{ab}{}^e+\tfrac14{\rm tr}[(d_a\gamma_b)\gamma^e]$, printed $g$ and $\tfrac12$. (4.21)-(4.23): the extra term is
+   $(\Lambda^{-1})_a{}^f\,{\rm tr}[\gamma_b{}^e(d_fL)L^{-1}]$. (4.38): index misprint. (4.48): coefficient $\tfrac14$, printed $\tfrac12$. (4.51):
+   the right side has the opposite sign. The text at (4.2): the local Pauli matrices must be those of a frame, not
+   arbitrary Hermitian matrices. Slips that change nothing: indices in the parenthesis of (4.12), on the right of
+   (4.14) and in the first term of (4.37); signs in the first line of (4.25).
+5. **Physics.** Lord's formulation has no Lagrangian and needs zero torsion. In the Lagrangian (Einstein-Cartan) form
+   the spin of the dark spinor produces torsion (Section 4.5 below).
+
+## 4. The model and its results, in brief
+
+Units $c=\hbar=1$; momentum cutoff $\mathsf k_{\max}=1$ in the numbers.
+
+**4.1 Fields and group.** The dark spinor $\hat\Psi_{\rm ds}$: a quantized Dirac field (four components) that is a doublet of
+dark isospin (members $(+)$, $(-)$), eight anticommuting components, no charge of the Standard Model. Gauge group: compact
+part ${\rm SU}(2)_{\rm I}\times{\rm U}(1)_{\rm N}$ (dark isospin, dark fermion number; couplings $g_{\rm I}$, $g_{\rm N}$; gauge fields
+$\mathcal Y^\iota_\mu$, $\mathcal B_\mu$); non-compact part ${\rm ISL}(2,\mathbb C)$ (local Lorentz group and translations; gauge fields: spin
+connection $\omega^I{}_{J\mu}$ and translation field $\mathfrak b^I{}_\mu$; the tetrad is $\mathfrak e^I{}_\mu=D_\mu\mathcal X^I+\mathfrak b^I{}_\mu$ with the Cartan field
+$\mathcal X^I$).
+
+**4.2 Potential and first breaking.** $V_{\rm ds}=m_{\rm ds}\bar\Psi\Psi-\tfrac12G_{\rm P}\sum_\iota(\bar\Psi\,i\gamma^{\rm ch}\tau_\iota\Psi)^2$. Mean field: the
+order parameter $\upsilon$ gives the mass matrix $m_{\rm ds}+i\upsilon\gamma^{\rm ch}\otimes\tau_3$; effective potential
+$V(\upsilon)=\upsilon^2/(2G_{\rm P})-\frac{1}{2\pi^2}\int_0^1k^3\ln(1+\upsilon^2/(k^2+m_{\rm ds}^2))dk$; it breaks ${\rm SU}(2)_{\rm I}$ to the rotations about
+the third axis, ${\rm U}(1)_{\rm cust}$, for $G_{\rm P}>G_{\rm crit}$. Benchmark $m_{\rm ds}=0.05$, $G_{\rm P}=30$: $G_{\rm crit}=20.0395$,
+$\upsilon_\star=0.425417072572$, $m_\star=\sqrt{m_{\rm ds}^2+\upsilon_\star^2}=0.428345287865$, $V(\upsilon_\star)-V(0)=-5.834\times10^{-4}$. The gauge boson of
+${\rm U}(1)_{\rm cust}$, the zeugon $\mathcal Z_\mu=\mathcal Y^3_\mu$, stays massless; $\mathcal Y^{1,2}_\mu$ get the mass $0.0684\,g_{\rm I}$ (an estimate).
+
+**4.3 The pair.** $\hat{\mathcal K}=\hat\Psi^{\mathsf T}(\mathsf{Sing}\otimes\mathsf E_{\rm LL}\tau_3)\hat\Psi=-2\hat\psi^{(+)\mathsf T}\mathsf{Sing}\hat\psi^{(-)}$, with the pairing
+matrix $\mathsf{Sing}=-{\rm diag}(\mathsf E_{\rm LL},\mathsf E_{\rm LL})$: spin zero (the spin singlet: the two spin orders with opposite
+signs), third isospin component zero, fermion number two. A spin-zero pair of one doublet is necessarily an isovector;
+the three gauge bosons of unbroken ${\rm SU}(2)_{\rm I}$ together repel it ($+\tfrac14$); the zeugon alone attracts the pair
+$(+)(-)$ ($-\tfrac14$); so the first breaking, which makes the other two bosons heavy, is what allows the pairing. Net
+long-range force attractive when $g_{\rm N}<g_{\rm I}/2$.
+
+**4.4 The superfluid.** Reduced pairing interaction $-\frac{G_{\rm pair}}{\rm Vol}\hat P^\dagger\hat P$ with
+$\hat P=\sum_k(\hat c^{(-)}_{-k\downarrow}\hat c^{(+)}_{k\uparrow}-\hat c^{(-)}_{-k\uparrow}\hat c^{(+)}_{k\downarrow})$; $\epsilon_k=\sqrt{k^2+m_\star^2}$, $\xi^\mp=\epsilon_k\mp\mu_{\rm N}$,
+$E^\mp=\sqrt{(\xi^\mp)^2+\Delta^2}$, $\int_k=\frac{1}{2\pi^2}\int_0^1k^2dk$. Gap equation $1/G_{\rm pair}=\int_k[1/E^-+1/E^+]$. The methods
+of Hubbard-Stratonovich, Cornwall-Jackiw-Tomboulis and Kohn-Sham give the same state. Benchmark $\mu_{\rm N}=0.6$,
+$G_{\rm pair}=12$: gap $\Delta_0=0.0943713398$, first excited state $2\Delta_0$, condensation energy $-1.1537\times10^{-4}$, density
+$0.0070384$, speed of the phase mode $c_{\rm s}=0.4074$. Equation of state: $P=4\int_k\theta(k_{\rm F}-k)(\mu_{\rm N}-\epsilon_k)-V_{\rm HS}(\Delta_0)$,
+$\rho=\mu_{\rm N}n-P$; $w=P/\rho$ is positive and tends to zero when dilute.
+
+**4.5 Gravity** (all checked by program). Full covariant derivative
+$\mathcal D_\mu=\partial_\mu+\Omega_\mu-ig_{\rm I}\mathcal Y^\iota_\mu T^\iota-ig_{\rm N}\mathcal B_\mu$, covariant under the three local groups; commutator with
+$\tfrac14R_{IJ\mu\nu}\gamma^I\gamma^J$; $(\gamma^\mu\mathcal D_\mu)^2=g^{\mu\nu}\nabla_\mu\mathcal D_\nu-R/4-\tfrac i2\gamma^\mu\gamma^\nu(\ldots)$. Conventions: signature $(+,-,-,-)$; action
+$-\frac{1}{2\kappa_{\rm E}}\int\vert\mathfrak e\vert R$ with $R=-6(\ddot a/a+H^2)$ in the expanding universe; $R_{\mu\nu}-\tfrac12g_{\mu\nu}R=\kappa_{\rm E}\Theta_{\mu\nu}$,
+$\kappa_{\rm E}=8\pi G_{\rm Newton}$. Expanding universe with the superfluid: $w$ falls from $0.26$ to $0.006$ while the scale
+factor grows tenfold; cold matter at late times. Static balls: largest mass $1.2407\,M_{\rm Pl}^3/\mathsf k_{\max}^2$ at central
+chemical potential $0.5301$ (unpaired gas: $1.4809$); three programs agree to eight digits. **Torsion:** eliminating it
+leaves $+\tfrac{3}{16}\kappa_{\rm E}\mathcal J_{\rm ax}^I\mathcal J_{{\rm ax}\,I}$ with the axial current $\mathcal J^I_{\rm ax}=\bar\Psi\gamma^I\gamma^{\rm ch}\Psi$ (sign derived by
+program; an earlier hand estimate with the opposite sign was wrong). Consequences: attractive contact potential
+$-\tfrac98\kappa_{\rm E}\delta^3(\vec r)$ in the spin-zero pair; the vacuum energy is lowered by
+$\tfrac{3}{32}\kappa_{\rm E}m_\star^2/G_{\rm P}^2=1.91\times10^{-5}\kappa_{\rm E}\mathsf k_{\max}^6$. Nothing on gravity's side gives a positive vacuum energy.
+
+**4.6 Dark matter and dark energy so far.** The dilute superfluid is a candidate for dark matter. Every vacuum energy
+computed (first breaking, condensation, torsion) is negative: the model of version 1 has no candidate for dark energy.
+The task prescribes a new potential or group in that case (Section 5.1).
+
+## 5. What remains, in order
+
+**5.1 Final analysis of dark matter and dark energy (items [3], [6]).** Plan: (a) state the result for version 1 of
+the potential with all three vacuum energies; (b) change the potential as the task prescribes: add the scalar isovector
+channel, $V^{(2)}_{\rm ds}=m_{\rm ds}\bar\Psi\Psi-\tfrac12G_{\rm P}\sum_\iota[(\bar\Psi\tau_\iota\Psi)^2+(\bar\Psi\,i\gamma^{\rm ch}\tau_\iota\Psi)^2]$, which for $m_{\rm ds}=0$ has an
+additional axial symmetry $\Psi\to e^{i\alpha\gamma^{\rm ch}}\Psi$; the vacuum breaks it; its Goldstone boson, made light by a small
+$m_{\rm ds}$, is a candidate for dark energy (a slowly rolling field); compute its potential, its decay constant and the
+expansion history with it (differential equation: IDA in Wolfram, backward differentiation in Rust and Python); state
+the fine-tuning honestly; (c) the observational status of dark energy must be looked up, not quoted from memory; (d)
+replace the preliminary document by the final one with its provenance file.
+
+**5.2 The rest of item [5].** The kinetic term of the amplitude mode; the masses that the condensate gives to the
+gauge field of dark fermion number; the time evolution of a perturbed superfluid; the pairing coupling from the exchange
+of the zeugon with screening.
+
+**5.3 The manuscript (item [8]).** REVTeX 4.2, class options `aps,prd,twocolumn,superscriptaddress,nofootinbib,floatfix,
+longbibliography`; title "Toward Quantum Gravity"; author Patrick Lee Nash, Ph.D.; affiliation placeholder "PROJECT
+QuantumGravity"; never his postal or e-mail address. Appendices "Definitions" and "Symbols"; worked examples of every
+object; complete in itself; a Supplemental Material sentence and a Data Availability statement are the only places that
+mention other files; cover letter and submission information as `.md`, `.tex`, `.pdf`. Ask the author once, when the
+bibliography is written, whether his own papers are listed. Never log in to the journal's server and never submit.
+
+**5.4 Housekeeping.** Add the symbols of the gravity stage to the MASTER provenance (version 4) and remove from it the
+sentences that send the reader to other documents; bring the task record up to date; rebuild; push.
+
+## 6. Commands
 
 ```
-code/scripts/build_doc.sh docs/NAME.md          # .md -> .tex -> .pdf (latexmk, 360 s limit)
-code/scripts/wolfram_run.sh code/wolfram/FILE.wls   # the ONLY way to start a Wolfram program (never the bare command wolframscript)
-cd code/rust/CRATE && cargo run --release        # each crate has its own [workspace] section
-python3 code/python/audit_symbols.py             # symbol audit (needs build/ extracts)
-git add ... && git commit && git push origin main
+code/scripts/run_all.sh                              # run all programs, record the executions (about 1 minute)
+code/scripts/build_all.sh                            # rebuild every document (.md -> .tex -> .pdf)
+code/scripts/build_doc.sh docs/NAME.md               # one document; fills the program listings first
+code/scripts/wolfram_run.sh code/wolfram/FILE.wls    # the ONLY way to start a Wolfram program
+(cd code/rust/CRATE && cargo run --release)          # each crate has its own [workspace] section
+python3 code/python/NAME.py                          # standard library only
+git add -A && git commit -m "..." && git push origin main
 ```
 
-## 4. Quirks of this computer
+A document prints program listings and outputs inside itself, between marker lines `<!-- GQ:FILE path -->`,
+`<!-- GQ:RUN name -->`, `<!-- GQ:HASH paths -->`, `<!-- GQ:TOOLS -->` and `<!-- GQ:END -->`; the program
+`code/python/fill_blocks.py` rewrites the inside of these blocks from the files of the repository. After a change of a
+program: `run_all.sh`, then `build_all.sh`, then commit and push.
 
-1. `sed` is GNU sed (`sed -i 's/a/b/' file`, not `sed -i ''`); `stat` is GNU stat (`stat -c %s`).
-2. A Wolfram kernel can ignore the plain stop signal: always use `timeout -k 10 360`.
+## 7. Quirks of this computer
+
+1. `sed` is GNU sed (`sed -i 's/a/b/' file`); `stat` is GNU stat (`stat -c %s`); `timeout` is the GNU program.
+2. A Wolfram kernel can ignore the plain stop signal: the starting script uses `timeout -k 10 360`.
 3. A broken `Cargo.toml` lies in the folder above the repository; every crate therefore declares `[workspace]`.
-4. `*.log` files are ignored by git; results are committed as `.tsv` tables.
-5. The converter `code/python/md2tex.py` accepts only ASCII outside mathematics (plus a short list of characters);
-   headings carry their numbers by hand.
-6. A safety check of the assistant rejects some shell heredocs; edit files with the editor instead.
+4. The converter `code/python/md2tex.py` accepts only ASCII outside mathematics; headings carry their numbers by hand; a
+   listing is a block fenced by lines of four tildes.
+5. In the Wolfram Language never give the variable of a sum or table the name of a coordinate or of a function of the
+   problem (the cause of the second run that exceeded the time limit).
+6. When the kernel writes a PNG file it prints a message about an add-on that it cannot fetch (the kernel has no access
+   to the internet); the file is written all the same.
+7. Python has no numerical packages installed and nothing may be downloaded without the owner's permission: the Python
+   programs use the standard library only.
 
-## 5. Working plan of 5 December 2026, and results derived by hand that no program has verified yet
+## 8. Open questions for the author
 
-**5.0 THE FIRST THING TO KNOW (instruction of the owner of the computer, 5 December 2026).** The computer holds another
-copy of the Wolfram application, in the Documents folder of the home folder. It is not licensed and it is off limits:
-it must NEVER be started, read, listed or probed, for any reason. The plain command `wolframscript` starts exactly that
-copy, because without the name of a kernel it chooses one by itself. Therefore: (i) never type the bare command
-`wolframscript`; start every Wolfram program with `code/scripts/wolfram_run.sh`, which names
-`/Applications/WolframScript.app` and `/Applications/Wolfram.app` by their full paths; (ii) run
-`code/scripts/check_wolfram_lock.sh` after any change of a script (`run_all.sh` does it first and runs nothing if it
-fails); (iii) never write a "#!" first line into a Wolfram program; (iv) stay inside the folder of the project: no
-listing, reading or searching of any other folder of the computer without the owner's explicit permission.
-
-**5.1 Compliance with the hard rules (found on re-reading them).** (a) Rule 0: until 5 December 01:08 UTC the Wolfram
-programs ran with the program `wolframscript` of `/Applications/WolframScript.app` (correct) but on the kernel of that
-other copy (not `/Applications/Wolfram.app`). Every Wolfram program is now run by `code/scripts/wolfram_run.sh` and checks
-its kernel; all programs were run again on the licensed kernel with identical results; the deviation and the complete
-list of what the assistant did are recorded in a provenance note of their own. (b) Rules 1 and 3: every document needs
-its own provenance file (.md, .tex, .pdf) beside it; these are to be generated from the execution records (a script that
-runs every program and stores command, time, exit code, output) and must contain the complete source code and output.
-(c) Rules 4 and 10: sentences that send the reader to another document are to be removed from every document, and the
-needed statement written out in place.
-
-**5.2 Conventions for gravity.** Signature $(+,-,-,-)$. Affine connection $\Gamma^\rho{}_{\mu\nu}$ with $\nu$ the derivative index;
-torsion $\mathcal T^\rho{}_{\mu\nu}=\Gamma^\rho{}_{\mu\nu}-\Gamma^\rho{}_{\nu\mu}$. Curvature in the convention of Landau and Lifshitz (the same formula as
-Misner, Thorne and Wheeler): $R^\rho{}_{\sigma\mu\nu}=\partial_\mu\Gamma^\rho{}_{\sigma\nu}-\partial_\nu\Gamma^\rho{}_{\sigma\mu}+\Gamma^\rho{}_{\lambda\mu}\Gamma^\lambda{}_{\sigma\nu}-\Gamma^\rho{}_{\lambda\nu}\Gamma^\lambda{}_{\sigma\mu}$
-(for a symmetric connection), $R_{\sigma\nu}=R^\rho{}_{\sigma\rho\nu}$; Einstein's equations $R_{\mu\nu}-\tfrac12g_{\mu\nu}R=\kappa_{\rm E}T_{\mu\nu}$ with
-$\kappa_{\rm E}=8\pi G_{\rm Newton}$; action $-\frac{1}{2\kappa_{\rm E}}\int\sqrt{-g}\,R$ plus matter. Flat FLRW: $R=-6(\ddot a/a+\dot a^2/a^2)$, $3H^2=\kappa_{\rm E}\rho$
-(checked by `check_gravity_flrw.wls`). Tetrad postulate $\partial_\mu\mathfrak e^I{}_\nu+\omega^I{}_{J\mu}\mathfrak e^J{}_\nu-\Gamma^\lambda{}_{\nu\mu}\mathfrak e^I{}_\lambda=0$; spinor derivative
-$\partial_\mu+\tfrac18\omega_{IJ\mu}[\gamma^I,\gamma^J]$; in flat FLRW the Dirac operator is $\gamma^0(\partial_t+\tfrac32H)+\tfrac1a\gamma^j\partial_j$ (checked).
-
-**5.3 Torsion (hand derivation, to be verified).** In the Einstein-Cartan theory the torsion is fixed algebraically by the
-axial current $J_5^\mu=\bar\Psi\gamma^\mu\gamma^{\rm ch}\Psi$ of the dark spinor, and eliminating it leaves the contact term
-$-\tfrac{3}{16}\kappa_{\rm E}J_5^\mu J_{5\mu}$ in the Lagrangian (Hehl and Datta 1971; coefficient and sign to be re-derived by program).
-In the vacuum after the first breaking the equal-point propagator is $I_1(m_{\rm ds}-i\gamma^{\rm ch}\tau_3\upsilon_\star)$ with
-$I_1=\int\frac{d^4k}{(2\pi)^4}\frac{1}{k^2+m_\star^2}=\frac{1}{8G_{\rm P}}$ (gap equation), and Wick's theorem gives
-$\langle J_5^\mu J_{5\mu}\rangle=32\,m_\star^2I_1^2>0$, hence a constant, positive vacuum energy density
-$\rho_{\rm tors}=\tfrac{3}{16}\kappa_{\rm E}\cdot32m_\star^2I_1^2=\tfrac{3}{32}\kappa_{\rm E}m_\star^2/G_{\rm P}^2$ with equation of state $-1$: a dark energy
-candidate. For the benchmark it is $1.91\times10^{-5}\kappa_{\rm E}\mathsf k_{\max}^6$; it equals the observed $(2.24\ {\rm meV})^4$ for
-$\mathsf k_{\max}\approx140$ MeV. Caveat to state: the much larger energies of order $\mathsf k_{\max}^4$ must cancel (cosmological constant
-problem). In the non-relativistic limit the same contact term between a member $(+)$ and a member $(-)$ is
-$-\tfrac38\kappa_{\rm E}\,\vec\sigma_+\cdot\vec\sigma_-\,\delta^3(\vec r)$: repulsive ($+\tfrac98\kappa_{\rm E}\delta^3$) in the spin-zero pair, so torsion opposes the
-pairing, with a strength smaller than the zeugon's by the factor $(\mathsf k_{\max}/M_{\rm Pl})^2$.
-
-**5.4 Plan of the gravity programs.** (i) Wolfram, exact: covariance of the full covariant derivative; square of the
-Dirac operator; elimination of torsion; the trace identity behind $32m_\star^2I_1^2$. (ii) FLRW with the superfluid: at zero
-temperature $n_{\rm N}a^3$ is constant, so $a(\mu_{\rm N})$ is algebraic and $t(a)=\int da/(aH)$ is a quadrature: no differential
-equation solver is needed. (iii) Static example: a ball of the superfluid in hydrostatic equilibrium; with the variable
-$\mu_{\rm N}$ the equations are $d\mu_{\rm N}/dr=-\mu_{\rm N}G_{\rm Newton}(m+4\pi r^3P_{\rm E})/(r(r-2G_{\rm Newton}m))$, $dm/dr=4\pi r^2\rho_{\rm E}$; in units
-$r=\hat r/(\sqrt{G_{\rm Newton}}\mathsf k_{\max}^2)$, $m=\hat m/(G_{\rm Newton}^{3/2}\mathsf k_{\max}^2)$ they contain no parameter. The author's earlier
-instructions ask for the SUNDIALS integrators (IDA in Wolfram's NDSolve), never a fourth-order Runge-Kutta method.
+1. The task refers to parts B.2, C.4, D.13, E.10 and F of a text that is not among the files of the project, and to a
+   placeholder for the gauge fields of the compact group. Asked on 4 December 2026; working readings: the project chooses
+   the symbol of the dark spinor; its own checks of Lord's Section 4; its own analysis of torsion; the task record and
+   this file; its own list of supplements; the gauge fields of dark isospin and dark fermion number.
+2. Whether the history of the repository should be rewritten to remove the tables and two figure files that were written
+   before 5 December 01:10 UTC with the forbidden Wolfram copy (the current files were all made with the licensed one).
+   Asked on 5 December 2026.
+3. Whether his own published papers are to be listed in the bibliography of the manuscript (to be asked once, when the
+   bibliography is written).
