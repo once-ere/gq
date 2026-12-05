@@ -160,6 +160,25 @@ def main():
     momenta = (0.002, 0.004, 0.008)
     speeds = speed_measurement(grid, angular, kernel, gap_at, mu, momenta)
 
+    # The finite-momentum responses must reduce to the committed zero-momentum
+    # forms: compare the angle-averaged responses at a vanishing momentum with
+    # the direct two-level values on the grid.
+    tiny = coherence_table(grid, angular, gap_at, mu, 1e-9)
+    probe = 0.01
+    reduced = averaged_responses(tiny, probe)
+    worst_reduction = 0.0
+    for (p, _), (a11, a22, a12, _) in zip(grid, reduced):
+        x = p * p / 2 - mu
+        e = hypot(x, gap_at(p))
+        den = 4 * e * e - probe * probe
+        worst_reduction = max(worst_reduction,
+                              abs(a11 - (x / e) ** 2 * 2 * e / den),
+                              abs(a22 - 2 * e / den),
+                              abs(a12 - (x / e) * probe / den))
+    report("SR2-Q5", worst_reduction < 1e-7,
+           f"At vanishing total momentum the averaged responses reduce to the "
+           f"committed zero-momentum forms within {worst_reduction:.3g}")
+
     # Richardson extrapolation of the speed to zero momentum against the
     # projected-action Bogoliubov prediction sqrt((e + 2 mu)/2).
     extrapolated = speeds[0] + (speeds[0] - speeds[1]) / 3
@@ -167,13 +186,14 @@ def main():
     agreement = abs(extrapolated / predicted - 1)
     report("SR2-Q2", agreement < 0.05,
            f"Extrapolated sound speed {extrapolated:.8g} against the leading "
-           f"projected-action prediction {predicted:.8g}: relative difference "
-           f"{agreement:.3g}, at the accuracy expected of leading-order matching "
-           f"at this density")
+           f"projected-action prediction sqrt((e+2mu)/2) = {predicted:.8g}: "
+           f"relative difference {agreement:.3g}, at the accuracy expected of "
+           f"leading-order matching at this density")
     curvature = (speeds[2] - speeds[0]) / speeds[0]
     report("SR2-Q3", abs(curvature) < 0.2,
            f"The branch is close to linear on the sampled momenta: the phase speed "
-           f"changes by {curvature:.3g} between Q=0.002 and Q=0.008")
+           f"changes by the relative fraction {curvature:.3g} between Q=0.002 and "
+           f"Q=0.008")
 
     # Closer to the dilute limit the leading matching must improve: at a more
     # negative chemical potential the condensate is thinner and the measured
@@ -187,9 +207,9 @@ def main():
     dilute_agreement = abs(dilute_extrapolated / dilute_predicted - 1)
     report("SR2-Q4", dilute_agreement < agreement,
            f"At the thinner condensate the measured speed {dilute_extrapolated:.8g} "
-           f"against the prediction {dilute_predicted:.8g} differs by "
-           f"{dilute_agreement:.3g}, closer than at the benchmark: the leading "
-           f"matching improves toward the dilute limit")
+           f"against the prediction {dilute_predicted:.8g} differs by the relative "
+           f"fraction {dilute_agreement:.3g}, smaller than at the benchmark: "
+           f"consistent with the leading matching improving toward the dilute limit")
     with open("sol/results/sound_values.tsv", "w", encoding="ascii") as stream:
         print("quantity\tvalue", file=stream)
         print(f"sound_speed_extrapolated\t{extrapolated:.10g}", file=stream)
