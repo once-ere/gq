@@ -1,0 +1,7 @@
+id	verdict	detail
+SR-P1	verified	Vacuum l=0 thresholds singlet=1.22852262135, triplet=0.872168276281; singlet binding=0.0162660436831
+SR-P2	verified	Vacuum positive-root bounds for l>=1, like l=0, and both opposite l=0 with neutral exchange removed: 0.025617284, 0.1, 0.0024691358
+SR-P3	verified	At zero repulsive contact the opposite triplet vacuum threshold exceeds singlet: 1.93880025442 versus 1.22852262135
+SR-P4	verified	At fixed chemical potential and T=0.8 Tc, singlet root=1.03262223031, triplet=0.732178090027; Tc=0.018930888312; other and ablation bounds at most 0.084271166
+SR-P5	verified	Gauss-Legendre refinement 40 to 80 nodes; max absolute shift in binding or Tc=0
+SR-P6	verified	Analytic S-wave angular projection agrees with direct Gauss integration; max error=2.220446e-16
