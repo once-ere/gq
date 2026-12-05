@@ -26,4 +26,4 @@ python3 code/python/claims_gate.py sol/sol_lord_study.md
 timeout -k 5 340 code/scripts/build_doc.sh sol/sol_lord_study.md
 ~~~~
 
-The evidence revision is `c9cd1757ba0f26b9f1f6411e302f3483aec6f1bd`; the claims for the study are derived after that revision. Their coverage is the explicitly listed families or counterexamples, not unrelated formulas. [[n]]NOT COMPUTED: several printed steps in the Bargmann--Wigner equivalence, the complete finite affine and Lorentz transformations and the interacting spinor-condensate source. A checked vacuum metric is not a sourced solution for this project.[[/n]]
+The evidence revision for the revised claims is `39150b2a9afd835a76e791f5e4d68a6d3b21c16e`. Coverage is the explicitly listed families or counterexamples, not unrelated formulas. [[n]]NOT COMPUTED: the spin-one and spin-two Bargmann--Wigner equivalences, the complete finite affine and Lorentz transformations and the interacting spinor-condensate source. A checked vacuum metric is not a sourced solution for this project.[[/n]]

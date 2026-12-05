@@ -12,7 +12,7 @@ sys.path.insert(0, str(ROOT / "code/python"))
 from claims_gate import COLUMNS, LEDGER, examined_text, sha16, spans_of
 
 
-EVIDENCE = "c9cd1757ba0f26b9f1f6411e302f3483aec6f1bd"
+EVIDENCE = "39150b2a9afd835a76e791f5e4d68a6d3b21c16e"
 OUTPUT = {
     "M": "model_wolfram", "G": "gravity_wolfram", "L": "lord_torsion_wolfram", "I": "independent_python",
     "P": "pairing_python", "R": "pairing_rust", "C": "condensation_python",
@@ -22,9 +22,9 @@ OUTPUT = {
 DOCS = {
     "sol/sol_restart_report.md": {
         "GROUP": ("G1 G6", ()), "HIGGS": ("M4 M5 M9", ()),
-        "CUST": ("M5 M6", ()), "DRESS": ("M7 M10", ()),
+        "CUST": ("M5 M6 M12", ()), "DRESS": ("M7 M10 M11", ()),
         "REST": ("M1 M2 M8 I5", ()), "FORCE": ("M3 M1", ()),
-        "ANG": ("P6", ()), "BIND": ("P1 P2 P5 R1 R2 R4", (("binding", "0.01627", "%.5f"),)),
+        "ANG": ("P6", ()), "BIND": ("P1 P2 P5 P7 R1 R2 R4", (("binding", "0.01627", "%.5f"),)),
         "ABLAT": ("P1 P2 P3 R1 R2 R3", ()),
         "THERM": ("P4 P5 R3 R4", (("critical_temperature", "0.01893", "%.5f"),)),
         "SADDLE": ("C1 C2 R5 W1", ()),
@@ -32,8 +32,8 @@ DOCS = {
             ("minimum_sampled_gap", "0.0157", "%.4f"),
             ("sampled_pair_breaking_threshold", "0.0330", "%.4f"),
         )),
-        "LOCAL": ("E1 E2 E3 E6 W2 R6", (("canonical_quartic", "1.779", "%.3f"),)),
-        "EOS": ("E4 R6", ()),
+        "LOCAL": ("E1 E2 E3 E6 W2 W3 R6", (("canonical_quartic", "1.779", "%.3f"),)),
+        "EOS": ("E4 R6 W3", ()),
         "SPLIT": ("A1 E5", ()),
         "AXION": ("A2 A4", (
             ("w_today", "-0.99724", "%.5f"),

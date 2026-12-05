@@ -1,0 +1,19 @@
+Independent read-only review of the draft at 63cf6e4.
+Scope: rendered report and its SRD ledger rows, with only the named check descriptions.
+
+Reviewer findings:
+- Distinguish constant-group XXX from a local gauge-map composition law. State
+  the Higgs local stabilizer and separately check the relativistic spin dressing.
+- Derive the Fourier normalization and eigenvalue criterion; write the flavor
+  kets and the contact partial wave explicitly. Specify that the contact variation
+  compares eigenvalues at zero binding, and justify the ablation bound.
+- State the real-gap convention and restrict the energy comparison to the
+  computed nonzero saddle. Use one projected action and a stationary background.
+- Specify density units and cite the pressure derivation. Leave the radial
+  hierarchy unchecked for the frozen-radius cosmology.
+
+Disposition by the author, not a second independent review:
+The revised text addresses these findings. Added SR-M11 and SR-M12 for the
+rest spin dressing and stabilizer, SR-P7 for the reconstructed radial eigenstate,
+and SR-W3 for the projected stationary background and pressure. These were
+executed and committed at 39150b2 before the revised report.

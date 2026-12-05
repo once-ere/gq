@@ -17,7 +17,7 @@ This is a partial re-derivation with independent programs. The primary source is
 
 [[c:SRD-LSIGN]]At fixed $d_a$, expand $(d_a-\Gamma_a^{\rm L\prime})(S_{\rm f}\psi)$. The coefficient of $\psi$ agrees with $S_{\rm f}(d_a-\Gamma_a^{\rm L})\psi$ when $\Gamma_a^{\rm L\prime}=S_{\rm f}\Gamma_a^{\rm L}S_{\rm f}^{-1}+(d_aS_{\rm f})S_{\rm f}^{-1}$. The printed derivative order in (4.31) leaves a nonzero error in a local shear; differentiating $S_{\rm f}S_{\rm f}^{-1}=1_4$ reverses the sign of that printed term.[[/c]]
 
-[[c:SRD-LPROJ]]If $C_{ba}{}^e$ is the vector-frame connection in $D_a\gamma_b=d_a\gamma_b-[\Gamma_a^{\rm L},\gamma_b]-C_{ba}{}^e\gamma_e$, project the condition $D_a\gamma_b=0$ against $\gamma^e$ and divide the trace by four. The tested result for (4.20) is $C_{ba}{}^e=2g_{\rm L}a^{\rm L}_{ab}{}^e+\tfrac14{\rm tr}[(d_a\gamma_b)\gamma^e]$. Both implementations distinguish it from the printed coefficients.[[/c]]
+[[c:SRD-LPROJ]]Use the fixed Clifford normalization ${\rm tr}(\gamma_b\gamma^e)=4\delta_b^e$, with $\delta_b^e$ the Kronecker delta. If $C_{ba}{}^e$ is the vector-frame connection in $D_a\gamma_b=d_a\gamma_b-[\Gamma_a^{\rm L},\gamma_b]-C_{ba}{}^e\gamma_e$, project the condition $D_a\gamma_b=0$ against $\gamma^e$ and divide the trace by four. The tested result for (4.20) is $C_{ba}{}^e=2g_{\rm L}a^{\rm L}_{ab}{}^e+\tfrac14{\rm tr}[(d_a\gamma_b)\gamma^e]$. Both implementations distinguish it from the printed coefficients.[[/c]]
 
 [[c:SRD-LPOT]]The inhomogeneous matrix $\delta\Gamma_a=(d_a S_{\rm f})S_{\rm f}^{-1}$ projects to $\delta a^{\rm L}_{abc}=-{\rm tr}(\gamma'_{bc}\delta\Gamma_a)/(4g_{\rm L})$ in the changed bivector basis. Substituting it back into the connection recovers the matrix inhomogeneity. The tested coefficient and derivative order in (4.32) differ from the printed ones.[[/c]]
 
@@ -56,6 +56,6 @@ This is a partial re-derivation with independent programs. The primary source is
 | (4.30)--(4.32) | Direct tests of the spinor derivative and bivector coefficient. |
 | (4.33)--(4.44) | Coordinate shear and special metric-connection checks. [[n]]NOT COMPUTED: every tetrad index conversion and the general affine transformation law.[[/n]] |
 | (4.45)--(4.51) | Selected covector commutator, spin lift and cyclic torsion checks. [[n]]NOT COMPUTED: the full differential Bianchi relation (4.50) and every spinor Hessian index step.[[/n]] |
-| Section 5 | The source distinguishes its torsion-free proposal from an independent connection coupled to spin. [[n]]NOT COMPUTED: a re-derivation of the paper's full interacting spin-two system.[[/n]] |
+| Section 5 | Source attribution (printed p. 442): Lord treats setting torsion to zero as essential to his proposal. [[n]]NOT COMPUTED: a re-derivation of the paper's full interacting spin-two system.[[/n]] |
 
 To reproduce the exact algebra, use the project's guarded Wolfram launcher for `sol/gravity.wls` and `sol/lord_torsion.wls` from the restart root. Run the independent sample check with `python3 sol/independent.py`. The programs print the verdict of each test.

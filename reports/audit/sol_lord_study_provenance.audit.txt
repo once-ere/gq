@@ -1,0 +1,8 @@
+Independent read-only review of the provenance draft at 63cf6e4.
+
+Reviewer finding:
+- State directly that the spin-one and spin-two Bargmann-Wigner equivalences
+  were not tested, rather than implying some constituent steps were verified.
+
+Disposition by the author, not a second independent review:
+The revised provenance identifies both equivalences as NOT COMPUTED.
