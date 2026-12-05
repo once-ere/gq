@@ -1,0 +1,28 @@
+equation of state tabulated: 61 points
+FLRW: scale factor a at mu_N = 0.9            0.5845336399586989     relative difference from the Rust program: 6.862288515208093*^-13
+FLRW: w_E at mu_N = 0.9                       0.25755240085062314    relative difference from the Rust program: 8.992806499463768*^-14
+FLRW: scale factor a at mu_N = 0.8            0.658275503833104      relative difference from the Rust program: 2.978728375069295*^-13
+FLRW: w_E at mu_N = 0.8                       0.21604709194635       relative difference from the Rust program: 3.078026722391769*^-11
+FLRW: scale factor a at mu_N = 0.7            0.7751049398651064     relative difference from the Rust program: 1.3744561044859438*^-13
+FLRW: w_E at mu_N = 0.7                       0.16873252921380405    relative difference from the Rust program: 6.462341772817126*^-11
+FLRW: scale factor a at mu_N = 0.5            1.6880597995475513     relative difference from the Rust program: 1.8690826664169435*^-11
+FLRW: w_E at mu_N = 0.5                       0.05443673902659816    relative difference from the Rust program: 9.61265289589619*^-10
+FLRW: scale factor a at mu_N = 0.45           3.370346803717979      relative difference from the Rust program: 5.815488091087673*^-10
+FLRW: w_E at mu_N = 0.45                      0.01906155823582082    relative difference from the Rust program: 1.5228598826411144*^-8
+FLRW: scale factor a at mu_N = 0.435          6.205961824502685      relative difference from the Rust program: 1.3553603794846936*^-9
+FLRW: w_E at mu_N = 0.435                     0.006132350652491055   relative difference from the Rust program: 8.872374301915897*^-8
+FLRW: time from mu_N = 0.8 to 0.6             8.403636882967717      relative difference from the Rust program: 2.738953508441*^-10
+FLRW: time from mu_N = 0.6 to 0.5             23.29397183131983      relative difference from the Rust program: 1.325064558077571*^-8
+FLRW: time from mu_N = 0.5 to 0.45            81.7582921981355       relative difference from the Rust program: 6.64432404651194*^-8
+ball, mu_c = 0.5: radius R                    15.965762878315294     relative difference from the Rust program: 2.0078921636468294*^-8
+ball, mu_c = 0.5: mass M                      1.2155212787678946     relative difference from the Rust program: 1.5588460189341902*^-8
+ball, mu_c = 0.6: radius R                    10.234155188840086     relative difference from the Rust program: 6.468618973798357*^-10
+ball, mu_c = 0.6: mass M                      1.1913306636598706     relative difference from the Rust program: 5.716405571121186*^-9
+ball, mu_c = 0.7: radius R                    7.973717324861048      relative difference from the Rust program: 1.3921330754840255*^-10
+ball, mu_c = 0.7: mass M                      1.0844288057620426     relative difference from the Rust program: 1.1922935971853121*^-9
+maximum mass, paired: M_max                   1.2406910899440684     relative difference from the Rust program: 1.600715238136985*^-8
+maximum mass at mu_c = 0.5300507438060598
+AGREES WITH THE RUST PROGRAM: True
+
+RegisterFormat::interr: An internal error occurred: ImageMetadataTools could not be installed.
+written figures/fig_flrw_superfluid, fig_mass_radius, fig_ball_profile (.pdf and .png)

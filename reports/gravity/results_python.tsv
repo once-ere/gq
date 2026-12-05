@@ -1,0 +1,50 @@
+quantity	value
+FLRW: scale factor a at mu_N = 0.9	5.845336399587e-01
+FLRW: scale factor a at mu_N = 0.9: relative difference from the Rust program	6.872280522430e-13
+FLRW: w_E at mu_N = 0.9	2.575524008506e-01
+FLRW: w_E at mu_N = 0.9: relative difference from the Rust program	8.770761894539e-14
+FLRW: scale factor a at mu_N = 0.8	6.582755038331e-01
+FLRW: scale factor a at mu_N = 0.8: relative difference from the Rust program	2.986499936242e-13
+FLRW: w_E at mu_N = 0.8	2.160470919463e-01
+FLRW: w_E at mu_N = 0.8: relative difference from the Rust program	3.077760268866e-11
+FLRW: scale factor a at mu_N = 0.7	7.751049398651e-01
+FLRW: scale factor a at mu_N = 0.7: relative difference from the Rust program	1.370015212387e-13
+FLRW: w_E at mu_N = 0.7	1.687325292138e-01
+FLRW: w_E at mu_N = 0.7: relative difference from the Rust program	6.462141932673e-11
+FLRW: scale factor a at mu_N = 0.5	1.688059799548e+00
+FLRW: scale factor a at mu_N = 0.5: relative difference from the Rust program	1.869149279798e-11
+FLRW: w_E at mu_N = 0.5	5.443673902660e-02
+FLRW: w_E at mu_N = 0.5: relative difference from the Rust program	9.612737272846e-10
+FLRW: scale factor a at mu_N = 0.45	3.370346803718e+00
+FLRW: scale factor a at mu_N = 0.45: relative difference from the Rust program	5.815480319527e-10
+FLRW: w_E at mu_N = 0.45	1.906155823583e-02
+FLRW: w_E at mu_N = 0.45: relative difference from the Rust program	1.522887327354e-08
+FLRW: scale factor a at mu_N = 0.435	6.205961824503e+00
+FLRW: scale factor a at mu_N = 0.435: relative difference from the Rust program	1.355349721344e-09
+FLRW: w_E at mu_N = 0.435	6.132350652499e-03
+FLRW: w_E at mu_N = 0.435: relative difference from the Rust program	8.872505374846e-08
+FLRW: time from mu_N = 0.8 to 0.6	8.403636286582e+00
+FLRW: time from mu_N = 0.8 to 0.6: relative difference from the Rust program	7.069364715839e-08
+FLRW: time from mu_N = 0.6 to 0.5	2.329396510641e+01
+FLRW: time from mu_N = 0.6 to 0.5: relative difference from the Rust program	3.019482160971e-07
+FLRW: time from mu_N = 0.5 to 0.45	8.175830995077e+01
+FLRW: time from mu_N = 0.5 to 0.45: relative difference from the Rust program	2.835788759370e-07
+ball, mu_c = 0.5: radius R	1.596576257187e+01
+ball, mu_c = 0.5: radius R: relative difference from the Rust program	8.851377408803e-10
+ball, mu_c = 0.5: mass M	1.215521298378e+00
+ball, mu_c = 0.5: mass M: relative difference from the Rust program	5.448719253565e-10
+ball, mu_c = 0.6: radius R	1.023415518309e+01
+ball, mu_c = 0.6: radius R: relative difference from the Rust program	8.544320806436e-11
+ball, mu_c = 0.6: mass M	1.191330672010e+00
+ball, mu_c = 0.6: mass M: relative difference from the Rust program	1.292715934298e-09
+ball, mu_c = 0.7: radius R	7.973717322882e+00
+ball, mu_c = 0.7: radius R: relative difference from the Rust program	1.090308954232e-10
+ball, mu_c = 0.7: mass M	1.084428809048e+00
+ball, mu_c = 0.7: mass M: relative difference from the Rust program	1.837737295673e-09
+maximum mass, paired: M_max	1.240691110724e+00
+maximum mass, paired: M_max: relative difference from the Rust program	7.418197167652e-10
+maximum mass, paired: radius	1.348639737617e+01
+maximum mass, paired: radius: relative difference from the Rust program	4.449940271822e-08
+maximum mass, paired: central mu_c	5.300513558844e-01
+maximum mass, paired: central mu_c, difference from the Rust program	9.081671303868e-09
+agrees with the Rust values within the stated tolerances (1 = yes)	1

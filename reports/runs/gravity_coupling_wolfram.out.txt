@@ -1,0 +1,9 @@
+C0  verified  Lord's Gamma_mu = (1/2) g a_{mu IJ} gamma^{IJ} with a_{mu IJ} = -omega_{IJ mu}/(2g) equals -Omega_mu (gq's derivative is Lord's D_mu)
+C1  verified  [Omega_mu, gamma^K] = - omega^K_{J mu} gamma^J for an arbitrary antisymmetric omega (Dirac matrices covariantly constant)
+C2a verified  S_0 is an exact element of the spinor group: S_0^-1 gamma^I S_0 = Lam^I_J gamma^J with Lam a Lorentz matrix
+C2  verified  omega' = Lam omega Lam^-1 - (d Lam) Lam^-1 is antisymmetric and gives Omega' = S Omega S^-1 - (d_mu S) S^-1
+C3a verified  U_0 is unitary with determinant 1, and A' = U A U^-1 - i (dU) U^-1 is Hermitian
+C3  verified  full covariance: DD'_mu Psi' = (S (x) U) DD_mu Psi under simultaneous local SL(2,C), SU(2)_I and U(1)_N
+C4  verified  [DD_mu, DD_nu] Psi = ((1/4) R_{IJ mu nu} gamma^I gamma^J - i g_I Y^iota_{mu nu} T^iota - i g_N B_{mu nu}) Psi
+C5  verified  gamma^a gamma^b gamma^c gamma^d R_{abcd} = -2 R 1_4 for a random tensor with the symmetries of a Riemann tensor (R = eta^{ac} eta^{bd} R_{abcd})
+written reports/gravity/coupling_wolfram.tsv

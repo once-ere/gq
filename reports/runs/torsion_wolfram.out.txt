@@ -1,0 +1,14 @@
+T0a  verified  R = -6 (a''/(a N^2) - a' N'/(a N^3) + a'^2/(a^2 N^2)) for ds^2 = N^2 dt^2 - a^2 dx^2  | found: (-6*(Derivative[1][a][t]^2 + a[t]*Derivative[2][a][t]))/a[t]^2
+T0b  verified  varying the lapse in -(1/(2 kappa)) |e| R - |e| rho gives 3 H^2 = kappa rho  | found: -(rho$1405*a[t]^3) + (3*a[t]*Derivative[1][a][t]^2)/kap$1405
+T1   verified  gamma^M gamma^I gamma^J + gamma^I gamma^J gamma^M = 2 gamma^{MIJ} (I != J);  gamma^{MIJ} = i eps^{MIJL} gamma_L gammaCh
+T2a  verified  gamma^0 Omega^dagger gamma^0 = -Omega for a real spin connection
+T2   verified  (i/2) {gamma^M, Omega_M} = -(1/4) eps^{IJML} omega_{IJM} gamma_L gammaCh  (so L_D contains -(1/4) eps^{IJML} omega_{IJM} J5_L)
+T3a  verified  constant contortion: R = K^I_{LI} K^{LJ}_J - K^I_{LJ} K^{LJ}_I
+T3b  verified  totally antisymmetric contortion K_{IJM} = eps_{IJML} A^L: R = - K_{IJM} K^{IJM} = 6 A^L A_L  | found: 6*a0^2 - 6*a1^2 - 6*a2^2 - 6*a3^2
+T4   verified  the 24 equations for the contortion have one solution, K_{IJM} = c kappa eps_{IJML} J5^L (totally antisymmetric, proportional to the axial current); expected c = 1/4  | found: c = 1/4
+T5   verified  after the elimination L = LAMBDA4 J5^L J5_L with LAMBDA4 = + (3/16) kappa  | found: LAMBDA4/kappa = 3/16
+T5b  verified  the torsion of the solution is totally antisymmetric: T_{IMN} = K_{IMN} - K_{INM} = (kappa/2) eps_{IMNL} J5^L
+T6a  verified  (kslash - M)(kslash + Mt) = (k^2 - m^2 - upsilon^2) 1_8: the propagator at equal points is I1 Mt
+T6   verified  tr[G_L Mt] = 0 and tr[G_L Mt G^L Mt] = -32 (m^2 + upsilon^2), so <J5.J5> = +32 (m^2 + upsilon^2) I1^2 > 0  | found: tr[G_L Mt G^L Mt] = -32*(m$1439^2 + u$1439^2)
+T7   verified  at rest: psibar gamma^0 gammaCh psi = 0, psibar gamma^j gammaCh psi = phi^dagger sigma_j phi; sigma_1.sigma_2 = -3 on the spin singlet, +1 on the triplet
+written reports/gravity/torsion_wolfram.tsv

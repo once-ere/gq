@@ -1,0 +1,61 @@
+quantity	value
+check: table against direct evaluation at mu = 0.6, |dP|/P	2.408308172307e-11
+check: table against direct evaluation at mu = 0.6, |dn|/n	1.996135736236e-12
+check: table against direct evaluation at mu = 0.6, |dDelta|/Delta	1.100854557320e-12
+FLRW: rows written	4.800000000000e1
+FLRW check: largest |dln(rho)/dln(a) + 3(1+w)|	1.332267629550e-15
+FLRW: scale factor a at mu_N = 0.9	5.845336399591e-1
+FLRW: w_E at mu_N = 0.9	2.575524008506e-1
+FLRW: c_s^2 at mu_N = 0.9	3.569305141532e-1
+FLRW: scale factor a at mu_N = 0.8	6.582755038333e-1
+FLRW: w_E at mu_N = 0.8	2.160470919397e-1
+FLRW: c_s^2 at mu_N = 0.8	3.047953722739e-1
+FLRW: scale factor a at mu_N = 0.7	7.751049398650e-1
+FLRW: w_E at mu_N = 0.7	1.687325292029e-1
+FLRW: c_s^2 at mu_N = 0.7	2.419012216144e-1
+FLRW: scale factor a at mu_N = 0.6	1.000000000000e0
+FLRW: w_E at mu_N = 0.6	1.148929932761e-1
+FLRW: c_s^2 at mu_N = 0.6	1.659368132405e-1
+FLRW: scale factor a at mu_N = 0.5	1.688059799516e0
+FLRW: w_E at mu_N = 0.5	5.443673897427e-2
+FLRW: c_s^2 at mu_N = 0.5	7.843771519584e-2
+FLRW: scale factor a at mu_N = 0.45	3.370346805678e0
+FLRW: w_E at mu_N = 0.45	1.906155794554e-2
+FLRW: c_s^2 at mu_N = 0.45	2.974202091583e-2
+FLRW: scale factor a at mu_N = 0.435	6.205961832914e0
+FLRW: w_E at mu_N = 0.435	6.132350108406e-3
+FLRW: c_s^2 at mu_N = 0.435	1.009251186495e-2
+FLRW: time from mu_N = 0.8 to 0.6 (unit 1/(sqrt(kappa) k_max^2))	8.403636880666e0
+FLRW: time from mu_N = 0.6 to 0.5	2.329397213998e1
+FLRW: time from mu_N = 0.5 to 0.45	8.175828676585e1
+check 1: Lane-Emden index 3/2, first zero xi_1 (computed here)	3.653753735766e0
+check 1: Lane-Emden index 3/2, xi_1^2 |theta'(xi_1)| (computed here)	2.714055120115e0
+check 1: unpaired, mu_c = 1.0005 m_star: M R^3	2.018171822827e4
+check 1: Lane-Emden value of M R^3 (index 3/2, four modes)	2.026547675475e4
+check 1: relative difference at mu_c = 1.0005 m_star	4.133064693755e-3
+check 1: relative difference at mu_c = 1.00025 m_star	2.069025089211e-3
+check 1: ratio of the two differences (expected 2)	1.997590418457e0
+check 3: largest relative extrapolation error in the sequence	3.058429518835e-7
+ball, paired, mu_c = 0.5: radius R (unit 1/(sqrt(G) k_max^2))	1.596576255774e1
+ball, paired, mu_c = 0.5: mass M (unit 1/(G^(3/2) k_max^2))	1.215521297716e0
+ball, paired, mu_c = 0.5: error estimate of R	1.520599646199e-8
+ball, paired, mu_c = 0.5: error estimate of M	9.534752987150e-9
+ball, paired, mu_c = 0.6: radius R (unit 1/(sqrt(G) k_max^2))	1.023415518222e1
+ball, paired, mu_c = 0.6: mass M (unit 1/(G^(3/2) k_max^2))	1.191330670470e0
+ball, paired, mu_c = 0.6: error estimate of R	1.163013330086e-8
+ball, paired, mu_c = 0.6: error estimate of M	1.507482960683e-8
+ball, paired, mu_c = 0.7: radius R (unit 1/(sqrt(G) k_max^2))	7.973717323751e0
+ball, paired, mu_c = 0.7: mass M (unit 1/(G^(3/2) k_max^2))	1.084428807055e0
+ball, paired, mu_c = 0.7: error estimate of R	1.620348566433e-8
+ball, paired, mu_c = 0.7: error estimate of M	2.008939725684e-8
+maximum mass, paired: central mu_c	5.300513468027e-1
+maximum mass, paired: M_max	1.240691109804e0
+maximum mass, paired: radius	1.348639797631e1
+maximum mass, paired: 2 M/R	1.839914722943e-1
+maximum mass, unpaired: central mu_c	5.577232120280e-1
+maximum mass, unpaired: M_max	1.480903828025e0
+maximum mass, unpaired: radius	1.293757680188e1
+check 2: 0.384/(sqrt(2) m_star^2) (Oppenheimer-Volkoff value, four modes)	1.479885923252e0
+check 2: relative difference of the unpaired M_max from it	6.878265124735e-4
+effect of the pairing on the maximum mass: M_max(paired)/M_max(unpaired) - 1	-1.622068318520e-1
+all checks pass (1 = yes)	1

@@ -1,0 +1,11 @@
+[package]
+name = "gravity"
+version = "1.0.0"
+edition = "2021"
+description = "PROJECT gq, item [7](v): the superfluid of dark spinor pairs in the flat FLRW universe and in a static star (standard library only)"
+publish = false
+
+[dependencies]
+
+# its own workspace, so that cargo does not search the folders above the repository
+[workspace]
