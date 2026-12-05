@@ -1,0 +1,4 @@
+kernel	/Applications/Wolfram.app/Contents
+id	verdict	detail
+SR2-Z1	verified	IDA mass curve peaks at mass 0.16372761509590075, central density 0.31824172061622535, radius 0.7635143307231991: agreeing with the independent implicit-trapezoid values
+SR2-Z2	verified	The mass falls on both sides of the peak: 0.1269574172241861 and 0.14061554365573847 against 0.16372761509590075: an interior turning point of the static family
