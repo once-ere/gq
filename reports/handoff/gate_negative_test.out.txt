@@ -1,0 +1,16 @@
+TEST OF THE BUILD GATE on the handoff: one deliberate fault at a time; each must stop the build.
+1. a number of a claim changed in its last digit: exit code 1; failures: 3
+    FAILS  G3 claim HG-13 (HANDOFF_GPT_6_2_Sol.md:1496): the text of the claim is not the text of the ledger row (sha 4e1adbdaa3147957 against c249345d1f19b9e4)
+    FAILS  G5 claim HG-13: the number 20.0395 of the ledger row is not in the text of the claim
+2. one word of a claim changed after its ledger row was written: exit code 1; failures: 1
+    FAILS  G3 claim HG-16 (HANDOFF_GPT_6_2_Sol.md:1512): the text of the claim is not the text of the ledger row (sha ef8831acfb34319c against 23870b7e871972de)
+3. a sentence with a formula and a number added outside every mark: exit code 1; failures: 1
+    FAILS  G7 HANDOFF_GPT_6_2_Sol.md:1617: a formula outside every span: $x=0.5$
+4. a ledger row cites a check that does not exist: exit code 1; failures: 1
+    FAILS  G4 claim HG-11: the check B9 is not recorded as 'verified' in reports/dark/algebra_wolfram.tsv at c67f7e5
+5. the ledger row of a claim removed: exit code 1; failures: 1
+    FAILS  G1 HANDOFF_GPT_6_2_Sol.md:1512: the claim HG-16 has no row in the ledger
+6. a claim with a negation that has checks in one language only (and a changed text): exit code 1; failures: 2
+    FAILS  G3 claim HG-53 (HANDOFF_GPT_6_2_Sol.md:1790): the text of the claim is not the text of the ledger row (sha 69384c2b1a4d317e against 2768f78964ff00a1)
+    FAILS  G6 claim HG-53 (HANDOFF_GPT_6_2_Sol.md:1790): a negative statement needs verified checks in two languages (found: ['Wolfram'])
+after the test, with the files restored: claims_gate: the gate passes for HANDOFF_GPT_6_2_Sol.md

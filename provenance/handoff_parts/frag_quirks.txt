@@ -1,0 +1,22 @@
+**14.4 Quirks of this computer.**
+
+1. `sed` is GNU sed (`sed -i 's/a/b/' file`); `stat` is GNU stat (`stat -c %s`); `timeout` is the GNU program.
+2. A Wolfram kernel can ignore the plain stop signal: the starting script uses `timeout -k 10 360`.
+3. A broken `Cargo.toml` lies in the folder above the repository; every crate therefore declares `[workspace]`.
+4. The converter `code/python/md2tex.py` accepts only ASCII outside mathematics; headings carry their numbers by hand; a
+   listing is a block fenced by lines of four tildes; the command for a slashed letter is not available (write
+   $\gamma\cdot k$); figure captions are not numbered by the converter (write "Figure 1." in the caption).
+5. In the Wolfram Language never give the variable of a sum or table the name of a coordinate or of a function of the
+   problem (the cause of the second run that exceeded the time limit).
+6. When the kernel writes a PNG file it prints a message about an add-on that it cannot fetch (the kernel has no access
+   to the internet); the file is written all the same.
+7. Python has no numerical packages installed and nothing may be downloaded without the owner's permission: the Python
+   programs use the standard library only.
+8. The site of the journal (`journals.aps.org`) answers automated access with a check. Do not try to pass it; use what a
+   search tool reports and say so. The site of the subject headings (`physh.org`) can be read: each heading has a page
+   that lists the headings below it.
+9. The build tool of Rust refuses the package name `examples`.
+10. A hook of the editor refuses the first writing of every new file once and asks for a few facts; state them and
+    repeat the same call.
+11. BibTeX shortens an initial of two letters ("Sh.") to one; protect it in the entry.
+

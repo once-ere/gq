@@ -1,0 +1,21 @@
+**14.2 How the manuscript is made.** REVTeX 4.2, class options `aps`, `prd`, `twocolumn`, `superscriptaddress`, `nofootinbib`, `floatfix`,
+`longbibliography`; title "Toward Quantum Gravity"; author Patrick Lee Nash, Ph.D.; affiliation placeholder "PROJECT
+QuantumGravity"; never his postal or e-mail address. How it is made, and how to change it:
+
+1. The text is in six source parts, `manuscript/src/part1_front_algebra.tex` to `part6_appendices.tex`. They contain
+   no number: a number is named by a placeholder of the form `\gqnum{NAME}{FORMAT}` and a table that a program builds
+   by `\gqtable{NAME}`. The names are defined in `code/python/manuscript_numbers.py`, each with the row of a result
+   table it is read from.
+2. `code/scripts/build_manuscript.sh` reads the numbers, assembles `manuscript/toward_quantum_gravity.tex` (it stops
+   if a decimal number is typed by hand), compiles the PDF with BibTeX, makes the Markdown form with `tex2md.py` (it
+   stops if a label has another number than in the PDF, or if it meets a LaTeX construct that it does not know), and
+   makes and test-compiles the folder `manuscript/submission/`.
+3. Never edit `manuscript/toward_quantum_gravity.tex`, `.md` or the files of `manuscript/submission/` by hand.
+4. `build_all.sh` builds the manuscript first and skips its Markdown form, which is not a master.
+5. The figures of the manuscript are `figures/ms_*.pdf`, drawn by `code/wolfram/manuscript_figures.wls` from the
+   result tables. Look at each figure as an image after any change.
+6. After a change of the text of the manuscript or of any document run `python3 code/python/manuscript_symbols.py`
+   and read the list of the letters of what was changed (`reports/manuscript/symbols_used.txt` for the manuscript,
+   `reports/symbols/NAME.txt` for the document `NAME.md`): no letter may stand for two things (rule 8). The program
+   does not read the letters inside the figures; look at the figures.
+

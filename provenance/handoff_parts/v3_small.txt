@@ -1,0 +1,116 @@
+=== HOWMARKED ===
+**How statements of physics are marked in this file (rules E1 to E6 of Section 1.1).** A statement of physics or of
+mathematics is followed by square brackets with the name of its entry in the claims ledger of the project and the
+checks that test it, for example [HG-16: check P3]. The ledger (`claims/LEDGER.tsv`) names for every such claim the
+file in which the verdict of the check stands, and the commit. A program, the build gate, refuses to build this file
+if a claim has no entry, if a number differs from the result table that the entry names, or if a claim that denies
+something has no checks in two programming languages. A statement that no check supports carries the words NOT
+COMPUTED. Definitions of symbols and of terms assert nothing and carry no mark. The texts of the owner and the
+outputs of programs that this file prints in boxes are records, not statements of this file. Section 4.11 says how
+this is done.
+=== S1 ===
+## 1. What to know first
+
+### 1.1 The HARD RULES in force
+
+On 5 December 2026 at 15:12:21 UTC the owner adopted the following set of HARD RULES, in five sections A to E (message
+16 of Section 3.2). It replaces the rules 0 to 10 with which the task begins (Section 3.1) and the list of the rules
+0 to 16 of his message 15. The text is printed from the file `NEW HARD RULES.md` of the repository, which a program
+wrote from the records, unchanged.
+
+<!-- GQ:FILE NEW HARD RULES.md -->
+<!-- GQ:END -->
+
+In this file the rules are named as in that text (A1 to E6). The documents of the stopped model, and the owner's
+earlier messages, name them by the numbers of their first form (0 to 10, and 11 to 16 for the rules E1 to E6).
+
+### 1.2 Twelve points
+
+1. **The task is the owner's text of Section 3.1, and it holds word for word.** Where this file and the owner's text
+   differ, his text holds. His later messages (Section 3.2) change or sharpen it and hold as well. The rules in
+   force are those of Section 1.1.
+2. **The work was stopped because the assistant did not follow one instruction of the task** (Section 2). The forces
+   of the model that it had built did not give the superfluid of pairs of spin zero that the task requires. The task
+   prescribes a new potential $V_{\rm ds}$, a new gauge group, or both, in that case. The assistant kept the model,
+   called the required property an assumption, asked the owner to choose, and went on working on the failing model.
+3. **The superfluid of pairs of spin zero is a requirement of the task. It is not an option, and it must never be
+   weakened to an assumption.** The owner said so again in message 12.
+4. **The model of 5 December fails the task** (Section 7.10). The successor must not continue it as it stands. Its
+   documents and its manuscript must not be submitted and must not be quoted as results of a model that meets the
+   task.
+5. **Rules B1 and E1 to E6: no made-up answer.** A number or a statement of physics enters a document only after a
+   program has produced it, and the document names the check that tests exactly that statement; the check is
+   committed before the sentence is written. Four of the five deviation notes of this project record a sentence or
+   a number that was written before it was computed or checked (Section 9).
+6. **Before any sentence about which pair condenses,** list every term of the Lagrangian and every state that two
+   dark spinors can be in (the kinds of the two particles, the total spin, the orbital angular momentum), and compute
+   the forces in all of them with the cutoff of the model itself. Two of the faults came from lists that had not been
+   made completely (Section 9).
+7. **On the owner's computer** (Section 4): never start, read, list or probe the second copy of the Wolfram
+   application in the Documents folder; never type the bare command `wolframscript`; stay inside the folder of the
+   project.
+8. **Never commit the input files of the owner. E. A. Lord's paper is copyrighted. Never write the owner's postal
+   address or his e-mail address anywhere. Never log in to the server of the journal, and never submit anything.**
+9. **Rule A5:** a stage that runs longer than 360 seconds is stopped; a provenance note with the command and a named
+   handoff file are written and the owner is told; the other stages continue. **Rule A2:** every object is pushed to
+   the repository as soon as it is made or changed.
+10. **An order of the owner is obeyed at once, and it is read at once.** His messages reach an agent only between its
+    working steps. The assistant read the stop order 11 minutes and 32 seconds after it was sent, because a long
+    working step was running (Section 2.6). Keep the working steps short, and read the thread and the chat of the
+    project between them.
+11. **The owner writes in two places.** Messages that he writes to the coordinator in the chat of the project are
+    passed on to the thread only in part. Read the chat itself (Section 3.2).
+12. **The repository as it stands was written before the rules E1 to E6,** except this file, its provenance file
+    and the provenance file of the rule file. The documents of the stopped model are frozen (Section 4.11).
+
+=== S411 ===
+**4.11 The rules E1 to E6 as they are carried out in this repository.** The assistant has turned these rules into
+programs and files, as follows. The successor may use them or build its own; what counts is the rules.
+
+1. *Claims.* In the Markdown master of a document a statement of physics is enclosed in marks that give it a name;
+   a definition, and a statement marked NOT COMPUTED, have marks of their own. The printed text shows the name of
+   the claim and its checks in square brackets after the statement.
+2. *The ledger* is the file `claims/LEDGER.tsv`: one row for each claim, with its status (COMPUTED, CITED or
+   ASSUMED), its evidence (the names of the checks with the files in which their verdicts stand; the rows of the
+   result tables from which its numbers are read; or a reference with a page), the commit that holds the evidence,
+   a fingerprint of the text of the claim, and, for the reader, what each cited check tests.
+3. *The build gate* is the program `code/python/claims_gate.py`, which the script `code/scripts/build_doc.sh` runs
+   before it builds a document. It stops the build when a claim has no row; when the text of a claim was changed
+   after its row was written; when a cited check is not recorded with its verdict at the cited commit; when the
+   cited commit is not an ancestor of the commit at which the document is built (rule E6); when a number in a claim
+   differs from the entry of the result table; when a claim that contains a negation cites checks in fewer than two
+   programming languages (rule E4); and when the text outside the marks contains a formula with a relation sign, a
+   number with a decimal point, or one of a list of wordings that deny something.
+4. *The audit* (rule E5). After a document is built, a separate reviewer, a fresh session of an AI system that has
+   seen nothing of the author's work, receives only the printed text and the rows of the ledger for that document
+   and looks for statements without a check. Its report is kept in the folder `reports/audit/`, and its findings are
+   settled before the push.
+5. *Frozen documents.* The documents of the stopped model, the manuscript, the earlier handoff file, the task record
+   and the provenance notes D1 to D5, T1 and T2 were written before these rules. They are listed in the file
+   `claims/LEGACY.txt`, and the build scripts refuse to rebuild them. Nothing in them may be taken over without a
+   check of the successor's own.
+6. *What the gate cannot do.* It finds formulas, numbers and certain wordings. A statement of physics in plain words
+   outside the marks escapes it; finding such statements is the task of the reviewer of point 4.
+=== S16 ===
+## 16. How this file was made
+
+The assistant wrote version 1 on 5 December 2026 between 14:01 and 14:38 UTC, after the stop order. It did no other
+work of the project in that time; it carried out the owner's message 13 and answered his messages. Version 2, of
+14:45 UTC, added the six messages of the owner that had not reached the assistant (Section 3.2), incident 15 of
+Section 9 and a check of the chat. Version 3, written after the owner's messages 14 to 16, carries the HARD RULES
+in their new form (Section 1.1) and is itself written under the rules E1 to E6: every statement of physics is a
+claim with an entry in the ledger, or it is marked NOT COMPUTED, or it was left out. For this reason Sections 7
+and 10 of version 3 are shorter than in version 2, which had taken the record of the stopped model over from the
+earlier handoff file with no names of checks.
+
+The task, the later messages of the owner and the HARD RULES were taken by programs from the record of the
+assistant's session and are printed unchanged (with the three exceptions named in Section 3.1). The tables of the
+programs, of the documents and of the commits were made by a program from the execution records, the files and the
+history of the repository. A program has compared the task and the messages printed here with the record, the
+quoted numbers with the result tables, and the three tables of Section 6 with the files
+(`code/python/handoff_check.py`); the build gate has tested every claim against the ledger. The reading by
+separate reviewers that rule E5 demands (Section 4.11, point 4) was not finished when this state of the file was
+committed. No program that computes a result of
+the project was run for this file, and no number in it was computed for it: every number was copied from the
+outputs of the repository. The provenance file that belongs to this file says where each part comes from and
+prints the programs.

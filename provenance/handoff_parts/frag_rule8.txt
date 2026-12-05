@@ -1,0 +1,20 @@
+**14.3 Rule 8 (one symbol, one meaning), as it was applied.** The documents on the dark sector, the superfluid,
+its motion, dark matter and dark energy, Lord's paper and gravity, their provenance files and their twelve figures use
+the letters of the registry (MASTER provenance, version 8; each document has a note of its new version, and each
+provenance file prints the list of the letters of its document). Four things to know when a document is changed again:
+
+1. *The list of letters must be complete.* The first form of `manuscript_symbols.py` missed an italic letter that
+   stands next to another letter and the letters inside subscripts and superscripts; six places in the manuscript had
+   escaped it. The program now lists every occurrence. If the program is changed, test it on a formula such as
+   $v^Iw^J$.
+2. *Conventions fixed in this stage.* Indices: $\mu,\nu,\rho,\kappa,\lambda$ and $I,J,K,L$ only, with primes when a
+   formula needs more. Lord's objects carry the label Lord ($S_{\rm Lord}$, $L_{\rm Lord}$, $\gamma^5_{\rm Lord}$,
+   $\epsilon^{\rm Lord}$, and so on); the coefficients of his Lorentz transformation are entries of $\mathsf L$. The
+   components of a pseudospin are $\mathsf s_{\ell,1}$, $\mathsf s_{\ell,2}$, $\mathsf s_{\ell,3}$. A squared length of an
+   order parameter is written with bars. The angles of the static space-time are $\theta_{\rm sph}$, $\phi_{\rm sph}$.
+3. *What may stay in other letters.* A formula that is printed in Lord's paper, where a misprint is reported (the
+   sentence says "Lord prints"); the note in which a document lists its former letters; the names inside programs.
+4. *The converter.* `md2tex.py` once garbled the last formula of an item of a list that contained a displayed formula;
+   it is corrected. A line of a Markdown source must not begin with a number and a full stop unless it is an item of a
+   list (one paragraph of the gravity document was printed as an item for that reason).
+

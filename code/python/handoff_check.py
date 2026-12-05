@@ -23,7 +23,11 @@ WHY THIS PROGRAM EXISTS
       H8  the messages of the owner in the chat of the project (reports/handoff/owner_chat_messages.json,
           taken from the answers of the tool that read the chat): each of them is printed in
           Section 3.2, either among the messages that reached the assistant or among those that
-          did not, and the second group is printed unchanged, in order, with its times.
+          did not, and the second group is printed unchanged, in order, with its times.  (Two of
+          these messages repeat the owner's list of the rules 0 to 16 word for word; the handoff
+          prints that list once, in message 15, and a line in square brackets in its place in the
+          two messages.  The check puts the list back before it compares.)
+      H9  the HARD RULES printed in Section 1.1 with the file "NEW HARD RULES.md".
     It prints one line for each check, "verified" or "FAILS", and ends with the exit code 1 if any
     check fails.
 
@@ -44,6 +48,8 @@ HANDOFF = Path("HANDOFF_GPT_6_2_Sol.md")
 RECORD = Path("reports/handoff/owner_messages.json")
 CHAT = Path("reports/handoff/owner_chat_messages.json")
 NOT_REACHED = "**Messages of the owner that did not reach the assistant.**"
+RULES_MARK = "[here the text of the HARD RULES 0 to 16 follows, exactly as in message 15 from its second line to its last line]"
+RULES_FILE = Path("NEW HARD RULES.md")
 FENCE = "~~~~"
 GREEK = "\u03b6\u03b5\u1fe6\u03b3\u03bf\u03c2"      # the Greek word of item [3], as the owner wrote it
 
@@ -222,8 +228,8 @@ def main() -> int:
     # H7 ------------------------------------------------------------------------------------------
     sec63 = section(lines, "**6.3 The documents.**", "**6.4 ")
     rows = [ln for ln in sec63 if ln.startswith("| `")]
-    tracked = [f[:-3] for f in subprocess.run(["git", "ls-files", "*.md"], capture_output=True, text=True).stdout.split()
-               if not f.startswith("HANDOFF_GPT_6_2_Sol")]
+    tracked = [f.strip('"')[:-3] for f in subprocess.run(["git", "ls-files", "*.md"], capture_output=True, text=True).stdout.split("\n")
+               if f and not f.startswith("HANDOFF_GPT_6_2_Sol") and "NEW HARD RULES" not in f]
     ok = [ln.strip("|").split("|")[0].strip().strip("`") for ln in rows] == tracked
     for ln in rows:
         cells = [c.strip() for c in ln.strip("|").split("|")]
@@ -246,7 +252,9 @@ def main() -> int:
     extra = [d for d in chat if not d.get("shortened") and d["id"] not in passed_on
              and d["text"].rstrip("\n") not in in_thread]
     printed_main = set(listings(sec32))
-    got = listings(sec32_chat)
+    list15 = [d["text"] for d in later if d["text"].startswith("summary (includes your 6 new rules)")]
+    rules_block = list15[0][list15[0].index("## HARD RULES"):].rstrip("\n") if list15 else None
+    got = [g.replace(RULES_MARK, rules_block) if rules_block else g for g in listings(sec32_chat)]
     heads = [ln for ln in sec32_chat if ln.startswith("**Chat message ")]
     ok = len(got) == len(extra) == len(heads) and sum(1 for d in chat if d.get("shortened")) == 1
     if ok:
@@ -256,6 +264,13 @@ def main() -> int:
     verdict("H8", ok and covered, f"{len(chat)} messages of the owner in the chat of the project: 1 is the task, "
             f"{len(chat) - 1 - len(extra)} are printed among the messages that reached the assistant, "
             f"{len(extra)} did not reach it and are printed unchanged, in order, with their times")
+
+    # H9 ------------------------------------------------------------------------------------------
+    sec11 = section(lines, "### 1.1 ", "### 1.2 ")
+    got = listings(sec11)
+    rules = RULES_FILE.read_text(encoding="utf-8").rstrip("\n")
+    ok = len(got) == 1 and got[0] == rules
+    verdict("H9", ok, f"the HARD RULES of Section 1.1 are the file {RULES_FILE.name}: {len(rules.splitlines())} lines, identical")
 
     failed = [label for label, good, _ in results if not good]
     print("ALL CHECKS VERIFIED" if not failed else "FAILED: " + ", ".join(failed))

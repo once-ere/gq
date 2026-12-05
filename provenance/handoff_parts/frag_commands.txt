@@ -1,0 +1,18 @@
+**14.1 Commands.** All commands are given from the top folder of the repository.
+
+```
+code/scripts/run_all.sh                              # run all 41 programs, record the executions (about 5 minutes)
+code/scripts/build_all.sh                            # rebuild the manuscript and every document (.md -> .tex -> .pdf)
+code/scripts/build_manuscript.sh                     # the manuscript alone: numbers, .tex, .pdf, .md, folder to upload
+code/scripts/build_doc.sh docs/NAME.md               # one document; fills the program listings first
+code/scripts/wolfram_run.sh code/wolfram/FILE.wls    # the ONLY way to start a Wolfram program
+(cd code/rust/CRATE && cargo run --release)          # each crate has its own [workspace] section
+python3 code/python/NAME.py                          # standard library only
+git add -A && git commit -m "..." && git push origin main
+```
+
+A document prints program listings and outputs inside itself, between marker lines `<!-- GQ:FILE path -->`,
+`<!-- GQ:RUN name -->`, `<!-- GQ:HASH paths -->`, `<!-- GQ:TOOLS -->` and `<!-- GQ:END -->`; the program
+`code/python/fill_blocks.py` rewrites the inside of these blocks from the files of the repository. After a change of a
+program: `run_all.sh`, then `build_all.sh`, then commit and push.
+

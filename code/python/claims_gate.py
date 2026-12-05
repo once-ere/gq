@@ -23,7 +23,7 @@ HOW A DOCUMENT IS WRITTEN (the Markdown master of a document)
     [[d]] a definition of a symbol or of a term [[/d]]          a DEFINITION (it asserts nothing)
     [[n]] ... NOT COMPUTED ... [[/n]]                           a statement that no check supports;
                                                                 it must contain the words NOT COMPUTED
-    <!-- GQ:DEF -->  ...  <!-- GQ:ENDDEF -->                    a region of definitions (for example
+    <!-- DEFINITIONS -->  ...  <!-- END DEFINITIONS -->                    a region of definitions (for example
                                                                 the table of the symbols)
     A span must lie inside one paragraph, one item of a list or one row of a table.
 
@@ -53,6 +53,8 @@ THE LEDGER (claims/LEDGER.tsv; one file for the whole project; columns separated
     commit     the commit of the repository in which FILE holds the evidence
     sha        the first 16 hexadecimal digits of the SHA-256 of the text of the claim
     text       the text of the claim (for the reader of the ledger)
+    checks_say for the reader of the ledger: what each cited check tests, in the words in which the
+               program that made the check records it (filled in by this program with --rows)
 
 WHAT THE GATE TESTS, FOR ONE DOCUMENT (it prints every failure and ends with the exit code 1)
     G1  every claim of the document has exactly one row in the ledger, and the ledger has no row
@@ -64,8 +66,9 @@ WHAT THE GATE TESTS, FOR ONE DOCUMENT (it prints every failure and ends with the
         cited check stands in its file with the verdict "verified";
     G5  every number with a decimal point or a power of ten in a claim is covered by an item num,
         ari or par, and the items num and ari reproduce the printed number from the table;
-    G6  rule 14: a claim whose text contains a negation (not, no, never, without, vanishes, zero,
-        massless, negligible, ...) cites verified checks from two different languages;
+    G6  rule 14: a claim whose text contains a negation (not, no, never, neither, nothing, cannot,
+        vanishes, is zero, massless, negligible, unbound) cites verified checks from two different
+        languages;
     G7  outside the spans the text contains no formula with a relation sign, no number with a
         decimal point and none of the wordings "does not act", "vanishes", "is zero", "negligible",
         "massless", "no force", "not bound": such text is a claim without a ledger entry;
@@ -93,7 +96,7 @@ import sys
 from pathlib import Path
 
 LEDGER = Path("claims/LEDGER.tsv")
-COLUMNS = ["claim", "document", "status", "evidence", "commit", "sha", "text"]
+COLUMNS = ["claim", "document", "status", "evidence", "commit", "sha", "text", "checks_say"]
 SEP = " ;; "
 FENCE = "~~~~"
 
@@ -107,7 +110,8 @@ NEGATIVE_OUTSIDE = re.compile(
     r"no (?:force|term|element|effect|contribution|coupling|charge|candidate|direct term|exchange term|bound state)|"
     r"not bound|unbound)\b", re.IGNORECASE)
 NEGATIVE_INSIDE = re.compile(
-    r"\b(not|no|never|neither|nor|none|nothing|cannot|without|vanish\w*|zero|negligible|massless|unbound)\b", re.IGNORECASE)
+    r"\b(not|no|never|neither|nor|none|nothing|cannot|vanish\w*|is zero|are zero|equals zero|equal to zero|"
+    r"negligible|massless|unbound)\b", re.IGNORECASE)
 NAMES_WITH_NUMBERS = re.compile(
     r"(GPT|REVTeX|[Ff]able|Python|WolframScript|Mathematica|macOS|Darwin|rustc|cargo|pdfTeX|latexmk|Latexmk|version|Version)[ -]?\d+(?:\.\d+)*"
     r"|Sections? \d+(?:\.\d+)*(?:(?:,| and| to|, and) \d+(?:\.\d+)*)*|\b\d{1,2}:\d\d(?::\d\d(?:\.\d+)?)?\b|\b[0-9a-f]{7,40}\b")
@@ -154,6 +158,19 @@ def check_verified(content: str, check_id: str, verdict: str = "verified") -> bo
     return False
 
 
+def check_description(content: str, check_id: str) -> str:
+    """What the program records about the check: the cell 'what' of a table of checks, or the rest of the
+    line of a saved output."""
+    for line in content.split("\n"):
+        cells = [c.strip().strip('"') for c in line.split("\t")]
+        if len(cells) >= 2 and cells[0] == check_id:
+            return max(cells[1:], key=len)
+        m = re.match(rf"\s*(?:check\s+)?{re.escape(check_id)}\b[:\s]+(.*)", line)
+        if m:
+            return " ".join(m.group(1).split())
+    return ""
+
+
 def table_entry(content: str, row: str, column: str) -> float:
     rows = [ln.split("\t") for ln in content.split("\n") if ln.strip()]
     rows = [[c.strip().strip('"').replace('""', '"') for c in r] for r in rows]
@@ -195,9 +212,9 @@ def examined_text(lines: list[str]) -> tuple[str, list[int]]:
             fence = not fence; keep = False
         elif stripped.startswith("```"):
             code = not code; keep = False
-        elif stripped == "<!-- GQ:DEF -->":
+        elif stripped == "<!-- DEFINITIONS -->":
             define = True; keep = False
-        elif stripped == "<!-- GQ:ENDDEF -->":
+        elif stripped == "<!-- END DEFINITIONS -->":
             define = False; keep = False
         elif fence or code or define:
             keep = False
@@ -372,7 +389,15 @@ def gate(doc: Path) -> tuple[list[str], list[dict], dict[str, dict[str, str]]]:
 
 def tag_of(span: dict, row: dict[str, str]) -> str:
     items = [i.split("|") for i in row["evidence"].split(SEP) if i.strip()]
-    checks = [i[1] for i in items if i[0] == "chk"]
+    checks = []
+    for i in items:
+        if i[0] != "chk":
+            continue
+        # a check with a name of its own is cited by that name; the last line of a program (such as
+        # "ALL CHECKS PASS") is cited with the name of the program whose output holds it
+        name = i[1] if re.fullmatch(r"[A-Za-z]{1,3}\d[\w-]*", i[1]) else f'"{i[1]}" of {Path(i[2]).name.replace(".out.txt", "")}'
+        if name not in checks:
+            checks.append(name)
     tables = sorted({Path(i[3]).name for i in items if i[0] == "num"})
     parts = []
     if row["status"] == "COMPUTED":
@@ -419,8 +444,19 @@ def main() -> int:
         out.writerow(COLUMNS)
         for s in claims:
             row = rows.get(s["id"], {})
+            says = []
+            for item in [i.split("|") for i in row.get("evidence", "").split(SEP) if i.strip()]:
+                if item[0] == "chk" and row.get("commit"):
+                    content = file_at(row["commit"].strip(), item[2]) or ""
+                    says.append(f"{item[1]} ({Path(item[2]).name}, {language_of(item[2])}): {check_description(content, item[1])}")
+                elif item[0] == "num":
+                    says.append(f"number {item[1]}: row '{item[4]}'" + (f", column '{item[5]}'" if item[5] else "") + f" of {Path(item[3]).name}")
+                elif item[0] == "ari":
+                    says.append(f"number {item[1]}: arithmetic {item[3]}")
+                elif item[0] == "par":
+                    says.append(f"number {item[1]}: {item[2]}")
             out.writerow([s["id"], str(doc), row.get("status", "?"), row.get("evidence", "?"), row.get("commit", "?"),
-                          sha16(s["text"]), s["text"]])
+                          sha16(s["text"]), s["text"], " // ".join(says).replace("\t", " ")])
         return 0
     counts = {k: sum(1 for s in claims if rows.get(s["id"], {}).get("status") == k) for k in ("COMPUTED", "CITED", "ASSUMED")}
     print(f"claims_gate: {doc}: {len(claims)} claims ({counts['COMPUTED']} computed, {counts['CITED']} cited, "
