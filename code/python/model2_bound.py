@@ -302,10 +302,10 @@ def qints(D, b):
     return q
 
 # ------------------------------------------------------------------ kernels
-QUANT = ("a", "b", "v", "zc", "gp")
+QUANT = ("a", "b", "v", "zc", "gp", "zr")  # zr: the time component of the vector boson alone (used by model2_pairing.py)
 def numerators(q, k, m, nodes):
     """N[e][(j,cb,ck)] = values at the given nodes of x; e in QUANT (the charge product c = -1/4 is included in
-    a, b, zc, gp; vds needs none)"""
+    a, b, zc, gp, zr; vds needs none)"""
     c = -0.25
     out = {e: {} for e in QUANT}
     for s, x in enumerate(nodes):
@@ -321,6 +321,7 @@ def numerators(q, k, m, nodes):
             "v": [[-2 * (F["S"][a][b] - F["P"][a][b]) for b in range(4)] for a in range(4)],
             "zc": [[c * (F["Z"][a][b] - sum(F["A%d%d" % (i, i)][a][b] for i in range(3))) for b in range(4)] for a in range(4)],
             "gp": [[c * F["P"][a][b] for b in range(4)] for a in range(4)],
+            "zr": [[c * F["Z"][a][b] for b in range(4)] for a in range(4)],
         }
         for j in range(3):
             norm = 8 * PI * PI / (2 * j + 1)

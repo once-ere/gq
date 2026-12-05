@@ -1,0 +1,333 @@
+quantity	value
+form A, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 0.0, (+)(-) 1S0: lambda_max at T = 1e-3	1.398351590016998e+00
+form A, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 0.0, (+)(-) 1S0: lambda_max at T = 1e-5	2.042634960206454e+00
+form A, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 0.0, (+)(-) 1S0: T_c	1.873388094783e-02
+form A, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 0.0, (+)(-) 3P0: lambda_max at T = 1e-3	2.247416776490944e-15
+form A, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 0.0, (+)(-) 3P0: lambda_max at T = 1e-5	4.657792378911239e-15
+form A, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 0.0, (+)(-) 3P0: T_c	0.000000000000e+00
+form A, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 0.0, (+)(-) 1P1: lambda_max at T = 1e-3	1.928367368523566e-02
+form A, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 0.0, (+)(-) 1P1: lambda_max at T = 1e-5	5.544548978710299e-02
+form A, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 0.0, (+)(-) 1P1: T_c	0.000000000000e+00
+form A, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 0.0, (+)(-) 3S1-3D1: lambda_max at T = 1e-3	5.759101987745134e-01
+form A, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 0.0, (+)(-) 3S1-3D1: lambda_max at T = 1e-5	7.982854441922291e-01
+form A, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 0.0, (+)(-) 3S1-3D1: T_c	0.000000000000e+00
+form A, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 0.0, (+)(-) 3P1: lambda_max at T = 1e-3	1.419829110072686e-01
+form A, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 0.0, (+)(-) 3P1: lambda_max at T = 1e-5	2.830131478649609e-01
+form A, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 0.0, (+)(-) 3P1: T_c	0.000000000000e+00
+form A, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 0.0, (+)(-) 1D2: lambda_max at T = 1e-3	2.784366630669085e-02
+form A, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 0.0, (+)(-) 1D2: lambda_max at T = 1e-5	4.017377900672348e-02
+form A, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 0.0, (+)(-) 1D2: T_c	0.000000000000e+00
+form A, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 0.0, (+)(-) 3P2-3F2: lambda_max at T = 1e-3	7.242453992338918e-02
+form A, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 0.0, (+)(-) 3P2-3F2: lambda_max at T = 1e-5	8.542267697376202e-02
+form A, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 0.0, (+)(-) 3P2-3F2: T_c	0.000000000000e+00
+form A, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 0.0, (+)(-) 3D2: lambda_max at T = 1e-3	3.045281738323997e-02
+form A, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 0.0, (+)(-) 3D2: lambda_max at T = 1e-5	6.744451465841816e-02
+form A, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 0.0, (+)(-) 3D2: T_c	0.000000000000e+00
+form A, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 0.0, like 1S0: lambda_max at T = 1e-3	1.169878120393572e-01
+form A, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 0.0, like 1S0: lambda_max at T = 1e-5	1.381442555467914e-01
+form A, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 0.0, like 1S0: T_c	0.000000000000e+00
+form A, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 0.0, like 3P0: lambda_max at T = 1e-3	2.996896785484903e-01
+form A, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 0.0, like 3P0: lambda_max at T = 1e-5	6.232736241566462e-01
+form A, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 0.0, like 3P0: T_c	0.000000000000e+00
+form A, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 0.0, like 3P1: lambda_max at T = 1e-3	-1.288293463095622e-16
+form A, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 0.0, like 3P1: lambda_max at T = 1e-5	3.362582390590674e-15
+form A, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 0.0, like 3P1: T_c	0.000000000000e+00
+form A, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 0.0, like 1D2: lambda_max at T = 1e-3	8.189635217251546e-03
+form A, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 0.0, like 1D2: lambda_max at T = 1e-5	8.190731845701595e-03
+form A, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 0.0, like 1D2: T_c	0.000000000000e+00
+form A, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 0.0, like 3P2-3F2: lambda_max at T = 1e-3	1.214695021231590e-01
+form A, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 0.0, like 3P2-3F2: lambda_max at T = 1e-5	1.821691607753890e-01
+form A, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 0.0, like 3P2-3F2: T_c	0.000000000000e+00
+form A, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 0.0: Delta(k_F) at T = 0 (N = 12 per side)	1.605259616444494e-02
+form A, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 0.0: mu at T = 0 (N = 12 per side)	3.039000159947861e-01
+form A, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 0.0, (+)(-) 1S0: lambda_max at T = 1e-3	1.632250702290266e+00
+form A, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 0.0, (+)(-) 1S0: lambda_max at T = 1e-5	2.565025314619446e+00
+form A, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 0.0, (+)(-) 1S0: T_c	3.671628393625e-02
+form A, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 0.0, (+)(-) 3P0: lambda_max at T = 1e-3	4.224186067130329e-16
+form A, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 0.0, (+)(-) 3P0: lambda_max at T = 1e-5	3.033607544307901e-15
+form A, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 0.0, (+)(-) 3P0: T_c	0.000000000000e+00
+form A, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 0.0, (+)(-) 1P1: lambda_max at T = 1e-3	6.646146767945808e-02
+form A, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 0.0, (+)(-) 1P1: lambda_max at T = 1e-5	1.429887413337188e-01
+form A, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 0.0, (+)(-) 1P1: T_c	0.000000000000e+00
+form A, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 0.0, (+)(-) 3S1-3D1: lambda_max at T = 1e-3	5.331243901085990e-01
+form A, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 0.0, (+)(-) 3S1-3D1: lambda_max at T = 1e-5	6.882037133069827e-01
+form A, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 0.0, (+)(-) 3S1-3D1: T_c	0.000000000000e+00
+form A, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 0.0, (+)(-) 3P1: lambda_max at T = 1e-3	7.988734281101303e-02
+form A, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 0.0, (+)(-) 3P1: lambda_max at T = 1e-5	1.241844615169400e-01
+form A, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 0.0, (+)(-) 3P1: T_c	0.000000000000e+00
+form A, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 0.0, (+)(-) 1D2: lambda_max at T = 1e-3	4.585673547934317e-02
+form A, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 0.0, (+)(-) 1D2: lambda_max at T = 1e-5	5.089607601910125e-02
+form A, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 0.0, (+)(-) 1D2: T_c	0.000000000000e+00
+form A, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 0.0, (+)(-) 3P2-3F2: lambda_max at T = 1e-3	6.980280904456421e-02
+form A, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 0.0, (+)(-) 3P2-3F2: lambda_max at T = 1e-5	7.368042728357881e-02
+form A, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 0.0, (+)(-) 3P2-3F2: T_c	0.000000000000e+00
+form A, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 0.0, (+)(-) 3D2: lambda_max at T = 1e-3	9.422061476204981e-03
+form A, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 0.0, (+)(-) 3D2: lambda_max at T = 1e-5	1.125812348874241e-02
+form A, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 0.0, (+)(-) 3D2: T_c	0.000000000000e+00
+form A, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 0.0, like 1S0: lambda_max at T = 1e-3	5.459572251863373e-02
+form A, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 0.0, like 1S0: lambda_max at T = 1e-5	5.520364191252454e-02
+form A, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 0.0, like 1S0: T_c	0.000000000000e+00
+form A, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 0.0, like 3P0: lambda_max at T = 1e-3	1.929046895636346e-01
+form A, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 0.0, like 3P0: lambda_max at T = 1e-5	3.513625591209099e-01
+form A, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 0.0, like 3P0: T_c	0.000000000000e+00
+form A, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 0.0, like 3P1: lambda_max at T = 1e-3	2.607504403106262e-02
+form A, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 0.0, like 3P1: lambda_max at T = 1e-5	2.659963254467535e-02
+form A, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 0.0, like 3P1: T_c	0.000000000000e+00
+form A, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 0.0, like 1D2: lambda_max at T = 1e-3	2.033273607500205e-03
+form A, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 0.0, like 1D2: lambda_max at T = 1e-5	2.033274397463689e-03
+form A, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 0.0, like 1D2: T_c	0.000000000000e+00
+form A, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 0.0, like 3P2-3F2: lambda_max at T = 1e-3	1.262282204583729e-01
+form A, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 0.0, like 3P2-3F2: lambda_max at T = 1e-5	1.647412077013030e-01
+form A, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 0.0, like 3P2-3F2: T_c	0.000000000000e+00
+form A, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 0.0: Delta(k_F) at T = 0 (N = 12 per side)	2.265736538464310e-02
+form A, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 0.0: mu at T = 0 (N = 12 per side)	2.914094674534847e-01
+form B, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 0.0, (+)(-) 1S0: lambda_max at T = 1e-3	1.079025820545712e+00
+form B, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 0.0, (+)(-) 1S0: lambda_max at T = 1e-5	1.635294845323987e+00
+form B, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 0.0, (+)(-) 1S0: T_c	2.073397460293e-03
+form B, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 0.0, (+)(-) 3P0: lambda_max at T = 1e-3	-1.033937513992120e-15
+form B, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 0.0, (+)(-) 3P0: lambda_max at T = 1e-5	-1.837855991215474e-15
+form B, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 0.0, (+)(-) 3P0: T_c	0.000000000000e+00
+form B, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 0.0, (+)(-) 1P1: lambda_max at T = 1e-3	2.436813154273609e-02
+form B, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 0.0, (+)(-) 1P1: lambda_max at T = 1e-5	6.491627717130613e-02
+form B, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 0.0, (+)(-) 1P1: T_c	0.000000000000e+00
+form B, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 0.0, (+)(-) 3S1-3D1: lambda_max at T = 1e-3	3.634006704189788e-01
+form B, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 0.0, (+)(-) 3S1-3D1: lambda_max at T = 1e-5	4.974893163066691e-01
+form B, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 0.0, (+)(-) 3S1-3D1: T_c	0.000000000000e+00
+form B, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 0.0, (+)(-) 3P1: lambda_max at T = 1e-3	1.769604726627597e-01
+form B, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 0.0, (+)(-) 3P1: lambda_max at T = 1e-5	3.085975022854615e-01
+form B, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 0.0, (+)(-) 3P1: T_c	0.000000000000e+00
+form B, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 0.0, (+)(-) 1D2: lambda_max at T = 1e-3	1.226556740213662e-02
+form B, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 0.0, (+)(-) 1D2: lambda_max at T = 1e-5	3.636784957588292e-02
+form B, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 0.0, (+)(-) 1D2: T_c	0.000000000000e+00
+form B, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 0.0, (+)(-) 3P2-3F2: lambda_max at T = 1e-3	3.005942439052089e-02
+form B, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 0.0, (+)(-) 3P2-3F2: lambda_max at T = 1e-5	4.469432869893591e-02
+form B, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 0.0, (+)(-) 3P2-3F2: T_c	0.000000000000e+00
+form B, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 0.0, (+)(-) 3D2: lambda_max at T = 1e-3	3.849359116687362e-02
+form B, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 0.0, (+)(-) 3D2: lambda_max at T = 1e-5	7.169740895619622e-02
+form B, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 0.0, (+)(-) 3D2: T_c	0.000000000000e+00
+form B, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 0.0, like 1S0: lambda_max at T = 1e-3	8.037355017965924e-16
+form B, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 0.0, like 1S0: lambda_max at T = 1e-5	1.970307543159714e-15
+form B, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 0.0, like 1S0: T_c	0.000000000000e+00
+form B, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 0.0, like 3P0: lambda_max at T = 1e-3	3.521368863359301e-01
+form B, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 0.0, like 3P0: lambda_max at T = 1e-5	6.562285579573840e-01
+form B, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 0.0, like 3P0: T_c	0.000000000000e+00
+form B, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 0.0, like 3P1: lambda_max at T = 1e-3	5.761895657429177e-04
+form B, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 0.0, like 3P1: lambda_max at T = 1e-5	5.761976040427640e-04
+form B, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 0.0, like 3P1: T_c	0.000000000000e+00
+form B, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 0.0, like 1D2: lambda_max at T = 1e-3	1.680699106207271e-03
+form B, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 0.0, like 1D2: lambda_max at T = 1e-5	1.682159020249440e-03
+form B, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 0.0, like 1D2: T_c	0.000000000000e+00
+form B, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 0.0, like 3P2-3F2: lambda_max at T = 1e-3	7.842772927177080e-02
+form B, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 0.0, like 3P2-3F2: lambda_max at T = 1e-5	1.472509186255949e-01
+form B, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 0.0, like 3P2-3F2: T_c	0.000000000000e+00
+form B, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 0.0: Delta(k_F) at T = 0 (N = 12 per side)	3.387726484329259e-03
+form B, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 0.0: mu at T = 0 (N = 12 per side)	3.154922600573994e-01
+form B, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 0.0, (+)(-) 1S0: lambda_max at T = 1e-3	1.342185825311841e+00
+form B, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 0.0, (+)(-) 1S0: lambda_max at T = 1e-5	2.227746297008679e+00
+form B, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 0.0, (+)(-) 1S0: T_c	9.318001068925e-03
+form B, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 0.0, (+)(-) 3P0: lambda_max at T = 1e-3	3.036521410912636e-03
+form B, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 0.0, (+)(-) 3P0: lambda_max at T = 1e-5	3.036547316232494e-03
+form B, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 0.0, (+)(-) 3P0: T_c	0.000000000000e+00
+form B, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 0.0, (+)(-) 1P1: lambda_max at T = 1e-3	6.997450233235730e-02
+form B, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 0.0, (+)(-) 1P1: lambda_max at T = 1e-5	1.459299939224725e-01
+form B, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 0.0, (+)(-) 1P1: T_c	0.000000000000e+00
+form B, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 0.0, (+)(-) 3S1-3D1: lambda_max at T = 1e-3	3.357620143831356e-01
+form B, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 0.0, (+)(-) 3S1-3D1: lambda_max at T = 1e-5	4.108923294594314e-01
+form B, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 0.0, (+)(-) 3S1-3D1: T_c	0.000000000000e+00
+form B, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 0.0, (+)(-) 3P1: lambda_max at T = 1e-3	9.706568655495124e-02
+form B, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 0.0, (+)(-) 3P1: lambda_max at T = 1e-5	1.416972379124769e-01
+form B, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 0.0, (+)(-) 3P1: T_c	0.000000000000e+00
+form B, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 0.0, (+)(-) 1D2: lambda_max at T = 1e-3	2.334061640558785e-02
+form B, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 0.0, (+)(-) 1D2: lambda_max at T = 1e-5	3.799672988463594e-02
+form B, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 0.0, (+)(-) 1D2: T_c	0.000000000000e+00
+form B, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 0.0, (+)(-) 3P2-3F2: lambda_max at T = 1e-3	2.848638526523427e-02
+form B, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 0.0, (+)(-) 3P2-3F2: lambda_max at T = 1e-5	3.025004949745175e-02
+form B, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 0.0, (+)(-) 3P2-3F2: T_c	0.000000000000e+00
+form B, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 0.0, (+)(-) 3D2: lambda_max at T = 1e-3	9.875860478372873e-03
+form B, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 0.0, (+)(-) 3D2: lambda_max at T = 1e-5	1.349429899065139e-02
+form B, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 0.0, (+)(-) 3D2: T_c	0.000000000000e+00
+form B, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 0.0, like 1S0: lambda_max at T = 1e-3	1.868399289145638e-15
+form B, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 0.0, like 1S0: lambda_max at T = 1e-5	1.441176139459593e-15
+form B, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 0.0, like 1S0: T_c	0.000000000000e+00
+form B, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 0.0, like 3P0: lambda_max at T = 1e-3	2.300986697259398e-01
+form B, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 0.0, like 3P0: lambda_max at T = 1e-5	3.790946320530145e-01
+form B, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 0.0, like 3P0: T_c	0.000000000000e+00
+form B, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 0.0, like 3P1: lambda_max at T = 1e-3	7.760837252545645e-03
+form B, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 0.0, like 3P1: lambda_max at T = 1e-5	7.801485758499444e-03
+form B, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 0.0, like 3P1: T_c	0.000000000000e+00
+form B, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 0.0, like 1D2: lambda_max at T = 1e-3	3.581895247645349e-15
+form B, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 0.0, like 1D2: lambda_max at T = 1e-5	6.935308265263795e-16
+form B, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 0.0, like 1D2: T_c	0.000000000000e+00
+form B, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 0.0, like 3P2-3F2: lambda_max at T = 1e-3	8.149135877210512e-02
+form B, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 0.0, like 3P2-3F2: lambda_max at T = 1e-5	1.231282899477944e-01
+form B, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 0.0, like 3P2-3F2: T_c	0.000000000000e+00
+form B, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 0.0: Delta(k_F) at T = 0 (N = 12 per side)	1.088739080116645e-02
+form B, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 0.0: mu at T = 0 (N = 12 per side)	3.104154608596938e-01
+form A, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1.0, (+)(-) 1S0: lambda_max at T = 1e-3	1.476240959936910e+00
+form A, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1.0, (+)(-) 1S0: lambda_max at T = 1e-5	2.257523660605632e+00
+form A, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1.0, (+)(-) 1S0: T_c	2.398874787216e-02
+form A, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1.0, (+)(-) 3P0: lambda_max at T = 1e-3	2.366780611890304e-03
+form A, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1.0, (+)(-) 3P0: lambda_max at T = 1e-5	1.261713055833452e-02
+form A, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1.0, (+)(-) 3P0: T_c	0.000000000000e+00
+form A, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1.0, (+)(-) 1P1: lambda_max at T = 1e-3	7.036745841957548e-02
+form A, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1.0, (+)(-) 1P1: lambda_max at T = 1e-5	2.127314199615924e-01
+form A, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1.0, (+)(-) 1P1: T_c	0.000000000000e+00
+form A, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1.0, (+)(-) 3S1-3D1: lambda_max at T = 1e-3	6.277933061370662e-01
+form A, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1.0, (+)(-) 3S1-3D1: lambda_max at T = 1e-5	9.450623283726987e-01
+form A, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1.0, (+)(-) 3S1-3D1: T_c	4.378617938725e-06
+form A, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1.0, (+)(-) 3P1: lambda_max at T = 1e-3	1.899662269383697e-01
+form A, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1.0, (+)(-) 3P1: lambda_max at T = 1e-5	4.388248859116815e-01
+form A, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1.0, (+)(-) 3P1: T_c	0.000000000000e+00
+form A, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1.0, (+)(-) 1D2: lambda_max at T = 1e-3	4.617133133661877e-02
+form A, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1.0, (+)(-) 1D2: lambda_max at T = 1e-5	1.380095010285822e-01
+form A, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1.0, (+)(-) 1D2: T_c	0.000000000000e+00
+form A, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1.0, (+)(-) 3P2-3F2: lambda_max at T = 1e-3	9.300737154022679e-02
+form A, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1.0, (+)(-) 3P2-3F2: lambda_max at T = 1e-5	1.618927034708652e-01
+form A, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1.0, (+)(-) 3P2-3F2: T_c	0.000000000000e+00
+form A, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1.0, (+)(-) 3D2: lambda_max at T = 1e-3	5.837849622872915e-02
+form A, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1.0, (+)(-) 3D2: lambda_max at T = 1e-5	1.676771420623965e-01
+form A, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1.0, (+)(-) 3D2: T_c	0.000000000000e+00
+form A, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1.0, like 1S0: lambda_max at T = 1e-3	8.799150899958298e-02
+form A, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1.0, like 1S0: lambda_max at T = 1e-5	9.241447959524657e-02
+form A, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1.0, like 1S0: T_c	0.000000000000e+00
+form A, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1.0, like 3P0: lambda_max at T = 1e-3	2.401456338667885e-01
+form A, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1.0, like 3P0: lambda_max at T = 1e-5	4.490098913767715e-01
+form A, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1.0, like 3P0: T_c	0.000000000000e+00
+form A, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1.0, like 3P1: lambda_max at T = 1e-3	-1.549386444537458e-06
+form A, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1.0, like 3P1: lambda_max at T = 1e-5	-7.047051243499080e-06
+form A, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1.0, like 3P1: T_c	0.000000000000e+00
+form A, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1.0, like 1D2: lambda_max at T = 1e-3	4.053503621480317e-03
+form A, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1.0, like 1D2: lambda_max at T = 1e-5	4.053505818985458e-03
+form A, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1.0, like 1D2: T_c	0.000000000000e+00
+form A, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1.0, like 3P2-3F2: lambda_max at T = 1e-3	9.856178611930330e-02
+form A, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1.0, like 3P2-3F2: lambda_max at T = 1e-5	1.140005280765721e-01
+form A, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1.0, like 3P2-3F2: T_c	0.000000000000e+00
+form A, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1.0: Delta(k_F) at T = 0 (N = 12 per side)	1.826911257234815e-02
+form A, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1.0: mu at T = 0 (N = 12 per side)	3.003457866510386e-01
+form A, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 1.0, (+)(-) 1S0: lambda_max at T = 1e-3	1.716505798338156e+00
+form A, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 1.0, (+)(-) 1S0: lambda_max at T = 1e-5	2.804632720084387e+00
+form A, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 1.0, (+)(-) 1S0: T_c	4.317209638585e-02
+form A, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 1.0, (+)(-) 3P0: lambda_max at T = 1e-3	9.144752672873152e-03
+form A, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 1.0, (+)(-) 3P0: lambda_max at T = 1e-5	2.764984634185127e-02
+form A, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 1.0, (+)(-) 3P0: T_c	0.000000000000e+00
+form A, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 1.0, (+)(-) 1P1: lambda_max at T = 1e-3	1.162099227821538e-01
+form A, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 1.0, (+)(-) 1P1: lambda_max at T = 1e-5	2.956492406398871e-01
+form A, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 1.0, (+)(-) 1P1: T_c	0.000000000000e+00
+form A, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 1.0, (+)(-) 3S1-3D1: lambda_max at T = 1e-3	5.787628623968878e-01
+form A, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 1.0, (+)(-) 3S1-3D1: lambda_max at T = 1e-5	8.100730362404405e-01
+form A, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 1.0, (+)(-) 3S1-3D1: T_c	0.000000000000e+00
+form A, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 1.0, (+)(-) 3P1: lambda_max at T = 1e-3	1.203182863763599e-01
+form A, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 1.0, (+)(-) 3P1: lambda_max at T = 1e-5	2.687023405846219e-01
+form A, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 1.0, (+)(-) 3P1: T_c	0.000000000000e+00
+form A, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 1.0, (+)(-) 1D2: lambda_max at T = 1e-3	6.026653082522475e-02
+form A, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 1.0, (+)(-) 1D2: lambda_max at T = 1e-5	1.355391768746395e-01
+form A, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 1.0, (+)(-) 1D2: T_c	0.000000000000e+00
+form A, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 1.0, (+)(-) 3P2-3F2: lambda_max at T = 1e-3	8.531699766508118e-02
+form A, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 1.0, (+)(-) 3P2-3F2: lambda_max at T = 1e-5	1.283209430059848e-01
+form A, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 1.0, (+)(-) 3P2-3F2: T_c	0.000000000000e+00
+form A, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 1.0, (+)(-) 3D2: lambda_max at T = 1e-3	3.438909216379386e-02
+form A, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 1.0, (+)(-) 3D2: lambda_max at T = 1e-5	1.105667794244807e-01
+form A, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 1.0, (+)(-) 3D2: T_c	0.000000000000e+00
+form A, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 1.0, like 1S0: lambda_max at T = 1e-3	4.081442616034500e-02
+form A, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 1.0, like 1S0: lambda_max at T = 1e-5	4.089738919038183e-02
+form A, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 1.0, like 1S0: T_c	0.000000000000e+00
+form A, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 1.0, like 3P0: lambda_max at T = 1e-3	1.415599975735360e-01
+form A, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 1.0, like 3P0: lambda_max at T = 1e-5	2.027187401360366e-01
+form A, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 1.0, like 3P0: T_c	0.000000000000e+00
+form A, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 1.0, like 3P1: lambda_max at T = 1e-3	1.149349909536456e-02
+form A, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 1.0, like 3P1: lambda_max at T = 1e-5	1.150274566093843e-02
+form A, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 1.0, like 3P1: T_c	0.000000000000e+00
+form A, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 1.0, like 1D2: lambda_max at T = 1e-3	-1.209300555948402e-06
+form A, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 1.0, like 1D2: lambda_max at T = 1e-5	-1.209300801213461e-06
+form A, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 1.0, like 1D2: T_c	0.000000000000e+00
+form A, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 1.0, like 3P2-3F2: lambda_max at T = 1e-3	1.060384787739584e-01
+form A, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 1.0, like 3P2-3F2: lambda_max at T = 1e-5	1.148034356339102e-01
+form A, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 1.0, like 3P2-3F2: T_c	0.000000000000e+00
+form A, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 1.0: Delta(k_F) at T = 0 (N = 12 per side)	2.448523287332224e-02
+form A, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 1.0: mu at T = 0 (N = 12 per side)	2.868477409971553e-01
+form B, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1.0, (+)(-) 1S0: lambda_max at T = 1e-3	1.159751533369092e+00
+form B, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1.0, (+)(-) 1S0: lambda_max at T = 1e-5	1.874209021935419e+00
+form B, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1.0, (+)(-) 1S0: T_c	3.494169561352e-03
+form B, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1.0, (+)(-) 3P0: lambda_max at T = 1e-3	2.669475797986326e-03
+form B, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1.0, (+)(-) 3P0: lambda_max at T = 1e-5	1.295294257416344e-02
+form B, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1.0, (+)(-) 3P0: T_c	0.000000000000e+00
+form B, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1.0, (+)(-) 1P1: lambda_max at T = 1e-3	7.288263160801213e-02
+form B, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1.0, (+)(-) 1P1: lambda_max at T = 1e-5	2.161066702292834e-01
+form B, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1.0, (+)(-) 1P1: T_c	0.000000000000e+00
+form B, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1.0, (+)(-) 3S1-3D1: lambda_max at T = 1e-3	4.163027984246025e-01
+form B, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1.0, (+)(-) 3S1-3D1: lambda_max at T = 1e-5	6.537160090000842e-01
+form B, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1.0, (+)(-) 3S1-3D1: T_c	0.000000000000e+00
+form B, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1.0, (+)(-) 3P1: lambda_max at T = 1e-3	2.219558789142575e-01
+form B, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1.0, (+)(-) 3P1: lambda_max at T = 1e-5	4.575897444193983e-01
+form B, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1.0, (+)(-) 3P1: T_c	0.000000000000e+00
+form B, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1.0, (+)(-) 1D2: lambda_max at T = 1e-3	4.099565080025084e-02
+form B, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1.0, (+)(-) 1D2: lambda_max at T = 1e-5	1.366110054618997e-01
+form B, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1.0, (+)(-) 1D2: T_c	0.000000000000e+00
+form B, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1.0, (+)(-) 3P2-3F2: lambda_max at T = 1e-3	5.893331605209951e-02
+form B, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1.0, (+)(-) 3P2-3F2: lambda_max at T = 1e-5	1.371364808438601e-01
+form B, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1.0, (+)(-) 3P2-3F2: T_c	0.000000000000e+00
+form B, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1.0, (+)(-) 3D2: lambda_max at T = 1e-3	6.368009796916585e-02
+form B, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1.0, (+)(-) 3D2: lambda_max at T = 1e-5	1.698819545168007e-01
+form B, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1.0, (+)(-) 3D2: T_c	0.000000000000e+00
+form B, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1.0, like 1S0: lambda_max at T = 1e-3	-1.549386439367194e-06
+form B, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1.0, like 1S0: lambda_max at T = 1e-5	-1.269004040551251e-04
+form B, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1.0, like 1S0: T_c	0.000000000000e+00
+form B, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1.0, like 3P0: lambda_max at T = 1e-3	2.954242681720676e-01
+form B, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1.0, like 3P0: lambda_max at T = 1e-5	4.899540869587475e-01
+form B, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1.0, like 3P0: T_c	0.000000000000e+00
+form B, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1.0, like 3P1: lambda_max at T = 1e-3	-1.549386444043528e-06
+form B, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1.0, like 3P1: lambda_max at T = 1e-5	-7.029411124548921e-06
+form B, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1.0, like 3P1: T_c	0.000000000000e+00
+form B, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1.0, like 1D2: lambda_max at T = 1e-3	-1.412582610580253e-06
+form B, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1.0, like 1D2: lambda_max at T = 1e-5	-1.412582889831776e-06
+form B, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1.0, like 1D2: T_c	0.000000000000e+00
+form B, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1.0, like 3P2-3F2: lambda_max at T = 1e-3	4.905653982481800e-02
+form B, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1.0, like 3P2-3F2: lambda_max at T = 1e-5	6.240340615234569e-02
+form B, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1.0, like 3P2-3F2: T_c	0.000000000000e+00
+form B, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1.0: Delta(k_F) at T = 0 (N = 12 per side)	5.380778048612004e-03
+form B, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1.0: mu at T = 0 (N = 12 per side)	3.146145891097283e-01
+form B, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 1.0, (+)(-) 1S0: lambda_max at T = 1e-3	1.431427407619641e+00
+form B, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 1.0, (+)(-) 1S0: lambda_max at T = 1e-5	2.489253274528434e+00
+form B, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 1.0, (+)(-) 1S0: T_c	1.284189699108e-02
+form B, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 1.0, (+)(-) 3P0: lambda_max at T = 1e-3	1.032249162851256e-02
+form B, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 1.0, (+)(-) 3P0: lambda_max at T = 1e-5	3.080787872234934e-02
+form B, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 1.0, (+)(-) 3P0: T_c	0.000000000000e+00
+form B, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 1.0, (+)(-) 1P1: lambda_max at T = 1e-3	1.169958049040075e-01
+form B, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 1.0, (+)(-) 1P1: lambda_max at T = 1e-5	2.961387963930801e-01
+form B, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 1.0, (+)(-) 1P1: T_c	0.000000000000e+00
+form B, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 1.0, (+)(-) 3S1-3D1: lambda_max at T = 1e-3	3.779424485891462e-01
+form B, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 1.0, (+)(-) 3S1-3D1: lambda_max at T = 1e-5	5.242401779283552e-01
+form B, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 1.0, (+)(-) 3S1-3D1: T_c	0.000000000000e+00
+form B, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 1.0, (+)(-) 3P1: lambda_max at T = 1e-3	1.389274675862029e-01
+form B, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 1.0, (+)(-) 3P1: lambda_max at T = 1e-5	2.796107113553770e-01
+form B, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 1.0, (+)(-) 3P1: T_c	0.000000000000e+00
+form B, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 1.0, (+)(-) 1D2: lambda_max at T = 1e-3	4.772385689531058e-02
+form B, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 1.0, (+)(-) 1D2: lambda_max at T = 1e-5	1.342229981084696e-01
+form B, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 1.0, (+)(-) 1D2: T_c	0.000000000000e+00
+form B, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 1.0, (+)(-) 3P2-3F2: lambda_max at T = 1e-3	4.644747189380737e-02
+form B, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 1.0, (+)(-) 3P2-3F2: lambda_max at T = 1e-5	1.071128422725879e-01
+form B, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 1.0, (+)(-) 3P2-3F2: T_c	0.000000000000e+00
+form B, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 1.0, (+)(-) 3D2: lambda_max at T = 1e-3	3.575588548299128e-02
+form B, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 1.0, (+)(-) 3D2: lambda_max at T = 1e-5	1.110078285151649e-01
+form B, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 1.0, (+)(-) 3D2: T_c	0.000000000000e+00
+form B, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 1.0, like 1S0: lambda_max at T = 1e-3	-1.549386442084440e-06
+form B, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 1.0, like 1S0: lambda_max at T = 1e-5	-6.830522733050856e-05
+form B, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 1.0, like 1S0: T_c	0.000000000000e+00
+form B, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 1.0, like 3P0: lambda_max at T = 1e-3	1.770401998343736e-01
+form B, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 1.0, like 3P0: lambda_max at T = 1e-5	2.387094661772816e-01
+form B, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 1.0, like 3P0: T_c	0.000000000000e+00
+form B, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 1.0, like 3P1: lambda_max at T = 1e-3	1.051663979307230e-03
+form B, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 1.0, like 3P1: lambda_max at T = 1e-5	1.051664214377094e-03
+form B, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 1.0, like 3P1: T_c	0.000000000000e+00
+form B, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 1.0, like 1D2: lambda_max at T = 1e-3	-1.209300629075694e-06
+form B, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 1.0, like 1D2: lambda_max at T = 1e-5	-1.209300871393555e-06
+form B, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 1.0, like 1D2: T_c	0.000000000000e+00
+form B, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 1.0, like 3P2-3F2: lambda_max at T = 1e-3	5.845029108773585e-02
+form B, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 1.0, like 3P2-3F2: lambda_max at T = 1e-5	6.277319374975557e-02
+form B, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 1.0, like 3P2-3F2: T_c	0.000000000000e+00
+form B, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 1.0: Delta(k_F) at T = 0 (N = 12 per side)	1.318658699024251e-02
+form B, m_star = 0.3, k_F = 0.1, g_A = 2.0, g_V = 1.0: mu at T = 0 (N = 12 per side)	3.079395587541800e-01
+check Q1	verified -- largest eigenvalue of M at T = 1e-3 and 1e-5 (104 channels x 2) against the Rust program: largest |difference|/(1 + |value|) 1.48e-14 (form A g_A 0.5 g_V 1.0 like 3P0: 4.490098913768e-01 against 4.490098913768e-01)
+check Q2	verified -- T_c of 104 channels against the Rust program: largest relative difference 4.05e-16 (form B g_A 2.0 g_V 1.0 (+)(-) 1S0: 1.28418970e-02 against 1.28418970e-02)
+check Q3	verified -- at T_c of 1S0 of (+)(-) no other channel pairs, in all 8 parameter sets: True
+check Q4	verified -- gap at k_F and mu at T = 0 of 1S0 against the Rust program: largest relative difference 9.74e-14 (form B g_A 0.5 g_V 0.0: 3.387726484329e-03 against 3.387726484329e-03)
