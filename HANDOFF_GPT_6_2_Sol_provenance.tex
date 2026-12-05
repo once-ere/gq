@@ -477,8 +477,8 @@ File \texttt{code/\allowbreak{}python/\allowbreak{}handoff\_\allowbreak{}assembl
 
 \begin{Verbatim}[fontsize=\small,frame=single,breaklines=true,breakanywhere=true]
 lines    324
-bytes    35600
-sha256   343dc9e76461e034f91b12ab403806a2fc35e5e8f250429210c4cb30a628acc6
+bytes    35624
+sha256   160c5a346d794bc33a7fd86565cb3cc525ed3882f9fdc8d5a3483a0f59671728
 \end{Verbatim}
 \begin{GQListing}
 #!/usr/bin/env python3
@@ -629,7 +629,7 @@ b = rep(b, "**6.2 The folders.**\n", "**6.2 The folders,** as they are in the co
 b = rep(b, "| top | `HANDOFF` and `TASK_RECORD` (the earlier handoff file and the task record, each as `.md`, `.tex`, `.pdf`), this file and its provenance file, `LICENSE`; and, not in the repository:",
         "| top | `HANDOFF` and `TASK_RECORD` (the earlier handoff file and the task record, each as `.md`, `.tex`, `.pdf`); this file `HANDOFF_GPT_6_2_Sol` and its provenance file; the instructions for the owner on the use of this file, `HANDOFF_GPT_6_2_Sol_INSTRUCTIONS`, with their provenance file and with the text of a first message to the successor (`HANDOFF_GPT_6_2_Sol_FIRST_MESSAGE.txt`); the rule file `NEW HARD RULES` (`.md`, `.tex`, `.pdf`) and its provenance file `NEW_HARD_RULES_provenance`; `LICENSE`; and, not in the repository:")
 b = rep(b, "| `code/scripts/` | `run_all.sh`, `build_all.sh`, `build_doc.sh`, `build_manuscript.sh`, `wolfram_run.sh`, `check_wolfram_lock.sh` |",
-        "| `code/scripts/` | `run_all.sh`, `build_all.sh`, `build_doc.sh`, `build_manuscript.sh`, `build_rules_file.sh`, `wolfram_run.sh`, `check_wolfram_lock.sh`, `check_turnover.sh`, `rules_fingerprints.sh` |\n"
+        "| `code/scripts/` | `run_all.sh`, `build_all.sh`, `build_doc.sh`, `build_manuscript.sh`, `build_rules_file.sh`, `wolfram_run.sh`, `check_wolfram_lock.sh`, `check_turnover.sh`, `rules_fingerprints.sh`, `build_handoff_set.sh` |\n"
         "| `claims/` | the claims ledger `LEDGER.tsv`, the list of the frozen documents `LEGACY.txt`, and the list `RECORDS.txt` of the files that hold the owner's words unchanged (Section 4.11) |")
 b = rep(b, "the execution records in `reports/runs/` (one record and one saved output per program), the lists of letters in `reports/symbols/` |",
         "the execution records in `reports/runs/` (one record and one saved output per program), the lists of letters in `reports/symbols/`, the records of this handoff in `reports/handoff/` (the messages of the owner as the programs took them from the record of the session, and the outputs of the checks), and the briefs and reports of the reviewers in `reports/audit/` |")
@@ -1449,8 +1449,8 @@ File \texttt{reports/\allowbreak{}handoff/\allowbreak{}check.out.txt}:
 
 \begin{Verbatim}[fontsize=\small,frame=single,breaklines=true,breakanywhere=true]
 lines    16
-bytes    3362
-sha256   d4ca1663f038659703876460bedbf3457610c83f3f78ce252b69f47168a2ecd2
+bytes    3363
+sha256   371888da05245a02fd2a4a64912ced856a6bb3a7ed04ecb9681eaf336ed3c3c8
 \end{Verbatim}
 \begin{GQListing}
 H1: verified  (the task: 19904 characters, 301 lines; replaced: 6 multiplication signs, 1 Greek word, 1 dash; nothing else differs)
@@ -1458,13 +1458,13 @@ H2: verified  (17 later messages, each identical to the record, in order, with i
 H3: verified  (the three passages quoted in Section 2.1 are uninterrupted parts of the task)
 H4: verified  (55 numbers of the claims, read at 97 places of 20 result tables of the working folder: each table entry, written in the format of the ledger, is the number that the handoff prints; the three tables of the unfinished program pair_cutoff exist, and the handoff states none of their numbers)
 H5: verified  (41 programs, all with the exit code 0; started 2026-12-05T13:47:00Z to 2026-12-05T13:52:06Z; sum of the seconds 306)
-H6: verified  (63 commits, from the first one to 842450e: each line identical to the history (identifier, time in UTC, subject), none missing)
+H6: verified  (64 commits, from the first one to 4458c9e: each line identical to the history (identifier, time in UTC, subject), none missing)
 H7: verified  (35 documents, all tracked documents except the handoff, the instructions for its use (each with its provenance file) and the rule file: version and number of pages as in the files; each has .md, .tex and .pdf; 32 are marked frozen, as on the list claims/LEGACY.txt)
 H8: verified  (26 messages of the owner in the chat of the project: 1 is the task, 17 are printed among the messages that reached the assistant, 8 did not reach it and are printed unchanged, in order, with their times)
 H9: verified  (the HARD RULES of Section 1.1 are the file NEW HARD RULES.md: 127 lines, identical)
-H10: verified  (261 different texts in code font: 103 path of the repository; 32 file name; 11 folder name; 7 document; 12 program; 41 execution record; 4 in the folder but not in the repository; 3 prescribed application; 1 the working folder; 47 not a name of a file; 6 commits named in the prose exist)
+H10: verified  (262 different texts in code font: 103 path of the repository; 33 file name; 11 folder name; 7 document; 12 program; 41 execution record; 4 in the folder but not in the repository; 3 prescribed application; 1 the working folder; 47 not a name of a file; 6 commits named in the prose exist)
 H11: verified  (the numbers of Section 6.1 at the commit of the stop: 56 commits, 426 tracked files, 16 Python programs, 19 Wolfram programs, 11 Rust programs (crates), 6 shell scripts, 31 documents in three forms each, 30 figures in two forms each; the times of the two commits)
-H12: verified  (the table of the folders: 9 scripts, 7 folders at the top, every file at the top named, 4 folders added after the stop, 30 figures in two forms (13 of the manuscript), the notes D1 to D5 and T1 to T3)
+H12: verified  (the table of the folders: 10 scripts, 7 folders at the top, every file at the top named, 4 folders added after the stop, 30 figures in two forms (13 of the manuscript), the notes D1 to D5 and T1 to T3)
 H13: verified  (30 input files (the 28 items of the table): each lies at the top of the folder, none is in the repository, each SHA-256 and size as in the list of fingerprints; prompt_gq.txt differs from its fingerprint of 4 December 2026, as the section says; the fingerprint of Lord's paper printed in Section 10 is that of the file; 5 files whose names begin with prompt, none in the repository; the two version numbers and the pages of the MASTER provenance as printed; no prompt file, notebook or context file was ever committed; two files of the folder download stand in the history in the two commits named)
 H14: verified  (the table of the checks: 12 rows, 23 ranges or single names of checks, 222 different names of checks found complete in the saved outputs of the programs that the rows name; every quoted last line stands there)
 H15: verified  (4 sentences mark a statement NOT COMPUTED and name the one check that exists for it (B2, P2, A8, F1): each of these checks is recorded as verified in a table of checks of the language named)
@@ -3560,6 +3560,50 @@ python3 code/python/handoff_ledger.py HANDOFF_GPT_6_2_Sol.md
 code/scripts/build_doc.sh HANDOFF_GPT_6_2_Sol.md HANDOFF_GPT_6_2_Sol_provenance.md
 python3 code/python/handoff_check.py
 \end{Verbatim}
+The script \texttt{code/\allowbreak{}scripts/\allowbreak{}build\_\allowbreak{}handoff\_\allowbreak{}set.sh} runs these steps, and the builds of the files that depend on the handoff, in the order in which every printed fact is up to date; it is printed here complete:
+
+File \texttt{code/\allowbreak{}scripts/\allowbreak{}build\_\allowbreak{}handoff\_\allowbreak{}set.sh}:
+
+\begin{Verbatim}[fontsize=\small,frame=single,breaklines=true,breakanywhere=true]
+lines    33
+bytes    1881
+sha256   00c6183fbc1902097382495bfd63034c3112d6f356220459cf1daf0f3152aed9
+\end{Verbatim}
+\begin{GQListing}
+#!/usr/bin/env bash
+# -----------------------------------------------------------------------------
+# build_handoff_set.sh  --  PROJECT gq: build the handoff for GPT 6.2 Sol and the
+# files that depend on it, in the only order in which every printed fact is
+# up to date.
+#
+# WHY A SCRIPT. The table of the documents in the handoff prints the version and
+# the number of pages of the other documents; the instructions for its use print
+# the fingerprints of the handoff; the provenance files print the outputs of the
+# checks of the handoff and of the test script. Each file must therefore be
+# built after the files whose facts it prints.
+#
+# USE (from the top folder of the repository): code/scripts/build_handoff_set.sh
+# It stops at the first step that fails. The last step runs the test script; its
+# test T11 fails until the files are committed and pushed.
+# -----------------------------------------------------------------------------
+set -euo pipefail
+cd "$(dirname "$0")/../.."
+code/scripts/build_doc.sh NEW_HARD_RULES_provenance.md provenance/timeouts/T3_reviewers.md provenance/timeouts/HANDOFF_T3_reviewers.md
+python3 code/python/handoff_assemble.py HANDOFF_GPT_6_2_Sol.md
+python3 code/python/handoff_ledger.py HANDOFF_GPT_6_2_Sol.md
+code/scripts/build_doc.sh HANDOFF_GPT_6_2_Sol.md
+code/scripts/rules_fingerprints.sh > /dev/null
+code/scripts/build_doc.sh HANDOFF_GPT_6_2_Sol_INSTRUCTIONS.md
+git add -A
+code/scripts/check_turnover.sh > reports/handoff/check_turnover_build.out.txt || true
+code/scripts/build_doc.sh HANDOFF_GPT_6_2_Sol_INSTRUCTIONS_provenance.md
+python3 code/python/handoff_check.py > reports/handoff/check.out.txt
+python3 code/python/claims_gate.py HANDOFF_GPT_6_2_Sol.md > reports/handoff/gate.out.txt
+code/scripts/build_doc.sh HANDOFF_GPT_6_2_Sol_provenance.md
+git add -A
+tail -1 reports/handoff/check.out.txt
+code/scripts/check_turnover.sh || true
+\end{GQListing}
 The script \texttt{build\_\allowbreak{}doc.sh} fills the marked blocks, runs the build gate, turns the text that the gate writes into LaTeX and compiles it under the time limit of 360 seconds; each build took a few seconds. The page count of each build is printed by the script. The assistant looked at page 43 of the PDF of version 4 (Sections 7.9 to 7.11, with the table of Section 7.10) as an image after the last build of the text of Section 7, and found it printed as written.
 
 Neither a program that computes a result of the project nor any Wolfram program was run for the handoff. The program that lists the letters of the documents (\texttt{manuscript\_\allowbreak{}symbols.py}, one of the 41 programs of the repository) was run twice in full for version 1, before the assistant saw that it reads a fixed list of documents (Section 10); those runs left every tracked file as it was, and the recorded execution of that program of 13:52 UTC stands as it was in the execution records.

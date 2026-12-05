@@ -8,6 +8,6 @@ PASS  T7 the build gate passes for all 7 documents under the rules
 PASS  T8 every document under the rules has its provenance file
 PASS  T9 a report of a separate reviewer exists for every document under the rules
 PASS  T10 every row of the claims ledger names a document that exists
-FAIL  T11 uncommitted changes: [M  HANDOFF_GPT_6_2_Sol.md M  HANDOFF_GPT_6_2_Sol.pdf M  HANDOFF_GPT_6_2_Sol.tex M  HANDOFF_GPT_6_2_Sol_FIRST_MESSAGE.txt M  HANDOFF_GPT_6_2_Sol_INSTRUCTIONS.md]; commits not pushed: 0
-PASS  T12 the folder download/2/ exists (27 files)
+FAIL  T11 uncommitted changes: [M  HANDOFF_GPT_6_2_Sol.md M  HANDOFF_GPT_6_2_Sol.pdf M  HANDOFF_GPT_6_2_Sol.tex M  HANDOFF_GPT_6_2_Sol_INSTRUCTIONS.md M  HANDOFF_GPT_6_2_Sol_INSTRUCTIONS.tex]; commits not pushed: 0
+PASS  T12 the folder download/2/ exists (35 files)
 SOME TESTS FAIL

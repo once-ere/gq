@@ -1,0 +1,31 @@
+F1  the file NEW HARD RULES.md: 127 lines, SHA-256 b6aaf37d37bc3d5e1416e6d6b259c699cc87f592fb1c93a7845b9512a79fa9cd
+    section A: rules A1 to A5, 5 rules
+    section B: rules B1 to B4, 4 rules
+    section C: rules C1 to C6, 6 rules
+    section D: rules D1 to D5, 5 rules
+    section E: rules E1 to E6, 6 rules
+    in all: 5 sections, 26 rules
+    marks of the form [old ...] in the file: 0; the sentence 'Each rule ends with the old rule numbers it comes from': 0
+F2  the HARD RULES at the head of the task (2026-12-04 23:33:31 UTC): headings 0 1 2 3 4 5 6 7 8 9 10, that is 11 rules numbered 0 to 10
+    the owner's list of 14:58:02 UTC: headings 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16, that is 17 rules numbered 0 to 16
+F3  messages of the owner that the provenance file names (time UTC, where, first line):
+    2026-12-05 14:34:23  project chat  Tell me precisely how to eliminate all possible future claude-fable errors like this one (
+    2026-12-05 14:54:54  project chat  please add these six rules to the project instructions, and revise the handoff to GPT so t
+    2026-12-05 14:58:02  project chat  summary (includes your 6 new rules):
+    2026-12-05 15:03:00  project chat  refine and refactor the following HARD RULES, such that the new rules are equivalent to th
+    2026-12-05 15:12:21  project chat  We immediately adopt your refactored set of HARD RULES,
+F4  the history of the file:
+    d7d6995 2026-12-05 15:14:37 NEW HARD RULES.md: the owner's refactored HARD RULES (sections A to E), adopted on 5 December 2026
+    SHA-256 of the file in the commit that added it (d7d6995): b6aaf37d37bc3d5e1416e6d6b259c699cc87f592fb1c93a7845b9512a79fa9cd; now: b6aaf37d37bc3d5e1416e6d6b259c699cc87f592fb1c93a7845b9512a79fa9cd; the same: True
+    the copy in download/2/: SHA-256 b6aaf37d37bc3d5e1416e6d6b259c699cc87f592fb1c93a7845b9512a79fa9cd; the same as the file: True
+F5  the converted copy build/rules/NEW_HARD_RULES.md: 127 lines against 127; lines that differ: 1
+    line 127: '# END OF HARD RULES' -> '**END OF HARD RULES**'
+F6  the converter on the rule file itself: md2tex: a second '# ' title at NEW HARD RULES.md:127; use '## ' for sections
+    lines of the rule file that begin with '# ': [1, 127]
+F7  NEW HARD RULES.pdf: 3 pages; warnings of too wide lines in the log of its last build: 1
+F8  tools:
+    python3   Python 3.15.2
+    git       git version 2.54.0 (Apple Git-157)
+    pdfinfo   pdfinfo version 26.11.0
+    latexmk   Latexmk, John Collins, 9 March 2026. Version 4.88
+    pdflatex  pdfTeX 3.141592653-2.6-1.40.29 (TeX Live 2026)

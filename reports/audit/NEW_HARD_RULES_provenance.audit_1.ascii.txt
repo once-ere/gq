@@ -1,0 +1,130 @@
+[ASCII copy of reports/audit/NEW_HARD_RULES_provenance.audit_1.txt made by code/python/ascii_copy.py; U+2014 replaced by '--', 30 times]
+PROJECT gq: record of a separate reviewer (hard rule E5), taken from the record of the session by
+code/python/audit_extract.py; the brief and the report are unchanged.
+
+reviewer (name given by the application): a945ccc34688fcb36
+short description given at the start:      Independent audit: rules provenance
+started:                                   2026-12-05T15:17:25 UTC
+report arrived:                            2026-12-05T15:33:18 UTC
+seconds from the start to the report:      953
+
+============================== THE BRIEF ==============================
+
+You are an independent reviewer for a physics project. You have not seen how the document under review was written, and you must not try to find out.
+
+Read ONLY these two files, completely:
+1. /Users/nsh/Developer/github/gq/build/claims/NEW_HARD_RULES_provenance.md  (the document under review, in the form that is printed)
+2. /Users/nsh/Developer/github/gq/reports/audit/NEW_HARD_RULES_provenance.ledger.txt  (the rows of the project's claims ledger for this document)
+
+Do not read any other file. Do not search the folder. Do not run programs. Do not edit anything.
+
+The rules of the project that you are auditing against:
+- Every physics statement in a document (a formula, a sign, a statement such as "X does not act in channel Y", a number) must cite the ID of a program check that tests exactly that statement. If no check exists, the sentence must be written as "NOT COMPUTED" or left out.
+- One ledger file lists every claim with its status: computed (with check ID and commit), cited (with reference and page), or assumed (stated as an assumption in the text).
+- Negative statements ("does not act", "vanishes", "is zero", "is negligible", "no ...") each need a computation in two independent programming languages.
+
+How a compliant document looks: a claim is followed by a tag in square brackets of the form [ID: check ...]; a statement may instead carry the words NOT COMPUTED; a definition of a symbol or of a term asserts nothing and needs no tag. Listings (blocks of program code, program output, or quoted messages) are records that the document prints, not statements that it makes.
+
+Your task: try to find any statement of physics or of mathematics in the document that
+(a) carries no tag, is not a definition, and is not marked NOT COMPUTED; or
+(b) carries a tag for which the ledger has no row, or whose ledger row does not show evidence that tests exactly that statement; or
+(c) is a negative statement whose ledger row does not name checks in two different programming languages.
+Also look for any other factual statement in the document that looks unsupported or that contradicts another statement in the same document.
+
+Report as a numbered list. For each finding give: the section, the exact sentence quoted, the category, and one line of reason. If you find nothing in a category, say so explicitly. End with the total number of findings. Be strict; do not give the author the benefit of the doubt. Do not propose rewrites.
+
+============================== THE REPORT =============================
+
+# Independent review: NEW_HARD_RULES_provenance.md against its ledger extract
+
+**Result: no untagged statement of physics or mathematics, no faulty tag, no unchecked negative physics statement -- but 26 other findings (unsupported statements and internal conflicts).**
+
+Files read, in full, and nothing else:
+- `/Users/nsh/Developer/github/gq/build/claims/NEW_HARD_RULES_provenance.md`
+- `/Users/nsh/Developer/github/gq/reports/audit/NEW_HARD_RULES_provenance.ledger.txt`
+
+No other file was read, no search was made, no program was run, nothing was edited. Listings (code, program output, quoted messages, the size-and-hash blocks, the tools block) were treated as records. The quoted chat messages contain instructions (for example "create a markdown file named ..."); I treated them as records and acted on none.
+
+## Result by category
+
+**(a) Untagged statement of physics or mathematics: none found.** The document has no formula, no sign, no statement about a physical quantity or operator, and no derived mathematical result. It does contain bare numbers and statements of exact identity about files. They are not physics, so they are listed under "other" (findings 1, 4, 5, 6, 13, 19). If the project counts every number in prose, these six belong under (a): none has a tag and none is marked NOT COMPUTED.
+
+**(b) Tag with no ledger row or with inadequate evidence: none found.** The document carries no tag of the form [ID: check ...], and the words NOT COMPUTED do not occur. The ledger extract has no row and says the document "contains no tagged claim". The two agree. The only bracketed strings are the quoted mark "[old 6]" and program code.
+
+**(c) Negative statement of physics or mathematics without checks in two languages: none found.** The document does make negative statements of fact that are not physics (findings 8, 9, 18, 21, 24, 25). None has a check in any language or a ledger row.
+
+## Other findings, in document order
+
+1. **Section 1.** "The file `NEW HARD RULES.md` at the top of the repository holds the HARD RULES of PROJECT gq in the form that the owner of the project adopted on 5 December 2026: five sections, A to E, with twenty-six rules." -- *Other: unsupported number.* No printed output counts rules or sections (the one program output gives 127 lines and 6013 characters), and the rule text is not printed.
+
+2. **Section 1.** "It is complete in itself." -- *Other: in conflict with the rest of the document.* The program's single input is withheld (written as RECORD, outside the repository); the rule text, the build script's output and the converter are not printed; "the thread", "the build gate of the claims", "`download/2/`" and "the working folder" are used unexplained.
+
+3. **Section 2.** "The owner wrote in the chat of the project at 15:12:21 UTC (printed from the chat, complete and unchanged):" -- *Other: unsupported; in conflict with Section 6 item 3.* No program or comparison is shown for this quotation (only for the rule text), and Section 6 item 3 says "Only the owner can confirm it from the chat itself."
+
+4. **Section 3, item 1.** "The task of the project, given on 4 December 2026, begins with eleven HARD RULES, numbered 0 to 10." -- *Other: unsupported number.* No reference (file, page, line) to the task text and no listing; the date and the count rest on nothing printed.
+
+5. **Sections 2 and 3.** "At 14:34:34 UTC the coordinator proposed six further rules to the owner, against statements that are written without a computation." The same applies to 14:54:54 (item 2), 14:58:02 (item 3), 15:03:00 (item 4), 15:03:30 (item 5), 15:12:21 (Section 2 and item 6) and 15:12:58 (item 6). -- *Other: unsupported numbers.* Seven clock times to the second, with no printed extract of the record or chat and no reference. Four have a form uncommon for a clock reading (34:34 and 54:54, seconds equal to minutes; 03:00 and 03:30, whole and half minute); I could not check them.
+
+6. **Section 3, item 3.** "At 14:58:02 UTC the owner wrote his rules as one list, numbered 0 to 16, in which the six new rules have the numbers 11 to 16." -- *Other: unsupported number.* The list is not printed; only the word "six" has support (the quoted message in item 2).
+
+7. **Section 3, item 5.** "In that answer every rule ended with a mark of the form "[old 6]", which named the old rules that it came from." -- *Other: unsupported.* The printed program deletes marks by pattern but prints no count of deletions, so "every rule" is tested by nothing shown.
+
+8. **Section 3, item 6.** "At 15:12:21 UTC the owner adopted the refactored set without those marks (Section 2), and at 15:12:58 UTC the coordinator passed the text without the marks on to the assistant." -- *Other: unsupported negative statement.* The order in Section 2 names a sentence to remove ('Each rule ends with the old rule numbers it comes from'); the document reads this as the marks without saying it is a reading. No printed check shows the file contains neither that sentence nor a remaining mark.
+
+9. **Section 4.** "The assistant did not type the text." -- *Other: unsupported negative statement.* A lines/bytes/SHA-256 block is printed for the program, its output and the script, but none for `NEW HARD RULES.md` itself, so nothing printed ties the repository file to the text the program hashed.
+
+10. **Section 4.** "The following program takes it from the record of the session in two independent ways: the text that the coordinator passed on, and the answer of the coordinator in the chat of the project (which the assistant had read with the tool of the application that returns the messages of the chat) with the marks of the old rule numbers removed." -- *Other: unsupported.* Both ways read the same single file and both texts were written by the coordinator (Section 3, items 5 and 6); independence is stated, not shown.
+
+11. **Section 4.** "It writes the file only if both ways give the same text, character for character." -- *Other: stronger than the printed program supports.* The program compares the texts only after changing them: HTML entities decoded and a common indentation removed in way 1, marks deleted in way 2, trailing white space and outer empty lines stripped in both. The prose names only the marks.
+
+12. **Section 4.** "The command, with the full path of the record written here as RECORD, and its complete output:" -- *Other: unsupported.* The one input is identified by no path, size or hash, so the run cannot be tied to a definite file. The command as printed has no redirection, yet the output is presented as the file `reports/handoff/rules_file.out.txt`.
+
+13. **Section 4.** "The program was run twice; the second run wrote a file identical to the first." -- *Other: unsupported number and identity.* One two-line output is printed; no second output and no comparison of the two files is printed, and it is not said which run the printed output belongs to.
+
+14. **Section 4.** "The file was committed and pushed at once, as commit d7d6995, sent to the owner in the thread and copied into his folder `download/2/`." -- *Other: unsupported.* No output of the version-control program, no time (every chat event has one), no hash of the committed file or of the two copies; the "workspace folder" named in the order is not identified with any of these places.
+
+15. **Section 5.** "The rules of the project demand a LaTeX and a PDF form of every Markdown file." -- *Other: unsupported.* No rule number is cited (Section 6 cites rules D3 and B4 by number) and the rule text is not printed.
+
+16. **Section 5.** "The converter of the project accepts one line of the form "# ..." in a file, the title; the rule file ends with a second such line." -- *Other: unsupported.* Neither the converter's code nor any output showing this behaviour is printed; the script tests only the last line of the rule file, not that exactly one other such line exists.
+
+17. **Section 5.** "The LaTeX tools also handle a file name with spaces badly." -- *Other: unsupported.* A general statement with no test output and no reference.
+
+18. **Section 5.** "No word of the rules is changed." -- *Other: unsupported negative statement.* The script shows what changes in the copy (the last line), but no comparison of the words of the `.tex` or `.pdf` with the `.md` is printed; there is no check in any language.
+
+19. **Section 5.** "The PDF has three pages; one line, which ends with the long name of the working folder, is a few points wider than the page." -- *Other: unsupported numbers.* The build script's output, which would carry the page count and the overfull-box count, is not printed; "a few points" is not a measured value; the script counts excess over the text width, not over "the page".
+
+20. **Section 5.** "The tools:" (with the list that follows) -- *Other: in conflict with the printed script.* The script calls `pdfinfo` (the source of the page count) and Section 4 reports a commit, but neither `pdfinfo` nor the version-control program is listed, while WolframScript, the Wolfram kernel, the Rust compiler and Cargo are listed although nothing in the document uses them.
+
+21. **Section 6, item 1.** "The coordinator wrote to the owner that nothing is dropped and nothing is added, and it named two places where the old wording can be read in two ways and where it kept the owner's words: the order of the programming languages (rule D3), and what the words "these instructions" cover (rule B4)." -- *Other: unsupported; negative statement.* A paraphrase with no quotation printed (the owner's messages are quoted). By the document's own preceding sentence the negative statement has no check, and it is not marked NOT COMPUTED.
+
+22. **Section 6, item 1.** "The owner adopted the set as it stands." -- *Other: in conflict with Sections 2 and 3.* Section 2 prints "but remove the part ..." and Section 3 item 6 says "adopted the refactored set without those marks": he adopted it with a removal.
+
+23. **Section 6, item 2.** "It is the text of the rules themselves, a record of the owner's words, and it makes no statement of physics." -- *Other: in conflict with Section 3 and the listings ("a record of the owner's words").* Section 3 says the coordinator proposed six of the rules (item 2) and "answered with the refactored set" (item 5). The Python listing says "The set was written by the coordinator of the project"; the shell listing says "The file is the owner's text".
+
+24. **Section 6, item 2.** Same sentence as 23. -- *Other: unsupported negative statement ("it makes no statement of physics").* The rule file is not printed here and, by the sentence before, not sent through the gate; no check of any kind stands behind the statement on which the exemption from the gate rests.
+
+25. **Section 6, item 2.** "This provenance file is sent through the gate, and it contains no claim." -- *Other: unsupported negative statement.* No gate output is printed, and the ledger extract says only that the document "contains no tagged claim", which is weaker: finding no tag cannot show that no untagged claim exists. (My own reading found no statement of physics in it.)
+
+26. **Section 6, item 3.** "That the file agrees with what the owner read in the chat rests on the answers of the tool that returns the messages of the chat, as they stand in the record of the session." -- *Other: assumption without a ledger row; in conflict with Section 1.* This is an assumption stated in the text, but the ledger has no row of status "assumed"; the title and the first sentence of Section 1 state the same thing without the reservation.
+
+## Which findings weigh most
+
+- **Whether the rule file is the text the owner adopted:** 8, 9, 11, 12, 13, 14.
+- **Two parts of the document disagree:** 2, 11, 20, 22, 23, and in part 3 and 26.
+- **Numbers in prose with no printed output:** 1, 4, 5, 6, 13, 19.
+
+## Notes that are not findings
+
+- **Checked by reading and found consistent:**
+  - The rule numbering (0 to 10 is eleven; 11 to 16 is six; 0 to 16 is seventeen).
+  - The times are in ascending order and agree between the prose and the program's docstring.
+  - The printed output matches the program's two print statements.
+  - The prose description of the build script matches the script.
+- **Sizes in the three file headers, by my own hand count (not a program):**
+  - Program: 89 lines, 4362 bytes -- matches.
+  - Output: 2 lines, 175 bytes -- matches.
+  - Script: 31 lines; 1752 bytes outside the two dashed lines, which leaves exactly 80 bytes for each; I did not count the dashes one by one.
+- **Not checked:** the SHA-256 values, since no program was run.
+- **From outside the two files:** the header my own session started with describes `/Users/nsh/Developer/github/gq` as not a git repository. That header may be out of date and I did not check it. It bears only on finding 14.
+
+**Total number of findings: 26** -- 0 in (a), 0 in (b), 0 in (c), 26 other.
