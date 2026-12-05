@@ -199,7 +199,7 @@ since $\mathsf E_{\rm LL}\tau_3=-\sigma_1$ pairs the member $(+)$ with the membe
 \textbf{Why the zeugon attracts this pair.} The exchange of one massless vector boson between two slow particles with charges $q_1$, $q_2$ under its ${\rm U}(1)$ gives the potential energy $+q_1q_2/(4\pi r)$ at distance $r$: like charges repel, unlike charges attract (the Coulomb law, derived from one-boson exchange in textbooks of quantum field theory). The members $(+)$ and $(-)$ have the zeugon charges $+\tfrac12g_{\rm I}$ and $-\tfrac12g_{\rm I}$, and both have the charge $g_{\rm N}$ under ${\rm U}(1)_{\rm N}$. Hence, at distances larger than $1/m_{\mathcal Y}$,
 
 \[V_{(+)(-)}(r)=-\frac{g_{\rm I}^2}{16\pi r}+\frac{g_{\rm N}^2}{4\pi r}=-\frac{g_{\rm I}^2/4-g_{\rm N}^2}{4\pi r}:\]
-the zeugon attracts the pair $(+)(-)$, the fermion-number boson repels it, and **the net force is attractive exactly when $g_{\rm N}<g_{\rm I}/2$**. Two members of the same kind, $(+)(+)$ or $(-)(-)$, are repelled by both bosons. The zeugon thus selects the pair $\hat{\mathcal K}$: it is the gauge boson that yokes the two dark spinors of the pair together.
+the zeugon attracts the pair $(+)(-)$, the fermion-number boson repels it, and \textbf{the net force is attractive exactly when $g_{\rm N}<g_{\rm I}/2$}. Two members of the same kind, $(+)(+)$ or $(-)(-)$, are repelled by both bosons. The zeugon thus selects the pair $\hat{\mathcal K}$: it is the gauge boson that yokes the two dark spinors of the pair together.
 
 \textbf{Why the first breaking is needed for the pairing (check P3).} For two particles in the doublet of ${\rm SU}(2)_{\rm I}$ the product $q_1q_2$ of the Coulomb law is replaced by $g_{\rm I}^2$ times the operator $\sum_{\iota}\tfrac12\tau_\iota\otimes\tfrac12\tau_\iota$ on the four isospin states of the two particles, one term for each of the three gauge bosons. This operator has the value $+\tfrac14$ on the three symmetric states (the isovector) and $-\tfrac34$ on the antisymmetric state (the isosinglet). A spin-zero pair of the dark spinor is necessarily an isovector, so as long as ${\rm SU}(2)_{\rm I}$ is unbroken the three gauge bosons together \emph{repel} it, with the potential energy $+g_{\rm I}^2/(16\pi r)$. The term $\iota=3$ alone, the zeugon, has the value $-\tfrac14$ on the state made of one member $(+)$ and one member $(-)$; the terms $\iota=1,2$ together have the value $+\tfrac12$ on the symmetric such state. The first breaking gives the mass $m_{\mathcal Y}$ to $\mathcal Y^1_\mu$ and $\mathcal Y^2_\mu$, so that their repulsion is cut off at the distance $1/m_{\mathcal Y}$, and leaves the zeugon massless, so that its attraction reaches to all distances. This is the role of the custodial symmetry in the pairing: by keeping the zeugon massless while its two partners become heavy, it turns the net force on the spin-zero pair from repulsive to attractive at distances beyond $1/m_{\mathcal Y}$. At shorter distances the pair is repelled; the size of a pair must therefore be larger than $1/m_{\mathcal Y}$, which this document does not evaluate.
 
@@ -293,7 +293,7 @@ code/scripts/wolfram_run.sh code/wolfram/check_dark_sector.wls
 python3 code/python/dark_breaking.py
 code/scripts/wolfram_run.sh code/wolfram/dark_breaking.wls
 \end{Verbatim}
-The Rust program needs only the Rust standard library; \texttt{cargo run --release} compiles it and runs it. The Python program needs only the Python standard library (version 3.10 or later). The two Wolfram programs must be started with the script \texttt{wolfram\_\allowbreak{}run.sh}, printed next. As the project requires, it uses the two applications WolframScript and Wolfram of the folder \texttt{/\allowbreak{}Applications} (the program \texttt{wolframscript} of the first, the kernel of the second), and it stops a program that runs longer than 360 seconds. Each Wolfram program checks the kernel itself and refuses to run on any other.
+The Rust program needs only the Rust standard library; \texttt{cargo run -{}-release} compiles it and runs it. The Python program needs only the Python standard library (version 3.10 or later). The two Wolfram programs must be started with the script \texttt{wolfram\_\allowbreak{}run.sh}, printed next. As the project requires, it uses the two applications WolframScript and Wolfram of the folder \texttt{/\allowbreak{}Applications} (the program \texttt{wolframscript} of the first, the kernel of the second), and it stops a program that runs longer than 360 seconds. Each Wolfram program checks the kernel itself and refuses to run on any other.
 
 File \texttt{code/\allowbreak{}scripts/\allowbreak{}wolfram\_\allowbreak{}run.sh}:
 
@@ -482,7 +482,7 @@ Execution record of the program \texttt{dark\_\allowbreak{}algebra\_\allowbreak{
 program         dark_algebra_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/check_dark_sector.wls
-started (UTC)   2026-12-05T02:56:25Z
+started (UTC)   2026-12-05T03:52:11Z
 run time        2 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    11
@@ -703,7 +703,7 @@ Execution record of the program \texttt{dark\_\allowbreak{}breaking\_\allowbreak
 program         dark_breaking_rust
 language        Rust
 command         cd code/rust/dark_breaking && timeout -k 10 360 cargo run --release -q
-started (UTC)   2026-12-05T02:56:27Z
+started (UTC)   2026-12-05T03:52:13Z
 run time        0 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    15
@@ -851,7 +851,7 @@ Execution record of the program \texttt{dark\_\allowbreak{}breaking\_\allowbreak
 program         dark_breaking_python
 language        Python
 command         timeout -k 10 360 python3 code/python/dark_breaking.py
-started (UTC)   2026-12-05T02:56:27Z
+started (UTC)   2026-12-05T03:52:13Z
 run time        0 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    11
@@ -947,7 +947,7 @@ Execution record of the program \texttt{dark\_\allowbreak{}breaking\_\allowbreak
 program         dark_breaking_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/dark_breaking.wls
-started (UTC)   2026-12-05T02:56:27Z
+started (UTC)   2026-12-05T03:52:13Z
 run time        7 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    13

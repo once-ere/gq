@@ -424,7 +424,7 @@ code/scripts/wolfram_run.sh code/wolfram/check_lord_part2.wls
 (cd code/rust/lord_check && cargo run --release)
 code/scripts/wolfram_run.sh code/wolfram/check_lord_dictionary.wls
 \end{Verbatim}
-The Rust program needs only the Rust standard library; \texttt{cargo run --release} compiles it and runs it. The three Wolfram programs must be started with the script \texttt{wolfram\_\allowbreak{}run.sh}, printed next. As the project requires, it uses the two applications WolframScript and Wolfram of the folder \texttt{/\allowbreak{}Applications} (the program \texttt{wolframscript} of the first, the kernel of the second), and it stops a program that runs longer than 360 seconds. Each Wolfram program checks the kernel itself and refuses to run on any other.
+The Rust program needs only the Rust standard library; \texttt{cargo run -{}-release} compiles it and runs it. The three Wolfram programs must be started with the script \texttt{wolfram\_\allowbreak{}run.sh}, printed next. As the project requires, it uses the two applications WolframScript and Wolfram of the folder \texttt{/\allowbreak{}Applications} (the program \texttt{wolframscript} of the first, the kernel of the second), and it stops a program that runs longer than 360 seconds. Each Wolfram program checks the kernel itself and refuses to run on any other.
 
 File \texttt{code/\allowbreak{}scripts/\allowbreak{}wolfram\_\allowbreak{}run.sh}:
 
@@ -851,7 +851,7 @@ Execution record of the program \texttt{lord\_\allowbreak{}part1\_\allowbreak{}w
 program         lord_part1_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/check_lord_part1.wls
-started (UTC)   2026-12-05T02:56:03Z
+started (UTC)   2026-12-05T03:51:49Z
 run time        2 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    30
@@ -1164,7 +1164,7 @@ Execution record of the program \texttt{lord\_\allowbreak{}part2\_\allowbreak{}w
 program         lord_part2_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/check_lord_part2.wls
-started (UTC)   2026-12-05T02:56:05Z
+started (UTC)   2026-12-05T03:51:51Z
 run time        18 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    16
@@ -1316,7 +1316,7 @@ Execution record of the program \texttt{lord\_\allowbreak{}dictionary\_\allowbre
 program         lord_dictionary_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/check_lord_dictionary.wls
-started (UTC)   2026-12-05T02:56:23Z
+started (UTC)   2026-12-05T03:52:09Z
 run time        2 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    9
@@ -2385,7 +2385,7 @@ Execution record of the program \texttt{lord\_\allowbreak{}check\_\allowbreak{}r
 program         lord_check_rust
 language        Rust
 command         cd code/rust/lord_check && timeout -k 10 360 cargo run --release -q
-started (UTC)   2026-12-05T02:56:25Z
+started (UTC)   2026-12-05T03:52:11Z
 run time        0 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    18

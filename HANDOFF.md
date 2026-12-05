@@ -46,12 +46,12 @@ quote at most a short phrase.
 | [1]-[3], first part: dark spinor, group, potential, first breaking, the pair | done, version 3, with its provenance file | `docs/S1_dark_sector.*`, `docs/S1_dark_sector_provenance.*` |
 | [4], [5] first part: the superfluid by three methods | done, version 3, with its provenance file | `docs/S4_superfluid.*`, `docs/S4_superfluid_provenance.*` |
 | [7](v)-(vi): coupling to gravity | done, version 1, with its provenance file | `docs/S8_gravity.*`, `docs/S8_gravity_provenance.*` |
-| [3], [6]: dark matter and dark energy | only a preliminary document exists; the final analysis is the next step (Section 5.1) | `docs/S6_dark_matter_dark_energy_preliminary.*` |
+| [3], [6]: dark matter and dark energy | done, version 1, with its provenance file (results: Section 4.6) | `docs/S6_dark_matter_dark_energy.*`, `docs/S6_dark_matter_dark_energy_provenance.*` |
 | [5], rest | not done (Section 5.2) | |
 | [8]: the manuscript | not started (Section 5.3) | |
 | incidents | two runs exceeded 360 seconds (notes T1, T2, each with a handoff); one deviation from rule 0 (note D1) | `provenance/timeouts/`, `provenance/deviations/` |
 
-All 19 programs of the repository are executed by `code/scripts/run_all.sh` (about one minute), which records each
+All 23 programs of the repository are executed by `code/scripts/run_all.sh` (about two minutes), which records each
 execution in `reports/runs/`. All documents are rebuilt by `code/scripts/build_all.sh`.
 
 ## 3. What must be remembered about Lord's paper
@@ -137,22 +137,38 @@ program; an earlier hand estimate with the opposite sign was wrong). Consequence
 $-\tfrac98\kappa_{\rm E}\delta^3(\vec r)$ in the spin-zero pair; the vacuum energy is lowered by
 $\tfrac{3}{32}\kappa_{\rm E}m_\star^2/G_{\rm P}^2=1.91\times10^{-5}\kappa_{\rm E}\mathsf k_{\max}^6$. Nothing on gravity's side gives a positive vacuum energy.
 
-**4.6 Dark matter and dark energy so far.** The dilute superfluid is a candidate for dark matter. Every vacuum energy
-computed (first breaking, condensation, torsion) is negative: the model of version 1 has no candidate for dark energy.
-The task prescribes a new potential or group in that case (Section 5.1).
+**4.6 Dark matter and dark energy (final analysis, done).** *Version 1 of the potential:* every vacuum energy is
+negative (first breaking $-5.834\times10^{-4}\mathsf k_{\max}^4$, condensation $-1.154\times10^{-4}\mathsf k_{\max}^4$, torsion
+$-1.91\times10^{-5}\kappa_{\rm E}\mathsf k_{\max}^6$): **no candidate for dark energy.** Candidates for dark matter: the cold gas of dark spinors
+(needs $m_\star\ge0.3$ keV and $g_{\rm N}<\sqrt{4\pi}m_\star/M_{\rm Pl}$: dark fermion number must be in effect a global symmetry; at cosmic
+density the gap is zero for all practical purposes, so the dark matter is not a superfluid there); dark balls (largest
+mass $1.24\,M_{\rm Pl}^3/\mathsf k_{\max}^2$; all lighter than $10^{-11}$ solar masses for $\mathsf k_{\max}\ge4.5\times10^5$ GeV); the massive bosons $\mathcal Y^\pm$
+(stable for $g_{\rm I}<12.5$, mass $2g_{\rm I}f_{\rm A}$). The zeugon is dark radiation: its temperature must be below $0.505$ of the
+photon temperature. *Version 2 of the potential* (the change that the task prescribes):
+$V^{(2)}_{\rm ds}=m_{\rm ds}\bar\Psi\Psi-\tfrac12G_{\rm P}\sum_\iota[(\bar\Psi\tau_\iota\Psi)^2+(\bar\Psi\,i\gamma^{\rm ch}\tau_\iota\Psi)^2]$. For $m_{\rm ds}=0$ it has the axial symmetry
+$\Psi\to e^{i\beta\gamma^{\rm ch}}\Psi$; **the two bilinears turn by twice the angle of the spinor** (forgetting this cost a factor two once,
+see Section 8 of the provenance file of the document). Its vacuum is the vacuum of version 1; nothing is lost. One-loop
+masses of the collective modes (exact check A8): Goldstone modes 0, amplitude mode $2\upsilon_\star$, **axial mode
+$m_{\rm A}=2m_{\rm ds}$**, two heavy scalars $2m_\star$. Axial angle $\vartheta_{\rm A}$ (twice the angle between the scalar and the pseudoscalar
+order parameter), decay constant $f_{\rm A}=\upsilon_\star\sqrt{I_2}=0.034411\,\mathsf k_{\max}$, potential $\tfrac12V_{\rm A0}(1+\cos\vartheta_{\rm A})$ with
+$V_{\rm A0}=8f_{\rm A}^2m_{\rm ds}^2$. *The axial mode as dark energy:* a thawing field; twenty expansion histories by three programs
+(Rust BDF2, Python trapezoidal rule, Wolfram IDA; agreement $10^{-7}$). With $F=f_{\rm A}/\bar M_{\rm Pl}$ ($\bar M_{\rm Pl}$ the reduced
+Planck mass): $\mathsf k_{\max}/M_{\rm Pl}=5.797F$; the cutoff equals the Planck mass at $F=0.1725$, where $m_{\rm A}\approx6H_0$,
+$m_{\rm ds}\approx3H_0\approx4.4\times10^{-33}$ eV, and the angle must start within $0.02$ to $0.04$ radian of the top of its potential (chance
+1 per cent); for a present equation of state $-0.82$ the fitted numbers are $(w_0,w_a)=(-0.907,-0.208)$, for $-0.70$
+$(-0.845,-0.347)$; observed (DES and DESI with the microwave background, 2026): $(-0.82\pm0.05,\ -0.63^{+0.21}_{-0.18})$. Compatible, better
+than a cosmological constant, but milder than the central values; it can never have an equation of state below $-1$.
+Costs: the zero of the energy is put by hand; $m_{\rm ds}/\mathsf k_{\max}\approx4\times10^{-61}$; cutoff near the Planck mass; starting angle
+near the top. *The axial mode as dark matter instead:* for $m_{\rm A}\ge2\times10^{-20}$ eV,
+$\Omega_{\rm A}=3.28\times10^{-4}(m_{\rm A}/H_0)^{1/2}(f_{\rm A}\theta_{\rm i}/\bar M_{\rm Pl})^2$ (exact check A9), cutoff a few per cent of the Planck mass.
+No single choice of parameters gives every identification at once (three pictures in the document, Section 8).
 
 ## 5. What remains, in order
 
-**5.1 Final analysis of dark matter and dark energy (items [3], [6]).** Plan: (a) state the result for version 1 of
-the potential with all three vacuum energies; (b) change the potential as the task prescribes: add the scalar isovector
-channel, $V^{(2)}_{\rm ds}=m_{\rm ds}\bar\Psi\Psi-\tfrac12G_{\rm P}\sum_\iota[(\bar\Psi\tau_\iota\Psi)^2+(\bar\Psi\,i\gamma^{\rm ch}\tau_\iota\Psi)^2]$, which for $m_{\rm ds}=0$ has an
-additional axial symmetry $\Psi\to e^{i\alpha\gamma^{\rm ch}}\Psi$; the vacuum breaks it; its Goldstone boson, made light by a small
-$m_{\rm ds}$, is a candidate for dark energy (a slowly rolling field); compute its potential, its decay constant and the
-expansion history with it (differential equation: IDA in Wolfram, backward differentiation in Rust and Python); state
-the fine-tuning honestly; (c) the observational status of dark energy must be looked up, not quoted from memory; (d)
-replace the preliminary document by the final one with its provenance file.
+**5.1 (done.)** The final analysis of dark matter and dark energy is Section 4.6.
 
-**5.2 The rest of item [5].** The kinetic term of the amplitude mode; the masses that the condensate gives to the
+**5.2 The rest of item [5].** The kinetic term and mass of the amplitude mode of the first breaking are done (exact
+check A8: kinetic factor $4I_2$, mass $2\upsilon_\star$). Still open: the amplitude mode of the superfluid; the masses that the condensate gives to the
 gauge field of dark fermion number; the time evolution of a perturbed superfluid; the pairing coupling from the exchange
 of the zeugon with screening.
 
@@ -163,7 +179,8 @@ object; complete in itself; a Supplemental Material sentence and a Data Availabi
 mention other files; cover letter and submission information as `.md`, `.tex`, `.pdf`. Ask the author once, when the
 bibliography is written, whether his own papers are listed. Never log in to the journal's server and never submit.
 
-**5.4 Housekeeping.** Add the symbols of the gravity stage to the MASTER provenance (version 4) and remove from it the
+**5.4 Housekeeping.** Add the symbols of the gravity and dark energy stages to the MASTER provenance (version 4);
+correct there the meaning of $M_{\rm Pl}$ (it is $G_{\rm Newton}^{-1/2}$ in all results; the reduced mass is $\bar M_{\rm Pl}$); remove from it the
 sentences that send the reader to other documents; bring the task record up to date; rebuild; push.
 
 ## 6. Commands
@@ -189,7 +206,8 @@ program: `run_all.sh`, then `build_all.sh`, then commit and push.
 2. A Wolfram kernel can ignore the plain stop signal: the starting script uses `timeout -k 10 360`.
 3. A broken `Cargo.toml` lies in the folder above the repository; every crate therefore declares `[workspace]`.
 4. The converter `code/python/md2tex.py` accepts only ASCII outside mathematics; headings carry their numbers by hand; a
-   listing is a block fenced by lines of four tildes.
+   listing is a block fenced by lines of four tildes; the command for a slashed letter is not available (write
+   $\gamma\cdot k$); figure captions are not numbered by the converter (write "Figure 1." in the caption).
 5. In the Wolfram Language never give the variable of a sum or table the name of a coordinate or of a function of the
    problem (the cause of the second run that exceeded the time limit).
 6. When the kernel writes a PNG file it prints a message about an add-on that it cannot fetch (the kernel has no access

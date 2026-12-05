@@ -32,9 +32,9 @@ fingerprint each time it is made again, although its content stays the same.
 <!-- GQ:HASH docs/S8_gravity.md docs/S8_gravity.tex reports/gravity/flrw_wolfram.tsv reports/gravity/coupling_wolfram.tsv reports/gravity/metrics_wolfram.tsv reports/gravity/torsion_wolfram.tsv reports/gravity/results_rust.tsv reports/gravity/results_python.tsv reports/gravity/results_wolfram.tsv reports/gravity/eos_table_rust.tsv reports/gravity/flrw_superfluid_rust.tsv reports/gravity/tov_sequence_rust.tsv reports/gravity/tov_profile_rust.tsv -->
 ```
 docs/S8_gravity.md   (206876 bytes)
-    sha256 b72528e306e3ec66e50eca443d5516509fc97684dcf50a5ef6059e4c6b178bb6
-docs/S8_gravity.tex   (217171 bytes)
-    sha256 98556ccbab5de9b0cf82b18a47721cd06cd94efc77430ff1209d6263ce9d5ca1
+    sha256 5caac9a72892e1b2ac80a6588d7c8822c1e8541e83e043e8958b75c06ceeb9d2
+docs/S8_gravity.tex   (217173 bytes)
+    sha256 b51429fe518ab0efe70cc40658c88753dee53f48dc1c1d7fd47e1323df2037be
 reports/gravity/flrw_wolfram.tsv   (537 bytes)
     sha256 6abe91ebf861b1433ec730073219adc90b1f78637dd25609ebfb5afe84c60c64
 reports/gravity/coupling_wolfram.tsv   (1245 bytes)
@@ -212,9 +212,9 @@ here; the execution records of this section were written by it. No program may r
 File `code/scripts/run_all.sh`:
 
 ```
-lines    88
-bytes    5601
-sha256   19956004ab314b668d2a40a08185e9500ab491c379f7a78d6b650ae5552ea4b6
+lines    93
+bytes    6079
+sha256   e4f1b89412e9fa5ba43af7c6a60f6f337754b1d8162957a70d7fa5be00f1718b
 ```
 
 ~~~~
@@ -241,9 +241,10 @@ sha256   19956004ab314b668d2a40a08185e9500ab491c379f7a78d6b650ae5552ea4b6
 # and the files they are run from, as found at the time of the run.
 #
 # USE (from any folder):   code/scripts/run_all.sh
-# The order matters in two places: superfluid_wolfram reads the table written
-# by superfluid_rust, and gravity_python and gravity_wolfram read the results
-# written by gravity_rust.
+# The order matters in three places: superfluid_wolfram reads the table written
+# by superfluid_rust; gravity_python and gravity_wolfram read the results
+# written by gravity_rust; darkenergy_python and darkenergy_wolfram read the
+# results written by darkenergy_rust (and darkenergy_python those of gravity_rust).
 # -----------------------------------------------------------------------------
 set -uo pipefail
 root="$(cd "$(dirname "$0")/../.." && pwd)"; cd "$root"
@@ -281,7 +282,7 @@ run() {
   return 0
 }
 # compile the Rust programs (not timed as runs)
-for c in lord_check dark_breaking superfluid eos gravity; do
+for c in lord_check dark_breaking superfluid eos gravity darkenergy; do
   (cd "code/rust/$c" && timeout -k 10 360 cargo build --release -q) || { echo "build failed: $c"; fail=1; }
 done
 W="code/scripts/wolfram_run.sh"
@@ -304,6 +305,10 @@ run torsion_wolfram         Wolfram "$W code/wolfram/check_torsion.wls"
 run gravity_rust            Rust    "cd code/rust/gravity && timeout -k 10 360 cargo run --release -q"
 run gravity_python          Python  "timeout -k 10 360 python3 code/python/gravity.py"
 run gravity_wolfram         Wolfram "$W code/wolfram/gravity.wls"
+run axial_wolfram           Wolfram "$W code/wolfram/check_axial.wls"
+run darkenergy_rust         Rust    "cd code/rust/darkenergy && timeout -k 10 360 cargo run --release -q"
+run darkenergy_python       Python  "timeout -k 10 360 python3 code/python/darkenergy.py"
+run darkenergy_wolfram      Wolfram "$W code/wolfram/darkenergy.wls"
 echo "table: $tsv"
 exit $fail
 ~~~~
@@ -512,7 +517,7 @@ Execution record of the program `gravity_flrw_wolfram`:
 program         gravity_flrw_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/check_gravity_flrw.wls
-started (UTC)   2026-12-05T02:56:39Z
+started (UTC)   2026-12-05T03:52:26Z
 run time        2 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    6
@@ -720,7 +725,7 @@ Execution record of the program `gravity_coupling_wolfram`:
 program         gravity_coupling_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/check_gravity_coupling.wls
-started (UTC)   2026-12-05T02:56:41Z
+started (UTC)   2026-12-05T03:52:28Z
 run time        3 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    10
@@ -926,7 +931,7 @@ Execution record of the program `gravity_metrics_wolfram`:
 program         gravity_metrics_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/check_gravity_metrics.wls
-started (UTC)   2026-12-05T02:56:44Z
+started (UTC)   2026-12-05T03:52:31Z
 run time        2 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    10
@@ -1145,7 +1150,7 @@ Execution record of the program `torsion_wolfram`:
 program         torsion_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/check_torsion.wls
-started (UTC)   2026-12-05T02:56:46Z
+started (UTC)   2026-12-05T03:52:33Z
 run time        2 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    14
@@ -1824,8 +1829,8 @@ Execution record of the program `gravity_rust`:
 program         gravity_rust
 language        Rust
 command         cd code/rust/gravity && timeout -k 10 360 cargo run --release -q
-started (UTC)   2026-12-05T02:56:48Z
-run time        4 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T03:52:35Z
+run time        3 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    85
 output sha256   5e50d9ad1de5f7487d517d4706dc4eb9b8ab694da845a923f98f96060fcdf42b
@@ -2267,8 +2272,8 @@ Execution record of the program `gravity_python`:
 program         gravity_python
 language        Python
 command         timeout -k 10 360 python3 code/python/gravity.py
-started (UTC)   2026-12-05T02:56:52Z
-run time        2 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T03:52:38Z
+run time        3 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    54
 output sha256   09fca6654e49176e0d68f6298db0d2b7c6a5fff72450b106da48f0748a6a44da
@@ -2526,7 +2531,7 @@ Execution record of the program `gravity_wolfram`:
 program         gravity_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/gravity.wls
-started (UTC)   2026-12-05T02:56:54Z
+started (UTC)   2026-12-05T03:52:41Z
 run time        7 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    28
@@ -2904,9 +2909,9 @@ if __name__ == "__main__":
 File `code/python/md2tex.py`:
 
 ```
-lines    472
-bytes    20836
-sha256   7625c555c2a6c7155a5355bb7355440221159b0d6642b6eeae88217b7505ae68
+lines    480
+bytes    21415
+sha256   a2dca0b1dcf7bec5772d623c8c01eac4e1fefdff799f7e3a1e3057a5567ca92e
 ```
 
 ~~~~
@@ -2931,7 +2936,7 @@ THE MARKDOWN THAT IS UNDERSTOOD (everything else is an error or plain text)
                            (may span several lines; "$$" must start a line)
     \\begin{...} ... \\end{...} on lines of their own     (copied unchanged:
                            used for numbered or aligned equations)
-    **bold**, *italic*, `code`
+    **bold**, *italic*, `code`   (a bold passage may contain $mathematics$ and `code`)
     "- " or "* " items     -> itemize (two-space indent = next level)
     "1. " items            -> enumerate
     pipe tables            | a | b |  with the line |---|---| under the header
@@ -3030,6 +3035,7 @@ def inline(s: str, where: str) -> str:
     """
     pieces = re.split(r"(\$[^$]+\$|`[^`]+`)", s)
     out = []
+    bold = False        # ** ... ** may enclose mathematics and code, so the state is kept across the pieces
     for p in pieces:
         if not p:
             continue
@@ -3037,12 +3043,19 @@ def inline(s: str, where: str) -> str:
             out.append(p)                                   # mathematics: unchanged
         elif p.startswith("`") and p.endswith("`"):
             # code (file names, commands): allow a line break after "_" and "/"
-            # inside code a dollar sign is a literal character (as in "$InstallationDirectory"), never mathematics
-            code = (escape_text(p[1:-1], where).replace("$", r"\$")
+            # inside code a dollar sign is a literal character (as in "$InstallationDirectory"), never mathematics;
+            # two hyphens stay two hyphens (as in "--release") and are not joined into a dash
+            code = (escape_text(p[1:-1], where).replace("$", r"\$").replace("--", "-{}-")
                     .replace(r"\_", r"\_\allowbreak{}").replace("/", r"/\allowbreak{}"))
             out.append(r"\texttt{" + code + "}")
         else:
-            out.append(text_markup(p, where))
+            for i, seg in enumerate(p.split("**")):
+                if i > 0:
+                    out.append("}" if bold else r"\textbf{")
+                    bold = not bold
+                out.append(text_markup(seg, where))
+    if bold:
+        raise ConversionError(f"a bold passage is opened with ** and not closed at {where}: {s[:80]}")
     return "".join(out)
 
 

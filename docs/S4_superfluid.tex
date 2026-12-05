@@ -248,7 +248,7 @@ The commands, given from the top folder of the repository of the project (the fo
 python3 code/python/superfluid.py
 code/scripts/wolfram_run.sh code/wolfram/superfluid.wls
 \end{Verbatim}
-The Rust program needs only the Rust standard library; \texttt{cargo run --release} compiles it and runs it. The Python program needs only the Python standard library (version 3.10 or later). The Wolfram program must be started with the script \texttt{wolfram\_\allowbreak{}run.sh}, printed next. As the project requires, it uses the two applications WolframScript and Wolfram of the folder \texttt{/\allowbreak{}Applications} (the program \texttt{wolframscript} of the first, the kernel of the second), and it stops a program that runs longer than 360 seconds. The Wolfram program checks the kernel itself and refuses to run on any other.
+The Rust program needs only the Rust standard library; \texttt{cargo run -{}-release} compiles it and runs it. The Python program needs only the Python standard library (version 3.10 or later). The Wolfram program must be started with the script \texttt{wolfram\_\allowbreak{}run.sh}, printed next. As the project requires, it uses the two applications WolframScript and Wolfram of the folder \texttt{/\allowbreak{}Applications} (the program \texttt{wolframscript} of the first, the kernel of the second), and it stops a program that runs longer than 360 seconds. The Wolfram program checks the kernel itself and refuses to run on any other.
 
 File \texttt{code/\allowbreak{}scripts/\allowbreak{}wolfram\_\allowbreak{}run.sh}:
 
@@ -627,7 +627,7 @@ Execution record of the program \texttt{superfluid\_\allowbreak{}rust}:
 program         superfluid_rust
 language        Rust
 command         cd code/rust/superfluid && timeout -k 10 360 cargo run --release -q
-started (UTC)   2026-12-05T02:56:34Z
+started (UTC)   2026-12-05T03:52:20Z
 run time        1 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    33
@@ -810,7 +810,7 @@ Execution record of the program \texttt{superfluid\_\allowbreak{}python}:
 program         superfluid_python
 language        Python
 command         timeout -k 10 360 python3 code/python/superfluid.py
-started (UTC)   2026-12-05T02:56:35Z
+started (UTC)   2026-12-05T03:52:21Z
 run time        0 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    9
@@ -907,8 +907,8 @@ Execution record of the program \texttt{superfluid\_\allowbreak{}wolfram}:
 program         superfluid_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/superfluid.wls
-started (UTC)   2026-12-05T02:56:35Z
-run time        4 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T03:52:21Z
+run time        5 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    11
 output sha256   c9134e1f7cb57cb7571cb96e91d43a65d8c7714c835d0ff19c684234abf42d29

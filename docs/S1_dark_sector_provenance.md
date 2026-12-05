@@ -32,9 +32,9 @@ content stays the same.
 <!-- GQ:HASH docs/S1_dark_sector.md docs/S1_dark_sector.tex reports/dark/algebra_wolfram.tsv reports/dark/first_breaking_rust.tsv reports/dark/first_breaking_python.tsv reports/dark/first_breaking_wolfram.tsv reports/dark/potential_rust.tsv -->
 ```
 docs/S1_dark_sector.md   (72246 bytes)
-    sha256 57d562ffdf099d440f4db65ee9b1296b56f6987ef5408c910bfb5a7a318366a7
-docs/S1_dark_sector.tex   (78343 bytes)
-    sha256 51ed90d2b12b17d685e717d66625f9541939b5f72f55eee536603f70fff9e7f7
+    sha256 c93ddd9909f4d3774685ecf7d7fec9b2e6bb0d071dc6aa7cd6f218c52e4361ca
+docs/S1_dark_sector.tex   (78350 bytes)
+    sha256 6e30064ad702eaf14c783cd5fbbb070982baa7983ae278ab3e96d8b92e9cad74
 reports/dark/algebra_wolfram.tsv   (1317 bytes)
     sha256 eee7d18befc3520aa3b1a94ee010c16c33edc918b87d4f6eb2c47b043592c857
 reports/dark/first_breaking_rust.tsv   (647 bytes)
@@ -205,9 +205,9 @@ here; the execution records of this section were written by it. No program may r
 File `code/scripts/run_all.sh`:
 
 ```
-lines    88
-bytes    5601
-sha256   19956004ab314b668d2a40a08185e9500ab491c379f7a78d6b650ae5552ea4b6
+lines    93
+bytes    6079
+sha256   e4f1b89412e9fa5ba43af7c6a60f6f337754b1d8162957a70d7fa5be00f1718b
 ```
 
 ~~~~
@@ -234,9 +234,10 @@ sha256   19956004ab314b668d2a40a08185e9500ab491c379f7a78d6b650ae5552ea4b6
 # and the files they are run from, as found at the time of the run.
 #
 # USE (from any folder):   code/scripts/run_all.sh
-# The order matters in two places: superfluid_wolfram reads the table written
-# by superfluid_rust, and gravity_python and gravity_wolfram read the results
-# written by gravity_rust.
+# The order matters in three places: superfluid_wolfram reads the table written
+# by superfluid_rust; gravity_python and gravity_wolfram read the results
+# written by gravity_rust; darkenergy_python and darkenergy_wolfram read the
+# results written by darkenergy_rust (and darkenergy_python those of gravity_rust).
 # -----------------------------------------------------------------------------
 set -uo pipefail
 root="$(cd "$(dirname "$0")/../.." && pwd)"; cd "$root"
@@ -274,7 +275,7 @@ run() {
   return 0
 }
 # compile the Rust programs (not timed as runs)
-for c in lord_check dark_breaking superfluid eos gravity; do
+for c in lord_check dark_breaking superfluid eos gravity darkenergy; do
   (cd "code/rust/$c" && timeout -k 10 360 cargo build --release -q) || { echo "build failed: $c"; fail=1; }
 done
 W="code/scripts/wolfram_run.sh"
@@ -297,6 +298,10 @@ run torsion_wolfram         Wolfram "$W code/wolfram/check_torsion.wls"
 run gravity_rust            Rust    "cd code/rust/gravity && timeout -k 10 360 cargo run --release -q"
 run gravity_python          Python  "timeout -k 10 360 python3 code/python/gravity.py"
 run gravity_wolfram         Wolfram "$W code/wolfram/gravity.wls"
+run axial_wolfram           Wolfram "$W code/wolfram/check_axial.wls"
+run darkenergy_rust         Rust    "cd code/rust/darkenergy && timeout -k 10 360 cargo run --release -q"
+run darkenergy_python       Python  "timeout -k 10 360 python3 code/python/darkenergy.py"
+run darkenergy_wolfram      Wolfram "$W code/wolfram/darkenergy.wls"
 echo "table: $tsv"
 exit $fail
 ~~~~
@@ -500,7 +505,7 @@ Execution record of the program `dark_algebra_wolfram`:
 program         dark_algebra_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/check_dark_sector.wls
-started (UTC)   2026-12-05T02:56:25Z
+started (UTC)   2026-12-05T03:52:11Z
 run time        2 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    11
@@ -731,7 +736,7 @@ Execution record of the program `dark_breaking_rust`:
 program         dark_breaking_rust
 language        Rust
 command         cd code/rust/dark_breaking && timeout -k 10 360 cargo run --release -q
-started (UTC)   2026-12-05T02:56:27Z
+started (UTC)   2026-12-05T03:52:13Z
 run time        0 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    15
@@ -885,7 +890,7 @@ Execution record of the program `dark_breaking_python`:
 program         dark_breaking_python
 language        Python
 command         timeout -k 10 360 python3 code/python/dark_breaking.py
-started (UTC)   2026-12-05T02:56:27Z
+started (UTC)   2026-12-05T03:52:13Z
 run time        0 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    11
@@ -987,7 +992,7 @@ Execution record of the program `dark_breaking_wolfram`:
 program         dark_breaking_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/dark_breaking.wls
-started (UTC)   2026-12-05T02:56:27Z
+started (UTC)   2026-12-05T03:52:13Z
 run time        7 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    13
@@ -1351,9 +1356,9 @@ if __name__ == "__main__":
 File `code/python/md2tex.py`:
 
 ```
-lines    472
-bytes    20836
-sha256   7625c555c2a6c7155a5355bb7355440221159b0d6642b6eeae88217b7505ae68
+lines    480
+bytes    21415
+sha256   a2dca0b1dcf7bec5772d623c8c01eac4e1fefdff799f7e3a1e3057a5567ca92e
 ```
 
 ~~~~
@@ -1378,7 +1383,7 @@ THE MARKDOWN THAT IS UNDERSTOOD (everything else is an error or plain text)
                            (may span several lines; "$$" must start a line)
     \\begin{...} ... \\end{...} on lines of their own     (copied unchanged:
                            used for numbered or aligned equations)
-    **bold**, *italic*, `code`
+    **bold**, *italic*, `code`   (a bold passage may contain $mathematics$ and `code`)
     "- " or "* " items     -> itemize (two-space indent = next level)
     "1. " items            -> enumerate
     pipe tables            | a | b |  with the line |---|---| under the header
@@ -1477,6 +1482,7 @@ def inline(s: str, where: str) -> str:
     """
     pieces = re.split(r"(\$[^$]+\$|`[^`]+`)", s)
     out = []
+    bold = False        # ** ... ** may enclose mathematics and code, so the state is kept across the pieces
     for p in pieces:
         if not p:
             continue
@@ -1484,12 +1490,19 @@ def inline(s: str, where: str) -> str:
             out.append(p)                                   # mathematics: unchanged
         elif p.startswith("`") and p.endswith("`"):
             # code (file names, commands): allow a line break after "_" and "/"
-            # inside code a dollar sign is a literal character (as in "$InstallationDirectory"), never mathematics
-            code = (escape_text(p[1:-1], where).replace("$", r"\$")
+            # inside code a dollar sign is a literal character (as in "$InstallationDirectory"), never mathematics;
+            # two hyphens stay two hyphens (as in "--release") and are not joined into a dash
+            code = (escape_text(p[1:-1], where).replace("$", r"\$").replace("--", "-{}-")
                     .replace(r"\_", r"\_\allowbreak{}").replace("/", r"/\allowbreak{}"))
             out.append(r"\texttt{" + code + "}")
         else:
-            out.append(text_markup(p, where))
+            for i, seg in enumerate(p.split("**")):
+                if i > 0:
+                    out.append("}" if bold else r"\textbf{")
+                    bold = not bold
+                out.append(text_markup(seg, where))
+    if bold:
+        raise ConversionError(f"a bold passage is opened with ** and not closed at {where}: {s[:80]}")
     return "".join(out)
 
 
