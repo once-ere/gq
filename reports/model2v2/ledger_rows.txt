@@ -1,0 +1,381 @@
+The rows of the claims ledger for docs/M2_second_model.md (written by code/python/m2_ledger.py).
+Each row: claim, status, evidence (items separated by ' ;; '), commit of the evidence.
+
+M2-01  COMPUTED  commit cd44e83
+    chk|MA1|reports/model2/algebra_wolfram.tsv
+
+M2-02  COMPUTED  commit cd44e83
+    chk|MA4|reports/model2/algebra_wolfram.tsv
+    chk|RA2|reports/model2/algebra_rust.tsv
+
+M2-03  COMPUTED  commit cd44e83
+    chk|MA2|reports/model2/algebra_wolfram.tsv
+    chk|MA9|reports/model2/algebra_wolfram.tsv
+    chk|RA1|reports/model2/algebra_rust.tsv
+
+M2-04  COMPUTED  commit cd44e83
+    chk|MA3|reports/model2/algebra_wolfram.tsv
+    chk|RA1|reports/model2/algebra_rust.tsv
+
+M2-05  COMPUTED  commit cd44e83
+    chk|MA9|reports/model2/algebra_wolfram.tsv
+    chk|RA1|reports/model2/algebra_rust.tsv
+
+M2-06  COMPUTED  commit cd44e83
+    chk|MV1|reports/model2v2/algebra_wolfram.tsv
+    chk|Q10|reports/model2v2/dark_python.tsv
+
+M2-07  COMPUTED  commit cd44e83
+    chk|MD1|reports/model2v2/dark_wolfram.tsv
+    chk|Q10|reports/model2v2/dark_python.tsv
+
+M2-08  COMPUTED  commit cd44e83
+    chk|MD1|reports/model2v2/dark_wolfram.tsv
+    chk|Q2|reports/model2v2/dark_python.tsv
+
+M2-09  COMPUTED  commit cd44e83
+    chk|MD3|reports/model2v2/dark_wolfram.tsv
+    chk|DK0|reports/model2v2/dark_rust.tsv
+
+M2-10  COMPUTED  commit cd44e83
+    chk|DK0|reports/model2v2/dark_rust.tsv
+    par|0.1|a chosen value of the parameter m_star
+    par|0.2|a chosen value of the parameter m_star
+    par|0.3|the benchmark value of m_star, chosen
+    par|0.5|a chosen value of the parameter m_star
+
+M2-11  COMPUTED  commit cd44e83
+    chk|DK0|reports/model2v2/dark_rust.tsv
+    num|11.33|%.2f|reports/model2v2/dark_rust.tsv|A m_star = 0.3: G_1 = 1/(4 I(m_star))|
+    num|-2.44\times10^{-4}|sci2|reports/model2v2/dark_rust.tsv|A m_star = 0.3: vacuum energy E(m_star, 0), measured from zero order parameters|
+    par|0.3|the benchmark value of m_star, chosen
+
+M2-12  COMPUTED  commit cd44e83
+    chk|MA6|reports/model2/algebra_wolfram.tsv
+    chk|RA3|reports/model2/algebra_rust.tsv
+
+M2-13  COMPUTED  commit cd44e83
+    chk|MD4|reports/model2v2/dark_wolfram.tsv
+    chk|Q10|reports/model2v2/dark_python.tsv
+
+M2-14  COMPUTED  commit cd44e83
+    num|0.0662|%.4f|reports/model2v2/dark_rust.tsv|A m_star = 0.3: f = m_star sqrt(J(m_star)) (the zeugon mass is M_A = g_A f)|
+    num|9.06|%.2f|reports/model2v2/dark_rust.tsv|A m_star = 0.3: largest g_A with M_A < 2 m_star, 2 m_star/f|
+
+M2-15  ASSUMED  commit -
+    (assumption: no evidence item)
+
+M2-16  COMPUTED  commit cd44e83
+    chk|MD5|reports/model2v2/dark_wolfram.tsv
+    chk|Q8|reports/model2v2/dark_python.tsv
+
+M2-17  COMPUTED  commit cd44e83
+    chk|MD5|reports/model2v2/dark_wolfram.tsv
+    chk|Q8|reports/model2v2/dark_python.tsv
+
+M2-18  CITED  commit -
+    cite|Planck Collaboration, Astron. Astrophys. 641, A6 (2020), arXiv:1807.06209|abstract
+    par|67.4|a value quoted from the cited abstract
+    par|0.5|a value quoted from the cited abstract
+    par|0.315|a value quoted from the cited abstract
+    par|0.007|a value quoted from the cited abstract
+    par|0.120|a value quoted from the cited abstract
+    par|0.001|a value quoted from the cited abstract
+    par|2.99|a value quoted from the cited abstract
+    par|0.17|a value quoted from the cited abstract
+
+M2-19  CITED  commit -
+    cite|J. J. Bennett and others, J. Cosmol. Astropart. Phys. 04 (2021) 073, arXiv:2012.02726|abstract
+    par|3.0440|a value quoted from the cited abstract
+    par|0.0002|a value quoted from the cited abstract
+
+M2-20  CITED  commit -
+    cite|D. J. Fixsen, Astrophys. J. 707, 916 (2009), arXiv:0911.1955|abstract
+    par|2.72548|a value quoted from the cited abstract
+    par|0.00057|a value quoted from the cited abstract
+
+M2-21  COMPUTED  commit cd44e83
+    num|1.4377\times10^{-33}|sci4|reports/model2v2/dark_python.tsv|Q6 H_0 (eV)|
+    num|3.678\times10^{-11}|sci3|reports/model2v2/dark_python.tsv|Q6 critical density rho_crit (eV^4)|
+    num|2.240|%.3f|reports/model2v2/dark_python.tsv|Q6 dark-energy density (1 - 0.315) rho_crit, fourth root (meV)|
+    num|0.2642|%.4f|reports/model2v2/dark_python.tsv|Q6 cold dark matter fraction Omega_cdm = 0.120/0.674^2|
+    num|9.207\times10^{-5}|sci3|reports/model2v2/dark_python.tsv|Q6 radiation fraction Omega_rad (photons of 2.72548 K and 3.044 neutrino kinds)|
+    par|3.044|the Standard-Model value of N_eff of the cited abstract, rounded
+    num|1.2209\times10^{19}|sci4|reports/model2v2/dark_python.tsv|Q6 Planck mass M_Pl (GeV)|
+    num|2.4353\times10^{18}|sci4|reports/model2v2/dark_python.tsv|Q6 reduced Planck mass Mbar (GeV)|
+
+M2-22  COMPUTED  commit cd44e83
+    chk|MD1|reports/model2v2/dark_wolfram.tsv
+    chk|MD3|reports/model2v2/dark_wolfram.tsv
+    chk|MD4|reports/model2v2/dark_wolfram.tsv
+    chk|DK1|reports/model2v2/dark_rust.tsv
+    chk|Q2|reports/model2v2/dark_python.tsv
+
+M2-24  COMPUTED  commit cd44e83
+    chk|DK1|reports/model2v2/dark_rust.tsv
+    chk|Q2|reports/model2v2/dark_python.tsv
+    chk|MD4|reports/model2v2/dark_wolfram.tsv
+    par|0.1|a chosen value of the parameter m_star
+    par|0.2|a chosen value of the parameter m_star
+    par|0.3|the benchmark value of m_star, chosen
+    par|0.5|a chosen value of the parameter m_star
+
+M2-25  COMPUTED  commit cd44e83
+    chk|MD2|reports/model2v2/dark_wolfram.tsv
+    chk|Q1|reports/model2v2/dark_python.tsv
+
+M2-26  COMPUTED  commit cd44e83
+    chk|DK2|reports/model2v2/dark_rust.tsv
+    chk|Q1|reports/model2v2/dark_python.tsv
+    chk|MD3|reports/model2v2/dark_wolfram.tsv
+    par|2\times10^{-8}|a bound on the printed deviations, 1.046e-8 (Rust, DK2) and 1.687e-8 (Python, Q1)
+    par|0.1|a chosen value of the parameter m_star
+    par|0.2|a chosen value of the parameter m_star
+    par|0.3|the benchmark value of m_star, chosen
+    par|0.5|a chosen value of the parameter m_star
+
+M2-23  ASSUMED  commit -
+    (assumption: no evidence item)
+
+M2-27  COMPUTED  commit cd44e83
+    chk|DK3|reports/model2v2/dark_rust.tsv
+    chk|MD4|reports/model2v2/dark_wolfram.tsv
+    chk|Q10|reports/model2v2/dark_python.tsv
+    chk|DK2|reports/model2v2/dark_rust.tsv
+
+M2-28  ASSUMED  commit -
+    (assumption: no evidence item)
+
+M2-29  COMPUTED  commit cd44e83
+    num|6.03|%.2f|reports/model2v2/dark_rust.tsv|A m_star = 0.3: k_max/M_Pl per unit of F = F_Phi/Mbar, 1/((f/2) sqrt(8 pi))|
+    num|0.1659|%.4f|reports/model2v2/dark_rust.tsv|B benchmark m_star = 0.3: F at which the cutoff equals the Planck mass, (f/2) sqrt(8 pi)|
+
+M2-30  COMPUTED  commit cd44e83
+    chk|DK6|reports/model2v2/dark_rust.tsv
+    chk|Q3|reports/model2v2/dark_python.tsv
+    chk|MF1|reports/model2v2/dark_figures_wolfram_stdout.txt
+    par|2\times10^{-7}|a bound on the printed deviations, 1.05e-7 (Python, Q3) and 8.4e-8 (Wolfram, MF1)
+
+M2-31  COMPUTED  commit cd44e83
+    chk|DK4|reports/model2v2/dark_rust.tsv
+    chk|DK5|reports/model2v2/dark_rust.tsv
+    num|0.685|%.3f|reports/model2v2/dark_rust.tsv|B check: delta = 0 (field at rest at the top): v0 found (expected 1 - Omega_mat = 0.685)|
+    num|3.995|%.3f|reports/model2v2/dark_rust.tsv|B check: ratio of successive differences of theta today for N, 2N, 4N steps (4 for a second-order method)|
+
+M2-32  COMPUTED  commit cd44e83
+    num|0.301|%.3f|reports/model2v2/dark_rust.tsv|B F = 0.050000: cutoff k_max/M_Pl for m_star = 0.3|
+    num|1.185\times10^{-7}|sci3|reports/model2v2/dark_rust.tsv|B F = 0.050000, w today -0.82: delta|
+    num|0.6952|%.4f|reports/model2v2/dark_rust.tsv|B F = 0.050000, w today -0.82: v0|
+    num|-0.9701|%.4f|reports/model2v2/dark_rust.tsv|B F = 0.050000, w today -0.82: w0_fit|
+    num|-0.0730|%.4f|reports/model2v2/dark_rust.tsv|B F = 0.050000, w today -0.82: wa_fit|
+    num|20.42|%.2f|reports/model2v2/dark_rust.tsv|B F = 0.050000, w today -0.82: m_5/H0|
+    chk|DK6|reports/model2v2/dark_rust.tsv
+    par|0.05|a chosen value of F
+
+M2-33  COMPUTED  commit cd44e83
+    num|0.603|%.3f|reports/model2v2/dark_rust.tsv|B F = 0.100000: cutoff k_max/M_Pl for m_star = 0.3|
+    num|9.485\times10^{-4}|sci3|reports/model2v2/dark_rust.tsv|B F = 0.100000, w today -0.82: delta|
+    num|0.7074|%.4f|reports/model2v2/dark_rust.tsv|B F = 0.100000, w today -0.82: v0|
+    num|-0.9419|%.4f|reports/model2v2/dark_rust.tsv|B F = 0.100000, w today -0.82: w0_fit|
+    num|-0.1377|%.4f|reports/model2v2/dark_rust.tsv|B F = 0.100000, w today -0.82: wa_fit|
+    num|10.30|%.2f|reports/model2v2/dark_rust.tsv|B F = 0.100000, w today -0.82: m_5/H0|
+    chk|DK6|reports/model2v2/dark_rust.tsv
+    par|0.1|a chosen value of F
+
+M2-34  COMPUTED  commit cd44e83
+    num|1.000|%.3f|reports/model2v2/dark_rust.tsv|B F = 0.165930: cutoff k_max/M_Pl for m_star = 0.3|
+    num|0.02801|%.5f|reports/model2v2/dark_rust.tsv|B F = 0.165930, w today -0.82: delta|
+    num|0.7271|%.4f|reports/model2v2/dark_rust.tsv|B F = 0.165930, w today -0.82: v0|
+    num|-0.9099|%.4f|reports/model2v2/dark_rust.tsv|B F = 0.165930, w today -0.82: w0_fit|
+    num|-0.2022|%.4f|reports/model2v2/dark_rust.tsv|B F = 0.165930, w today -0.82: wa_fit|
+    num|6.294|%.3f|reports/model2v2/dark_rust.tsv|B F = 0.165930, w today -0.82: m_5/H0|
+    chk|DK6|reports/model2v2/dark_rust.tsv
+    num|0.1659|%.4f|reports/model2v2/dark_rust.tsv|B benchmark m_star = 0.3: F at which the cutoff equals the Planck mass, (f/2) sqrt(8 pi)|
+
+M2-35  COMPUTED  commit cd44e83
+    num|2.049|%.3f|reports/model2v2/dark_rust.tsv|B F = 0.340000: cutoff k_max/M_Pl for m_star = 0.3|
+    num|0.3265|%.4f|reports/model2v2/dark_rust.tsv|B F = 0.340000, w today -0.82: delta|
+    num|0.8063|%.4f|reports/model2v2/dark_rust.tsv|B F = 0.340000, w today -0.82: v0|
+    num|-0.8618|%.4f|reports/model2v2/dark_rust.tsv|B F = 0.340000, w today -0.82: w0_fit|
+    num|-0.2654|%.4f|reports/model2v2/dark_rust.tsv|B F = 0.340000, w today -0.82: wa_fit|
+    num|3.235|%.3f|reports/model2v2/dark_rust.tsv|B F = 0.340000, w today -0.82: m_5/H0|
+    chk|DK6|reports/model2v2/dark_rust.tsv
+    par|0.34|a chosen value of F
+
+M2-36  COMPUTED  commit cd44e83
+    num|6.027|%.3f|reports/model2v2/dark_rust.tsv|B F = 1.000000: cutoff k_max/M_Pl for m_star = 0.3|
+    num|1.461|%.3f|reports/model2v2/dark_rust.tsv|B F = 1.000000, w today -0.82: delta|
+    num|1.5529|%.4f|reports/model2v2/dark_rust.tsv|B F = 1.000000, w today -0.82: v0|
+    num|-0.8304|%.4f|reports/model2v2/dark_rust.tsv|B F = 1.000000, w today -0.82: w0_fit|
+    num|-0.2712|%.4f|reports/model2v2/dark_rust.tsv|B F = 1.000000, w today -0.82: wa_fit|
+    num|1.526|%.3f|reports/model2v2/dark_rust.tsv|B F = 1.000000, w today -0.82: m_5/H0|
+    chk|DK6|reports/model2v2/dark_rust.tsv
+
+M2-37  COMPUTED  commit cd44e83
+    num|0.03413|%.5f|reports/model2v2/dark_rust.tsv|B F = 0.165930, w today -0.7: delta|
+    num|0.7565|%.4f|reports/model2v2/dark_rust.tsv|B F = 0.165930, w today -0.7: v0|
+    num|-0.8496|%.4f|reports/model2v2/dark_rust.tsv|B F = 0.165930, w today -0.7: w0_fit|
+    num|-0.3377|%.4f|reports/model2v2/dark_rust.tsv|B F = 0.165930, w today -0.7: wa_fit|
+    par|-0.70|a chosen present value of w
+    chk|DK6|reports/model2v2/dark_rust.tsv
+
+M2-63  COMPUTED  commit cd44e83
+    chk|Q9|reports/model2v2/dark_python.tsv
+    par|-0.95|the criterion of check Q9, fixed before its first run
+
+M2-38  COMPUTED  commit cd44e83
+    num|3.66\times10^{18}|sci2|reports/model2v2/dark_python.tsv|Q6 P: F = 0.165930, w today -0.82: dark spinor mass m_star k_max (GeV)|
+    num|8.08\times10^{17}|sci2|reports/model2v2/dark_python.tsv|Q6 P: F = 0.165930, w today -0.82: zeugon mass for g_A = 1, f k_max (GeV)|
+    num|1.91|%.2f|reports/model2v2/dark_python.tsv|Q6 P: F = 0.165930, w today -0.82: height V_0 = (v0/2) rho_crit, fourth root (meV)|
+    num|9.05\times10^{-33}|sci2|reports/model2v2/dark_python.tsv|Q6 P: F = 0.165930, w today -0.82: mass of the axial mode m_5 (eV)|
+    num|1.72\times10^{-120}|sci2|reports/model2v2/dark_python.tsv|Q6 P: F = 0.165930, w today -0.82: G_x in units of 1/k_max^2|
+    num|8.9\times10^{-3}|sci1|reports/model2v2/dark_python.tsv|Q6 P: F = 0.165930, w today -0.82: chance that a random angle lies within delta of the top, delta/pi|
+    par|-0.82|a chosen present value of w
+
+M2-39  CITED  commit -
+    cite|DES Collaboration, arXiv:2605.27221 (2026)|abstract
+    par|-0.84|a value quoted from the cited abstract
+    par|0.06|a value quoted from the cited abstract
+    par|0.07|a value quoted from the cited abstract
+    par|-0.53|a value quoted from the cited abstract
+    par|0.33|a value quoted from the cited abstract
+    par|0.28|a value quoted from the cited abstract
+    par|2.3|a value quoted from the cited abstract
+    par|-0.82|a value quoted from the cited abstract
+    par|0.05|a value quoted from the cited abstract
+    par|-0.63|a value quoted from the cited abstract
+    par|0.21|a value quoted from the cited abstract
+    par|0.18|a value quoted from the cited abstract
+    par|3.0|a value quoted from the cited abstract
+
+M2-40  COMPUTED  commit cd44e83
+    num|-0.8496|%.4f|reports/model2v2/dark_rust.tsv|B F = 0.165930, w today -0.7: w0_fit|
+    num|-0.3377|%.4f|reports/model2v2/dark_rust.tsv|B F = 0.165930, w today -0.7: wa_fit|
+    num|-0.9099|%.4f|reports/model2v2/dark_rust.tsv|B F = 0.165930, w today -0.82: w0_fit|
+    num|-0.2022|%.4f|reports/model2v2/dark_rust.tsv|B F = 0.165930, w today -0.82: wa_fit|
+    ari|0.59|%.2f|(0.8496-0.82)/0.05
+    ari|1.39|%.2f|(0.63-0.3377)/0.21
+    ari|1.80|%.2f|(0.9099-0.82)/0.05
+    ari|2.04|%.2f|(0.63-0.2022)/0.21
+    par|-0.70|a chosen present value of w
+    par|-0.82|a chosen present value of w
+
+M2-41  COMPUTED  commit cd44e83
+    chk|Q7|reports/model2v2/dark_python.tsv
+
+M2-42  COMPUTED  commit cd44e83
+    num|1.72\times10^{-120}|sci2|reports/model2v2/dark_python.tsv|Q6 P: F = 0.165930, w today -0.82: G_x in units of 1/k_max^2|
+    num|11.33|%.2f|reports/model2v2/dark_rust.tsv|A m_star = 0.3: G_1 = 1/(4 I(m_star))|
+
+M2-43  COMPUTED  commit cd44e83
+    num|0.0157|%.4f|reports/model2v2/dark_rust.tsv|B F = 0.165930, w today -0.95: delta|
+    num|0.0341|%.4f|reports/model2v2/dark_rust.tsv|B F = 0.165930, w today -0.7: delta|
+    num|0.603|%.3f|reports/model2v2/dark_rust.tsv|B F = 0.100000: cutoff k_max/M_Pl for m_star = 0.3|
+    num|5.3\times10^{-4}|sci1|reports/model2v2/dark_rust.tsv|B F = 0.100000, w today -0.95: delta|
+    num|1.16\times10^{-3}|sci2|reports/model2v2/dark_rust.tsv|B F = 0.100000, w today -0.7: delta|
+    num|0.301|%.3f|reports/model2v2/dark_rust.tsv|B F = 0.050000: cutoff k_max/M_Pl for m_star = 0.3|
+    num|6.6\times10^{-8}|sci1|reports/model2v2/dark_rust.tsv|B F = 0.050000, w today -0.95: delta|
+    num|1.46\times10^{-7}|sci2|reports/model2v2/dark_rust.tsv|B F = 0.050000, w today -0.7: delta|
+    par|-0.95|a chosen present value of w
+    par|-0.70|a chosen present value of w
+
+M2-44  COMPUTED  commit cd44e83
+    chk|MD6|reports/model2v2/dark_wolfram.tsv
+
+M2-45  COMPUTED  commit cd44e83
+    num|0.0147|%.4f|reports/model2v2/dark_python.tsv|Q6 F: m_5 = 2e-20 eV: F_Phi theta_i / Mbar for Omega = Omega_cdm|
+    num|0.0886|%.4f|reports/model2v2/dark_python.tsv|Q6 F: m_5 = 2e-20 eV: cutoff for theta_i = 1, k_max / M_Pl|
+    num|0.00747|%.5f|reports/model2v2/dark_python.tsv|Q6 F: m_5 = 3e-19 eV: F_Phi theta_i / Mbar for Omega = Omega_cdm|
+    num|0.0450|%.4f|reports/model2v2/dark_python.tsv|Q6 F: m_5 = 3e-19 eV: cutoff for theta_i = 1, k_max / M_Pl|
+    num|0.00311|%.5f|reports/model2v2/dark_python.tsv|Q6 F: m_5 = 1e-17 eV: F_Phi theta_i / Mbar for Omega = Omega_cdm|
+    num|0.0187|%.4f|reports/model2v2/dark_python.tsv|Q6 F: m_5 = 1e-17 eV: cutoff for theta_i = 1, k_max / M_Pl|
+    par|2\times10^{-20}|a chosen mass of the axial mode (the cited bound)
+    par|3\times10^{-19}|a chosen mass of the axial mode (the cited bound)
+    chk|MD6|reports/model2v2/dark_wolfram.tsv
+
+M2-46  CITED  commit -
+    cite|K. K. Rogers and H. V. Peiris, Phys. Rev. Lett. 126, 071302 (2021), arXiv:2007.12705; N. Dalal and A. Kravtsov, arXiv:2203.05750 (2022)|abstracts
+    par|2\times10^{-20}|a value quoted from the cited abstract
+    par|3\times10^{-19}|a value quoted from the cited abstract
+
+M2-47  COMPUTED  commit cd44e83
+    num|1.1\times10^{-93}|sci1|reports/model2v2/dark_python.tsv|Q6 F: m_5 = 2e-20 eV: G_x in units of 1/k_max^2 (theta_i = 1)|
+    num|9.3\times10^{-91}|sci1|reports/model2v2/dark_python.tsv|Q6 F: m_5 = 3e-19 eV: G_x in units of 1/k_max^2 (theta_i = 1)|
+    num|6.0\times10^{-87}|sci1|reports/model2v2/dark_python.tsv|Q6 F: m_5 = 1e-17 eV: G_x in units of 1/k_max^2 (theta_i = 1)|
+
+M2-48  COMPUTED  commit cd44e83
+    chk|DK0|reports/model2v2/dark_rust.tsv
+    num|-2.44\times10^{-4}|sci2|reports/model2v2/dark_rust.tsv|A m_star = 0.3: vacuum energy E(m_star, 0), measured from zero order parameters|
+
+M2-49  COMPUTED  commit cd44e83
+    num|2.6\times10^{-7}|sci1|reports/model2v2/dark_python.tsv|Q6 dark spinor of 3.000e+02 eV at the mean dark-matter density today: Fermi velocity k_F/m|
+    num|5.2\times10^{-8}|sci1|reports/model2v2/dark_python.tsv|Q6 dark spinor of 1.000e+03 eV at the mean dark-matter density today: Fermi velocity k_F/m|
+    num|5.2\times10^{-16}|sci1|reports/model2v2/dark_python.tsv|Q6 dark spinor of 1.000e+09 eV at the mean dark-matter density today: Fermi velocity k_F/m|
+    num|9.3\times10^{-41}|sci1|reports/model2v2/dark_python.tsv|Q6 dark spinor of 3.663e+27 eV at the mean dark-matter density today: Fermi velocity k_F/m|
+    num|3.66\times10^{18}|sci2|reports/model2v2/dark_python.tsv|Q6 P: F = 0.165930, w today -0.82: dark spinor mass m_star k_max (GeV)|
+    par|0.3|a chosen mass, 0.3 keV
+
+M2-50  COMPUTED  commit cd44e83
+    chk|Q5|reports/model2v2/dark_python.tsv
+    num|22.967|%.3f|reports/model2v2/dark_python.tsv|Q6 Lane-Emden constant C_LE (g = 4): M R^3 = C_LE / (G^3 m^8)|
+    num|0.300|%.3f|reports/model2v2/dark_python.tsv|Q6 smallest dark spinor mass for which a degenerate ball of 1e7 solar masses fits within 300 pc (keV)|
+
+M2-51  CITED  commit -
+    cite|J. Alvey and others, Mon. Not. R. Astron. Soc. 501, 1188 (2021), arXiv:2010.03572|abstract
+    par|0.18|a value quoted from the cited abstract
+    par|0.13|a value quoted from the cited abstract
+
+M2-52  ASSUMED  commit -
+    (assumption: no evidence item)
+
+M2-53  CITED  commit -
+    cite|P. Agrawal, F.-Y. Cyr-Racine, L. Randall and J. Scholtz, J. Cosmol. Astropart. Phys. 05 (2017) 022, arXiv:1610.04611|abstract
+
+M2-54  COMPUTED  commit cd44e83
+    num|6.3\times10^{-6}|sci1|reports/model2v2/dark_python.tsv|Q6 dimer, form B, g_A = 0.25, g_V = 0.5: binding energy / m_star (N = 128)|
+    num|4.9\times10^{-2}|sci1|reports/model2v2/dark_python.tsv|Q6 dimer, form A, g_A = 4, g_V = 2: binding energy / m_star (N = 128)|
+    num|8.3\times10^{-4}|sci1|reports/model2v2/dark_python.tsv|Q6 dimer, form A, g_A = 4, g_V = 0: binding energy / m_star (N = 128)|
+    par|0.3|the benchmark value of m_star, chosen
+    par|0.5|a chosen value of the coupling g_V
+    chk|C7|reports/model2v2/bound_rust_stdout.txt
+    chk|C4|reports/model2v2/bound_rust_stdout.txt
+
+M2-55  COMPUTED  commit cd44e83
+    num|3.36|%.2f|reports/model2v2/dark_python.tsv|Q6 illustrative small galaxy: mean density (GeV/cm^3)|
+    num|4.0\times10^{-5}|sci1|reports/model2v2/dark_python.tsv|Q6 illustrative small galaxy: velocity sqrt(G M/R) (units of c)|
+    num|563|%.0f|reports/model2v2/dark_python.tsv|Q6 largest dimer mass for which a gas of dimers there is degenerate, (rho (2 pi/v)^3)^(1/4) (eV)|
+
+M2-56  COMPUTED  commit cd44e83
+    chk|Q4|reports/model2v2/dark_python.tsv
+    num|0.2717|%.4f|reports/model2v2/dark_python.tsv|Q4 g = 4: largest mass of a dark ball, units M_Pl^3/m^2|
+    num|2.374|%.3f|reports/model2v2/dark_python.tsv|Q4 g = 4: its radius, units M_Pl/m^2|
+    num|0.3843|%.4f|reports/model2v2/dark_python.tsv|Q4 g = 2: largest mass, units M_Pl^3/m^2|
+
+M2-57  COMPUTED  commit cd44e83
+    num|4.93|%.2f|reports/model2v2/dark_python.tsv|Q6 dark ball, k_max = 1.0e+00 GeV: largest mass (solar masses)|
+    num|2.4\times10^{-11}|sci1|reports/model2v2/dark_python.tsv|Q6 dark ball, k_max = 4.5e+05 GeV: largest mass (solar masses)|
+    num|2.4\times10^{-17}|sci1|reports/model2v2/dark_python.tsv|Q6 dark ball, k_max = 4.5e+08 GeV: largest mass (solar masses)|
+    num|7.0\times10^{5}|sci1|reports/model2v2/dark_figures_wolfram.tsv|map: lowest cutoff with all dark balls below 1e-11 solar masses (GeV)|
+    par|0.3|the benchmark ratio m_star/k_max, chosen
+    par|4.5\times10^{5}|a chosen cutoff
+    par|4.5\times10^{8}|a chosen cutoff
+
+M2-58  CITED  commit -
+    cite|H. Niikura and others, Nature Astronomy 3, 524 (2019), arXiv:1701.02151|abstract
+
+M2-59  COMPUTED  commit cd44e83
+    num|9.06|%.2f|reports/model2v2/dark_rust.tsv|A m_star = 0.3: largest g_A with M_A < 2 m_star, 2 m_star/f|
+    chk|MD4|reports/model2v2/dark_wolfram.tsv
+
+M2-60  COMPUTED  commit cd44e83
+    chk|MD7|reports/model2v2/dark_wolfram.tsv
+    num|4.403|%.3f|reports/model2v2/dark_python.tsv|Q6 DeltaNeff per xi^4: massless vector boson of U(1)_V (two states)|
+
+M2-61  COMPUTED  commit cd44e83
+    num|0.286|%.3f|reports/model2v2/dark_python.tsv|Q6 DeltaNeff allowed at two standard deviations, 2.99 + 2(0.17) - 3.044|
+    num|0.505|%.3f|reports/model2v2/dark_python.tsv|Q6 largest xi = T_dark/T_photon, vector boson alone|
+    num|0.456|%.3f|reports/model2v2/dark_python.tsv|Q6 largest xi, vector boson and a thermal population of the axial mode (one state)|
+
+M2-62  CITED  commit -
+    cite|M. Garny, M. Sandora and M. S. Sloth, Phys. Rev. Lett. 116, 101302 (2016), arXiv:1511.03278|abstract
+
