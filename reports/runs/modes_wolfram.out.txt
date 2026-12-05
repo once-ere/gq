@@ -7,6 +7,7 @@ L6  verified  per mode of Sum' = Sum W/2: V'' = 2 d^2/E^3, so (1/2) V'' = d^2 Su
 L7  verified  constant density of states: Int d^2/(2E^3) dxi = 1, Int xi^2/(4E^5) dxi = 1/(6 d^2), so V''/Zamp = 12 d^2
 L8  verified  Fermi-surface average of 1/(q^2 + m^2) = Log[1 + 4 kF^2/m^2]/(4 kF^2); for large m it tends to 1/m^2
 L9  verified  gauge boson B in the superfluid: mass terms (1/2) gN^2 chi B0^2 - (1/2) gN^2 rho_s B^2 (electric mass^2 gN^2 dn/dmu, magnetic mass^2 gN^2 n/mu)
+L10 verified  the Lagrangian (1/2) Z x'^2 - (1/2) V2 x^2 + J y'^2 - 2 X x y' gives twice the two linear equations with the low-frequency kernels; without x the coefficient of y'^2 is J + 2 X^2/V2
 II. small system: gap for G_i = 11.8        0.08940412816241289      relative difference from the Rust program: 3.219646771412954*^-14
 II. small system: |Delta| at t = 0          0.09091945236855545      relative difference from the Rust program: 5.995204332975845*^-14
 II. small system: |Delta| at t = 5          0.09264286928216636      relative difference from the Rust program: 4.907407813448117*^-11

@@ -17,7 +17,7 @@ If[$InstallationDirectory =!= "/Applications/Wolfram.app/Contents",
    (d1 + I d2 is the pair field; W = 2 w k^2/(2 Pi^2)).  Ground state: s0 = {d/(2E), 0, -xi/(2E)},
    E = Sqrt[xi^2 + d^2], with the gap equation 1/G = Sum W/(2E).
 
-   THE EXACT CHECKS (L1 to L9)
+   THE EXACT CHECKS (L1 to L10)
      L1  s0 x b0 = 0 (the ground state does not move); the length of every pseudospin and Sum W sz are conserved
          for arbitrary s (s.(s x b) = 0; the z-component of Sum W (s x b) vanishes because the transverse part of
          b is proportional to Sum W s).
@@ -40,6 +40,12 @@ If[$InstallationDirectory =!= "/Applications/Wolfram.app/Contents",
      L9  the masses of the gauge boson B: with the phase ph of the pair field and the Lagrangian
          (1/2) chi (ph_t/2 - gN B0)^2 - (rho_s/2) (grad ph/2 - gN B)^2 (chi = dn/dmu, rho_s = n/mu) the terms
          quadratic in the gauge field in the gauge ph = 0 are (1/2) gN^2 chi B0^2 - (1/2) gN^2 rho_s B^2.
+     L10 the Lagrangian of slow changes.  With x = |Delta| - Delta_0 and y = Delta_0 phi the Lagrangian
+             (1/2) Z x'^2 - (1/2) V2 x^2 + J y'^2 - 2 X x y'
+         has the Euler-Lagrange equations  Z x'' + V2 x + 2 X y' = 0  and  2 J y'' - 2 X x' = 0;  for the time dependence
+         Exp[-I om t] these are twice the two linear equations with the low-frequency kernels
+         K11 = V2/2 - Z om^2/2, K22 = -om^2 J, K12 = -I om X.  Eliminating x at low frequency leaves the coefficient
+         J + 2 X^2/V2 of y'^2, which with V2 = 8 Delta_0^2 J is J + X^2/(4 Delta_0^2 J).
    NUMERICAL PART.  The small system of the Rust program (20 + 20 Gauss-Legendre nodes, coupling changed from
    11.8 to 12) is integrated with NDSolve, Method -> "IDA", and |Delta| is compared at t = 0, 5, ..., 40.
    OUTPUT: reports/modes/checks_wolfram.tsv, reports/modes/results_wolfram.tsv;
@@ -104,6 +110,18 @@ Module[{d, xi, v2, kF, m, c, avg, chi, rhos, gN, pht, phx, B0, B1, lag},
   lag = (1/2) chi (pht/2 - gN B0)^2 - (rhos/2) (phx/2 - gN B1)^2;
   record["L9", "gauge boson B in the superfluid: mass terms (1/2) gN^2 chi B0^2 - (1/2) gN^2 rho_s B^2 (electric mass^2 gN^2 dn/dmu, magnetic mass^2 gN^2 n/mu)",
    zeroQ[(lag /. {pht -> 0, phx -> 0}) - ((1/2) gN^2 chi B0^2 - (1/2) gN^2 rhos B1^2)]]];
+(* ---- L10 ---- *)
+Module[{x, y, t, zz, v2, jj, xx, lag, el1, el2, om, a1, a2, k11, k22, k12, d0},
+  lag = (1/2) zz x'[t]^2 - (1/2) v2 x[t]^2 + jj y'[t]^2 - 2 xx x[t] y'[t];
+  el1 = D[D[lag, x'[t]], t] - D[lag, x[t]];      (* = Z x'' + V2 x + 2 X y' *)
+  el2 = D[D[lag, y'[t]], t] - D[lag, y[t]];      (* = 2 J y'' - 2 X x' *)
+  k11 = v2/2 - zz om^2/2; k22 = -om^2 jj; k12 = -I om xx;
+  record["L10", "the Lagrangian (1/2) Z x'^2 - (1/2) V2 x^2 + J y'^2 - 2 X x y' gives twice the two linear equations with the low-frequency kernels; without x the coefficient of y'^2 is J + 2 X^2/V2",
+   zeroQ[el1 - (zz x''[t] + v2 x[t] + 2 xx y'[t])] && zeroQ[el2 - (2 jj y''[t] - 2 xx x'[t])] &&
+   zeroQ[((el1 /. {x -> (a1 Exp[-I om #] &), y -> (a2 Exp[-I om #] &)})/Exp[-I om t]) - 2 (k11 a1 + k12 a2)] &&
+   zeroQ[((el2 /. {x -> (a1 Exp[-I om #] &), y -> (a2 Exp[-I om #] &)})/Exp[-I om t]) - 2 (-k12 a1 + k22 a2)] &&
+   zeroQ[(jj y'[t]^2 + ((-(1/2) v2 x[t]^2 - 2 xx x[t] y'[t]) /. x[t] -> -2 xx y'[t]/v2)) - (jj + 2 xx^2/v2) y'[t]^2] &&
+   zeroQ[((jj + 2 xx^2/v2) /. v2 -> 8 d0^2 jj) - (jj + xx^2/(4 d0^2 jj))]]];
 Export["reports/modes/checks_wolfram.tsv", Prepend[results, {"id", "what", "verdict"}], "TSV"];
 
 (* ---- the small system with the solver IDA ---- *)

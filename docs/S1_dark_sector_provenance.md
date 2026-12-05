@@ -32,9 +32,9 @@ content stays the same.
 <!-- GQ:HASH docs/S1_dark_sector.md docs/S1_dark_sector.tex reports/dark/algebra_wolfram.tsv reports/dark/first_breaking_rust.tsv reports/dark/first_breaking_python.tsv reports/dark/first_breaking_wolfram.tsv reports/dark/potential_rust.tsv -->
 ```
 docs/S1_dark_sector.md   (72246 bytes)
-    sha256 c93ddd9909f4d3774685ecf7d7fec9b2e6bb0d071dc6aa7cd6f218c52e4361ca
+    sha256 4bd3120fc7ceca1dc73fca022bcde20f42aff9a24808e83ae0b0f520e9d61e16
 docs/S1_dark_sector.tex   (78350 bytes)
-    sha256 6e30064ad702eaf14c783cd5fbbb070982baa7983ae278ab3e96d8b92e9cad74
+    sha256 d69a8f830ae51ba8f1dca2f7306c3b5ad3ac85ef1f878401f06cab30c5d063df
 reports/dark/algebra_wolfram.tsv   (1317 bytes)
     sha256 eee7d18befc3520aa3b1a94ee010c16c33edc918b87d4f6eb2c47b043592c857
 reports/dark/first_breaking_rust.tsv   (647 bytes)
@@ -205,9 +205,9 @@ here; the execution records of this section were written by it. No program may r
 File `code/scripts/run_all.sh`:
 
 ```
-lines    93
-bytes    6079
-sha256   e4f1b89412e9fa5ba43af7c6a60f6f337754b1d8162957a70d7fa5be00f1718b
+lines    97
+bytes    6361
+sha256   9de3a223404cd5705109a8cfae76dc05c11f5b5ddad220314b876eef645c7390
 ```
 
 ~~~~
@@ -234,10 +234,11 @@ sha256   e4f1b89412e9fa5ba43af7c6a60f6f337754b1d8162957a70d7fa5be00f1718b
 # and the files they are run from, as found at the time of the run.
 #
 # USE (from any folder):   code/scripts/run_all.sh
-# The order matters in three places: superfluid_wolfram reads the table written
+# The order matters in four places: superfluid_wolfram reads the table written
 # by superfluid_rust; gravity_python and gravity_wolfram read the results
 # written by gravity_rust; darkenergy_python and darkenergy_wolfram read the
-# results written by darkenergy_rust (and darkenergy_python those of gravity_rust).
+# results written by darkenergy_rust; modes_python and modes_wolfram read the
+# results written by modes_rust.
 # -----------------------------------------------------------------------------
 set -uo pipefail
 root="$(cd "$(dirname "$0")/../.." && pwd)"; cd "$root"
@@ -275,7 +276,7 @@ run() {
   return 0
 }
 # compile the Rust programs (not timed as runs)
-for c in lord_check dark_breaking superfluid eos gravity darkenergy; do
+for c in lord_check dark_breaking superfluid eos gravity darkenergy modes; do
   (cd "code/rust/$c" && timeout -k 10 360 cargo build --release -q) || { echo "build failed: $c"; fail=1; }
 done
 W="code/scripts/wolfram_run.sh"
@@ -302,6 +303,9 @@ run axial_wolfram           Wolfram "$W code/wolfram/check_axial.wls"
 run darkenergy_rust         Rust    "cd code/rust/darkenergy && timeout -k 10 360 cargo run --release -q"
 run darkenergy_python       Python  "timeout -k 10 360 python3 code/python/darkenergy.py"
 run darkenergy_wolfram      Wolfram "$W code/wolfram/darkenergy.wls"
+run modes_rust              Rust    "cd code/rust/modes && timeout -k 10 360 cargo run --release -q"
+run modes_python            Python  "timeout -k 10 360 python3 code/python/modes.py"
+run modes_wolfram           Wolfram "$W code/wolfram/modes.wls"
 echo "table: $tsv"
 exit $fail
 ~~~~
@@ -505,8 +509,8 @@ Execution record of the program `dark_algebra_wolfram`:
 program         dark_algebra_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/check_dark_sector.wls
-started (UTC)   2026-12-05T03:52:11Z
-run time        2 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T04:30:42Z
+run time        1 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    11
 output sha256   77bf7d15980b5ce27a8216b7fe6a385c7a27c1c52c98abad3ddfbb14b6b92591
@@ -736,7 +740,7 @@ Execution record of the program `dark_breaking_rust`:
 program         dark_breaking_rust
 language        Rust
 command         cd code/rust/dark_breaking && timeout -k 10 360 cargo run --release -q
-started (UTC)   2026-12-05T03:52:13Z
+started (UTC)   2026-12-05T04:30:43Z
 run time        0 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    15
@@ -890,7 +894,7 @@ Execution record of the program `dark_breaking_python`:
 program         dark_breaking_python
 language        Python
 command         timeout -k 10 360 python3 code/python/dark_breaking.py
-started (UTC)   2026-12-05T03:52:13Z
+started (UTC)   2026-12-05T04:30:44Z
 run time        0 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    11
@@ -992,8 +996,8 @@ Execution record of the program `dark_breaking_wolfram`:
 program         dark_breaking_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/dark_breaking.wls
-started (UTC)   2026-12-05T03:52:13Z
-run time        7 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T04:30:44Z
+run time        6 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    13
 output sha256   1dbb0ca8d593874d8ee5669da7bddc1ccecc38c48c69de25e7362186df4c50de

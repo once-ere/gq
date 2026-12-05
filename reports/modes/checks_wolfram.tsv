@@ -8,3 +8,4 @@
 "L7"	"constant density of states: Int d^2/(2E^3) dxi = 1, Int xi^2/(4E^5) dxi = 1/(6 d^2), so V''/Zamp = 12 d^2"	"verified"
 "L8"	"Fermi-surface average of 1/(q^2 + m^2) = Log[1 + 4 kF^2/m^2]/(4 kF^2); for large m it tends to 1/m^2"	"verified"
 "L9"	"gauge boson B in the superfluid: mass terms (1/2) gN^2 chi B0^2 - (1/2) gN^2 rho_s B^2 (electric mass^2 gN^2 dn/dmu, magnetic mass^2 gN^2 n/mu)"	"verified"
+"L10"	"the Lagrangian (1/2) Z x'^2 - (1/2) V2 x^2 + J y'^2 - 2 X x y' gives twice the two linear equations with the low-frequency kernels; without x the coefficient of y'^2 is J + 2 X^2/V2"	"verified"

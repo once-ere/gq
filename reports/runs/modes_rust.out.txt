@@ -8,6 +8,11 @@ I. exact zero of the amplitude channel: 2 Delta_0                               
 I. check: K11(0) - (1/2) V''                                                                              0.0000000000
 I. check: Z_amp from the difference quotient of K11, relative difference                                 3.92499608e-5
 I. mixing with the phase channel at omega = 0: M(0)^2/(4 Delta_0^2 J(0)^2)                                0.3522102439
+I. J(0) = Sum W/(8 E^3)                                                                                   0.7337753846
+I. X(0) = Sum W xi/(4 E^3) (with its sign)                                                                0.0821928892
+I. coefficient Delta_0^2 J(0) of (dphi/dt)^2                                                              0.0065349667
+I. coefficient 2 Delta_0 X(0) of the term that couples amplitude and phase                                0.0155133062
+I. dDelta_0/dmu_N from the kernels: X(0)/(2 Delta_0 J(0))                                                 0.5934730355
 I. kinetic coefficient of the phase from the kernels: Delta_0^2 J(0) + M(0)^2/(4 J(0))                    0.0088366490
 I. K11/K11(0) / sqrt(1 - x^2) at x = omega/(2 Delta_0) = 0.99                                             1.4163042520
 I. K11/K11(0) / sqrt(1 - x^2) at x = omega/(2 Delta_0) = 0.999                                            1.4945705263
@@ -43,6 +48,8 @@ II. large system: amplitude times sqrt(t) at the first extremum used            
 II. large system: amplitude times sqrt(t) at the last extremum used                                       0.0041546084
 II. large system: first extremum used, time                                                             113.6360375346
 II. large system: last extremum used, time                                                              789.2248793464
+III. check: dDelta_0/dmu_N from the gap equation at mu_N +- 0.0001                                        0.5934730238
+III. check: (dDelta_0/dmu_N from the kernels) / (from the gap equation) - 1                              1.96741419e-8
 III. density n_N of the superfluid (benchmark)                                                            0.0070383618
 III. dn_N/dmu_N                                                                                           0.0706931892
 III. check: (1/8) dn_N/dmu_N                                                                              0.0088366487

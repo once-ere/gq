@@ -9,6 +9,11 @@ I. exact zero of the amplitude channel: 2 Delta_0	1.887426796546e-1
 I. check: K11(0) - (1/2) V''	0.000000000000e0
 I. check: Z_amp from the difference quotient of K11, relative difference	3.924996079330e-5
 I. mixing with the phase channel at omega = 0: M(0)^2/(4 Delta_0^2 J(0)^2)	3.522102438706e-1
+I. J(0) = Sum W/(8 E^3)	7.337753846421e-1
+I. X(0) = Sum W xi/(4 E^3) (with its sign)	8.219288921617e-2
+I. coefficient Delta_0^2 J(0) of (dphi/dt)^2	6.534966726008e-3
+I. coefficient 2 Delta_0 X(0) of the term that couples amplitude and phase	1.551330615921e-2
+I. dDelta_0/dmu_N from the kernels: X(0)/(2 Delta_0 J(0))	5.934730355042e-1
 I. kinetic coefficient of the phase from the kernels: Delta_0^2 J(0) + M(0)^2/(4 J(0))	8.836648950262e-3
 I. K11/K11(0) / sqrt(1 - x^2) at x = omega/(2 Delta_0) = 0.99	1.416304251994e0
 I. K11/K11(0) / sqrt(1 - x^2) at x = omega/(2 Delta_0) = 0.999	1.494570526253e0
@@ -44,6 +49,8 @@ II. large system: amplitude times sqrt(t) at the first extremum used	4.156109396
 II. large system: amplitude times sqrt(t) at the last extremum used	4.154608356042e-3
 II. large system: first extremum used, time	1.136360375346e2
 II. large system: last extremum used, time	7.892248793464e2
+III. check: dDelta_0/dmu_N from the gap equation at mu_N +- 0.0001	5.934730238281e-1
+III. check: (dDelta_0/dmu_N from the kernels) / (from the gap equation) - 1	1.967414187121e-8
 III. density n_N of the superfluid (benchmark)	7.038361759118e-3
 III. dn_N/dmu_N	7.069318923827e-2
 III. check: (1/8) dn_N/dmu_N	8.836648654784e-3

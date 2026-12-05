@@ -328,6 +328,15 @@ fn main() {
     show("I. check: Z_amp from the difference quotient of K11, relative difference", z_num / z_amp - 1.0, &mut res);
     ok &= (z_num / z_amp - 1.0).abs() < 1e-3;
     show("I. mixing with the phase channel at omega = 0: M(0)^2/(4 Delta_0^2 J(0)^2)", mm(0.0).powi(2) / (4.0 * d0 * d0 * jj(0.0).powi(2)), &mut res);
+    // the coefficients of the Lagrangian of slow changes (Wolfram check L10):
+    //   (1/2) Z_amp (d|Delta|/dt)^2 + Delta_0^2 J(0) (dphi/dt)^2 - 2 Delta_0 X(0) (|Delta| - Delta_0) dphi/dt
+    // (the sum called M in this program is called X in the document)
+    show("I. J(0) = Sum W/(8 E^3)", jj(0.0), &mut res);
+    show("I. X(0) = Sum W xi/(4 E^3) (with its sign)", mm(0.0), &mut res);
+    show("I. coefficient Delta_0^2 J(0) of (dphi/dt)^2", d0 * d0 * jj(0.0), &mut res);
+    show("I. coefficient 2 Delta_0 X(0) of the term that couples amplitude and phase", 2.0 * d0 * mm(0.0), &mut res);
+    let dgap_kernels = mm(0.0) / (2.0 * d0 * jj(0.0));
+    show("I. dDelta_0/dmu_N from the kernels: X(0)/(2 Delta_0 J(0))", dgap_kernels, &mut res);
     let phase_kin = d0 * d0 * jj(0.0) + mm(0.0).powi(2) / (4.0 * jj(0.0));
     show("I. kinetic coefficient of the phase from the kernels: Delta_0^2 J(0) + M(0)^2/(4 J(0))", phase_kin, &mut res);
     let mut kern = String::from("omega/(2 Delta_0)\tK11/K11(0)\tlocal approximation 1 - Z omega^2/V''\tM^2/((4 Delta_0^2 - omega^2) J^2)\n");
@@ -432,7 +441,7 @@ fn main() {
 
     // ---------------- Part III ----------------
     // density and its derivative in the paired state (benchmark); modes for another chemical potential
-    let dens = |mu: f64| -> f64 {
+    let dens_gap = |mu: f64| -> (f64, f64) {
         // n_N = 2 Int_k [(1 - xi_-/E_-) - (1 - xi_+/E_+)] with the gap of that chemical potential
         let kfm = (mu * mu - M_STAR * M_STAR).sqrt();
         let mut pts: Vec<(f64, f64)> = Vec::new();
@@ -454,15 +463,22 @@ fn main() {
             if gapf(mid) > 0.0 { lo = mid } else { hi = mid }
         }
         let d = 0.5 * (lo + hi);
-        pts.iter().map(|(k, w)| {
+        let n: f64 = pts.iter().map(|(k, w)| {
             let eps = (k * k + M_STAR * M_STAR).sqrt();
             let (xm, xp) = (eps - mu, eps + mu);
             2.0 * w * ((1.0 - xm / (xm * xm + d * d).sqrt()) - (1.0 - xp / (xp * xp + d * d).sqrt()))
-        }).sum()
+        }).sum();
+        (n, d)
     };
-    let n0 = dens(MU);
+    let n0 = dens_gap(MU).0;
     let hh = 1e-4;
-    let dn = (dens(MU + hh) - dens(MU - hh)) / (2.0 * hh);
+    let (up, down) = (dens_gap(MU + hh), dens_gap(MU - hh));
+    let dn = (up.0 - down.0) / (2.0 * hh);
+    // a second check of the sign and size of X(0): the gap as a function of the chemical potential
+    let dgap_numeric = (up.1 - down.1) / (2.0 * hh);
+    show("III. check: dDelta_0/dmu_N from the gap equation at mu_N +- 0.0001", dgap_numeric, &mut res);
+    show("III. check: (dDelta_0/dmu_N from the kernels) / (from the gap equation) - 1", dgap_kernels / dgap_numeric - 1.0, &mut res);
+    ok &= (dgap_kernels / dgap_numeric - 1.0).abs() < 1e-5;
     show("III. density n_N of the superfluid (benchmark)", n0, &mut res);
     show("III. dn_N/dmu_N", dn, &mut res);
     show("III. check: (1/8) dn_N/dmu_N", dn / 8.0, &mut res);

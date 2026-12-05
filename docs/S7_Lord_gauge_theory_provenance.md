@@ -31,9 +31,9 @@ each time it is made again, although its content stays the same.
 <!-- GQ:HASH docs/S7_Lord_gauge_theory.md docs/S7_Lord_gauge_theory.tex reports/lord/checks_part1_wolfram.tsv reports/lord/checks_part2_wolfram.tsv reports/lord/dictionary_wolfram.tsv reports/lord/checks_rust.tsv -->
 ```
 docs/S7_Lord_gauge_theory.md   (167868 bytes)
-    sha256 614ca6936e4d4e303dc3eb0976b5dbad644e125280d0e6f18fbe79a8648ea628
+    sha256 8ed1daa04355634000679d298186d43c7bd2fc49bfc4e908a5410d865468938b
 docs/S7_Lord_gauge_theory.tex   (175388 bytes)
-    sha256 4cf9d95a789140e15fe1bf84cd8c554f574e7dbbb100220e40c2b35644199a16
+    sha256 8820f9b9ac1c248f1d728d15e3f54bb6fa2b9e715984461a762f16777446ef56
 reports/lord/checks_part1_wolfram.tsv   (5703 bytes)
     sha256 e121fb0d0ca5fc4f2a27272a4602b4f8ee72f066570a9416a96568bf77545213
 reports/lord/checks_part2_wolfram.tsv   (3328 bytes)
@@ -215,9 +215,9 @@ here; the execution records of this section were written by it. No program may r
 File `code/scripts/run_all.sh`:
 
 ```
-lines    93
-bytes    6079
-sha256   e4f1b89412e9fa5ba43af7c6a60f6f337754b1d8162957a70d7fa5be00f1718b
+lines    97
+bytes    6361
+sha256   9de3a223404cd5705109a8cfae76dc05c11f5b5ddad220314b876eef645c7390
 ```
 
 ~~~~
@@ -244,10 +244,11 @@ sha256   e4f1b89412e9fa5ba43af7c6a60f6f337754b1d8162957a70d7fa5be00f1718b
 # and the files they are run from, as found at the time of the run.
 #
 # USE (from any folder):   code/scripts/run_all.sh
-# The order matters in three places: superfluid_wolfram reads the table written
+# The order matters in four places: superfluid_wolfram reads the table written
 # by superfluid_rust; gravity_python and gravity_wolfram read the results
 # written by gravity_rust; darkenergy_python and darkenergy_wolfram read the
-# results written by darkenergy_rust (and darkenergy_python those of gravity_rust).
+# results written by darkenergy_rust; modes_python and modes_wolfram read the
+# results written by modes_rust.
 # -----------------------------------------------------------------------------
 set -uo pipefail
 root="$(cd "$(dirname "$0")/../.." && pwd)"; cd "$root"
@@ -285,7 +286,7 @@ run() {
   return 0
 }
 # compile the Rust programs (not timed as runs)
-for c in lord_check dark_breaking superfluid eos gravity darkenergy; do
+for c in lord_check dark_breaking superfluid eos gravity darkenergy modes; do
   (cd "code/rust/$c" && timeout -k 10 360 cargo build --release -q) || { echo "build failed: $c"; fail=1; }
 done
 W="code/scripts/wolfram_run.sh"
@@ -312,6 +313,9 @@ run axial_wolfram           Wolfram "$W code/wolfram/check_axial.wls"
 run darkenergy_rust         Rust    "cd code/rust/darkenergy && timeout -k 10 360 cargo run --release -q"
 run darkenergy_python       Python  "timeout -k 10 360 python3 code/python/darkenergy.py"
 run darkenergy_wolfram      Wolfram "$W code/wolfram/darkenergy.wls"
+run modes_rust              Rust    "cd code/rust/modes && timeout -k 10 360 cargo run --release -q"
+run modes_python            Python  "timeout -k 10 360 python3 code/python/modes.py"
+run modes_wolfram           Wolfram "$W code/wolfram/modes.wls"
 echo "table: $tsv"
 exit $fail
 ~~~~
@@ -753,7 +757,7 @@ Execution record of the program `lord_part1_wolfram`:
 program         lord_part1_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/check_lord_part1.wls
-started (UTC)   2026-12-05T03:51:49Z
+started (UTC)   2026-12-05T04:30:21Z
 run time        2 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    30
@@ -1072,8 +1076,8 @@ Execution record of the program `lord_part2_wolfram`:
 program         lord_part2_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/check_lord_part2.wls
-started (UTC)   2026-12-05T03:51:51Z
-run time        18 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T04:30:23Z
+run time        17 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    16
 output sha256   1ba56cdf4d4e9ef7a8b8fa31fa7ccd567d2a963e1515e43aa4f4eee5f6e71326
@@ -1230,7 +1234,7 @@ Execution record of the program `lord_dictionary_wolfram`:
 program         lord_dictionary_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/check_lord_dictionary.wls
-started (UTC)   2026-12-05T03:52:09Z
+started (UTC)   2026-12-05T04:30:40Z
 run time        2 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    9
@@ -2309,7 +2313,7 @@ Execution record of the program `lord_check_rust`:
 program         lord_check_rust
 language        Rust
 command         cd code/rust/lord_check && timeout -k 10 360 cargo run --release -q
-started (UTC)   2026-12-05T03:52:11Z
+started (UTC)   2026-12-05T04:30:42Z
 run time        0 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    18

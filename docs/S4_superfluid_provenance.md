@@ -32,9 +32,9 @@ although its content stays the same.
 <!-- GQ:HASH docs/S4_superfluid.md docs/S4_superfluid.tex reports/superfluid/results_rust.tsv reports/superfluid/recursion_rust.tsv reports/superfluid/potentials_rust.tsv reports/superfluid/results_python.tsv reports/superfluid/results_wolfram.tsv -->
 ```
 docs/S4_superfluid.md   (58864 bytes)
-    sha256 13fc9cad866e85ad1a45f0004c1233ef0584e50c2c1a30e8af6a6e8e769a4dfe
+    sha256 d4512cbb8a84a3b9235ef9fcb68e338dd78b7689d88f0a92e7e129910a07d06d
 docs/S4_superfluid.tex   (63949 bytes)
-    sha256 f5905e601cf2f3a98e3d759770c2b1275f8b86b8d7f132d028d08c748dd079a9
+    sha256 4090fa6dff3390b07b9a5f6b14e5ff79d740d3314d962b848996b0a2d3f06268
 reports/superfluid/results_rust.tsv   (1185 bytes)
     sha256 3b9752235ecd2b7a3763552c1e789d41645a7197e7a4b42357db533ba1b64b98
 reports/superfluid/recursion_rust.tsv   (382 bytes)
@@ -184,9 +184,9 @@ here; the execution records of this section were written by it. No program may r
 File `code/scripts/run_all.sh`:
 
 ```
-lines    93
-bytes    6079
-sha256   e4f1b89412e9fa5ba43af7c6a60f6f337754b1d8162957a70d7fa5be00f1718b
+lines    97
+bytes    6361
+sha256   9de3a223404cd5705109a8cfae76dc05c11f5b5ddad220314b876eef645c7390
 ```
 
 ~~~~
@@ -213,10 +213,11 @@ sha256   e4f1b89412e9fa5ba43af7c6a60f6f337754b1d8162957a70d7fa5be00f1718b
 # and the files they are run from, as found at the time of the run.
 #
 # USE (from any folder):   code/scripts/run_all.sh
-# The order matters in three places: superfluid_wolfram reads the table written
+# The order matters in four places: superfluid_wolfram reads the table written
 # by superfluid_rust; gravity_python and gravity_wolfram read the results
 # written by gravity_rust; darkenergy_python and darkenergy_wolfram read the
-# results written by darkenergy_rust (and darkenergy_python those of gravity_rust).
+# results written by darkenergy_rust; modes_python and modes_wolfram read the
+# results written by modes_rust.
 # -----------------------------------------------------------------------------
 set -uo pipefail
 root="$(cd "$(dirname "$0")/../.." && pwd)"; cd "$root"
@@ -254,7 +255,7 @@ run() {
   return 0
 }
 # compile the Rust programs (not timed as runs)
-for c in lord_check dark_breaking superfluid eos gravity darkenergy; do
+for c in lord_check dark_breaking superfluid eos gravity darkenergy modes; do
   (cd "code/rust/$c" && timeout -k 10 360 cargo build --release -q) || { echo "build failed: $c"; fail=1; }
 done
 W="code/scripts/wolfram_run.sh"
@@ -281,6 +282,9 @@ run axial_wolfram           Wolfram "$W code/wolfram/check_axial.wls"
 run darkenergy_rust         Rust    "cd code/rust/darkenergy && timeout -k 10 360 cargo run --release -q"
 run darkenergy_python       Python  "timeout -k 10 360 python3 code/python/darkenergy.py"
 run darkenergy_wolfram      Wolfram "$W code/wolfram/darkenergy.wls"
+run modes_rust              Rust    "cd code/rust/modes && timeout -k 10 360 cargo run --release -q"
+run modes_python            Python  "timeout -k 10 360 python3 code/python/modes.py"
+run modes_wolfram           Wolfram "$W code/wolfram/modes.wls"
 echo "table: $tsv"
 exit $fail
 ~~~~
@@ -678,7 +682,7 @@ Execution record of the program `superfluid_rust`:
 program         superfluid_rust
 language        Rust
 command         cd code/rust/superfluid && timeout -k 10 360 cargo run --release -q
-started (UTC)   2026-12-05T03:52:20Z
+started (UTC)   2026-12-05T04:30:50Z
 run time        1 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    33
@@ -867,7 +871,7 @@ Execution record of the program `superfluid_python`:
 program         superfluid_python
 language        Python
 command         timeout -k 10 360 python3 code/python/superfluid.py
-started (UTC)   2026-12-05T03:52:21Z
+started (UTC)   2026-12-05T04:30:51Z
 run time        0 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    9
@@ -970,8 +974,8 @@ Execution record of the program `superfluid_wolfram`:
 program         superfluid_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/superfluid.wls
-started (UTC)   2026-12-05T03:52:21Z
-run time        5 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T04:30:51Z
+run time        4 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    11
 output sha256   c9134e1f7cb57cb7571cb96e91d43a65d8c7714c835d0ff19c684234abf42d29
