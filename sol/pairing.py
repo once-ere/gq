@@ -153,6 +153,20 @@ def main():
     report("SR-P6", max(errors) < 2e-13,
            f"Analytic S-wave angular projection agrees with direct Gauss integration; max error={max(errors):.8g}")
 
+    # Recover the Schrödinger eigenfunction from the denominator-weighted
+    # equation and check its residual, rather than only the crossing scalar.
+    weights = vacuum_weight(grid, binding)
+    state = [1.0] * len(grid)
+    for _ in range(16):
+        updated = matvec(singlet, [w*d for w, d in zip(weights, state)])
+        norm = max(updated)
+        state = [d/norm for d in updated]
+    psi = [d/(p*p+binding) for d, (p, _) in zip(state, grid)]
+    equation = matvec(singlet, [w*p*p*d for d, (p, w) in zip(psi, grid)])
+    residual = max(abs((p*p+binding)*d - f) for d, f, (p, _) in zip(psi, equation, grid))
+    report("SR-P7", residual < 3e-12,
+           f"Reconstructed radial bound state satisfies the direct Schrödinger equation with residual={residual:.8g}")
+
 
 if __name__ == "__main__":
     main()

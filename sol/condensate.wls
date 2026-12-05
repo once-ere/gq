@@ -42,4 +42,9 @@ check["SR-W2", residue > 0 && quartic > 0 &&
  Expand[Det[omega IdentityMatrix[2]-generator]] == Expand[omega^2 - ep (ep + 4 lam nn)],
  "Positive projected pair pole weight and quartic; phase-density linearization yields the stated sound dispersion"];
 Print["pole\t", ToString[{residue, quartic}, InputForm]];
+staticOrder = -chem nn + lam nn^2;
+restEnergy = pairMass nn + lam nn^2;
+check["SR-W3", Simplify[D[staticOrder, nn] /. nn -> chem/(2 lam), lam > 0] == 0 &&
+ Expand[nn D[restEnergy, nn] - restEnergy] == lam nn^2,
+ "The uniform projected-action saddle satisfies 2 lambda n=chemical shift; n times the EOS energy derivative minus the energy is the quartic pressure"];
 Exit[0];

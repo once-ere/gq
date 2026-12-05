@@ -88,4 +88,13 @@ check["SR-M10", Simplify[Transpose[symbolicU].eps.(symbolicU.phi.Inverse[symboli
  uu != 0] && Transpose[pairInternal] == pairInternal &&
  (eps.aVac == -vA tau[[1]]/2),
  "Adjoint dressing produces a gauge-invariant antisymmetric Grassmann bilinear with the symmetric opposite-flavor matrix at the aligned vacuum"];
+pairSpin = I gamma[[3]].gamma0.chir;
+check["SR-M11", Transpose[rest].pairSpin.rest == -eps &&
+ And @@ Table[(KroneckerProduct[t[[j]], unit] + KroneckerProduct[unit, t[[j]]]).minus == ConstantArray[0,4], {j,3}],
+ "The relativistic spin factor reduces at rest to the alternating two-spin form whose pair vector is annihilated by total spin"];
+su = {{ar + I ai, br + I bi}, {-br + I bi, ar - I ai}};
+constraints = ComplexExpand[Flatten[{Re[su.hVac-hVac], Im[su.hVac-hVac]}]];
+check["SR-M12", Simplify[Solve[Thread[constraints == 0], {ar, ai, br, bi}, Reals] ==
+ {{ar -> 1, ai -> 0, br -> 0, bi -> 0}}, vH > 0],
+ "The fundamental Higgs vacuum has the identity as its local SU(2) stabilizer"];
 Exit[0];

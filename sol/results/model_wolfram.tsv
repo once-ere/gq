@@ -10,3 +10,5 @@ SR-M7	verified	The symmetric opposite pair has zero residual global custodial ch
 SR-M8	verified	On positive energy rest spinors the scalar bilinear is the identity and the axial current is (0,sigma)
 SR-M9	verified	The alignment square is zero at the aligned vacuum and the tested off-axis rotation preserves the alternating tensor
 SR-M10	verified	Adjoint dressing produces a gauge-invariant antisymmetric Grassmann bilinear with the symmetric opposite-flavor matrix at the aligned vacuum
+SR-M11	verified	The relativistic spin factor reduces at rest to the alternating two-spin form whose pair vector is annihilated by total spin
+SR-M12	verified	The fundamental Higgs vacuum has the identity as its local SU(2) stabilizer

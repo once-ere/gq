@@ -4,3 +4,4 @@ SR-W1	verified	Cutoff eigensystem and three static quasifree stationarity routes
 values	{0.016266064499950453, 0.015687829483764848, 0.033001593755565994, -9.839247845862306*^-6}
 SR-W2	verified	Positive projected pair pole weight and quartic; phase-density linearization yields the stated sound dispersion
 pole	{10.281630296527574, 1.7792560712734249}
+SR-W3	verified	The uniform projected-action saddle satisfies 2 lambda n=chemical shift; n times the EOS energy derivative minus the energy is the quartic pressure

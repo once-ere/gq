@@ -5,3 +5,4 @@ SR-P3	verified	At zero repulsive contact the opposite triplet vacuum threshold e
 SR-P4	verified	At fixed chemical potential and T=0.8 Tc, singlet root=1.03262223031, triplet=0.732178090027; Tc=0.018930888312; other and ablation bounds at most 0.084271166
 SR-P5	verified	Gauss-Legendre refinement 40 to 80 nodes; max absolute shift in binding or Tc=0
 SR-P6	verified	Analytic S-wave angular projection agrees with direct Gauss integration; max error=2.220446e-16
+SR-P7	verified	Reconstructed radial bound state satisfies the direct Schrödinger equation with residual=1.4543922e-14

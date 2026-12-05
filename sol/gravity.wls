@@ -65,10 +65,11 @@ compat = Table[Tr[(D[variableDown[[b]], t] - bracket[lift, variableDown[[b]]]).g
 raised = pot.metricFlat;
 good = 2 coupling raised + thetaTerm/4;
 bad = coupling raised + thetaTerm/2;
-check["SR-G4", allzero[compat - good] && !allzero[compat - bad] &&
+traceMetric = Table[Tr[variableDown[[b]].gammaPrime[[e]]], {b,4}, {e,4}];
+check["SR-G4", allzero[traceMetric - 4 i4] && allzero[compat - good] && !allzero[compat - bad] &&
  allzero[Table[D[variableDown[[b]], t] - bracket[lift, variableDown[[b]]] -
  Sum[compat[[b, e]] variableDown[[e]], {e, 4}], {b, 4}]],
- "Lord 4.19-4.20 Clifford projection gives 2 g a_ab^e plus one quarter of the derivative trace; the printed coefficients fail"];
+ "The mixed Clifford trace is four times identity; Lord 4.19-4.20 gives 2 g a_ab^e plus one quarter of the derivative trace, unlike the printed coefficients"];
 
 derivativeTerm = simplify[D[spin, t].Inverse[spin]];
 deltaPot = Table[-Tr[(spin.bivDown[[b, c]].Inverse[spin]).derivativeTerm]/(4 coupling), {b, 4}, {c, 4}];
