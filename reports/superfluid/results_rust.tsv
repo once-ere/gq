@@ -1,0 +1,27 @@
+quantity	value
+m_star	4.2834528786e-1
+mu_N	6.0000000000e-1
+k_F = sqrt(mu_N^2 - m_star^2)	4.2014320697e-1
+G_pair	1.2000000000e1
+Delta_0 (HS, gap equation)	9.4371339827e-2
+Delta_0 (CJT, minimum of the variational energy)	9.4371342706e-2
+Delta_0 (KS, self-consistent iteration at fixed density)	9.4371339796e-2
+mu_KS returned by the KS iteration	6.0000000002e-1
+KS iterations	9.0000000000e1
+ground state: V_HS(Delta_0) (condensation energy density)	-1.1537061125e-4
+ground state: V_CJT(Delta_0)	-1.1537061125e-4
+ground state: V_KS(Delta_0) (fixed density)	-1.5327573387e-4
+quasi-particle gap min_k E_-(k)	9.4371339947e-2
+first excited state (one broken pair): 2 min_k E_-	1.8874267989e-1
+density n_N in the superfluid	7.0383617591e-3
+density of the normal state at the same mu_N	5.0095767408e-3
+dn/dmu	7.0693189238e-2
+phase stiffness in time (1/8) dn/dmu	8.8366486548e-3
+phase stiffness in space n/(8 mu)	1.4663253665e-3
+c_s^2 = n/(mu dn/dmu)	1.6593681878e-1
+c_s	4.0735343227e-1
+check |Delta_HS - Delta_CJT|	2.8788248452e-9
+check |Delta_HS - Delta_KS|	3.1789612609e-11
+check |mu_KS - mu_N|	1.8866352924e-11
+check |V_HS - V_CJT| at the minimum	4.7704895589e-18
+all checks pass (1 = yes)	1
