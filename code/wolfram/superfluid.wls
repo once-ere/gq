@@ -20,7 +20,7 @@ If[$InstallationDirectory =!= "/Applications/Wolfram.app/Contents",
    The KS curve of the figure is read from the table written by the Rust
    program (reports/superfluid/potentials_rust.tsv); the HS and CJT curves are
    computed here and compared with that table.
-   RUN: timeout -k 10 360 wolframscript -file code/wolfram/superfluid.wls
+   RUN: code/scripts/wolfram_run.sh code/wolfram/superfluid.wls   (from the top folder of the repository)
    OUTPUT: reports/superfluid/results_wolfram.tsv; figures/fig_superfluid_potentials.pdf, .png
    =========================================================================== *)
 mstar = 0.428345287865; mu = 0.6; g = 12.; kF = Sqrt[mu^2 - mstar^2];

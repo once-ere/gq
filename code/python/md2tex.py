@@ -24,7 +24,14 @@ THE MARKDOWN THAT IS UNDERSTOOD (everything else is an error or plain text)
     "1. " items            -> enumerate
     pipe tables            | a | b |  with the line |---|---| under the header
                                                          -> longtable
-    ``` fenced code ```    -> verbatim
+    ``` fenced code ```    -> verbatim (short commands and outputs)
+    ~~~~ fenced listing ~~~~  (four tildes, alone on the line, to open and to
+                           close) -> a listing in small type with numbered
+                           lines; lines that are too long are broken, and the
+                           continuation is marked.  Used for the complete
+                           source code of the programs and for their outputs.
+    <!-- a comment -->     on a line of its own: left out (the program
+                           fill_blocks.py uses such lines as markers)
     > quoted text          -> quote environment
     [text](url)            -> "text (url)"
 
@@ -58,6 +65,8 @@ PREAMBLE = r"""\documentclass[11pt,a4paper]{article}
 \usepackage{xcolor}
 \usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
 \usepackage{fancyvrb}
+\usepackage{fvextra}
+\DefineVerbatimEnvironment{GQListing}{Verbatim}{fontsize=\footnotesize,frame=single,numbers=left,numbersep=4pt,xleftmargin=7mm,breaklines=true,breakanywhere=true}
 \setlength{\parskip}{0.5ex}
 \setlength{\parindent}{0pt}
 \setcounter{tocdepth}{2}
@@ -66,10 +75,10 @@ PREAMBLE = r"""\documentclass[11pt,a4paper]{article}
 
 # Non-ASCII characters that may appear in ordinary text, and their LaTeX.
 UNICODE = {
-    "—": "---", "–": "--", "’": "'", "‘": "`", "“": "``", "”": "''",
-    "×": r"$\times$", "→": r"$\to$", "≤": r"$\le$", "≥": r"$\ge$", "≈": r"$\approx$",
-    "…": r"\ldots{}", "é": r"\'e", "è": r"\`e", "ö": r"\"o", "ü": r"\"u", "ä": r"\"a",
-    "Ł": r"\L{}", "ł": r"\l{}", "ń": r"\'n", "ó": r"\'o", "°": r"$^\circ$", "±": r"$\pm$",
+    "\u2014": "---", "\u2013": "--", "\u2019": "'", "\u2018": "`", "\u201c": "``", "\u201d": "''",
+    "\u00d7": r"$\times$", "\u2192": r"$\to$", "\u2264": r"$\le$", "\u2265": r"$\ge$", "\u2248": r"$\approx$",
+    "\u2026": r"\ldots{}", "\u00e9": r"\'e", "\u00e8": r"\`e", "\u00f6": r"\"o", "\u00fc": r"\"u", "\u00e4": r"\"a",
+    "\u0141": r"\L{}", "\u0142": r"\l{}", "\u0144": r"\'n", "\u00f3": r"\'o", "\u00b0": r"$^\circ$", "\u00b1": r"$\pm$",
 }
 
 TEXT_ESCAPES = {
@@ -278,6 +287,36 @@ def convert(md: str, name: str) -> str:
         where = f"{name}:{i + 1}"
         stripped = line.strip()
 
+        if re.fullmatch(r"<!--.*-->", stripped):                        # a comment line (marker): left out
+            flush_para(where); close_lists()
+            i += 1
+            continue
+
+        if re.fullmatch(r"~~~~+", stripped):                            # fenced listing (programs, outputs)
+            flush_para(where); close_lists()
+            j = i + 1
+            code = []
+            while j < len(lines) and lines[j].strip() != stripped:
+                code.append(lines[j])
+                j += 1
+            if j == len(lines):
+                raise ConversionError(f"unclosed listing at {where}")
+            # The listing environment GQListing (defined in the preamble) numbers the lines;
+            # a line that is too long is broken and continued after an arrow.  The words that
+            # close the environment are put together from two pieces here, so that this program
+            # can itself be printed in a listing; a listing must not contain them.
+            closing = "\\end{" + "GQListing}"
+            for c in code:
+                if any(ord(ch) >= 128 for ch in c) or "\t" in c:
+                    raise ConversionError(f"non-ASCII character or tab in listing at {where}: {c!r}")
+                if closing in c:
+                    raise ConversionError(f"a listing must not contain the words that close it, at {where}")
+            body.append("\\begin{" + "GQListing}")
+            body.extend(code)
+            body.append(closing)
+            i = j + 1
+            continue
+
         if stripped.startswith("```"):                                  # fenced code
             flush_para(where); close_lists()
             j = i + 1
@@ -290,9 +329,11 @@ def convert(md: str, name: str) -> str:
             for c in code:
                 if any(ord(ch) >= 128 for ch in c):
                     raise ConversionError(f"non-ASCII character in code block at {where}: {c!r}")
-            body.append(r"\begin{Verbatim}[fontsize=\small,frame=single]")
+                if "\\end{" + "Verbatim}" in c:
+                    raise ConversionError(f"a code block must not contain the words that close it, at {where}")
+            body.append("\\begin{" + "Verbatim}" + r"[fontsize=\small,frame=single,breaklines=true,breakanywhere=true]")
             body.extend(code)
-            body.append(r"\end{Verbatim}")
+            body.append("\\end{" + "Verbatim}")
             i = j + 1
             continue
 

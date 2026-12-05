@@ -13,6 +13,10 @@
 # /Applications/Wolfram.app.  Rust programs are compiled first (the compile
 # time is not part of the recorded run time).
 #
+# The script also writes reports/runs/TOOLS.tsv: the tools that were used
+# (operating system, Wolfram programs, Rust, Python, LaTeX) with their versions
+# and the files they are run from, as found at the time of the run.
+#
 # USE (from any folder):   code/scripts/run_all.sh
 # The order matters in one place: superfluid_wolfram reads the table written
 # by superfluid_rust.
@@ -23,6 +27,22 @@ mkdir -p reports/runs
 tsv=reports/runs/RUNS.tsv
 printf 'name\tlanguage\tcommand\tstarted_utc\tseconds\texit_code\tsha256_stdout\n' > "$tsv"
 fail=0
+# ---- the tools and their versions --------------------------------------------
+tools=reports/runs/TOOLS.tsv
+WSBIN="/Applications/WolframScript.app/Contents/MacOS/wolframscript"
+WKBIN="/Applications/Wolfram.app/Contents/MacOS/WolframKernel"
+tool() { printf '%s\t%s\t%s\n' "$1" "$2" "$3" >> "$tools"; }
+printf 'tool\tversion\tpath\n' > "$tools"
+tool "operating system"  "$(sw_vers -productName) $(sw_vers -productVersion), $(uname -sr), $(uname -m)" "-"
+tool "WolframScript"     "$("$WSBIN" -version 2>&1 | head -1)" "$WSBIN"
+tool "Wolfram kernel"    "$(timeout -k 10 360 "$WSBIN" -local "$WKBIN" -code '$Version' 2>&1 | head -1)" "$WKBIN"
+tool "Rust compiler"     "$(rustc --version)" "$(command -v rustc)"
+tool "Cargo"             "$(cargo --version)" "$(command -v cargo)"
+tool "Python"            "$(python3 --version 2>&1)" "$(command -v python3)"
+tool "pdfTeX"            "$(pdflatex --version | head -1)" "$(command -v pdflatex)"
+tool "latexmk"           "$(latexmk -v 2>&1 | grep -m1 -i version)" "$(command -v latexmk)"
+tool "timeout"           "$(timeout --version | head -1)" "$(command -v timeout)"
+# ---- the programs -------------------------------------------------------------
 run() {
   local name="$1" lang="$2" cmd="$3"
   local out="reports/runs/$name.out.txt" t0 t1 rc started

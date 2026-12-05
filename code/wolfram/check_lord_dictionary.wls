@@ -35,7 +35,7 @@ If[$InstallationDirectory =!= "/Applications/Wolfram.app/Contents",
    Exact unit bi-quaternions are built as products of elements
    ((1-z^2)/(1+z^2)) e0 + (2z/(1+z^2)) ej with complex rational z.
    OUTPUT: standard output and reports/lord/dictionary_wolfram.tsv
-   RUN:    wolframscript -file code/wolfram/check_lord_dictionary.wls
+   RUN:    code/scripts/wolfram_run.sh code/wolfram/check_lord_dictionary.wls   (from the top folder of the repository)
    =========================================================================== *)
 
 SeedRandom[20261205];

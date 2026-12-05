@@ -30,7 +30,7 @@ If[$InstallationDirectory =!= "/Applications/Wolfram.app/Contents",
          is the curvature of the spin connection: the coefficient 1/4 (the value that the gq study of
          Lord's paper found for his equation (4.48), where 1/2 is printed).
      G6  Rs contracted to the scalar curvature gives |R| = 6 (a''/a + H_FL^2), the FLRW value.
-   RUN: timeout -k 10 360 wolframscript -file code/wolfram/check_gravity_flrw.wls
+   RUN: code/scripts/wolfram_run.sh code/wolfram/check_gravity_flrw.wls   (from the top folder of the repository)
    OUTPUT: reports/gravity/flrw_wolfram.tsv (id, what, verdict)
    =========================================================================== *)
 results = {};

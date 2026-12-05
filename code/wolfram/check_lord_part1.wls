@@ -49,7 +49,7 @@ If[$InstallationDirectory =!= "/Applications/Wolfram.app/Contents",
    columns: id, Lord equation, what is checked, verdict, detail
 
    RUN (from the top folder of the repository):
-       wolframscript -file code/wolfram/check_lord_part1.wls
+       code/scripts/wolfram_run.sh code/wolfram/check_lord_part1.wls   (from the top folder of the repository)
    =========================================================================== *)
 
 SeedRandom[20261204];

@@ -6,6 +6,9 @@
 #     code/scripts/build_doc.sh docs/NAME.md [docs/OTHER.md ...]
 #
 # WHAT IT DOES, for each NAME.md:
+#   0. python3 code/python/fill_blocks.py NAME.md        (the program listings,
+#      outputs and execution records printed inside NAME.md are made identical
+#      to the files of the repository);
 #   1. python3 code/python/md2tex.py NAME.md NAME.tex   (Markdown -> LaTeX)
 #   2. latexmk -pdf in build/latex/NAME/ (auxiliary files stay out of docs/),
 #      with a time limit of 360 seconds (HARD RULE 0 of the project);
@@ -26,7 +29,9 @@ cd "$root"
 status=0
 for src in "$@"; do
   case "$src" in
-    *.md)  base="${src%.md}";  python3 code/python/md2tex.py "$src" "$base.tex" ;;
+    *.md)  base="${src%.md}"
+           python3 code/python/fill_blocks.py "$src" || { status=1; continue; }
+           python3 code/python/md2tex.py "$src" "$base.tex" || { status=1; continue; } ;;
     *.tex) base="${src%.tex}" ;;
     *) echo "build_doc: not a .md or .tex file: $src" >&2; status=1; continue ;;
   esac

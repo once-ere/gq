@@ -22,6 +22,18 @@ If[$InstallationDirectory =!= "/Applications/Wolfram.app/Contents",
          symmetric (its pair vanishes identically).
      P2  the iota = 3 pair has T3 charge 0 and fermion number 2; the pairs
          iota = 1, 2 are moved by T3 (the three pairs form an isovector).
+     P3  the exchange of one gauge boson of SU(2)_I between two members of the
+         doublet has, in the two-particle isospin space C^2 (x) C^2, the
+         operator  sum_a (tau_a/2)(x)(tau_a/2)  (its sign is the sign of the
+         potential energy: + repels, - attracts).  Its value is +1/4 on the
+         three symmetric (isovector) states and -3/4 on the antisymmetric
+         (isosinglet) state.  The zeugon alone, (tau_3/2)(x)(tau_3/2), has the
+         value -1/4 on both states made of one member (+) and one member (-),
+         and +1/4 on (+)(+) and (-)(-); the two bosons Y^1, Y^2 that become
+         massive contribute +1/2 on the symmetric (+)(-) state.  So a spin-zero
+         pair (necessarily an isovector, check P1) is repelled when SU(2)_I is
+         unbroken and attracted by the zeugon, at distances beyond the range of
+         Y^1 and Y^2, when SU(2)_I is broken to U(1)_cust.
      B1  det(gamma.k - Mop) = (k^2 - m^2 - upsilon^2)^4: both isospin members
          have the mass sqrt(m^2 + upsilon^2).
      B2  [T^3, gammaCh(x)tau3] = 0, [T^1, .] != 0, [T^2, .] != 0:
@@ -31,7 +43,7 @@ If[$InstallationDirectory =!= "/Applications/Wolfram.app/Contents",
          mixture cos(theta) T^1 +- sin(theta) gammaCh(x)tau2/2 of a vector and
          an axial generator (used for the mass of Y^1, Y^2).
      B4  the iota = 3 pair is invariant under this axial rotation.
-   RUN: timeout -k 10 360 wolframscript -file code/wolfram/check_dark_sector.wls
+   RUN: code/scripts/wolfram_run.sh code/wolfram/check_dark_sector.wls   (from the top folder of the repository)
    OUTPUT: reports/dark/algebra_wolfram.tsv  (columns: id, what, verdict)
    =========================================================================== *)
 
@@ -66,6 +78,14 @@ Module[{pairs = Table[kp[Sing, E2 . s[[i]]], {i, 3}], singlet = kp[Sing, E2], q3
   record["P2", "the iota=3 pair has T3 charge 0 and fermion number 2; the iota=1 pair is moved by T3 (isovector)",
    If[zeroQ[q3] && zeroQ[Transpose[id8] . pairs[[3]] + pairs[[3]] . id8 - qN] &&
       ! zeroQ[Transpose[T[3]] . pairs[[1]] + pairs[[1]] . T[3]], "verified", "FAILS"]]];
+
+Module[{tt = Sum[kp[s[[a]]/2, s[[a]]/2], {a, 3}], t33 = kp[s[[3]]/2, s[[3]]/2],
+   sym0 = {0, 1, 1, 0}, anti0 = {0, 1, -1, 0}, pp = {1, 0, 0, 0}, mm = {0, 0, 0, 1}},
+  (* basis of C^2 (x) C^2: (+)(+), (+)(-), (-)(+), (-)(-);  sym0 and anti0 are the two states with T3 = 0 *)
+  record["P3", "one-boson exchange in isospin space: all three bosons +1/4 (isovector), -3/4 (isosinglet); zeugon alone -1/4 on (+)(-), +1/4 on (+)(+) and (-)(-); Y1 and Y2 give +1/2 on the symmetric (+)(-) state",
+   If[tt . sym0 == sym0/4 && tt . pp == pp/4 && tt . mm == mm/4 && tt . anti0 == -3 anti0/4 &&
+      t33 . sym0 == -sym0/4 && t33 . anti0 == -anti0/4 && t33 . pp == pp/4 && t33 . mm == mm/4 &&
+      (tt - t33) . sym0 == sym0/2, "verified", "FAILS"]]];
 
 Module[{m, u, k0, k1, k2, k3, Mop, Dk, det, A, th, R, newM, t1, P, Msq},
   A = kp[gCh, s[[3]]];

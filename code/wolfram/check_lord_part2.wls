@@ -25,7 +25,7 @@ If[$InstallationDirectory =!= "/Applications/Wolfram.app/Contents",
            h[[a,mu]] = h_a^mu (Lord's reference vectors, gq's frame e_I^mu).
 
    OUTPUT: standard output and reports/lord/checks_part2_wolfram.tsv
-   RUN:    wolframscript -file code/wolfram/check_lord_part2.wls
+   RUN:    code/scripts/wolfram_run.sh code/wolfram/check_lord_part2.wls   (from the top folder of the repository)
    =========================================================================== *)
 
 SeedRandom[19710423];

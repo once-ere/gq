@@ -19,7 +19,7 @@ If[$InstallationDirectory =!= "/Applications/Wolfram.app/Contents",
             figures/fig_first_breaking.pdf and .png: V(upsilon) - V(0) for G_P
             below and above G_crit (solid and dashed lines, readable in black
             and white; the colours are from a colour-blind-safe palette).
-   RUN:  timeout -k 10 360 wolframscript -file code/wolfram/dark_breaking.wls
+   RUN:  code/scripts/wolfram_run.sh code/wolfram/dark_breaking.wls   (from the top folder of the repository)
    =========================================================================== *)
 mds = 1/20; gAbove = 30; gBelow = 15;
 loop[u_, m_] = Integrate[k^3 Log[1 + u^2/(k^2 + m^2)], {k, 0, 1}, Assumptions -> u > 0 && m > 0];
