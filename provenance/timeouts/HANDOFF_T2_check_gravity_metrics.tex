@@ -1,0 +1,50 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,amsfonts,mathrsfs,bm}
+\usepackage{longtable,booktabs,array}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{fancyvrb}
+\usepackage{fvextra}
+\DefineVerbatimEnvironment{GQListing}{Verbatim}{fontsize=\footnotesize,frame=single,numbers=left,numbersep=4pt,xleftmargin=7mm,breaklines=true,breakanywhere=true}
+\setlength{\parskip}{0.5ex}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{3em}
+\setcounter{tocdepth}{2}
+\renewcommand{\arraystretch}{1.25}
+\title{Handoff T2: the stage "symbolic checks in the two space-times" after the run that exceeded 360 seconds}
+\author{PROJECT gq (for Patrick Lee Nash, Ph.D.)}
+\date{5 December 2026}
+\begin{document}
+\maketitle
+\tableofcontents
+\bigskip
+
+\section*{1. State of the stage}
+\addcontentsline{toc}{section}{1. State of the stage}
+The stage is \textbf{finished}. The run that exceeded the limit of 360 seconds was caused by an error in the first version of the program \texttt{code/\allowbreak{}wolfram/\allowbreak{}check\_\allowbreak{}gravity\_\allowbreak{}metrics.wls}: variables of sums carried the same names as a coordinate. The program was corrected and run again; it ends in about 2 seconds and all eight of its checks are verified. Nothing of the stage remains to be done. This file exists because rule 0 of the project requires a named handoff file for every stage that exceeded the limit; it tells a later worker how to repeat the stage and what to watch for.
+
+\section*{2. How to repeat the stage}
+\addcontentsline{toc}{section}{2. How to repeat the stage}
+From the top folder of the repository:
+
+\begin{Verbatim}[fontsize=\small,frame=single,breaklines=true,breakanywhere=true]
+code/scripts/wolfram_run.sh code/wolfram/check_gravity_metrics.wls
+\end{Verbatim}
+Never start the program in another way: the bare command \texttt{wolframscript}, without the name of a kernel, chooses a kernel by itself, and on the computer of the project it would start a copy of the Wolfram application that is not licensed and is off limits. The script names the two applications of \texttt{/\allowbreak{}Applications} and applies the limit of 360 seconds, with a kill signal 10 seconds later.
+
+The program prints one line for each check and writes the table \texttt{reports/\allowbreak{}gravity/\allowbreak{}metrics\_\allowbreak{}wolfram.tsv} with the columns id, what, verdict. The eight checks are: M1A and M1B (the scalar curvature from the spin connection equals the one from the Christoffel symbols, in the Friedmann-Lemaitre-Robertson-Walker universe and in the static metric); M2A and M2B (the square of the Dirac operator, with the term $-R/4$, where $R$ is the scalar curvature); M3 (the two Friedmann equations); M4 (conservation of the energy-momentum tensor of a homogeneous dark spinor); M5 (the Dirac operator in the static metric); M6 (the equations of hydrostatic equilibrium from Einstein's equations).
+
+\section*{3. What to watch for when the program is changed}
+\addcontentsline{toc}{section}{3. What to watch for when the program is changed}
+\begin{enumerate}
+\item In the Wolfram Language the variable of a \texttt{Sum} or a \texttt{Table} is a global symbol. Never give such a variable the name of a coordinate or of a function of the problem (\texttt{r}, \texttt{t}, \texttt{m}, ...). The program uses \texttt{iI}, \texttt{iJ}, \texttt{iK}, \texttt{iL}, \texttt{mu}, \texttt{nu}, \texttt{la}, \texttt{rh}, \texttt{sg} for this purpose.
+\item Each check is limited to 60 seconds inside the program. If a new check reports "NOT FINISHED", it has not been verified: simplify the check, do not raise the limit beyond what keeps the whole program far below 360 seconds.
+\item A verdict "FAILS" that is preceded by an error message of the kernel is an error of the program until shown otherwise.
+\end{enumerate}
+\end{document}
