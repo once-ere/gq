@@ -87,7 +87,9 @@ CITED VALUES (read from the abstracts on 5 December 2026; each is typed into thi
      solar GM = 1.3271244e20 m^3 s^-2; IAU 2012 Resolution B2: au = 149597870700 m, so pc = 648000 au/pi.
 
 RUN:  python3 code/python/model2_dark.py     (from the folder of the repository; standard library only; about 2 min)
-OUTPUT: printed lines; reports/model2v2/dark_python.tsv (every number and the verdicts).
+OUTPUT: printed lines; reports/model2v2/dark_python.tsv (every number and the verdicts);
+reports/model2v2/dark_ball_curve_python.tsv (the mass-radius curve of the dark balls, g = 4: h_c, k_F/m at the centre,
+M in M_Pl^3/m^2, R in M_Pl/m^2).
 PROVENANCE: written by the assistant of PROJECT gq (an artificial-intelligence model) for Patrick Lee Nash, Ph.D.,
 5 December 2026.
 """
@@ -367,12 +369,14 @@ def tov_max(g):
     """scan h_c, then golden-section search between the neighbours of the best scanned value; returns
     (h_c, M_max, R, largest scanned mass)"""
     grid = [0.01 * (300.0 ** (i / 59)) for i in range(60)]          # 0.01 ... 3, geometric
-    masses = [tov_star_extrap(hc, g)[0] for hc in grid]
+    stars = [tov_star_extrap(hc, g) for hc in grid]
+    masses = [st[0] for st in stars]
     ib = max(range(60), key=lambda i: masses[i])
     lo, hi = grid[max(ib - 1, 0)], grid[min(ib + 1, 59)]
     best = golden_min(lambda hc: -tov_star_extrap(hc, g)[0], lo, hi, iters=40)
     hc = best[0]
     mass, radius = tov_star_extrap(hc, g)
+    tov_max.curve = [(hcg, math.sqrt(math.expm1(2 * hcg)), st[0], st[1]) for hcg, st in zip(grid, stars)]
     return hc, mass, radius, max(masses)
 
 
@@ -509,6 +513,10 @@ def main():
 
     # ---------------- Q4
     hc4, m4, r4, scan4 = tov_max(4)
+    with open(os.path.join(rep, "dark_ball_curve_python.tsv"), "w") as fh:
+        fh.write("h_c\tk_F/m at the centre\tM (M_Pl^3/m^2)\tR (M_Pl/m^2)\n")
+        for row in tov_max.curve:
+            fh.write("\t".join(f"{v:.10e}" for v in row) + "\n")
     hc2, m2, r2, scan2 = tov_max(2)
     x4 = math.sqrt(math.expm1(2 * hc4))
     put("Q4 g = 4: central k_F/m at the largest mass", x4)
