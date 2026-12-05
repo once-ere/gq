@@ -1,6 +1,6 @@
 # MASTER provenance of PROJECT gq: the symbols of the input files, their identification, and the unique symbols of gq
 Author: PROJECT gq (prepared for Patrick Lee Nash, Ph.D.)
-Date: 5 December 2026, version 2 (version 1 of 4 December 2026, with the symbols of the Lord study and of the dark-sector document added to Sections 2.5 and 2.6)
+Date: 5 December 2026, version 3 (version 1 of 4 December 2026, with the symbols of the Lord study, of the dark-sector document and of the superfluid document added to Sections 2.5 and 2.6)
 
 ## 0. What this file is, and how to read it
 
@@ -187,6 +187,10 @@ must be complete in itself.
 | $\Upsilon^\iota$, $\upsilon_\star$ | the order parameter of the first breaking (a composite isovector of mass dimension 1) and its vacuum value |
 | $m_\star$ | the mass of the dark spinor after the first breaking |
 | $G_{\rm crit}$ | the critical value of $G_{\rm P}$ above which the first breaking occurs (added in version 2) |
+| $G_{\rm pair}$, $\hat P$, $\chi$ | coupling of the reduced pairing interaction; its pair operator; the anomalous density $\langle\hat P\rangle$ per volume (version 3) |
+| $\epsilon_k$, $\xi^\mp_k$, $E^\mp_k$ | $\sqrt{k^2+m_\star^2}$; $\epsilon_k\mp\mu_{\rm N}$; quasi-particle energies $\sqrt{(\xi^\mp_k)^2+\vert\Delta\vert^2}$ (version 3) |
+| $\Delta_0$, $\varphi_\Delta$, $c_{\rm s}$ | ground-state value of the gap; phase of the pair field; speed of the phase mode (version 3) |
+| $\Delta_{\rm KS}$, $\mu_{\rm KS}$ | Kohn-Sham pairing potential and chemical potential (version 3) |
 | $f$ | the decay constant of the first breaking, which fixes $m_{\mathcal Y}=g_{\rm I}(\upsilon_\star/m_\star)f$ (version 2) |
 | $\hat{\mathcal K}$ | the spin-zero pair operator $\hat\Psi^{\mathsf T}_{\rm ds}(\mathsf{Sing}\otimes\mathsf E_{\rm LL}\tau_3)\hat\Psi_{\rm ds}$ |
 | $\Delta$ | the pair field (complex order parameter of the superfluid); $\vert\Delta\vert$ is the gap |
