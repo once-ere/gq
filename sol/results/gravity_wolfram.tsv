@@ -1,0 +1,11 @@
+kernel	/Applications/Wolfram.app/Contents
+id	verdict	detail
+SR-G1	verified	M31 determinant interval and Lorentz action; Lord 4.1-4.5 chiral congruence and similarity agree on a determinant-one frame
+SR-G2	verified	The independent Hermitian frame with doubled time basis fails the fixed-metric Clifford relation in Lord 4.2
+SR-G3	verified	For Lord 4.30-4.31 the derivative with d-Gamma transforms covariantly with +(dS)S^-1; the printed sign leaves a residual
+SR-G4	verified	Lord 4.19-4.20 Clifford projection gives 2 g a_ab^e plus one quarter of the derivative trace; the printed coefficients fail
+SR-G5	verified	Lord 4.32 inhomogeneity uses -Tr(gamma'_bc (dS)S^-1)/(4g); the printed coefficient and derivative order fail
+SR-G6	verified	Affine action composes with translated second factor; conjugating translations rotates them and stays in the translation subgroup
+SR-G7	verified	The torsion-free flat FLRW Einstein tensor is diagonal with G00=3H^2 and spatial entries -(2 a a'' + (a')^2)
+SR-G8	verified	Schwarzschild exterior has zero Ricci and Einstein tensors for the supplied metric
+SR-G9	verified	Constant-curvature Clifford contraction in slash-D squared equals minus one quarter of the Ricci scalar

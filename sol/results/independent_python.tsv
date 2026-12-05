@@ -1,0 +1,7 @@
+id	verdict	detail
+SR-I1	verified	Doubled time basis is independent but its Dirac anticommutator differs from the fixed metric
+SR-I2	verified	For a determinant-one shear and zero initial connection the corrected law cancels dS; the printed law doubles it
+SR-I3	verified	Independent Clifford projection matches corrected coefficients of Lord 4.20 and rejects the printed pair
+SR-I4	verified	Independent bivector reconstruction verifies the corrected inhomogeneity of Lord 4.32
+SR-I5	verified	The rest contact equals the symmetric-spin projector; it gives zero on the antisymmetric spin vector
+SR-I6	verified	Three exact rational radial evaluations verify the zero Ricci combinations in Schwarzschild exterior
