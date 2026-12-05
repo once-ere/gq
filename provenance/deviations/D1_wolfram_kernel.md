@@ -89,6 +89,11 @@ written by the Wolfram programs (`reports/lord/checks_part1_wolfram.tsv`, `check
 number of the project changed. The two figures were drawn again by the licensed kernel, and every execution record now
 in the repository was made with the two applications of `/Applications`.
 
+The 17 commands of Section 3 also include the extraction, on 4 December, of the text of the author's 14 notebooks for
+the audit of symbols. On 5 December this extraction was repeated on the licensed kernel: all 14 extracted files are
+identical, byte for byte, to those of 4 December. With this, nothing that the project uses rests on a computation that
+was made only with the forbidden copy.
+
 **What remains of the earlier runs.** The history of the repository (its earlier commits) still contains the copies of
 the two figure files, and of the tables, that were written before the correction. The current files replace them. They
 can be removed from the history only by rewriting it, which the assistant will do only if the owner asks for it.
