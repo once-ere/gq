@@ -6,4 +6,5 @@
 "A4"	"Sum over +- of ln(k^2 + upsilon^2 + m^2 +- 2 m upsilon c) = 2 ln(k^2 + upsilon^2) + 2 m^2/(k^2 + upsilon^2) - 4 m^2 upsilon^2 c^2/(k^2 + upsilon^2)^2 + O(m^4)"	"verified"
 "A5"	"I2 = Int d^4k/(2 pi)^4 (k^2 + M^2)^-2 with cutoff kmax = (1/(16 pi^2)) (ln(1 + kmax^2/M^2) - kmax^2/(kmax^2 + M^2))"	"verified"
 "A6"	"axial minus vector trace = -8 M^2 eta^{mu nu} for one Dirac fermion; -16 M^2 eta^{mu nu} for the dark spinor with generator gammaCh (x) 1_2; -4 M^2 eta^{mu nu} with gammaCh (x) tau_3/2"	"verified"
-"A7"	"with F^2 = 16 M^2 I2 and f_A = F/2: V0 = 8 I2 m^2 M^2 = 2 f_A^2 m^2, and the mass of the axial mode is Sqrt[V0/(2 f_A^2)] = m"	"verified"
+"A7"	"normalization: kinetic term (F^2/2)(d beta)^2, F^2 = 16 M^2 I2, order parameters turn by alpha = 2 beta; theta = 2 alpha has decay constant f_A = F/4 = M Sqrt[I2]; V0 = 8 I2 m^2 M^2 = 8 f_A^2 m^2; mass of the axial mode = Sqrt[V''(beta)/F^2] = Sqrt[V0/(2 f_A^2)] = 2 m"	"verified"
+"A8"	"propagator (kslash + C)/(k^2 - M^2); one-loop traces 4[(k^2 - M^2) + ((k+p)^2 - M^2)] - 4(p^2 - mu^2) with mu^2 = 4 m^2 (axial mode), 4 upsilon^2 (amplitude mode), 0 (two Goldstone modes), 4 M^2 (two heavy scalar modes); axial and amplitude mode do not mix"	"verified"

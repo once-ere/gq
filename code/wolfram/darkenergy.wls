@@ -14,7 +14,11 @@ If[$InstallationDirectory =!= "/Applications/Wolfram.app/Contents",
      V(u, al) = u^2/(2 gP) - (1/(4 Pi^2)) Sum_{+-} Int_0^1 k^3 Log[(k^2 + Mpm^2)/(k^2 + m^2)] dk,
      Mpm^2 = m^2 + u^2 +- 2 m u |Cos[al]|.
    Computed here with NIntegrate and FindMinimum: the minimum ustar for m = 0, the barrier
-   V(al = 0) - V(al = Pi/2) for m = 0.005, the decay constant fA = 2 ustar Sqrt[I2].
+   V(al = 0) - V(al = Pi/2) for m = 0.005, the decay constant fA = ustar Sqrt[I2] of the angle th = 2 al
+   (the kinetic term of the mode is (fA^2/2)(d th)^2; then the potential is (V0/2)(1 + Cos[th]) with
+   V0 = 8 fA^2 m^2 and the mass of the mode is 2 m: exact algebra in check_axial.wls, checks A6 to A8).
+   (CORRECTION, 5 December 2026: the first version of this program used fA = 2 ustar Sqrt[I2], twice the
+   true value, and so its figures showed half the true cutoff.)
    PART II.  The axial mode in the expanding universe; l = Log[a]; th the angle from the top of its potential;
    F = fA/(reduced Planck mass); y = F th'; h = H/H0; v = (v0/2)(1 + Cos[th]); Omat the present matter fraction:
      h^2 = (Omat Exp[-3 l] + v)/(1 - y^2/6),   th' = y/F,
@@ -43,8 +47,9 @@ valpha[al_, m_] := Module[{uu, r}, r = FindMinimum[veff[uu, al, m], {uu, 0.4, 0.
 i2[m_] := (Log[1 + 1/m^2] - 1/(1 + m^2))/(16 Pi^2);
 {vmin0, ustar} = valpha[Pi/2., 0.];
 compare["I. m_ds = 0: upsilon_star", ustar, rust["I.1 m_ds = 0: minimum upsilon_star of V (parallel order parameters)"], 10.^-6];
-fA = 2 ustar Sqrt[i2[ustar]];
-compare["I. decay constant f_A", fA, rust["I.4 decay constant f_A = 2 upsilon_star sqrt(I2)"], 10.^-6];
+fA = ustar Sqrt[i2[ustar]];
+compare["I. decay constant f_A", fA, rust["I.4 decay constant f_A = upsilon_star sqrt(I2) of the angle theta = 2 alpha"], 10.^-6];
+kmaxPerF = 1/(Sqrt[8 Pi] fA);        (* the cutoff in Planck masses for F = 1: kmax = F Mbar/(fA/kmax), M_Pl = Sqrt[8 Pi] Mbar *)
 compare["I. m_ds = 0.005: barrier V(alpha=0) - V(alpha=pi/2)", valpha[0., 0.005][[1]] - valpha[Pi/2., 0.005][[1]], rust["I.3 m_ds = 0.005: barrier V(alpha=0) - V(alpha=pi/2), exact"], 10.^-5];
 
 (* ---- Part II: the IDA solver ---- *)
@@ -55,14 +60,19 @@ solve[ff_, v0_, delta_] := Module[{l0 = -Log[1 + zStart], th, y, l, sol},
    sol = NDSolve[{th'[l] == y[l]/ff,
       y'[l] == -(3 - (1/2) (3 omat Exp[-3 l]/h2of[ff, v0, l, th[l], y[l]] + y[l]^2)) y[l] + (3 v0/(2 ff)) Sin[th[l]]/h2of[ff, v0, l, th[l], y[l]],
       th[l0] == delta, y[l0] == v0/(3 ff) Sin[delta]/(omat Exp[-3 l0])}, {th, y}, {l, l0, 0},
-     Method -> "IDA", AccuracyGoal -> 13, PrecisionGoal -> 11, MaxSteps -> 10^6];
+     Method -> "IDA", AccuracyGoal -> 22, PrecisionGoal -> 11, MaxSteps -> 10^6];
+   (* AccuracyGoal 22: the error test must be a RELATIVE one, because for a small F the angle starts at 1e-7
+      and grows by a factor of several millions; with an absolute tolerance of 1e-13 the first part of the
+      path would be computed to six digits only *)
    {th /. First[sol], y /. First[sol]}];
+fs = Union[table[[All, 1]]];        (* the values of F of the Rust table *)
+fsLabel = Map[If[# == Round[#], ToString[Round[#]] <> ".0", ToString[#]] &, fs];
 curvesOwn = {};
 Do[Module[{c = SelectFirst[table, Abs[#[[1]] - ff] < 10^-9 && Abs[#[[2]] + 0.82] < 10^-9 &], th, y},
    {th, y} = solve[ff, c[[4]], c[[3]]];
    compare["II. F = " <> ToString[ff] <> ": w_0", wOf[ff, c[[4]], 0., th[0.], y[0.]], c[[5]], 2.*10^-6];
    compare["II. F = " <> ToString[ff] <> ": h^2 today", h2of[ff, c[[4]], 0., th[0.], y[0.]], 1., 2.*10^-6];
-   AppendTo[curvesOwn, Table[{zz, wOf[ff, c[[4]], -Log[1 + zz], th[-Log[1 + zz]], y[-Log[1 + zz]]]}, {zz, {0., 0.5, 1., 2.}}]]], {ff, {0.1, 0.2, 0.34, 0.5, 1.}}];
+   AppendTo[curvesOwn, Table[{zz, wOf[ff, c[[4]], -Log[1 + zz], th[-Log[1 + zz]], y[-Log[1 + zz]]]}, {zz, {0., 0.5, 1., 2.}}]]], {ff, fs}];
 ok = worst <= 1.;
 Print["AGREES WITH THE RUST PROGRAM: ", ok];
 Export["reports/darkenergy/results_wolfram.tsv", Join[{{"quantity", "value"}}, Map[{#[[1]], ToString[#[[2]], InputForm]} &, rows],
@@ -80,21 +90,20 @@ fig1 = Show[
    Plot[Cos[x]^2, {x, 0, Pi}, PlotStyle -> Directive[blue, AbsoluteThickness[2]], Frame -> True, PlotRange -> {{0, Pi}, {-0.05, 1.08}},
     FrameTicks -> {{Automatic, None}, {{{0, "0"}, {Pi/4, "\[Pi]/4"}, {Pi/2, "\[Pi]/2"}, {3 Pi/4, "3\[Pi]/4"}, {Pi, "\[Pi]"}}, None}},
     FrameLabel -> {lab[Row[{"angle ", "\[Alpha]", " between the scalar and the pseudoscalar order parameter"}]],
-      lab[Row[{"potential of the angle / (2 ", Subscript[it["f"], "A"]^2, " ", Subscript[it["m"], "ds"]^2, ")"}]]},
+      lab[Row[{"potential of the angle / (8 ", Subscript[it["f"], "A"]^2, " ", Subscript[it["m"], "ds"]^2, ")"}]]},
     PlotLegends -> Placed[LineLegend[{lab[Row[{"leading formula  ", Cos["\[Alpha]"]^2}]]}], {0.5, 0.88}], LabelStyle -> Directive[Black, 12], ImageSize -> 520],
    ListPlot[Transpose[{ac[[All, 1]], ac[[All, 2]]/top}], PlotStyle -> Directive[Black, PointSize[0.014]]],
    Graphics[{Black, Text[lab[Row[{"dots: exact one-loop potential, ", Subscript[it["m"], "ds"], " = 0.05 ", Subscript[Style["k", FontFamily -> "Helvetica"], "max"]}]], {Pi/2, 0.76}]}]];
 Export["figures/fig_axial_potential.pdf", fig1]; Export["figures/fig_axial_potential.png", fig1, ImageResolution -> 200];
 (* figure 2: the equation of state of the axial mode against redshift *)
 wz = numeric[Import["reports/darkenergy/wz_curves_rust.tsv", "TSV"]];                 (* F, z, w, theta *)
-fs = {0.1, 0.2, 0.34, 0.5, 1.}; fsLabel = {"0.1", "0.2", "0.34", "0.5", "1.0"};
 styles = {Directive[blue, AbsoluteThickness[2]], Directive[verm, AbsoluteThickness[2], Dashed], Directive[green, AbsoluteThickness[2], DotDashed],
    Directive[purple, AbsoluteThickness[2], Dotted], Directive[Black, AbsoluteThickness[1.3]]};
 fig2 = Show[
    ListLinePlot[Table[SortBy[Select[wz, Abs[#[[1]] - ff] < 10^-9 &][[All, {2, 3}]], First], {ff, fs}], PlotStyle -> styles, Frame -> True,
     PlotRange -> {{0, 3}, {-1.01, -0.8}},
     FrameLabel -> {lab[Row[{"redshift ", it["z"]}]], lab[Row[{"equation of state of the axial mode  ", Subscript[it["w"], "de"]}]]},
-    PlotLegends -> Placed[LineLegend[Table[lab[Row[{Subscript[it["f"], "A"], " = ", fsLabel[[ii]], " ", OverBar[it["M"]], "  (", Subscript[Style["k", FontFamily -> "Helvetica"], "max"], " = ", ToString[NumberForm[fs[[ii]] 2.8983, {3, 2}]], " ", Subscript[it["M"], "Pl"], ")"}]], {ii, 5}]], {0.68, 0.7}],
+    PlotLegends -> Placed[LineLegend[Table[lab[Row[{Subscript[it["f"], "A"], " = ", fsLabel[[ii]], " ", OverBar[it["M"]], "  (", Subscript[Style["k", FontFamily -> "Helvetica"], "max"], " = ", ToString[NumberForm[fs[[ii]] kmaxPerF, {3, 2}]], " ", Subscript[it["M"], "Pl"], ")"}]], {ii, Length[fs]}]], {0.68, 0.7}],
     LabelStyle -> Directive[Black, 12], ImageSize -> 520],
    ListPlot[Flatten[curvesOwn, 1], PlotStyle -> Directive[Black, PointSize[0.014]]]];
 Export["figures/fig_dark_energy_w.pdf", fig2]; Export["figures/fig_dark_energy_w.png", fig2, ImageResolution -> 200];
@@ -105,7 +114,7 @@ cross[{w0_, wa_, m0_, p0_, ma_, pa_}, style_] := {style, Line[{{w0 - m0, wa}, {w
 fig3 = Show[
    ListLinePlot[tracks, PlotStyle -> styles, PlotMarkers -> {Automatic, 7}, Frame -> True, PlotRange -> {{-1.02, -0.68}, {-0.95, 0.08}},
     FrameLabel -> {lab[Row[{"fitted  ", Subscript[it["w"], "0"]}]], lab[Row[{"fitted  ", Subscript[it["w"], it["a"]]}]]},
-    PlotLegends -> Placed[LineLegend[Table[lab[Row[{Subscript[it["f"], "A"], " = ", fsLabel[[ii]], " ", OverBar[it["M"]]}]], {ii, 5}]], {0.84, 0.77}],
+    PlotLegends -> Placed[LineLegend[Table[lab[Row[{Subscript[it["f"], "A"], " = ", fsLabel[[ii]], " ", OverBar[it["M"]]}]], {ii, Length[fs]}]], {0.84, 0.77}],
     LabelStyle -> Directive[Black, 12], ImageSize -> 520],
    Graphics[{cross[obs[[1]], Directive[GrayLevel[0.45], AbsoluteThickness[1.5]]], cross[obs[[2]], Directive[Black, AbsoluteThickness[1.5]]],
      Black, Text[lab["DES + DESI"], {-0.925, -0.50}], Text[lab["DES + DESI + CMB"], {-0.742, -0.69}],

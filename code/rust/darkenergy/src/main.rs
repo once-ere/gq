@@ -19,13 +19,17 @@
 //!   3. for m_ds > 0: V(alpha), minimized over upsilon at each alpha, and its comparison with the
 //!      leading formula  8 I2 m_ds^2 upsilon_star^2 cos(alpha)^2,
 //!      I2 = (1/(16 pi^2)) (ln(1 + 1/M^2) - 1/(1 + M^2)) at M = upsilon_star;
-//!   4. the decay constant f_A = 2 upsilon_star sqrt(I2), the height V_A0 = 2 f_A^2 m_ds^2 of the
-//!      potential (V_A0/2)(1 + cos theta) of the angle theta = 2 alpha, and the mass of the axial
-//!      mode, m_A = sqrt(curvature)/(2 f_A), compared with m_ds.
+//!   4. the decay constant f_A = upsilon_star sqrt(I2) of the angle theta = 2 alpha (the kinetic term of
+//!      the mode is (f_A^2/2)(d theta)^2; exact algebra: check_axial.wls, checks A6 to A8), the height
+//!      V_A0 = 8 f_A^2 m_ds^2 of the potential (V_A0/2)(1 + cos theta), and the mass of the axial mode,
+//!      m_A = sqrt(d^2V/dtheta^2)/f_A = sqrt(d^2V/dalpha^2)/(2 f_A), compared with its exact value 2 m_ds.
+//!      (CORRECTION, 5 December 2026: the first version of this program used f_A = 2 upsilon_star sqrt(I2),
+//!      twice the true value, and so printed half the true mass.)
 //!
 //! PART II.  THE AXIAL MODE IN THE EXPANDING UNIVERSE (dark energy).
 //! Variables: l = ln(a) (a the scale factor, a = 1 today); theta(l) the angle, measured from the
-//! top of its potential; F = f_A/Mbar (Mbar = 1/sqrt(kappa_E), the reduced Planck mass);
+//! top of its potential; F = f_A/Mbar (Mbar = 1/sqrt(kappa_E), the reduced Planck mass; the Planck
+//! mass is M_Pl = sqrt(8 pi) Mbar, so the cutoff is k_max = F M_Pl/(sqrt(8 pi) f_A/k_max) = 5.797 F M_Pl);
 //! y = F dtheta/dl; h = H/H_0 (the Hubble rate in units of its present value); energy densities in
 //! units of 3 H_0^2 Mbar^2: matter Omega_mat exp(-3 l), potential v = (v0/2)(1 + cos theta).
 //!   h^2 = (Omega_mat exp(-3 l) + v)/(1 - y^2/6)                         (Friedmann equation)
@@ -322,8 +326,9 @@ fn main() {
         show(&format!("I.2 m_ds = 0: V(non-parallel, angle {beta_deg} degrees between Sigma and Upsilon) - V(parallel)"), dv, &mut res);
         ok &= dv > 0.0;
     }
-    let f_a = 2.0 * u_star * i2(u_star).sqrt();
-    show("I.4 decay constant f_A = 2 upsilon_star sqrt(I2)", f_a, &mut res);
+    let f_a = u_star * i2(u_star).sqrt();
+    show("I.4 decay constant f_A = upsilon_star sqrt(I2) of the angle theta = 2 alpha", f_a, &mut res);
+    show("I.4 cutoff in Planck masses per unit of F: k_max/(F M_Pl) = 1/(sqrt(8 pi) f_A)", 1.0 / ((8.0 * PI).sqrt() * f_a), &mut res);
     show("I.4 I2 at M = upsilon_star", i2(u_star), &mut res);
     let mut curve = String::from("alpha\tV_exact(m=0.05)\tV_formula(m=0.05)\tV_exact(m=0.005)\tV_formula(m=0.005)\n");
     for m in [0.05, 0.005, 0.0005] {
@@ -332,7 +337,7 @@ fn main() {
         let barrier = v_top - v_bottom;
         let formula = 8.0 * i2(u_star) * m * m * u_star * u_star;
         show(&format!("I.3 m_ds = {m}: barrier V(alpha=0) - V(alpha=pi/2), exact"), barrier, &mut res);
-        show(&format!("I.3 m_ds = {m}: leading formula 8 I2 m_ds^2 upsilon_star^2 = 2 f_A^2 m_ds^2"), formula, &mut res);
+        show(&format!("I.3 m_ds = {m}: leading formula 8 I2 m_ds^2 upsilon_star^2 = 8 f_A^2 m_ds^2"), formula, &mut res);
         show(&format!("I.3 m_ds = {m}: exact/formula - 1"), barrier / formula - 1.0, &mut res);
         show(&format!("I.3 m_ds = {m}: upsilon at the bottom (alpha = pi/2)"), u_bottom, &mut res);
         show(&format!("I.3 m_ds = {m}: V at the bottom, measured from zero order parameters (the energy of the first breaking)"), v_bottom, &mut res);
@@ -345,13 +350,18 @@ fn main() {
             dev = dev.max(((v - v_bottom) / barrier - al.cos().powi(2)).abs());
         }
         show(&format!("I.3 m_ds = {m}: largest deviation of the shape from cos^2(alpha)"), dev, &mut res);
-        // the mass of the axial mode from the curvature at the bottom: m_A^2 = (d^2V/dalpha^2)/(4 f_A^2)
-        let e = 0.02;
-        let curv = (v_alpha(0.5 * PI + e, m).0 - 2.0 * v_bottom + v_alpha(0.5 * PI - e, m).0) / (e * e);
+        // the mass of the axial mode from the curvature at the bottom: m_A^2 = (d^2V/dtheta^2)/f_A^2 = (d^2V/dalpha^2)/(4 f_A^2);
+        // second differences with the steps e and e/2, extrapolated (the error is then proportional to e^4)
+        let d2 = |e: f64| (v_alpha(0.5 * PI + e, m).0 - 2.0 * v_bottom + v_alpha(0.5 * PI - e, m).0) / (e * e);
+        let e = 0.04;
+        let curv = (4.0 * d2(0.5 * e) - d2(e)) / 3.0;
         let m_a = (curv / (4.0 * f_a * f_a)).sqrt();
-        show(&format!("I.4 m_ds = {m}: mass of the axial mode m_A / m_ds"), m_a / m, &mut res);
+        show(&format!("I.4 m_ds = {m}: mass of the axial mode from the curvature, m_A / (2 m_ds)"), m_a / (2.0 * m), &mut res);
+        // the exact one-loop result is m_A = 2 m_ds with the kinetic term at the actual bottom, f_A^2 -> upsilon_bottom^2 I2:
+        show(&format!("I.4 m_ds = {m}: the same with the decay constant at the actual bottom, upsilon_bottom sqrt(I2(m_star))"),
+            (curv / (4.0 * u_bottom * u_bottom * i2((u_bottom * u_bottom + m * m).sqrt()))).sqrt() / (2.0 * m), &mut res);
         if m < 0.01 {
-            ok &= (barrier / formula - 1.0).abs() < 0.02 && (m_a / m - 1.0).abs() < 0.02;
+            ok &= (barrier / formula - 1.0).abs() < 0.02 && (m_a / (2.0 * m) - 1.0).abs() < 0.02;
         }
     }
     for i in 0..=36 {
@@ -386,25 +396,40 @@ fn main() {
     }
     let mut table = String::from("F\tw0_target\tdelta\tv0\tw0\tw0_fit\twa_fit\ttheta_today\tm_A/H0\n");
     let mut curves = String::new();
-    for f in [0.1, 0.2, 0.34, 0.5, 1.0] {
+    // F = 0.1725 is the value for which the cutoff equals the Planck mass (k_max = 0.99993 M_Pl)
+    for f in [0.05, 0.1, 0.1725, 0.34, 1.0] {
+        show(&format!("II. F = {f}: cutoff k_max / M_Pl"), f / ((8.0 * PI).sqrt() * f_a), &mut res);
         for w0_target in [-0.95, -0.90, -0.82, -0.70] {
             // find delta such that w_0 = w0_target: w_0 grows with delta; bisection on log(delta)
+            // (w_0, present angle) for the displacement delta, with the height v0 that closes the universe
             let w0_of = |delta: f64| -> Option<(f64, f64)> {
                 let v0 = solve_v0(f, delta, n / 4)?;
                 let md = Model { f, v0 };
-                Some((observables(&md, delta, n / 4).0, v0))
+                let ob = observables(&md, delta, n / 4);
+                Some((ob.0, ob.3))
             };
-            let (mut lo, mut hi) = (1e-12_f64.ln(), 3.0_f64.ln());
+            // Come from very small displacements (1e-30 leaves the field at the top until today, w_0 = -1) and
+            // find the FIRST displacement for which w_0 exceeds the target.  The field is then on its way down
+            // for the first time (the "thawing" branch).  Larger displacements give fields that have passed
+            // the bottom of the potential and oscillate; they also reach the target value of w_0 at some
+            // moment, but they are not the case studied here.  While the present angle is below 0.01 it is
+            // proportional to delta (the potential is a parabola near its top), so one jump brings it to 0.02;
+            // from there steps of 0.05 in ln(delta); then bisection.
+            let (mut lo, mut hi) = (1e-30_f64.ln(), f64::NAN);
+            let mut ld = lo;
             let mut found = false;
-            // make sure that the bracket is valid at its upper end: shrink until a solution exists and w_0 > target
-            let mut top = hi;
-            for _ in 0..60 {
-                match w0_of(top.exp()) {
+            while ld < 3.0_f64.ln() {
+                match w0_of(ld.exp()) {
                     Some((w, _)) if w > w0_target => {
+                        hi = ld;
                         found = true;
                         break;
                     }
-                    _ => top -= 0.25,
+                    Some((_, th)) => {
+                        lo = ld;
+                        ld += if th < 0.01 { (0.02 / th).ln() } else { 0.05 };
+                    }
+                    None => break,
                 }
             }
             if !found {
@@ -412,8 +437,7 @@ fn main() {
                 println!("II. F = {f}, w_0 = {w0_target}: no displacement gives this value");
                 continue;
             }
-            hi = top;
-            for _ in 0..50 {
+            for _ in 0..60 {
                 let mid = 0.5 * (lo + hi);
                 match w0_of(mid.exp()) {
                     Some((w, _)) if w > w0_target => hi = mid,
@@ -424,10 +448,12 @@ fn main() {
             // the coarse search above used n/4 steps; refine both unknowns with the extrapolated integration
             let delta = (0.5 * (lo + hi)).exp();
             let v0 = solve_v0(f, delta, n / 4).unwrap();
-            let (delta, v0) = polish(f, w0_target, delta, v0, n);
+            // for a small F the field moves fast at the end (m_A/H_0 = 20 for F = 0.05): four times as many steps
+            let nf = if f < 0.1 { 4 * n } else { n };
+            let (delta, v0) = polish(f, w0_target, delta, v0, nf);
             let md = Model { f, v0 };
-            let (_, c0, c1, th) = observables(&md, delta, 2 * n);
-            let (w0, h2) = today(f, delta, v0, n);
+            let (_, c0, c1, th) = observables(&md, delta, 2 * nf);
+            let (w0, h2) = today(f, delta, v0, nf);
             ok &= (h2 - 1.0).abs() < 1e-8;
             let ma = (1.5 * v0).sqrt() / f;
             println!(
@@ -440,10 +466,11 @@ fn main() {
             let _ = writeln!(res, "II. F = {f}, w_0 target {w0_target}: w0_fit\t{:.12e}", c0);
             let _ = writeln!(res, "II. F = {f}, w_0 target {w0_target}: wa_fit\t{:.12e}", c1);
             let _ = writeln!(res, "II. F = {f}, w_0 target {w0_target}: m_A/H0\t{:.12e}", ma);
-            ok &= (w0 - w0_target).abs() < 1e-8;
+            // the field must still be on its first way down: between the top (0) and the bottom (pi)
+            ok &= (w0 - w0_target).abs() < 1e-8 && th > 0.0 && th < PI;
             if (w0_target + 0.82).abs() < 1e-9 {
                 // the curve w_de(z) for the figure
-                let tr = evolve(&md, delta, 2 * n);
+                let tr = evolve(&md, delta, 2 * nf);
                 for k in (0..tr.len()).step_by(40) {
                     let (l, th, y) = tr[k];
                     let z = (-l).exp() - 1.0;

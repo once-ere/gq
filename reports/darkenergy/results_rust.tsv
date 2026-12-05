@@ -5,34 +5,60 @@ I.1 m_ds = 0: largest change of V along the flat direction (five angles)	4.33680
 I.2 m_ds = 0: V(non-parallel, angle 30 degrees between Sigma and Upsilon) - V(parallel)	1.108321570082e-4
 I.2 m_ds = 0: V(non-parallel, angle 60 degrees between Sigma and Upsilon) - V(parallel)	3.488894090648e-4
 I.2 m_ds = 0: V(non-parallel, angle 90 degrees between Sigma and Upsilon) - V(parallel)	4.806974178112e-4
-I.4 decay constant f_A = 2 upsilon_star sqrt(I2)	6.882274400825e-2
+I.4 decay constant f_A = upsilon_star sqrt(I2) of the angle theta = 2 alpha	3.441137200412e-2
+I.4 cutoff in Planck masses per unit of F: k_max/(F M_Pl) = 1/(sqrt(8 pi) f_A)	5.796663387232e0
 I.4 I2 at M = upsilon_star	6.453807233759e-3
 I.3 m_ds = 0.05: barrier V(alpha=0) - V(alpha=pi/2), exact	2.342623706430e-5
-I.3 m_ds = 0.05: leading formula 8 I2 m_ds^2 upsilon_star^2 = 2 f_A^2 m_ds^2	2.368285046412e-5
+I.3 m_ds = 0.05: leading formula 8 I2 m_ds^2 upsilon_star^2 = 8 f_A^2 m_ds^2	2.368285046412e-5
 I.3 m_ds = 0.05: exact/formula - 1	-1.083541021446e-2
 I.3 m_ds = 0.05: upsilon at the bottom (alpha = pi/2)	4.254170750185e-1
 I.3 m_ds = 0.05: V at the bottom, measured from zero order parameters (the energy of the first breaking)	-5.834154960157e-4
 I.3 m_ds = 0.05: upsilon at the top (alpha = 0)	4.235800689948e-1
 I.3 m_ds = 0.05: largest deviation of the shape from cos^2(alpha)	7.097050129843e-4
-I.4 m_ds = 0.05: mass of the axial mode m_A / m_ds	9.930982355753e-1
+I.4 m_ds = 0.05: mass of the axial mode from the curvature, m_A / (2 m_ds)	9.931638770547e-1
+I.4 m_ds = 0.05: the same with the decay constant at the actual bottom, upsilon_bottom sqrt(I2(m_star))	9.999999847887e-1
 I.3 m_ds = 0.005: barrier V(alpha=0) - V(alpha=pi/2), exact	2.368032103834e-7
-I.3 m_ds = 0.005: leading formula 8 I2 m_ds^2 upsilon_star^2 = 2 f_A^2 m_ds^2	2.368285046412e-7
+I.3 m_ds = 0.005: leading formula 8 I2 m_ds^2 upsilon_star^2 = 8 f_A^2 m_ds^2	2.368285046412e-7
 I.3 m_ds = 0.005: exact/formula - 1	-1.068041106127e-4
 I.3 m_ds = 0.005: upsilon at the bottom (alpha = pi/2)	4.283160923502e-1
 I.3 m_ds = 0.005: V at the bottom, measured from zero order parameters (the energy of the first breaking)	-6.043440884339e-4
 I.3 m_ds = 0.005: upsilon at the top (alpha = 0)	4.282986048877e-1
 I.3 m_ds = 0.005: largest deviation of the shape from cos^2(alpha)	7.364017426847e-6
-I.4 m_ds = 0.005: mass of the axial mode m_A / m_ds	9.998652082019e-1
+I.4 m_ds = 0.005: mass of the axial mode from the curvature, m_A / (2 m_ds)	9.999318457341e-1
+I.4 m_ds = 0.005: the same with the decay constant at the actual bottom, upsilon_bottom sqrt(I2(m_star))	9.999999842983e-1
 I.3 m_ds = 0.0005: barrier V(alpha=0) - V(alpha=pi/2), exact	2.368282517578e-9
-I.3 m_ds = 0.0005: leading formula 8 I2 m_ds^2 upsilon_star^2 = 2 f_A^2 m_ds^2	2.368285046412e-9
+I.3 m_ds = 0.0005: leading formula 8 I2 m_ds^2 upsilon_star^2 = 8 f_A^2 m_ds^2	2.368285046412e-9
 I.3 m_ds = 0.0005: exact/formula - 1	-1.067791439602e-6
 I.3 m_ds = 0.0005: upsilon at the bottom (alpha = pi/2)	4.283450045309e-1
 I.3 m_ds = 0.0005: V at the bottom, measured from zero order parameters (the energy of the first breaking)	-6.045584254321e-4
 I.3 m_ds = 0.0005: upsilon at the top (alpha = 0)	4.283448080327e-1
 I.3 m_ds = 0.0005: largest deviation of the shape from cos^2(alpha)	7.144363456391e-8
-I.4 m_ds = 0.0005: mass of the axial mode m_A / m_ds	9.999342102415e-1
+I.4 m_ds = 0.0005: mass of the axial mode from the curvature, m_A / (2 m_ds)	1.000001289721e0
+I.4 m_ds = 0.0005: the same with the decay constant at the actual bottom, upsilon_bottom sqrt(I2(m_star))	1.000001965166e0
 II.0 check: delta = 0 (field at rest at the top): v0 found (expected 1 - Omega_mat = 0.685)	6.850000000000e-1
 II.0 check: ratio of successive differences of theta(today) for N, 2N, 4N steps (4 for second order)	3.995041596014e0
+II. F = 0.05: cutoff k_max / M_Pl	2.898331693616e-1
+II. F = 0.05, w_0 target -0.95: delta	6.586977039054e-8
+II. F = 0.05, w_0 target -0.95: v0	6.877840443461e-1
+II. F = 0.05, w_0 target -0.95: w0_fit	-9.917757029960e-1
+II. F = 0.05, w_0 target -0.95: wa_fit	-2.008571111734e-2
+II. F = 0.05, w_0 target -0.95: m_A/H0	2.031429119137e1
+II. F = 0.05, w_0 target -0.9: delta	9.128495284924e-8
+II. F = 0.05, w_0 target -0.9: v0	6.906063349346e-1
+II. F = 0.05, w_0 target -0.9: w0_fit	-9.834757112172e-1
+II. F = 0.05, w_0 target -0.9: wa_fit	-4.035425927882e-2
+II. F = 0.05, w_0 target -0.9: m_A/H0	2.035592790714e1
+II. F = 0.05, w_0 target -0.82: delta	1.185228474928e-7
+II. F = 0.05, w_0 target -0.82: v0	6.952053416524e-1
+II. F = 0.05, w_0 target -0.82: w0_fit	-9.700304189035e-1
+II. F = 0.05, w_0 target -0.82: wa_fit	-7.318316857319e-2
+II. F = 0.05, w_0 target -0.82: m_A/H0	2.042359432107e1
+II. F = 0.05, w_0 target -0.7: delta	1.455479397978e-7
+II. F = 0.05, w_0 target -0.7: v0	7.023096093960e-1
+II. F = 0.05, w_0 target -0.7: w0_fit	-9.494531518181e-1
+II. F = 0.05, w_0 target -0.7: wa_fit	-1.234149140497e-1
+II. F = 0.05, w_0 target -0.7: m_A/H0	2.052768290961e1
+II. F = 0.1: cutoff k_max / M_Pl	5.796663387232e-1
 II. F = 0.1, w_0 target -0.95: delta	5.290747758895e-4
 II. F = 0.1, w_0 target -0.95: v0	6.910994903396e-1
 II. F = 0.1, w_0 target -0.95: w0_fit	-9.839003782533e-1
@@ -53,26 +79,28 @@ II. F = 0.1, w_0 target -0.7: v0	7.229842405505e-1
 II. F = 0.1, w_0 target -0.7: w0_fit	-9.020337680825e-1
 II. F = 0.1, w_0 target -0.7: wa_fit	-2.320931790092e-1
 II. F = 0.1, w_0 target -0.7: m_A/H0	1.041381947619e1
-II. F = 0.2, w_0 target -0.95: delta	3.644431343742e-2
-II. F = 0.2, w_0 target -0.95: v0	6.997915528196e-1
-II. F = 0.2, w_0 target -0.95: w0_fit	-9.711551504645e-1
-II. F = 0.2, w_0 target -0.95: wa_fit	-6.257140246315e-2
-II. F = 0.2, w_0 target -0.95: m_A/H0	5.122712487612e0
-II. F = 0.2, w_0 target -0.9: delta	5.025082187419e-2
-II. F = 0.2, w_0 target -0.9: v0	7.147984784899e-1
-II. F = 0.2, w_0 target -0.9: w0_fit	-9.423548009440e-1
-II. F = 0.2, w_0 target -0.9: wa_fit	-1.251244576989e-1
-II. F = 0.2, w_0 target -0.9: m_A/H0	5.177349026613e0
-II. F = 0.2, w_0 target -0.82: delta	6.475337712123e-2
-II. F = 0.2, w_0 target -0.82: v0	7.392799298969e-1
-II. F = 0.2, w_0 target -0.82: w0_fit	-8.963461704574e-1
-II. F = 0.2, w_0 target -0.82: wa_fit	-2.252078263161e-1
-II. F = 0.2, w_0 target -0.82: m_A/H0	5.265263276526e0
-II. F = 0.2, w_0 target -0.7: delta	7.871955008677e-2
-II. F = 0.2, w_0 target -0.7: v0	7.771664548436e-1
-II. F = 0.2, w_0 target -0.7: w0_fit	-8.274292485246e-1
-II. F = 0.2, w_0 target -0.7: wa_fit	-3.754563320142e-1
-II. F = 0.2, w_0 target -0.7: m_A/H0	5.398494424989e0
+II. F = 0.1725: cutoff k_max / M_Pl	9.999244342975e-1
+II. F = 0.1725, w_0 target -0.95: delta	1.899330457712e-2
+II. F = 0.1725, w_0 target -0.95: v0	6.970841018914e-1
+II. F = 0.1725, w_0 target -0.95: w0_fit	-9.741589490707e-1
+II. F = 0.1725, w_0 target -0.95: wa_fit	-5.758955197125e-2
+II. F = 0.1725, w_0 target -0.95: m_A/H0	5.927876118917e0
+II. F = 0.1725, w_0 target -0.9: delta	2.621644806206e-2
+II. F = 0.1725, w_0 target -0.9: v0	7.093457263307e-1
+II. F = 0.1725, w_0 target -0.9: w0_fit	-9.483169148964e-1
+II. F = 0.1725, w_0 target -0.9: wa_fit	-1.152240251534e-1
+II. F = 0.1725, w_0 target -0.9: m_A/H0	5.979784159365e0
+II. F = 0.1725, w_0 target -0.82: delta	3.383539202202e-2
+II. F = 0.1725, w_0 target -0.82: v0	7.293514560488e-1
+II. F = 0.1725, w_0 target -0.82: w0_fit	-9.069496195817e-1
+II. F = 0.1725, w_0 target -0.82: wa_fit	-2.075681098145e-1
+II. F = 0.1725, w_0 target -0.82: m_A/H0	6.063521994820e0
+II. F = 0.1725, w_0 target -0.7: delta	4.121732672760e-2
+II. F = 0.1725, w_0 target -0.7: v0	7.603165964891e-1
+II. F = 0.1725, w_0 target -0.7: w0_fit	-8.447906884352e-1
+II. F = 0.1725, w_0 target -0.7: wa_fit	-3.465049695110e-1
+II. F = 0.1725, w_0 target -0.7: m_A/H0	6.190899663085e0
+II. F = 0.34: cutoff k_max / M_Pl	1.970865551659e0
 II. F = 0.34, w_0 target -0.95: delta	1.866271025679e-1
 II. F = 0.34, w_0 target -0.95: v0	7.181514781603e-1
 II. F = 0.34, w_0 target -0.95: w0_fit	-9.612726529968e-1
@@ -93,30 +121,11 @@ II. F = 0.34, w_0 target -0.7: v0	8.905562906825e-1
 II. F = 0.34, w_0 target -0.7: w0_fit	-7.710374877136e-1
 II. F = 0.34, w_0 target -0.7: wa_fit	-4.415116730928e-1
 II. F = 0.34, w_0 target -0.7: m_A/H0	3.399361882954e0
-II. F = 0.5, w_0 target -0.95: delta	3.926298580042e-1
-II. F = 0.5, w_0 target -0.95: v0	7.496327480701e-1
-II. F = 0.5, w_0 target -0.95: w0_fit	-9.564016320649e-1
-II. F = 0.5, w_0 target -0.95: wa_fit	-7.622428989917e-2
-II. F = 0.5, w_0 target -0.95: m_A/H0	2.120800907304e0
-II. F = 0.5, w_0 target -0.9: delta	5.321790388272e-1
-II. F = 0.5, w_0 target -0.9: v0	8.148852522188e-1
-II. F = 0.5, w_0 target -0.9: w0_fit	-9.131594431442e-1
-II. F = 0.5, w_0 target -0.9: wa_fit	-1.521608248803e-1
-II. F = 0.5, w_0 target -0.9: m_A/H0	2.211178761049e0
-II. F = 0.5, w_0 target -0.82: delta	6.698853596890e-1
-II. F = 0.5, w_0 target -0.82: v0	9.207117730393e-1
-II. F = 0.5, w_0 target -0.82: w0_fit	-8.446837623722e-1
-II. F = 0.5, w_0 target -0.82: wa_fit	-2.730837620196e-1
-II. F = 0.5, w_0 target -0.82: m_A/H0	2.350376701347e0
-II. F = 0.5, w_0 target -0.7: delta	7.920694287322e-1
-II. F = 0.5, w_0 target -0.7: v0	1.083184076632e0
-II. F = 0.5, w_0 target -0.7: w0_fit	-7.435137526503e-1
-II. F = 0.5, w_0 target -0.7: wa_fit	-4.532256286703e-1
-II. F = 0.5, w_0 target -0.7: m_A/H0	2.549334120862e0
+II. F = 1: cutoff k_max / M_Pl	5.796663387232e0
 II. F = 1, w_0 target -0.95: delta	9.497423653241e-1
 II. F = 1, w_0 target -0.95: v0	9.241277775952e-1
 II. F = 1, w_0 target -0.95: w0_fit	-9.523129268635e-1
-II. F = 1, w_0 target -0.95: wa_fit	-7.590377743622e-2
+II. F = 1, w_0 target -0.95: wa_fit	-7.590377743621e-2
 II. F = 1, w_0 target -0.95: m_A/H0	1.177366411273e0
 II. F = 1, w_0 target -0.9: delta	1.225767231291e0
 II. F = 1, w_0 target -0.9: v0	1.164650038234e0

@@ -44,10 +44,27 @@ If[$InstallationDirectory =!= "/Applications/Wolfram.app/Contents",
          proportional to M^2; in Euclidean form the difference at zero momentum is 8 M^2 I2 eta^{mu nu}.
          For the eight-component dark spinor the same difference with the generator gammaCh (x) 1_2 is twice as large
          (trace -16 M^2 eta^{mu nu}), and with gammaCh (x) tau_3/2 it is half as large (trace -4 M^2 eta^{mu nu}).
-     A7  Consequence (algebra): with F^2 = 16 M^2 I2 the field that is canonically normalized is F alpha; writing
-         theta = 2 alpha (period 2 pi) and f_A = F/2 = 2 M Sqrt[I2], the potential is
-         (V0/2)(1 + cos theta) with V0 = 8 I2 m^2 M^2 = 2 f_A^2 m^2, and the mass of the angle field at the minimum is
-         Sqrt[V0/(2 f_A^2)] = m:  the mass of the axial mode equals the mass parameter m_ds (to this order in m_ds).
+     A7  The normalization of the axial mode (corrected on 5 December 2026: the first version of this check took the
+         angle between the order parameters for the angle of the spinor and so found half the true mass).
+         Let beta be the angle of the axial transformation of the SPINOR, Psi -> exp(i beta gammaCh) Psi.  By A6 its
+         kinetic term is (F^2/2)(d beta)^2 with F^2 = 16 M^2 I2.  By A1 the order parameters turn by TWICE that angle:
+         the angle alpha between the scalar and the pseudoscalar order parameter is alpha = 2 beta, and the potential of
+         A4, 8 I2 m^2 M^2 cos(alpha)^2 = (V0/2)(1 + cos theta), V0 = 8 I2 m^2 M^2, has the period 2 pi in theta = 2 alpha = 4 beta.
+         So the canonically normalized field is F beta = (F/4) theta: the decay constant of theta is f_A = F/4 = M Sqrt[I2],
+         V0 = 8 f_A^2 m^2, and the mass of the mode, the square root of (d^2V/d beta^2)/F^2 at the minimum, is 2 m:
+         THE MASS OF THE AXIAL MODE IS TWICE THE MASS PARAMETER m_ds.
+     A8  The same result without an expansion, and the other collective modes.  In the vacuum the mass matrix is
+         Mop = m 1_8 + i upsilon gammaCh (x) tau_3, the propagator is (kslash + C)/(k^2 - M^2) with
+         C = m 1_8 - i upsilon gammaCh (x) tau_3 and M^2 = m^2 + upsilon^2.  A fluctuation that couples to the spinor
+         through the matrix Gam has the one-loop term  (i/2) Int d^4k/(2 pi)^4 tr[Gam (kslash + C) Gam (kslash + pslash + C)]
+         / ((k^2 - M^2)((k + p)^2 - M^2)), and the trace is
+              tr[...] = 4 [ (k^2 - M^2) + ((k + p)^2 - M^2) ] - 4 (p^2 - mu^2)
+         with  mu^2 = 4 m^2        for Gam = 1_4 (x) tau_3            (the axial mode: the scalar order parameter along the condensate),
+               mu^2 = 4 upsilon^2  for Gam = i gammaCh (x) tau_3      (the amplitude mode: the length of the condensate),
+               mu^2 = 0            for Gam = i gammaCh (x) tau_1, tau_2 (the two Goldstone modes of dark isospin),
+               mu^2 = 4 M^2        for Gam = 1_4 (x) tau_1, tau_2      (two heavy scalar modes);
+         the first bracket gives a constant that the gap equation cancels, so mu is the mass of the mode.  The mixed
+         trace of the axial and the amplitude mode vanishes (they do not mix).
    OUTPUT: reports/darkenergy/axial_wolfram.tsv (id, what, verdict)
    RUN: code/scripts/wolfram_run.sh code/wolfram/check_axial.wls   (from the top folder of the repository)
    =========================================================================== *)
@@ -118,11 +135,30 @@ Module[{M, kv = {k0, k1, k2v, k3}, ks4, ks8, tr4, tr8a, tr8b},
   record["A6", "axial minus vector trace = -8 M^2 eta^{mu nu} for one Dirac fermion; -16 M^2 eta^{mu nu} for the dark spinor with generator gammaCh (x) 1_2; -4 M^2 eta^{mu nu} with gammaCh (x) tau_3/2",
    zeroQ[tr4 + 8 M^2 eta] && zeroQ[tr8a + 16 M^2 eta] && zeroQ[tr8b + 4 M^2 eta]]];
 
-(* ---- A7 ---- *)
-Module[{M, m, i2, F2, fA, V0},
-  F2 = 16 M^2 i2; fA = Sqrt[F2]/2; V0 = 8 i2 m^2 M^2;
-  record["A7", "with F^2 = 16 M^2 I2 and f_A = F/2: V0 = 8 I2 m^2 M^2 = 2 f_A^2 m^2, and the mass of the axial mode is Sqrt[V0/(2 f_A^2)] = m",
-   zeroQ[V0 - 2 fA^2 m^2] && zeroQ[Simplify[Sqrt[V0/(2 fA^2)] - m, {m > 0, M > 0, i2 > 0}]]]];
+(* ---- A7 (corrected) ---- *)
+Module[{M, m, i2, F2, fA, V0, beta, alphaOf, pot, curv},
+  F2 = 16 M^2 i2;                       (* kinetic term (F2/2)(d beta)^2 of the angle beta of the spinor *)
+  alphaOf = 2 beta;                     (* the order parameters turn by twice the angle of the spinor (A1) *)
+  pot = 8 i2 m^2 M^2 Cos[alphaOf]^2;    (* the potential of A4 *)
+  fA = Sqrt[F2]/4; V0 = 8 i2 m^2 M^2;
+  curv = D[pot, {beta, 2}] /. beta -> Pi/4;        (* the minimum: alpha = Pi/2 *)
+  record["A7", "normalization: kinetic term (F^2/2)(d beta)^2, F^2 = 16 M^2 I2, order parameters turn by alpha = 2 beta; theta = 2 alpha has decay constant f_A = F/4 = M Sqrt[I2]; V0 = 8 I2 m^2 M^2 = 8 f_A^2 m^2; mass of the axial mode = Sqrt[V''(beta)/F^2] = Sqrt[V0/(2 f_A^2)] = 2 m",
+   zeroQ[pot - (V0/2) (1 + Cos[4 beta])] && zeroQ[(D[pot, beta] /. beta -> Pi/4)] && zeroQ[V0 - 8 fA^2 m^2] &&
+   zeroQ[Simplify[Sqrt[curv/F2] - 2 m, {m > 0, M > 0, i2 > 0}]] && zeroQ[Simplify[Sqrt[V0/(2 fA^2)] - 2 m, {m > 0, M > 0, i2 > 0}]]]];
+
+(* ---- A8: the one-loop traces of the collective modes, without an expansion in m ---- *)
+Module[{m, u, kv = {k0, k1, k2v, k3}, pv = {p0, p1, p2v, p3}, M2, mop, cc, K2, KP2, P2, trOf, expect, gS3, gP3, gP1, gP2, gS1, gS2},
+  M2 = m^2 + u^2; mop = m id8 + I u kp[gCh, s[[3]]]; cc = m id8 - I u kp[gCh, s[[3]]];
+  K2 = kv . eta . kv; KP2 = (kv + pv) . eta . (kv + pv); P2 = pv . eta . pv;
+  trOf[g1_, g2_] := Expand[Tr[g1 . (kslash[kv] + cc) . g2 . (kslash[kv + pv] + cc)]];
+  expect[mu2_] := Expand[4 ((K2 - M2) + (KP2 - M2)) - 4 (P2 - mu2)];
+  gS3 = kp[id4, s[[3]]]; gP3 = kp[I gCh, s[[3]]]; gP1 = kp[I gCh, s[[1]]]; gP2 = kp[I gCh, s[[2]]]; gS1 = kp[id4, s[[1]]]; gS2 = kp[id4, s[[2]]];
+  record["A8", "propagator (kslash + C)/(k^2 - M^2); one-loop traces 4[(k^2 - M^2) + ((k+p)^2 - M^2)] - 4(p^2 - mu^2) with mu^2 = 4 m^2 (axial mode), 4 upsilon^2 (amplitude mode), 0 (two Goldstone modes), 4 M^2 (two heavy scalar modes); axial and amplitude mode do not mix",
+   zeroQ[(kslash[kv] - mop) . (kslash[kv] + cc) - (K2 - M2) id8] &&
+   zeroQ[trOf[gS3, gS3] - expect[4 m^2]] && zeroQ[trOf[gP3, gP3] - expect[4 u^2]] &&
+   zeroQ[trOf[gP1, gP1] - expect[0]] && zeroQ[trOf[gP2, gP2] - expect[0]] &&
+   zeroQ[trOf[gS1, gS1] - expect[4 M2]] && zeroQ[trOf[gS2, gS2] - expect[4 M2]] &&
+   zeroQ[trOf[gS3, gP3]] && zeroQ[trOf[gP3, gS3]]]];
 
 Export["reports/darkenergy/axial_wolfram.tsv", Prepend[results, {"id", "what", "verdict"}], "TSV"];
 Print["written reports/darkenergy/axial_wolfram.tsv"];

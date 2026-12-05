@@ -10,8 +10,11 @@ in the mean field with parallel order parameters of length upsilon at the angle 
     V(upsilon, alpha) = upsilon^2/(2 G_P) - (1/(4 pi^2)) Sum_{+-} Int_0^1 k^3 ln((k^2 + M+-^2)/(k^2 + m_ds^2)) dk,
     M+-^2 = m_ds^2 + upsilon^2 +- 2 m_ds upsilon |cos alpha|.
 Checked here with Gauss-Legendre quadrature (the Rust program uses Simpson's rule): the barrier
-V(alpha = 0) - V(alpha = pi/2) minimized over upsilon, the decay constant f_A = 2 upsilon_star sqrt(I2),
-and the ratio m_A/m_ds of the mass of the axial mode to the mass parameter.
+V(alpha = 0) - V(alpha = pi/2) minimized over upsilon, the decay constant f_A = upsilon_star sqrt(I2)
+of the angle theta = 2 alpha, and the ratio m_A/(2 m_ds) of the mass of the axial mode,
+m_A = sqrt(d^2V/dalpha^2)/(2 f_A), to its exact value 2 m_ds.
+(CORRECTION, 5 December 2026: the first version of this program used f_A = 2 upsilon_star sqrt(I2),
+twice the true value, and so found half the true mass of the mode and half the true cutoff.)
 
 PART II.  The axial mode in the expanding universe (see the Rust program for the equations):
     h^2 = (Omega_mat exp(-3 l) + v)/(1 - y^2/6),  v = (v0/2)(1 + cos theta),
@@ -25,8 +28,10 @@ and extrapolation; the Rust program uses BDF2) and compares w_0 and h today.  No
 PART III.  Numbers in ordinary units.  Constants (standard values, typed here; the cosmological
 ones are those of the Planck 2018 analysis: H_0 = 67.4 km/s/Mpc, Omega_mat = 0.315, cold dark
 matter Omega_c h^2 = 0.120): see the code.  Printed: the Hubble rate in eV; the critical and the
-dark energy density; the cutoff k_max, the mass parameter m_ds and the height of the potential
-that belong to each F; the smallest mass of a dark spinor whose degenerate gas fits into a dwarf
+dark energy density; the cutoff k_max = F Mbar/(f_A/k_max), the mass of the mode m_A, the mass
+parameter m_ds = m_A/2 and the height of the potential that belong to each F; the gauge coupling
+for which exp(-8 pi^2/g^2) equals m_ds/k_max (an order-of-magnitude estimate, see the code);
+the smallest mass of a dark spinor whose degenerate gas fits into a dwarf
 galaxy; the temperature of a zeugon gas allowed by the bound on extra radiation; the Fermi
 momentum of the dark matter today for several masses; the masses of the largest dark balls.
 
@@ -199,15 +204,18 @@ def main():
     # ---- Part I ----
     v0min, u_star = v_alpha(0.5 * math.pi, 0.0)
     compare("I. m_ds = 0: upsilon_star", u_star, rust["I.1 m_ds = 0: minimum upsilon_star of V (parallel order parameters)"], 1e-7)
-    f_a = 2.0 * u_star * math.sqrt(i2(u_star))
-    compare("I. decay constant f_A", f_a, rust["I.4 decay constant f_A = 2 upsilon_star sqrt(I2)"], 1e-7)
+    f_a = u_star * math.sqrt(i2(u_star))
+    compare("I. decay constant f_A", f_a, rust["I.4 decay constant f_A = upsilon_star sqrt(I2) of the angle theta = 2 alpha"], 1e-7)
     m = 0.005
     vb, _ = v_alpha(0.5 * math.pi, m)
     vt, _ = v_alpha(0.0, m)
     compare("I. m_ds = 0.005: barrier V(alpha=0) - V(alpha=pi/2)", vt - vb, rust["I.3 m_ds = 0.005: barrier V(alpha=0) - V(alpha=pi/2), exact"], 1e-5)
-    e = 0.02
-    curv = (v_alpha(0.5 * math.pi + e, m)[0] - 2.0 * vb + v_alpha(0.5 * math.pi - e, m)[0]) / (e * e)
-    compare("I. m_ds = 0.005: m_A/m_ds", math.sqrt(curv / (4.0 * f_a * f_a)) / m, rust["I.4 m_ds = 0.005: mass of the axial mode m_A / m_ds"], 1e-4)
+    def d2(e):
+        return (v_alpha(0.5 * math.pi + e, m)[0] - 2.0 * vb + v_alpha(0.5 * math.pi - e, m)[0]) / (e * e)
+
+    curv = (4.0 * d2(0.02) - d2(0.04)) / 3.0      # second differences with two steps, extrapolated
+    compare("I. m_ds = 0.005: m_A/(2 m_ds)", math.sqrt(curv / (4.0 * f_a * f_a)) / (2.0 * m),
+            rust["I.4 m_ds = 0.005: mass of the axial mode from the curvature, m_A / (2 m_ds)"], 1e-4)
 
     # ---- Part II ----
     table = [ln.split("\t") for ln in (root / "darkenergy" / "quintessence_rust.tsv").read_text(encoding="utf-8").splitlines()[1:]]
@@ -215,7 +223,8 @@ def main():
     for r in table:
         if len(r) >= 9:
             cases[(float(r[0]), float(r[1]))] = dict(delta=float(r[2]), v0=float(r[3]), w0=float(r[4]), w0fit=float(r[5]), wafit=float(r[6]), ma=float(r[8]))
-    for f in (0.1, 0.2, 0.34, 0.5, 1.0):
+    fs = sorted({key[0] for key in cases})        # the values of F of the Rust table
+    for f in fs:
         c = cases[(f, -0.82)]
         w0, h2 = today(f, c["v0"], c["delta"])
         compare(f"II. F = {f}: w_0 for the delta and v0 of the Rust program", w0, c["w0"], 2e-6)
@@ -232,12 +241,20 @@ def main():
     add("III. reduced Planck mass in eV", m_bar)
     add("III. critical density 3 H_0^2 Mbar^2 in eV^4", rho_crit)
     add("III. dark energy density (1 - Omega_mat) rho_crit: fourth root in meV", ((1.0 - OMEGA_MAT) * rho_crit) ** 0.25 * 1e3)
-    for f in (0.1, 0.2, 0.34, 0.5, 1.0):
+    for f in fs:
         c = cases[(f, -0.82)]
-        add(f"III. F = {f}: cutoff k_max / M_Pl  (k_max = F Mbar / {f_a:.6f})", f * m_bar / f_a / m_pl)
-        add(f"III. F = {f}: mass parameter m_ds = m_A in eV (w_0 = -0.82)", c["ma"] * h0)
+        k_max = f * m_bar / f_a                   # the cutoff in eV: f_A = F Mbar and f_A = 0.0344114 k_max
+        m_ds = 0.5 * c["ma"] * h0                 # the mass of the mode is twice the mass parameter
+        add(f"III. F = {f}: cutoff k_max / M_Pl  (k_max = F Mbar / {f_a:.6f})", k_max / m_pl)
+        add(f"III. F = {f}: mass of the axial mode m_A in eV (w_0 = -0.82)", c["ma"] * h0)
+        add(f"III. F = {f}: mass parameter m_ds = m_A/2 in eV (w_0 = -0.82)", m_ds)
+        add(f"III. F = {f}: mass parameter m_ds in units of H_0", m_ds / h0)
         add(f"III. F = {f}: height of the potential V_A0, fourth root in meV", (c["v0"] * rho_crit) ** 0.25 * 1e3)
-        add(f"III. F = {f}: ratio m_ds / k_max", c["ma"] * h0 / (f * m_bar / f_a))
+        add(f"III. F = {f}: ratio m_ds / k_max", m_ds / k_max)
+        # An order-of-magnitude estimate, not a result of the project: if the mass parameter were produced by the
+        # instantons of dark isospin, it would be of the order k_max exp(-8 pi^2/g^2) (prefactor ignored); the
+        # coupling g for which this equals the m_ds found above:
+        add(f"III. F = {f}: coupling g with exp(-8 pi^2/g^2) = m_ds/k_max (estimate)", math.sqrt(8.0 * math.pi ** 2 / math.log(k_max / m_ds)))
     # The degenerate gas of dark spinors in a dwarf galaxy.  A cold, non-relativistic Fermi gas of particles of mass m
     # with g = 4 modes has the pressure P = K rho^(5/3), K = (1/5)(6 pi^2/g)^(2/3)/m^(8/3); a ball of it held together
     # by its own (Newtonian) gravity obeys M R^3 = C/(G^3 m^8) with
