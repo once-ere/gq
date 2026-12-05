@@ -1,6 +1,6 @@
 # MASTER provenance of PROJECT gq: the symbols of the input files, their identification, and the unique symbols of gq
 Author: PROJECT gq (prepared for Patrick Lee Nash, Ph.D.)
-Date: 4 December 2026, version 1
+Date: 5 December 2026, version 2 (version 1 of 4 December 2026, with the symbols of the Lord study and of the dark-sector document added to Sections 2.5 and 2.6)
 
 ## 0. What this file is, and how to read it
 
@@ -186,6 +186,8 @@ must be complete in itself.
 | $G_{\rm P}$ | the coupling of the quartic term of $V_{\rm ds}$ in the pseudoscalar, isovector channel |
 | $\Upsilon^\iota$, $\upsilon_\star$ | the order parameter of the first breaking (a composite isovector of mass dimension 1) and its vacuum value |
 | $m_\star$ | the mass of the dark spinor after the first breaking |
+| $G_{\rm crit}$ | the critical value of $G_{\rm P}$ above which the first breaking occurs (added in version 2) |
+| $f$ | the decay constant of the first breaking, which fixes $m_{\mathcal Y}=g_{\rm I}(\upsilon_\star/m_\star)f$ (version 2) |
 | $\hat{\mathcal K}$ | the spin-zero pair operator $\hat\Psi^{\mathsf T}_{\rm ds}(\mathsf{Sing}\otimes\mathsf E_{\rm LL}\tau_3)\hat\Psi_{\rm ds}$ |
 | $\Delta$ | the pair field (complex order parameter of the superfluid); $\vert\Delta\vert$ is the gap |
 | $\mu_{\rm N}$ | the chemical potential of dark fermion number (roman N decoration; never an index) |
@@ -206,6 +208,11 @@ must be complete in itself.
 | $\Gamma^{\rm Lord}_I$ | Lord's auxiliary spinor-connection fields (his $\Gamma_a$ of equation (4.13)) |
 | $a^{\rm Lord}_{IJK}$ | Lord's potentials (his $a_{abc}$ of equation (4.15)) |
 | $G^{\rm Lord}$ | Lord's general linear transformation of the reference vectors (his $G^\mu{}_\nu$ of equation (4.40)) |
+| $\gamma^{\mu\nu}_{\rm Lord}$, $\sigma^{\mu\nu}_{\rm Lord}$ | Lord's pair matrices $\tfrac12(\gamma^\mu\gamma^\nu-\gamma^\nu\gamma^\mu)$ and $\tfrac12(\sigma^\mu\bar\sigma^\nu-\sigma^\nu\bar\sigma^\mu)$ (added in version 2) |
+| $R^{\rm Lord}{}^\sigma{}_{\rho\mu\nu}$ | the curvature with Lord's sign and index order, his $R_{\mu\nu\rho}{}^\sigma$ of equation (4.46) (version 2) |
+| $d_I$, $X_{IJ}{}^K$, $Y_{\mu\nu}{}^\rho$ | Lord's derivations and their commutator coefficients (version 2) |
+| $\varpi_{\mu\nu}$ | the small antisymmetric parameters of an infinitesimal Lorentz transformation (version 2) |
+| $\sigma^I(x)$, $\gamma^I(x)$ | Lord's local Pauli and Dirac matrices: the matrices of a frame of M31 (version 2) |
 
 Symbols that later stages will need (for example the coefficients of the kinetic parts of the effective Lagrangians,
 the metric functions of the static example, and the remaining symbols of the study of Lord's paper) are added to this
