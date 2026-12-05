@@ -1,6 +1,6 @@
 # Handoff of PROJECT gq: how to continue
 Author: PROJECT gq (for Patrick Lee Nash, Ph.D.)
-Date: 5 December 2026, version 2
+Date: 5 December 2026, version 3
 
 ## 1. The first things to know
 
@@ -41,15 +41,15 @@ quote at most a short phrase.
 
 | item of the task | state | files |
 |:--|:--|:--|
-| rule 8: registry of symbols | done (version 5) | `docs/MASTER_provenance.*` |
+| rule 8: registry of symbols | done (version 6) | `docs/MASTER_provenance.*` |
 | [7](i)-(iv): Lord's paper | done, version 2, with its provenance file | `docs/S7_Lord_gauge_theory.*`, `docs/S7_Lord_gauge_theory_provenance.*` |
 | [1]-[3], first part: dark spinor, group, potential, first breaking, the pair | done, version 4, with its provenance file | `docs/S1_dark_sector.*`, `docs/S1_dark_sector_provenance.*` |
 | [4], [5] first part: the superfluid by three methods | done, version 3, with its provenance file | `docs/S4_superfluid.*`, `docs/S4_superfluid_provenance.*` |
 | [7](v)-(vi): coupling to gravity | done, version 2 (with the author's definition of XXX), with its provenance file | `docs/S8_gravity.*`, `docs/S8_gravity_provenance.*` |
 | [3], [6]: dark matter and dark energy | done, version 1, with its provenance file (results: Section 4.6) | `docs/S6_dark_matter_dark_energy.*`, `docs/S6_dark_matter_dark_energy_provenance.*` |
-| [5], rest | document version 1 done (field equation of the pair field in time, amplitude mode, gauge bosons in the superfluid, strength of the pairing; results in Section 4.7); its provenance file is still to be written | `docs/S5_superfluid_modes.*` |
+| [5], rest | done, version 2, with its provenance file (field equation of the pair field in time, amplitude mode, gauge bosons in the superfluid, strength of the pairing; results in Section 4.7) | `docs/S5_superfluid_modes.*`, `docs/S5_superfluid_modes_provenance.*` |
 | [8]: the manuscript | not started (Section 5.3) | |
-| incidents | two runs exceeded 360 seconds (notes T1, T2, each with a handoff); one deviation from rule 0 (note D1); one value written without a computation, with a false statement about it (note D2), after which the assistant paused as rule 2 requires | `provenance/timeouts/`, `provenance/deviations/` |
+| incidents | two runs exceeded 360 seconds (notes T1, T2, each with a handoff); one deviation from rule 0 (note D1); one value written without a computation, with a false statement about it (note D2), after which the assistant paused as rule 2 requires; the owner ended the pause 41 minutes later (Section 8, item 4) | `provenance/timeouts/`, `provenance/deviations/` |
 
 All 26 programs of the repository are executed by `code/scripts/run_all.sh` (about two minutes), which records each
 execution in `reports/runs/`. All documents are rebuilt by `code/scripts/build_all.sh`.
@@ -187,10 +187,11 @@ benchmark coupling 12 is a model of a strongly paired superfluid, not a conseque
 
 **5.1 (done.)** The final analysis of dark matter and dark energy is Section 4.6.
 
-**5.2 The rest of item [5].** Done except for the provenance file of its document (to be written in the form of the
-other provenance files: nine sections, every statement with its evidence, the three programs and their outputs, and
-the incident of note D2 in its Section 8). Not done and stated as such in the document: a gradient term of the
-amplitude; the gap equation with the full zeugon propagator.
+**5.2 The rest of item [5].** Done, with its provenance file. Not done and stated as such in the document: a gradient
+term of the amplitude; the gap equation with the full zeugon propagator. In this document and in every later one the
+label of a pair state of the superfluid is $\ell$, the weight of a pair state is $\mathsf w_\ell$ (the capital letter W is not used in
+the project) and the density of states at the Fermi surface is $\mathsf D_{\rm F}$; the programs print these under their own names
+(`W`, `N_F`).
 
 **5.3 The manuscript (item [8]).** REVTeX 4.2, class options `aps,prd,twocolumn,superscriptaddress,nofootinbib,floatfix,
 longbibliography`; title "Toward Quantum Gravity"; author Patrick Lee Nash, Ph.D.; affiliation placeholder "PROJECT
@@ -199,9 +200,9 @@ object; complete in itself; a Supplemental Material sentence and a Data Availabi
 mention other files; cover letter and submission information as `.md`, `.tex`, `.pdf`. Ask the author once, when the
 bibliography is written, whether his own papers are listed. Never log in to the journal's server and never submit.
 
-**5.4 Housekeeping.** Add the symbols of the gravity and dark energy stages to the MASTER provenance (version 4);
-correct there the meaning of $M_{\rm Pl}$ (it is $G_{\rm Newton}^{-1/2}$ in all results; the reduced mass is $\bar M_{\rm Pl}$); remove from it the
-sentences that send the reader to other documents; bring the task record up to date; rebuild; push.
+**5.4 Housekeeping.** Done up to version 6 of the MASTER provenance (the symbols of every finished stage are in its
+registry). Still to do with the manuscript: add the symbols that the manuscript introduces; bring the task record and
+this file up to date; rebuild; push.
 
 ## 6. Commands
 
@@ -251,7 +252,9 @@ program: `run_all.sh`, then `build_all.sh`, then commit and push.
    Asked on 5 December 2026.
 3. Whether his own published papers are to be listed in the bibliography of the manuscript (to be asked once, when the
    bibliography is written).
-4. After the incident of note D2 (5 December 2026, 04:35 UTC) the assistant paused, as rule 2 of the project
-   requires, and asked the owner whether to continue. Nothing more is to be done until he answers. The next steps
-   then are: the provenance file of the document on the superfluid in motion; the manuscript (Section 5.3); the final
-   update of the task record and of this file.
+4. (Answered on 5 December 2026.) After the incident of note D2 (04:35 UTC) the assistant paused, as rule 2 of the
+   project requires, and asked the owner whether to continue. He answered at 05:16 UTC: "push everything you have to
+   repo NOW , then continue all stages and do not stop". The work was resumed. What remains: the manuscript
+   (Section 5.3), then the final update of the task record and of this file.
+5. **A lesson about messages.** A message of the owner reaches the assistant only between its working steps. Read the
+   thread and the project chat between the parts of a long step, so that no message waits for hours.

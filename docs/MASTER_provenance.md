@@ -1,6 +1,6 @@
 # MASTER provenance of PROJECT gq: the symbols of the input files, their identification, and the unique symbols of gq
 Author: PROJECT gq (prepared for Patrick Lee Nash, Ph.D.)
-Date: 5 December 2026, version 5 (version 5 puts in the author's definition of the group XXX of the task; version 1 of 4 December 2026; versions 2 and 3 added the symbols of the study of Lord's paper, of the dark sector and of the superfluid; version 4 adds the symbols of the gravity stage and of the dark energy stage, separates the Planck mass from the reduced Planck mass, and no longer mentions other documents)
+Date: 5 December 2026, version 6 (version 6 adds the symbols of the motion of the superfluid in time and removes three collisions of the project with itself; version 5 puts in the author's definition of the group XXX of the task; version 1 of 4 December 2026; versions 2 and 3 added the symbols of the study of Lord's paper, of the dark sector and of the superfluid; version 4 adds the symbols of the gravity stage and of the dark energy stage, separates the Planck mass from the reduced Planck mass, and no longer mentions other documents)
 
 ## 0. What this file is, and how to read it
 
@@ -25,7 +25,7 @@ ambiguity, and that the solution be proved by a MASTER provenance. This file is 
 input file (for example "in the notebook `4+4.nb`, $\tau[A]$ is a real $8\times8$ matrix"), the description says what the
 symbol means there; it does not ask the reader to open that file.
 
-**Version.** This is version 5. The registry of Section 2 contains every symbol that gq has fixed so far. Each later stage
+**Version.** This is version 6. The registry of Section 2 contains every symbol that gq has fixed so far. Each later stage
 of the project that needs a new symbol adds it here first, checks it against Section 6, and raises the version number.
 A symbol that is not in this registry may not be used in a gq document.
 
@@ -73,7 +73,7 @@ $\varepsilon_{{\rm LC}\,0123}=-1$. (Lord 1971 uses a symbol with the *lower* val
 **The cutoff and the cosmological constant** are different symbols: the cosmological constant is $\Lambda$; a momentum
 cutoff is $\mathsf k_{\max}$. The letter $\Lambda$ never denotes a cutoff or a Lorentz matrix in gq.
 
-## 2. The registry of the unique symbols of PROJECT gq (version 5)
+## 2. The registry of the unique symbols of PROJECT gq (version 6)
 
 Each row gives the symbol and its one meaning in gq. Symbols marked "context" in a heading are taken over, with the
 same meaning, from the author's context file on M31 (Section 5.11); they are defined here again, because this file
@@ -94,7 +94,7 @@ must be complete in itself.
 | $p$ | index of the octonion units, values $0,\dots,7$ |
 | $a,b$ | row and column of a matrix, or component of a column |
 | $s,s'$ | the two spin states of a Dirac particle, values $1,2$ (changed in version 4: the letter $r$ is the radial coordinate, Section 2.4) |
-| $\ell,\ell'$ | labels of modes (of creation and annihilation operators, or of Kohn-Sham orbitals) |
+| $\ell,\ell'$ | labels of modes (of creation and annihilation operators, of Kohn-Sham orbitals, or of the pair states of the superfluid: a momentum of the grid of the momentum integral together with the kind of pair, particles or antiparticles) |
 | ${\rm sgn}(j,k,l)$ | three-dimensional Levi-Civita symbol (Section 1) |
 | $\varepsilon_{\rm LC}^{\mu\nu\rho\kappa}$ | four-dimensional Levi-Civita symbol, $\varepsilon_{\rm LC}^{0123}=+1$ |
 | $\delta_{ab}$, $\delta^\mu_\nu$ | Kronecker symbol: 1 if the two indices are equal, 0 otherwise |
@@ -220,6 +220,16 @@ must be complete in itself.
 | $\epsilon_k$, $\xi^\mp_k$, $E^\mp_k$ | $\sqrt{k^2+m_\star^2}$; $\epsilon_k\mp\mu_{\rm N}$; quasi-particle energies $\sqrt{(\xi^\mp_k)^2+\vert\Delta\vert^2}$ (version 3) |
 | $\Delta_0$, $\varphi_\Delta$, $c_{\rm s}$ | ground-state value of the gap; phase of the pair field; speed of the phase mode (version 3) |
 | $\Delta_{\rm KS}$, $\mu_{\rm KS}$ | Kohn-Sham pairing potential and chemical potential (version 3) |
+| $\Delta_1$, $\Delta_2$ | the real and the imaginary part of the pair field $\Delta$ (version 6) |
+| $\xi_\ell$, $E_\ell$, $\mathsf w_\ell$ | for the pair state $\ell$ of the superfluid: its energy variable ($\epsilon_k-\mu_{\rm N}$ for a pair of particles, $-(\epsilon_k+\mu_{\rm N})$ for a pair of antiparticles); $\sqrt{\xi_\ell^2+\vert\Delta\vert^2}$; its weight in a sum over the pair states (small sans-serif w; the capital letter is not used in gq, Section 6) (version 6) |
+| $\vec{\mathsf s}_\ell$, $\vec{\mathsf b}_\ell$ | the pseudospin of the pair state $\ell$ (a vector of length $\tfrac12$: its first two components are the real and minus the imaginary part of the pair amplitude, its third measures the occupation of the pair state); the vector $(2\Delta_1,-2\Delta_2,-2\xi_\ell)$ about which it turns (sans-serif with an arrow; the fraktur $\mathfrak s_{\rm LL}$ is the set of spinor charges, the fraktur $\mathfrak b^I{}_\mu$ the translation gauge field, the bold $\mathbf b$ a bi-quaternion) (version 6) |
+| $\omega_{\rm osc}$ | the frequency of a small oscillation of the pair field (the letter $\omega$ with frame indices is the spin connection) (version 6) |
+| $\mathsf K_{11}$, $\mathsf K_{12}$, $\mathsf K_{22}$, $\mathsf J$, $\mathsf X$ | the kernels of the linear field equation of the pair field, $(4\Delta_0^2-\omega_{\rm osc}^2)\mathsf J$, $-i\omega_{\rm osc}\mathsf X$, $-\omega_{\rm osc}^2\mathsf J$, and the two sums over pair states in them, $\mathsf J=\sum_\ell\mathsf w_\ell/(2E_\ell(4E_\ell^2-\omega_{\rm osc}^2))$ and $\mathsf X=\sum_\ell\mathsf w_\ell\xi_\ell/(E_\ell(4E_\ell^2-\omega_{\rm osc}^2))$ (sans-serif; the calligraphic $\mathcal J_{\rm ax}$ is the axial current and the calligraphic $\mathcal X^I$ the Cartan field) (version 6) |
+| $\mathsf Z_{\rm amp}$ | the coefficient of the kinetic term $\tfrac12\mathsf Z_{\rm amp}(\partial_t\vert\Delta\vert)^2$ of the amplitude of the pair field (version 6) |
+| $G_{\rm i}$, $G_{\rm f}$, $\Delta_\infty$ | the pairing coupling before and after a sudden change; the late-time mean of $\vert\Delta(t)\vert$ after it (version 6) |
+| $m_{\rm el}$, $m_{\rm mag}$, $m_{\rm D}$ | the electric and the magnetic mass of the gauge boson $\mathcal B_\mu$ in the superfluid; the screening mass of the zeugon in the unpaired gas (version 6) |
+| $\alpha_{\mathcal Z}$, $G_{\mathcal Z}$ | $g_{\rm I}^2/(16\pi)$, the strength of the zeugon force between two dark spinors; the pairing coupling that the exchange of one zeugon provides (version 6) |
+| $\mathsf D_{\rm F}$, $C_{\rm wc}$ | the density of states of one fermion mode at the Fermi surface, $\mathsf k_{\rm F}\mu_{\rm N}/(2\pi^2)$; the constant of the gap equation at weak coupling, $1/G_{\rm pair}=2\mathsf D_{\rm F}\ln(1/\Delta_0)+C_{\rm wc}$ (version 6) |
 | $f$ | the decay constant of the first breaking, which fixes $m_{\mathcal Y}=g_{\rm I}(\upsilon_\star/m_\star)f$ (version 2) |
 | $\hat{\mathcal K}$ | the spin-zero pair operator $\hat\Psi^{\mathsf T}_{\rm ds}(\mathsf{Sing}\otimes\mathsf E_{\rm LL}\tau_3)\hat\Psi_{\rm ds}$ |
 | $\Delta$ | the pair field (complex order parameter of the superfluid); $\vert\Delta\vert$ is the gap |
@@ -247,9 +257,8 @@ must be complete in itself.
 | $\varpi_{\mu\nu}$ | the small antisymmetric parameters of an infinitesimal Lorentz transformation (version 2) |
 | $\sigma^I(x)$, $\gamma^I(x)$ | Lord's local Pauli and Dirac matrices: the matrices of a frame of M31 (version 2) |
 
-Symbols that later stages will need (for example the coefficients of the kinetic parts of the effective Lagrangians
-of the superfluid, and the symbols of the manuscript) are added to this
-registry, by the rule of Section 7, when they are fixed.
+Symbols that a later stage will need (the symbols of the manuscript) are added to this registry, by the rule of
+Section 7, when they are fixed.
 
 ## 3. The input files
 
@@ -554,7 +563,7 @@ numbers are those of the files in Section 3.
 | tilde | transpose (4, 5, 6); complex conjugate of a unit bi-quaternion (11) | tilde only on $\tilde{\mathbf g}$ |
 | $L$, $S$ | ${\rm SL}(2,\mathbb C)$ matrices and changes of representation (1) | $M_{\rm LL}(\mathbf g)$, $\mathsf S_{\rm LL}(\mathbf g)$; a change of representation by $\mathbf g(x)$ |
 | $A$, $B$ | four objects each, by number of indices (1); spinor indices (1, 5); frame indices (14) | $\mathcal B_\mu$ only; frame indices $I,J,K,L$ |
-| $W$ | (reserved) | not used in gq, to avoid confusion with the W boson of the Standard Model |
+| $W$ | (reserved) | the capital letter is not used in gq, in any font, to avoid confusion with the W boson of the Standard Model (the weight of a pair state of the superfluid is the small sans-serif $\mathsf w_\ell$) |
 
 **Collisions inside gq itself, found and removed in version 4.** The Planck mass: $M_{\rm Pl}$ had been registered as the
 reduced mass and used as $G_{\rm Newton}^{-1/2}$; now $M_{\rm Pl}$ and $\bar M_{\rm Pl}$ (Section 1). The letter $r$: registered as a spin
@@ -563,6 +572,14 @@ $T^{\mu\nu}$, written $\Theta_{\mu\nu}$ since the gravity stage. The letter $\Om
 $\Omega_{\rm mat}$ and so on are told apart by their subscripts (a Greek index against a roman word), and no gq document uses
 both. The letters $\mu$ and $K$ are indices and name no object: the mass of a collective mode is $m_{\rm mode}$ and the
 constant of a cold gas is $\mathsf K_{\rm gas}$.
+
+**Collisions inside gq itself, found and removed in version 6.** They were found when the symbols of the motion of
+the superfluid in time were entered into the registry. The label of a pair state had been written with the letter
+$j$, which Section 2.1 keeps for the three directions of space; it is now $\ell$. The density of states at the Fermi
+surface had been written $N_{\rm F}$, which differs from the dark fermion number $N_{\rm f}$ only by a capital letter in the
+subscript; it is now $\mathsf D_{\rm F}$. The weight of a pair state had been written with a capital sans-serif W, against the
+last row of the table above; it is now $\mathsf w_\ell$. The programs keep their own names for these quantities (`N_F`, `W`),
+and the documents say so where they quote a line of a program.
 
 ## 7. Promulgation: the rules that every later file of gq follows
 
@@ -615,6 +632,7 @@ constant of a cold gas is $\mathsf K_{\rm gas}$.
 | occurrence lists | `python3 code/python/audit_symbols.py` (Python 3.15.2, standard library), output in `build/symbol_audit/` (not committed, because it quotes the input files) |
 | fingerprints | `shasum -a 256`, in `provenance/input_files.sha256` |
 | this document | written by hand in Markdown; converted by `code/python/md2tex.py` and compiled by `code/scripts/build_doc.sh` (latexmk 4.88, pdfTeX of TeX Live 2026) |
+| version 6 | 5 December 2026: the symbols of the motion of the superfluid in time added (Section 2.5); three collisions of the project with itself found in doing so and removed (end of Section 6) |
 | version 5 | 5 December 2026: the author's definition of XXX put in (Section 2.5, Section 8 item 4); the earlier reading "XXX = the compact group" was wrong and is withdrawn |
 | version 4 | 5 December 2026: the registry was compared, symbol by symbol, with the tables of symbols of the gravity stage and of the dark energy stage; four collisions of the project with itself were found and removed (end of Section 6) |
 | author of the audit | the assistant of PROJECT gq, for Patrick Lee Nash, Ph.D. |

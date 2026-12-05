@@ -33,9 +33,9 @@ made and so changes its fingerprint each time it is made again, although its con
 <!-- GQ:HASH docs/S6_dark_matter_dark_energy.md docs/S6_dark_matter_dark_energy.tex reports/darkenergy/axial_wolfram.tsv reports/darkenergy/results_rust.tsv reports/darkenergy/alpha_curve_rust.tsv reports/darkenergy/quintessence_rust.tsv reports/darkenergy/wz_curves_rust.tsv reports/darkenergy/results_python.tsv reports/darkenergy/results_wolfram.tsv reports/eos/eos_rust.tsv reports/gravity/results_rust.tsv reports/gravity/torsion_wolfram.tsv -->
 ```
 docs/S6_dark_matter_dark_energy.md   (254511 bytes)
-    sha256 b76c4909d224427061beb2ee33066ce9c629ce46821294f9072ff834cabb48bc
+    sha256 7f07c81a760afcd84fa7165bddf28ec6171cfb3d104697f87e2c9d249450ea5e
 docs/S6_dark_matter_dark_energy.tex   (268123 bytes)
-    sha256 04c0a531d7355061dd836eb9f1dc89fc461eb3251852df917609ffb279ecd384
+    sha256 a722a64edc6ea2cc5d641f06f2a0b5ed31bbfca4da96a87059b1999366e579d8
 reports/darkenergy/axial_wolfram.tsv   (2021 bytes)
     sha256 f2c78d6100ec167c7dc2525b841fba9af034880f6ad79dd6e562ad3a806c78d3
 reports/darkenergy/results_rust.tsv   (9224 bytes)
@@ -657,7 +657,7 @@ Execution record of the program `axial_wolfram`:
 program         axial_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/check_axial.wls
-started (UTC)   2026-12-05T04:45:50Z
+started (UTC)   2026-12-05T05:29:50Z
 run time        2 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    11
@@ -1220,7 +1220,7 @@ Execution record of the program `darkenergy_rust`:
 program         darkenergy_rust
 language        Rust
 command         cd code/rust/darkenergy && timeout -k 10 360 cargo run --release -q
-started (UTC)   2026-12-05T04:45:52Z
+started (UTC)   2026-12-05T05:29:53Z
 run time        42 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    64
@@ -1658,8 +1658,8 @@ Execution record of the program `darkenergy_python`:
 program         darkenergy_python
 language        Python
 command         timeout -k 10 360 python3 code/python/darkenergy.py
-started (UTC)   2026-12-05T04:46:34Z
-run time        1 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T05:30:35Z
+run time        0 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    117
 output sha256   28c815856f77e1ad4a8a2a4022d516b563df3b2ed00049ef1aedaddbe0739a45
@@ -1946,8 +1946,8 @@ Execution record of the program `darkenergy_wolfram`:
 program         darkenergy_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/darkenergy.wls
-started (UTC)   2026-12-05T04:46:35Z
-run time        4 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T05:30:35Z
+run time        5 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    17
 output sha256   98ff510d69dd3c8634c1cfcc2e5bc19cde0fc1224149479c2398d1a6929dbab0
@@ -2148,7 +2148,7 @@ Execution record of the program `eos_rust`:
 program         eos_rust
 language        Rust
 command         cd code/rust/eos && timeout -k 10 360 cargo run --release -q
-started (UTC)   2026-12-05T04:45:31Z
+started (UTC)   2026-12-05T05:29:28Z
 run time        0 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    13
@@ -2826,7 +2826,7 @@ Execution record of the program `gravity_rust`:
 program         gravity_rust
 language        Rust
 command         cd code/rust/gravity && timeout -k 10 360 cargo run --release -q
-started (UTC)   2026-12-05T04:45:38Z
+started (UTC)   2026-12-05T05:29:37Z
 run time        3 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    85
@@ -3120,8 +3120,8 @@ Execution record of the program `torsion_wolfram`:
 program         torsion_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/check_torsion.wls
-started (UTC)   2026-12-05T04:45:37Z
-run time        1 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T05:29:35Z
+run time        2 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    14
 output sha256   4f5cd05bc42a46b8b32e5035b16c6b17bf204b8d364579d6cc27dba22435c07b

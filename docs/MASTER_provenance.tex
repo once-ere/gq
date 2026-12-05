@@ -19,7 +19,7 @@
 \renewcommand{\arraystretch}{1.25}
 \title{MASTER provenance of PROJECT gq: the symbols of the input files, their identification, and the unique symbols of gq}
 \author{PROJECT gq (prepared for Patrick Lee Nash, Ph.D.)}
-\date{5 December 2026, version 5 (version 5 puts in the author's definition of the group XXX of the task; version 1 of 4 December 2026; versions 2 and 3 added the symbols of the study of Lord's paper, of the dark sector and of the superfluid; version 4 adds the symbols of the gravity stage and of the dark energy stage, separates the Planck mass from the reduced Planck mass, and no longer mentions other documents)}
+\date{5 December 2026, version 6 (version 6 adds the symbols of the motion of the superfluid in time and removes three collisions of the project with itself; version 5 puts in the author's definition of the group XXX of the task; version 1 of 4 December 2026; versions 2 and 3 added the symbols of the study of Lord's paper, of the dark sector and of the superfluid; version 4 adds the symbols of the gravity stage and of the dark energy stage, separates the Planck mass from the reduced Planck mass, and no longer mentions other documents)}
 \begin{document}
 \maketitle
 \tableofcontents
@@ -41,7 +41,7 @@
 \end{enumerate}
 \textbf{Self-containment.} Every symbol that this file uses is defined in this file. When the file \emph{describes} a symbol of an input file (for example "in the notebook \texttt{4+4.nb}, $\tau[A]$ is a real $8\times8$ matrix"), the description says what the symbol means there; it does not ask the reader to open that file.
 
-\textbf{Version.} This is version 5. The registry of Section 2 contains every symbol that gq has fixed so far. Each later stage of the project that needs a new symbol adds it here first, checks it against Section 6, and raises the version number. A symbol that is not in this registry may not be used in a gq document.
+\textbf{Version.} This is version 6. The registry of Section 2 contains every symbol that gq has fixed so far. Each later stage of the project that needs a new symbol adds it here first, checks it against Section 6, and raises the version number. A symbol that is not in this registry may not be used in a gq document.
 
 \textbf{Words used in this file.} A \emph{symbol} is a written sign (a letter in a given font, with its decorations) that names a mathematical object. A \emph{collision} is the use of one symbol for two different objects. A \emph{decoration} is a subscript or superscript in roman type (as the "LL" in $M_{\rm LL}$, the "ds" in $V_{\rm ds}$), an accent (hat, bar, tilde) or a change of font (bold, sans-serif, calligraphic, fraktur); in gq a decoration is part of the name, so that $g_{\rm I}$ and $g_{\mu\nu}$ are different symbols. An \emph{index} is a letter that runs over a set of values (for example $\mu$ runs over $0,1,2,3$); a letter used as an index never names an object at the same time. A \emph{remedy} is the action that removes a collision: a translation into the symbols of gq, a renaming, or a rule.
 
@@ -67,14 +67,14 @@ with the Pauli matrices $\sigma_\mu$ of Section 2.2. They obey the \emph{Cliffor
 
 \textbf{The cutoff and the cosmological constant} are different symbols: the cosmological constant is $\Lambda$; a momentum cutoff is $\mathsf k_{\max}$. The letter $\Lambda$ never denotes a cutoff or a Lorentz matrix in gq.
 
-\section*{2. The registry of the unique symbols of PROJECT gq (version 5)}
-\addcontentsline{toc}{section}{2. The registry of the unique symbols of PROJECT gq (version 5)}
+\section*{2. The registry of the unique symbols of PROJECT gq (version 6)}
+\addcontentsline{toc}{section}{2. The registry of the unique symbols of PROJECT gq (version 6)}
 Each row gives the symbol and its one meaning in gq. Symbols marked "context" in a heading are taken over, with the same meaning, from the author's context file on M31 (Section 5.11); they are defined here again, because this file must be complete in itself.
 
 \subsection*{2.1 Numbers, indices, operations}
 \addcontentsline{toc}{subsection}{2.1 Numbers, indices, operations}
 {\small
-\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr 0.248\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.752\linewidth-2\tabcolsep\relax}}
+\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr 0.204\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.796\linewidth-2\tabcolsep\relax}}
 \toprule
 \textbf{symbol} & \textbf{meaning in gq} \\
 \midrule\endhead
@@ -89,7 +89,7 @@ Each row gives the symbol and its one meaning in gq. Symbols marked "context" in
 {}$p$ & index of the octonion units, values $0,\dots,7$ \\
 {}$a,b$ & row and column of a matrix, or component of a column \\
 {}$s,s'$ & the two spin states of a Dirac particle, values $1,2$ (changed in version 4: the letter $r$ is the radial coordinate, Section 2.4) \\
-{}$\ell,\ell'$ & labels of modes (of creation and annihilation operators, or of Kohn-\allowbreak{}Sham orbitals) \\
+{}$\ell,\ell'$ & labels of modes (of creation and annihilation operators, of Kohn-\allowbreak{}Sham orbitals, or of the pair states of the superfluid: a momentum of the grid of the momentum integral together with the kind of pair, particles or antiparticles) \\
 {}${\rm sgn}(j,k,l)$ & three-\allowbreak{}dimensional Levi-\allowbreak{}Civita symbol (Section 1) \\
 {}$\varepsilon_{\rm LC}^{\mu\nu\rho\kappa}$ & four-dimensional Levi-Civita symbol, $\varepsilon_{\rm LC}^{0123}=+1$ \\
 {}$\delta_{ab}$, $\delta^\mu_\nu$ & Kronecker symbol: 1 if the two indices are equal, 0 otherwise \\
@@ -190,7 +190,7 @@ Each row gives the symbol and its one meaning in gq. Symbols marked "context" in
 \subsection*{2.5 The dark sector (new in gq)}
 \addcontentsline{toc}{subsection}{2.5 The dark sector (new in gq)}
 {\small
-\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr 0.157\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.843\linewidth-2\tabcolsep\relax}}
+\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr 0.155\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.845\linewidth-2\tabcolsep\relax}}
 \toprule
 \textbf{symbol} & \textbf{meaning in gq} \\
 \midrule\endhead
@@ -231,6 +231,16 @@ Each row gives the symbol and its one meaning in gq. Symbols marked "context" in
 {}$\epsilon_k$, $\xi^\mp_k$, $E^\mp_k$ & $\sqrt{k^2+m_\star^2}$; $\epsilon_k\mp\mu_{\rm N}$; quasi-particle energies $\sqrt{(\xi^\mp_k)^2+\vert\Delta\vert^2}$ (version 3) \\
 {}$\Delta_0$, $\varphi_\Delta$, $c_{\rm s}$ & ground-\allowbreak{}state value of the gap; phase of the pair field; speed of the phase mode (version 3) \\
 {}$\Delta_{\rm KS}$, $\mu_{\rm KS}$ & Kohn-\allowbreak{}Sham pairing potential and chemical potential (version 3) \\
+{}$\Delta_1$, $\Delta_2$ & the real and the imaginary part of the pair field $\Delta$ (version 6) \\
+{}$\xi_\ell$, $E_\ell$, $\mathsf w_\ell$ & for the pair state $\ell$ of the superfluid: its energy variable ($\epsilon_k-\mu_{\rm N}$ for a pair of particles, $-(\epsilon_k+\mu_{\rm N})$ for a pair of antiparticles); $\sqrt{\xi_\ell^2+\vert\Delta\vert^2}$; its weight in a sum over the pair states (small sans-serif w; the capital letter is not used in gq, Section 6) (version 6) \\
+{}$\vec{\mathsf s}_\ell$, $\vec{\mathsf b}_\ell$ & the pseudospin of the pair state $\ell$ (a vector of length $\tfrac12$: its first two components are the real and minus the imaginary part of the pair amplitude, its third measures the occupation of the pair state); the vector $(2\Delta_1,-2\Delta_2,-2\xi_\ell)$ about which it turns (sans-serif with an arrow; the fraktur $\mathfrak s_{\rm LL}$ is the set of spinor charges, the fraktur $\mathfrak b^I{}_\mu$ the translation gauge field, the bold $\mathbf b$ a bi-quaternion) (version 6) \\
+{}$\omega_{\rm osc}$ & the frequency of a small oscillation of the pair field (the letter $\omega$ with frame indices is the spin connection) (version 6) \\
+{}$\mathsf K_{11}$, $\mathsf K_{12}$, $\mathsf K_{22}$, $\mathsf J$, $\mathsf X$ & the kernels of the linear field equation of the pair field, $(4\Delta_0^2-\omega_{\rm osc}^2)\mathsf J$, $-i\omega_{\rm osc}\mathsf X$, $-\omega_{\rm osc}^2\mathsf J$, and the two sums over pair states in them, $\mathsf J=\sum_\ell\mathsf w_\ell/(2E_\ell(4E_\ell^2-\omega_{\rm osc}^2))$ and $\mathsf X=\sum_\ell\mathsf w_\ell\xi_\ell/(E_\ell(4E_\ell^2-\omega_{\rm osc}^2))$ (sans-serif; the calligraphic $\mathcal J_{\rm ax}$ is the axial current and the calligraphic $\mathcal X^I$ the Cartan field) (version 6) \\
+{}$\mathsf Z_{\rm amp}$ & the coefficient of the kinetic term $\tfrac12\mathsf Z_{\rm amp}(\partial_t\vert\Delta\vert)^2$ of the amplitude of the pair field (version 6) \\
+{}$G_{\rm i}$, $G_{\rm f}$, $\Delta_\infty$ & the pairing coupling before and after a sudden change; the late-time mean of $\vert\Delta(t)\vert$ after it (version 6) \\
+{}$m_{\rm el}$, $m_{\rm mag}$, $m_{\rm D}$ & the electric and the magnetic mass of the gauge boson $\mathcal B_\mu$ in the superfluid; the screening mass of the zeugon in the unpaired gas (version 6) \\
+{}$\alpha_{\mathcal Z}$, $G_{\mathcal Z}$ & $g_{\rm I}^2/(16\pi)$, the strength of the zeugon force between two dark spinors; the pairing coupling that the exchange of one zeugon provides (version 6) \\
+{}$\mathsf D_{\rm F}$, $C_{\rm wc}$ & the density of states of one fermion mode at the Fermi surface, $\mathsf k_{\rm F}\mu_{\rm N}/(2\pi^2)$; the constant of the gap equation at weak coupling, $1/G_{\rm pair}=2\mathsf D_{\rm F}\ln(1/\Delta_0)+C_{\rm wc}$ (version 6) \\
 {}$f$ & the decay constant of the first breaking, which fixes $m_{\mathcal Y}=g_{\rm I}(\upsilon_\star/m_\star)f$ (version 2) \\
 {}$\hat{\mathcal K}$ & the spin-zero pair operator $\hat\Psi^{\mathsf T}_{\rm ds}(\mathsf{Sing}\otimes\mathsf E_{\rm LL}\tau_3)\hat\Psi_{\rm ds}$ \\
 {}$\Delta$ & the pair field (complex order parameter of the superfluid); $\vert\Delta\vert$ is the gap \\
@@ -263,7 +273,7 @@ Each row gives the symbol and its one meaning in gq. Symbols marked "context" in
 {}$\sigma^I(x)$, $\gamma^I(x)$ & Lord's local Pauli and Dirac matrices: the matrices of a frame of M31 (version 2) \\
 \bottomrule
 \end{longtable}}
-Symbols that later stages will need (for example the coefficients of the kinetic parts of the effective Lagrangians of the superfluid, and the symbols of the manuscript) are added to this registry, by the rule of Section 7, when they are fixed.
+Symbols that a later stage will need (the symbols of the manuscript) are added to this registry, by the rule of Section 7, when they are fixed.
 
 \section*{3. The input files}
 \addcontentsline{toc}{section}{3. The input files}
@@ -438,7 +448,7 @@ A diagonal $8\times8$ metric with the functions $\beta_1,\beta_2,\beta_3$ of $x0
 Each row lists the different objects that one symbol denotes in the input files, and the unique choice of gq. The numbers are those of the files in Section 3.
 
 {\small
-\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr 0.120\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.555\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.326\linewidth-2\tabcolsep\relax}}
+\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr 0.117\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.490\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.393\linewidth-2\tabcolsep\relax}}
 \toprule
 \textbf{symbol} & \textbf{meanings in the input files} & \textbf{gq's unique choice} \\
 \midrule\endhead
@@ -465,10 +475,12 @@ Each row lists the different objects that one symbol denotes in the input files,
 {}tilde & transpose (4, 5, 6); complex conjugate of a unit bi-\allowbreak{}quaternion (11) & tilde only on $\tilde{\mathbf g}$ \\
 {}$L$, $S$ & ${\rm SL}(2,\mathbb C)$ matrices and changes of representation (1) & $M_{\rm LL}(\mathbf g)$, $\mathsf S_{\rm LL}(\mathbf g)$; a change of representation by $\mathbf g(x)$ \\
 {}$A$, $B$ & four objects each, by number of indices (1); spinor indices (1, 5); frame indices (14) & $\mathcal B_\mu$ only; frame indices $I,J,K,L$ \\
-{}$W$ & (reserved) & not used in gq, to avoid confusion with the W boson of the Standard Model \\
+{}$W$ & (reserved) & the capital letter is not used in gq, in any font, to avoid confusion with the W boson of the Standard Model (the weight of a pair state of the superfluid is the small sans-serif $\mathsf w_\ell$) \\
 \bottomrule
 \end{longtable}}
 \textbf{Collisions inside gq itself, found and removed in version 4.} The Planck mass: $M_{\rm Pl}$ had been registered as the reduced mass and used as $G_{\rm Newton}^{-1/2}$; now $M_{\rm Pl}$ and $\bar M_{\rm Pl}$ (Section 1). The letter $r$: registered as a spin label and used as the radial coordinate; the spin labels are now $s,s'$. The energy-momentum tensor: registered as $T^{\mu\nu}$, written $\Theta_{\mu\nu}$ since the gravity stage. The letter $\Omega$: the spinor connection $\Omega_\mu$ and the density ratios $\Omega_{\rm mat}$ and so on are told apart by their subscripts (a Greek index against a roman word), and no gq document uses both. The letters $\mu$ and $K$ are indices and name no object: the mass of a collective mode is $m_{\rm mode}$ and the constant of a cold gas is $\mathsf K_{\rm gas}$.
+
+\textbf{Collisions inside gq itself, found and removed in version 6.} They were found when the symbols of the motion of the superfluid in time were entered into the registry. The label of a pair state had been written with the letter $j$, which Section 2.1 keeps for the three directions of space; it is now $\ell$. The density of states at the Fermi surface had been written $N_{\rm F}$, which differs from the dark fermion number $N_{\rm f}$ only by a capital letter in the subscript; it is now $\mathsf D_{\rm F}$. The weight of a pair state had been written with a capital sans-serif W, against the last row of the table above; it is now $\mathsf w_\ell$. The programs keep their own names for these quantities (\texttt{N\_\allowbreak{}F}, \texttt{W}), and the documents say so where they quote a line of a program.
 
 \section*{7. Promulgation: the rules that every later file of gq follows}
 \addcontentsline{toc}{section}{7. Promulgation: the rules that every later file of gq follows}
@@ -503,6 +515,7 @@ Each row lists the different objects that one symbol denotes in the input files,
 {}occurrence lists & \texttt{python3 code/\allowbreak{}python/\allowbreak{}audit\_\allowbreak{}\allowbreak{}symbols.py} (Python 3.15.2, standard library), output in \texttt{build/\allowbreak{}symbol\_\allowbreak{}\allowbreak{}audit/\allowbreak{}} (not committed, because it quotes the input files) \\
 {}fingerprints & \texttt{shasum -\allowbreak{}a 256}, in \texttt{provenance/\allowbreak{}input\_\allowbreak{}\allowbreak{}files.sha256} \\
 {}this document & written by hand in Markdown; converted by \texttt{code/\allowbreak{}python/\allowbreak{}md2tex.py} and compiled by \texttt{code/\allowbreak{}scripts/\allowbreak{}build\_\allowbreak{}\allowbreak{}doc.sh} (latexmk 4.88, pdfTeX of TeX Live 2026) \\
+{}version 6 & 5 December 2026: the symbols of the motion of the superfluid in time added (Section 2.5); three collisions of the project with itself found in doing so and removed (end of Section 6) \\
 {}version 5 & 5 December 2026: the author's definition of XXX put in (Section 2.5, Section 8 item 4); the earlier reading "XXX = the compact group" was wrong and is withdrawn \\
 {}version 4 & 5 December 2026: the registry was compared, symbol by symbol, with the tables of symbols of the gravity stage and of the dark energy stage; four collisions of the project with itself were found and removed (end of Section 6) \\
 {}author of the audit & the assistant of PROJECT gq, for Patrick Lee Nash, Ph.D. \\

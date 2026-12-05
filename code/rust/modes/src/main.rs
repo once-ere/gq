@@ -482,6 +482,8 @@ fn main() {
     show("III. density n_N of the superfluid (benchmark)", n0, &mut res);
     show("III. dn_N/dmu_N", dn, &mut res);
     show("III. check: (1/8) dn_N/dmu_N", dn / 8.0, &mut res);
+    // the coefficient of (grad phi)^2 in the Lagrangian of the phase: (n_N/(2 mu_N)) (1/2)^2
+    show("III. coefficient of the gradient term of the phase, n_N/(8 mu_N)", n0 / (8.0 * MU), &mut res);
     show("III. check: kinetic coefficient of the phase from the kernels / ((1/8) dn_N/dmu_N) - 1", phase_kin / (dn / 8.0) - 1.0, &mut res);
     ok &= (phase_kin / (dn / 8.0) - 1.0).abs() < 1e-6;
     show("III. electric mass of the boson B in the superfluid, m_el/g_N = sqrt(dn_N/dmu_N)", dn.sqrt(), &mut res);

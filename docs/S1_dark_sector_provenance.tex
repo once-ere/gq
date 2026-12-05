@@ -48,9 +48,9 @@ The files of the document and the tables written by its programs, as they were w
 
 \begin{Verbatim}[fontsize=\small,frame=single,breaklines=true,breakanywhere=true]
 docs/S1_dark_sector.md   (78698 bytes)
-    sha256 d0f8e51129b00a3ee2809228998e454463f0cce1fd0f101b3d4590ce44f41d82
+    sha256 ceea2eb25f036b52fb872f3c06481ae017e5804f39ef7206b334c1d868a5d8a9
 docs/S1_dark_sector.tex   (84814 bytes)
-    sha256 6c82cbcf59197617a8a84d7609ac84e88be260c778b39d6c6c4e7b468e1588b6
+    sha256 485a5c057591d9f8c503652b7bcfd3b6d49bad6327bd95b0331ce18f0feecd76
 reports/dark/algebra_wolfram.tsv   (1560 bytes)
     sha256 018cb0e11e4b81a3217443b0d1d90f46db66922ceabdddc605077ae3f9e1625a
 reports/dark/first_breaking_rust.tsv   (647 bytes)
@@ -536,8 +536,8 @@ Execution record of the program \texttt{dark\_\allowbreak{}algebra\_\allowbreak{
 program         dark_algebra_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/check_dark_sector.wls
-started (UTC)   2026-12-05T04:45:18Z
-run time        1 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T05:29:13Z
+run time        2 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    12
 output sha256   09a550df04dd8e792c385880dab597b25572297eea5c76e8ffc4d2b94f2f0b8d
@@ -756,7 +756,7 @@ Execution record of the program \texttt{dark\_\allowbreak{}breaking\_\allowbreak
 program         dark_breaking_rust
 language        Rust
 command         cd code/rust/dark_breaking && timeout -k 10 360 cargo run --release -q
-started (UTC)   2026-12-05T04:45:19Z
+started (UTC)   2026-12-05T05:29:15Z
 run time        0 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    15
@@ -902,7 +902,7 @@ Execution record of the program \texttt{dark\_\allowbreak{}breaking\_\allowbreak
 program         dark_breaking_python
 language        Python
 command         timeout -k 10 360 python3 code/python/dark_breaking.py
-started (UTC)   2026-12-05T04:45:19Z
+started (UTC)   2026-12-05T05:29:15Z
 run time        0 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    11
@@ -996,7 +996,7 @@ Execution record of the program \texttt{dark\_\allowbreak{}breaking\_\allowbreak
 program         dark_breaking_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/dark_breaking.wls
-started (UTC)   2026-12-05T04:45:19Z
+started (UTC)   2026-12-05T05:29:15Z
 run time        7 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    13

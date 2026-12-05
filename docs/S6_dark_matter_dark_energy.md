@@ -1083,7 +1083,7 @@ Execution record of the program `axial_wolfram`:
 program         axial_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/check_axial.wls
-started (UTC)   2026-12-05T04:45:50Z
+started (UTC)   2026-12-05T05:29:50Z
 run time        2 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    11
@@ -1648,7 +1648,7 @@ Execution record of the program `darkenergy_rust`:
 program         darkenergy_rust
 language        Rust
 command         cd code/rust/darkenergy && timeout -k 10 360 cargo run --release -q
-started (UTC)   2026-12-05T04:45:52Z
+started (UTC)   2026-12-05T05:29:53Z
 run time        42 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    64
@@ -2086,8 +2086,8 @@ Execution record of the program `darkenergy_python`:
 program         darkenergy_python
 language        Python
 command         timeout -k 10 360 python3 code/python/darkenergy.py
-started (UTC)   2026-12-05T04:46:34Z
-run time        1 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T05:30:35Z
+run time        0 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    117
 output sha256   28c815856f77e1ad4a8a2a4022d516b563df3b2ed00049ef1aedaddbe0739a45
@@ -2374,8 +2374,8 @@ Execution record of the program `darkenergy_wolfram`:
 program         darkenergy_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/darkenergy.wls
-started (UTC)   2026-12-05T04:46:35Z
-run time        4 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T05:30:35Z
+run time        5 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    17
 output sha256   98ff510d69dd3c8634c1cfcc2e5bc19cde0fc1224149479c2398d1a6929dbab0
@@ -2570,7 +2570,7 @@ Execution record of the program `eos_rust`:
 program         eos_rust
 language        Rust
 command         cd code/rust/eos && timeout -k 10 360 cargo run --release -q
-started (UTC)   2026-12-05T04:45:31Z
+started (UTC)   2026-12-05T05:29:28Z
 run time        0 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    13
@@ -3251,7 +3251,7 @@ Execution record of the program `gravity_rust`:
 program         gravity_rust
 language        Rust
 command         cd code/rust/gravity && timeout -k 10 360 cargo run --release -q
-started (UTC)   2026-12-05T04:45:38Z
+started (UTC)   2026-12-05T05:29:37Z
 run time        3 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    85
@@ -3545,8 +3545,8 @@ Execution record of the program `torsion_wolfram`:
 program         torsion_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/check_torsion.wls
-started (UTC)   2026-12-05T04:45:37Z
-run time        1 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T05:29:35Z
+run time        2 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    14
 output sha256   4f5cd05bc42a46b8b32e5035b16c6b17bf204b8d364579d6cc27dba22435c07b

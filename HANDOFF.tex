@@ -19,7 +19,7 @@
 \renewcommand{\arraystretch}{1.25}
 \title{Handoff of PROJECT gq: how to continue}
 \author{PROJECT gq (for Patrick Lee Nash, Ph.D.)}
-\date{5 December 2026, version 2}
+\date{5 December 2026, version 3}
 \begin{document}
 \maketitle
 \tableofcontents
@@ -42,19 +42,19 @@
 \section*{2. State of the work}
 \addcontentsline{toc}{section}{2. State of the work}
 {\small
-\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr 0.222\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.394\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.384\linewidth-2\tabcolsep\relax}}
+\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr 0.212\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.414\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.373\linewidth-2\tabcolsep\relax}}
 \toprule
 \textbf{item of the task} & \textbf{state} & \textbf{files} \\
 \midrule\endhead
-{}rule 8: registry of symbols & done (version 5) & \texttt{docs/\allowbreak{}MASTER\_\allowbreak{}\allowbreak{}provenance.*} \\
+{}rule 8: registry of symbols & done (version 6) & \texttt{docs/\allowbreak{}MASTER\_\allowbreak{}\allowbreak{}provenance.*} \\
 {}[7](i)-\allowbreak{}(iv): Lord's paper & done, version 2, with its provenance file & \texttt{docs/\allowbreak{}S7\_\allowbreak{}\allowbreak{}Lord\_\allowbreak{}\allowbreak{}gauge\_\allowbreak{}\allowbreak{}theory.*}, \texttt{docs/\allowbreak{}S7\_\allowbreak{}\allowbreak{}Lord\_\allowbreak{}\allowbreak{}gauge\_\allowbreak{}\allowbreak{}theory\_\allowbreak{}\allowbreak{}provenance.*} \\
 {}[1]-\allowbreak{}[3], first part: dark spinor, group, potential, first breaking, the pair & done, version 4, with its provenance file & \texttt{docs/\allowbreak{}S1\_\allowbreak{}\allowbreak{}dark\_\allowbreak{}\allowbreak{}sector.*}, \texttt{docs/\allowbreak{}S1\_\allowbreak{}\allowbreak{}dark\_\allowbreak{}\allowbreak{}sector\_\allowbreak{}\allowbreak{}provenance.*} \\
 {}[4], [5] first part: the superfluid by three methods & done, version 3, with its provenance file & \texttt{docs/\allowbreak{}S4\_\allowbreak{}\allowbreak{}superfluid.*}, \texttt{docs/\allowbreak{}S4\_\allowbreak{}\allowbreak{}superfluid\_\allowbreak{}\allowbreak{}provenance.*} \\
 {}[7](v)-\allowbreak{}(vi): coupling to gravity & done, version 2 (with the author's definition of XXX), with its provenance file & \texttt{docs/\allowbreak{}S8\_\allowbreak{}\allowbreak{}gravity.*}, \texttt{docs/\allowbreak{}S8\_\allowbreak{}\allowbreak{}gravity\_\allowbreak{}\allowbreak{}provenance.*} \\
 {}[3], [6]: dark matter and dark energy & done, version 1, with its provenance file (results: Section 4.6) & \texttt{docs/\allowbreak{}S6\_\allowbreak{}\allowbreak{}dark\_\allowbreak{}\allowbreak{}matter\_\allowbreak{}\allowbreak{}dark\_\allowbreak{}\allowbreak{}energy.*}, \texttt{docs/\allowbreak{}S6\_\allowbreak{}\allowbreak{}dark\_\allowbreak{}\allowbreak{}matter\_\allowbreak{}\allowbreak{}dark\_\allowbreak{}\allowbreak{}energy\_\allowbreak{}\allowbreak{}provenance.*} \\
-{}[5], rest & document version 1 done (field equation of the pair field in time, amplitude mode, gauge bosons in the superfluid, strength of the pairing; results in Section 4.7); its provenance file is still to be written & \texttt{docs/\allowbreak{}S5\_\allowbreak{}\allowbreak{}superfluid\_\allowbreak{}\allowbreak{}modes.*} \\
+{}[5], rest & done, version 2, with its provenance file (field equation of the pair field in time, amplitude mode, gauge bosons in the superfluid, strength of the pairing; results in Section 4.7) & \texttt{docs/\allowbreak{}S5\_\allowbreak{}\allowbreak{}superfluid\_\allowbreak{}\allowbreak{}modes.*}, \texttt{docs/\allowbreak{}S5\_\allowbreak{}\allowbreak{}superfluid\_\allowbreak{}\allowbreak{}modes\_\allowbreak{}\allowbreak{}provenance.*} \\
 {}[8]: the manuscript & not started (Section 5.3) &  \\
-{}incidents & two runs exceeded 360 seconds (notes T1, T2, each with a handoff); one deviation from rule 0 (note D1); one value written without a computation, with a false statement about it (note D2), after which the assistant paused as rule 2 requires & \texttt{provenance/\allowbreak{}timeouts/\allowbreak{}}, \texttt{provenance/\allowbreak{}deviations/\allowbreak{}} \\
+{}incidents & two runs exceeded 360 seconds (notes T1, T2, each with a handoff); one deviation from rule 0 (note D1); one value written without a computation, with a false statement about it (note D2), after which the assistant paused as rule 2 requires; the owner ended the pause 41 minutes later (Section 8, item 4) & \texttt{provenance/\allowbreak{}timeouts/\allowbreak{}}, \texttt{provenance/\allowbreak{}deviations/\allowbreak{}} \\
 \bottomrule
 \end{longtable}}
 All 26 programs of the repository are executed by \texttt{code/\allowbreak{}scripts/\allowbreak{}run\_\allowbreak{}all.sh} (about two minutes), which records each execution in \texttt{reports/\allowbreak{}runs/\allowbreak{}}. All documents are rebuilt by \texttt{code/\allowbreak{}scripts/\allowbreak{}build\_\allowbreak{}all.sh}.
@@ -94,11 +94,11 @@ Units $c=\hbar=1$; momentum cutoff $\mathsf k_{\max}=1$ in the numbers.
 \addcontentsline{toc}{section}{5. What remains, in order}
 \textbf{5.1 (done.)} The final analysis of dark matter and dark energy is Section 4.6.
 
-\textbf{5.2 The rest of item [5].} Done except for the provenance file of its document (to be written in the form of the other provenance files: nine sections, every statement with its evidence, the three programs and their outputs, and the incident of note D2 in its Section 8). Not done and stated as such in the document: a gradient term of the amplitude; the gap equation with the full zeugon propagator.
+\textbf{5.2 The rest of item [5].} Done, with its provenance file. Not done and stated as such in the document: a gradient term of the amplitude; the gap equation with the full zeugon propagator. In this document and in every later one the label of a pair state of the superfluid is $\ell$, the weight of a pair state is $\mathsf w_\ell$ (the capital letter W is not used in the project) and the density of states at the Fermi surface is $\mathsf D_{\rm F}$; the programs print these under their own names (\texttt{W}, \texttt{N\_\allowbreak{}F}).
 
 \textbf{5.3 The manuscript (item [8]).} REVTeX 4.2, class options \texttt{aps,prd,twocolumn,superscriptaddress,nofootinbib,floatfix, longbibliography}; title "Toward Quantum Gravity"; author Patrick Lee Nash, Ph.D.; affiliation placeholder "PROJECT QuantumGravity"; never his postal or e-mail address. Appendices "Definitions" and "Symbols"; worked examples of every object; complete in itself; a Supplemental Material sentence and a Data Availability statement are the only places that mention other files; cover letter and submission information as \texttt{.md}, \texttt{.tex}, \texttt{.pdf}. Ask the author once, when the bibliography is written, whether his own papers are listed. Never log in to the journal's server and never submit.
 
-\textbf{5.4 Housekeeping.} Add the symbols of the gravity and dark energy stages to the MASTER provenance (version 4); correct there the meaning of $M_{\rm Pl}$ (it is $G_{\rm Newton}^{-1/2}$ in all results; the reduced mass is $\bar M_{\rm Pl}$); remove from it the sentences that send the reader to other documents; bring the task record up to date; rebuild; push.
+\textbf{5.4 Housekeeping.} Done up to version 6 of the MASTER provenance (the symbols of every finished stage are in its registry). Still to do with the manuscript: add the symbols that the manuscript introduces; bring the task record and this file up to date; rebuild; push.
 
 \section*{6. Commands}
 \addcontentsline{toc}{section}{6. Commands}
@@ -130,6 +130,7 @@ A document prints program listings and outputs inside itself, between marker lin
 \item (Answered on 5 December 2026.) The task refers to parts B.2, C.4, D.13, E.10 and F of a text that is not among the files of the project; the author said: use your own choices (they are: the project chooses the symbol of the dark spinor; its own checks of Lord's Section 4; its own analysis of torsion; the task record and this file; its own list of supplements). \textbf{The placeholder XXX is defined by the author:} it is NOT the compact gauge group; the gauge group is ${\rm SL}(2,\mathbb C)$ combined, as a semidirect product, with XXX. For the gauge group of the project XXX is the translations together with the compact group, $\mathbb R^{3,1}\times{\rm SU}(2)_{\rm I}\times{\rm U}(1)_{\rm N}$; its gauge fields are the translation field $\mathfrak b^I{}_\mu$ and the compact fields; the full covariant derivative with all gauge fields is $\mathcal D_I=\mathfrak e_I{}^\mu\mathcal D_\mu$ with the tetrad $\mathfrak e^I{}_\mu=\partial_\mu\mathcal X^I+\omega^I{}_{J\mu}\mathcal X^J+\mathfrak b^I{}_\mu$ (exact checks G1, C7, C8). The manuscript must use this meaning.
 \item Whether the history of the repository should be rewritten to remove the tables and two figure files that were written before 5 December 01:10 UTC with the forbidden Wolfram copy (the current files were all made with the licensed one). Asked on 5 December 2026.
 \item Whether his own published papers are to be listed in the bibliography of the manuscript (to be asked once, when the bibliography is written).
-\item After the incident of note D2 (5 December 2026, 04:35 UTC) the assistant paused, as rule 2 of the project requires, and asked the owner whether to continue. Nothing more is to be done until he answers. The next steps then are: the provenance file of the document on the superfluid in motion; the manuscript (Section 5.3); the final update of the task record and of this file.
+\item (Answered on 5 December 2026.) After the incident of note D2 (04:35 UTC) the assistant paused, as rule 2 of the project requires, and asked the owner whether to continue. He answered at 05:16 UTC: "push everything you have to repo NOW , then continue all stages and do not stop". The work was resumed. What remains: the manuscript (Section 5.3), then the final update of the task record and of this file.
+\item \textbf{A lesson about messages.} A message of the owner reaches the assistant only between its working steps. Read the thread and the project chat between the parts of a long step, so that no message waits for hours.
 \end{enumerate}
 \end{document}

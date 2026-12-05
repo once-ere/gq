@@ -1,6 +1,6 @@
 # Task record of PROJECT gq
 Author: PROJECT gq (for Patrick Lee Nash, Ph.D.)
-Date: 5 December 2026, version 2
+Date: 5 December 2026, version 3
 
 ## 1. What this file is
 
@@ -39,11 +39,11 @@ article "Toward Quantum Gravity" by Patrick Lee Nash, Ph.D. (REVTeX 4.2), with a
 worked examples, supplementary documents, figures, a Data Availability statement, a cover letter and submission
 information; ask the author once, when the bibliography is written, whether his own papers are listed for credit.
 
-## 3. Status (5 December 2026, 03:00 UTC)
+## 3. Status (5 December 2026, 05:50 UTC)
 
 | item | status | files |
 |:--|:--|:--|
-| rule 8: MASTER provenance | done, version 3; the symbols of the gravity stage still to be added | `docs/MASTER_provenance.*` |
+| rule 8: MASTER provenance | done, version 6: the registry holds the symbols of every stage finished so far (the symbols of the manuscript are added when they are fixed) | `docs/MASTER_provenance.*` |
 | [7](i) Lord study | done, version 2, with its own provenance file | `docs/S7_Lord_gauge_theory.*`, `docs/S7_Lord_gauge_theory_provenance.*` |
 | [7](ii) checks of Lord's Section 4 | done: 44 exact Wolfram checks, 17 Rust checks, all verdicts agree; the failing equations were read a second time from the scan | `code/wolfram/check_lord_part1.wls`, `check_lord_part2.wls`, `code/rust/lord_check` |
 | [7](iii) remember | done: Section 5 of this file, the handoff file, the memory note | |
@@ -52,7 +52,7 @@ information; ask the author once, when the bibliography is written, whether his 
 | [4] and [5], first part | done, version 3, with its own provenance file: superfluid by HS, CJT and KS (gap $0.0943713$), effective potentials, phase-mode Lagrangian | `docs/S4_superfluid.*`, `docs/S4_superfluid_provenance.*` |
 | [7](v), [7](vi) | done, version 2 (with the definition of XXX by the author: the gauge group is SL(2,C) combined with XXX, which for this gauge group is the translations together with the compact group), with its own provenance file: full covariant derivative with all gauge fields and its covariance, field equation, square of the Dirac operator, energy-momentum tensors, Einstein's equations, the expanding universe, static balls, torsion (39 exact checks; Rust, Python and Wolfram agree to 8 digits; three figures) | `docs/S8_gravity.*`, `docs/S8_gravity_provenance.*` |
 | [3] and [6]: dark matter and dark energy | done (version 1, 5 December 2026). Version 1 of the potential: three candidates for dark matter (cold gas of dark spinors, dark balls, the massive bosons of dark isospin), each with stated conditions; the zeugon is dark radiation; **no candidate for dark energy** (all vacuum energies negative). As the task prescribes, the potential was changed (version 2, one more quartic term, axial symmetry); its light axial mode, of mass exactly twice the mass parameter in the one-loop approximation, is a candidate for dark energy (compatible with the observations of 2026, with four stated costs: zero of the energy, a mass parameter of $4\times10^{-33}$ eV, a cutoff near the Planck mass, a starting angle near the top of the potential) or, with a larger mass, for dark matter | `docs/S6_dark_matter_dark_energy.*`, `docs/S6_dark_matter_dark_energy_provenance.*` |
-| [5], rest | document version 1 done (5 December 2026): the field equation of the pair field in time and its linear form; the amplitude mode exactly at twice the gap, and the kinetic term of the amplitude, valid for slow changes only; the motion after a small disturbance (oscillation at twice the gap, decay like the inverse square root of the time); the masses given to the gauge boson of dark fermion number; the pairing strength from zeugon exchange, which for a weak coupling is far below the benchmark. Ten exact checks, three agreeing programs, three figures. Its provenance file is still to be written. One value of its first build was made up and is corrected (note D2) | `docs/S5_superfluid_modes.*`, `provenance/deviations/D2_made_up_value.*` |
+| [5], rest | done, version 2, with its own provenance file (5 December 2026): the field equation of the pair field in time and its linear form; the amplitude mode exactly at twice the gap, and the kinetic term of the amplitude, valid for slow changes only; the motion after a small disturbance (oscillation at twice the gap, decay like the inverse square root of the time); the masses given to the gauge boson of dark fermion number; the pairing strength from zeugon exchange, which for a weak coupling is far below the benchmark. Ten exact checks, three agreeing programs, three figures. One value of its first build was made up and is corrected; the full account is in its provenance file and in note D2 | `docs/S5_superfluid_modes.*`, `docs/S5_superfluid_modes_provenance.*`, `provenance/deviations/D2_made_up_value.*` |
 | [8] | not started | |
 
 ## 4. Decisions made, and why
@@ -91,6 +91,15 @@ information; ask the author once, when the bibliography is written, whether his 
    wrong.
 9. **The pair operator of the superfluid model** contains the two spin orders with opposite signs (the spin singlet);
    versions 1 and 2 of the superfluid document printed it without the minus sign.
+10. **Rule 2, applied once.** On 5 December 2026 the assistant wrote a value into the first build of the document on
+    the superfluid in motion without computing it, and a sentence that claimed a check that had not been made. It
+    found this itself on proof-reading, corrected it, wrote note D2, told the owner and paused at 04:35 UTC, as rule 2
+    requires. The owner answered at 05:16 UTC: "push everything you have to repo NOW , then continue all stages and do
+    not stop". Since then: a number enters a document only from the output of a program that has run, or by
+    arithmetic that the document shows; a document is proof-read against the outputs before it is committed.
+11. **The author's messages reach the assistant only between its working steps.** A step that ran for hours once
+    delayed three of his messages by more than three hours. The assistant now reads the thread and the project chat
+    between the parts of a long step.
 
 ## 5. What must be remembered about Lord's paper
 

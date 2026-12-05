@@ -32,9 +32,9 @@ although its content stays the same.
 <!-- GQ:HASH docs/S4_superfluid.md docs/S4_superfluid.tex reports/superfluid/results_rust.tsv reports/superfluid/recursion_rust.tsv reports/superfluid/potentials_rust.tsv reports/superfluid/results_python.tsv reports/superfluid/results_wolfram.tsv -->
 ```
 docs/S4_superfluid.md   (58864 bytes)
-    sha256 7e29792e0cad6e3850a21cc6083dbd1a8a533695a745dca2fd0c4cc8904ca839
+    sha256 ba958d72b3776373c2f980a0c450e8340b495cb147078afa29bd2f3af42c522f
 docs/S4_superfluid.tex   (63949 bytes)
-    sha256 a405ed84ce37f91fc11c5c79de5ecbd0105c796918f3471db37514872f893741
+    sha256 0cd78de57284e49b25468f954b9d455afafe8e2017677c096a76383c4a3ea7c2
 reports/superfluid/results_rust.tsv   (1185 bytes)
     sha256 3b9752235ecd2b7a3763552c1e789d41645a7197e7a4b42357db533ba1b64b98
 reports/superfluid/recursion_rust.tsv   (382 bytes)
@@ -682,7 +682,7 @@ Execution record of the program `superfluid_rust`:
 program         superfluid_rust
 language        Rust
 command         cd code/rust/superfluid && timeout -k 10 360 cargo run --release -q
-started (UTC)   2026-12-05T04:45:26Z
+started (UTC)   2026-12-05T05:29:22Z
 run time        1 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    33
@@ -871,7 +871,7 @@ Execution record of the program `superfluid_python`:
 program         superfluid_python
 language        Python
 command         timeout -k 10 360 python3 code/python/superfluid.py
-started (UTC)   2026-12-05T04:45:27Z
+started (UTC)   2026-12-05T05:29:23Z
 run time        0 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    9
@@ -974,8 +974,8 @@ Execution record of the program `superfluid_wolfram`:
 program         superfluid_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/superfluid.wls
-started (UTC)   2026-12-05T04:45:27Z
-run time        4 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T05:29:23Z
+run time        5 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    11
 output sha256   c9134e1f7cb57cb7571cb96e91d43a65d8c7714c835d0ff19c684234abf42d29

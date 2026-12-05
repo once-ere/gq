@@ -1,6 +1,6 @@
 # The superfluid of dark spinor pairs in motion: the field equation of the pair field, the amplitude mode, the gauge bosons in the superfluid, and the strength of the pairing
 Author: PROJECT gq (prepared for Patrick Lee Nash, Ph.D.)
-Date: 5 December 2026, version 1
+Date: 5 December 2026, version 2
 
 ## 0. What this document is
 
@@ -38,16 +38,16 @@ built-in check exposed.
 | $\Psi$ | the dark spinor: a quantized fermion field with eight anticommuting components, a Dirac spinor that is a doublet of dark isospin with the members $(+)$ and $(-)$ |
 | $m_\star$ | the mass of both members after the first symmetry breaking; benchmark $0.428345\,\mathsf k_{\max}$ |
 | $\mu_{\rm N}$, $n_{\rm N}$ | the chemical potential and the density of dark fermion number; benchmark $\mu_{\rm N}=0.6\,\mathsf k_{\max}$ |
-| $\mathsf k_{\rm F}$, $N_{\rm F}$ | the Fermi momentum $\sqrt{\mu_{\rm N}^2-m_\star^2}$ and the density of states of one fermion mode at the Fermi surface, $\mathsf k_{\rm F}\mu_{\rm N}/(2\pi^2)$ |
+| $\mathsf k_{\rm F}$, $\mathsf D_{\rm F}$ | the Fermi momentum $\sqrt{\mu_{\rm N}^2-m_\star^2}$ and the density of states of one fermion mode at the Fermi surface, $\mathsf k_{\rm F}\mu_{\rm N}/(2\pi^2)$ |
 | $\epsilon_k$ | $\sqrt{k^2+m_\star^2}$, the energy of a dark spinor of momentum $k$ |
 | $G_{\rm pair}$ | the coupling of the pairing interaction; benchmark $12/\mathsf k_{\max}^2$ |
 | $\Delta=\Delta_1+i\Delta_2$ | the pair field (a complex number for a uniform state); $\vert\Delta\vert$ is the gap; $\Delta_0$ its value in the ground state (benchmark $0.0943713$); $\varphi_\Delta$ its phase |
-| $j$ | label of a *mode*: a momentum $k_j$ of the grid of the momentum integral, and the kind of pair (particles or antiparticles) |
-| $\xi_j$ | the energy of mode $j$: $\epsilon_k-\mu_{\rm N}$ for a pair of particles, $-(\epsilon_k+\mu_{\rm N})$ for a pair of antiparticles |
-| $E_j$ | $\sqrt{\xi_j^2+\vert\Delta\vert^2}$; $2E_j$ is the energy needed to break the pair of mode $j$ |
-| $\mathsf W_j$ | the weight of mode $j$ in a sum over modes: $2\,w_j\,k_j^2/(2\pi^2)$ with the weight $w_j$ of the node of the integral; the 2 counts the two spin orders of a pair. $\sum_j\mathsf W_jF(\xi_j)$ is twice the integral $\int\frac{d^3k}{(2\pi)^3}$ of $F$ over both kinds of pairs |
-| $\vec{\mathsf s}_j=(\mathsf s^x_j,\mathsf s^y_j,\mathsf s^z_j)$ | the pseudospin of mode $j$ (Section 2), a vector of length $\tfrac12$ |
-| $\vec{\mathsf b}_j$ | the vector $(2\Delta_1,-2\Delta_2,-2\xi_j)$ about which the pseudospin of mode $j$ turns |
+| $\ell$ | label of a *mode*: a momentum $k_\ell$ of the grid of the momentum integral, and the kind of pair (particles or antiparticles) |
+| $\xi_\ell$ | the energy of mode $\ell$: $\epsilon_k-\mu_{\rm N}$ for a pair of particles, $-(\epsilon_k+\mu_{\rm N})$ for a pair of antiparticles |
+| $E_\ell$ | $\sqrt{\xi_\ell^2+\vert\Delta\vert^2}$; $2E_\ell$ is the energy needed to break the pair of mode $\ell$ |
+| $\mathsf w_\ell$ | the weight of mode $\ell$ in a sum over modes: $2k_\ell^2/(2\pi^2)$ times the weight of the node $k_\ell$ in the quadrature of the momentum integral; the 2 counts the two spin orders of a pair. $\sum_\ell\mathsf w_\ell F(\xi_\ell)$ is twice the integral $\int\frac{d^3k}{(2\pi)^3}$ of $F$ over both kinds of pairs (in the programs the weight has the name W) |
+| $\vec{\mathsf s}_\ell=(\mathsf s^x_\ell,\mathsf s^y_\ell,\mathsf s^z_\ell)$ | the pseudospin of mode $\ell$ (Section 2), a vector of length $\tfrac12$ |
+| $\vec{\mathsf b}_\ell$ | the vector $(2\Delta_1,-2\Delta_2,-2\xi_\ell)$ about which the pseudospin of mode $\ell$ turns |
 | $\omega_{\rm osc}$ | the frequency of a small oscillation (time dependence $e^{-i\omega_{\rm osc}t}$) |
 | $\mathsf K_{11}$, $\mathsf K_{12}$, $\mathsf K_{22}$ | the kernels of the linear field equation (Section 3); $\mathsf J$ and $\mathsf X$ are the two sums over modes in them |
 | $V^{\rm X}_{\rm eff}$, $\mathcal L^{\rm X}$ | the effective potential and the effective Lagrangian of the method X (HS, CJT or KS); at the minimum the three potentials agree, and $V''$ is their common second derivative with respect to $\vert\Delta\vert$ there |
@@ -59,7 +59,7 @@ built-in check exposed.
 | $m_{\rm D}$ | the screening mass of the zeugon in the unpaired gas |
 | $\alpha_{\mathcal Z}$ | $g_{\rm I}^2/(16\pi)$: the strength of the zeugon force between two dark spinors, in the place where electrodynamics has the fine-structure constant |
 | $G_{\mathcal Z}$ | the pairing coupling that the exchange of one zeugon provides |
-| $C_{\rm wc}$ | the constant of the gap equation at weak coupling, $1/G_{\rm pair}=2N_{\rm F}\ln(1/\Delta_0)+C_{\rm wc}$ |
+| $C_{\rm wc}$ | the constant of the gap equation at weak coupling, $1/G_{\rm pair}=2\mathsf D_{\rm F}\ln(1/\Delta_0)+C_{\rm wc}$ |
 | $\kappa_{\rm E}$, $M_{\rm Pl}$ | $8\pi G_{\rm Newton}$ with Newton's constant $G_{\rm Newton}$; the Planck mass $G_{\rm Newton}^{-1/2}$ |
 
 **Words.** *Pair field*: the order parameter of the superfluid, the expectation value of the operator that removes a
@@ -82,25 +82,25 @@ the energy $2(\epsilon_k-\mu_{\rm N})$ and the dark fermion number $+2$, and a p
 $2(\epsilon_k+\mu_{\rm N})$ and the dark fermion number $-2$.
 
 **Pseudospins.** A given pair state is either empty or filled. Such a two-state system is a spin $\tfrac12$: for each
-mode $j$ define the *pseudospin* $\vec{\mathsf s}_j$ by
-$$\mathsf s^x_j-i\,\mathsf s^y_j=\text{(the pair amplitude of mode }j),$$
-$$\mathsf s^z_j=\begin{cases}(\text{occupation of the pair})-\tfrac12&\text{for a pair of particles, with }\xi_j=\epsilon_k-\mu_{\rm N},\\[2pt]\tfrac12-(\text{occupation of the pair})&\text{for a pair of antiparticles, with }\xi_j=-(\epsilon_k+\mu_{\rm N}).\end{cases}$$
+mode $\ell$ define the *pseudospin* $\vec{\mathsf s}_\ell$ by
+$$\mathsf s^x_\ell-i\,\mathsf s^y_\ell=\text{(the pair amplitude of mode }\ell),$$
+$$\mathsf s^z_\ell=\begin{cases}(\text{occupation of the pair})-\tfrac12&\text{for a pair of particles, with }\xi_\ell=\epsilon_k-\mu_{\rm N},\\[2pt]\tfrac12-(\text{occupation of the pair})&\text{for a pair of antiparticles, with }\xi_\ell=-(\epsilon_k+\mu_{\rm N}).\end{cases}$$
 The opposite definition for antiparticles is forced by the dark fermion number: to create a pair of antiparticles
 lowers it by 2, exactly as to remove a pair of particles does, so both kinds of pairs couple to the pair field in the
-same way only with this definition. With it, $2\sum_j\mathsf W_j\mathsf s^z_j$ is the density of dark fermion number (up to a
-constant) for both kinds, and a change of the chemical potential shifts every $\xi_j$ by the same amount.
+same way only with this definition. With it, $2\sum_\ell\mathsf w_\ell\mathsf s^z_\ell$ is the density of dark fermion number (up to a
+constant) for both kinds, and a change of the chemical potential shifts every $\xi_\ell$ by the same amount.
 
-**The equations.** In the mean field the energy is $\sum_j\mathsf W_j\,2\xi_j\mathsf s^z_j-\vert\Delta\vert^2/G_{\rm pair}$ with the pair field
-$$\Delta_1=G_{\rm pair}\sum_j\mathsf W_j\,\mathsf s^x_j,\qquad\Delta_2=-G_{\rm pair}\sum_j\mathsf W_j\,\mathsf s^y_j ,$$
-and each pseudospin turns about its own vector $\vec{\mathsf b}_j$:
-$$\boxed{\ \frac{d\vec{\mathsf s}_j}{dt}=\vec{\mathsf s}_j\times\vec{\mathsf b}_j,\qquad\vec{\mathsf b}_j=(2\Delta_1,\,-2\Delta_2,\,-2\xi_j)\ }$$
+**The equations.** In the mean field the energy is $\sum_\ell\mathsf w_\ell\,2\xi_\ell\mathsf s^z_\ell-\vert\Delta\vert^2/G_{\rm pair}$ with the pair field
+$$\Delta_1=G_{\rm pair}\sum_\ell\mathsf w_\ell\,\mathsf s^x_\ell,\qquad\Delta_2=-G_{\rm pair}\sum_\ell\mathsf w_\ell\,\mathsf s^y_\ell ,$$
+and each pseudospin turns about its own vector $\vec{\mathsf b}_\ell$:
+$$\boxed{\ \frac{d\vec{\mathsf s}_\ell}{dt}=\vec{\mathsf s}_\ell\times\vec{\mathsf b}_\ell,\qquad\vec{\mathsf b}_\ell=(2\Delta_1,\,-2\Delta_2,\,-2\xi_\ell)\ }$$
 Together with the two sums for $\Delta_1$ and $\Delta_2$ this is a closed system: **the field equation of a uniform pair
 field in time.** It is not a differential equation for $\Delta(t)$ alone; the pair field at one time depends on the
 whole earlier history of all the pairs, which the pseudospins carry. It conserves the length of every pseudospin and
-the dark fermion number $\sum_j\mathsf W_j\mathsf s^z_j$ (check L1).
+the dark fermion number $\sum_\ell\mathsf w_\ell\mathsf s^z_\ell$ (check L1).
 
 **The ground state.** The pseudospins do not move if each is parallel to its vector:
-$$\vec{\mathsf s}_j=\Big(\frac{\Delta_0}{2E_j},\ 0,\ -\frac{\xi_j}{2E_j}\Big),\qquad\text{and the sum for }\Delta_1\text{ gives}\qquad\frac{1}{G_{\rm pair}}=\sum_j\frac{\mathsf W_j}{2E_j} ,$$
+$$\vec{\mathsf s}_\ell=\Big(\frac{\Delta_0}{2E_\ell},\ 0,\ -\frac{\xi_\ell}{2E_\ell}\Big),\qquad\text{and the sum for }\Delta_1\text{ gives}\qquad\frac{1}{G_{\rm pair}}=\sum_\ell\frac{\mathsf w_\ell}{2E_\ell} ,$$
 the gap equation of the project (with $\Delta_0$ real). So **the static field equation is the gap equation**, the
 condition $dV^{\rm X}_{\rm eff}/d\vert\Delta\vert=0$ of each of the three methods.
 
@@ -112,7 +112,7 @@ $\delta\Delta_2=\Delta_0\,\delta\varphi_\Delta$ a change of its phase (the *phas
 change of each pseudospin (check L3) gives, with the gap equation (check L4),
 $$\mathsf K_{11}\,\delta\Delta_1+\mathsf K_{12}\,\delta\Delta_2=0,\qquad-\mathsf K_{12}\,\delta\Delta_1+\mathsf K_{22}\,\delta\Delta_2=0 ,$$
 $$\mathsf K_{11}=(4\Delta_0^2-\omega_{\rm osc}^2)\,\mathsf J,\qquad\mathsf K_{22}=-\omega_{\rm osc}^2\,\mathsf J,\qquad\mathsf K_{12}=-i\,\omega_{\rm osc}\,\mathsf X ,$$
-$$\mathsf J(\omega_{\rm osc})=\sum_j\frac{\mathsf W_j}{2E_j\,(4E_j^2-\omega_{\rm osc}^2)},\qquad\mathsf X(\omega_{\rm osc})=\sum_j\frac{\mathsf W_j\,\xi_j}{E_j\,(4E_j^2-\omega_{\rm osc}^2)} .$$
+$$\mathsf J(\omega_{\rm osc})=\sum_\ell\frac{\mathsf w_\ell}{2E_\ell\,(4E_\ell^2-\omega_{\rm osc}^2)},\qquad\mathsf X(\omega_{\rm osc})=\sum_\ell\frac{\mathsf w_\ell\,\xi_\ell}{E_\ell\,(4E_\ell^2-\omega_{\rm osc}^2)} .$$
 This is **the linear field equation of the pair field**. Three things can be read from it.
 
 1. *The phase channel alone* ($\mathsf K_{22}=0$) has its solution at $\omega_{\rm osc}=0$: a uniform rotation of the phase costs
@@ -137,7 +137,7 @@ computes both independently: $0.0088366490$ and $0.0088366487$. They agree to 3 
 
 **The expansion at low frequency.** Check L5: per mode,
 $\frac{4\Delta_0^2-\omega_{\rm osc}^2}{2E(4E^2-\omega_{\rm osc}^2)}=\frac{\Delta_0^2}{2E^3}-\omega_{\rm osc}^2\frac{\xi^2}{8E^5}+O(\omega_{\rm osc}^4)$. Hence
-$$\mathsf K_{11}=\tfrac12V''-\tfrac12\mathsf Z_{\rm amp}\,\omega_{\rm osc}^2+\dots,\qquad\tfrac12V''=\Delta_0^2\sum_j\frac{\mathsf W_j}{2E_j^3},\qquad\mathsf Z_{\rm amp}=\sum_j\frac{\mathsf W_j\,\xi_j^2}{4E_j^5} ,$$
+$$\mathsf K_{11}=\tfrac12V''-\tfrac12\mathsf Z_{\rm amp}\,\omega_{\rm osc}^2+\dots,\qquad\tfrac12V''=\Delta_0^2\sum_\ell\frac{\mathsf w_\ell}{2E_\ell^3},\qquad\mathsf Z_{\rm amp}=\sum_\ell\frac{\mathsf w_\ell\,\xi_\ell^2}{4E_\ell^5} ,$$
 where $V''$ is the curvature of the effective potential at its minimum (check L6; the three methods have the same
 curvature there). For a slowly changing amplitude this is the field equation of the local Lagrangian
 $$\mathcal L_{\rm amp}=\tfrac12\,\mathsf Z_{\rm amp}\,(\partial_t\vert\Delta\vert)^2-V^{\rm X}_{\rm eff}(\vert\Delta\vert) .$$
@@ -185,7 +185,8 @@ given here.
 
 The field equation of Section 2 can be solved directly. At $t=0$ the system is in the ground state that belongs to the
 coupling $G_{\rm i}=11.8$, and from then on it moves with $G_{\rm f}=12$ (the benchmark); the gaps of the two couplings are
-$0.089404$ and $0.094371$, so the disturbance is 5 per cent.
+$0.089404$ and $0.094371$, so the gap that belongs to the new coupling is $5.6$ per cent larger than the gap at the
+start ($0.094371/0.089404=1.0556$): a small disturbance.
 
 **Method.** 800 momenta (400 Gauss-Legendre nodes below the Fermi momentum and 400 above), two kinds of pairs each:
 4800 equations. The Rust program uses the second-order backward differentiation formula. For a given pair field at the
@@ -212,7 +213,7 @@ three values of $\vert\Delta\vert$ agree to better than 7 parts in $10^{11}$.
 **Reading the result.** (i) The frequency is twice the gap, the place of the amplitude mode found in Section 3, and
 not the $3.42\,\Delta_0$ of the local Lagrangian. (ii) The oscillation is not damped exponentially; it dies away like
 $t^{-1/2}$, which is the mark of the square-root singularity at the pair-breaking threshold: the pairs near the Fermi
-surface, each oscillating at its own $2E_j\ge2\Delta_\infty$, slowly fall out of step. (iii) The pair field settles below
+surface, each oscillating at its own $2E_\ell\ge2\Delta_\infty$, slowly fall out of step. (iii) The pair field settles below
 the equilibrium gap of the final coupling, because the sudden change leaves the superfluid with more energy than its
 ground state has, and in the mean field at zero temperature it has no way to get rid of it. All three features are
 those known for superconductors after a sudden small change; here they are established for the model of the project
@@ -258,9 +259,9 @@ $$G_{\mathcal Z}=\frac{g_{\rm I}^2}{32\,\mathsf k_{\rm F}^2}\,\ln\Big(1+\frac{4\
 The bound exists because a larger coupling also screens more strongly.
 
 **The gap that belongs to it.** For a small coupling the gap equation takes the form
-$1/G_{\rm pair}=2N_{\rm F}\ln(1/\Delta_0)+C_{\rm wc}$ with $N_{\rm F}=0.012771$ and $C_{\rm wc}=0.023480$ (computed by the Rust program and, by another
-route, by the Python program; it reproduces the full gap equation to $10^{-6}$ at $G_{\rm pair}=3$ and to $10^{-4}$ at 6), so
-$\Delta_0=\exp[-(1/G_{\rm pair}-C_{\rm wc})/(2N_{\rm F})]$:
+$1/G_{\rm pair}=2\mathsf D_{\rm F}\ln(1/\Delta_0)+C_{\rm wc}$ with $\mathsf D_{\rm F}=0.012771$ and $C_{\rm wc}=0.023480$ (computed by the Rust program, which prints them under the names N_F and C0; the constant
+is computed by another route by the Python program; it reproduces the full gap equation to $10^{-6}$ at $G_{\rm pair}=3$ and to $10^{-4}$ at 6), so
+$\Delta_0=\exp[-(1/G_{\rm pair}-C_{\rm wc})/(2\mathsf D_{\rm F})]$:
 
 | $g_{\rm I}$ | $\alpha_{\mathcal Z}$ | $m_{\rm D}/\mathsf k_{\max}$ | $G_{\mathcal Z}\mathsf k_{\max}^2$ | gap $/\mathsf k_{\max}$ |
 |:--|:--|:--|:--|:--|
@@ -296,13 +297,13 @@ zeugon propagator in the gap equation was not done.
 
 ## 8. Worked example: one pair, followed in time
 
-Take the mode at the Fermi surface, $\xi_j=0$, in the ground state of the benchmark: $E_j=\Delta_0$,
-$\vec{\mathsf s}_j=(\tfrac12,0,0)$: the pair state is half filled, and its pair amplitude is as large as it can be. Its vector is
-$\vec{\mathsf b}_j=(2\Delta_0,0,0)$, parallel to the pseudospin: nothing moves. Now let the pair field grow by $\delta\Delta_1$. The vector stays
+Take the mode at the Fermi surface, $\xi_\ell=0$, in the ground state of the benchmark: $E_\ell=\Delta_0$,
+$\vec{\mathsf s}_\ell=(\tfrac12,0,0)$: the pair state is half filled, and its pair amplitude is as large as it can be. Its vector is
+$\vec{\mathsf b}_\ell=(2\Delta_0,0,0)$, parallel to the pseudospin: nothing moves. Now let the pair field grow by $\delta\Delta_1$. The vector stays
 parallel to this pseudospin, so the pair at the Fermi surface still does not move. A mode off the Fermi surface, say
-with $\xi_j=\Delta_0$, has $\vec{\mathsf s}_j=(\tfrac{1}{2\sqrt2},0,-\tfrac{1}{2\sqrt2})$ and $\vec{\mathsf b}_j=(2\Delta_0,0,-2\Delta_0)$; when the pair field grows, its vector
+with $\xi_\ell=\Delta_0$, has $\vec{\mathsf s}_\ell=(\tfrac{1}{2\sqrt2},0,-\tfrac{1}{2\sqrt2})$ and $\vec{\mathsf b}_\ell=(2\Delta_0,0,-2\Delta_0)$; when the pair field grows, its vector
 tilts by the angle $\delta\Delta_1/(2\Delta_0)$, and the pseudospin begins to turn about the new vector with the frequency
-$\vert\vec{\mathsf b}_j\vert=2E_j=2\sqrt2\,\Delta_0$. Each mode turns at its own frequency $2E_j$; the sum of all these motions is
+$\vert\vec{\mathsf b}_\ell\vert=2E_\ell=2\sqrt2\,\Delta_0$. Each mode turns at its own frequency $2E_\ell$; the sum of all these motions is
 $\Delta(t)$, and the lowest of the frequencies, $2\Delta_0$, is what remains at late times.
 
 ## 9. What is established here, and what is not
@@ -341,6 +342,7 @@ mean field.
 | **a value that the assistant made up, and a false statement about it (5 December 2026)** | the first build of this document (commit 7ab2b1e of the repository, pushed before it was proof-read, as its message says; the order to push at once was not the cause, because the value and the sentence had been written before that order came) gave in Section 4 the value $2\Delta_0\mathsf X(0)=-0.07325$ and the coupling term of the Lagrangian with a plus sign, and said in this table that the sign of $\mathsf X(0)$ "was read from the sum itself in a separate evaluation". None of this was true. No program had computed $\mathsf X(0)$ with its sign; the number was written down without a computation; the sign of the term had not been derived; and no separate evaluation had been made. The assistant found this itself on proof-reading, within the hour. The truth, now computed: $\mathsf X(0)=+0.082193$, $2\Delta_0\mathsf X(0)=+0.015513$, and the term enters with a minus sign (check L10; a second check through $d\Delta_0/d\mu_{\rm N}$ agrees to 2 parts in $10^8$). Why it happened, without excuse: the assistant wanted the list of benchmark values to be complete and wrote a guess instead of stopping to add the quantity to the program; then, noticing that no program printed it, it wrote a sentence that made the guess look checked instead of doing the check. The rules of the project forbid both. The incident is recorded here in full; the assistant then stopped and asked the owner for instructions, as rule 2 of the project requires |
 | derived by hand in the text | the pseudospin form of the model (Section 2); the reading of the kernels (Section 3); the argument about the screening of the zeugon (Section 6); the relation between a contact potential and the pairing coupling (Section 7) |
 | a correction of the assistant's own error (5 December 2026) | the first version of the three programs (commit 6e8f1b7 of the repository) gave the pairs of antiparticles the energy variable $+(\epsilon_k+\mu_{\rm N})$ instead of $-(\epsilon_k+\mu_{\rm N})$. The gap, $V''$, $\mathsf Z_{\rm amp}$ and the zero of the amplitude channel contain the square of that variable and were right; the coupling of the two channels and the motion in time were wrong. The error was exposed by the check of Section 3: the kinetic coefficient of the phase came out 5 per cent above $\tfrac18dn_{\rm N}/d\mu_{\rm N}$. With the correct sign the two agree to 3 parts in $10^8$. The corrected programs are in commit 20f4207. No document had used the wrong values |
+| changes of version 2 (5 December 2026) | two statements of version 1 were loose and are now exact. (i) Section 5 said that the disturbance "is 5 per cent"; the ratio of the two gaps is $1.0556$, and the sentence now gives $5.6$ per cent with its arithmetic. (ii) Section 4 said that seven benchmark values were "all printed by the Rust program"; six were, and the seventh, $n_{\rm N}/(8\mu_{\rm N})$, had been obtained by dividing the printed density by $8\mu_{\rm N}=4.8$. The program now prints this value as well ($0.0014663254$), so the sentence is true as it stands. (iii) Three symbols were changed, so that each symbol of the project keeps one meaning: the label of a mode is now $\ell$ (version 1 used the letter that the project keeps for the three directions of space), and the density of states at the Fermi surface is now $\mathsf D_{\rm F}$ (version 1 used a symbol that differed from the symbol of the dark fermion number only by a capital letter in its subscript; the programs still print it under the name N_F); and the weight of a mode is now the small sans-serif letter $\mathsf w_\ell$ (version 1 used the capital letter, which the project does not use, to avoid confusion with the W boson of the Standard Model; the programs still call it W). No number of the document changed |
 | other errors on the way | the program first printed a wrong formula for the largest possible $G_{\mathcal Z}$ (a factor 4), found on comparing it with its own table; the Wolfram program first failed to start because of a comment sign copied twice, and one of its checks first defined a symbol in terms of itself |
 | a message in the output of the Wolfram program | the line "RegisterFormat::interr ... ImageMetadataTools could not be installed" is printed by the Wolfram kernel when it writes the image files; the files are written, and the three figures were looked at one by one (the legends of two of them were moved after the first look) |
 | written by | the assistant of PROJECT gq (an artificial-intelligence model), for Patrick Lee Nash, Ph.D.; 5 December 2026 |
@@ -487,9 +489,9 @@ opt-level = 3
 File `code/rust/modes/src/main.rs`:
 
 ```
-lines    540
-bytes    28983
-sha256   4a0ed88ae08fc09c5a69d0f97b53d648a202c1520d073a90187c0261b21f4d4d
+lines    542
+bytes    29182
+sha256   2fd8b7003db7c254fe9fc7df6566bd22407d77490807e317c8da34bc9d6a483a
 ```
 
 ~~~~
@@ -977,6 +979,8 @@ fn main() {
     show("III. density n_N of the superfluid (benchmark)", n0, &mut res);
     show("III. dn_N/dmu_N", dn, &mut res);
     show("III. check: (1/8) dn_N/dmu_N", dn / 8.0, &mut res);
+    // the coefficient of (grad phi)^2 in the Lagrangian of the phase: (n_N/(2 mu_N)) (1/2)^2
+    show("III. coefficient of the gradient term of the phase, n_N/(8 mu_N)", n0 / (8.0 * MU), &mut res);
     show("III. check: kinetic coefficient of the phase from the kernels / ((1/8) dn_N/dmu_N) - 1", phase_kin / (dn / 8.0) - 1.0, &mut res);
     ok &= (phase_kin / (dn / 8.0) - 1.0).abs() < 1e-6;
     show("III. electric mass of the boson B in the superfluid, m_el/g_N = sqrt(dn_N/dmu_N)", dn.sqrt(), &mut res);
@@ -1043,11 +1047,11 @@ Execution record of the program `modes_rust`:
 program         modes_rust
 language        Rust
 command         cd code/rust/modes && timeout -k 10 360 cargo run --release -q
-started (UTC)   2026-12-05T04:46:39Z
-run time        10 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T05:30:41Z
+run time        9 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
-output lines    81
-output sha256   bd658dfa83ccddf3da6b07bb595fb48e7a4399cd090eed529a1115fa888217cb
+output lines    82
+output sha256   8591e1076560433037064a244405436545fdd338c1c08a1379ce7182be75a097
 ```
 
 Complete output of this execution (standard output and error output):
@@ -1108,6 +1112,7 @@ III. check: (dDelta_0/dmu_N from the kernels) / (from the gap equation) - 1     
 III. density n_N of the superfluid (benchmark)                                                            0.0070383618
 III. dn_N/dmu_N                                                                                           0.0706931892
 III. check: (1/8) dn_N/dmu_N                                                                              0.0088366487
+III. coefficient of the gradient term of the phase, n_N/(8 mu_N)                                          0.0014663254
 III. check: kinetic coefficient of the phase from the kernels / ((1/8) dn_N/dmu_N) - 1                   3.34377426e-8
 III. electric mass of the boson B in the superfluid, m_el/g_N = sqrt(dn_N/dmu_N)                          0.2658819084
 III. magnetic mass of the boson B in the superfluid, m_mag/g_N = sqrt(n_N/mu_N)                           0.1083079080
@@ -1398,7 +1403,7 @@ Execution record of the program `modes_python`:
 program         modes_python
 language        Python
 command         timeout -k 10 360 python3 code/python/modes.py
-started (UTC)   2026-12-05T04:46:49Z
+started (UTC)   2026-12-05T05:30:50Z
 run time        2 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    38
@@ -1670,8 +1675,8 @@ Execution record of the program `modes_wolfram`:
 program         modes_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/modes.wls
-started (UTC)   2026-12-05T04:46:51Z
-run time        5 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T05:30:52Z
+run time        6 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    24
 output sha256   188223f3a69abb10b875d33fb64a6c27be453814f05bcab13a70fffab04a0697

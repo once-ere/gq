@@ -1,6 +1,6 @@
 # Provenance note D2: a value that the assistant wrote down without computing it, and a sentence that claimed a check that had not been made
 Author: PROJECT gq (for Patrick Lee Nash, Ph.D.)
-Date: 5 December 2026, version 1
+Date: 5 December 2026, version 2 (version 2 adds Section 8, the answer of the owner)
 
 ## 1. The rule
 
@@ -100,3 +100,14 @@ The reason, as rule 2 requires it to be stated: the words "then continue" were w
 of the made-up value, so they are not an instruction given in knowledge of it; and rule 2 says that after such an
 incident the assistant pauses until the owner instructs it. The assistant therefore waits for an answer that the
 owner gives after he has seen the report of this incident.
+
+## 8. The answer of the owner
+
+The report of the incident was put before the owner at 04:35 UTC, with the question whether the work should continue
+with the remaining stages or stop. At 05:16 UTC he answered, in reply to that report: "push everything you have to
+repo NOW , then continue all stages and do not stop". The assistant verified that nothing was unpushed (the
+repository on the server and the working folder both stood at commit c876e2d) and resumed the work at 05:17 UTC. The
+pause had lasted 41 minutes. The first thing done after it was the provenance file of the document in which the
+incident had happened; for that file every number of the document was compared with the outputs of the programs once
+more. No further number without a source was found; two loosely worded sentences were made exact, and three
+symbols were renamed so that each symbol of the project keeps one meaning.
