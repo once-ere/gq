@@ -54,6 +54,7 @@ PREAMBLE = r"""\documentclass[11pt,a4paper]{article}
 \usepackage{amsmath,amssymb,amsfonts,mathrsfs,bm}
 \usepackage{longtable,booktabs,array}
 \usepackage{graphicx}
+\usepackage{caption}
 \usepackage{xcolor}
 \usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
 \usepackage{fancyvrb}
@@ -310,6 +311,16 @@ def convert(md: str, name: str) -> str:
                 math = "\n".join(buf)
             body.append(r"\[" + math.strip() + r"\]")
             i = j + 1
+            continue
+
+        m = re.fullmatch(r"!\[(.*)\]\(([^)]+)\)", stripped)             # a figure: ![caption](path)
+        if m:
+            flush_para(where); close_lists()
+            body.append(r"\begin{figure}[htbp]\centering")
+            body.append(r"\includegraphics[width=0.82\linewidth]{" + m.group(2) + "}")
+            body.append(r"\caption*{" + inline(m.group(1), where) + "}")
+            body.append(r"\end{figure}")
+            i += 1
             continue
 
         m = re.match(r"\\begin\{([a-zA-Z*]+)\}", stripped)              # raw LaTeX environment
