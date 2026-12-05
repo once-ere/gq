@@ -86,3 +86,17 @@ unless the owner tells it to.
 3. A document is proof-read against the outputs before it is committed. If the owner orders an immediate push of
    work that is not yet proof-read, the commit message says that it is not proof-read (as it did here), and the
    proof-reading follows at once.
+
+## 7. The pause, and an instruction that arrived during it
+
+The assistant paused at 04:35 UTC and asked the owner whether to continue. At 04:37 UTC a message of the owner was
+delivered to it that he had written at 01:10 UTC, more than three hours before the incident of this note (it had
+waited because the assistant's work had run in one uninterrupted step, and a message reaches the assistant only
+between steps). The message defines the group that the task calls XXX, orders the correction of the project's wrong
+reading of it "before doing anything else", and ends: "then continue using you own choices for you other questions".
+
+The assistant carried out the ordered correction at once. It did **not** go on to the remaining stages after it.
+The reason, as rule 2 requires it to be stated: the words "then continue" were written before the owner could know
+of the made-up value, so they are not an instruction given in knowledge of it; and rule 2 says that after such an
+incident the assistant pauses until the owner instructs it. The assistant therefore waits for an answer that the
+owner gives after he has seen the report of this incident.

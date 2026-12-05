@@ -1,17 +1,18 @@
 # The dark spinor in a gravitational field: covariant derivative, field equation, energy-momentum tensor, Einstein's equations, the expanding universe, a static ball, and torsion
 Author: PROJECT gq (prepared for Patrick Lee Nash, Ph.D.)
-Date: 5 December 2026, version 1
+Date: 5 December 2026, version 2
 
 ## 0. What this document is
 
 This document answers parts (v) and (vi) of item [7] of the task of PROJECT gq. It couples the dark spinor to gravity.
 It writes the full covariant derivative of the dark spinor, with the gauge field of the local Lorentz group
 ${\rm SL}(2,\mathbb C)$ (the spin connection, which is the connection of E. A. Lord's gauge theory of gravitation) and the
-gauge fields of the compact group; proves its covariance; gives the field equation in a curved space-time, the square of
+gauge fields of the rest of the gauge group, which the task calls XXX: the gauge field of the translations and the
+gauge fields of the compact group (Section 2.6); proves its covariance; gives the field equation in a curved space-time, the square of
 its Dirac operator, the energy-momentum tensor of the dark spinor and of its condensate, and Einstein's equations; works
 out the spatially flat Friedmann-Lemaitre-Robertson-Walker universe and one static example, a ball of the superfluid
 held together by its own gravity; and analyses torsion, the question whether gravity can contribute to the pairing, and
-what is classical and what is quantum in all this. Every formula that can be checked by a program was checked: 37 exact
+what is classical and what is quantum in all this. Every formula that can be checked by a program was checked: 39 exact
 or symbolic checks, and three independent numerical programs (Rust, Python, Wolfram) that agree to eight digits.
 Section 13 says plainly what is established and what is not. Every symbol used is defined in Section 1. The complete
 source code of every program, the command that runs it and its complete output are printed in Appendix A.
@@ -64,7 +65,8 @@ $\varepsilon_{{\rm LC}\,0123}=-1$.
 | $\mathsf S(x)$, $\mathsf L(x)$ | a local Lorentz transformation of spinors and its Lorentz matrix, $\mathsf S^{-1}\gamma^I\mathsf S=\mathsf L^I{}_J\gamma^J$ |
 | $\mathsf U(x)$ | a local transformation of ${\rm SU}(2)_{\rm I}\times{\rm U}(1)_{\rm N}$ (a unitary $2\times2$ matrix) |
 | $\mathcal A_\mu$ | the $2\times2$ matrix $g_{\rm I}\mathcal Y^\iota_\mu\tfrac12\tau_\iota+g_{\rm N}\mathcal B_\mu1_2$ of the compact gauge fields |
-| $\mathcal D_\mu$ | the full covariant derivative (Section 2.5) |
+| $G_{\rm gq}$, $G_{\rm XXX}$ | the gauge group of PROJECT gq, $[{\rm SU}(2)_{\rm I}\times{\rm U}(1)_{\rm N}]\times{\rm ISL}(2,\mathbb C)$, where ${\rm ISL}(2,\mathbb C)$ is the group of the Lorentz transformations ${\rm SL}(2,\mathbb C)$ and the translations $\mathbb R^{3,1}$; and the part of it that the task calls XXX, defined by $G_{\rm gq}={\rm SL}(2,\mathbb C)\ltimes G_{\rm XXX}$ (a semidirect product in which ${\rm SL}(2,\mathbb C)$ acts on $G_{\rm XXX}$): it is $\mathbb R^{3,1}\times{\rm SU}(2)_{\rm I}\times{\rm U}(1)_{\rm N}$, the translations and the compact group (Section 2.6) |
+| $\mathcal D_\mu$, $\mathcal D_I$ | the covariant derivative with a coordinate index, which contains the spin connection and the compact gauge fields (Section 2.5), and the full covariant derivative with a frame index, $\mathcal D_I=\mathfrak e_I{}^\mu\mathcal D_\mu$, which contains the gauge field of the translations as well (Section 2.6) |
 | $\mathcal X^I$, $\mathfrak b^I{}_\mu$ | the Cartan field (a frame vector at each point) and the gauge field of the local translations (Section 2.6) |
 | $\Gamma^\rho{}_{\mu\nu}$ | the affine connection; the last index is the direction of differentiation. With zero torsion it is the Christoffel symbol $\tfrac12g^{\rho\sigma}(\partial_\nu g_{\sigma\mu}+\partial_\mu g_{\sigma\nu}-\partial_\sigma g_{\mu\nu})$ |
 | $\mathcal T^\rho{}_{\mu\nu}$, $\mathfrak K_{IJM}$ | the torsion $\Gamma^\rho{}_{\mu\nu}-\Gamma^\rho{}_{\nu\mu}$; the contortion, the difference between the spin connection and the torsion-free one (Section 9) |
@@ -140,9 +142,9 @@ $\Omega'=\mathsf S\Omega\mathsf S^{-1}-(\partial\mathsf S)\mathsf S^{-1}$ is, in
 follows from Lord's own definition (4.13), by the derivation of Section 2.3 and check C2. The law printed in his paper as
 equation (4.31) has the second term with the opposite sign.)
 
-### 2.5 The full covariant derivative and its covariance
+### 2.5 The covariant derivative with the spin connection and the compact gauge fields
 
-The dark spinor also carries the charges of the compact group. Its full covariant derivative is
+The dark spinor also carries the charges of the compact group. Its covariant derivative with a coordinate index is
 $$\mathcal D_\mu\Psi=\Big(\partial_\mu+\Omega_\mu\otimes1_2-i\,g_{\rm I}\,\mathcal Y^\iota_\mu\,T^\iota_{\rm I}-i\,g_{\rm N}\,\mathcal B_\mu\Big)\Psi
 =\big(\partial_\mu+\Omega_\mu\otimes1_2-i\,1_4\otimes\mathcal A_\mu\big)\Psi .$$
 **Covariance (check C3).** Under a simultaneous local transformation of all three groups,
@@ -154,7 +156,7 @@ $(\partial_\mu-i\mathcal A'_\mu)(\mathsf U\Psi)=\mathsf U\partial_\mu\Psi+(\part
 The program verifies the complete statement in exact arithmetic with random fields. For a phase $\mathsf U=e^{i\alpha_{\rm g}(x)}$
 the law reads $g_{\rm N}\mathcal B'_\mu=g_{\rm N}\mathcal B_\mu+\partial_\mu\alpha_{\rm g}$.
 
-### 2.6 The translations and the tetrad
+### 2.6 The translations, the tetrad, the group XXX of the task, and the full covariant derivative
 
 The non-compact gauge group of PROJECT gq is ${\rm ISL}(2,\mathbb C)$: the local Lorentz group together with the translations.
 The gauge field of the four translations is a field $\mathfrak b^I{}_\mu$. A translation moves the origin of the local frame;
@@ -174,6 +176,39 @@ plays the part that the Goldstone field plays in a Higgs mechanism, and the gaug
 of the unitary gauge. The surviving local symmetry of the whole theory, after the first breaking of the compact group,
 is ${\rm SL}(2,\mathbb C)\times{\rm U}(1)_{\rm cust}\times{\rm U}(1)_{\rm N}$, where ${\rm U}(1)_{\rm cust}$ is the group of the rotations of dark
 isospin about the third axis, whose gauge boson is the zeugon.
+
+**The group that the task calls XXX.** The task asks for the covariant derivative "with Lord's connection for
+${\rm SL}(2,\mathbb C)$ and the gauge fields of XXX", and its author defines XXX as the gauge group with ${\rm SL}(2,\mathbb C)$ taken out:
+the whole gauge group is ${\rm SL}(2,\mathbb C)$ combined, as a semidirect product, with XXX. For the gauge group of PROJECT gq,
+$$G_{\rm gq}=[{\rm SU}(2)_{\rm I}\times{\rm U}(1)_{\rm N}]\times{\rm ISL}(2,\mathbb C),$$
+this fixes XXX completely (check C7, with exact numbers). An element of $G_{\rm gq}$ is a triple $(M,\mathsf a,\mathsf U)$: a complex
+$2\times2$ matrix $M$ of determinant 1, a translation $\mathsf a^I$, and a unitary $2\times2$ matrix $\mathsf U$ of the compact group; the
+product is $(M_1,\mathsf a_1,\mathsf U_1)(M_2,\mathsf a_2,\mathsf U_2)=(M_1M_2,\ \mathsf L(M_1)\mathsf a_2+\mathsf a_1,\ \mathsf U_1\mathsf U_2)$, with the Lorentz matrix
+$\mathsf L(M)$ of $M$. Then: (a) the triples $(1,\mathsf a,\mathsf U)$ form a subgroup that is *normal* (conjugation by any element of
+$G_{\rm gq}$ leads back into it); (b) every element is, in exactly one way, a product $(1,\mathsf a,\mathsf U)(M,0,1)$ of an element
+of that subgroup and a Lorentz transformation; (c) the Lorentz transformations act on the subgroup by
+$(1,\mathsf a,\mathsf U)\mapsto(1,\mathsf L(M)\mathsf a,\mathsf U)$. These three statements are the definition of a semidirect product, so
+$$G_{\rm gq}={\rm SL}(2,\mathbb C)\ltimes G_{\rm XXX},\qquad G_{\rm XXX}=\mathbb R^{3,1}\times{\rm SU}(2)_{\rm I}\times{\rm U}(1)_{\rm N}:$$
+**XXX is the group of the translations together with the compact group.** (d) ${\rm SL}(2,\mathbb C)$ itself is not a normal
+subgroup (a Lorentz transformation conjugated by a translation contains a translation), so the quotient
+$G_{\rm gq}/{\rm SL}(2,\mathbb C)$ of the task is a set of cosets, not a group; each coset contains exactly one element of
+$G_{\rm XXX}$, by (b), and in this sense $G_{\rm XXX}=G_{\rm gq}/{\rm SL}(2,\mathbb C)$. *The gauge fields of XXX* are therefore three:
+the field $\mathfrak b^I{}_\mu$ of the translations, and the fields $\mathcal Y^\iota_\mu$ and $\mathcal B_\mu$ of the compact group.
+
+**The full covariant derivative, with all gauge fields.** The derivative of Section 2.5 contains the gauge field of
+${\rm SL}(2,\mathbb C)$ and those of the compact group. The gauge field of the translations enters through the tetrad: the
+derivative with a frame index is
+$$\mathcal D_I\Psi=\mathfrak e_I{}^\mu\,\mathcal D_\mu\Psi=\mathfrak e_I{}^\mu\big(\partial_\mu+\Omega_\mu\otimes1_2-i\,1_4\otimes\mathcal A_\mu\big)\Psi,\qquad
+\mathfrak e^I{}_\mu=\partial_\mu\mathcal X^I+\omega^I{}_{J\mu}\mathcal X^J+\mathfrak b^I{}_\mu ,$$
+with the inverse tetrad $\mathfrak e_I{}^\mu$. It contains every gauge field of the theory: $\omega$ (in $\Omega_\mu$ and in the tetrad),
+$\mathfrak b$ (in the tetrad), $\mathcal Y$ and $\mathcal B$ (in $\mathcal A_\mu$). Its covariance under the whole local gauge group (check C8, in exact
+arithmetic with random fields): (a) under a local translation it does not change at all, because the tetrad does
+not and the dark spinor is not touched; (b) under a simultaneous local transformation of ${\rm SL}(2,\mathbb C)$, ${\rm SU}(2)_{\rm I}$
+and ${\rm U}(1)_{\rm N}$ it transforms as a spinor, an isospinor and a frame covector,
+$$\mathcal D'_I\Psi'=(\mathsf L^{-1})^J{}_I\,(\mathsf S\otimes\mathsf U)\,\mathcal D_J\Psi ;$$
+(c) the Dirac operator, in which the frame index is summed with a Dirac matrix, is covariant:
+$\gamma^I\mathcal D'_I\Psi'=(\mathsf S\otimes\mathsf U)\,\gamma^I\mathcal D_I\Psi$ (here $\gamma^I$ stands for $\gamma^I\otimes1_2$). The operator $\gamma^I\mathcal D_I$ is the
+operator $\gamma^\mu\mathcal D_\mu$ of the field equation of Section 3, with $\gamma^\mu=\mathfrak e_I{}^\mu\gamma^I$.
 
 ### 2.7 The commutator of two covariant derivatives
 
@@ -544,9 +579,10 @@ vacuum energy.
 
 ## 13. What is established here, and what is not
 
-**Established by exact or symbolic computation (37 checks).** The spinor connection and its transformation law; the
-identification with Lord's connection; the covariance of the full derivative under the three local groups; the tetrad
-as a gauge field of translations; the commutator; the square of the Dirac operator; the Dirac operators, the curvature
+**Established by exact or symbolic computation (39 checks).** The spinor connection and its transformation law; the
+identification with Lord's connection; the covariance of the derivative under the three local groups; the tetrad
+as a gauge field of translations; the structure of the gauge group as ${\rm SL}(2,\mathbb C)$ combined with the group XXX of
+the task; the covariance of the full derivative with all gauge fields, translations included; the commutator; the square of the Dirac operator; the Dirac operators, the curvature
 and Einstein's equations in the two space-times; the energy-momentum tensor of a homogeneous dark spinor and its
 conservation; the elimination of torsion with the coefficient and sign of the contact term; the trace behind the vacuum
 expectation value; the spin structure of the contact potential.
@@ -570,9 +606,10 @@ growth of structure; rotating balls; the stability analysis of the balls; the qu
 
 | item | value |
 |:--|:--|
-| programs | seven programs, printed in full in Appendix A: four Wolfram programs of exact or symbolic checks (`check_gravity_flrw.wls`, 6 checks G1 to G6; `check_gravity_coupling.wls`, 9 checks C0 to C6; `check_gravity_metrics.wls`, 9 checks M1A to M6; `check_torsion.wls`, 13 checks T0a to T7) and three numerical programs (`gravity` in Rust, `gravity.py` in Python, `gravity.wls` in the Wolfram Language) |
+| programs | seven programs, printed in full in Appendix A: four Wolfram programs of exact or symbolic checks (`check_gravity_flrw.wls`, 6 checks G1 to G6; `check_gravity_coupling.wls`, 11 checks C0 to C8; `check_gravity_metrics.wls`, 9 checks M1A to M6; `check_torsion.wls`, 13 checks T0a to T7) and three numerical programs (`gravity` in Rust, `gravity.py` in Python, `gravity.wls` in the Wolfram Language) |
 | the tables of Sections 7.3 and 8.2 | the output and the tables of the Rust program (Appendix A.6); the Python and Wolfram programs (A.7, A.8) recompute a selection and agree |
 | the figures | drawn by the Wolfram program of Appendix A.8 |
+| a correction of a reading (version 2, 5 December 2026) | the task names "the gauge fields of XXX". Version 1 of this document did not know what XXX is and took it to be the compact gauge group. The author of the task has since defined it: the gauge group is ${\rm SL}(2,\mathbb C)$ combined, as a semidirect product, with XXX. For the gauge group of the project this makes XXX the translations together with the compact group (check C7). Version 1 already contained the gauge field of the translations (Section 2.6) and the compact gauge fields (Section 2.5), but it did not say that both belong to XXX, and it did not write or check the derivative that contains all of them. Version 2 does (Section 2.6, checks C7 and C8). No formula of version 1 had to be changed |
 | derived by hand in the text | the derivations of Sections 2 to 5 and 9, each of which ends in a statement that a program checks |
 | taken from the literature, not re-derived | listed in Section 13; quoted from the assistant's knowledge of the literature; none of the works listed under References was opened during this work |
 | an incident | the first version of `check_gravity_metrics.wls` ran past the limit of 360 seconds and was stopped; the cause was an error of naming in the program (a loop variable with the name of a coordinate); the corrected program runs in about 2 seconds. A provenance note and a handoff note were written for the incident, as the rules of the project require |
@@ -785,7 +822,7 @@ Execution record of the program `gravity_flrw_wolfram`:
 program         gravity_flrw_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/check_gravity_flrw.wls
-started (UTC)   2026-12-05T04:30:55Z
+started (UTC)   2026-12-05T04:45:31Z
 run time        2 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    6
@@ -804,15 +841,15 @@ G6  verified  scalar curvature from Rs: magnitude 6 (a''/a + H_FL^2); value foun
 ~~~~
 <!-- GQ:END -->
 
-### A.3 The covariant derivative: the Wolfram program `check_gravity_coupling.wls` (checks C0 to C6)
+### A.3 The covariant derivative: the Wolfram program `check_gravity_coupling.wls` (checks C0 to C8)
 
 <!-- GQ:FILE code/wolfram/check_gravity_coupling.wls -->
 File `code/wolfram/check_gravity_coupling.wls`:
 
 ```
-lines    167
-bytes    15362
-sha256   d1dc6d41b0976143949b1db56f047a7ab794de24bb76bc8f586d256797d51e42
+lines    217
+bytes    20912
+sha256   9a7b7f7f1ea610fa05eea3987953c4fd61ebcfb67859134178b307c580274cb5
 ```
 
 ~~~~
@@ -872,6 +909,21 @@ If[$InstallationDirectory =!= "/Applications/Wolfram.app/Contents",
          (c) Its covariant curl, the torsion T^I_{mu nu} = D_mu e^I_nu - D_nu e^I_mu, equals
              R^I_{J mu nu} X^J + D_mu b^I_nu - D_nu b^I_mu:  curvature acting on X plus the curl of b.
          In the gauge X = 0 the tetrad is the translation field itself, e = b.
+     C7  The structure of the gauge group, and the factor that the task calls XXX.  An element of
+         G_gq = [SU(2)_I x U(1)_N] x ISL(2,C) is a triple (M, a, U) (M in SL(2,C), a a translation, U unitary 2x2) with
+         the product (M1, a1, U1)(M2, a2, U2) = (M1 M2, L(M1) a2 + a1, U1 U2).  The task defines XXX by
+         cg x| ncg = SL(2,C) x| XXX  (x| : semidirect product).  With exact numbers: (a) the triples (1, a, U) form a
+         NORMAL subgroup, the group R^{3,1} x SU(2)_I x U(1)_N of the translations and the compact group; (b) every
+         element is in exactly one way a product (1, a, U)(M, 0, 1); (c) SL(2,C) acts on that subgroup by
+         (1, a, U) -> (1, L(M) a, U); (d) SL(2,C) itself is not normal.  So G_gq = SL(2,C) x| XXX with
+         XXX = R^{3,1} x SU(2)_I x U(1)_N: THE GAUGE FIELDS OF XXX ARE b^I_mu (translations), Y^iota_mu AND B_mu.
+     C8  The full covariant derivative with ALL gauge fields: omega (SL(2,C); Lord's connection), b (translations),
+         Y and B (compact group).  The derivative with a frame index is  DD_I Psi = e_I^mu DD_mu Psi,  where e_I^mu is
+         the inverse of the tetrad e^I_mu = d_mu X^I + omega^I_{J mu} X^J + b^I_mu of check C6; the gauge field of the
+         translations enters through the tetrad.  (a) DD_I Psi does not change under a local translation.
+         (b) Under a simultaneous local transformation of SL(2,C), SU(2)_I and U(1)_N it transforms as a spinor,
+         an isospinor and a frame covector:  DD'_I Psi' = (Lam^-1)^J_I (S (x) U) DD_J Psi.
+         (c) The Dirac operator is covariant:  gamma^I DD'_I Psi' = (S (x) U) gamma^I DD_I Psi.
    METHOD: all fields are polynomials in x with random rational coefficients (fixed seed); derivatives are exact;
    every identity is evaluated at x = 0, where the values and first derivatives of the fields are arbitrary.
    OUTPUT: reports/gravity/coupling_wolfram.tsv (id, what, verdict)
@@ -979,7 +1031,42 @@ Module[{Xc, bf, av, tet, tetOf, DX, eA, eB, XcP, bfP, tetP, tors, curlb, rhs},
   curlb = Table[D[bf[[I, n]], X[[m]]] - D[bf[[I, m]], X[[n]]] + Sum[om[[I, J, m]] bf[[J, n]] - om[[I, J, n]] bf[[J, m]], {J, 4}], {I, 4}, {m, 4}, {n, 4}];
   rhs = Table[Sum[Rm[[I, J, m, n]] Xc[[J]], {J, 4}] + curlb[[I, m, n]], {I, 4}, {m, 4}, {n, 4}];
   record["C6", "tetrad e = D X + b: unchanged by local translations; e' = Lam e under local Lorentz transformations; its covariant curl (torsion) = R X + D b - D b",
-   zeroQ[eA - tet] && zeroQ[tetP - at0[Lam] . at0[tet]] && zeroQ[tors - rhs]]];
+   zeroQ[eA - tet] && zeroQ[tetP - at0[Lam] . at0[tet]] && zeroQ[tors - rhs]];
+  (* ---- C8: the full covariant derivative with the gauge fields of SL(2,C) and of XXX (translations, compact group) ---- *)
+  Module[{e0 = at0[tet], einv, einvA, einvP, PsiP = kp[SS, UU] . Psi, dPsi0, dPsiP0, frameD, frameDA, frameDP, lami0 = at0[Lami], su = kp[at0[SS], at0[UU]]},
+   dPsi0 = Table[at0[DD[m, Psi]], {m, 4}];                                                             (* DD_mu Psi at x = 0 *)
+   dPsiP0 = Table[at0[D[PsiP, X[[m]]]] + kp[OmP[[m]], id2] . at0[PsiP] - I kp[id4, AP[[m]]] . at0[PsiP], {m, 4}];   (* DD'_mu Psi' at x = 0 *)
+   einv = Inverse[e0]; einvA = Inverse[at0[eA]]; einvP = Inverse[tetP];                                (* [[mu, I]] = e_I^mu *)
+   frameD = Table[Sum[einv[[m, I]] dPsi0[[m]], {m, 4}], {I, 4}];                                       (* DD_I Psi *)
+   frameDA = Table[Sum[einvA[[m, I]] dPsi0[[m]], {m, 4}], {I, 4}];                                     (* after a local translation *)
+   frameDP = Table[Sum[einvP[[m, I]] dPsiP0[[m]], {m, 4}], {I, 4}];                                    (* after local Lorentz and compact transformations *)
+   record["C8", "full derivative with all gauge fields, DD_I = e_I^mu DD_mu with e = D X + b: unchanged by local translations; DD'_I Psi' = (Lam^-1)^J_I (S (x) U) DD_J Psi; Dirac operator gamma^I DD'_I Psi' = (S (x) U) gamma^I DD_I Psi",
+    Det[e0] =!= 0 && zeroQ[frameDA - frameD] &&
+    zeroQ[Table[frameDP[[I]] - Sum[lami0[[J, I]] su . frameD[[J]], {J, 4}], {I, 4}]] &&
+    zeroQ[Sum[kp[gam[[I]], id2] . frameDP[[I]], {I, 4}] - su . Sum[kp[gam[[I]], id2] . frameD[[I]], {I, 4}]]]]];
+
+(* ---- C7: the gauge group as SL(2,C) x| XXX ---- *)
+Module[{sig = Join[{s0}, s], lor, elem, slc, uni, m1, m2, a1, a2, u1, u2, g1, g2, nn, hh, conj, l1},
+  lor[m_] := Table[(1/2) Tr[sig[[mu]] . m . sig[[nu]] . ConjugateTranspose[m]], {mu, 4}, {nu, 4}];       (* the Lorentz matrix of M *)
+  (* the triple (M, a, U) as a 9x9 matrix: the 5x5 matrix of x -> L(M) x + a, then M, then U *)
+  elem[m_, a_, u_] := ArrayFlatten[{{ArrayFlatten[{{lor[m], Transpose[{a}]}, {{{0, 0, 0, 0}}, {{1}}}}], 0, 0}, {0, m, 0}, {0, 0, u}}];
+  slc[a_, b_, c_] := {{a, b}, {c, (1 + b c)/a}};                                                       (* an exact element of SL(2,C) *)
+  uni[v_, ph_] := Module[{h = v[[1]] s[[1]] + v[[2]] s[[2]] + v[[3]] s[[3]]}, ph (s0 + I h) . Inverse[s0 - I h]];   (* an SU(2) matrix times a phase *)
+  m1 = slc[2 + I, 1/2 - I/3, -1 + 2 I]; m2 = slc[1 - I/2, 3/4 + I, 1/3];
+  a1 = {1/2, -2/3, 3/4, 1}; a2 = {-1, 1/3, 2, -1/5};
+  u1 = uni[{1/2, -2/3, 1/4}, (3 + 4 I)/5]; u2 = uni[{-1/3, 1/5, 2}, (5 - 12 I)/13];
+  g1 = elem[m1, a1, u1]; g2 = elem[m2, a2, u2]; l1 = lor[m1];
+  nn = elem[s0, a2, u2]; hh = elem[m1, {0, 0, 0, 0}, s0];
+  conj = g1 . nn . Inverse[g1];
+  record["C7", "gauge group: (1,a,U) is a normal subgroup (translations and compact group = the task's XXX); every element is uniquely (1,a,U)(M,0,1); SL(2,C) Lorentz-transforms the translations; SL(2,C) is not normal: G_gq = SL(2,C) x| XXX",
+   zeroQ[Det[m1] - 1] && zeroQ[Det[m2] - 1] && zeroQ[ConjugateTranspose[u1] . u1 - s0] && zeroQ[ConjugateTranspose[u2] . u2 - s0] &&
+   zeroQ[Im[l1]] && zeroQ[Transpose[l1] . eta . l1 - eta] &&                                           (* L(M) is a real Lorentz matrix *)
+   zeroQ[g1 . g2 - elem[m1 . m2, l1 . a2 + a1, u1 . u2]] &&                                            (* the product law *)
+   zeroQ[conj - elem[s0, l1 . a2, u1 . u2 . Inverse[u1]]] &&                                           (* (a): normal *)
+   zeroQ[g1 - elem[s0, a1, u1] . elem[m1, {0, 0, 0, 0}, s0]] &&                                        (* (b): the factorization *)
+   zeroQ[hh . elem[s0, a2, u2] . Inverse[hh] - elem[s0, l1 . a2, u2]] &&                               (* (c): the action *)
+   zeroQ[elem[s0, a2, s0] . hh . Inverse[elem[s0, a2, s0]] - elem[m1, a2 - l1 . a2, s0]] &&            (* (d) *)
+   ! zeroQ[a2 - l1 . a2]]];
 
 Export["reports/gravity/coupling_wolfram.tsv", Prepend[results, {"id", "what", "verdict"}], "TSV"];
 Print["written reports/gravity/coupling_wolfram.tsv"];
@@ -993,11 +1080,11 @@ Execution record of the program `gravity_coupling_wolfram`:
 program         gravity_coupling_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/check_gravity_coupling.wls
-started (UTC)   2026-12-05T04:30:57Z
+started (UTC)   2026-12-05T04:45:33Z
 run time        2 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
-output lines    10
-output sha256   dc6c832344200574f69fc20c2fb7f22ad1fa4bebda3c85b2a5b564ae297a0a96
+output lines    12
+output sha256   48ddaf11d3ea51329cd6cdce3a0b5a3d616316b36bda5037189b5b6f3080d968
 ```
 
 Complete output of this execution (standard output and error output):
@@ -1012,6 +1099,8 @@ C3  verified  full covariance: DD'_mu Psi' = (S (x) U) DD_mu Psi under simultane
 C4  verified  [DD_mu, DD_nu] Psi = ((1/4) R_{IJ mu nu} gamma^I gamma^J - i g_I Y^iota_{mu nu} T^iota - i g_N B_{mu nu}) Psi
 C5  verified  gamma^a gamma^b gamma^c gamma^d R_{abcd} = -2 R 1_4 for a random tensor with the symmetries of a Riemann tensor (R = eta^{ac} eta^{bd} R_{abcd})
 C6  verified  tetrad e = D X + b: unchanged by local translations; e' = Lam e under local Lorentz transformations; its covariant curl (torsion) = R X + D b - D b
+C8  verified  full derivative with all gauge fields, DD_I = e_I^mu DD_mu with e = D X + b: unchanged by local translations; DD'_I Psi' = (Lam^-1)^J_I (S (x) U) DD_J Psi; Dirac operator gamma^I DD'_I Psi' = (S (x) U) gamma^I DD_I Psi
+C7  verified  gauge group: (1,a,U) is a normal subgroup (translations and compact group = the task's XXX); every element is uniquely (1,a,U)(M,0,1); SL(2,C) Lorentz-transforms the translations; SL(2,C) is not normal: G_gq = SL(2,C) x| XXX
 written reports/gravity/coupling_wolfram.tsv
 ~~~~
 <!-- GQ:END -->
@@ -1199,7 +1288,7 @@ Execution record of the program `gravity_metrics_wolfram`:
 program         gravity_metrics_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/check_gravity_metrics.wls
-started (UTC)   2026-12-05T04:30:59Z
+started (UTC)   2026-12-05T04:45:35Z
 run time        2 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    10
@@ -1418,7 +1507,7 @@ Execution record of the program `torsion_wolfram`:
 program         torsion_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/check_torsion.wls
-started (UTC)   2026-12-05T04:31:01Z
+started (UTC)   2026-12-05T04:45:37Z
 run time        1 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    14
@@ -2099,7 +2188,7 @@ Execution record of the program `gravity_rust`:
 program         gravity_rust
 language        Rust
 command         cd code/rust/gravity && timeout -k 10 360 cargo run --release -q
-started (UTC)   2026-12-05T04:31:02Z
+started (UTC)   2026-12-05T04:45:38Z
 run time        3 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    85
@@ -2542,7 +2631,7 @@ Execution record of the program `gravity_python`:
 program         gravity_python
 language        Python
 command         timeout -k 10 360 python3 code/python/gravity.py
-started (UTC)   2026-12-05T04:31:05Z
+started (UTC)   2026-12-05T04:45:41Z
 run time        3 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    54
@@ -2801,7 +2890,7 @@ Execution record of the program `gravity_wolfram`:
 program         gravity_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/gravity.wls
-started (UTC)   2026-12-05T04:31:08Z
+started (UTC)   2026-12-05T04:45:44Z
 run time        6 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    28

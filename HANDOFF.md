@@ -41,11 +41,11 @@ quote at most a short phrase.
 
 | item of the task | state | files |
 |:--|:--|:--|
-| rule 8: registry of symbols | done (version 3); the symbols of the gravity stage are still to be added | `docs/MASTER_provenance.*` |
+| rule 8: registry of symbols | done (version 5) | `docs/MASTER_provenance.*` |
 | [7](i)-(iv): Lord's paper | done, version 2, with its provenance file | `docs/S7_Lord_gauge_theory.*`, `docs/S7_Lord_gauge_theory_provenance.*` |
-| [1]-[3], first part: dark spinor, group, potential, first breaking, the pair | done, version 3, with its provenance file | `docs/S1_dark_sector.*`, `docs/S1_dark_sector_provenance.*` |
+| [1]-[3], first part: dark spinor, group, potential, first breaking, the pair | done, version 4, with its provenance file | `docs/S1_dark_sector.*`, `docs/S1_dark_sector_provenance.*` |
 | [4], [5] first part: the superfluid by three methods | done, version 3, with its provenance file | `docs/S4_superfluid.*`, `docs/S4_superfluid_provenance.*` |
-| [7](v)-(vi): coupling to gravity | done, version 1, with its provenance file | `docs/S8_gravity.*`, `docs/S8_gravity_provenance.*` |
+| [7](v)-(vi): coupling to gravity | done, version 2 (with the author's definition of XXX), with its provenance file | `docs/S8_gravity.*`, `docs/S8_gravity_provenance.*` |
 | [3], [6]: dark matter and dark energy | done, version 1, with its provenance file (results: Section 4.6) | `docs/S6_dark_matter_dark_energy.*`, `docs/S6_dark_matter_dark_energy_provenance.*` |
 | [5], rest | document version 1 done (field equation of the pair field in time, amplitude mode, gauge bosons in the superfluid, strength of the pairing; results in Section 4.7); its provenance file is still to be written | `docs/S5_superfluid_modes.*` |
 | [8]: the manuscript | not started (Section 5.3) | |
@@ -125,7 +125,12 @@ $G_{\rm pair}=12$: gap $\Delta_0=0.0943713398$, first excited state $2\Delta_0$,
 $0.0070384$, speed of the phase mode $c_{\rm s}=0.4074$. Equation of state: $P=4\int_k\theta(k_{\rm F}-k)(\mu_{\rm N}-\epsilon_k)-V_{\rm HS}(\Delta_0)$,
 $\rho=\mu_{\rm N}n-P$; $w=P/\rho$ is positive and tends to zero when dilute.
 
-**4.5 Gravity** (all checked by program). Full covariant derivative
+**4.5 Gravity** (all checked by program). Structure of the gauge group, as the author of the task defines it: the
+gauge group is SL(2,C) combined, as a semidirect product, with the group that he calls XXX; for the gauge group of
+the project XXX is the translations together with the compact group (NOT the compact group alone, which was the
+wrong reading until 5 December 2026). The full covariant derivative with all gauge fields is the derivative with a
+frame index, the inverse tetrad times the derivative below; the gauge field of the translations enters through the
+tetrad. Covariant derivative with a coordinate index:
 $\mathcal D_\mu=\partial_\mu+\Omega_\mu-ig_{\rm I}\mathcal Y^\iota_\mu T^\iota-ig_{\rm N}\mathcal B_\mu$, covariant under the three local groups; commutator with
 $\tfrac14R_{IJ\mu\nu}\gamma^I\gamma^J$; $(\gamma^\mu\mathcal D_\mu)^2=g^{\mu\nu}\nabla_\mu\mathcal D_\nu-R/4-\tfrac i2\gamma^\mu\gamma^\nu(\ldots)$. Conventions: signature $(+,-,-,-)$; action
 $-\frac{1}{2\kappa_{\rm E}}\int\vert\mathfrak e\vert R$ with $R=-6(\ddot a/a+H^2)$ in the expanding universe; $R_{\mu\nu}-\tfrac12g_{\mu\nu}R=\kappa_{\rm E}\Theta_{\mu\nu}$,
@@ -232,10 +237,15 @@ program: `run_all.sh`, then `build_all.sh`, then commit and push.
 
 ## 8. Open questions for the author
 
-1. The task refers to parts B.2, C.4, D.13, E.10 and F of a text that is not among the files of the project, and to a
-   placeholder for the gauge fields of the compact group. Asked on 4 December 2026; working readings: the project chooses
-   the symbol of the dark spinor; its own checks of Lord's Section 4; its own analysis of torsion; the task record and
-   this file; its own list of supplements; the gauge fields of dark isospin and dark fermion number.
+1. (Answered on 5 December 2026.) The task refers to parts B.2, C.4, D.13, E.10 and F of a text that is not among the
+   files of the project; the author said: use your own choices (they are: the project chooses the symbol of the dark
+   spinor; its own checks of Lord's Section 4; its own analysis of torsion; the task record and this file; its own
+   list of supplements). **The placeholder XXX is defined by the author:** it is NOT the compact gauge group; the gauge
+   group is ${\rm SL}(2,\mathbb C)$ combined, as a semidirect product, with XXX. For the gauge group of the project XXX is the
+   translations together with the compact group, $\mathbb R^{3,1}\times{\rm SU}(2)_{\rm I}\times{\rm U}(1)_{\rm N}$; its gauge fields are the translation
+   field $\mathfrak b^I{}_\mu$ and the compact fields; the full covariant derivative with all gauge fields is
+   $\mathcal D_I=\mathfrak e_I{}^\mu\mathcal D_\mu$ with the tetrad $\mathfrak e^I{}_\mu=\partial_\mu\mathcal X^I+\omega^I{}_{J\mu}\mathcal X^J+\mathfrak b^I{}_\mu$ (exact checks G1, C7, C8). The manuscript must
+   use this meaning.
 2. Whether the history of the repository should be rewritten to remove the tables and two figure files that were written
    before 5 December 01:10 UTC with the forbidden Wolfram copy (the current files were all made with the licensed one).
    Asked on 5 December 2026.

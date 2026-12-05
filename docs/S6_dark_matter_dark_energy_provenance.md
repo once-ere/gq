@@ -33,9 +33,9 @@ made and so changes its fingerprint each time it is made again, although its con
 <!-- GQ:HASH docs/S6_dark_matter_dark_energy.md docs/S6_dark_matter_dark_energy.tex reports/darkenergy/axial_wolfram.tsv reports/darkenergy/results_rust.tsv reports/darkenergy/alpha_curve_rust.tsv reports/darkenergy/quintessence_rust.tsv reports/darkenergy/wz_curves_rust.tsv reports/darkenergy/results_python.tsv reports/darkenergy/results_wolfram.tsv reports/eos/eos_rust.tsv reports/gravity/results_rust.tsv reports/gravity/torsion_wolfram.tsv -->
 ```
 docs/S6_dark_matter_dark_energy.md   (254511 bytes)
-    sha256 7313a1b391074c0571db1bf1c273df2ea1c397dee56484fbdef76a870cf45995
+    sha256 b76c4909d224427061beb2ee33066ce9c629ce46821294f9072ff834cabb48bc
 docs/S6_dark_matter_dark_energy.tex   (268123 bytes)
-    sha256 377a57d149a43ac9fb02bbe656338affaa0a6e044d4b2bbd5a0eed7272dbcf66
+    sha256 04c0a531d7355061dd836eb9f1dc89fc461eb3251852df917609ffb279ecd384
 reports/darkenergy/axial_wolfram.tsv   (2021 bytes)
     sha256 f2c78d6100ec167c7dc2525b841fba9af034880f6ad79dd6e562ad3a806c78d3
 reports/darkenergy/results_rust.tsv   (9224 bytes)
@@ -657,7 +657,7 @@ Execution record of the program `axial_wolfram`:
 program         axial_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/check_axial.wls
-started (UTC)   2026-12-05T04:31:14Z
+started (UTC)   2026-12-05T04:45:50Z
 run time        2 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    11
@@ -1220,8 +1220,8 @@ Execution record of the program `darkenergy_rust`:
 program         darkenergy_rust
 language        Rust
 command         cd code/rust/darkenergy && timeout -k 10 360 cargo run --release -q
-started (UTC)   2026-12-05T04:31:16Z
-run time        43 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T04:45:52Z
+run time        42 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    64
 output sha256   745d0d72cf998ab3a302296f92c69803e4c2665fad2f66a08be7312d88ea6da8
@@ -1658,8 +1658,8 @@ Execution record of the program `darkenergy_python`:
 program         darkenergy_python
 language        Python
 command         timeout -k 10 360 python3 code/python/darkenergy.py
-started (UTC)   2026-12-05T04:31:59Z
-run time        0 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T04:46:34Z
+run time        1 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    117
 output sha256   28c815856f77e1ad4a8a2a4022d516b563df3b2ed00049ef1aedaddbe0739a45
@@ -1946,8 +1946,8 @@ Execution record of the program `darkenergy_wolfram`:
 program         darkenergy_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/darkenergy.wls
-started (UTC)   2026-12-05T04:31:59Z
-run time        5 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T04:46:35Z
+run time        4 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    17
 output sha256   98ff510d69dd3c8634c1cfcc2e5bc19cde0fc1224149479c2398d1a6929dbab0
@@ -2148,7 +2148,7 @@ Execution record of the program `eos_rust`:
 program         eos_rust
 language        Rust
 command         cd code/rust/eos && timeout -k 10 360 cargo run --release -q
-started (UTC)   2026-12-05T04:30:55Z
+started (UTC)   2026-12-05T04:45:31Z
 run time        0 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    13
@@ -2826,7 +2826,7 @@ Execution record of the program `gravity_rust`:
 program         gravity_rust
 language        Rust
 command         cd code/rust/gravity && timeout -k 10 360 cargo run --release -q
-started (UTC)   2026-12-05T04:31:02Z
+started (UTC)   2026-12-05T04:45:38Z
 run time        3 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    85
@@ -3120,7 +3120,7 @@ Execution record of the program `torsion_wolfram`:
 program         torsion_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/check_torsion.wls
-started (UTC)   2026-12-05T04:31:01Z
+started (UTC)   2026-12-05T04:45:37Z
 run time        1 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    14

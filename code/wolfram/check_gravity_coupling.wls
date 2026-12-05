@@ -54,6 +54,21 @@ If[$InstallationDirectory =!= "/Applications/Wolfram.app/Contents",
          (c) Its covariant curl, the torsion T^I_{mu nu} = D_mu e^I_nu - D_nu e^I_mu, equals
              R^I_{J mu nu} X^J + D_mu b^I_nu - D_nu b^I_mu:  curvature acting on X plus the curl of b.
          In the gauge X = 0 the tetrad is the translation field itself, e = b.
+     C7  The structure of the gauge group, and the factor that the task calls XXX.  An element of
+         G_gq = [SU(2)_I x U(1)_N] x ISL(2,C) is a triple (M, a, U) (M in SL(2,C), a a translation, U unitary 2x2) with
+         the product (M1, a1, U1)(M2, a2, U2) = (M1 M2, L(M1) a2 + a1, U1 U2).  The task defines XXX by
+         cg x| ncg = SL(2,C) x| XXX  (x| : semidirect product).  With exact numbers: (a) the triples (1, a, U) form a
+         NORMAL subgroup, the group R^{3,1} x SU(2)_I x U(1)_N of the translations and the compact group; (b) every
+         element is in exactly one way a product (1, a, U)(M, 0, 1); (c) SL(2,C) acts on that subgroup by
+         (1, a, U) -> (1, L(M) a, U); (d) SL(2,C) itself is not normal.  So G_gq = SL(2,C) x| XXX with
+         XXX = R^{3,1} x SU(2)_I x U(1)_N: THE GAUGE FIELDS OF XXX ARE b^I_mu (translations), Y^iota_mu AND B_mu.
+     C8  The full covariant derivative with ALL gauge fields: omega (SL(2,C); Lord's connection), b (translations),
+         Y and B (compact group).  The derivative with a frame index is  DD_I Psi = e_I^mu DD_mu Psi,  where e_I^mu is
+         the inverse of the tetrad e^I_mu = d_mu X^I + omega^I_{J mu} X^J + b^I_mu of check C6; the gauge field of the
+         translations enters through the tetrad.  (a) DD_I Psi does not change under a local translation.
+         (b) Under a simultaneous local transformation of SL(2,C), SU(2)_I and U(1)_N it transforms as a spinor,
+         an isospinor and a frame covector:  DD'_I Psi' = (Lam^-1)^J_I (S (x) U) DD_J Psi.
+         (c) The Dirac operator is covariant:  gamma^I DD'_I Psi' = (S (x) U) gamma^I DD_I Psi.
    METHOD: all fields are polynomials in x with random rational coefficients (fixed seed); derivatives are exact;
    every identity is evaluated at x = 0, where the values and first derivatives of the fields are arbitrary.
    OUTPUT: reports/gravity/coupling_wolfram.tsv (id, what, verdict)
@@ -161,7 +176,42 @@ Module[{Xc, bf, av, tet, tetOf, DX, eA, eB, XcP, bfP, tetP, tors, curlb, rhs},
   curlb = Table[D[bf[[I, n]], X[[m]]] - D[bf[[I, m]], X[[n]]] + Sum[om[[I, J, m]] bf[[J, n]] - om[[I, J, n]] bf[[J, m]], {J, 4}], {I, 4}, {m, 4}, {n, 4}];
   rhs = Table[Sum[Rm[[I, J, m, n]] Xc[[J]], {J, 4}] + curlb[[I, m, n]], {I, 4}, {m, 4}, {n, 4}];
   record["C6", "tetrad e = D X + b: unchanged by local translations; e' = Lam e under local Lorentz transformations; its covariant curl (torsion) = R X + D b - D b",
-   zeroQ[eA - tet] && zeroQ[tetP - at0[Lam] . at0[tet]] && zeroQ[tors - rhs]]];
+   zeroQ[eA - tet] && zeroQ[tetP - at0[Lam] . at0[tet]] && zeroQ[tors - rhs]];
+  (* ---- C8: the full covariant derivative with the gauge fields of SL(2,C) and of XXX (translations, compact group) ---- *)
+  Module[{e0 = at0[tet], einv, einvA, einvP, PsiP = kp[SS, UU] . Psi, dPsi0, dPsiP0, frameD, frameDA, frameDP, lami0 = at0[Lami], su = kp[at0[SS], at0[UU]]},
+   dPsi0 = Table[at0[DD[m, Psi]], {m, 4}];                                                             (* DD_mu Psi at x = 0 *)
+   dPsiP0 = Table[at0[D[PsiP, X[[m]]]] + kp[OmP[[m]], id2] . at0[PsiP] - I kp[id4, AP[[m]]] . at0[PsiP], {m, 4}];   (* DD'_mu Psi' at x = 0 *)
+   einv = Inverse[e0]; einvA = Inverse[at0[eA]]; einvP = Inverse[tetP];                                (* [[mu, I]] = e_I^mu *)
+   frameD = Table[Sum[einv[[m, I]] dPsi0[[m]], {m, 4}], {I, 4}];                                       (* DD_I Psi *)
+   frameDA = Table[Sum[einvA[[m, I]] dPsi0[[m]], {m, 4}], {I, 4}];                                     (* after a local translation *)
+   frameDP = Table[Sum[einvP[[m, I]] dPsiP0[[m]], {m, 4}], {I, 4}];                                    (* after local Lorentz and compact transformations *)
+   record["C8", "full derivative with all gauge fields, DD_I = e_I^mu DD_mu with e = D X + b: unchanged by local translations; DD'_I Psi' = (Lam^-1)^J_I (S (x) U) DD_J Psi; Dirac operator gamma^I DD'_I Psi' = (S (x) U) gamma^I DD_I Psi",
+    Det[e0] =!= 0 && zeroQ[frameDA - frameD] &&
+    zeroQ[Table[frameDP[[I]] - Sum[lami0[[J, I]] su . frameD[[J]], {J, 4}], {I, 4}]] &&
+    zeroQ[Sum[kp[gam[[I]], id2] . frameDP[[I]], {I, 4}] - su . Sum[kp[gam[[I]], id2] . frameD[[I]], {I, 4}]]]]];
+
+(* ---- C7: the gauge group as SL(2,C) x| XXX ---- *)
+Module[{sig = Join[{s0}, s], lor, elem, slc, uni, m1, m2, a1, a2, u1, u2, g1, g2, nn, hh, conj, l1},
+  lor[m_] := Table[(1/2) Tr[sig[[mu]] . m . sig[[nu]] . ConjugateTranspose[m]], {mu, 4}, {nu, 4}];       (* the Lorentz matrix of M *)
+  (* the triple (M, a, U) as a 9x9 matrix: the 5x5 matrix of x -> L(M) x + a, then M, then U *)
+  elem[m_, a_, u_] := ArrayFlatten[{{ArrayFlatten[{{lor[m], Transpose[{a}]}, {{{0, 0, 0, 0}}, {{1}}}}], 0, 0}, {0, m, 0}, {0, 0, u}}];
+  slc[a_, b_, c_] := {{a, b}, {c, (1 + b c)/a}};                                                       (* an exact element of SL(2,C) *)
+  uni[v_, ph_] := Module[{h = v[[1]] s[[1]] + v[[2]] s[[2]] + v[[3]] s[[3]]}, ph (s0 + I h) . Inverse[s0 - I h]];   (* an SU(2) matrix times a phase *)
+  m1 = slc[2 + I, 1/2 - I/3, -1 + 2 I]; m2 = slc[1 - I/2, 3/4 + I, 1/3];
+  a1 = {1/2, -2/3, 3/4, 1}; a2 = {-1, 1/3, 2, -1/5};
+  u1 = uni[{1/2, -2/3, 1/4}, (3 + 4 I)/5]; u2 = uni[{-1/3, 1/5, 2}, (5 - 12 I)/13];
+  g1 = elem[m1, a1, u1]; g2 = elem[m2, a2, u2]; l1 = lor[m1];
+  nn = elem[s0, a2, u2]; hh = elem[m1, {0, 0, 0, 0}, s0];
+  conj = g1 . nn . Inverse[g1];
+  record["C7", "gauge group: (1,a,U) is a normal subgroup (translations and compact group = the task's XXX); every element is uniquely (1,a,U)(M,0,1); SL(2,C) Lorentz-transforms the translations; SL(2,C) is not normal: G_gq = SL(2,C) x| XXX",
+   zeroQ[Det[m1] - 1] && zeroQ[Det[m2] - 1] && zeroQ[ConjugateTranspose[u1] . u1 - s0] && zeroQ[ConjugateTranspose[u2] . u2 - s0] &&
+   zeroQ[Im[l1]] && zeroQ[Transpose[l1] . eta . l1 - eta] &&                                           (* L(M) is a real Lorentz matrix *)
+   zeroQ[g1 . g2 - elem[m1 . m2, l1 . a2 + a1, u1 . u2]] &&                                            (* the product law *)
+   zeroQ[conj - elem[s0, l1 . a2, u1 . u2 . Inverse[u1]]] &&                                           (* (a): normal *)
+   zeroQ[g1 - elem[s0, a1, u1] . elem[m1, {0, 0, 0, 0}, s0]] &&                                        (* (b): the factorization *)
+   zeroQ[hh . elem[s0, a2, u2] . Inverse[hh] - elem[s0, l1 . a2, u2]] &&                               (* (c): the action *)
+   zeroQ[elem[s0, a2, s0] . hh . Inverse[elem[s0, a2, s0]] - elem[m1, a2 - l1 . a2, s0]] &&            (* (d) *)
+   ! zeroQ[a2 - l1 . a2]]];
 
 Export["reports/gravity/coupling_wolfram.tsv", Prepend[results, {"id", "what", "verdict"}], "TSV"];
 Print["written reports/gravity/coupling_wolfram.tsv"];

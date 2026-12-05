@@ -48,9 +48,9 @@ information; ask the author once, when the bibliography is written, whether his 
 | [7](ii) checks of Lord's Section 4 | done: 44 exact Wolfram checks, 17 Rust checks, all verdicts agree; the failing equations were read a second time from the scan | `code/wolfram/check_lord_part1.wls`, `check_lord_part2.wls`, `code/rust/lord_check` |
 | [7](iii) remember | done: Section 5 of this file, the handoff file, the memory note | |
 | [7](iv) dictionary | done, 8 exact checks | `code/wolfram/check_lord_dictionary.wls` |
-| [1]-[3], first part | done, version 3, with its own provenance file: dark spinor, group, potential, first breaking (three programs agree to 9 digits), zeugon, the pair and why the first breaking is needed for the pairing | `docs/S1_dark_sector.*`, `docs/S1_dark_sector_provenance.*` |
+| [1]-[3], first part | done, version 4, with its own provenance file: dark spinor, group (with its structure as SL(2,C) combined with the group XXX of the task, check G1), potential, first breaking (three programs agree to 9 digits), zeugon, the pair and why the first breaking is needed for the pairing | `docs/S1_dark_sector.*`, `docs/S1_dark_sector_provenance.*` |
 | [4] and [5], first part | done, version 3, with its own provenance file: superfluid by HS, CJT and KS (gap $0.0943713$), effective potentials, phase-mode Lagrangian | `docs/S4_superfluid.*`, `docs/S4_superfluid_provenance.*` |
-| [7](v), [7](vi) | done, version 1, with its own provenance file: covariant derivative and covariance, field equation, square of the Dirac operator, energy-momentum tensors, Einstein's equations, the expanding universe, static balls, torsion (37 exact checks; Rust, Python and Wolfram agree to 8 digits; three figures) | `docs/S8_gravity.*`, `docs/S8_gravity_provenance.*` |
+| [7](v), [7](vi) | done, version 2 (with the definition of XXX by the author: the gauge group is SL(2,C) combined with XXX, which for this gauge group is the translations together with the compact group), with its own provenance file: full covariant derivative with all gauge fields and its covariance, field equation, square of the Dirac operator, energy-momentum tensors, Einstein's equations, the expanding universe, static balls, torsion (39 exact checks; Rust, Python and Wolfram agree to 8 digits; three figures) | `docs/S8_gravity.*`, `docs/S8_gravity_provenance.*` |
 | [3] and [6]: dark matter and dark energy | done (version 1, 5 December 2026). Version 1 of the potential: three candidates for dark matter (cold gas of dark spinors, dark balls, the massive bosons of dark isospin), each with stated conditions; the zeugon is dark radiation; **no candidate for dark energy** (all vacuum energies negative). As the task prescribes, the potential was changed (version 2, one more quartic term, axial symmetry); its light axial mode, of mass exactly twice the mass parameter in the one-loop approximation, is a candidate for dark energy (compatible with the observations of 2026, with four stated costs: zero of the energy, a mass parameter of $4\times10^{-33}$ eV, a cutoff near the Planck mass, a starting angle near the top of the potential) or, with a larger mass, for dark matter | `docs/S6_dark_matter_dark_energy.*`, `docs/S6_dark_matter_dark_energy_provenance.*` |
 | [5], rest | document version 1 done (5 December 2026): the field equation of the pair field in time and its linear form; the amplitude mode exactly at twice the gap, and the kinetic term of the amplitude, valid for slow changes only; the motion after a small disturbance (oscillation at twice the gap, decay like the inverse square root of the time); the masses given to the gauge boson of dark fermion number; the pairing strength from zeugon exchange, which for a weak coupling is far below the benchmark. Ten exact checks, three agreeing programs, three figures. Its provenance file is still to be written. One value of its first build was made up and is corrected (note D2) | `docs/S5_superfluid_modes.*`, `provenance/deviations/D2_made_up_value.*` |
 | [8] | not started | |
@@ -60,7 +60,14 @@ information; ask the author once, when the bibliography is written, whether his 
 1. **Undefined references.** PART B.2, C.4, D.13, E.10, F and the placeholder "XXX" are not defined in any project file. The
    author was asked on 4 December 2026. Working readings: B.2, the project chooses the dark spinor's symbol
    ($\hat\Psi_{\rm ds}$); C.4, not needed (Lord's Section 4 checked independently); D.13, the project's own torsion analysis;
-   E.10, this file and `HANDOFF.md`; F, the project chooses the list of supplements; XXX, the compact group cg.
+   E.10, this file and `HANDOFF.md`; F, the project chooses the list of supplements. On 5 December 2026 the author
+   answered: keep these choices. **XXX was read wrongly** as the compact group cg. The author's definition (5 December
+   2026): XXX is the gauge group with ${\rm SL}(2,\mathbb C)$ taken out, that is, the gauge group is ${\rm SL}(2,\mathbb C)$ combined, as a
+   semidirect product, with XXX. For the gauge group of the project this makes XXX the translations together with the
+   compact group, $\mathbb R^{3,1}\times{\rm SU}(2)_{\rm I}\times{\rm U}(1)_{\rm N}$ (exact checks G1 and C7), and "the gauge fields of XXX" are the
+   translation field and the two compact gauge fields; the full covariant derivative with all of them is checked (C8).
+   Corrected in the gravity document (version 2), the dark sector document (version 4), their provenance files and
+   the MASTER provenance (version 5).
 2. **Independence.** The earlier project (`qg`) is read only for definitions; every gq result is derived and checked again.
 3. **Input files are never committed** (several are copyrighted); `.gitignore` enforces it.
 4. **Proposed group (version 1).** cg $={\rm SU}(2)_{\rm I}\times{\rm U}(1)_{\rm N}$ (dark isospin times dark fermion number), ncg
@@ -121,7 +128,8 @@ field (gap). $\mu_{\rm N}$: chemical potential. $\mathsf k_{\max}$: momentum cut
 
 ## 7. Open questions for the author
 
-1. The meaning of PART B.2, C.4, D.13, E.10, F and "XXX" (asked 4 December 2026).
+1. (Answered on 5 December 2026: XXX is defined by the author, see Section 4; for the other undefined references the
+   project keeps its own choices.)
 2. Whether the history of the repository should be rewritten to remove the files written before 5 December 01:10 UTC
    with the unlicensed Wolfram copy (asked 5 December 2026).
 3. Whether his own published papers are listed in the bibliography (to be asked when it is written).

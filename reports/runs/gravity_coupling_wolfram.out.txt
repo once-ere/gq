@@ -7,4 +7,6 @@ C3  verified  full covariance: DD'_mu Psi' = (S (x) U) DD_mu Psi under simultane
 C4  verified  [DD_mu, DD_nu] Psi = ((1/4) R_{IJ mu nu} gamma^I gamma^J - i g_I Y^iota_{mu nu} T^iota - i g_N B_{mu nu}) Psi
 C5  verified  gamma^a gamma^b gamma^c gamma^d R_{abcd} = -2 R 1_4 for a random tensor with the symmetries of a Riemann tensor (R = eta^{ac} eta^{bd} R_{abcd})
 C6  verified  tetrad e = D X + b: unchanged by local translations; e' = Lam e under local Lorentz transformations; its covariant curl (torsion) = R X + D b - D b
+C8  verified  full derivative with all gauge fields, DD_I = e_I^mu DD_mu with e = D X + b: unchanged by local translations; DD'_I Psi' = (Lam^-1)^J_I (S (x) U) DD_J Psi; Dirac operator gamma^I DD'_I Psi' = (S (x) U) gamma^I DD_I Psi
+C7  verified  gauge group: (1,a,U) is a normal subgroup (translations and compact group = the task's XXX); every element is uniquely (1,a,U)(M,0,1); SL(2,C) Lorentz-transforms the translations; SL(2,C) is not normal: G_gq = SL(2,C) x| XXX
 written reports/gravity/coupling_wolfram.tsv
