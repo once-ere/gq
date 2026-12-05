@@ -1,4 +1,5 @@
 kind	letter	place	form	count
+Greek	epsilon	base	\epsilon_{k'}	1
 Greek	gamma	base	\gamma^{\rm ch}_{\rm LL}	6
 Greek	gamma	base	\gamma^0_{\rm LL}	4
 Greek	gamma	base	\gamma^2_{\rm LL}	2
@@ -33,56 +34,67 @@ Greek	sigma	base	\sigma_2	1
 Greek	sigma	base	\sigma_3	1
 Greek	tau	base	\tau_\iota	4
 Greek	tau	base	\tau_3	1
+Greek	theta	base	\theta_\star	6
 Greek	upsilon	base	\upsilon	5
-Greek	upsilon	base	\upsilon_\star	2
+Greek	upsilon	base	\upsilon_\star	4
+Greek	upsilon	base	\upsilon_\star^2	2
 Greek	upsilon	base	\upsilon^2	1
-Greek	upsilon	base	\upsilon_\star^2	1
 Greek	zeta	base	\zeta	1
 sign	hbar	base	\hbar	1
 italic	C	base	C_{\rm LL}	2
 italic	c	base	c	1
 italic	d	base	d^4	1
-italic	f	base	f	6
-italic	G	base	G_{\rm P}	3
+italic	f	base	f	8
+italic	G	base	G_{\rm P}	4
 italic	G	base	G_{\rm crit}	3
+italic	G	base	G^{\rm ds}_{\rm like}	2
+italic	G	base	G^{\rm ds}_{\rm pair}	2
 italic	G	base	G_{\rm gq}	1
-italic	g	base	g_{\rm I}	3
-italic	g	base	g_{\rm N}	1
+italic	g	base	g_{\rm I}	5
+italic	g	base	g_{\rm N}	2
 italic	i	base	i	5
 italic	j	script	\sigma_j	2
 italic	j	script	\gamma^j	1
+italic	k	base	\vec k	3
+italic	k	base	\vec k'	2
 italic	k	base	k	2
 italic	k	base	k^2	2
+italic	k	base	k'	1
+italic	k	base	k'^2	1
+italic	k	script	\epsilon_{k'}	1
 italic	M	base	M^2	2
 italic	M	base	M	1
 italic	M	base	M_{\rm LL}	1
-italic	m	base	m_\star	4
-italic	m	base	m_{\mathcal Y}	4
-italic	m	base	m_{\rm ds}	2
-italic	m	base	m_{\rm ds}^2	2
+italic	m	base	m_\star	8
+italic	m	base	m_{\mathcal Y}	7
+italic	m	base	m_{\rm ds}	4
+italic	m	base	m_{\rm ds}^2	3
+italic	m	base	m_\star^2	2
 italic	N	base	N_{\rm f}	2
 italic	n	base	n	2
 italic	n	script	1_n	1
 italic	P	base	P_\iota	1
-italic	r	base	r	1
+italic	r	base	r	2
 italic	S	base	S	1
 italic	T	base	T^3_{\rm I}	3
 italic	T	base	T^1_{\rm I}	1
 italic	T	base	T^2_{\rm I}	1
 italic	T	base	T^\iota_{\rm I}	1
 italic	V	base	V	5
-italic	V	base	V_{\rm ds}	3
-italic	V	base	V_{(+)(-)}	1
+italic	V	base	V_{\rm ds}	4
+italic	V	base	V_{(+)(-)}	2
+italic	V	base	V_{\rm c}	2
 mathbf	g	base	\mathbf g	2
 mathsf	E	base	\mathsf E_{\rm LL}	4
-mathsf	k	base	\mathsf k_{\max}	4
+mathsf	k	base	\mathsf k_{\max}	7
+mathsf	k	base	\mathsf k_{\max}^2	1
 mathcal	B	base	\mathcal B_\mu	1
 mathcal	K	base	\hat{\mathcal K}	1
 mathcal	Y	base	\mathcal Y^1_\mu	1
 mathcal	Y	base	\mathcal Y^2_\mu	1
 mathcal	Y	base	\mathcal Y^3_\mu	1
 mathcal	Y	base	\mathcal Y^\iota_\mu	1
-mathcal	Y	script	m_{\mathcal Y}	4
+mathcal	Y	script	m_{\mathcal Y}	7
 mathcal	Z	base	\mathcal Z_\mu	2
 mathbb	C	base	\mathbb C	8
 word	Sing	base	\mathsf{Sing}	2

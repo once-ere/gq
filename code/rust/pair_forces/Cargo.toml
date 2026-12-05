@@ -1,0 +1,16 @@
+# PROJECT gq: the forces between two dark spinors in the channels of a spin-zero
+# pair (the potential V_ds, the zeugon, the heavy bosons of dark isospin),
+# computed with explicit spinors and two-particle states.
+# The program uses the Rust standard library only (no dependency).
+[package]
+name = "pair_forces"
+version = "1.0.0"
+edition = "2021"
+
+[dependencies]
+
+[profile.release]
+opt-level = 3
+
+# its own workspace, so that cargo does not search the folders above the repository
+[workspace]

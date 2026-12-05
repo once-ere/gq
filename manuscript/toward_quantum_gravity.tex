@@ -70,9 +70,12 @@ $\SLtwoC$ local reproduces E.~A.~Lord's gauge derivation of general relativity; 
 relations are corrected here by exact computer algebra. With a Lagrangian the theory is that of
 Einstein and Cartan, and torsion leaves the contact term $+\tfrac{3}{16}\kE\,\JaxJax$. A quartic
 self-interaction breaks $\SUI$ to a custodial $\mathrm{U}(1)$ whose massless gauge boson, the zeugon,
-attracts the two members of the doublet into pairs of spin zero. Their condensation into a superfluid
-is treated by the methods of Hubbard and Stratonovich, of Cornwall, Jackiw and Tomboulis, and of Kohn
-and Sham, which agree. We compute the motion of the pair field, the masses given to the gauge bosons,
+attracts the two members of the doublet; for slow particles it is the force that selects their pair
+of spin zero. The condensation of such pairs into a superfluid is treated, in a model with one
+pairing coupling, by the methods of Hubbard and Stratonovich, of Cornwall, Jackiw and Tomboulis, and
+of Kohn and Sham, which agree. The forces of the model in the pair channels are computed; at the
+density of our benchmark the self-interaction itself favours pairs of like members, and the pair of
+the two unlike members is there an assumption. We compute the motion of the pair field, the masses given to the gauge bosons,
 the expanding universe filled with the superfluid, and static balls with the largest mass
 $1.24\,\MPl^3/\kmax^2$ ($\kmax$: the momentum cutoff). All vacuum energies of the first
 potential are negative. A second potential has a light axial mode of twice the mass parameter of the
@@ -133,10 +136,14 @@ sign derived by computer algebra.
 dark isospin spontaneously to a subgroup $\Ucust$, whose gauge boson, the \emph{zeugon}, stays
 massless.
 (v)~Sections~\ref{sec:superfluid} to~\ref{sec:zeugon} show that the zeugon attracts exactly the
-pair of spin zero made of the two members of the doublet, treat the condensation of these pairs into
-a superfluid by three methods, derive the field equation of the pair field in time, and compute how
-strong the pairing by zeugon exchange is; the answer for a weak gauge coupling is: far weaker than
-the benchmark coupling used in our numerical work, and we say so.
+pair of spin zero made of the two members of the doublet, and that for slow particles it is the
+force that selects this pair; treat the condensation of these pairs into a superfluid by three
+methods, in a model with one pairing coupling; derive the field equation of the pair field in time;
+and compute what the forces of the model contribute to that coupling. The answer is stated plainly:
+at the density of our benchmark the zeugon's part is far smaller than the benchmark coupling, the
+self-interaction of the dark spinor contributes more than the zeugon and favours pairs of like
+members, and the two heavy gauge bosons act against the pair of unlike members; that this pair
+condenses at that density is an assumption of the model.
 (vi)~Section~\ref{sec:gravitating} solves Einstein's equations for the superfluid in the expanding
 universe and for static balls.
 (vii)~Section~\ref{sec:dark} examines every field of the model as a candidate for dark matter and
@@ -1315,7 +1322,8 @@ V_{(+)(-)}(r)=-\frac{\gI^2}{16\pi r}+\frac{\gN^2}{4\pi r} :
 \end{equation}
 the zeugon attracts the pair $(+)(-)$, the boson of dark fermion number repels it, and the net force
 is attractive exactly when $\gN<\gI/2$. Two members of the same kind are repelled by both bosons.
-The zeugon thus selects the pair~\eqref{eq:pair}.
+Among the pairs of spin zero the zeugon thus selects the pair~\eqref{eq:pair}; the end of this
+subsection states the condition under which this holds.
 
 The first symmetry breaking is what makes this possible. For two particles in the doublet of an
 unbroken $\SUI$ the product $q_1q_2$ is replaced by $\gI^2$ times the operator
@@ -1328,12 +1336,55 @@ $(+)$ and one member $(-)$ (check P3). The first breaking gives the mass $m_{\ma
 other two bosons, so that their repulsion is cut off at the distance $1/m_{\mathcal{Y}}$, and leaves
 the zeugon massless, so that its attraction reaches to all distances. \emph{By keeping the zeugon
 massless while its two partners become heavy, the custodial symmetry turns the net force on the pair
-of spin zero from repulsive to attractive.} This is the reason for the sequence of two symmetry
+of spin zero from repulsive to attractive at large distances.} This is the reason for the sequence of two symmetry
 breakings: first $\SUI\to\Ucust$, which creates the zeugon; then the condensation of the pairs that
 the zeugon binds, which breaks $\UN$.
 The pair has the zeugon charge zero, so its condensate leaves the custodial symmetry unbroken.
 A superfluid whose pairs are bound by the gauge boson of a custodial symmetry that it does not break
 is called in this paper a \emph{custodial superfluid}.
+
+\emph{The forces at short distance.} Coulomb's law for charges is the complete answer for the zeugon
+and for the boson of dark fermion number. For the two heavy bosons, and for the
+potential~\eqref{eq:Vds} itself, more must be said. The particles of mass $m_\star$ are the quanta of
+the field that is obtained from the dark spinor by the rotation
+$\exp(-\tfrac{i}{2}\theta_\star\gch\otimes\tau_3)$, with the \emph{mixing angle} $\theta_\star$ of the
+first breaking,
+\begin{equation}
+\cos\theta_\star=\frac{\mds}{m_\star},\qquad\sin\theta_\star=\frac{\upsilon_\star}{m_\star},\qquad
+\sin^2\theta_\star=0.9864 .
+\label{eq:mixing}
+\end{equation}
+Written with that field, the current of the zeugon is unchanged, and the currents of
+$\mathcal{Y}^1_\mu$ and $\mathcal{Y}^2_\mu$ are $\cos\theta_\star$ times a vector current plus
+$\sin\theta_\star$ times an axial current (checks B3b and F1): the heavy bosons couple almost entirely
+to the spin. The three densities of the potential~\eqref{eq:Vds} become $i\gch\tau_1$, $i\gch\tau_2$
+and $\cos\theta_\star\,i\gch\tau_3+\sin\theta_\star$ (check F1): the third has acquired a part without
+a matrix, which for slow particles is $\sin\theta_\star$ times their number density, and the square
+of a number density in the energy is a force of zero range between two particles. With the static
+field of a massive vector boson, a slow member $(+)$ and a slow member $(-)$ in the state of spin
+zero then have, in place of Eq.~\eqref{eq:coulomb}, the potential energy (checks F6 to F8)
+\begin{equation}
+\begin{aligned}
+V_{(+)(-)}(r)={}&-\frac{\gI^2}{16\pi r}\Big[1-2(1+\sin^2\theta_\star)\,e^{-m_{\mathcal{Y}}r}\Big]+\frac{\gN^2}{4\pi r}\\
+&+\Big[\frac{\gI^2\sin^2\theta_\star}{2\,m_{\mathcal{Y}}^2}-\GP\sin^2\theta_\star\Big]\delta^3(\vec{r}) .
+\end{aligned}
+\label{eq:shortforce}
+\end{equation}
+The heavy bosons repel with $2(1+\sin^2\theta_\star)=3.97$ times the strength of the
+zeugon's attraction, up to the distance $1/m_{\mathcal{Y}}$, so that the zeugon wins only beyond
+$1.38/m_{\mathcal{Y}}$. The first contact term is a further repulsion by the heavy
+bosons; by Eq.~\eqref{eq:mY} it has the strength $105.6/\kmax^2$ whatever $\gI$ is, and it
+comes from the part that the heavy bosons received when they absorbed the Goldstone modes. The second
+contact term, of the strength $\GP\sin^2\theta_\star=29.59/\kmax^2$, is the attraction by
+the potential; it is the same between two like members in the state of spin zero (check F7). (The
+delta functions stand for forces that the model cuts off at the momentum $\kmax$.)
+
+\emph{When the zeugon selects the pair.} For slow particles the potential does not distinguish the
+three pairs of spin zero, and beyond $1.38/m_{\mathcal{Y}}$ the zeugon is the only gauge
+boson of dark isospin that acts: it attracts the pair~\eqref{eq:pair} and repels the two pairs of
+like members. The statement that the zeugon selects the pair therefore holds for slow particles at
+large distances, that is, at low density. For fast particles, as in a dense gas, the potential and
+the heavy bosons decide as well; Sec.~\ref{sec:zeugon} gives the numbers.
 
 \subsection{The pairing model}
 
@@ -1363,8 +1414,9 @@ $s=\uparrow,\downarrow$,
 \end{equation}
 where $\epsilon_k=\sqrt{k^2+m_\star^2}$, $\xi^\mp_k=\epsilon_k\mp\muN$, the momenta run up to $\kmax$,
 $\Vol$ is the volume, and $\Gpair>0$ is the \emph{pairing coupling}. The relative minus sign in
-$\hat P$ is the spin singlet. The value of $\Gpair$ that the exchange of zeugons provides is
-computed in Sec.~\ref{sec:zeugon}; here it is a parameter, with the benchmark values
+$\hat P$ is the spin singlet. $\Gpair$ stands for the total of all forces in this channel, taken to
+be the same for all momenta. What the forces of the model contribute to it is computed in
+Sec.~\ref{sec:zeugon}; here it is a parameter, with the benchmark values
 \begin{equation}
 \muN=0.6\,\kmax,\qquad\Gpair=12/\kmax^2 ,
 \end{equation}
@@ -1479,10 +1531,11 @@ the dot); dash-dotted: Kohn-Sham (at fixed density). All three have their minimu
 field and a maximum at zero.}
 \end{figure}
 
-\emph{Changing the potential until all three methods give a superfluid.} The potential~\eqref{eq:Vds}
-has no attraction in the pair channel: with it alone $\Gpair=0$, and none of the three methods gives
-a superfluid. The pairing interaction is the change of the potential, and its strength was raised
-step by step (Table~\ref{tab:recursion}). In exact mathematics a Fermi surface makes the right side
+\emph{Changing the potential until all three methods give a superfluid.} The change of the
+potential is, in our model, the reduced pairing interaction~\eqref{eq:BCS}; its strength was raised
+step by step (Table~\ref{tab:recursion}). (The potential~\eqref{eq:Vds} is itself a force in the pair
+channels; Eq.~\eqref{eq:Gds} of Sec.~\ref{sec:zeugon} gives the coupling that it provides, which
+depends on the momenta and is part of the total $\Gpair$.) In exact mathematics a Fermi surface makes the right side
 of Eq.~\eqref{eq:gap} grow like $\ln(1/|\Delta|)$, so a solution exists for every $\Gpair>0$; for
 small couplings it is exponentially small, and gaps below $10^{-5}\kmax$ are not resolved by the
 numerical integration of these three programs (Sec.~\ref{sec:zeugon} treats them analytically).
@@ -1801,10 +1854,11 @@ m_{\mathrm{D}}&=0.1130\,\gI\,\kmax .
 \end{aligned}
 \end{equation}
 
-\subsection{How strong is the pairing that the zeugon provides?}
+\subsection{How strong is the pairing that the model itself provides?}
 
-So far $\Gpair$ was a parameter. Here is what the exchange of one zeugon provides, in the simplest
-approximation. Between a member $(+)$ and a member $(-)$ at rest it gives the attractive potential
+So far $\Gpair$ was a parameter. Here is what the forces of the model contribute to it at the density
+of the benchmark: first the exchange of one zeugon, in the simplest approximation; then the two
+forces that this estimate leaves out, the heavy bosons and the potential of the dark spinor. Between a member $(+)$ and a member $(-)$ at rest it gives the attractive potential
 $-(\gI^2/4)/(|\vec{k}-\vec{k}'|^2+m_{\mathrm{D}}^2)$ in momentum space ($\vec{k}-\vec{k}'$: the
 momentum transferred). For two
 particles on the Fermi surface the average over the scattering angle is
@@ -1875,6 +1929,62 @@ is known to raise the gap from the form $\exp(-\mathrm{const}/\gI^2)$ to the for
 true gap for a weak coupling is probably much larger than Table~\ref{tab:zeugon} says, though still
 small. A computation with the full zeugon propagator in the gap equation has not been done.
 
+\emph{The heavy bosons.} Table~\ref{tab:zeugon} is the zeugon's part alone. Two dark spinors at the
+Fermi surface exchange momenta up to $2\kF=0.840\,\kmax$, while
+$m_{\mathcal{Y}}=0.0684\,\gI\,\kmax$: for the smaller couplings of the table most of this range
+lies above $m_{\mathcal{Y}}$, where the two heavy bosons act with the full strength of
+Eq.~\eqref{eq:shortforce}, against the pair~\eqref{eq:pair} and not against pairs of like members
+(check F6).
+
+\emph{The potential.} The quartic term of the potential~\eqref{eq:Vds} is a force between two dark
+spinors in every channel. Between a pair~\eqref{eq:pair} at the momenta $\vec{k},-\vec{k}$ and one at
+$\vec{k}',-\vec{k}'$, and between two pairs of two like members, it provides, in the convention of
+$\Gpair$ (checks F3 and F4; two numerical programs reproduce the formulas to $1\times10^{-14}$),
+\begin{equation}
+\begin{aligned}
+G^{\mathrm{ds}}_{\mathrm{pair}}(\vec{k},\vec{k}')&=\frac{\GP}{4}\Big[(1+2\sin^2\theta_\star)\frac{m_\star^2}{\epsilon_k\epsilon_{k'}}-1-\frac{3\,\vec{k}\cdot\vec{k}'}{\epsilon_k\epsilon_{k'}}\Big],\\
+G^{\mathrm{ds}}_{\mathrm{like}}(k,k')&=\frac{\GP}{4}\Big[\sin^2\theta_\star-\cos^2\theta_\star+\frac{m_\star^2}{\epsilon_k\epsilon_{k'}}\Big].
+\end{aligned}
+\label{eq:Gds}
+\end{equation}
+(The matrix element of a force between two pair states is the difference of a direct and an
+exchange term; the densities with $\tau_1$ and $\tau_2$, which turn a member $(+)$ into a member
+$(-)$, act on the pair~\eqref{eq:pair} through the exchange term and repel. The reduced
+interaction~\eqref{eq:BCS} has the matrix element $-2\Gpair/\Vol$ between two pair states, which fixes
+the convention.) Averaged over the directions, the last term of the first line drops out.
+Table~\ref{tab:Gds} gives the values.
+
+\begin{table}
+\caption{\label{tab:Gds}The pairing coupling that the potential~\eqref{eq:Vds} itself provides,
+Eq.~\eqref{eq:Gds}, in units of $1/\kmax^2$, averaged over the directions, for the benchmark (positive:
+attraction; the benchmark coupling of the model is $12$). First column: slow particles.
+First row: the pair~\eqref{eq:pair} of the two unlike members; second row: a pair of two like members.}
+\begin{ruledtabular}
+\begin{tabular}{llll}
+ & Slow & $k=k'=\kF$ & $k=k'=\kmax$ \\
+\hline
+Pair~\eqref{eq:pair} & $14.7956$ & $3.8633$ & $-4.0434$ \\
+Like members & $14.7956$ & $11.1181$ & $8.4584$ \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\emph{What follows.} (a)~At the density of the benchmark the pairing coupling is the sum of all these
+parts, and for a weak gauge coupling the zeugon's part is not the largest of them. (b)~At that
+density the potential attracts two like members more strongly than the pair~\eqref{eq:pair}, by
+$7.2548/\kmax^2$. A pair of like members carries the charge of the zeugon; a condensate of
+such pairs would break the custodial symmetry and give the zeugon a mass. The zeugon attracts the
+pair~\eqref{eq:pair} and repels the like pairs with the same strength (check F5), so it would have to
+provide $G_{\mathcal{Z}}\ge3.63/\kmax^2$ to make the pair~\eqref{eq:pair} the favoured
+one, a value that Table~\ref{tab:zeugon} reaches only where the estimate is no longer reliable; and
+the heavy bosons act against the pair~\eqref{eq:pair} only. \emph{That the pair of the two unlike
+members is the one that condenses at the density of the benchmark is therefore an assumption of our
+model of the superfluid, which the forces of the model, as far as they are computed, do not
+support.} (c)~For slow particles, that is, at low density, the potential does not distinguish the
+pair channels (check F7), the heavy bosons do not reach as far as the zeugon, and the zeugon selects
+and binds the pair~\eqref{eq:pair}: there the custodial superfluid is what the forces of the model
+produce. That regime is not computed in this paper.
+
 \emph{Gravitation contributes to the pairing.} For slow particles the time component of the axial
 current vanishes and its space components are the spin density (check T7). The contact
 term~\eqref{eq:contact} then gives, between a member $(+)$ and a member $(-)$, the potential
@@ -1896,8 +2006,10 @@ force, but it acts in every channel alike and does not select the pair of spin z
 \subsection{What is established in this section}
 
 By exact computation: the mass terms of $\mathcal{B}_\mu$ (check L9), the angular average (check
-L8), the spin structure of the torsion term (checks T5, T7). By the programs: the numbers of
-Table~\ref{tab:zeugon}. \emph{Estimates, not results:} the pairing strength from zeugon exchange and
+L8), the spin structure of the torsion term (checks T5, T7), and the forces of the potential, of the
+zeugon and of the heavy bosons between two dark spinors in the pair channels (checks F1 to F8,
+repeated numerically by two programs). By the programs: the numbers of
+Tables~\ref{tab:zeugon} and~\ref{tab:Gds}. \emph{Estimates, not results:} the pairing strength from zeugon exchange and
 from torsion, and the gaps that follow. Argued, not computed: that the static screening of the
 zeugon disappears in the superfluid, where the two members of a pair cannot move apart without
 breaking the pair.
@@ -2622,8 +2734,10 @@ symmetry, a light collective mode can play that part, compatibly with the survey
 stated costs, the heaviest of which is the unexplained zero of the vacuum energy.
 
 Three limitations should be kept in mind. The condensates are computed in the mean field with a
-sharp cutoff. The pairing strength used in the numerical work is a benchmark that the exchange of
-one zeugon does not reach at weak coupling. And gravitation is not quantized: this paper prepares
+sharp cutoff. The superfluid is computed in a model with one pairing coupling at one density; the
+forces of the model itself select the pair of the two unlike members at low density, where the
+zeugon decides, but not at the density of the benchmark, where that pair is an assumption and the
+benchmark coupling is not derived. And gravitation is not quantized: this paper prepares
 the ground on the side of the matter field and of the gauge structure, and it states precisely where
 that ground ends.
 
@@ -2653,7 +2767,7 @@ written that is not the output of a program, that every program is executed and 
 recorded, and that every error is recorded together with its correction. Within these rules the
 assistant proposed the compact gauge group, the two potentials and the benchmark values, carried
 out the derivations and wrote the programs. Its output was verified in three ways: every equation
-that a program can check was checked in exact or symbolic arithmetic ($135$ checks,
+that a program can check was checked in exact or symbolic arithmetic ($143$ checks,
 Appendix~\ref{app:checks}); every number was computed by at least two programs written
 independently, in different programming languages and with different numerical methods, wherever
 that was possible (the exceptions are named in the text); and every number of this article is put
@@ -3186,7 +3300,11 @@ $\Delta_\infty$: the late-time mean of the pair field after a disturbance.\\
 $m_{\mathrm{el}}$, $m_{\mathrm{mag}}$, $m_{\mathrm{D}}$: electric and magnetic mass of $\mathcal{B}_\mu$;
 screening mass of the zeugon.\\
 $\alpha_{\mathcal{Z}}$, $G_{\mathcal{Z}}$, $\mathsf{D}_{\mathrm{F}}$, $C_{\mathrm{wc}}$,
-$G^{\mathrm{torsion}}_{\mathrm{pair}}$: the quantities of Sec.~\ref{sec:zeugon}.
+$G^{\mathrm{torsion}}_{\mathrm{pair}}$: the quantities of Sec.~\ref{sec:zeugon}.\\
+$\theta_\star$: the mixing angle of the first breaking, Eq.~\eqref{eq:mixing}.\\
+$G^{\mathrm{ds}}_{\mathrm{pair}}$, $G^{\mathrm{ds}}_{\mathrm{like}}$: the pairing couplings that the
+potential provides to the pair of the two unlike members and to a pair of two like members,
+Eq.~\eqref{eq:Gds}; $\vec{r}$: the vector from one particle to the other.
 
 \subsection{Dark matter and dark energy}
 
@@ -3437,9 +3555,10 @@ backward differentiation formula, with the trapezoidal rule, and with the solver
 library~\cite{SUNDIALS2005}; no Runge-Kutta method was used.
 
 \begin{table*}
-\caption{\label{tab:checks}The exact checks, by label. In all there are $135$ exact
+\caption{\label{tab:checks}The exact checks, by label. In all there are $143$ exact
 checks; $17$ of those of Ref.~\cite{Lord1971} and all $13$
-of the family E were repeated by a second program in another language.}
+of the family E were repeated by a second program in another language, and the formulas of the
+family F were confirmed numerically by two further programs.}
 \begin{ruledtabular}
 \begin{tabular}{p{0.21\textwidth}p{0.07\textwidth}p{0.65\textwidth}}
 Labels & Number & What is checked \\
@@ -3452,6 +3571,7 @@ C0 to C8 with C2a, C3a & $11$ & the spinor connection; covariance of the derivat
 G1 to G6; M1A to M6 with M4b & $6$, $9$ & Dirac operators, curvature, Einstein's equations and the energy-momentum tensor in the two space-times of Sec.~\ref{sec:gravitating} \\
 T0a to T7 & $13$ & the conventions of Einstein's equations; the elimination of torsion; the contact term and its sign; its vacuum expectation value and spin structure (Secs.~\ref{sec:torsion}, \ref{sec:zeugon}, \ref{sec:dark}) \\
 L1 to L10 & $10$ & the equations of motion of the pair field, their linear form, the kernels and the Lagrangian of slow changes (Sec.~\ref{sec:dynamics}) \\
+F1 to F8 & $8$ & the forces of the potential, of the zeugon and of the heavy bosons between two dark spinors in the channels of a pair of spin zero (Secs.~\ref{sec:superfluid}, \ref{sec:zeugon}) \\
 A1 to A9 with A2s & $10$ & the axial symmetry, the mass spectrum, the potential of the angle, the collective modes, the oscillating field (Secs.~\ref{sec:modes1}, \ref{sec:dark}) \\
 \end{tabular}
 \end{ruledtabular}

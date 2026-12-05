@@ -1,8 +1,10 @@
 kind	letter	place	form	count
 Greek	alpha	base	\alpha_{\rm g}	1
 Greek	alpha	script	e^{i\alpha_{\rm g}}	1
-Greek	delta	base	\delta^3	2
+Greek	delta	base	\delta^3	4
 Greek	delta	base	\delta_{ab}	2
+Greek	epsilon	base	\epsilon_k	4
+Greek	epsilon	base	\epsilon_{k'}	3
 Greek	eta	base	\eta^{\mu\nu}	1
 Greek	eta	base	\eta_{\mu\nu}	1
 Greek	gamma	base	\gamma^{\rm ch}_{\rm LL}	14
@@ -31,10 +33,10 @@ Greek	mu	base	\mu	2
 Greek	mu	script	\mathcal B_\mu	7
 Greek	mu	script	\gamma^\mu	6
 Greek	mu	script	\mathcal Y^\iota_\mu	5
+Greek	mu	script	\mathcal Y^1_\mu	4
+Greek	mu	script	\mathcal Y^2_\mu	4
 Greek	mu	script	\partial_\mu	4
 Greek	mu	script	\mathcal B_{\mu\nu}	3
-Greek	mu	script	\mathcal Y^1_\mu	3
-Greek	mu	script	\mathcal Y^2_\mu	3
 Greek	mu	script	\mathcal Y^\iota_{\mu\nu}	3
 Greek	mu	script	\mathcal Z_\mu	3
 Greek	mu	script	\sigma_\mu	3
@@ -64,7 +66,7 @@ Greek	nu	script	\mathcal Y^{\iota''}_\nu	1
 Greek	nu	script	\mathcal Y^{\iota\,\mu\nu}	1
 Greek	nu	script	\sigma_\nu	1
 Greek	phi	base	\phi	1
-Greek	pi	base	\pi	11
+Greek	pi	base	\pi	13
 Greek	pi	base	\pi^2	7
 Greek	Psi	base	\hat\Psi_{\rm ds}	19
 Greek	Psi	base	\bar{\hat\Psi}_{\rm ds}	5
@@ -92,12 +94,13 @@ Greek	sigma	base	\sigma_\nu	1
 Greek	tau	base	\tau_\iota	12
 Greek	tau	base	\tau_3	6
 Greek	tau	base	\tau_2	2
+Greek	theta	base	\theta_\star	16
 Greek	theta	base	\theta	1
 Greek	Upsilon	base	\Upsilon^\iota	13
 Greek	Upsilon	base	\Upsilon^1	1
 Greek	Upsilon	base	\Upsilon^2	1
 Greek	upsilon	base	\upsilon	16
-Greek	upsilon	base	\upsilon_\star	10
+Greek	upsilon	base	\upsilon_\star	11
 Greek	upsilon	base	\upsilon^2	8
 Greek	zeta	base	\zeta	5
 Greek	zeta	base	\zeta_\downarrow	2
@@ -123,18 +126,22 @@ italic	c	base	c	1
 italic	d	base	d	9
 italic	d	base	d^4	4
 italic	e	base	e^{-im_\star t}	1
+italic	e	base	e^{-m_{\mathcal Y}r}	1
 italic	e	base	e^{i\alpha_{\rm g}}	1
 italic	f	base	f	8
-italic	G	base	G_{\rm P}	15
+italic	f	base	f^2	2
+italic	G	base	G_{\rm P}	22
 italic	G	base	G_{\rm gq}	7
 italic	G	base	G_{\rm XXX}	6
 italic	G	base	G_{\rm crit}	6
 italic	G	base	G_{\rm ncg}	5
 italic	G	base	G_{\rm cg}	4
-italic	g	base	g_{\rm I}	12
+italic	G	base	G^{\rm ds}_{\rm like}	2
+italic	G	base	G^{\rm ds}_{\rm pair}	2
+italic	g	base	g_{\rm I}	13
+italic	g	base	g_{\rm I}^2	6
 italic	g	base	g_{\rm N}	6
-italic	g	base	g_{\rm I}^2	5
-italic	g	base	g_{\rm N}^2	3
+italic	g	base	g_{\rm N}^2	4
 italic	i	base	i	16
 italic	i	script	e^{-im_\star t}	1
 italic	i	script	e^{i\alpha_{\rm g}}	1
@@ -142,29 +149,38 @@ italic	j	base	j	1
 italic	j	script	\sigma_j	2
 italic	j	script	\gamma^j	1
 italic	K	base	K	1
-italic	k	base	k	10
-italic	k	base	k^2	8
+italic	k	base	k	13
+italic	k	base	k^2	9
+italic	k	base	\vec k	7
+italic	k	base	\vec k'	5
 italic	k	base	k^3	3
+italic	k	base	k'	2
+italic	k	script	\epsilon_k	4
+italic	k	script	\epsilon_{k'}	3
 italic	M	base	M_{\rm LL}	16
 italic	M	base	M^2	13
 italic	M	base	M	5
-italic	m	base	m_{\mathcal Y}	12
-italic	m	base	m_\star	11
-italic	m	base	m_{\rm ds}	10
+italic	m	base	m_{\mathcal Y}	16
+italic	m	base	m_\star	15
+italic	m	base	m_{\rm ds}	11
 italic	m	base	m_{\rm ds}^2	8
+italic	m	base	m_\star^2	3
 italic	m	base	m_{\mathcal Z}	2
 italic	m	base	m_{\mathcal B}	1
 italic	m	base	m_{\mathcal Y^1}	1
 italic	m	base	m_{\mathcal Y^2}	1
 italic	m	base	m_{\mathcal Z}^2	1
 italic	m	script	e^{-im_\star t}	1
+italic	m	script	e^{-m_{\mathcal Y}r}	1
 italic	N	base	N_{\rm f}	5
 italic	n	base	n	2
 italic	n	script	1_n	1
 italic	P	base	P_\iota	9
 italic	q	base	q_1	3
 italic	q	base	q_2	3
-italic	r	base	r	7
+italic	r	base	r	12
+italic	r	base	\vec r	3
+italic	r	script	e^{-m_{\mathcal Y}r}	1
 italic	S	base	S_{\rm Lord}	6
 italic	S	base	S	2
 italic	S	base	S_{\rm Lord}^\dagger	2
@@ -176,8 +192,9 @@ italic	T	base	T^{2}_{\rm I}	1
 italic	t	base	t	4
 italic	t	script	e^{-im_\star t}	1
 italic	V	base	V	14
-italic	V	base	V_{\rm ds}	5
-italic	V	base	V_{(+)(-)}	1
+italic	V	base	V_{\rm ds}	8
+italic	V	base	V_{(+)(-)}	3
+italic	V	base	V_{\rm c}	2
 italic	X	base	X	6
 italic	X	base	X^\dagger	1
 italic	X	base	X^{\mathsf T}	1
@@ -199,8 +216,8 @@ mathsf	a	base	\mathsf a_1	4
 mathsf	a	base	\mathsf a_2	4
 mathsf	a	base	\mathsf a^\mu	2
 mathsf	E	base	\mathsf E_{\rm LL}	9
-mathsf	k	base	\mathsf k_{\max}^2	15
-mathsf	k	base	\mathsf k_{\max}	12
+mathsf	k	base	\mathsf k_{\max}^2	20
+mathsf	k	base	\mathsf k_{\max}	14
 mathsf	k	base	\mathsf k_{\max}^4	1
 mathsf	k	script	\int_0^{\mathsf k_{\max}}	2
 mathsf	L	base	\mathsf L_{\rm LL}	5
@@ -221,11 +238,11 @@ mathcal	B	base	\mathcal B^{\mu\nu}	1
 mathcal	B	base	\mathcal B_\nu	1
 mathcal	B	script	m_{\mathcal B}	1
 mathcal	D	base	\mathcal D_\mu	2
-mathcal	K	base	\hat{\mathcal K}	5
+mathcal	K	base	\hat{\mathcal K}	9
 mathcal	L	base	\mathcal L	1
 mathcal	Y	base	\mathcal Y^\iota_\mu	5
-mathcal	Y	base	\mathcal Y^1_\mu	3
-mathcal	Y	base	\mathcal Y^2_\mu	3
+mathcal	Y	base	\mathcal Y^1_\mu	4
+mathcal	Y	base	\mathcal Y^2_\mu	4
 mathcal	Y	base	\mathcal Y^\iota_{\mu\nu}	3
 mathcal	Y	base	\mathcal Y^3_\mu	2
 mathcal	Y	base	\mathcal Y^\iota_\nu	1
@@ -233,7 +250,7 @@ mathcal	Y	base	\mathcal Y^{1,2}_\mu	1
 mathcal	Y	base	\mathcal Y^{\iota''}_\nu	1
 mathcal	Y	base	\mathcal Y^{\iota'}_\mu	1
 mathcal	Y	base	\mathcal Y^{\iota\,\mu\nu}	1
-mathcal	Y	script	m_{\mathcal Y}	12
+mathcal	Y	script	m_{\mathcal Y}	17
 mathcal	Y	script	m_{\mathcal Y^1}	1
 mathcal	Y	script	m_{\mathcal Y^2}	1
 mathcal	Z	base	\mathcal Z_\mu	3

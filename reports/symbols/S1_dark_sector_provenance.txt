@@ -1,9 +1,10 @@
 The letters of the mathematics of the document docs/S1_dark_sector_provenance.md
-38 letters; 71 forms at the base level, 16 forms inside subscripts and superscripts.
+40 letters; 82 forms at the base level, 17 forms inside subscripts and superscripts.
 Each entry: the form, and in brackets how often it occurs.
 'base': the letter with what stands in front of it and behind it.
 'script': the letter stands inside the subscript or superscript shown.
 
+Greek epsilon, base: \epsilon_{k'} [1]
 Greek gamma, base: \gamma^{\rm ch}_{\rm LL} [6]   \gamma^0_{\rm LL} [4]   \gamma^2_{\rm LL}
       [2]   \gamma^1_{\rm LL} [1]   \gamma^3_{\rm LL} [1]   \gamma^5 [1]   \gamma^\mu_{\rm
       LL} [1]   \gamma^j_{\rm LL} [1]
@@ -19,37 +20,41 @@ Greek Psi, base: \hat\Psi_{\rm ds} [4]   \bar{\hat\Psi}_{\rm ds} [3]   \hat\Psi_
       ds}^\dagger [1]
 Greek sigma, base: \sigma_j [2]   \sigma_1 [1]   \sigma_2 [1]   \sigma_3 [1]
 Greek tau, base: \tau_\iota [4]   \tau_3 [1]
-Greek upsilon, base: \upsilon [5]   \upsilon_\star [2]   \upsilon^2 [1]   \upsilon_\star^2
+Greek theta, base: \theta_\star [6]
+Greek upsilon, base: \upsilon [5]   \upsilon_\star [4]   \upsilon_\star^2 [2]   \upsilon^2
       [1]
 Greek zeta, base: \zeta [1]
 sign hbar, base: \hbar [1]
 italic C, base: C_{\rm LL} [2]
 italic c, base: c [1]
 italic d, base: d^4 [1]
-italic f, base: f [6]
-italic G, base: G_{\rm P} [3]   G_{\rm crit} [3]   G_{\rm gq} [1]
-italic g, base: g_{\rm I} [3]   g_{\rm N} [1]
+italic f, base: f [8]
+italic G, base: G_{\rm P} [4]   G_{\rm crit} [3]   G^{\rm ds}_{\rm like} [2]   G^{\rm
+      ds}_{\rm pair} [2]   G_{\rm gq} [1]
+italic g, base: g_{\rm I} [5]   g_{\rm N} [2]
 italic i, base: i [5]
 italic j, script: \sigma_j [2]   \gamma^j [1]
-italic k, base: k [2]   k^2 [2]
+italic k, base: \vec k [3]   \vec k' [2]   k [2]   k^2 [2]   k' [1]   k'^2 [1]
+italic k, script: \epsilon_{k'} [1]
 italic M, base: M^2 [2]   M [1]   M_{\rm LL} [1]
-italic m, base: m_\star [4]   m_{\mathcal Y} [4]   m_{\rm ds} [2]   m_{\rm ds}^2 [2]
+italic m, base: m_\star [8]   m_{\mathcal Y} [7]   m_{\rm ds} [4]   m_{\rm ds}^2 [3]
+      m_\star^2 [2]
 italic N, base: N_{\rm f} [2]
 italic n, base: n [2]
 italic n, script: 1_n [1]
 italic P, base: P_\iota [1]
-italic r, base: r [1]
+italic r, base: r [2]
 italic S, base: S [1]
 italic T, base: T^3_{\rm I} [3]   T^1_{\rm I} [1]   T^2_{\rm I} [1]   T^\iota_{\rm I} [1]
-italic V, base: V [5]   V_{\rm ds} [3]   V_{(+)(-)} [1]
+italic V, base: V [5]   V_{\rm ds} [4]   V_{(+)(-)} [2]   V_{\rm c} [2]
 mathbf g, base: \mathbf g [2]
 mathsf E, base: \mathsf E_{\rm LL} [4]
-mathsf k, base: \mathsf k_{\max} [4]
+mathsf k, base: \mathsf k_{\max} [7]   \mathsf k_{\max}^2 [1]
 mathcal B, base: \mathcal B_\mu [1]
 mathcal K, base: \hat{\mathcal K} [1]
 mathcal Y, base: \mathcal Y^1_\mu [1]   \mathcal Y^2_\mu [1]   \mathcal Y^3_\mu [1]
       \mathcal Y^\iota_\mu [1]
-mathcal Y, script: m_{\mathcal Y} [4]
+mathcal Y, script: m_{\mathcal Y} [7]
 mathcal Z, base: \mathcal Z_\mu [2]
 mathbb C, base: \mathbb C [8]
 word Sing, base: \mathsf{Sing} [2]

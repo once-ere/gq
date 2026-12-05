@@ -1,15 +1,18 @@
 The letters of the mathematics of the document docs/S4_superfluid_provenance.md
-20 letters; 46 forms at the base level, 14 forms inside subscripts and superscripts.
+26 letters; 65 forms at the base level, 16 forms inside subscripts and superscripts.
 Each entry: the form, and in brackets how often it occurs.
 'base': the letter with what stands in front of it and behind it.
 'script': the letter stands inside the subscript or superscript shown.
 
 Greek chi, base: \chi [3]   \chi^* [1]   \chi^2 [1]
 Greek Delta, base: \Delta [4]   \Delta_0 [3]   \Delta^2 [2]   \Delta_{\rm KS} [2]
-Greek epsilon, base: \epsilon_k [2]
+Greek epsilon, base: \epsilon_k [2]   \epsilon_{k'} [1]
 Greek Lambda, base: \Lambda [1]
 Greek mu, base: \mu_{\rm N} [6]   \mu_{\rm KS} [3]   \mu_{\rm N}^2 [1]
 Greek pi, base: \pi^2 [1]
+Greek Psi, base: \hat\Psi_{\rm ds} [2]   \bar{\hat\Psi}_{\rm ds} [1]
+Greek theta, base: \theta_\star [4]
+Greek upsilon, base: \upsilon_\star [3]   \upsilon_\star^2 [1]
 Greek xi, base: \xi^-_k [6]   \xi^+_k [4]   \xi^\mp_k [2]
 Greek zeta, base: \zeta_\downarrow [1]   \zeta_\uparrow [1]
 sign hbar, base: \hbar [1]
@@ -18,17 +21,22 @@ italic c, base: c_{\rm s} [3]   c_{\rm s}^2 [3]   \hat c^{(+)}_{\vec k,\downarro
       c^{(-)}_{-\vec k,\uparrow} [1]   c [1]
 italic d, base: d [5]
 italic E, base: E^+_k [5]   E^-_k [5]   E^\mp_k [1]
-italic G, base: G_{\rm pair} [6]
-italic k, base: k [2]   k^2 [2]   \vec k [1]
+italic f, base: f [2]
+italic G, base: G_{\rm pair} [9]   G^{\rm ds}_{\rm like} [2]   G^{\rm ds}_{\rm pair} [2]
+      G_{\rm P} [1]
+italic g, base: g_{\rm I} [2]
+italic k, base: \vec k [4]   \vec k' [2]   k [2]   k^2 [2]   k' [1]   k'^2 [1]
 italic k, script: \int_k [7]   \xi^-_k [6]   E^+_k [5]   E^-_k [5]   \xi^+_k [4]
-      \epsilon_k [2]   \xi^\mp_k [2]   E^\mp_k [1]   \hat c^{(+)}_{\vec k,\downarrow} [1]
-      \hat c^{(+)}_{\vec k,\uparrow} [1]   \hat c^{(-)}_{-\vec k,\downarrow} [1]   \hat
-      c^{(-)}_{-\vec k,\uparrow} [1]   \sum_{\vec k} [1]
+      \epsilon_k [2]   \xi^\mp_k [2]   E^\mp_k [1]   \epsilon_{k'} [1]   \hat c^{(+)}_{\vec
+      k,\downarrow} [1]   \hat c^{(+)}_{\vec k,\uparrow} [1]   \hat c^{(-)}_{-\vec
+      k,\downarrow} [1]   \hat c^{(-)}_{-\vec k,\uparrow} [1]   \sum_{\vec k} [1]
 italic M, base: M^2 [2]
-italic m, base: m_\star [4]   m_\star^2 [2]
+italic m, base: m_\star [7]   m_\star^2 [4]   m_{\rm ds} [2]   m_{\mathcal Y} [1]   m_{\rm
+      ds}^2 [1]
 italic n, base: n_{\rm N} [5]
 italic P, base: P_{\rm E} [1]   \hat P [1]
-italic V, base: V^{\rm CJT}_{\rm eff} [3]   V^{\rm HS}_{\rm eff} [3]   V^{\rm KS}_{\rm eff}
-      [1]
-mathsf k, base: \mathsf k_{\max} [8]   \mathsf k_{\rm F} [3]   \mathsf k_{\max}^2 [2]
+italic V, base: V^{\rm CJT}_{\rm eff} [3]   V^{\rm HS}_{\rm eff} [3]   V_{\rm c} [2]
+      V^{\rm KS}_{\rm eff} [1]   V_{\rm ds} [1]
+mathsf k, base: \mathsf k_{\max} [11]   \mathsf k_{\max}^2 [3]   \mathsf k_{\rm F} [3]
 mathsf k, script: \int_0^{\mathsf k_{\max}} [1]
+mathcal Y, script: m_{\mathcal Y} [1]

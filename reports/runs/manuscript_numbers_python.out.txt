@@ -679,7 +679,26 @@ nckmodes         1.000000000000e+01  reports/modes/checks_wolfram.tsv, number of
 ncklordrust      1.700000000000e+01  reports/lord/checks_rust.tsv, number of rows
 nckalgebra       1.300000000000e+01  reports/manuscript/algebra_wolfram.tsv, number of rows
 nckalgebrarust   1.300000000000e+01  reports/manuscript/algebra_rust.tsv, number of rows
+nckpair          8.000000000000e+00  reports/pair/checks_wolfram.tsv, number of rows
 nckgravity       3.900000000000e+01  arithmetic: nckcoupling+nckflrw+nckmetrics+ncktorsion   (the number of exact checks of the coupling to gravity)
 ncklord          4.400000000000e+01  arithmetic: ncklordA+ncklordB   (the number of exact checks of Lord's Sections 1 and 4)
-nckexact         1.350000000000e+02  arithmetic: nckdark+nckaxial+nckcoupling+nckflrw+nckmetrics+ncktorsion+ncklordA+ncklordB+nckdict+nckmodes+nckalgebra   (the number of all exact checks made with the Wolfram Language)
-684 aliases; table: reports/manuscript/numbers_registry.tsv
+nckexact         1.430000000000e+02  arithmetic: nckdark+nckaxial+nckcoupling+nckflrw+nckmetrics+ncktorsion+ncklordA+ncklordB+nckdict+nckmodes+nckalgebra+nckpair   (the number of all exact checks made with the Wolfram Language)
+sinsq            9.863745133892e-01  reports/pair/forces_rust.tsv, row "sine squared"
+Ystrength        3.972749026778e+00  reports/pair/forces_rust.tsv, row "heavy bosons, slow particles: strength of their Yukawa repulsion in units of the zeugon attraction, 2(1+s^2)"
+Yrange           1.379458305136e+00  reports/pair/forces_rust.tsv, row "gauge bosons, slow particles: the zeugon wins beyond the distance ln(2(1+s^2)) / m_Y; ln(2(1+s^2))"
+Ycontact         1.055616174367e+02  reports/pair/forces_rust.tsv, row "heavy bosons, slow particles: contact term g_I^2 s^2/(2 m_Y^2) = 1/(2 f^2)"
+VdsSlowContact  -2.959123540168e+01  reports/pair/forces_rust.tsv, row "V_ds, slow particles: contact potential -G_P s^2"
+GPsinsq          2.959123540168e+01  arithmetic: -VdsSlowContact   (the strength G_P sin^2(theta_star) of the contact attraction by the potential between slow particles)
+twokF            8.402864139419e-01  reports/pair/forces_rust.tsv, row "largest momentum transferred at the Fermi surface, 2 k_F"
+GdsSlow          1.479561770084e+01  reports/pair/forces_rust.tsv, row "V_ds, pair of the project, coupling for slow particles: G_P s^2/2"
+GdsFS            3.863313685593e+00  reports/pair/forces_rust.tsv, row "V_ds, pair of the project, coupling at the Fermi surface (k = q = k_F)"
+GdsCut          -4.043419395818e+00  reports/pair/forces_rust.tsv, row "V_ds, pair of the project, coupling at the cutoff (k = q = 1)"
+GdsLikeSlow      1.479561770084e+01  reports/pair/forces_rust.tsv, row "V_ds, pair of like members, coupling for slow particles"
+GdsLikeFS        1.111811115159e+01  reports/pair/forces_rust.tsv, row "V_ds, pair of like members, coupling at the Fermi surface"
+GdsLikeCut       8.458373309550e+00  reports/pair/forces_rust.tsv, row "V_ds, pair of like members, coupling at the cutoff"
+GdsDiff          7.254797465998e+00  reports/pair/forces_rust.tsv, row "V_ds at the Fermi surface: like members minus pair of the project"
+GdsHalf          3.627398732999e+00  reports/pair/forces_rust.tsv, row "half of the difference of the two couplings of V_ds at the Fermi surface"
+pairdevrust      1.060000000000e-14  reports/pair/forces_rust.tsv, largest absolute value of the rows that begin with "check N" and end with ")"
+pairdevpy        1.776000000000e-15  reports/pair/forces_python.tsv, largest absolute value of the rows that begin with "check Q" and end with ")"
+pairdev          1.060000000000e-14  arithmetic: max(pairdevrust,pairdevpy)   (the largest deviation of the two numerical programs from the closed forms of the pair forces)
+703 aliases; table: reports/manuscript/numbers_registry.tsv

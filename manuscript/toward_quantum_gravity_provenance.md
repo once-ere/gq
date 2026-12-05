@@ -1,6 +1,6 @@
 # Provenance of the manuscript "Toward Quantum Gravity"
 Author: PROJECT gq (prepared for Patrick Lee Nash, Ph.D.)
-Date: 5 December 2026, version 3
+Date: 5 December 2026, version 4
 
 ## 0. What this file is
 
@@ -13,7 +13,7 @@ code of every program, the command that runs it, and the complete output of its 
 way and how it was corrected.
 
 This file is complete in itself. Every program that produced a number, a table or a figure of the manuscript is
-printed in Section 6 with its command and its complete output; that is all 32 programs of the project, because the
+printed in Section 6 with its command and its complete output; that is all 35 programs of the project, because the
 manuscript uses the results of all of them. For that reason the file is long. Section 5.2 prints every number of the
 manuscript with the place it comes from. The few symbols that this file uses are defined in Section 4.
 
@@ -46,20 +46,20 @@ File `reports/manuscript/build_summary.txt`:
 ```
 lines    10
 bytes    850
-sha256   d950d91bcdaf85556f5848a1de07e0fa3decdf355b867cae14e3e0194c343b45
+sha256   cb51a2b636c112c7b015c7ce4670ef98241a2332567d89e623f9d7d90f6f2de0
 ```
 
 ~~~~
-pages of the PDF                              38   (the line 'Output written on' of the LaTeX log)
+pages of the PDF                              40   (the line 'Output written on' of the LaTeX log)
 sections                                      13   (counted by tex2md.py)
 appendices                                     4   (counted by tex2md.py)
-displayed equations                          131   (counted by tex2md.py)
+displayed equations                          134   (counted by tex2md.py)
 figures                                       11   (counted by tex2md.py)
-tables                                        11   (counted by tex2md.py)
+tables                                        12   (counted by tex2md.py)
 references                                    52   (the entries \bibcite of the .aux file)
-labels compared with the numbers of LaTeX    112   (tex2md.py; all agree, or nothing is written)
-numbers put into the text by a program       584   (the rows of reports/manuscript/numbers_used.tsv)
-exact checks named in the manuscript         135   (the alias nckexact of numbers_used.tsv)
+labels compared with the numbers of LaTeX    116   (tex2md.py; all agree, or nothing is written)
+numbers put into the text by a program       603   (the rows of reports/manuscript/numbers_used.tsv)
+exact checks named in the manuscript         143   (the alias nckexact of numbers_used.tsv)
 ~~~~
 <!-- GQ:END -->
 
@@ -70,36 +70,36 @@ made and so changes its fingerprint each time it is made again, although its con
 
 <!-- GQ:HASH manuscript/toward_quantum_gravity.tex manuscript/toward_quantum_gravity.md manuscript/toward_quantum_gravity.bib manuscript/src/part1_front_algebra.tex manuscript/src/part2_gravity_spinor.tex manuscript/src/part3_breaking_superfluid.tex manuscript/src/part4_dynamics_gravity.tex manuscript/src/part5_darksector_conclusions.tex manuscript/src/part6_appendices.tex manuscript/submission/toward_quantum_gravity.tex reports/manuscript/numbers_registry.tsv reports/manuscript/numbers_used.tsv reports/manuscript/symbols_used.tsv reports/manuscript/build_summary.tsv reports/manuscript/abstract.txt reports/manuscript/algebra_rust.tsv reports/manuscript/algebra_values_rust.tsv reports/manuscript/algebra_wolfram.tsv -->
 ```
-manuscript/toward_quantum_gravity.tex   (216054 bytes)
-    sha256 0b8f1a1038efdcf04229de49f7ec9a924cfe62ade1a110ceaa886b8f9f6c99dd
-manuscript/toward_quantum_gravity.md   (220728 bytes)
-    sha256 cdec7f49173b173041122f5e6822a081578c3d4ab82e6833f3ca5ec1c94db16d
+manuscript/toward_quantum_gravity.tex   (225205 bytes)
+    sha256 5227f83a66ed00d5ac0599f6161c49b2ca0ee6c2dcbbcbdd9e17befcea775b3f
+manuscript/toward_quantum_gravity.md   (229636 bytes)
+    sha256 c9d18fbc9060eee56b1209b7cdcf8005c8e7e1cf1904f3aaed87c363eb373318
 manuscript/toward_quantum_gravity.bib   (16745 bytes)
     sha256 c3851cb77621e2681f1d7bb8cc1ca2c00e1911b76e90aa7ae14fce2242296d6e
-manuscript/src/part1_front_algebra.tex   (28816 bytes)
-    sha256 72643b0df3094c406f6b8e700d1ce6e896d3a38712b2d8fbda59dd15ab7cae69
+manuscript/src/part1_front_algebra.tex   (29499 bytes)
+    sha256 9edd17cbc9f8d641fe92b10dfd03f480152bfcadc65568f92e384b87124b9157
 manuscript/src/part2_gravity_spinor.tex   (36964 bytes)
     sha256 3e0f34f3cbe268042a4918d4518db1566c5dddb68bc098c89d0343db2314dcf3
-manuscript/src/part3_breaking_superfluid.tex   (27055 bytes)
-    sha256 f3d3a6cc3b938cbd4fe9bf5a20128305c24588518f44be7fa31c72deaf349437
-manuscript/src/part4_dynamics_gravity.tex   (36167 bytes)
-    sha256 51d8ee486c69a5e3be51b26b4b436258f865ee55e236757abb4862e76ac3759b
-manuscript/src/part5_darksector_conclusions.tex   (38376 bytes)
-    sha256 b14e113fd104bddcfcaaf98534d4065a5afc5a9d61e33237a1c518929e99e680
-manuscript/src/part6_appendices.tex   (50054 bytes)
-    sha256 ae0a654cde898d86808997c30cb29781e09ab38af977059b6b45953449fa6ea1
-manuscript/submission/toward_quantum_gravity.tex   (249427 bytes)
-    sha256 e1f31886cc0a1b1c37c0bfbda3d69aeb027b3756b9d3a4b2a5a5cee64feda542
-reports/manuscript/numbers_registry.tsv   (89610 bytes)
-    sha256 8acdcad06b2f771a56716791c0f74403f8f6d866dce03243b81f08bbe4ab034e
-reports/manuscript/numbers_used.tsv   (99956 bytes)
-    sha256 d020c92c969c7906a19866e0067d18f7d2f045cbd8f9b00d634befbadbd393a9
-reports/manuscript/symbols_used.tsv   (35119 bytes)
-    sha256 bdff552436ef6c8401806c6cf2a9f6f2fbfd22008f57b17f7a214f850df4bd46
+manuscript/src/part3_breaking_superfluid.tex   (30568 bytes)
+    sha256 8c3d1bf19b4a454fe118e25341de887e279c269b14eda7353c136c306c63f62b
+manuscript/src/part4_dynamics_gravity.tex   (40537 bytes)
+    sha256 33f6607a517b33c085c04f0d5ea9500b52ed924cae757a16256d2513c3d7232f
+manuscript/src/part5_darksector_conclusions.tex   (38560 bytes)
+    sha256 1b33c353f4b2f97c39452b39506e743af9494f5d9c7f37f8ca9aab348bd73670
+manuscript/src/part6_appendices.tex   (50705 bytes)
+    sha256 abf817b69b953aa752083d3b0e278e96b8510b7899df93ae99bf428065121190
+manuscript/submission/toward_quantum_gravity.tex   (258578 bytes)
+    sha256 fbf15a5cfb8d9ee6f857e7c7d35a1a0740b5c4c8c8667c51581192d1a5ae6899
+reports/manuscript/numbers_registry.tsv   (92200 bytes)
+    sha256 18a2c4c9ed135b4e0684a437ed355cf6f16de019196122645063b22aaa6cd27e
+reports/manuscript/numbers_used.tsv   (103236 bytes)
+    sha256 cb05e41a7c079f6a1cb83dde58b668ab573b4858c08772c36e32079f1d2c1adf
+reports/manuscript/symbols_used.tsv   (35492 bytes)
+    sha256 d1eca56ccbee8a2f32ba7be1303c34300e8fc4536f9975df3ec5159971e4cc99
 reports/manuscript/build_summary.tsv   (589 bytes)
-    sha256 0b46d2f1c9ccbd99865a009adae80f869a3a9d4acc04d4469a9ce3ed3a5ed814
-reports/manuscript/abstract.txt   (2246 bytes)
-    sha256 dedf8927c9f9e1688ffc839f26dc7b75fd8c97b4edff4754c314777afdbca6f4
+    sha256 4d6c6a3a2c561e0c47205c0ab0796435f89c235f4fb8b24c5a93d78924585604
+reports/manuscript/abstract.txt   (2559 bytes)
+    sha256 ead1e6a603c7e9cdac576ad0481f05e1361f617d56a5ac64928e23e42fbd6671
 reports/manuscript/algebra_rust.tsv   (3827 bytes)
     sha256 72998c8abfb1e6cf7902f7e4e54c3bde6aac458e620950927afd782d71a8d2b1
 reports/manuscript/algebra_values_rust.tsv   (236 bytes)
@@ -156,6 +156,9 @@ executed program; unique symbols; every file complete in itself; Markdown, LaTeX
 | $w_0$, $w_a$ | the two numbers of the straight-line description of the equation of state of the dark energy |
 | $g_{\rm N}$ | the gauge coupling of dark fermion number |
 | X1, E1 to E13, and the other labels of checks | names of exact checks; each is a row of a table that a program of Section 6 writes |
+| $m_\star$, $m_{\rm ds}$, $\upsilon_\star$, $\theta_\star$ | the mass of the dark spinor after the first symmetry breaking; the mass parameter of its potential; the value of the order parameter of that breaking, with $m_\star^2=m_{\rm ds}^2+\upsilon_\star^2$; the mixing angle with $\cos\theta_\star=m_{\rm ds}/m_\star$, $\sin\theta_\star=\upsilon_\star/m_\star$ |
+| $G_{\rm pair}$; $G^{\rm ds}_{\rm pair}$, $G^{\rm ds}_{\rm like}$ | the pairing coupling of the model of the superfluid (benchmark $12/\mathsf k_{\max}^2$); the coupling that the potential of the dark spinor itself provides, in the same convention, between two pairs of one member $(+)$ and one member $(-)$ of the dark spinor, and between two pairs of two like members |
+| $\vec k$, $\vec k'$ | two momenta |
 
 ## 5. Every statement of the manuscript and the evidence for it
 
@@ -172,11 +175,11 @@ labels are those that the program prints.
 | Section IV, the dark spinor and its group | the definition (a hypothesis, stated as such); the gauge group as a semidirect product; the charges of Table II | exact check X1 (group elements as matrices: product law, normal subgroup, unique factorization, action); P2 (charges of the pair) |
 | Section V, the coupling to gravitation | spin connection and spinor connection; covariance; the tetrad as gauge field of the translations; the commutator; the square of the Dirac operator; the energy-momentum tensor; the conventions of Einstein's equations; torsion and the contact term with its sign | exact checks C0 to C8 (with C2a, C3a); M2A, M2B, M4, M4b; T0a to T7. The general formula for the energy-momentum tensor is taken from the literature and verified only for a field that depends on time alone |
 | Section VI, the first breaking | the effective potential, the gap equation, the critical coupling, the benchmark numbers, the pattern of the breaking, the collective modes, the mass of the heavy gauge bosons | exact checks B1 to B4 (with B3b) and A8; three programs with three numerical methods (Rust, Python, Wolfram). The Hubbard-Stratonovich step and the formulas for the potential are derived by hand |
-| Section VII, the pair and the superfluid | which pairs of spin zero exist; why the zeugon binds the pair; the pairing model; the three methods; Tables III and IV | exact checks P0 to P4; three programs. The pairing model with a constant coupling is an assumption |
+| Section VII, the pair and the superfluid | which pairs of spin zero exist; why the zeugon binds the pair; the pairing model; the three methods; Tables III and IV; and, since version 4 of this file, the forces at short distance and the condition under which the zeugon selects the pair | exact checks P0 to P4; three programs. For the forces at short distance: exact checks F1 and F5 to F8, confirmed numerically by two programs (Section 6.10); the static field of a massive vector boson is taken from the literature. The pairing model with a constant coupling is an assumption, and so is that the pair of the two unlike members is the one that condenses at the density of the benchmark; the manuscript now says both |
 | Section VIII, the motion of the pair field | the Lagrangian of the phase; the pseudospin equations; the kernels; the amplitude mode at twice the gap; the motion after a disturbance | exact checks L1 to L10; three programs for the small system; one program with its own estimate of the error for the long run of Figure 4. The form of the Lagrangian of the phase is taken from the literature |
-| Section IX, gauge bosons and the strength of the pairing | the masses in the superfluid; the pairing from the exchange of one zeugon; the pairing from torsion | exact checks L8, L9, T5, T7; the programs. The pairing strengths are estimates, and the manuscript calls them so |
+| Section IX, gauge bosons and the strength of the pairing | the masses in the superfluid; the pairing from the exchange of one zeugon; the heavy bosons; the coupling that the potential itself provides (Table VI); the pairing from torsion | exact checks L8, L9, T5, T7; the programs. The zeugon's and the torsion's pairing strengths are estimates, and the manuscript calls them so. The coupling of the potential in the two pair channels: exact checks F3, F4; numerical checks N2, N3 (Rust) and Q1, Q2 (Python); the numbers of Table VI are outputs of the Rust program. That the zeugon acts with opposite signs on the two kinds of pairs, and the heavy bosons on one kind only: exact checks F5, F6 |
 | Section X, the gravitating condensate | the equation of state; the expanding universe; the balls and their largest mass | exact checks G1 to G6 and M1A to M6 (with M4b); three programs; two classical limits reproduced |
-| Section XI, dark matter and dark energy | the vacuum energies; the candidates; the second potential and its axial mode; the expansion histories of Table VIII; the comparison with the surveys; the four costs | exact checks A1 to A9 (with A2s) and T6; three programs. The observational values and limits are taken from abstracts and summaries (Section 7, item 4) |
+| Section XI, dark matter and dark energy | the vacuum energies; the candidates; the second potential and its axial mode; the expansion histories of Table IX; the comparison with the surveys; the four costs | exact checks A1 to A9 (with A2s) and T6; three programs. The observational values and limits are taken from abstracts and summaries (Section 7, item 4) |
 | Sections XII and XIII | what is classical and what is quantum; conclusions | a classification and a summary of the results above |
 | Appendix A, Definitions; Appendix B, Symbols | the meaning of every term and symbol | written by the assistant; the symbols are those of the registry of the project (its version 7) |
 | Appendix C, Worked examples | eleven examples with exact rational numbers | exact checks E1 to E13, by two programs; the numbers of the last example are read from the result tables |
@@ -193,9 +196,9 @@ value that no program computes, with the reason: a parameter chosen by the proje
 File `reports/manuscript/numbers_used.txt`:
 
 ```
-lines    585
-bytes    105056
-sha256   c33ae039c2bb62c6bd53fcab7193d6e4934ae13c6427c189ed9089cdcd40c6e9
+lines    604
+bytes    108500
+sha256   03aa100d065a04723e6b2053b3be95f69fdbda510fcac8bb6024258214a003fd
 ```
 
 ~~~~
@@ -214,576 +217,595 @@ number | source part | alias | format | text in the manuscript | value | where i
 12 | part3_breaking_superfluid.tex | fbagree | e1 | 2\times10^{-9} | 1.593259968402e-09 | arithmetic: max(abs(upsPy/ups-1), abs(upsWl/ups-1))   (the largest relative difference of the order parameter of the first breaking among the Rust, Python and Wolfram programs)
 13 | part3_breaking_superfluid.tex | twoups | f3 | 0.851 | 8.508341451450e-01 | arithmetic: 2*ups   (the mass of the amplitude mode of the first breaking, twice the order parameter)
 14 | part3_breaking_superfluid.tex | mY | f4 | 0.0684 | 6.835226418707e-02 | reports/dark/first_breaking_rust.tsv, row "m_Y / g_I = (upsilon_star/m_star) f"
-15 | part3_breaking_superfluid.tex | muN | f1 | 0.6 | 6.000000000000e-01 | reports/superfluid/results_rust.tsv, row "mu_N"
-16 | part3_breaking_superfluid.tex | Gpair | i0 | 12 | 1.200000000000e+01 | reports/superfluid/results_rust.tsv, row "G_pair"
-17 | part3_breaking_superfluid.tex | kF | f4 | 0.4201 | 4.201432069700e-01 | reports/superfluid/results_rust.tsv, row "k_F = sqrt(mu_N^2 - m_star^2)"
-18 | part3_breaking_superfluid.tex | dHSCJT | e1 | 3\times10^{-9} | 2.878824845200e-09 | reports/superfluid/results_rust.tsv, row "check |Delta_HS - Delta_CJT|"
-19 | part3_breaking_superfluid.tex | dVHSCJT | e1 | 5\times10^{-18} | 4.770489558900e-18 | reports/superfluid/results_rust.tsv, row "check |V_HS - V_CJT| at the minimum"
-20 | part3_breaking_superfluid.tex | VHS | ae3 | 1.15\times10^{-4} | -1.153706112500e-04 | reports/superfluid/results_rust.tsv, row "ground state: V_HS(Delta_0) (condensation energy density)"
+15 | part3_breaking_superfluid.tex | sinsq | f4 | 0.9864 | 9.863745133892e-01 | reports/pair/forces_rust.tsv, row "sine squared"
+16 | part3_breaking_superfluid.tex | Ystrength | f2 | 3.97 | 3.972749026778e+00 | reports/pair/forces_rust.tsv, row "heavy bosons, slow particles: strength of their Yukawa repulsion in units of the zeugon attraction, 2(1+s^2)"
+17 | part3_breaking_superfluid.tex | Yrange | f2 | 1.38 | 1.379458305136e+00 | reports/pair/forces_rust.tsv, row "gauge bosons, slow particles: the zeugon wins beyond the distance ln(2(1+s^2)) / m_Y; ln(2(1+s^2))"
+18 | part3_breaking_superfluid.tex | Ycontact | f1 | 105.6 | 1.055616174367e+02 | reports/pair/forces_rust.tsv, row "heavy bosons, slow particles: contact term g_I^2 s^2/(2 m_Y^2) = 1/(2 f^2)"
+19 | part3_breaking_superfluid.tex | GPsinsq | f2 | 29.59 | 2.959123540168e+01 | arithmetic: -VdsSlowContact   (the strength G_P sin^2(theta_star) of the contact attraction by the potential between slow particles)
+20 | part3_breaking_superfluid.tex | Yrange | f2 | 1.38 | 1.379458305136e+00 | reports/pair/forces_rust.tsv, row "gauge bosons, slow particles: the zeugon wins beyond the distance ln(2(1+s^2)) / m_Y; ln(2(1+s^2))"
 21 | part3_breaking_superfluid.tex | muN | f1 | 0.6 | 6.000000000000e-01 | reports/superfluid/results_rust.tsv, row "mu_N"
 22 | part3_breaking_superfluid.tex | Gpair | i0 | 12 | 1.200000000000e+01 | reports/superfluid/results_rust.tsv, row "G_pair"
-23 | part3_breaking_superfluid.tex | mstar | f6 | 0.428345 | 4.283452878650e-01 | reports/dark/first_breaking_rust.tsv, row "m_star = sqrt(m_ds^2+upsilon_star^2)"
-24 | part3_breaking_superfluid.tex | gapHS | f10 | 0.0943713398 | 9.437133982700e-02 | reports/superfluid/results_rust.tsv, row "Delta_0 (HS, gap equation)"
-25 | part3_breaking_superfluid.tex | gapCJT | f10 | 0.0943713427 | 9.437134270600e-02 | reports/superfluid/results_rust.tsv, row "Delta_0 (CJT, minimum of the variational energy)"
-26 | part3_breaking_superfluid.tex | KSiter | i0 | 90 | 9.000000000000e+01 | reports/superfluid/results_rust.tsv, row "KS iterations"
-27 | part3_breaking_superfluid.tex | gapKS | f10 | 0.0943713398 | 9.437133979600e-02 | reports/superfluid/results_rust.tsv, row "Delta_0 (KS, self-consistent iteration at fixed density)"
-28 | part3_breaking_superfluid.tex | VHS | e7 | -1.153706\times10^{-4} | -1.153706112500e-04 | reports/superfluid/results_rust.tsv, row "ground state: V_HS(Delta_0) (condensation energy density)"
-29 | part3_breaking_superfluid.tex | VKS | e7 | -1.532757\times10^{-4} | -1.532757338700e-04 | reports/superfluid/results_rust.tsv, row "ground state: V_KS(Delta_0) (fixed density)"
-30 | part3_breaking_superfluid.tex | firstexc | f10 | 0.1887426799 | 1.887426798900e-01 | reports/superfluid/results_rust.tsv, row "first excited state (one broken pair): 2 min_k E_-"
-31 | part3_breaking_superfluid.tex | nN | f10 | 0.0070383618 | 7.038361759100e-03 | reports/superfluid/results_rust.tsv, row "density n_N in the superfluid"
-32 | part3_breaking_superfluid.tex | nNormal | f10 | 0.0050095767 | 5.009576740800e-03 | reports/superfluid/results_rust.tsv, row "density of the normal state at the same mu_N"
-33 | part3_breaking_superfluid.tex | dndmu | f6 | 0.070693 | 7.069318923800e-02 | reports/superfluid/results_rust.tsv, row "dn/dmu"
-34 | part3_breaking_superfluid.tex | cs | f4 | 0.4074 | 4.073534322700e-01 | reports/superfluid/results_rust.tsv, row "c_s"
-35 | part3_breaking_superfluid.tex | muN | f1 | 0.6 | 6.000000000000e-01 | reports/superfluid/results_rust.tsv, row "mu_N"
-36 | part3_breaking_superfluid.tex | recfourG | i0 | 4 | 4.000000000000e+00 | reports/superfluid/recursion_rust.tsv, row with first column(s) 4, column "G_pair"
-37 | part3_breaking_superfluid.tex | recfourHS | e4 | 1.403\times10^{-4} | 1.403267910000e-04 | reports/superfluid/recursion_rust.tsv, row with first column(s) 4, column "Delta_HS"
-38 | part3_breaking_superfluid.tex | recfourCJT | e4 | 1.403\times10^{-4} | 1.403291240000e-04 | reports/superfluid/recursion_rust.tsv, row with first column(s) 4, column "Delta_CJT"
-39 | part3_breaking_superfluid.tex | recfourKS | e4 | 1.403\times10^{-4} | 1.403269790000e-04 | reports/superfluid/recursion_rust.tsv, row with first column(s) 4, column "Delta_KS"
-40 | part3_breaking_superfluid.tex | recsixG | i0 | 6 | 6.000000000000e+00 | reports/superfluid/recursion_rust.tsv, row with first column(s) 6, column "G_pair"
-41 | part3_breaking_superfluid.tex | recsixHS | e4 | 3.675\times10^{-3} | 3.675401890000e-03 | reports/superfluid/recursion_rust.tsv, row with first column(s) 6, column "Delta_HS"
-42 | part3_breaking_superfluid.tex | recsixCJT | e4 | 3.675\times10^{-3} | 3.675398650000e-03 | reports/superfluid/recursion_rust.tsv, row with first column(s) 6, column "Delta_CJT"
-43 | part3_breaking_superfluid.tex | recsixKS | e4 | 3.675\times10^{-3} | 3.675402010000e-03 | reports/superfluid/recursion_rust.tsv, row with first column(s) 6, column "Delta_KS"
-44 | part3_breaking_superfluid.tex | receightG | i0 | 8 | 8.000000000000e+00 | reports/superfluid/recursion_rust.tsv, row with first column(s) 8, column "G_pair"
-45 | part3_breaking_superfluid.tex | receightHS | e4 | 1.876\times10^{-2} | 1.875861690000e-02 | reports/superfluid/recursion_rust.tsv, row with first column(s) 8, column "Delta_HS"
-46 | part3_breaking_superfluid.tex | receightCJT | e4 | 1.876\times10^{-2} | 1.875861900000e-02 | reports/superfluid/recursion_rust.tsv, row with first column(s) 8, column "Delta_CJT"
-47 | part3_breaking_superfluid.tex | receightKS | e4 | 1.876\times10^{-2} | 1.875861700000e-02 | reports/superfluid/recursion_rust.tsv, row with first column(s) 8, column "Delta_KS"
-48 | part3_breaking_superfluid.tex | rectenG | i0 | 10 | 1.000000000000e+01 | reports/superfluid/recursion_rust.tsv, row with first column(s) 10, column "G_pair"
-49 | part3_breaking_superfluid.tex | rectenHS | e4 | 4.966\times10^{-2} | 4.965595700000e-02 | reports/superfluid/recursion_rust.tsv, row with first column(s) 10, column "Delta_HS"
-50 | part3_breaking_superfluid.tex | rectenCJT | e4 | 4.966\times10^{-2} | 4.965595800000e-02 | reports/superfluid/recursion_rust.tsv, row with first column(s) 10, column "Delta_CJT"
-51 | part3_breaking_superfluid.tex | rectenKS | e4 | 4.966\times10^{-2} | 4.965595710000e-02 | reports/superfluid/recursion_rust.tsv, row with first column(s) 10, column "Delta_KS"
-52 | part3_breaking_superfluid.tex | rectwelveG | i0 | 12 | 1.200000000000e+01 | reports/superfluid/recursion_rust.tsv, row with first column(s) 12, column "G_pair"
-53 | part3_breaking_superfluid.tex | rectwelveHS | e4 | 9.437\times10^{-2} | 9.437133980000e-02 | reports/superfluid/recursion_rust.tsv, row with first column(s) 12, column "Delta_HS"
-54 | part3_breaking_superfluid.tex | rectwelveCJT | e4 | 9.437\times10^{-2} | 9.437134270000e-02 | reports/superfluid/recursion_rust.tsv, row with first column(s) 12, column "Delta_CJT"
-55 | part3_breaking_superfluid.tex | rectwelveKS | e4 | 9.437\times10^{-2} | 9.437133980000e-02 | reports/superfluid/recursion_rust.tsv, row with first column(s) 12, column "Delta_KS"
-56 | part4_dynamics_gravity.tex | cstwo | f4 | 0.1659 | 1.659368187800e-01 | reports/superfluid/results_rust.tsv, row "c_s^2 = n/(mu dn/dmu)"
-57 | part4_dynamics_gravity.tex | cs | f3 | 0.407 | 4.073534322700e-01 | reports/superfluid/results_rust.tsv, row "c_s"
-58 | part4_dynamics_gravity.tex | stiffT | e3 | 8.84\times10^{-3} | 8.836648654800e-03 | reports/superfluid/results_rust.tsv, row "phase stiffness in time (1/8) dn/dmu"
-59 | part4_dynamics_gravity.tex | stiffX | e3 | 1.47\times10^{-3} | 1.466325366500e-03 | reports/superfluid/results_rust.tsv, row "phase stiffness in space n/(8 mu)"
-60 | part4_dynamics_gravity.tex | sqrtA | f2 | 1.42 | 1.416304251994e+00 | reports/modes/results_rust.tsv, row "I. K11/K11(0) / sqrt(1 - x^2) at x = omega/(2 Delta_0) = 0.99"
-61 | part4_dynamics_gravity.tex | sqrtB | f2 | 1.49 | 1.494570526253e+00 | reports/modes/results_rust.tsv, row "I. K11/K11(0) / sqrt(1 - x^2) at x = omega/(2 Delta_0) = 0.999"
-62 | part4_dynamics_gravity.tex | sqrtC | f2 | 1.52 | 1.521807792941e+00 | reports/modes/results_rust.tsv, row "I. K11/K11(0) / sqrt(1 - x^2) at x = omega/(2 Delta_0) = 0.9999"
-63 | part4_dynamics_gravity.tex | thrA | f2 | 0.99 | 9.900000000000e-01 | not computed by a program: a parameter chosen by the project; typed into its programs (fraction of the pair-breaking threshold at which the kernel is evaluated)
-64 | part4_dynamics_gravity.tex | thrB | f3 | 0.999 | 9.990000000000e-01 | not computed by a program: a parameter chosen by the project; typed into its programs (the same)
-65 | part4_dynamics_gravity.tex | thrC | f4 | 0.9999 | 9.999000000000e-01 | not computed by a program: a parameter chosen by the project; typed into its programs (the same)
-66 | part4_dynamics_gravity.tex | mixing | f3 | 0.352 | 3.522102438706e-01 | reports/modes/results_rust.tsv, row "I. mixing with the phase channel at omega = 0: M(0)^2/(4 Delta_0^2 J(0)^2)"
-67 | part4_dynamics_gravity.tex | phasekin | f10 | 0.0088366490 | 8.836648950262e-03 | reports/modes/results_rust.tsv, row "I. kinetic coefficient of the phase from the kernels: Delta_0^2 J(0) + M(0)^2/(4 J(0))"
-68 | part4_dynamics_gravity.tex | stiffT | f10 | 0.0088366487 | 8.836648654800e-03 | reports/superfluid/results_rust.tsv, row "phase stiffness in time (1/8) dn/dmu"
-69 | part4_dynamics_gravity.tex | phasekinrel | e1 | 3\times10^{-8} | 3.343774257480e-08 | reports/modes/results_rust.tsv, row "III. check: kinetic coefficient of the phase from the kernels / ((1/8) dn_N/dmu_N) - 1"
-70 | part4_dynamics_gravity.tex | halfVpp | f6 | 0.026140 | 2.613986690403e-02 | reports/modes/results_rust.tsv, row "I. (1/2) V'' = Delta_0^2 Sum W/(2 E^3): curvature of the effective potential at the minimum"
-71 | part4_dynamics_gravity.tex | Zamp | f4 | 0.5017 | 5.016961431801e-01 | reports/modes/results_rust.tsv, row "I. Z_amp = Sum W xi^2/(4 E^5): coefficient of the kinetic term of the amplitude"
-72 | part4_dynamics_gravity.tex | Jzero | f5 | 0.73378 | 7.337753846421e-01 | reports/modes/results_rust.tsv, row "I. J(0) = Sum W/(8 E^3)"
-73 | part4_dynamics_gravity.tex | Xzero | +f6 | +0.082193 | 8.219288921617e-02 | reports/modes/results_rust.tsv, row "I. X(0) = Sum W xi/(4 E^3) (with its sign)"
-74 | part4_dynamics_gravity.tex | dgapdmuK | f8 | 0.59347304 | 5.934730355042e-01 | reports/modes/results_rust.tsv, row "I. dDelta_0/dmu_N from the kernels: X(0)/(2 Delta_0 J(0))"
-75 | part4_dynamics_gravity.tex | dgapdmuG | f8 | 0.59347302 | 5.934730238281e-01 | reports/modes/results_rust.tsv, row "III. check: dDelta_0/dmu_N from the gap equation at mu_N +- 0.0001"
-76 | part4_dynamics_gravity.tex | freqlocalgap | f2 | 3.42 | 3.420630640953e+00 | reports/modes/results_rust.tsv, row "I. the same in units of Delta_0 (weak-coupling value: sqrt(12) = 3.4641)"
-77 | part4_dynamics_gravity.tex | localoverexact | f2 | 1.71 | 1.710315320477e+00 | arithmetic: freqlocalgap/2   (the frequency of the local Lagrangian over the exact one, in units of the pair-breaking threshold)
-78 | part4_dynamics_gravity.tex | Gi | f1 | 11.8 | 1.180000000000e+01 | not computed by a program: a parameter chosen by the project; typed into its programs
-79 | part4_dynamics_gravity.tex | gapratio | p1 | 5.6 | 5.555908621808e-02 | arithmetic: gapGf/gapGi-1   (the size of the disturbance: the ratio of the two gaps minus one)
-80 | part4_dynamics_gravity.tex | quencherr | e1 | 2\times10^{-8} | 1.773454016048e-08 | reports/modes/results_rust.tsv, row "II. large system: largest extrapolation error estimate of |Delta(t)|"
-81 | part4_dynamics_gravity.tex | smallmax | e1 | 7\times10^{-11} | 6.825440213021e-11 | arithmetic: max(smallmaxPy, smallmaxWl)   (the largest relative difference of the three programs on the small system)
-82 | part4_dynamics_gravity.tex | gapinf | f6 | 0.093053 | 9.305278055038e-02 | reports/modes/results_rust.tsv, row "II. large system: late-time mean of |Delta|, Delta_inf (100 <= t <= 800)"
-83 | part4_dynamics_gravity.tex | gapinfrel | ap2 | 1.40 | -1.397203090816e-02 | reports/modes/results_rust.tsv, row "II. large system: Delta_inf / (gap of the final coupling) - 1"
-84 | part4_dynamics_gravity.tex | freqBrel | f5 | 1.00006 | 1.000060334639e+00 | reports/modes/results_rust.tsv, row "II. large system, 400 <= t <= 800: frequency / (2 Delta_inf)"
-85 | part4_dynamics_gravity.tex | decaypower | f4 | 0.4988 | 4.987562077779e-01 | reports/modes/results_rust.tsv, row "II. large system: power p of the decay, amplitude ~ t^(-p) (expected 0.5), 100 <= t <= 800"
-86 | part4_dynamics_gravity.tex | Gi | f1 | 11.8 | 1.180000000000e+01 | not computed by a program: a parameter chosen by the project; typed into its programs
-87 | part4_dynamics_gravity.tex | Gf | i0 | 12 | 1.200000000000e+01 | not computed by a program: a parameter chosen by the project; typed into its programs
-88 | part4_dynamics_gravity.tex | mel | f4 | 0.2659 | 2.658819084448e-01 | reports/modes/results_rust.tsv, row "III. electric mass of the boson B in the superfluid, m_el/g_N = sqrt(dn_N/dmu_N)"
-89 | part4_dynamics_gravity.tex | mmag | f4 | 0.1083 | 1.083079079840e-01 | reports/modes/results_rust.tsv, row "III. magnetic mass of the boson B in the superfluid, m_mag/g_N = sqrt(n_N/mu_N)"
-90 | part4_dynamics_gravity.tex | mD | f4 | 0.1130 | 1.130080621411e-01 | reports/modes/results_rust.tsv, row "III. screening mass of the zeugon in the unpaired gas, m_D/g_I = sqrt(dn/dmu)/2"
-91 | part4_dynamics_gravity.tex | GZmax | f2 | 9.79 | 9.787936824609e+00 | reports/modes/results_rust.tsv, row "III. largest G_zeugon for any g_I (limit of very strong coupling): 1/(2 dn/dmu)"
-92 | part4_dynamics_gravity.tex | DF | f6 | 0.012771 | 1.277082210888e-02 | reports/modes/results_rust.tsv, row "III. density of states per mode at the Fermi surface, N_F = k_F mu_N/(2 pi^2)"
-93 | part4_dynamics_gravity.tex | Cwc | f6 | 0.023480 | 2.347998983615e-02 | reports/modes/results_rust.tsv, row "III. constant C0 of the weak-coupling form 1/G = 2 N_F ln(1/Delta) + C0"
-94 | part4_dynamics_gravity.tex | wcthree | e1 | 9\times10^{-7} | 9.058761814007e-07 | reports/modes/results_rust.tsv, row "III. check, G = 3: weak-coupling form / full - 1"
-95 | part4_dynamics_gravity.tex | zghalfg | n0 | 0.5 | 5.000000000000e-01 | reports/modes/zeugon_rust.tsv, row with first column(s) 0.5, column "g_I"
-96 | part4_dynamics_gravity.tex | zghalfalpha | s3 | 0.00497 | 4.973590000000e-03 | reports/modes/zeugon_rust.tsv, row with first column(s) 0.5, column "alpha_Z = g_I^2/(16 pi)"
-97 | part4_dynamics_gravity.tex | zghalfmD | f4 | 0.0565 | 5.650403000000e-02 | reports/modes/zeugon_rust.tsv, row with first column(s) 0.5, column "m_D"
-98 | part4_dynamics_gravity.tex | zghalfG | f3 | 0.239 | 2.391444500000e-01 | reports/modes/zeugon_rust.tsv, row with first column(s) 0.5, column "G_zeugon"
-99 | part4_dynamics_gravity.tex | zghalfgap | e1 | 2\times10^{-71} | 1.987601000000e-71 | reports/modes/zeugon_rust.tsv, row with first column(s) 0.5, column "gap"
-100 | part4_dynamics_gravity.tex | zgoneg | n0 | 1 | 1.000000000000e+00 | reports/modes/zeugon_rust.tsv, row with first column(s) 1, column "g_I"
-101 | part4_dynamics_gravity.tex | zgonealpha | s3 | 0.0199 | 1.989437000000e-02 | reports/modes/zeugon_rust.tsv, row with first column(s) 1, column "alpha_Z = g_I^2/(16 pi)"
-102 | part4_dynamics_gravity.tex | zgonemD | f4 | 0.1130 | 1.130080600000e-01 | reports/modes/zeugon_rust.tsv, row with first column(s) 1, column "m_D"
-103 | part4_dynamics_gravity.tex | zgoneG | f3 | 0.714 | 7.135320000000e-01 | reports/modes/zeugon_rust.tsv, row with first column(s) 1, column "G_zeugon"
-104 | part4_dynamics_gravity.tex | zgonegap | e1 | 4\times10^{-24} | 3.709805000000e-24 | reports/modes/zeugon_rust.tsv, row with first column(s) 1, column "gap"
-105 | part4_dynamics_gravity.tex | zgonehalfg | n0 | 1.5 | 1.500000000000e+00 | reports/modes/zeugon_rust.tsv, row with first column(s) 1.5, column "g_I"
-106 | part4_dynamics_gravity.tex | zgonehalfalpha | s3 | 0.0448 | 4.476233000000e-02 | reports/modes/zeugon_rust.tsv, row with first column(s) 1.5, column "alpha_Z = g_I^2/(16 pi)"
-107 | part4_dynamics_gravity.tex | zgonehalfmD | f4 | 0.1695 | 1.695120900000e-01 | reports/modes/zeugon_rust.tsv, row with first column(s) 1.5, column "m_D"
-108 | part4_dynamics_gravity.tex | zgonehalfG | f3 | 1.291 | 1.291181820000e+00 | reports/modes/zeugon_rust.tsv, row with first column(s) 1.5, column "G_zeugon"
-109 | part4_dynamics_gravity.tex | zgonehalfgap | e1 | 2\times10^{-13} | 1.699742000000e-13 | reports/modes/zeugon_rust.tsv, row with first column(s) 1.5, column "gap"
-110 | part4_dynamics_gravity.tex | zgtwog | n0 | 2 | 2.000000000000e+00 | reports/modes/zeugon_rust.tsv, row with first column(s) 2, column "g_I"
-111 | part4_dynamics_gravity.tex | zgtwoalpha | s3 | 0.0796 | 7.957747000000e-02 | reports/modes/zeugon_rust.tsv, row with first column(s) 2, column "alpha_Z = g_I^2/(16 pi)"
-112 | part4_dynamics_gravity.tex | zgtwomD | f4 | 0.2260 | 2.260161200000e-01 | reports/modes/zeugon_rust.tsv, row with first column(s) 2, column "m_D"
-113 | part4_dynamics_gravity.tex | zgtwoG | f3 | 1.909 | 1.909215940000e+00 | reports/modes/zeugon_rust.tsv, row with first column(s) 2, column "G_zeugon"
-114 | part4_dynamics_gravity.tex | zgtwogap | e1 | 3\times10^{-9} | 3.113768000000e-09 | reports/modes/zeugon_rust.tsv, row with first column(s) 2, column "gap"
-115 | part4_dynamics_gravity.tex | zgthreeg | n0 | 3 | 3.000000000000e+00 | reports/modes/zeugon_rust.tsv, row with first column(s) 3, column "g_I"
-116 | part4_dynamics_gravity.tex | zgthreealpha | s3 | 0.179 | 1.790493100000e-01 | reports/modes/zeugon_rust.tsv, row with first column(s) 3, column "alpha_Z = g_I^2/(16 pi)"
-117 | part4_dynamics_gravity.tex | zgthreemD | f4 | 0.3390 | 3.390241900000e-01 | reports/modes/zeugon_rust.tsv, row with first column(s) 3, column "m_D"
-118 | part4_dynamics_gravity.tex | zgthreeG | f3 | 3.133 | 3.132681920000e+00 | reports/modes/zeugon_rust.tsv, row with first column(s) 3, column "G_zeugon"
-119 | part4_dynamics_gravity.tex | zgthreegap | e1 | 9\times10^{-6} | 9.364786000000e-06 | reports/modes/zeugon_rust.tsv, row with first column(s) 3, column "gap"
-120 | part4_dynamics_gravity.tex | zgfourg | n0 | 4 | 4.000000000000e+00 | reports/modes/zeugon_rust.tsv, row with first column(s) 4, column "g_I"
-121 | part4_dynamics_gravity.tex | zgfouralpha | s3 | 0.318 | 3.183098900000e-01 | reports/modes/zeugon_rust.tsv, row with first column(s) 4, column "alpha_Z = g_I^2/(16 pi)"
-122 | part4_dynamics_gravity.tex | zgfourmD | f4 | 0.4520 | 4.520322500000e-01 | reports/modes/zeugon_rust.tsv, row with first column(s) 4, column "m_D"
-123 | part4_dynamics_gravity.tex | zgfourG | f3 | 4.232 | 4.232227120000e+00 | reports/modes/zeugon_rust.tsv, row with first column(s) 4, column "G_zeugon"
-124 | part4_dynamics_gravity.tex | zgfourgap | e1 | 2\times10^{-4} | 2.407914000000e-04 | reports/modes/zeugon_rust.tsv, row with first column(s) 4, column "gap"
-125 | part4_dynamics_gravity.tex | zgsixg | n0 | 6 | 6.000000000000e+00 | reports/modes/zeugon_rust.tsv, row with first column(s) 6, column "g_I"
-126 | part4_dynamics_gravity.tex | zgsixalpha | s3 | 0.716 | 7.161972400000e-01 | reports/modes/zeugon_rust.tsv, row with first column(s) 6, column "alpha_Z = g_I^2/(16 pi)"
-127 | part4_dynamics_gravity.tex | zgsixmD | f4 | 0.6780 | 6.780483700000e-01 | reports/modes/zeugon_rust.tsv, row with first column(s) 6, column "m_D"
-128 | part4_dynamics_gravity.tex | zgsixG | f3 | 5.930 | 5.930313020000e+00 | reports/modes/zeugon_rust.tsv, row with first column(s) 6, column "G_zeugon"
-129 | part4_dynamics_gravity.tex | zgsixgap | e1 | 3\times10^{-3} | 3.404148000000e-03 | reports/modes/zeugon_rust.tsv, row with first column(s) 6, column "gap"
-130 | part4_dynamics_gravity.tex | zgeightg | n0 | 8 | 8.000000000000e+00 | reports/modes/zeugon_rust.tsv, row with first column(s) 8, column "g_I"
-131 | part4_dynamics_gravity.tex | zgeightalpha | s3 | 1.27 | 1.273239540000e+00 | reports/modes/zeugon_rust.tsv, row with first column(s) 8, column "alpha_Z = g_I^2/(16 pi)"
-132 | part4_dynamics_gravity.tex | zgeightmD | f4 | 0.9041 | 9.040645000000e-01 | reports/modes/zeugon_rust.tsv, row with first column(s) 8, column "m_D"
-133 | part4_dynamics_gravity.tex | zgeightG | f3 | 7.055 | 7.054858660000e+00 | reports/modes/zeugon_rust.tsv, row with first column(s) 8, column "G_zeugon"
-134 | part4_dynamics_gravity.tex | zgeightgap | e1 | 1\times10^{-2} | 9.746973000000e-03 | reports/modes/zeugon_rust.tsv, row with first column(s) 8, column "gap"
-135 | part4_dynamics_gravity.tex | Gpair | i0 | 12 | 1.200000000000e+01 | reports/superfluid/results_rust.tsv, row "G_pair"
-136 | part4_dynamics_gravity.tex | gapHS | f4 | 0.0944 | 9.437133982700e-02 | reports/superfluid/results_rust.tsv, row "Delta_0 (HS, gap equation)"
-137 | part4_dynamics_gravity.tex | zgonegap | e1 | 4\times10^{-24} | 3.709805000000e-24 | reports/modes/zeugon_rust.tsv, row with first column(s) 1, column "gap"
-138 | part4_dynamics_gravity.tex | Gpair | i0 | 12 | 1.200000000000e+01 | reports/superfluid/results_rust.tsv, row "G_pair"
-139 | part4_dynamics_gravity.tex | GZmax | f2 | 9.79 | 9.787936824609e+00 | reports/modes/results_rust.tsv, row "III. largest G_zeugon for any g_I (limit of very strong coupling): 1/(2 dn/dmu)"
-140 | part4_dynamics_gravity.tex | GZratio | i0 | 17 | 1.681774608567e+01 | arithmetic: Gpair/zgoneG   (how many times the benchmark pairing coupling exceeds the coupling from zeugon exchange at g_I = 1)
-141 | part4_dynamics_gravity.tex | vFermi | f2 | 0.70 | 7.002386782833e-01 | arithmetic: kF/muN   (the Fermi velocity at the benchmark density, k_F/mu_N)
-142 | part4_dynamics_gravity.tex | torsionpair | f1 | 14.1 | 1.413716694115e+01 | arithmetic: 4.5*math.pi   (the torsion pairing coupling in units of (k_max/M_Pl)^2/k_max^2: 9 pi/2)
-143 | part4_dynamics_gravity.tex | Gpair | i0 | 12 | 1.200000000000e+01 | reports/superfluid/results_rust.tsv, row "G_pair"
-144 | part4_dynamics_gravity.tex | torsioncut | f2 | 0.92 | 9.213177319236e-01 | arithmetic: math.sqrt(Gpair/(4.5*math.pi))   (the cutoff, in Planck masses, at which the torsion pairing coupling equals the benchmark pairing coupling)
-145 | part4_dynamics_gravity.tex | muN | f1 | 0.6 | 6.000000000000e-01 | reports/superfluid/results_rust.tsv, row "mu_N"
-146 | part4_dynamics_gravity.tex | flAw | f2 | 0.26 | 2.575524008506e-01 | reports/gravity/results_rust.tsv, row "FLRW: w_E at mu_N = 0.9"
-147 | part4_dynamics_gravity.tex | flGw | f3 | 0.006 | 6.132350108406e-03 | reports/gravity/results_rust.tsv, row "FLRW: w_E at mu_N = 0.435"
-148 | part4_dynamics_gravity.tex | fllate | f4 | 0.9987 | 9.987177134720e-01 | reports/gravity/results_rust.tsv, row "FLRW: late times, (t2 - t1) / [(2/3)(1/H2 - 1/H1)] (1 for cold matter)"
-149 | part4_dynamics_gravity.tex | unittime | e3 | 1.60\times10^{-6} | 1.602958851523e-06 | reports/gravity/results_python.tsv, row "units for k_max = 1 GeV: unit of time 1/(sqrt(kappa_E) k_max^2) in seconds"
-150 | part4_dynamics_gravity.tex | flAmu | n0 | 0.9 | 9.000000000000e-01 | not computed by a program: a parameter chosen by the project; typed into its programs (the chemical potential of an epoch of the table of the expanding universe; typed into the program gravity)
-151 | part4_dynamics_gravity.tex | flAa | f4 | 0.5845 | 5.845336399591e-01 | reports/gravity/results_rust.tsv, row "FLRW: scale factor a at mu_N = 0.9"
-152 | part4_dynamics_gravity.tex | flAt | s4 | -9.854 | -9.854141966663e+00 | reports/gravity/results_rust.tsv, row "FLRW: time t at mu_N = 0.9 (unit 1/(sqrt(kappa) k_max^2), t = 0 at a = 1)"
-153 | part4_dynamics_gravity.tex | flAH | s4 | 0.09169 | 9.168939554340e-02 | reports/gravity/results_rust.tsv, row "FLRW: Hubble rate H at mu_N = 0.9 (unit sqrt(kappa) k_max^2)"
-154 | part4_dynamics_gravity.tex | flAgap | s3 | 0.188 | 1.878047584810e-01 | reports/gravity/results_rust.tsv, row "FLRW: gap Delta_0 at mu_N = 0.9"
-155 | part4_dynamics_gravity.tex | flAw | s3 | 0.258 | 2.575524008506e-01 | reports/gravity/results_rust.tsv, row "FLRW: w_E at mu_N = 0.9"
-156 | part4_dynamics_gravity.tex | flAcs | s3 | 0.357 | 3.569305141532e-01 | reports/gravity/results_rust.tsv, row "FLRW: c_s^2 at mu_N = 0.9"
-157 | part4_dynamics_gravity.tex | flBmu | n0 | 0.8 | 8.000000000000e-01 | not computed by a program: a parameter chosen by the project; typed into its programs (the chemical potential of an epoch of the table of the expanding universe; typed into the program gravity)
-158 | part4_dynamics_gravity.tex | flBa | f4 | 0.6583 | 6.582755038333e-01 | reports/gravity/results_rust.tsv, row "FLRW: scale factor a at mu_N = 0.8"
-159 | part4_dynamics_gravity.tex | flBt | s4 | -8.404 | -8.403636880666e+00 | reports/gravity/results_rust.tsv, row "FLRW: time t at mu_N = 0.8 (unit 1/(sqrt(kappa) k_max^2), t = 0 at a = 1)"
-160 | part4_dynamics_gravity.tex | flBH | s4 | 0.07356 | 7.355859419306e-02 | reports/gravity/results_rust.tsv, row "FLRW: Hubble rate H at mu_N = 0.8 (unit sqrt(kappa) k_max^2)"
-161 | part4_dynamics_gravity.tex | flBgap | s3 | 0.176 | 1.759710121796e-01 | reports/gravity/results_rust.tsv, row "FLRW: gap Delta_0 at mu_N = 0.8"
-162 | part4_dynamics_gravity.tex | flBw | s3 | 0.216 | 2.160470919397e-01 | reports/gravity/results_rust.tsv, row "FLRW: w_E at mu_N = 0.8"
-163 | part4_dynamics_gravity.tex | flBcs | s3 | 0.305 | 3.047953722739e-01 | reports/gravity/results_rust.tsv, row "FLRW: c_s^2 at mu_N = 0.8"
-164 | part4_dynamics_gravity.tex | flCmu | n0 | 0.7 | 7.000000000000e-01 | not computed by a program: a parameter chosen by the project; typed into its programs (the chemical potential of an epoch of the table of the expanding universe; typed into the program gravity)
-165 | part4_dynamics_gravity.tex | flCa | f4 | 0.7751 | 7.751049398650e-01 | reports/gravity/results_rust.tsv, row "FLRW: scale factor a at mu_N = 0.7"
-166 | part4_dynamics_gravity.tex | flCt | s4 | -5.822 | -5.821877561885e+00 | reports/gravity/results_rust.tsv, row "FLRW: time t at mu_N = 0.7 (unit 1/(sqrt(kappa) k_max^2), t = 0 at a = 1)"
-167 | part4_dynamics_gravity.tex | flCH | s4 | 0.05493 | 5.493205701343e-02 | reports/gravity/results_rust.tsv, row "FLRW: Hubble rate H at mu_N = 0.7 (unit sqrt(kappa) k_max^2)"
-168 | part4_dynamics_gravity.tex | flCgap | s3 | 0.145 | 1.446102349533e-01 | reports/gravity/results_rust.tsv, row "FLRW: gap Delta_0 at mu_N = 0.7"
-169 | part4_dynamics_gravity.tex | flCw | s3 | 0.169 | 1.687325292029e-01 | reports/gravity/results_rust.tsv, row "FLRW: w_E at mu_N = 0.7"
-170 | part4_dynamics_gravity.tex | flCcs | s3 | 0.242 | 2.419012216144e-01 | reports/gravity/results_rust.tsv, row "FLRW: c_s^2 at mu_N = 0.7"
-171 | part4_dynamics_gravity.tex | flDmu | n0 | 0.6 | 6.000000000000e-01 | not computed by a program: a parameter chosen by the project; typed into its programs (the chemical potential of an epoch of the table of the expanding universe; typed into the program gravity)
-172 | part4_dynamics_gravity.tex | flDa | f4 | 1.0000 | 1.000000000000e+00 | reports/gravity/results_rust.tsv, row "FLRW: scale factor a at mu_N = 0.6"
-173 | part4_dynamics_gravity.tex | flDH | s4 | 0.03553 | 3.553318993337e-02 | reports/gravity/results_rust.tsv, row "FLRW: Hubble rate H at mu_N = 0.6 (unit sqrt(kappa) k_max^2)"
-174 | part4_dynamics_gravity.tex | flDgap | s3 | 0.0944 | 9.437133982719e-02 | reports/gravity/results_rust.tsv, row "FLRW: gap Delta_0 at mu_N = 0.6"
-175 | part4_dynamics_gravity.tex | flDw | s3 | 0.115 | 1.148929932761e-01 | reports/gravity/results_rust.tsv, row "FLRW: w_E at mu_N = 0.6"
-176 | part4_dynamics_gravity.tex | flDcs | s3 | 0.166 | 1.659368132405e-01 | reports/gravity/results_rust.tsv, row "FLRW: c_s^2 at mu_N = 0.6"
-177 | part4_dynamics_gravity.tex | flEmu | n0 | 0.5 | 5.000000000000e-01 | not computed by a program: a parameter chosen by the project; typed into its programs (the chemical potential of an epoch of the table of the expanding universe; typed into the program gravity)
-178 | part4_dynamics_gravity.tex | flEa | f4 | 1.6881 | 1.688059799516e+00 | reports/gravity/results_rust.tsv, row "FLRW: scale factor a at mu_N = 0.5"
-179 | part4_dynamics_gravity.tex | flEt | s4 | 23.29 | 2.329397213998e+01 | reports/gravity/results_rust.tsv, row "FLRW: time t at mu_N = 0.5 (unit 1/(sqrt(kappa) k_max^2), t = 0 at a = 1)"
-180 | part4_dynamics_gravity.tex | flEH | s4 | 0.01521 | 1.520786194815e-02 | reports/gravity/results_rust.tsv, row "FLRW: Hubble rate H at mu_N = 0.5 (unit sqrt(kappa) k_max^2)"
-181 | part4_dynamics_gravity.tex | flEgap | s3 | 0.0294 | 2.936660969517e-02 | reports/gravity/results_rust.tsv, row "FLRW: gap Delta_0 at mu_N = 0.5"
-182 | part4_dynamics_gravity.tex | flEw | s3 | 0.0544 | 5.443673897427e-02 | reports/gravity/results_rust.tsv, row "FLRW: w_E at mu_N = 0.5"
-183 | part4_dynamics_gravity.tex | flEcs | s3 | 0.0784 | 7.843771519584e-02 | reports/gravity/results_rust.tsv, row "FLRW: c_s^2 at mu_N = 0.5"
-184 | part4_dynamics_gravity.tex | flFmu | n0 | 0.45 | 4.500000000000e-01 | not computed by a program: a parameter chosen by the project; typed into its programs (the chemical potential of an epoch of the table of the expanding universe; typed into the program gravity)
-185 | part4_dynamics_gravity.tex | flFa | f4 | 3.3703 | 3.370346805678e+00 | reports/gravity/results_rust.tsv, row "FLRW: scale factor a at mu_N = 0.45"
-186 | part4_dynamics_gravity.tex | flFt | s4 | 105.1 | 1.050522589059e+02 | reports/gravity/results_rust.tsv, row "FLRW: time t at mu_N = 0.45 (unit 1/(sqrt(kappa) k_max^2), t = 0 at a = 1)"
-187 | part4_dynamics_gravity.tex | flFH | s4 | 0.005202 | 5.201987748257e-03 | reports/gravity/results_rust.tsv, row "FLRW: Hubble rate H at mu_N = 0.45 (unit sqrt(kappa) k_max^2)"
-188 | part4_dynamics_gravity.tex | flFgap | s3 | 0.00303 | 3.032135315061e-03 | reports/gravity/results_rust.tsv, row "FLRW: gap Delta_0 at mu_N = 0.45"
-189 | part4_dynamics_gravity.tex | flFw | s3 | 0.0191 | 1.906155794554e-02 | reports/gravity/results_rust.tsv, row "FLRW: w_E at mu_N = 0.45"
-190 | part4_dynamics_gravity.tex | flFcs | s3 | 0.0297 | 2.974202091583e-02 | reports/gravity/results_rust.tsv, row "FLRW: c_s^2 at mu_N = 0.45"
-191 | part4_dynamics_gravity.tex | flGmu | n0 | 0.435 | 4.350000000000e-01 | not computed by a program: a parameter chosen by the project; typed into its programs (the chemical potential of an epoch of the table of the expanding universe; typed into the program gravity)
-192 | part4_dynamics_gravity.tex | flGa | f4 | 6.2060 | 6.205961832914e+00 | reports/gravity/results_rust.tsv, row "FLRW: scale factor a at mu_N = 0.435"
-193 | part4_dynamics_gravity.tex | flGt | s4 | 298.5 | 2.984658477255e+02 | reports/gravity/results_rust.tsv, row "FLRW: time t at mu_N = 0.435 (unit 1/(sqrt(kappa) k_max^2), t = 0 at a = 1)"
-194 | part4_dynamics_gravity.tex | flGH | s4 | 0.002060 | 2.060053914551e-03 | reports/gravity/results_rust.tsv, row "FLRW: Hubble rate H at mu_N = 0.435 (unit sqrt(kappa) k_max^2)"
-195 | part4_dynamics_gravity.tex | flGgap | s3 | 0.000136 | 1.361548599060e-04 | reports/gravity/results_rust.tsv, row "FLRW: gap Delta_0 at mu_N = 0.435"
-196 | part4_dynamics_gravity.tex | flGw | s3 | 0.00613 | 6.132350108406e-03 | reports/gravity/results_rust.tsv, row "FLRW: w_E at mu_N = 0.435"
-197 | part4_dynamics_gravity.tex | flGcs | s3 | 0.0101 | 1.009251186495e-02 | reports/gravity/results_rust.tsv, row "FLRW: c_s^2 at mu_N = 0.435"
-198 | part4_dynamics_gravity.tex | tovAmu | f2 | 0.44 | 4.400000000000e-01 | reports/gravity/tov_sequence_rust.tsv, row with first column(s) 0.4400, column "mu_c"
-199 | part4_dynamics_gravity.tex | tovArho | e3 | 3.02\times10^{-5} | 3.016484830000e-05 | reports/gravity/tov_sequence_rust.tsv, row with first column(s) 0.4400, column "rho_c"
-200 | part4_dynamics_gravity.tex | tovAR | s5 | 30.510 | 3.051001936000e+01 | reports/gravity/tov_sequence_rust.tsv, row with first column(s) 0.4400, column "R"
-201 | part4_dynamics_gravity.tex | tovAM | f4 | 0.5706 | 5.705534900000e-01 | reports/gravity/tov_sequence_rust.tsv, row with first column(s) 0.4400, column "M"
-202 | part4_dynamics_gravity.tex | tovAc | f4 | 0.0374 | 3.740106000000e-02 | reports/gravity/tov_sequence_rust.tsv, row with first column(s) 0.4400, column "2M/R"
-203 | part4_dynamics_gravity.tex | tovAz | f4 | 0.9551 | 9.551333500000e-01 | reports/gravity/tov_sequence_rust.tsv, row with first column(s) 0.4400, column "exp(Phi_c)"
-204 | part4_dynamics_gravity.tex | tovAMu | f4 | 0.5725 | 5.724622000000e-01 | reports/gravity/tov_sequence_rust.tsv, row with first column(s) 0.4400, column "M_unpaired"
-205 | part4_dynamics_gravity.tex | tovBmu | f2 | 0.48 | 4.800000000000e-01 | reports/gravity/tov_sequence_rust.tsv, row with first column(s) 0.4800, column "mu_c"
-206 | part4_dynamics_gravity.tex | tovBrho | e3 | 3.73\times10^{-4} | 3.728285980000e-04 | reports/gravity/tov_sequence_rust.tsv, row with first column(s) 0.4800, column "rho_c"
-207 | part4_dynamics_gravity.tex | tovBR | s5 | 18.423 | 1.842291961000e+01 | reports/gravity/tov_sequence_rust.tsv, row with first column(s) 0.4800, column "R"
-208 | part4_dynamics_gravity.tex | tovBM | f4 | 1.1462 | 1.146241210000e+00 | reports/gravity/tov_sequence_rust.tsv, row with first column(s) 0.4800, column "M"
-209 | part4_dynamics_gravity.tex | tovBc | f4 | 0.1244 | 1.244364300000e-01 | reports/gravity/tov_sequence_rust.tsv, row with first column(s) 0.4800, column "2M/R"
-210 | part4_dynamics_gravity.tex | tovBz | f4 | 0.8350 | 8.350194600000e-01 | reports/gravity/tov_sequence_rust.tsv, row with first column(s) 0.4800, column "exp(Phi_c)"
-211 | part4_dynamics_gravity.tex | tovBMu | f4 | 1.2485 | 1.248490070000e+00 | reports/gravity/tov_sequence_rust.tsv, row with first column(s) 0.4800, column "M_unpaired"
-212 | part4_dynamics_gravity.tex | tovCmu | f2 | 0.52 | 5.200000000000e-01 | reports/gravity/tov_sequence_rust.tsv, row with first column(s) 0.5200, column "mu_c"
-213 | part4_dynamics_gravity.tex | tovCrho | e3 | 1.12\times10^{-3} | 1.118559810000e-03 | reports/gravity/tov_sequence_rust.tsv, row with first column(s) 0.5200, column "rho_c"
-214 | part4_dynamics_gravity.tex | tovCR | s5 | 14.202 | 1.420249659000e+01 | reports/gravity/tov_sequence_rust.tsv, row with first column(s) 0.5200, column "R"
-215 | part4_dynamics_gravity.tex | tovCM | f4 | 1.2385 | 1.238517200000e+00 | reports/gravity/tov_sequence_rust.tsv, row with first column(s) 0.5200, column "M"
-216 | part4_dynamics_gravity.tex | tovCc | f4 | 0.1744 | 1.744083800000e-01 | reports/gravity/tov_sequence_rust.tsv, row with first column(s) 0.5200, column "2M/R"
-217 | part4_dynamics_gravity.tex | tovCz | f4 | 0.7485 | 7.484680900000e-01 | reports/gravity/tov_sequence_rust.tsv, row with first column(s) 0.5200, column "exp(Phi_c)"
-218 | part4_dynamics_gravity.tex | tovCMu | f4 | 1.4437 | 1.443710900000e+00 | reports/gravity/tov_sequence_rust.tsv, row with first column(s) 0.5200, column "M_unpaired"
-219 | part4_dynamics_gravity.tex | tovDmu | f2 | 0.53 | 5.300000000000e-01 | reports/gravity/tov_sequence_rust.tsv, row with first column(s) 0.5300, column "mu_c"
-220 | part4_dynamics_gravity.tex | tovDrho | e3 | 1.37\times10^{-3} | 1.369062290000e-03 | reports/gravity/tov_sequence_rust.tsv, row with first column(s) 0.5300, column "rho_c"
-221 | part4_dynamics_gravity.tex | tovDR | s5 | 13.490 | 1.348982542000e+01 | reports/gravity/tov_sequence_rust.tsv, row with first column(s) 0.5300, column "R"
-222 | part4_dynamics_gravity.tex | tovDM | f4 | 1.2407 | 1.240691050000e+00 | reports/gravity/tov_sequence_rust.tsv, row with first column(s) 0.5300, column "M"
-223 | part4_dynamics_gravity.tex | tovDc | f4 | 0.1839 | 1.839447200000e-01 | reports/gravity/tov_sequence_rust.tsv, row with first column(s) 0.5300, column "2M/R"
-224 | part4_dynamics_gravity.tex | tovDz | f4 | 0.7301 | 7.300925500000e-01 | reports/gravity/tov_sequence_rust.tsv, row with first column(s) 0.5300, column "exp(Phi_c)"
-225 | part4_dynamics_gravity.tex | tovDMu | f4 | 1.4624 | 1.462448000000e+00 | reports/gravity/tov_sequence_rust.tsv, row with first column(s) 0.5300, column "M_unpaired"
-226 | part4_dynamics_gravity.tex | tovEmu | f2 | 0.56 | 5.600000000000e-01 | reports/gravity/tov_sequence_rust.tsv, row with first column(s) 0.5600, column "mu_c"
-227 | part4_dynamics_gravity.tex | tovErho | e3 | 2.27\times10^{-3} | 2.267200300000e-03 | reports/gravity/tov_sequence_rust.tsv, row with first column(s) 0.5600, column "rho_c"
-228 | part4_dynamics_gravity.tex | tovER | s5 | 11.803 | 1.180281639000e+01 | reports/gravity/tov_sequence_rust.tsv, row with first column(s) 0.5600, column "R"
-229 | part4_dynamics_gravity.tex | tovEM | f4 | 1.2280 | 1.228039290000e+00 | reports/gravity/tov_sequence_rust.tsv, row with first column(s) 0.5600, column "M"
-230 | part4_dynamics_gravity.tex | tovEc | f4 | 0.2081 | 2.080925900000e-01 | reports/gravity/tov_sequence_rust.tsv, row with first column(s) 0.5600, column "2M/R"
-231 | part4_dynamics_gravity.tex | tovEz | f4 | 0.6807 | 6.806802800000e-01 | reports/gravity/tov_sequence_rust.tsv, row with first column(s) 0.5600, column "exp(Phi_c)"
-232 | part4_dynamics_gravity.tex | tovEMu | f4 | 1.4808 | 1.480805260000e+00 | reports/gravity/tov_sequence_rust.tsv, row with first column(s) 0.5600, column "M_unpaired"
-233 | part4_dynamics_gravity.tex | tovFmu | f2 | 0.60 | 6.000000000000e-01 | reports/gravity/tov_sequence_rust.tsv, row with first column(s) 0.6000, column "mu_c"
-234 | part4_dynamics_gravity.tex | tovFrho | e3 | 3.79\times10^{-3} | 3.787822760000e-03 | reports/gravity/tov_sequence_rust.tsv, row with first column(s) 0.6000, column "rho_c"
-235 | part4_dynamics_gravity.tex | tovFR | s5 | 10.234 | 1.023415517000e+01 | reports/gravity/tov_sequence_rust.tsv, row with first column(s) 0.6000, column "R"
-236 | part4_dynamics_gravity.tex | tovFM | f4 | 1.1913 | 1.191330660000e+00 | reports/gravity/tov_sequence_rust.tsv, row with first column(s) 0.6000, column "M"
-237 | part4_dynamics_gravity.tex | tovFc | f4 | 0.2328 | 2.328146600000e-01 | reports/gravity/tov_sequence_rust.tsv, row with first column(s) 0.6000, column "2M/R"
-238 | part4_dynamics_gravity.tex | tovFz | f4 | 0.6253 | 6.253064300000e-01 | reports/gravity/tov_sequence_rust.tsv, row with first column(s) 0.6000, column "exp(Phi_c)"
-239 | part4_dynamics_gravity.tex | tovFMu | f4 | 1.4551 | 1.455054580000e+00 | reports/gravity/tov_sequence_rust.tsv, row with first column(s) 0.6000, column "M_unpaired"
-240 | part4_dynamics_gravity.tex | tovGmu | f2 | 0.70 | 7.000000000000e-01 | reports/gravity/tov_sequence_rust.tsv, row with first column(s) 0.7000, column "mu_c"
-241 | part4_dynamics_gravity.tex | tovGrho | e3 | 9.05\times10^{-3} | 9.052592660000e-03 | reports/gravity/tov_sequence_rust.tsv, row with first column(s) 0.7000, column "rho_c"
-242 | part4_dynamics_gravity.tex | tovGR | s5 | 7.9737 | 7.973717310000e+00 | reports/gravity/tov_sequence_rust.tsv, row with first column(s) 0.7000, column "R"
-243 | part4_dynamics_gravity.tex | tovGM | f4 | 1.0844 | 1.084428790000e+00 | reports/gravity/tov_sequence_rust.tsv, row with first column(s) 0.7000, column "M"
-244 | part4_dynamics_gravity.tex | tovGc | f4 | 0.2720 | 2.720008100000e-01 | reports/gravity/tov_sequence_rust.tsv, row with first column(s) 0.7000, column "2M/R"
-245 | part4_dynamics_gravity.tex | tovGz | f4 | 0.5221 | 5.221092700000e-01 | reports/gravity/tov_sequence_rust.tsv, row with first column(s) 0.7000, column "exp(Phi_c)"
-246 | part4_dynamics_gravity.tex | tovGMu | f4 | 1.3132 | 1.313212710000e+00 | reports/gravity/tov_sequence_rust.tsv, row with first column(s) 0.7000, column "M_unpaired"
-247 | part4_dynamics_gravity.tex | tovHmu | f2 | 0.80 | 8.000000000000e-01 | reports/gravity/tov_sequence_rust.tsv, row with first column(s) 0.8000, column "mu_c"
-248 | part4_dynamics_gravity.tex | tovHrho | e3 | 1.62\times10^{-2} | 1.623260030000e-02 | reports/gravity/tov_sequence_rust.tsv, row with first column(s) 0.8000, column "rho_c"
-249 | part4_dynamics_gravity.tex | tovHR | s5 | 6.7818 | 6.781820300000e+00 | reports/gravity/tov_sequence_rust.tsv, row with first column(s) 0.8000, column "R"
-250 | part4_dynamics_gravity.tex | tovHM | f4 | 0.9908 | 9.907613300000e-01 | reports/gravity/tov_sequence_rust.tsv, row with first column(s) 0.8000, column "M"
-251 | part4_dynamics_gravity.tex | tovHc | f4 | 0.2922 | 2.921815300000e-01 | reports/gravity/tov_sequence_rust.tsv, row with first column(s) 0.8000, column "2M/R"
-252 | part4_dynamics_gravity.tex | tovHz | f4 | 0.4505 | 4.504690400000e-01 | reports/gravity/tov_sequence_rust.tsv, row with first column(s) 0.8000, column "exp(Phi_c)"
-253 | part4_dynamics_gravity.tex | tovHMu | f4 | 1.1683 | 1.168295610000e+00 | reports/gravity/tov_sequence_rust.tsv, row with first column(s) 0.8000, column "M_unpaired"
-254 | part4_dynamics_gravity.tex | muN | f1 | 0.6 | 6.000000000000e-01 | reports/superfluid/results_rust.tsv, row "mu_N"
-255 | part4_dynamics_gravity.tex | Mmax | f4 | 1.2407 | 1.240691109804e+00 | reports/gravity/results_rust.tsv, row "maximum mass, paired: M_max"
-256 | part4_dynamics_gravity.tex | MmaxR | f3 | 13.486 | 1.348639797631e+01 | reports/gravity/results_rust.tsv, row "maximum mass, paired: radius"
-257 | part4_dynamics_gravity.tex | Mmaxmu | f4 | 0.5301 | 5.300513468027e-01 | reports/gravity/results_rust.tsv, row "maximum mass, paired: central mu_c"
-258 | part4_dynamics_gravity.tex | Mmaxcompact | f3 | 0.184 | 1.839914722943e-01 | reports/gravity/results_rust.tsv, row "maximum mass, paired: 2 M/R"
-259 | part4_dynamics_gravity.tex | MmaxGeVsolar | f2 | 2.02 | 2.024213556878e+00 | reports/gravity/results_python.tsv, row "for k_max = 1 GeV: maximum mass of the superfluid ball in solar masses"
-260 | part4_dynamics_gravity.tex | MmaxGeVkm | f1 | 32.5 | 3.249069181035e+01 | reports/gravity/results_python.tsv, row "for k_max = 1 GeV: its radius in km"
-261 | part4_dynamics_gravity.tex | Mmaxunp | f4 | 1.4809 | 1.480903828025e+00 | reports/gravity/results_rust.tsv, row "maximum mass, unpaired: M_max"
-262 | part4_dynamics_gravity.tex | pairingeffect | ap1 | 16.2 | -1.622068318520e-01 | reports/gravity/results_rust.tsv, row "effect of the pairing on the maximum mass: M_max(paired)/M_max(unpaired) - 1"
-263 | part4_dynamics_gravity.tex | halfgapr | f3 | 0.381 | 3.811442932943e-01 | reports/gravity/results_rust.tsv, row "ball, paired, mu_c = 0.6: r/R at which the gap is half its central value"
-264 | part4_dynamics_gravity.tex | ballredshift | f3 | 0.625 | 6.253065710248e-01 | reports/gravity/results_rust.tsv, row "ball, paired, mu_c = 0.6: exp(Phi_c) = m_star sqrt(1 - 2M/R)/mu_c"
-265 | part4_dynamics_gravity.tex | ballagree | e1 | 2\times10^{-8} | 2.007892163647e-08 | arithmetic: max(ballPy, ballWl, abs(MmaxPy), abs(MmaxWl))   (the largest relative difference among the three programs in the radius and the mass of three balls and in the largest mass)
-266 | part4_dynamics_gravity.tex | LEdiffA | p2 | 0.41 | 4.133064693755e-03 | reports/gravity/results_rust.tsv, row "check 1: relative difference at mu_c = 1.0005 m_star"
-267 | part4_dynamics_gravity.tex | LEratio | f3 | 1.998 | 1.997590418457e+00 | reports/gravity/results_rust.tsv, row "check 1: ratio of the two differences (expected 2)"
-268 | part4_dynamics_gravity.tex | Mmaxgrav | f4 | 0.2717 | 2.717157688234e-01 | arithmetic: Mmaxunp*mstar**2   (the largest mass of the unpaired gas in units of M_Pl^3/m_star^2)
-269 | part4_dynamics_gravity.tex | OVcheck | e1 | 7\times10^{-4} | 6.878265124735e-04 | reports/gravity/results_rust.tsv, row "check 2: relative difference of the unpaired M_max from it"
-270 | part5_darksector_conclusions.tex | Hzerokm | f1 | 67.4 | 6.740000000000e+01 | not computed by a program: Planck Collaboration, Astron. Astrophys. 641, A6 (2020); the value was read in the abstract on 5 December 2026 and is typed into the program darkenergy.py
-271 | part5_darksector_conclusions.tex | HzeroeV | e4 | 1.438\times10^{-33} | 1.437722662963e-33 | reports/darkenergy/results_python.tsv, row "III. Hubble rate H_0 in eV"
-272 | part5_darksector_conclusions.tex | Omegamat | f3 | 0.315 | 3.150000000000e-01 | not computed by a program: Planck Collaboration, Astron. Astrophys. 641, A6 (2020); the value was read in the abstract on 5 December 2026 and is typed into the program darkenergy.py
-273 | part5_darksector_conclusions.tex | Omegacdm | f3 | 0.264 | 2.641565920278e-01 | reports/darkenergy/results_python.tsv, row "III. cold dark matter today: Omega_cdm"
-274 | part5_darksector_conclusions.tex | rhocrit | e3 | 3.68\times10^{-11} | 3.677771181259e-11 | reports/darkenergy/results_python.tsv, row "III. critical density 3 H_0^2 Mbar^2 in eV^4"
-275 | part5_darksector_conclusions.tex | rhoDEmeV | f2 | 2.24 | 2.240365205900e+00 | reports/darkenergy/results_python.tsv, row "III. dark energy density (1 - Omega_mat) rho_crit: fourth root in meV"
-276 | part5_darksector_conclusions.tex | rhoDMmeV | f2 | 1.77 | 1.765474867765e+00 | reports/darkenergy/results_python.tsv, row "III. cold dark matter density today: fourth root in meV"
-277 | part5_darksector_conclusions.tex | Vfirst | e3 | -5.83\times10^{-4} | -5.834154960157e-04 | reports/dark/first_breaking_rust.tsv, row "V(upsilon_star) - V(0)"
-278 | part5_darksector_conclusions.tex | VHS | e3 | -1.15\times10^{-4} | -1.153706112500e-04 | reports/superfluid/results_rust.tsv, row "ground state: V_HS(Delta_0) (condensation energy density)"
-279 | part5_darksector_conclusions.tex | torsionvac | e2 | 1.9\times10^{-5} | 1.911246725377e-05 | arithmetic: (3.0/32.0)*mstar**2/GP**2   (the coefficient of -kappa_E k_max^6 in the shift of the vacuum energy by torsion: (3/32) m_star^2/G_P^2)
-280 | part5_darksector_conclusions.tex | coldBv | e1 | 5\times10^{-8} | 5.239369821649e-08 | reports/darkenergy/results_python.tsv, row "III. m_star = 1 keV: Fermi velocity k_F/m_star of the dark matter at its mean density today"
-281 | part5_darksector_conclusions.tex | coldBw | e1 | 5\times10^{-16} | 5.490199225602e-16 | reports/darkenergy/results_python.tsv, row "III. m_star = 1 keV: w_E = k_F^2/(5 m_star^2) today"
-282 | part5_darksector_conclusions.tex | galmass | t1 | 10^{7} | 1.000000000000e+07 | not computed by a program: the mass of a small galaxy in solar masses: a round number chosen by the project; typed into the program darkenergy.py
-283 | part5_darksector_conclusions.tex | galradius | i0 | 300 | 3.000000000000e+02 | not computed by a program: the radius of a small galaxy in parsec: a round number chosen by the project; typed into the program darkenergy.py
-284 | part5_darksector_conclusions.tex | CLE | f3 | 22.967 | 2.296723820085e+01 | reports/darkenergy/results_python.tsv, row "III. constant C of M R^3 = C/(G^3 m^8) for four fermion modes"
-285 | part5_darksector_conclusions.tex | mphase | i0 | 300 | 3.002509441126e+02 | reports/darkenergy/results_python.tsv, row "III. dwarf galaxy (10^7 solar masses within 300 pc): mass of the dark spinor for which the degenerate gas has this size, in eV"
-286 | part5_darksector_conclusions.tex | alveybound | f2 | 0.13 | 1.300000000000e-01 | not computed by a program: J. Alvey et al., arXiv:2010.03572: lower bound in keV on the mass of fermionic dark matter (95 per cent confidence); read in the summary given by a search tool on 5 December 2026
-287 | part5_darksector_conclusions.tex | gNGeV | e1 | 1\times10^{-19} | 1.243718508246e-19 | reports/darkenergy/results_python.tsv, row "III. k_max = 1 GeV: largest g_N for which gravity wins over the number repulsion"
-288 | part5_darksector_conclusions.tex | gNPlanck | f1 | 1.5 | 1.518443489532e+00 | reports/darkenergy/results_python.tsv, row "III. k_max = M_Pl: largest g_N for which gravity wins over the number repulsion"
-289 | part5_darksector_conclusions.tex | ballAM | f2 | 2.02 | 2.024213376229e+00 | reports/darkenergy/results_python.tsv, row "III. k_max = 1 GeV: largest mass of a dark ball in solar masses"
-290 | part5_darksector_conclusions.tex | ballAkm | f1 | 32.5 | 3.249069331324e+01 | arithmetic: ballAR/1000   (the radius of the largest ball for a cutoff of 1 GeV, in kilometres)
-291 | part5_darksector_conclusions.tex | cutball | e2 | 4.5\times10^{5} | 4.500000000000e+05 | not computed by a program: a parameter chosen by the project; typed into its programs (the cutoff, in GeV, above which every ball is lighter than the microlensing limit)
-292 | part5_darksector_conclusions.tex | ballBM | e2 | 1.0\times10^{-11} | 9.996115438168e-12 | reports/darkenergy/results_python.tsv, row "III. k_max = 4.5e5 GeV: largest mass of a dark ball in solar masses"
-293 | part5_darksector_conclusions.tex | ballBR | e2 | 1.6\times10^{-7} | 1.604478682135e-07 | reports/darkenergy/results_python.tsv, row "III. k_max = 4.5e5 GeV: radius of that ball in metres"
-294 | part5_darksector_conclusions.tex | lenslimit | t1 | 10^{-11} | 1.000000000000e-11 | not computed by a program: the mass, in solar masses, above which compact objects are excluded as the main part of the dark matter by microlensing: P. Montero-Camacho et al., J. Cosmol. Astropart. Phys. 08 (2019) 031 and later works; read in the summary given by a search tool on 5 December 2026 (published values lie between 4e-12 and 1e-10)
-295 | part5_darksector_conclusions.tex | cutball | e2 | 4.5\times10^{5} | 4.500000000000e+05 | not computed by a program: a parameter chosen by the project; typed into its programs (the cutoff, in GeV, above which every ball is lighter than the microlensing limit)
-296 | part5_darksector_conclusions.tex | gNball | e1 | 6\times10^{-14} | 5.596733287106e-14 | reports/darkenergy/results_python.tsv, row "III. k_max = 4.5e5 GeV: largest g_N for which gravity wins over the number repulsion"
-297 | part5_darksector_conclusions.tex | dNeffcoef | f3 | 4.403 | 4.403204662458e+00 | reports/darkenergy/results_python.tsv, row "III. zeugon gas: Delta N_eff / xi^4"
-298 | part5_darksector_conclusions.tex | Neffobs | f2 | 2.99 | 2.990000000000e+00 | not computed by a program: Planck Collaboration, Astron. Astrophys. 641, A6 (2020); the value was read in the abstract on 5 December 2026 and is typed into the program darkenergy.py
-299 | part5_darksector_conclusions.tex | Nefferr | f2 | 0.17 | 1.700000000000e-01 | not computed by a program: Planck Collaboration, Astron. Astrophys. 641, A6 (2020); the value was read in the abstract on 5 December 2026 and is typed into the program darkenergy.py
-300 | part5_darksector_conclusions.tex | Neffstd | f3 | 3.044 | 3.044000000000e+00 | not computed by a program: the standard value of the effective number of neutrino species; typed into the program darkenergy.py from the assistant's knowledge of the literature
-301 | part5_darksector_conclusions.tex | ximax | f3 | 0.505 | 5.048348064863e-01 | reports/darkenergy/results_python.tsv, row "III. largest temperature ratio xi of the zeugon gas"
-302 | part5_darksector_conclusions.tex | gIdecay | f1 | 12.5 | 1.253346302304e+01 | arithmetic: 2*mstar/mY   (the coupling above which a boson Y could decay into a pair of dark spinors: 2 m_star/(m_Y/g_I))
-303 | part5_darksector_conclusions.tex | mds | f2 | 0.05 | 5.000000000000e-02 | reports/dark/first_breaking_rust.tsv, row "m_ds"
-304 | part5_darksector_conclusions.tex | barArel | ap1 | 1.1 | -1.083541021446e-02 | reports/darkenergy/results_rust.tsv, row "I.3 m_ds = 0.05: exact/formula - 1"
-305 | part5_darksector_conclusions.tex | fA | f6 | 0.034411 | 3.441137200412e-02 | reports/darkenergy/results_rust.tsv, row "I.4 decay constant f_A = upsilon_star sqrt(I2) of the angle theta = 2 alpha"
-306 | part5_darksector_conclusions.tex | kmaxperF | f3 | 5.797 | 5.796663387232e+00 | reports/darkenergy/results_rust.tsv, row "I.4 cutoff in Planck masses per unit of F: k_max/(F M_Pl) = 1/(sqrt(8 pi) f_A)"
-307 | part5_darksector_conclusions.tex | zstart | i0 | 99 | 9.900000000000e+01 | not computed by a program: a parameter chosen by the project; typed into its programs
-308 | part5_darksector_conclusions.tex | pywmax | e1 | 7\times10^{-8} | 6.621750003877e-08 | arithmetic: max(abs(pywA-wtargetC), abs(pywB-wtargetC), abs(pywC-wtargetC), abs(pywD-wtargetC), abs(pywE-wtargetC))   (the largest difference between the present equation of state found by the Python program and the target -0.82)
-309 | part5_darksector_conclusions.tex | qCcm | f1 | 6.1 | 6.063522000000e+00 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1725, -0.82, column "m_A/H0"
-310 | part5_darksector_conclusions.tex | mdsCH | f1 | 3.0 | 3.031761000000e+00 | reports/darkenergy/results_python.tsv, row "III. F = 0.1725: mass parameter m_ds in units of H_0"
-311 | part5_darksector_conclusions.tex | mdsCeV | e1 | 4\times10^{-33} | 4.358831498386e-33 | reports/darkenergy/results_python.tsv, row "III. F = 0.1725: mass parameter m_ds = m_A/2 in eV (w_0 = -0.82)"
-312 | part5_darksector_conclusions.tex | zstart | i0 | 99 | 9.900000000000e+01 | not computed by a program: a parameter chosen by the project; typed into its programs
-313 | part5_darksector_conclusions.tex | fitamin | f1 | 0.4 | 4.000000000000e-01 | not computed by a program: a parameter chosen by the project; typed into its programs (the smallest scale factor of the interval on which the straight line is fitted; typed into the program darkenergy)
-314 | part5_darksector_conclusions.tex | qAaF | n0 | 0.05 | 5.000000000000e-02 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.05, -0.95, column "F"
-315 | part5_darksector_conclusions.tex | cutA | f3 | 0.290 | 2.898331693616e-01 | reports/darkenergy/results_rust.tsv, row "II. F = 0.05: cutoff k_max / M_Pl"
-316 | part5_darksector_conclusions.tex | qAawt | f2 | -0.95 | -9.500000000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.05, -0.95, column "w0_target"
-317 | part5_darksector_conclusions.tex | qAadelta | g4 | 6.587\times10^{-8} | 6.586977040000e-08 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.05, -0.95, column "delta"
-318 | part5_darksector_conclusions.tex | qAav | f4 | 0.6878 | 6.877840400000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.05, -0.95, column "v0"
-319 | part5_darksector_conclusions.tex | qAawz | f4 | -0.9918 | -9.917760000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.05, -0.95, column "w0_fit"
-320 | part5_darksector_conclusions.tex | qAawa | f4 | -0.0201 | -2.008600000000e-02 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.05, -0.95, column "wa_fit"
-321 | part5_darksector_conclusions.tex | qAath | f3 | 0.342 | 3.419460000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.05, -0.95, column "theta_today"
-322 | part5_darksector_conclusions.tex | qAam | s4 | 20.31 | 2.031429100000e+01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.05, -0.95, column "m_A/H0"
-323 | part5_darksector_conclusions.tex | qAbF | n0 | 0.05 | 5.000000000000e-02 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.05, -0.9, column "F"
-324 | part5_darksector_conclusions.tex | cutA | f3 | 0.290 | 2.898331693616e-01 | reports/darkenergy/results_rust.tsv, row "II. F = 0.05: cutoff k_max / M_Pl"
-325 | part5_darksector_conclusions.tex | qAbwt | f2 | -0.90 | -9.000000000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.05, -0.9, column "w0_target"
-326 | part5_darksector_conclusions.tex | qAbdelta | g4 | 9.128\times10^{-8} | 9.128495280000e-08 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.05, -0.9, column "delta"
-327 | part5_darksector_conclusions.tex | qAbv | f4 | 0.6906 | 6.906063300000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.05, -0.9, column "v0"
-328 | part5_darksector_conclusions.tex | qAbwz | f4 | -0.9835 | -9.834760000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.05, -0.9, column "w0_fit"
-329 | part5_darksector_conclusions.tex | qAbwa | f4 | -0.0404 | -4.035400000000e-02 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.05, -0.9, column "wa_fit"
-330 | part5_darksector_conclusions.tex | qAbth | f3 | 0.485 | 4.852240000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.05, -0.9, column "theta_today"
-331 | part5_darksector_conclusions.tex | qAbm | s4 | 20.36 | 2.035592800000e+01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.05, -0.9, column "m_A/H0"
-332 | part5_darksector_conclusions.tex | qAcF | n0 | 0.05 | 5.000000000000e-02 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.05, -0.82, column "F"
+23 | part3_breaking_superfluid.tex | kF | f4 | 0.4201 | 4.201432069700e-01 | reports/superfluid/results_rust.tsv, row "k_F = sqrt(mu_N^2 - m_star^2)"
+24 | part3_breaking_superfluid.tex | dHSCJT | e1 | 3\times10^{-9} | 2.878824845200e-09 | reports/superfluid/results_rust.tsv, row "check |Delta_HS - Delta_CJT|"
+25 | part3_breaking_superfluid.tex | dVHSCJT | e1 | 5\times10^{-18} | 4.770489558900e-18 | reports/superfluid/results_rust.tsv, row "check |V_HS - V_CJT| at the minimum"
+26 | part3_breaking_superfluid.tex | VHS | ae3 | 1.15\times10^{-4} | -1.153706112500e-04 | reports/superfluid/results_rust.tsv, row "ground state: V_HS(Delta_0) (condensation energy density)"
+27 | part3_breaking_superfluid.tex | muN | f1 | 0.6 | 6.000000000000e-01 | reports/superfluid/results_rust.tsv, row "mu_N"
+28 | part3_breaking_superfluid.tex | Gpair | i0 | 12 | 1.200000000000e+01 | reports/superfluid/results_rust.tsv, row "G_pair"
+29 | part3_breaking_superfluid.tex | mstar | f6 | 0.428345 | 4.283452878650e-01 | reports/dark/first_breaking_rust.tsv, row "m_star = sqrt(m_ds^2+upsilon_star^2)"
+30 | part3_breaking_superfluid.tex | gapHS | f10 | 0.0943713398 | 9.437133982700e-02 | reports/superfluid/results_rust.tsv, row "Delta_0 (HS, gap equation)"
+31 | part3_breaking_superfluid.tex | gapCJT | f10 | 0.0943713427 | 9.437134270600e-02 | reports/superfluid/results_rust.tsv, row "Delta_0 (CJT, minimum of the variational energy)"
+32 | part3_breaking_superfluid.tex | KSiter | i0 | 90 | 9.000000000000e+01 | reports/superfluid/results_rust.tsv, row "KS iterations"
+33 | part3_breaking_superfluid.tex | gapKS | f10 | 0.0943713398 | 9.437133979600e-02 | reports/superfluid/results_rust.tsv, row "Delta_0 (KS, self-consistent iteration at fixed density)"
+34 | part3_breaking_superfluid.tex | VHS | e7 | -1.153706\times10^{-4} | -1.153706112500e-04 | reports/superfluid/results_rust.tsv, row "ground state: V_HS(Delta_0) (condensation energy density)"
+35 | part3_breaking_superfluid.tex | VKS | e7 | -1.532757\times10^{-4} | -1.532757338700e-04 | reports/superfluid/results_rust.tsv, row "ground state: V_KS(Delta_0) (fixed density)"
+36 | part3_breaking_superfluid.tex | firstexc | f10 | 0.1887426799 | 1.887426798900e-01 | reports/superfluid/results_rust.tsv, row "first excited state (one broken pair): 2 min_k E_-"
+37 | part3_breaking_superfluid.tex | nN | f10 | 0.0070383618 | 7.038361759100e-03 | reports/superfluid/results_rust.tsv, row "density n_N in the superfluid"
+38 | part3_breaking_superfluid.tex | nNormal | f10 | 0.0050095767 | 5.009576740800e-03 | reports/superfluid/results_rust.tsv, row "density of the normal state at the same mu_N"
+39 | part3_breaking_superfluid.tex | dndmu | f6 | 0.070693 | 7.069318923800e-02 | reports/superfluid/results_rust.tsv, row "dn/dmu"
+40 | part3_breaking_superfluid.tex | cs | f4 | 0.4074 | 4.073534322700e-01 | reports/superfluid/results_rust.tsv, row "c_s"
+41 | part3_breaking_superfluid.tex | muN | f1 | 0.6 | 6.000000000000e-01 | reports/superfluid/results_rust.tsv, row "mu_N"
+42 | part3_breaking_superfluid.tex | recfourG | i0 | 4 | 4.000000000000e+00 | reports/superfluid/recursion_rust.tsv, row with first column(s) 4, column "G_pair"
+43 | part3_breaking_superfluid.tex | recfourHS | e4 | 1.403\times10^{-4} | 1.403267910000e-04 | reports/superfluid/recursion_rust.tsv, row with first column(s) 4, column "Delta_HS"
+44 | part3_breaking_superfluid.tex | recfourCJT | e4 | 1.403\times10^{-4} | 1.403291240000e-04 | reports/superfluid/recursion_rust.tsv, row with first column(s) 4, column "Delta_CJT"
+45 | part3_breaking_superfluid.tex | recfourKS | e4 | 1.403\times10^{-4} | 1.403269790000e-04 | reports/superfluid/recursion_rust.tsv, row with first column(s) 4, column "Delta_KS"
+46 | part3_breaking_superfluid.tex | recsixG | i0 | 6 | 6.000000000000e+00 | reports/superfluid/recursion_rust.tsv, row with first column(s) 6, column "G_pair"
+47 | part3_breaking_superfluid.tex | recsixHS | e4 | 3.675\times10^{-3} | 3.675401890000e-03 | reports/superfluid/recursion_rust.tsv, row with first column(s) 6, column "Delta_HS"
+48 | part3_breaking_superfluid.tex | recsixCJT | e4 | 3.675\times10^{-3} | 3.675398650000e-03 | reports/superfluid/recursion_rust.tsv, row with first column(s) 6, column "Delta_CJT"
+49 | part3_breaking_superfluid.tex | recsixKS | e4 | 3.675\times10^{-3} | 3.675402010000e-03 | reports/superfluid/recursion_rust.tsv, row with first column(s) 6, column "Delta_KS"
+50 | part3_breaking_superfluid.tex | receightG | i0 | 8 | 8.000000000000e+00 | reports/superfluid/recursion_rust.tsv, row with first column(s) 8, column "G_pair"
+51 | part3_breaking_superfluid.tex | receightHS | e4 | 1.876\times10^{-2} | 1.875861690000e-02 | reports/superfluid/recursion_rust.tsv, row with first column(s) 8, column "Delta_HS"
+52 | part3_breaking_superfluid.tex | receightCJT | e4 | 1.876\times10^{-2} | 1.875861900000e-02 | reports/superfluid/recursion_rust.tsv, row with first column(s) 8, column "Delta_CJT"
+53 | part3_breaking_superfluid.tex | receightKS | e4 | 1.876\times10^{-2} | 1.875861700000e-02 | reports/superfluid/recursion_rust.tsv, row with first column(s) 8, column "Delta_KS"
+54 | part3_breaking_superfluid.tex | rectenG | i0 | 10 | 1.000000000000e+01 | reports/superfluid/recursion_rust.tsv, row with first column(s) 10, column "G_pair"
+55 | part3_breaking_superfluid.tex | rectenHS | e4 | 4.966\times10^{-2} | 4.965595700000e-02 | reports/superfluid/recursion_rust.tsv, row with first column(s) 10, column "Delta_HS"
+56 | part3_breaking_superfluid.tex | rectenCJT | e4 | 4.966\times10^{-2} | 4.965595800000e-02 | reports/superfluid/recursion_rust.tsv, row with first column(s) 10, column "Delta_CJT"
+57 | part3_breaking_superfluid.tex | rectenKS | e4 | 4.966\times10^{-2} | 4.965595710000e-02 | reports/superfluid/recursion_rust.tsv, row with first column(s) 10, column "Delta_KS"
+58 | part3_breaking_superfluid.tex | rectwelveG | i0 | 12 | 1.200000000000e+01 | reports/superfluid/recursion_rust.tsv, row with first column(s) 12, column "G_pair"
+59 | part3_breaking_superfluid.tex | rectwelveHS | e4 | 9.437\times10^{-2} | 9.437133980000e-02 | reports/superfluid/recursion_rust.tsv, row with first column(s) 12, column "Delta_HS"
+60 | part3_breaking_superfluid.tex | rectwelveCJT | e4 | 9.437\times10^{-2} | 9.437134270000e-02 | reports/superfluid/recursion_rust.tsv, row with first column(s) 12, column "Delta_CJT"
+61 | part3_breaking_superfluid.tex | rectwelveKS | e4 | 9.437\times10^{-2} | 9.437133980000e-02 | reports/superfluid/recursion_rust.tsv, row with first column(s) 12, column "Delta_KS"
+62 | part4_dynamics_gravity.tex | cstwo | f4 | 0.1659 | 1.659368187800e-01 | reports/superfluid/results_rust.tsv, row "c_s^2 = n/(mu dn/dmu)"
+63 | part4_dynamics_gravity.tex | cs | f3 | 0.407 | 4.073534322700e-01 | reports/superfluid/results_rust.tsv, row "c_s"
+64 | part4_dynamics_gravity.tex | stiffT | e3 | 8.84\times10^{-3} | 8.836648654800e-03 | reports/superfluid/results_rust.tsv, row "phase stiffness in time (1/8) dn/dmu"
+65 | part4_dynamics_gravity.tex | stiffX | e3 | 1.47\times10^{-3} | 1.466325366500e-03 | reports/superfluid/results_rust.tsv, row "phase stiffness in space n/(8 mu)"
+66 | part4_dynamics_gravity.tex | sqrtA | f2 | 1.42 | 1.416304251994e+00 | reports/modes/results_rust.tsv, row "I. K11/K11(0) / sqrt(1 - x^2) at x = omega/(2 Delta_0) = 0.99"
+67 | part4_dynamics_gravity.tex | sqrtB | f2 | 1.49 | 1.494570526253e+00 | reports/modes/results_rust.tsv, row "I. K11/K11(0) / sqrt(1 - x^2) at x = omega/(2 Delta_0) = 0.999"
+68 | part4_dynamics_gravity.tex | sqrtC | f2 | 1.52 | 1.521807792941e+00 | reports/modes/results_rust.tsv, row "I. K11/K11(0) / sqrt(1 - x^2) at x = omega/(2 Delta_0) = 0.9999"
+69 | part4_dynamics_gravity.tex | thrA | f2 | 0.99 | 9.900000000000e-01 | not computed by a program: a parameter chosen by the project; typed into its programs (fraction of the pair-breaking threshold at which the kernel is evaluated)
+70 | part4_dynamics_gravity.tex | thrB | f3 | 0.999 | 9.990000000000e-01 | not computed by a program: a parameter chosen by the project; typed into its programs (the same)
+71 | part4_dynamics_gravity.tex | thrC | f4 | 0.9999 | 9.999000000000e-01 | not computed by a program: a parameter chosen by the project; typed into its programs (the same)
+72 | part4_dynamics_gravity.tex | mixing | f3 | 0.352 | 3.522102438706e-01 | reports/modes/results_rust.tsv, row "I. mixing with the phase channel at omega = 0: M(0)^2/(4 Delta_0^2 J(0)^2)"
+73 | part4_dynamics_gravity.tex | phasekin | f10 | 0.0088366490 | 8.836648950262e-03 | reports/modes/results_rust.tsv, row "I. kinetic coefficient of the phase from the kernels: Delta_0^2 J(0) + M(0)^2/(4 J(0))"
+74 | part4_dynamics_gravity.tex | stiffT | f10 | 0.0088366487 | 8.836648654800e-03 | reports/superfluid/results_rust.tsv, row "phase stiffness in time (1/8) dn/dmu"
+75 | part4_dynamics_gravity.tex | phasekinrel | e1 | 3\times10^{-8} | 3.343774257480e-08 | reports/modes/results_rust.tsv, row "III. check: kinetic coefficient of the phase from the kernels / ((1/8) dn_N/dmu_N) - 1"
+76 | part4_dynamics_gravity.tex | halfVpp | f6 | 0.026140 | 2.613986690403e-02 | reports/modes/results_rust.tsv, row "I. (1/2) V'' = Delta_0^2 Sum W/(2 E^3): curvature of the effective potential at the minimum"
+77 | part4_dynamics_gravity.tex | Zamp | f4 | 0.5017 | 5.016961431801e-01 | reports/modes/results_rust.tsv, row "I. Z_amp = Sum W xi^2/(4 E^5): coefficient of the kinetic term of the amplitude"
+78 | part4_dynamics_gravity.tex | Jzero | f5 | 0.73378 | 7.337753846421e-01 | reports/modes/results_rust.tsv, row "I. J(0) = Sum W/(8 E^3)"
+79 | part4_dynamics_gravity.tex | Xzero | +f6 | +0.082193 | 8.219288921617e-02 | reports/modes/results_rust.tsv, row "I. X(0) = Sum W xi/(4 E^3) (with its sign)"
+80 | part4_dynamics_gravity.tex | dgapdmuK | f8 | 0.59347304 | 5.934730355042e-01 | reports/modes/results_rust.tsv, row "I. dDelta_0/dmu_N from the kernels: X(0)/(2 Delta_0 J(0))"
+81 | part4_dynamics_gravity.tex | dgapdmuG | f8 | 0.59347302 | 5.934730238281e-01 | reports/modes/results_rust.tsv, row "III. check: dDelta_0/dmu_N from the gap equation at mu_N +- 0.0001"
+82 | part4_dynamics_gravity.tex | freqlocalgap | f2 | 3.42 | 3.420630640953e+00 | reports/modes/results_rust.tsv, row "I. the same in units of Delta_0 (weak-coupling value: sqrt(12) = 3.4641)"
+83 | part4_dynamics_gravity.tex | localoverexact | f2 | 1.71 | 1.710315320477e+00 | arithmetic: freqlocalgap/2   (the frequency of the local Lagrangian over the exact one, in units of the pair-breaking threshold)
+84 | part4_dynamics_gravity.tex | Gi | f1 | 11.8 | 1.180000000000e+01 | not computed by a program: a parameter chosen by the project; typed into its programs
+85 | part4_dynamics_gravity.tex | gapratio | p1 | 5.6 | 5.555908621808e-02 | arithmetic: gapGf/gapGi-1   (the size of the disturbance: the ratio of the two gaps minus one)
+86 | part4_dynamics_gravity.tex | quencherr | e1 | 2\times10^{-8} | 1.773454016048e-08 | reports/modes/results_rust.tsv, row "II. large system: largest extrapolation error estimate of |Delta(t)|"
+87 | part4_dynamics_gravity.tex | smallmax | e1 | 7\times10^{-11} | 6.825440213021e-11 | arithmetic: max(smallmaxPy, smallmaxWl)   (the largest relative difference of the three programs on the small system)
+88 | part4_dynamics_gravity.tex | gapinf | f6 | 0.093053 | 9.305278055038e-02 | reports/modes/results_rust.tsv, row "II. large system: late-time mean of |Delta|, Delta_inf (100 <= t <= 800)"
+89 | part4_dynamics_gravity.tex | gapinfrel | ap2 | 1.40 | -1.397203090816e-02 | reports/modes/results_rust.tsv, row "II. large system: Delta_inf / (gap of the final coupling) - 1"
+90 | part4_dynamics_gravity.tex | freqBrel | f5 | 1.00006 | 1.000060334639e+00 | reports/modes/results_rust.tsv, row "II. large system, 400 <= t <= 800: frequency / (2 Delta_inf)"
+91 | part4_dynamics_gravity.tex | decaypower | f4 | 0.4988 | 4.987562077779e-01 | reports/modes/results_rust.tsv, row "II. large system: power p of the decay, amplitude ~ t^(-p) (expected 0.5), 100 <= t <= 800"
+92 | part4_dynamics_gravity.tex | Gi | f1 | 11.8 | 1.180000000000e+01 | not computed by a program: a parameter chosen by the project; typed into its programs
+93 | part4_dynamics_gravity.tex | Gf | i0 | 12 | 1.200000000000e+01 | not computed by a program: a parameter chosen by the project; typed into its programs
+94 | part4_dynamics_gravity.tex | mel | f4 | 0.2659 | 2.658819084448e-01 | reports/modes/results_rust.tsv, row "III. electric mass of the boson B in the superfluid, m_el/g_N = sqrt(dn_N/dmu_N)"
+95 | part4_dynamics_gravity.tex | mmag | f4 | 0.1083 | 1.083079079840e-01 | reports/modes/results_rust.tsv, row "III. magnetic mass of the boson B in the superfluid, m_mag/g_N = sqrt(n_N/mu_N)"
+96 | part4_dynamics_gravity.tex | mD | f4 | 0.1130 | 1.130080621411e-01 | reports/modes/results_rust.tsv, row "III. screening mass of the zeugon in the unpaired gas, m_D/g_I = sqrt(dn/dmu)/2"
+97 | part4_dynamics_gravity.tex | GZmax | f2 | 9.79 | 9.787936824609e+00 | reports/modes/results_rust.tsv, row "III. largest G_zeugon for any g_I (limit of very strong coupling): 1/(2 dn/dmu)"
+98 | part4_dynamics_gravity.tex | DF | f6 | 0.012771 | 1.277082210888e-02 | reports/modes/results_rust.tsv, row "III. density of states per mode at the Fermi surface, N_F = k_F mu_N/(2 pi^2)"
+99 | part4_dynamics_gravity.tex | Cwc | f6 | 0.023480 | 2.347998983615e-02 | reports/modes/results_rust.tsv, row "III. constant C0 of the weak-coupling form 1/G = 2 N_F ln(1/Delta) + C0"
+100 | part4_dynamics_gravity.tex | wcthree | e1 | 9\times10^{-7} | 9.058761814007e-07 | reports/modes/results_rust.tsv, row "III. check, G = 3: weak-coupling form / full - 1"
+101 | part4_dynamics_gravity.tex | zghalfg | n0 | 0.5 | 5.000000000000e-01 | reports/modes/zeugon_rust.tsv, row with first column(s) 0.5, column "g_I"
+102 | part4_dynamics_gravity.tex | zghalfalpha | s3 | 0.00497 | 4.973590000000e-03 | reports/modes/zeugon_rust.tsv, row with first column(s) 0.5, column "alpha_Z = g_I^2/(16 pi)"
+103 | part4_dynamics_gravity.tex | zghalfmD | f4 | 0.0565 | 5.650403000000e-02 | reports/modes/zeugon_rust.tsv, row with first column(s) 0.5, column "m_D"
+104 | part4_dynamics_gravity.tex | zghalfG | f3 | 0.239 | 2.391444500000e-01 | reports/modes/zeugon_rust.tsv, row with first column(s) 0.5, column "G_zeugon"
+105 | part4_dynamics_gravity.tex | zghalfgap | e1 | 2\times10^{-71} | 1.987601000000e-71 | reports/modes/zeugon_rust.tsv, row with first column(s) 0.5, column "gap"
+106 | part4_dynamics_gravity.tex | zgoneg | n0 | 1 | 1.000000000000e+00 | reports/modes/zeugon_rust.tsv, row with first column(s) 1, column "g_I"
+107 | part4_dynamics_gravity.tex | zgonealpha | s3 | 0.0199 | 1.989437000000e-02 | reports/modes/zeugon_rust.tsv, row with first column(s) 1, column "alpha_Z = g_I^2/(16 pi)"
+108 | part4_dynamics_gravity.tex | zgonemD | f4 | 0.1130 | 1.130080600000e-01 | reports/modes/zeugon_rust.tsv, row with first column(s) 1, column "m_D"
+109 | part4_dynamics_gravity.tex | zgoneG | f3 | 0.714 | 7.135320000000e-01 | reports/modes/zeugon_rust.tsv, row with first column(s) 1, column "G_zeugon"
+110 | part4_dynamics_gravity.tex | zgonegap | e1 | 4\times10^{-24} | 3.709805000000e-24 | reports/modes/zeugon_rust.tsv, row with first column(s) 1, column "gap"
+111 | part4_dynamics_gravity.tex | zgonehalfg | n0 | 1.5 | 1.500000000000e+00 | reports/modes/zeugon_rust.tsv, row with first column(s) 1.5, column "g_I"
+112 | part4_dynamics_gravity.tex | zgonehalfalpha | s3 | 0.0448 | 4.476233000000e-02 | reports/modes/zeugon_rust.tsv, row with first column(s) 1.5, column "alpha_Z = g_I^2/(16 pi)"
+113 | part4_dynamics_gravity.tex | zgonehalfmD | f4 | 0.1695 | 1.695120900000e-01 | reports/modes/zeugon_rust.tsv, row with first column(s) 1.5, column "m_D"
+114 | part4_dynamics_gravity.tex | zgonehalfG | f3 | 1.291 | 1.291181820000e+00 | reports/modes/zeugon_rust.tsv, row with first column(s) 1.5, column "G_zeugon"
+115 | part4_dynamics_gravity.tex | zgonehalfgap | e1 | 2\times10^{-13} | 1.699742000000e-13 | reports/modes/zeugon_rust.tsv, row with first column(s) 1.5, column "gap"
+116 | part4_dynamics_gravity.tex | zgtwog | n0 | 2 | 2.000000000000e+00 | reports/modes/zeugon_rust.tsv, row with first column(s) 2, column "g_I"
+117 | part4_dynamics_gravity.tex | zgtwoalpha | s3 | 0.0796 | 7.957747000000e-02 | reports/modes/zeugon_rust.tsv, row with first column(s) 2, column "alpha_Z = g_I^2/(16 pi)"
+118 | part4_dynamics_gravity.tex | zgtwomD | f4 | 0.2260 | 2.260161200000e-01 | reports/modes/zeugon_rust.tsv, row with first column(s) 2, column "m_D"
+119 | part4_dynamics_gravity.tex | zgtwoG | f3 | 1.909 | 1.909215940000e+00 | reports/modes/zeugon_rust.tsv, row with first column(s) 2, column "G_zeugon"
+120 | part4_dynamics_gravity.tex | zgtwogap | e1 | 3\times10^{-9} | 3.113768000000e-09 | reports/modes/zeugon_rust.tsv, row with first column(s) 2, column "gap"
+121 | part4_dynamics_gravity.tex | zgthreeg | n0 | 3 | 3.000000000000e+00 | reports/modes/zeugon_rust.tsv, row with first column(s) 3, column "g_I"
+122 | part4_dynamics_gravity.tex | zgthreealpha | s3 | 0.179 | 1.790493100000e-01 | reports/modes/zeugon_rust.tsv, row with first column(s) 3, column "alpha_Z = g_I^2/(16 pi)"
+123 | part4_dynamics_gravity.tex | zgthreemD | f4 | 0.3390 | 3.390241900000e-01 | reports/modes/zeugon_rust.tsv, row with first column(s) 3, column "m_D"
+124 | part4_dynamics_gravity.tex | zgthreeG | f3 | 3.133 | 3.132681920000e+00 | reports/modes/zeugon_rust.tsv, row with first column(s) 3, column "G_zeugon"
+125 | part4_dynamics_gravity.tex | zgthreegap | e1 | 9\times10^{-6} | 9.364786000000e-06 | reports/modes/zeugon_rust.tsv, row with first column(s) 3, column "gap"
+126 | part4_dynamics_gravity.tex | zgfourg | n0 | 4 | 4.000000000000e+00 | reports/modes/zeugon_rust.tsv, row with first column(s) 4, column "g_I"
+127 | part4_dynamics_gravity.tex | zgfouralpha | s3 | 0.318 | 3.183098900000e-01 | reports/modes/zeugon_rust.tsv, row with first column(s) 4, column "alpha_Z = g_I^2/(16 pi)"
+128 | part4_dynamics_gravity.tex | zgfourmD | f4 | 0.4520 | 4.520322500000e-01 | reports/modes/zeugon_rust.tsv, row with first column(s) 4, column "m_D"
+129 | part4_dynamics_gravity.tex | zgfourG | f3 | 4.232 | 4.232227120000e+00 | reports/modes/zeugon_rust.tsv, row with first column(s) 4, column "G_zeugon"
+130 | part4_dynamics_gravity.tex | zgfourgap | e1 | 2\times10^{-4} | 2.407914000000e-04 | reports/modes/zeugon_rust.tsv, row with first column(s) 4, column "gap"
+131 | part4_dynamics_gravity.tex | zgsixg | n0 | 6 | 6.000000000000e+00 | reports/modes/zeugon_rust.tsv, row with first column(s) 6, column "g_I"
+132 | part4_dynamics_gravity.tex | zgsixalpha | s3 | 0.716 | 7.161972400000e-01 | reports/modes/zeugon_rust.tsv, row with first column(s) 6, column "alpha_Z = g_I^2/(16 pi)"
+133 | part4_dynamics_gravity.tex | zgsixmD | f4 | 0.6780 | 6.780483700000e-01 | reports/modes/zeugon_rust.tsv, row with first column(s) 6, column "m_D"
+134 | part4_dynamics_gravity.tex | zgsixG | f3 | 5.930 | 5.930313020000e+00 | reports/modes/zeugon_rust.tsv, row with first column(s) 6, column "G_zeugon"
+135 | part4_dynamics_gravity.tex | zgsixgap | e1 | 3\times10^{-3} | 3.404148000000e-03 | reports/modes/zeugon_rust.tsv, row with first column(s) 6, column "gap"
+136 | part4_dynamics_gravity.tex | zgeightg | n0 | 8 | 8.000000000000e+00 | reports/modes/zeugon_rust.tsv, row with first column(s) 8, column "g_I"
+137 | part4_dynamics_gravity.tex | zgeightalpha | s3 | 1.27 | 1.273239540000e+00 | reports/modes/zeugon_rust.tsv, row with first column(s) 8, column "alpha_Z = g_I^2/(16 pi)"
+138 | part4_dynamics_gravity.tex | zgeightmD | f4 | 0.9041 | 9.040645000000e-01 | reports/modes/zeugon_rust.tsv, row with first column(s) 8, column "m_D"
+139 | part4_dynamics_gravity.tex | zgeightG | f3 | 7.055 | 7.054858660000e+00 | reports/modes/zeugon_rust.tsv, row with first column(s) 8, column "G_zeugon"
+140 | part4_dynamics_gravity.tex | zgeightgap | e1 | 1\times10^{-2} | 9.746973000000e-03 | reports/modes/zeugon_rust.tsv, row with first column(s) 8, column "gap"
+141 | part4_dynamics_gravity.tex | Gpair | i0 | 12 | 1.200000000000e+01 | reports/superfluid/results_rust.tsv, row "G_pair"
+142 | part4_dynamics_gravity.tex | gapHS | f4 | 0.0944 | 9.437133982700e-02 | reports/superfluid/results_rust.tsv, row "Delta_0 (HS, gap equation)"
+143 | part4_dynamics_gravity.tex | zgonegap | e1 | 4\times10^{-24} | 3.709805000000e-24 | reports/modes/zeugon_rust.tsv, row with first column(s) 1, column "gap"
+144 | part4_dynamics_gravity.tex | Gpair | i0 | 12 | 1.200000000000e+01 | reports/superfluid/results_rust.tsv, row "G_pair"
+145 | part4_dynamics_gravity.tex | GZmax | f2 | 9.79 | 9.787936824609e+00 | reports/modes/results_rust.tsv, row "III. largest G_zeugon for any g_I (limit of very strong coupling): 1/(2 dn/dmu)"
+146 | part4_dynamics_gravity.tex | GZratio | i0 | 17 | 1.681774608567e+01 | arithmetic: Gpair/zgoneG   (how many times the benchmark pairing coupling exceeds the coupling from zeugon exchange at g_I = 1)
+147 | part4_dynamics_gravity.tex | vFermi | f2 | 0.70 | 7.002386782833e-01 | arithmetic: kF/muN   (the Fermi velocity at the benchmark density, k_F/mu_N)
+148 | part4_dynamics_gravity.tex | twokF | f3 | 0.840 | 8.402864139419e-01 | reports/pair/forces_rust.tsv, row "largest momentum transferred at the Fermi surface, 2 k_F"
+149 | part4_dynamics_gravity.tex | mY | f4 | 0.0684 | 6.835226418707e-02 | reports/dark/first_breaking_rust.tsv, row "m_Y / g_I = (upsilon_star/m_star) f"
+150 | part4_dynamics_gravity.tex | pairdev | e1 | 1\times10^{-14} | 1.060000000000e-14 | arithmetic: max(pairdevrust,pairdevpy)   (the largest deviation of the two numerical programs from the closed forms of the pair forces)
+151 | part4_dynamics_gravity.tex | Gpair | i0 | 12 | 1.200000000000e+01 | reports/superfluid/results_rust.tsv, row "G_pair"
+152 | part4_dynamics_gravity.tex | GdsSlow | f4 | 14.7956 | 1.479561770084e+01 | reports/pair/forces_rust.tsv, row "V_ds, pair of the project, coupling for slow particles: G_P s^2/2"
+153 | part4_dynamics_gravity.tex | GdsFS | f4 | 3.8633 | 3.863313685593e+00 | reports/pair/forces_rust.tsv, row "V_ds, pair of the project, coupling at the Fermi surface (k = q = k_F)"
+154 | part4_dynamics_gravity.tex | GdsCut | f4 | -4.0434 | -4.043419395818e+00 | reports/pair/forces_rust.tsv, row "V_ds, pair of the project, coupling at the cutoff (k = q = 1)"
+155 | part4_dynamics_gravity.tex | GdsLikeSlow | f4 | 14.7956 | 1.479561770084e+01 | reports/pair/forces_rust.tsv, row "V_ds, pair of like members, coupling for slow particles"
+156 | part4_dynamics_gravity.tex | GdsLikeFS | f4 | 11.1181 | 1.111811115159e+01 | reports/pair/forces_rust.tsv, row "V_ds, pair of like members, coupling at the Fermi surface"
+157 | part4_dynamics_gravity.tex | GdsLikeCut | f4 | 8.4584 | 8.458373309550e+00 | reports/pair/forces_rust.tsv, row "V_ds, pair of like members, coupling at the cutoff"
+158 | part4_dynamics_gravity.tex | GdsDiff | f4 | 7.2548 | 7.254797465998e+00 | reports/pair/forces_rust.tsv, row "V_ds at the Fermi surface: like members minus pair of the project"
+159 | part4_dynamics_gravity.tex | GdsHalf | f2 | 3.63 | 3.627398732999e+00 | reports/pair/forces_rust.tsv, row "half of the difference of the two couplings of V_ds at the Fermi surface"
+160 | part4_dynamics_gravity.tex | torsionpair | f1 | 14.1 | 1.413716694115e+01 | arithmetic: 4.5*math.pi   (the torsion pairing coupling in units of (k_max/M_Pl)^2/k_max^2: 9 pi/2)
+161 | part4_dynamics_gravity.tex | Gpair | i0 | 12 | 1.200000000000e+01 | reports/superfluid/results_rust.tsv, row "G_pair"
+162 | part4_dynamics_gravity.tex | torsioncut | f2 | 0.92 | 9.213177319236e-01 | arithmetic: math.sqrt(Gpair/(4.5*math.pi))   (the cutoff, in Planck masses, at which the torsion pairing coupling equals the benchmark pairing coupling)
+163 | part4_dynamics_gravity.tex | muN | f1 | 0.6 | 6.000000000000e-01 | reports/superfluid/results_rust.tsv, row "mu_N"
+164 | part4_dynamics_gravity.tex | flAw | f2 | 0.26 | 2.575524008506e-01 | reports/gravity/results_rust.tsv, row "FLRW: w_E at mu_N = 0.9"
+165 | part4_dynamics_gravity.tex | flGw | f3 | 0.006 | 6.132350108406e-03 | reports/gravity/results_rust.tsv, row "FLRW: w_E at mu_N = 0.435"
+166 | part4_dynamics_gravity.tex | fllate | f4 | 0.9987 | 9.987177134720e-01 | reports/gravity/results_rust.tsv, row "FLRW: late times, (t2 - t1) / [(2/3)(1/H2 - 1/H1)] (1 for cold matter)"
+167 | part4_dynamics_gravity.tex | unittime | e3 | 1.60\times10^{-6} | 1.602958851523e-06 | reports/gravity/results_python.tsv, row "units for k_max = 1 GeV: unit of time 1/(sqrt(kappa_E) k_max^2) in seconds"
+168 | part4_dynamics_gravity.tex | flAmu | n0 | 0.9 | 9.000000000000e-01 | not computed by a program: a parameter chosen by the project; typed into its programs (the chemical potential of an epoch of the table of the expanding universe; typed into the program gravity)
+169 | part4_dynamics_gravity.tex | flAa | f4 | 0.5845 | 5.845336399591e-01 | reports/gravity/results_rust.tsv, row "FLRW: scale factor a at mu_N = 0.9"
+170 | part4_dynamics_gravity.tex | flAt | s4 | -9.854 | -9.854141966663e+00 | reports/gravity/results_rust.tsv, row "FLRW: time t at mu_N = 0.9 (unit 1/(sqrt(kappa) k_max^2), t = 0 at a = 1)"
+171 | part4_dynamics_gravity.tex | flAH | s4 | 0.09169 | 9.168939554340e-02 | reports/gravity/results_rust.tsv, row "FLRW: Hubble rate H at mu_N = 0.9 (unit sqrt(kappa) k_max^2)"
+172 | part4_dynamics_gravity.tex | flAgap | s3 | 0.188 | 1.878047584810e-01 | reports/gravity/results_rust.tsv, row "FLRW: gap Delta_0 at mu_N = 0.9"
+173 | part4_dynamics_gravity.tex | flAw | s3 | 0.258 | 2.575524008506e-01 | reports/gravity/results_rust.tsv, row "FLRW: w_E at mu_N = 0.9"
+174 | part4_dynamics_gravity.tex | flAcs | s3 | 0.357 | 3.569305141532e-01 | reports/gravity/results_rust.tsv, row "FLRW: c_s^2 at mu_N = 0.9"
+175 | part4_dynamics_gravity.tex | flBmu | n0 | 0.8 | 8.000000000000e-01 | not computed by a program: a parameter chosen by the project; typed into its programs (the chemical potential of an epoch of the table of the expanding universe; typed into the program gravity)
+176 | part4_dynamics_gravity.tex | flBa | f4 | 0.6583 | 6.582755038333e-01 | reports/gravity/results_rust.tsv, row "FLRW: scale factor a at mu_N = 0.8"
+177 | part4_dynamics_gravity.tex | flBt | s4 | -8.404 | -8.403636880666e+00 | reports/gravity/results_rust.tsv, row "FLRW: time t at mu_N = 0.8 (unit 1/(sqrt(kappa) k_max^2), t = 0 at a = 1)"
+178 | part4_dynamics_gravity.tex | flBH | s4 | 0.07356 | 7.355859419306e-02 | reports/gravity/results_rust.tsv, row "FLRW: Hubble rate H at mu_N = 0.8 (unit sqrt(kappa) k_max^2)"
+179 | part4_dynamics_gravity.tex | flBgap | s3 | 0.176 | 1.759710121796e-01 | reports/gravity/results_rust.tsv, row "FLRW: gap Delta_0 at mu_N = 0.8"
+180 | part4_dynamics_gravity.tex | flBw | s3 | 0.216 | 2.160470919397e-01 | reports/gravity/results_rust.tsv, row "FLRW: w_E at mu_N = 0.8"
+181 | part4_dynamics_gravity.tex | flBcs | s3 | 0.305 | 3.047953722739e-01 | reports/gravity/results_rust.tsv, row "FLRW: c_s^2 at mu_N = 0.8"
+182 | part4_dynamics_gravity.tex | flCmu | n0 | 0.7 | 7.000000000000e-01 | not computed by a program: a parameter chosen by the project; typed into its programs (the chemical potential of an epoch of the table of the expanding universe; typed into the program gravity)
+183 | part4_dynamics_gravity.tex | flCa | f4 | 0.7751 | 7.751049398650e-01 | reports/gravity/results_rust.tsv, row "FLRW: scale factor a at mu_N = 0.7"
+184 | part4_dynamics_gravity.tex | flCt | s4 | -5.822 | -5.821877561885e+00 | reports/gravity/results_rust.tsv, row "FLRW: time t at mu_N = 0.7 (unit 1/(sqrt(kappa) k_max^2), t = 0 at a = 1)"
+185 | part4_dynamics_gravity.tex | flCH | s4 | 0.05493 | 5.493205701343e-02 | reports/gravity/results_rust.tsv, row "FLRW: Hubble rate H at mu_N = 0.7 (unit sqrt(kappa) k_max^2)"
+186 | part4_dynamics_gravity.tex | flCgap | s3 | 0.145 | 1.446102349533e-01 | reports/gravity/results_rust.tsv, row "FLRW: gap Delta_0 at mu_N = 0.7"
+187 | part4_dynamics_gravity.tex | flCw | s3 | 0.169 | 1.687325292029e-01 | reports/gravity/results_rust.tsv, row "FLRW: w_E at mu_N = 0.7"
+188 | part4_dynamics_gravity.tex | flCcs | s3 | 0.242 | 2.419012216144e-01 | reports/gravity/results_rust.tsv, row "FLRW: c_s^2 at mu_N = 0.7"
+189 | part4_dynamics_gravity.tex | flDmu | n0 | 0.6 | 6.000000000000e-01 | not computed by a program: a parameter chosen by the project; typed into its programs (the chemical potential of an epoch of the table of the expanding universe; typed into the program gravity)
+190 | part4_dynamics_gravity.tex | flDa | f4 | 1.0000 | 1.000000000000e+00 | reports/gravity/results_rust.tsv, row "FLRW: scale factor a at mu_N = 0.6"
+191 | part4_dynamics_gravity.tex | flDH | s4 | 0.03553 | 3.553318993337e-02 | reports/gravity/results_rust.tsv, row "FLRW: Hubble rate H at mu_N = 0.6 (unit sqrt(kappa) k_max^2)"
+192 | part4_dynamics_gravity.tex | flDgap | s3 | 0.0944 | 9.437133982719e-02 | reports/gravity/results_rust.tsv, row "FLRW: gap Delta_0 at mu_N = 0.6"
+193 | part4_dynamics_gravity.tex | flDw | s3 | 0.115 | 1.148929932761e-01 | reports/gravity/results_rust.tsv, row "FLRW: w_E at mu_N = 0.6"
+194 | part4_dynamics_gravity.tex | flDcs | s3 | 0.166 | 1.659368132405e-01 | reports/gravity/results_rust.tsv, row "FLRW: c_s^2 at mu_N = 0.6"
+195 | part4_dynamics_gravity.tex | flEmu | n0 | 0.5 | 5.000000000000e-01 | not computed by a program: a parameter chosen by the project; typed into its programs (the chemical potential of an epoch of the table of the expanding universe; typed into the program gravity)
+196 | part4_dynamics_gravity.tex | flEa | f4 | 1.6881 | 1.688059799516e+00 | reports/gravity/results_rust.tsv, row "FLRW: scale factor a at mu_N = 0.5"
+197 | part4_dynamics_gravity.tex | flEt | s4 | 23.29 | 2.329397213998e+01 | reports/gravity/results_rust.tsv, row "FLRW: time t at mu_N = 0.5 (unit 1/(sqrt(kappa) k_max^2), t = 0 at a = 1)"
+198 | part4_dynamics_gravity.tex | flEH | s4 | 0.01521 | 1.520786194815e-02 | reports/gravity/results_rust.tsv, row "FLRW: Hubble rate H at mu_N = 0.5 (unit sqrt(kappa) k_max^2)"
+199 | part4_dynamics_gravity.tex | flEgap | s3 | 0.0294 | 2.936660969517e-02 | reports/gravity/results_rust.tsv, row "FLRW: gap Delta_0 at mu_N = 0.5"
+200 | part4_dynamics_gravity.tex | flEw | s3 | 0.0544 | 5.443673897427e-02 | reports/gravity/results_rust.tsv, row "FLRW: w_E at mu_N = 0.5"
+201 | part4_dynamics_gravity.tex | flEcs | s3 | 0.0784 | 7.843771519584e-02 | reports/gravity/results_rust.tsv, row "FLRW: c_s^2 at mu_N = 0.5"
+202 | part4_dynamics_gravity.tex | flFmu | n0 | 0.45 | 4.500000000000e-01 | not computed by a program: a parameter chosen by the project; typed into its programs (the chemical potential of an epoch of the table of the expanding universe; typed into the program gravity)
+203 | part4_dynamics_gravity.tex | flFa | f4 | 3.3703 | 3.370346805678e+00 | reports/gravity/results_rust.tsv, row "FLRW: scale factor a at mu_N = 0.45"
+204 | part4_dynamics_gravity.tex | flFt | s4 | 105.1 | 1.050522589059e+02 | reports/gravity/results_rust.tsv, row "FLRW: time t at mu_N = 0.45 (unit 1/(sqrt(kappa) k_max^2), t = 0 at a = 1)"
+205 | part4_dynamics_gravity.tex | flFH | s4 | 0.005202 | 5.201987748257e-03 | reports/gravity/results_rust.tsv, row "FLRW: Hubble rate H at mu_N = 0.45 (unit sqrt(kappa) k_max^2)"
+206 | part4_dynamics_gravity.tex | flFgap | s3 | 0.00303 | 3.032135315061e-03 | reports/gravity/results_rust.tsv, row "FLRW: gap Delta_0 at mu_N = 0.45"
+207 | part4_dynamics_gravity.tex | flFw | s3 | 0.0191 | 1.906155794554e-02 | reports/gravity/results_rust.tsv, row "FLRW: w_E at mu_N = 0.45"
+208 | part4_dynamics_gravity.tex | flFcs | s3 | 0.0297 | 2.974202091583e-02 | reports/gravity/results_rust.tsv, row "FLRW: c_s^2 at mu_N = 0.45"
+209 | part4_dynamics_gravity.tex | flGmu | n0 | 0.435 | 4.350000000000e-01 | not computed by a program: a parameter chosen by the project; typed into its programs (the chemical potential of an epoch of the table of the expanding universe; typed into the program gravity)
+210 | part4_dynamics_gravity.tex | flGa | f4 | 6.2060 | 6.205961832914e+00 | reports/gravity/results_rust.tsv, row "FLRW: scale factor a at mu_N = 0.435"
+211 | part4_dynamics_gravity.tex | flGt | s4 | 298.5 | 2.984658477255e+02 | reports/gravity/results_rust.tsv, row "FLRW: time t at mu_N = 0.435 (unit 1/(sqrt(kappa) k_max^2), t = 0 at a = 1)"
+212 | part4_dynamics_gravity.tex | flGH | s4 | 0.002060 | 2.060053914551e-03 | reports/gravity/results_rust.tsv, row "FLRW: Hubble rate H at mu_N = 0.435 (unit sqrt(kappa) k_max^2)"
+213 | part4_dynamics_gravity.tex | flGgap | s3 | 0.000136 | 1.361548599060e-04 | reports/gravity/results_rust.tsv, row "FLRW: gap Delta_0 at mu_N = 0.435"
+214 | part4_dynamics_gravity.tex | flGw | s3 | 0.00613 | 6.132350108406e-03 | reports/gravity/results_rust.tsv, row "FLRW: w_E at mu_N = 0.435"
+215 | part4_dynamics_gravity.tex | flGcs | s3 | 0.0101 | 1.009251186495e-02 | reports/gravity/results_rust.tsv, row "FLRW: c_s^2 at mu_N = 0.435"
+216 | part4_dynamics_gravity.tex | tovAmu | f2 | 0.44 | 4.400000000000e-01 | reports/gravity/tov_sequence_rust.tsv, row with first column(s) 0.4400, column "mu_c"
+217 | part4_dynamics_gravity.tex | tovArho | e3 | 3.02\times10^{-5} | 3.016484830000e-05 | reports/gravity/tov_sequence_rust.tsv, row with first column(s) 0.4400, column "rho_c"
+218 | part4_dynamics_gravity.tex | tovAR | s5 | 30.510 | 3.051001936000e+01 | reports/gravity/tov_sequence_rust.tsv, row with first column(s) 0.4400, column "R"
+219 | part4_dynamics_gravity.tex | tovAM | f4 | 0.5706 | 5.705534900000e-01 | reports/gravity/tov_sequence_rust.tsv, row with first column(s) 0.4400, column "M"
+220 | part4_dynamics_gravity.tex | tovAc | f4 | 0.0374 | 3.740106000000e-02 | reports/gravity/tov_sequence_rust.tsv, row with first column(s) 0.4400, column "2M/R"
+221 | part4_dynamics_gravity.tex | tovAz | f4 | 0.9551 | 9.551333500000e-01 | reports/gravity/tov_sequence_rust.tsv, row with first column(s) 0.4400, column "exp(Phi_c)"
+222 | part4_dynamics_gravity.tex | tovAMu | f4 | 0.5725 | 5.724622000000e-01 | reports/gravity/tov_sequence_rust.tsv, row with first column(s) 0.4400, column "M_unpaired"
+223 | part4_dynamics_gravity.tex | tovBmu | f2 | 0.48 | 4.800000000000e-01 | reports/gravity/tov_sequence_rust.tsv, row with first column(s) 0.4800, column "mu_c"
+224 | part4_dynamics_gravity.tex | tovBrho | e3 | 3.73\times10^{-4} | 3.728285980000e-04 | reports/gravity/tov_sequence_rust.tsv, row with first column(s) 0.4800, column "rho_c"
+225 | part4_dynamics_gravity.tex | tovBR | s5 | 18.423 | 1.842291961000e+01 | reports/gravity/tov_sequence_rust.tsv, row with first column(s) 0.4800, column "R"
+226 | part4_dynamics_gravity.tex | tovBM | f4 | 1.1462 | 1.146241210000e+00 | reports/gravity/tov_sequence_rust.tsv, row with first column(s) 0.4800, column "M"
+227 | part4_dynamics_gravity.tex | tovBc | f4 | 0.1244 | 1.244364300000e-01 | reports/gravity/tov_sequence_rust.tsv, row with first column(s) 0.4800, column "2M/R"
+228 | part4_dynamics_gravity.tex | tovBz | f4 | 0.8350 | 8.350194600000e-01 | reports/gravity/tov_sequence_rust.tsv, row with first column(s) 0.4800, column "exp(Phi_c)"
+229 | part4_dynamics_gravity.tex | tovBMu | f4 | 1.2485 | 1.248490070000e+00 | reports/gravity/tov_sequence_rust.tsv, row with first column(s) 0.4800, column "M_unpaired"
+230 | part4_dynamics_gravity.tex | tovCmu | f2 | 0.52 | 5.200000000000e-01 | reports/gravity/tov_sequence_rust.tsv, row with first column(s) 0.5200, column "mu_c"
+231 | part4_dynamics_gravity.tex | tovCrho | e3 | 1.12\times10^{-3} | 1.118559810000e-03 | reports/gravity/tov_sequence_rust.tsv, row with first column(s) 0.5200, column "rho_c"
+232 | part4_dynamics_gravity.tex | tovCR | s5 | 14.202 | 1.420249659000e+01 | reports/gravity/tov_sequence_rust.tsv, row with first column(s) 0.5200, column "R"
+233 | part4_dynamics_gravity.tex | tovCM | f4 | 1.2385 | 1.238517200000e+00 | reports/gravity/tov_sequence_rust.tsv, row with first column(s) 0.5200, column "M"
+234 | part4_dynamics_gravity.tex | tovCc | f4 | 0.1744 | 1.744083800000e-01 | reports/gravity/tov_sequence_rust.tsv, row with first column(s) 0.5200, column "2M/R"
+235 | part4_dynamics_gravity.tex | tovCz | f4 | 0.7485 | 7.484680900000e-01 | reports/gravity/tov_sequence_rust.tsv, row with first column(s) 0.5200, column "exp(Phi_c)"
+236 | part4_dynamics_gravity.tex | tovCMu | f4 | 1.4437 | 1.443710900000e+00 | reports/gravity/tov_sequence_rust.tsv, row with first column(s) 0.5200, column "M_unpaired"
+237 | part4_dynamics_gravity.tex | tovDmu | f2 | 0.53 | 5.300000000000e-01 | reports/gravity/tov_sequence_rust.tsv, row with first column(s) 0.5300, column "mu_c"
+238 | part4_dynamics_gravity.tex | tovDrho | e3 | 1.37\times10^{-3} | 1.369062290000e-03 | reports/gravity/tov_sequence_rust.tsv, row with first column(s) 0.5300, column "rho_c"
+239 | part4_dynamics_gravity.tex | tovDR | s5 | 13.490 | 1.348982542000e+01 | reports/gravity/tov_sequence_rust.tsv, row with first column(s) 0.5300, column "R"
+240 | part4_dynamics_gravity.tex | tovDM | f4 | 1.2407 | 1.240691050000e+00 | reports/gravity/tov_sequence_rust.tsv, row with first column(s) 0.5300, column "M"
+241 | part4_dynamics_gravity.tex | tovDc | f4 | 0.1839 | 1.839447200000e-01 | reports/gravity/tov_sequence_rust.tsv, row with first column(s) 0.5300, column "2M/R"
+242 | part4_dynamics_gravity.tex | tovDz | f4 | 0.7301 | 7.300925500000e-01 | reports/gravity/tov_sequence_rust.tsv, row with first column(s) 0.5300, column "exp(Phi_c)"
+243 | part4_dynamics_gravity.tex | tovDMu | f4 | 1.4624 | 1.462448000000e+00 | reports/gravity/tov_sequence_rust.tsv, row with first column(s) 0.5300, column "M_unpaired"
+244 | part4_dynamics_gravity.tex | tovEmu | f2 | 0.56 | 5.600000000000e-01 | reports/gravity/tov_sequence_rust.tsv, row with first column(s) 0.5600, column "mu_c"
+245 | part4_dynamics_gravity.tex | tovErho | e3 | 2.27\times10^{-3} | 2.267200300000e-03 | reports/gravity/tov_sequence_rust.tsv, row with first column(s) 0.5600, column "rho_c"
+246 | part4_dynamics_gravity.tex | tovER | s5 | 11.803 | 1.180281639000e+01 | reports/gravity/tov_sequence_rust.tsv, row with first column(s) 0.5600, column "R"
+247 | part4_dynamics_gravity.tex | tovEM | f4 | 1.2280 | 1.228039290000e+00 | reports/gravity/tov_sequence_rust.tsv, row with first column(s) 0.5600, column "M"
+248 | part4_dynamics_gravity.tex | tovEc | f4 | 0.2081 | 2.080925900000e-01 | reports/gravity/tov_sequence_rust.tsv, row with first column(s) 0.5600, column "2M/R"
+249 | part4_dynamics_gravity.tex | tovEz | f4 | 0.6807 | 6.806802800000e-01 | reports/gravity/tov_sequence_rust.tsv, row with first column(s) 0.5600, column "exp(Phi_c)"
+250 | part4_dynamics_gravity.tex | tovEMu | f4 | 1.4808 | 1.480805260000e+00 | reports/gravity/tov_sequence_rust.tsv, row with first column(s) 0.5600, column "M_unpaired"
+251 | part4_dynamics_gravity.tex | tovFmu | f2 | 0.60 | 6.000000000000e-01 | reports/gravity/tov_sequence_rust.tsv, row with first column(s) 0.6000, column "mu_c"
+252 | part4_dynamics_gravity.tex | tovFrho | e3 | 3.79\times10^{-3} | 3.787822760000e-03 | reports/gravity/tov_sequence_rust.tsv, row with first column(s) 0.6000, column "rho_c"
+253 | part4_dynamics_gravity.tex | tovFR | s5 | 10.234 | 1.023415517000e+01 | reports/gravity/tov_sequence_rust.tsv, row with first column(s) 0.6000, column "R"
+254 | part4_dynamics_gravity.tex | tovFM | f4 | 1.1913 | 1.191330660000e+00 | reports/gravity/tov_sequence_rust.tsv, row with first column(s) 0.6000, column "M"
+255 | part4_dynamics_gravity.tex | tovFc | f4 | 0.2328 | 2.328146600000e-01 | reports/gravity/tov_sequence_rust.tsv, row with first column(s) 0.6000, column "2M/R"
+256 | part4_dynamics_gravity.tex | tovFz | f4 | 0.6253 | 6.253064300000e-01 | reports/gravity/tov_sequence_rust.tsv, row with first column(s) 0.6000, column "exp(Phi_c)"
+257 | part4_dynamics_gravity.tex | tovFMu | f4 | 1.4551 | 1.455054580000e+00 | reports/gravity/tov_sequence_rust.tsv, row with first column(s) 0.6000, column "M_unpaired"
+258 | part4_dynamics_gravity.tex | tovGmu | f2 | 0.70 | 7.000000000000e-01 | reports/gravity/tov_sequence_rust.tsv, row with first column(s) 0.7000, column "mu_c"
+259 | part4_dynamics_gravity.tex | tovGrho | e3 | 9.05\times10^{-3} | 9.052592660000e-03 | reports/gravity/tov_sequence_rust.tsv, row with first column(s) 0.7000, column "rho_c"
+260 | part4_dynamics_gravity.tex | tovGR | s5 | 7.9737 | 7.973717310000e+00 | reports/gravity/tov_sequence_rust.tsv, row with first column(s) 0.7000, column "R"
+261 | part4_dynamics_gravity.tex | tovGM | f4 | 1.0844 | 1.084428790000e+00 | reports/gravity/tov_sequence_rust.tsv, row with first column(s) 0.7000, column "M"
+262 | part4_dynamics_gravity.tex | tovGc | f4 | 0.2720 | 2.720008100000e-01 | reports/gravity/tov_sequence_rust.tsv, row with first column(s) 0.7000, column "2M/R"
+263 | part4_dynamics_gravity.tex | tovGz | f4 | 0.5221 | 5.221092700000e-01 | reports/gravity/tov_sequence_rust.tsv, row with first column(s) 0.7000, column "exp(Phi_c)"
+264 | part4_dynamics_gravity.tex | tovGMu | f4 | 1.3132 | 1.313212710000e+00 | reports/gravity/tov_sequence_rust.tsv, row with first column(s) 0.7000, column "M_unpaired"
+265 | part4_dynamics_gravity.tex | tovHmu | f2 | 0.80 | 8.000000000000e-01 | reports/gravity/tov_sequence_rust.tsv, row with first column(s) 0.8000, column "mu_c"
+266 | part4_dynamics_gravity.tex | tovHrho | e3 | 1.62\times10^{-2} | 1.623260030000e-02 | reports/gravity/tov_sequence_rust.tsv, row with first column(s) 0.8000, column "rho_c"
+267 | part4_dynamics_gravity.tex | tovHR | s5 | 6.7818 | 6.781820300000e+00 | reports/gravity/tov_sequence_rust.tsv, row with first column(s) 0.8000, column "R"
+268 | part4_dynamics_gravity.tex | tovHM | f4 | 0.9908 | 9.907613300000e-01 | reports/gravity/tov_sequence_rust.tsv, row with first column(s) 0.8000, column "M"
+269 | part4_dynamics_gravity.tex | tovHc | f4 | 0.2922 | 2.921815300000e-01 | reports/gravity/tov_sequence_rust.tsv, row with first column(s) 0.8000, column "2M/R"
+270 | part4_dynamics_gravity.tex | tovHz | f4 | 0.4505 | 4.504690400000e-01 | reports/gravity/tov_sequence_rust.tsv, row with first column(s) 0.8000, column "exp(Phi_c)"
+271 | part4_dynamics_gravity.tex | tovHMu | f4 | 1.1683 | 1.168295610000e+00 | reports/gravity/tov_sequence_rust.tsv, row with first column(s) 0.8000, column "M_unpaired"
+272 | part4_dynamics_gravity.tex | muN | f1 | 0.6 | 6.000000000000e-01 | reports/superfluid/results_rust.tsv, row "mu_N"
+273 | part4_dynamics_gravity.tex | Mmax | f4 | 1.2407 | 1.240691109804e+00 | reports/gravity/results_rust.tsv, row "maximum mass, paired: M_max"
+274 | part4_dynamics_gravity.tex | MmaxR | f3 | 13.486 | 1.348639797631e+01 | reports/gravity/results_rust.tsv, row "maximum mass, paired: radius"
+275 | part4_dynamics_gravity.tex | Mmaxmu | f4 | 0.5301 | 5.300513468027e-01 | reports/gravity/results_rust.tsv, row "maximum mass, paired: central mu_c"
+276 | part4_dynamics_gravity.tex | Mmaxcompact | f3 | 0.184 | 1.839914722943e-01 | reports/gravity/results_rust.tsv, row "maximum mass, paired: 2 M/R"
+277 | part4_dynamics_gravity.tex | MmaxGeVsolar | f2 | 2.02 | 2.024213556878e+00 | reports/gravity/results_python.tsv, row "for k_max = 1 GeV: maximum mass of the superfluid ball in solar masses"
+278 | part4_dynamics_gravity.tex | MmaxGeVkm | f1 | 32.5 | 3.249069181035e+01 | reports/gravity/results_python.tsv, row "for k_max = 1 GeV: its radius in km"
+279 | part4_dynamics_gravity.tex | Mmaxunp | f4 | 1.4809 | 1.480903828025e+00 | reports/gravity/results_rust.tsv, row "maximum mass, unpaired: M_max"
+280 | part4_dynamics_gravity.tex | pairingeffect | ap1 | 16.2 | -1.622068318520e-01 | reports/gravity/results_rust.tsv, row "effect of the pairing on the maximum mass: M_max(paired)/M_max(unpaired) - 1"
+281 | part4_dynamics_gravity.tex | halfgapr | f3 | 0.381 | 3.811442932943e-01 | reports/gravity/results_rust.tsv, row "ball, paired, mu_c = 0.6: r/R at which the gap is half its central value"
+282 | part4_dynamics_gravity.tex | ballredshift | f3 | 0.625 | 6.253065710248e-01 | reports/gravity/results_rust.tsv, row "ball, paired, mu_c = 0.6: exp(Phi_c) = m_star sqrt(1 - 2M/R)/mu_c"
+283 | part4_dynamics_gravity.tex | ballagree | e1 | 2\times10^{-8} | 2.007892163647e-08 | arithmetic: max(ballPy, ballWl, abs(MmaxPy), abs(MmaxWl))   (the largest relative difference among the three programs in the radius and the mass of three balls and in the largest mass)
+284 | part4_dynamics_gravity.tex | LEdiffA | p2 | 0.41 | 4.133064693755e-03 | reports/gravity/results_rust.tsv, row "check 1: relative difference at mu_c = 1.0005 m_star"
+285 | part4_dynamics_gravity.tex | LEratio | f3 | 1.998 | 1.997590418457e+00 | reports/gravity/results_rust.tsv, row "check 1: ratio of the two differences (expected 2)"
+286 | part4_dynamics_gravity.tex | Mmaxgrav | f4 | 0.2717 | 2.717157688234e-01 | arithmetic: Mmaxunp*mstar**2   (the largest mass of the unpaired gas in units of M_Pl^3/m_star^2)
+287 | part4_dynamics_gravity.tex | OVcheck | e1 | 7\times10^{-4} | 6.878265124735e-04 | reports/gravity/results_rust.tsv, row "check 2: relative difference of the unpaired M_max from it"
+288 | part5_darksector_conclusions.tex | Hzerokm | f1 | 67.4 | 6.740000000000e+01 | not computed by a program: Planck Collaboration, Astron. Astrophys. 641, A6 (2020); the value was read in the abstract on 5 December 2026 and is typed into the program darkenergy.py
+289 | part5_darksector_conclusions.tex | HzeroeV | e4 | 1.438\times10^{-33} | 1.437722662963e-33 | reports/darkenergy/results_python.tsv, row "III. Hubble rate H_0 in eV"
+290 | part5_darksector_conclusions.tex | Omegamat | f3 | 0.315 | 3.150000000000e-01 | not computed by a program: Planck Collaboration, Astron. Astrophys. 641, A6 (2020); the value was read in the abstract on 5 December 2026 and is typed into the program darkenergy.py
+291 | part5_darksector_conclusions.tex | Omegacdm | f3 | 0.264 | 2.641565920278e-01 | reports/darkenergy/results_python.tsv, row "III. cold dark matter today: Omega_cdm"
+292 | part5_darksector_conclusions.tex | rhocrit | e3 | 3.68\times10^{-11} | 3.677771181259e-11 | reports/darkenergy/results_python.tsv, row "III. critical density 3 H_0^2 Mbar^2 in eV^4"
+293 | part5_darksector_conclusions.tex | rhoDEmeV | f2 | 2.24 | 2.240365205900e+00 | reports/darkenergy/results_python.tsv, row "III. dark energy density (1 - Omega_mat) rho_crit: fourth root in meV"
+294 | part5_darksector_conclusions.tex | rhoDMmeV | f2 | 1.77 | 1.765474867765e+00 | reports/darkenergy/results_python.tsv, row "III. cold dark matter density today: fourth root in meV"
+295 | part5_darksector_conclusions.tex | Vfirst | e3 | -5.83\times10^{-4} | -5.834154960157e-04 | reports/dark/first_breaking_rust.tsv, row "V(upsilon_star) - V(0)"
+296 | part5_darksector_conclusions.tex | VHS | e3 | -1.15\times10^{-4} | -1.153706112500e-04 | reports/superfluid/results_rust.tsv, row "ground state: V_HS(Delta_0) (condensation energy density)"
+297 | part5_darksector_conclusions.tex | torsionvac | e2 | 1.9\times10^{-5} | 1.911246725377e-05 | arithmetic: (3.0/32.0)*mstar**2/GP**2   (the coefficient of -kappa_E k_max^6 in the shift of the vacuum energy by torsion: (3/32) m_star^2/G_P^2)
+298 | part5_darksector_conclusions.tex | coldBv | e1 | 5\times10^{-8} | 5.239369821649e-08 | reports/darkenergy/results_python.tsv, row "III. m_star = 1 keV: Fermi velocity k_F/m_star of the dark matter at its mean density today"
+299 | part5_darksector_conclusions.tex | coldBw | e1 | 5\times10^{-16} | 5.490199225602e-16 | reports/darkenergy/results_python.tsv, row "III. m_star = 1 keV: w_E = k_F^2/(5 m_star^2) today"
+300 | part5_darksector_conclusions.tex | galmass | t1 | 10^{7} | 1.000000000000e+07 | not computed by a program: the mass of a small galaxy in solar masses: a round number chosen by the project; typed into the program darkenergy.py
+301 | part5_darksector_conclusions.tex | galradius | i0 | 300 | 3.000000000000e+02 | not computed by a program: the radius of a small galaxy in parsec: a round number chosen by the project; typed into the program darkenergy.py
+302 | part5_darksector_conclusions.tex | CLE | f3 | 22.967 | 2.296723820085e+01 | reports/darkenergy/results_python.tsv, row "III. constant C of M R^3 = C/(G^3 m^8) for four fermion modes"
+303 | part5_darksector_conclusions.tex | mphase | i0 | 300 | 3.002509441126e+02 | reports/darkenergy/results_python.tsv, row "III. dwarf galaxy (10^7 solar masses within 300 pc): mass of the dark spinor for which the degenerate gas has this size, in eV"
+304 | part5_darksector_conclusions.tex | alveybound | f2 | 0.13 | 1.300000000000e-01 | not computed by a program: J. Alvey et al., arXiv:2010.03572: lower bound in keV on the mass of fermionic dark matter (95 per cent confidence); read in the summary given by a search tool on 5 December 2026
+305 | part5_darksector_conclusions.tex | gNGeV | e1 | 1\times10^{-19} | 1.243718508246e-19 | reports/darkenergy/results_python.tsv, row "III. k_max = 1 GeV: largest g_N for which gravity wins over the number repulsion"
+306 | part5_darksector_conclusions.tex | gNPlanck | f1 | 1.5 | 1.518443489532e+00 | reports/darkenergy/results_python.tsv, row "III. k_max = M_Pl: largest g_N for which gravity wins over the number repulsion"
+307 | part5_darksector_conclusions.tex | ballAM | f2 | 2.02 | 2.024213376229e+00 | reports/darkenergy/results_python.tsv, row "III. k_max = 1 GeV: largest mass of a dark ball in solar masses"
+308 | part5_darksector_conclusions.tex | ballAkm | f1 | 32.5 | 3.249069331324e+01 | arithmetic: ballAR/1000   (the radius of the largest ball for a cutoff of 1 GeV, in kilometres)
+309 | part5_darksector_conclusions.tex | cutball | e2 | 4.5\times10^{5} | 4.500000000000e+05 | not computed by a program: a parameter chosen by the project; typed into its programs (the cutoff, in GeV, above which every ball is lighter than the microlensing limit)
+310 | part5_darksector_conclusions.tex | ballBM | e2 | 1.0\times10^{-11} | 9.996115438168e-12 | reports/darkenergy/results_python.tsv, row "III. k_max = 4.5e5 GeV: largest mass of a dark ball in solar masses"
+311 | part5_darksector_conclusions.tex | ballBR | e2 | 1.6\times10^{-7} | 1.604478682135e-07 | reports/darkenergy/results_python.tsv, row "III. k_max = 4.5e5 GeV: radius of that ball in metres"
+312 | part5_darksector_conclusions.tex | lenslimit | t1 | 10^{-11} | 1.000000000000e-11 | not computed by a program: the mass, in solar masses, above which compact objects are excluded as the main part of the dark matter by microlensing: P. Montero-Camacho et al., J. Cosmol. Astropart. Phys. 08 (2019) 031 and later works; read in the summary given by a search tool on 5 December 2026 (published values lie between 4e-12 and 1e-10)
+313 | part5_darksector_conclusions.tex | cutball | e2 | 4.5\times10^{5} | 4.500000000000e+05 | not computed by a program: a parameter chosen by the project; typed into its programs (the cutoff, in GeV, above which every ball is lighter than the microlensing limit)
+314 | part5_darksector_conclusions.tex | gNball | e1 | 6\times10^{-14} | 5.596733287106e-14 | reports/darkenergy/results_python.tsv, row "III. k_max = 4.5e5 GeV: largest g_N for which gravity wins over the number repulsion"
+315 | part5_darksector_conclusions.tex | dNeffcoef | f3 | 4.403 | 4.403204662458e+00 | reports/darkenergy/results_python.tsv, row "III. zeugon gas: Delta N_eff / xi^4"
+316 | part5_darksector_conclusions.tex | Neffobs | f2 | 2.99 | 2.990000000000e+00 | not computed by a program: Planck Collaboration, Astron. Astrophys. 641, A6 (2020); the value was read in the abstract on 5 December 2026 and is typed into the program darkenergy.py
+317 | part5_darksector_conclusions.tex | Nefferr | f2 | 0.17 | 1.700000000000e-01 | not computed by a program: Planck Collaboration, Astron. Astrophys. 641, A6 (2020); the value was read in the abstract on 5 December 2026 and is typed into the program darkenergy.py
+318 | part5_darksector_conclusions.tex | Neffstd | f3 | 3.044 | 3.044000000000e+00 | not computed by a program: the standard value of the effective number of neutrino species; typed into the program darkenergy.py from the assistant's knowledge of the literature
+319 | part5_darksector_conclusions.tex | ximax | f3 | 0.505 | 5.048348064863e-01 | reports/darkenergy/results_python.tsv, row "III. largest temperature ratio xi of the zeugon gas"
+320 | part5_darksector_conclusions.tex | gIdecay | f1 | 12.5 | 1.253346302304e+01 | arithmetic: 2*mstar/mY   (the coupling above which a boson Y could decay into a pair of dark spinors: 2 m_star/(m_Y/g_I))
+321 | part5_darksector_conclusions.tex | mds | f2 | 0.05 | 5.000000000000e-02 | reports/dark/first_breaking_rust.tsv, row "m_ds"
+322 | part5_darksector_conclusions.tex | barArel | ap1 | 1.1 | -1.083541021446e-02 | reports/darkenergy/results_rust.tsv, row "I.3 m_ds = 0.05: exact/formula - 1"
+323 | part5_darksector_conclusions.tex | fA | f6 | 0.034411 | 3.441137200412e-02 | reports/darkenergy/results_rust.tsv, row "I.4 decay constant f_A = upsilon_star sqrt(I2) of the angle theta = 2 alpha"
+324 | part5_darksector_conclusions.tex | kmaxperF | f3 | 5.797 | 5.796663387232e+00 | reports/darkenergy/results_rust.tsv, row "I.4 cutoff in Planck masses per unit of F: k_max/(F M_Pl) = 1/(sqrt(8 pi) f_A)"
+325 | part5_darksector_conclusions.tex | zstart | i0 | 99 | 9.900000000000e+01 | not computed by a program: a parameter chosen by the project; typed into its programs
+326 | part5_darksector_conclusions.tex | pywmax | e1 | 7\times10^{-8} | 6.621750003877e-08 | arithmetic: max(abs(pywA-wtargetC), abs(pywB-wtargetC), abs(pywC-wtargetC), abs(pywD-wtargetC), abs(pywE-wtargetC))   (the largest difference between the present equation of state found by the Python program and the target -0.82)
+327 | part5_darksector_conclusions.tex | qCcm | f1 | 6.1 | 6.063522000000e+00 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1725, -0.82, column "m_A/H0"
+328 | part5_darksector_conclusions.tex | mdsCH | f1 | 3.0 | 3.031761000000e+00 | reports/darkenergy/results_python.tsv, row "III. F = 0.1725: mass parameter m_ds in units of H_0"
+329 | part5_darksector_conclusions.tex | mdsCeV | e1 | 4\times10^{-33} | 4.358831498386e-33 | reports/darkenergy/results_python.tsv, row "III. F = 0.1725: mass parameter m_ds = m_A/2 in eV (w_0 = -0.82)"
+330 | part5_darksector_conclusions.tex | zstart | i0 | 99 | 9.900000000000e+01 | not computed by a program: a parameter chosen by the project; typed into its programs
+331 | part5_darksector_conclusions.tex | fitamin | f1 | 0.4 | 4.000000000000e-01 | not computed by a program: a parameter chosen by the project; typed into its programs (the smallest scale factor of the interval on which the straight line is fitted; typed into the program darkenergy)
+332 | part5_darksector_conclusions.tex | qAaF | n0 | 0.05 | 5.000000000000e-02 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.05, -0.95, column "F"
 333 | part5_darksector_conclusions.tex | cutA | f3 | 0.290 | 2.898331693616e-01 | reports/darkenergy/results_rust.tsv, row "II. F = 0.05: cutoff k_max / M_Pl"
-334 | part5_darksector_conclusions.tex | qAcwt | f2 | -0.82 | -8.200000000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.05, -0.82, column "w0_target"
-335 | part5_darksector_conclusions.tex | qAcdelta | g4 | 1.185\times10^{-7} | 1.185228470000e-07 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.05, -0.82, column "delta"
-336 | part5_darksector_conclusions.tex | qAcv | f4 | 0.6952 | 6.952053400000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.05, -0.82, column "v0"
-337 | part5_darksector_conclusions.tex | qAcwz | f4 | -0.9700 | -9.700300000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.05, -0.82, column "w0_fit"
-338 | part5_darksector_conclusions.tex | qAcwa | f4 | -0.0732 | -7.318300000000e-02 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.05, -0.82, column "wa_fit"
-339 | part5_darksector_conclusions.tex | qActh | f3 | 0.655 | 6.546290000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.05, -0.82, column "theta_today"
-340 | part5_darksector_conclusions.tex | qAcm | s4 | 20.42 | 2.042359400000e+01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.05, -0.82, column "m_A/H0"
-341 | part5_darksector_conclusions.tex | qAdF | n0 | 0.05 | 5.000000000000e-02 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.05, -0.7, column "F"
+334 | part5_darksector_conclusions.tex | qAawt | f2 | -0.95 | -9.500000000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.05, -0.95, column "w0_target"
+335 | part5_darksector_conclusions.tex | qAadelta | g4 | 6.587\times10^{-8} | 6.586977040000e-08 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.05, -0.95, column "delta"
+336 | part5_darksector_conclusions.tex | qAav | f4 | 0.6878 | 6.877840400000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.05, -0.95, column "v0"
+337 | part5_darksector_conclusions.tex | qAawz | f4 | -0.9918 | -9.917760000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.05, -0.95, column "w0_fit"
+338 | part5_darksector_conclusions.tex | qAawa | f4 | -0.0201 | -2.008600000000e-02 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.05, -0.95, column "wa_fit"
+339 | part5_darksector_conclusions.tex | qAath | f3 | 0.342 | 3.419460000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.05, -0.95, column "theta_today"
+340 | part5_darksector_conclusions.tex | qAam | s4 | 20.31 | 2.031429100000e+01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.05, -0.95, column "m_A/H0"
+341 | part5_darksector_conclusions.tex | qAbF | n0 | 0.05 | 5.000000000000e-02 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.05, -0.9, column "F"
 342 | part5_darksector_conclusions.tex | cutA | f3 | 0.290 | 2.898331693616e-01 | reports/darkenergy/results_rust.tsv, row "II. F = 0.05: cutoff k_max / M_Pl"
-343 | part5_darksector_conclusions.tex | qAdwt | f2 | -0.70 | -7.000000000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.05, -0.7, column "w0_target"
-344 | part5_darksector_conclusions.tex | qAddelta | g4 | 1.455\times10^{-7} | 1.455479400000e-07 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.05, -0.7, column "delta"
-345 | part5_darksector_conclusions.tex | qAdv | f4 | 0.7023 | 7.023096100000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.05, -0.7, column "v0"
-346 | part5_darksector_conclusions.tex | qAdwz | f4 | -0.9495 | -9.494530000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.05, -0.7, column "w0_fit"
-347 | part5_darksector_conclusions.tex | qAdwa | f4 | -0.1234 | -1.234150000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.05, -0.7, column "wa_fit"
-348 | part5_darksector_conclusions.tex | qAdth | f3 | 0.853 | 8.525220000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.05, -0.7, column "theta_today"
-349 | part5_darksector_conclusions.tex | qAdm | s4 | 20.53 | 2.052768300000e+01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.05, -0.7, column "m_A/H0"
-350 | part5_darksector_conclusions.tex | qBaF | n0 | 0.1 | 1.000000000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1, -0.95, column "F"
-351 | part5_darksector_conclusions.tex | cutB | f3 | 0.580 | 5.796663387232e-01 | reports/darkenergy/results_rust.tsv, row "II. F = 0.1: cutoff k_max / M_Pl"
-352 | part5_darksector_conclusions.tex | qBawt | f2 | -0.95 | -9.500000000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1, -0.95, column "w0_target"
-353 | part5_darksector_conclusions.tex | qBadelta | g4 | 5.291\times10^{-4} | 5.290747760000e-04 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1, -0.95, column "delta"
-354 | part5_darksector_conclusions.tex | qBav | f4 | 0.6911 | 6.910994900000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1, -0.95, column "v0"
-355 | part5_darksector_conclusions.tex | qBawz | f4 | -0.9839 | -9.839000000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1, -0.95, column "w0_fit"
-356 | part5_darksector_conclusions.tex | qBawa | f4 | -0.0381 | -3.814700000000e-02 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1, -0.95, column "wa_fit"
-357 | part5_darksector_conclusions.tex | qBath | f3 | 0.369 | 3.687360000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1, -0.95, column "theta_today"
-358 | part5_darksector_conclusions.tex | qBam | s4 | 10.18 | 1.018159700000e+01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1, -0.95, column "m_A/H0"
-359 | part5_darksector_conclusions.tex | qBbF | n0 | 0.1 | 1.000000000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1, -0.9, column "F"
-360 | part5_darksector_conclusions.tex | cutB | f3 | 0.580 | 5.796663387232e-01 | reports/darkenergy/results_rust.tsv, row "II. F = 0.1: cutoff k_max / M_Pl"
-361 | part5_darksector_conclusions.tex | qBbwt | f2 | -0.90 | -9.000000000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1, -0.9, column "w0_target"
-362 | part5_darksector_conclusions.tex | qBbdelta | g4 | 7.321\times10^{-4} | 7.321404560000e-04 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1, -0.9, column "delta"
-363 | part5_darksector_conclusions.tex | qBbv | f4 | 0.6973 | 6.972866700000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1, -0.9, column "v0"
-364 | part5_darksector_conclusions.tex | qBbwz | f4 | -0.9677 | -9.677160000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1, -0.9, column "w0_fit"
-365 | part5_darksector_conclusions.tex | qBbwa | f4 | -0.0765 | -7.649300000000e-02 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1, -0.9, column "wa_fit"
-366 | part5_darksector_conclusions.tex | qBbth | f3 | 0.523 | 5.226310000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1, -0.9, column "theta_today"
-367 | part5_darksector_conclusions.tex | qBbm | s4 | 10.23 | 1.022707200000e+01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1, -0.9, column "m_A/H0"
-368 | part5_darksector_conclusions.tex | qBcF | n0 | 0.1 | 1.000000000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1, -0.82, column "F"
+343 | part5_darksector_conclusions.tex | qAbwt | f2 | -0.90 | -9.000000000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.05, -0.9, column "w0_target"
+344 | part5_darksector_conclusions.tex | qAbdelta | g4 | 9.128\times10^{-8} | 9.128495280000e-08 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.05, -0.9, column "delta"
+345 | part5_darksector_conclusions.tex | qAbv | f4 | 0.6906 | 6.906063300000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.05, -0.9, column "v0"
+346 | part5_darksector_conclusions.tex | qAbwz | f4 | -0.9835 | -9.834760000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.05, -0.9, column "w0_fit"
+347 | part5_darksector_conclusions.tex | qAbwa | f4 | -0.0404 | -4.035400000000e-02 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.05, -0.9, column "wa_fit"
+348 | part5_darksector_conclusions.tex | qAbth | f3 | 0.485 | 4.852240000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.05, -0.9, column "theta_today"
+349 | part5_darksector_conclusions.tex | qAbm | s4 | 20.36 | 2.035592800000e+01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.05, -0.9, column "m_A/H0"
+350 | part5_darksector_conclusions.tex | qAcF | n0 | 0.05 | 5.000000000000e-02 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.05, -0.82, column "F"
+351 | part5_darksector_conclusions.tex | cutA | f3 | 0.290 | 2.898331693616e-01 | reports/darkenergy/results_rust.tsv, row "II. F = 0.05: cutoff k_max / M_Pl"
+352 | part5_darksector_conclusions.tex | qAcwt | f2 | -0.82 | -8.200000000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.05, -0.82, column "w0_target"
+353 | part5_darksector_conclusions.tex | qAcdelta | g4 | 1.185\times10^{-7} | 1.185228470000e-07 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.05, -0.82, column "delta"
+354 | part5_darksector_conclusions.tex | qAcv | f4 | 0.6952 | 6.952053400000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.05, -0.82, column "v0"
+355 | part5_darksector_conclusions.tex | qAcwz | f4 | -0.9700 | -9.700300000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.05, -0.82, column "w0_fit"
+356 | part5_darksector_conclusions.tex | qAcwa | f4 | -0.0732 | -7.318300000000e-02 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.05, -0.82, column "wa_fit"
+357 | part5_darksector_conclusions.tex | qActh | f3 | 0.655 | 6.546290000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.05, -0.82, column "theta_today"
+358 | part5_darksector_conclusions.tex | qAcm | s4 | 20.42 | 2.042359400000e+01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.05, -0.82, column "m_A/H0"
+359 | part5_darksector_conclusions.tex | qAdF | n0 | 0.05 | 5.000000000000e-02 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.05, -0.7, column "F"
+360 | part5_darksector_conclusions.tex | cutA | f3 | 0.290 | 2.898331693616e-01 | reports/darkenergy/results_rust.tsv, row "II. F = 0.05: cutoff k_max / M_Pl"
+361 | part5_darksector_conclusions.tex | qAdwt | f2 | -0.70 | -7.000000000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.05, -0.7, column "w0_target"
+362 | part5_darksector_conclusions.tex | qAddelta | g4 | 1.455\times10^{-7} | 1.455479400000e-07 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.05, -0.7, column "delta"
+363 | part5_darksector_conclusions.tex | qAdv | f4 | 0.7023 | 7.023096100000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.05, -0.7, column "v0"
+364 | part5_darksector_conclusions.tex | qAdwz | f4 | -0.9495 | -9.494530000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.05, -0.7, column "w0_fit"
+365 | part5_darksector_conclusions.tex | qAdwa | f4 | -0.1234 | -1.234150000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.05, -0.7, column "wa_fit"
+366 | part5_darksector_conclusions.tex | qAdth | f3 | 0.853 | 8.525220000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.05, -0.7, column "theta_today"
+367 | part5_darksector_conclusions.tex | qAdm | s4 | 20.53 | 2.052768300000e+01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.05, -0.7, column "m_A/H0"
+368 | part5_darksector_conclusions.tex | qBaF | n0 | 0.1 | 1.000000000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1, -0.95, column "F"
 369 | part5_darksector_conclusions.tex | cutB | f3 | 0.580 | 5.796663387232e-01 | reports/darkenergy/results_rust.tsv, row "II. F = 0.1: cutoff k_max / M_Pl"
-370 | part5_darksector_conclusions.tex | qBcwt | f2 | -0.82 | -8.200000000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1, -0.82, column "w0_target"
-371 | part5_darksector_conclusions.tex | qBcdelta | g4 | 9.485\times10^{-4} | 9.485005990000e-04 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1, -0.82, column "delta"
-372 | part5_darksector_conclusions.tex | qBcv | f4 | 0.7074 | 7.073771700000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1, -0.82, column "v0"
-373 | part5_darksector_conclusions.tex | qBcwz | f4 | -0.9416 | -9.416340000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1, -0.82, column "w0_fit"
-374 | part5_darksector_conclusions.tex | qBcwa | f4 | -0.1383 | -1.382870000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1, -0.82, column "wa_fit"
-375 | part5_darksector_conclusions.tex | qBcth | f3 | 0.704 | 7.037730000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1, -0.82, column "theta_today"
-376 | part5_darksector_conclusions.tex | qBcm | s4 | 10.30 | 1.030080500000e+01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1, -0.82, column "m_A/H0"
-377 | part5_darksector_conclusions.tex | qBdF | n0 | 0.1 | 1.000000000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1, -0.7, column "F"
+370 | part5_darksector_conclusions.tex | qBawt | f2 | -0.95 | -9.500000000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1, -0.95, column "w0_target"
+371 | part5_darksector_conclusions.tex | qBadelta | g4 | 5.291\times10^{-4} | 5.290747760000e-04 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1, -0.95, column "delta"
+372 | part5_darksector_conclusions.tex | qBav | f4 | 0.6911 | 6.910994900000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1, -0.95, column "v0"
+373 | part5_darksector_conclusions.tex | qBawz | f4 | -0.9839 | -9.839000000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1, -0.95, column "w0_fit"
+374 | part5_darksector_conclusions.tex | qBawa | f4 | -0.0381 | -3.814700000000e-02 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1, -0.95, column "wa_fit"
+375 | part5_darksector_conclusions.tex | qBath | f3 | 0.369 | 3.687360000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1, -0.95, column "theta_today"
+376 | part5_darksector_conclusions.tex | qBam | s4 | 10.18 | 1.018159700000e+01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1, -0.95, column "m_A/H0"
+377 | part5_darksector_conclusions.tex | qBbF | n0 | 0.1 | 1.000000000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1, -0.9, column "F"
 378 | part5_darksector_conclusions.tex | cutB | f3 | 0.580 | 5.796663387232e-01 | reports/darkenergy/results_rust.tsv, row "II. F = 0.1: cutoff k_max / M_Pl"
-379 | part5_darksector_conclusions.tex | qBdwt | f2 | -0.70 | -7.000000000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1, -0.7, column "w0_target"
-380 | part5_darksector_conclusions.tex | qBddelta | g4 | 0.001161 | 1.161284120000e-03 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1, -0.7, column "delta"
-381 | part5_darksector_conclusions.tex | qBdv | f4 | 0.7230 | 7.229842400000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1, -0.7, column "v0"
-382 | part5_darksector_conclusions.tex | qBdwz | f4 | -0.9020 | -9.020340000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1, -0.7, column "w0_fit"
-383 | part5_darksector_conclusions.tex | qBdwa | f4 | -0.2321 | -2.320930000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1, -0.7, column "wa_fit"
-384 | part5_darksector_conclusions.tex | qBdth | f3 | 0.914 | 9.139110000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1, -0.7, column "theta_today"
-385 | part5_darksector_conclusions.tex | qBdm | s4 | 10.41 | 1.041381900000e+01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1, -0.7, column "m_A/H0"
-386 | part5_darksector_conclusions.tex | qCaF | n0 | 0.1725 | 1.725000000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1725, -0.95, column "F"
-387 | part5_darksector_conclusions.tex | cutC | f3 | 1.000 | 9.999244342975e-01 | reports/darkenergy/results_rust.tsv, row "II. F = 0.1725: cutoff k_max / M_Pl"
-388 | part5_darksector_conclusions.tex | qCawt | f2 | -0.95 | -9.500000000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1725, -0.95, column "w0_target"
-389 | part5_darksector_conclusions.tex | qCadelta | g4 | 0.01899 | 1.899330460000e-02 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1725, -0.95, column "delta"
-390 | part5_darksector_conclusions.tex | qCav | f4 | 0.6971 | 6.970841000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1725, -0.95, column "v0"
-391 | part5_darksector_conclusions.tex | qCawz | f4 | -0.9742 | -9.741590000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1725, -0.95, column "w0_fit"
-392 | part5_darksector_conclusions.tex | qCawa | f4 | -0.0576 | -5.759000000000e-02 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1725, -0.95, column "wa_fit"
-393 | part5_darksector_conclusions.tex | qCath | f3 | 0.412 | 4.123170000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1725, -0.95, column "theta_today"
-394 | part5_darksector_conclusions.tex | qCam | s4 | 5.928 | 5.927876000000e+00 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1725, -0.95, column "m_A/H0"
-395 | part5_darksector_conclusions.tex | qCbF | n0 | 0.1725 | 1.725000000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1725, -0.9, column "F"
-396 | part5_darksector_conclusions.tex | cutC | f3 | 1.000 | 9.999244342975e-01 | reports/darkenergy/results_rust.tsv, row "II. F = 0.1725: cutoff k_max / M_Pl"
-397 | part5_darksector_conclusions.tex | qCbwt | f2 | -0.90 | -9.000000000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1725, -0.9, column "w0_target"
-398 | part5_darksector_conclusions.tex | qCbdelta | g4 | 0.02622 | 2.621644810000e-02 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1725, -0.9, column "delta"
-399 | part5_darksector_conclusions.tex | qCbv | f4 | 0.7093 | 7.093457300000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1725, -0.9, column "v0"
-400 | part5_darksector_conclusions.tex | qCbwz | f4 | -0.9483 | -9.483170000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1725, -0.9, column "w0_fit"
-401 | part5_darksector_conclusions.tex | qCbwa | f4 | -0.1152 | -1.152240000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1725, -0.9, column "wa_fit"
-402 | part5_darksector_conclusions.tex | qCbth | f3 | 0.583 | 5.830510000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1725, -0.9, column "theta_today"
-403 | part5_darksector_conclusions.tex | qCbm | s4 | 5.980 | 5.979784000000e+00 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1725, -0.9, column "m_A/H0"
-404 | part5_darksector_conclusions.tex | qCcF | n0 | 0.1725 | 1.725000000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1725, -0.82, column "F"
+379 | part5_darksector_conclusions.tex | qBbwt | f2 | -0.90 | -9.000000000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1, -0.9, column "w0_target"
+380 | part5_darksector_conclusions.tex | qBbdelta | g4 | 7.321\times10^{-4} | 7.321404560000e-04 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1, -0.9, column "delta"
+381 | part5_darksector_conclusions.tex | qBbv | f4 | 0.6973 | 6.972866700000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1, -0.9, column "v0"
+382 | part5_darksector_conclusions.tex | qBbwz | f4 | -0.9677 | -9.677160000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1, -0.9, column "w0_fit"
+383 | part5_darksector_conclusions.tex | qBbwa | f4 | -0.0765 | -7.649300000000e-02 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1, -0.9, column "wa_fit"
+384 | part5_darksector_conclusions.tex | qBbth | f3 | 0.523 | 5.226310000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1, -0.9, column "theta_today"
+385 | part5_darksector_conclusions.tex | qBbm | s4 | 10.23 | 1.022707200000e+01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1, -0.9, column "m_A/H0"
+386 | part5_darksector_conclusions.tex | qBcF | n0 | 0.1 | 1.000000000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1, -0.82, column "F"
+387 | part5_darksector_conclusions.tex | cutB | f3 | 0.580 | 5.796663387232e-01 | reports/darkenergy/results_rust.tsv, row "II. F = 0.1: cutoff k_max / M_Pl"
+388 | part5_darksector_conclusions.tex | qBcwt | f2 | -0.82 | -8.200000000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1, -0.82, column "w0_target"
+389 | part5_darksector_conclusions.tex | qBcdelta | g4 | 9.485\times10^{-4} | 9.485005990000e-04 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1, -0.82, column "delta"
+390 | part5_darksector_conclusions.tex | qBcv | f4 | 0.7074 | 7.073771700000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1, -0.82, column "v0"
+391 | part5_darksector_conclusions.tex | qBcwz | f4 | -0.9416 | -9.416340000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1, -0.82, column "w0_fit"
+392 | part5_darksector_conclusions.tex | qBcwa | f4 | -0.1383 | -1.382870000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1, -0.82, column "wa_fit"
+393 | part5_darksector_conclusions.tex | qBcth | f3 | 0.704 | 7.037730000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1, -0.82, column "theta_today"
+394 | part5_darksector_conclusions.tex | qBcm | s4 | 10.30 | 1.030080500000e+01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1, -0.82, column "m_A/H0"
+395 | part5_darksector_conclusions.tex | qBdF | n0 | 0.1 | 1.000000000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1, -0.7, column "F"
+396 | part5_darksector_conclusions.tex | cutB | f3 | 0.580 | 5.796663387232e-01 | reports/darkenergy/results_rust.tsv, row "II. F = 0.1: cutoff k_max / M_Pl"
+397 | part5_darksector_conclusions.tex | qBdwt | f2 | -0.70 | -7.000000000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1, -0.7, column "w0_target"
+398 | part5_darksector_conclusions.tex | qBddelta | g4 | 0.001161 | 1.161284120000e-03 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1, -0.7, column "delta"
+399 | part5_darksector_conclusions.tex | qBdv | f4 | 0.7230 | 7.229842400000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1, -0.7, column "v0"
+400 | part5_darksector_conclusions.tex | qBdwz | f4 | -0.9020 | -9.020340000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1, -0.7, column "w0_fit"
+401 | part5_darksector_conclusions.tex | qBdwa | f4 | -0.2321 | -2.320930000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1, -0.7, column "wa_fit"
+402 | part5_darksector_conclusions.tex | qBdth | f3 | 0.914 | 9.139110000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1, -0.7, column "theta_today"
+403 | part5_darksector_conclusions.tex | qBdm | s4 | 10.41 | 1.041381900000e+01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1, -0.7, column "m_A/H0"
+404 | part5_darksector_conclusions.tex | qCaF | n0 | 0.1725 | 1.725000000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1725, -0.95, column "F"
 405 | part5_darksector_conclusions.tex | cutC | f3 | 1.000 | 9.999244342975e-01 | reports/darkenergy/results_rust.tsv, row "II. F = 0.1725: cutoff k_max / M_Pl"
-406 | part5_darksector_conclusions.tex | qCcwt | f2 | -0.82 | -8.200000000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1725, -0.82, column "w0_target"
-407 | part5_darksector_conclusions.tex | qCcdelta | g4 | 0.03384 | 3.383539200000e-02 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1725, -0.82, column "delta"
-408 | part5_darksector_conclusions.tex | qCcv | f4 | 0.7294 | 7.293514600000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1725, -0.82, column "v0"
-409 | part5_darksector_conclusions.tex | qCcwz | f4 | -0.9070 | -9.069500000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1725, -0.82, column "w0_fit"
-410 | part5_darksector_conclusions.tex | qCcwa | f4 | -0.2076 | -2.075680000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1725, -0.82, column "wa_fit"
-411 | part5_darksector_conclusions.tex | qCcth | f3 | 0.782 | 7.822600000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1725, -0.82, column "theta_today"
-412 | part5_darksector_conclusions.tex | qCcm | s4 | 6.064 | 6.063522000000e+00 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1725, -0.82, column "m_A/H0"
-413 | part5_darksector_conclusions.tex | qCdF | n0 | 0.1725 | 1.725000000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1725, -0.7, column "F"
+406 | part5_darksector_conclusions.tex | qCawt | f2 | -0.95 | -9.500000000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1725, -0.95, column "w0_target"
+407 | part5_darksector_conclusions.tex | qCadelta | g4 | 0.01899 | 1.899330460000e-02 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1725, -0.95, column "delta"
+408 | part5_darksector_conclusions.tex | qCav | f4 | 0.6971 | 6.970841000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1725, -0.95, column "v0"
+409 | part5_darksector_conclusions.tex | qCawz | f4 | -0.9742 | -9.741590000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1725, -0.95, column "w0_fit"
+410 | part5_darksector_conclusions.tex | qCawa | f4 | -0.0576 | -5.759000000000e-02 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1725, -0.95, column "wa_fit"
+411 | part5_darksector_conclusions.tex | qCath | f3 | 0.412 | 4.123170000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1725, -0.95, column "theta_today"
+412 | part5_darksector_conclusions.tex | qCam | s4 | 5.928 | 5.927876000000e+00 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1725, -0.95, column "m_A/H0"
+413 | part5_darksector_conclusions.tex | qCbF | n0 | 0.1725 | 1.725000000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1725, -0.9, column "F"
 414 | part5_darksector_conclusions.tex | cutC | f3 | 1.000 | 9.999244342975e-01 | reports/darkenergy/results_rust.tsv, row "II. F = 0.1725: cutoff k_max / M_Pl"
-415 | part5_darksector_conclusions.tex | qCdwt | f2 | -0.70 | -7.000000000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1725, -0.7, column "w0_target"
-416 | part5_darksector_conclusions.tex | qCddelta | g4 | 0.04122 | 4.121732670000e-02 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1725, -0.7, column "delta"
-417 | part5_darksector_conclusions.tex | qCdv | f4 | 0.7603 | 7.603166000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1725, -0.7, column "v0"
-418 | part5_darksector_conclusions.tex | qCdwz | f4 | -0.8448 | -8.447910000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1725, -0.7, column "w0_fit"
-419 | part5_darksector_conclusions.tex | qCdwa | f4 | -0.3465 | -3.465050000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1725, -0.7, column "wa_fit"
-420 | part5_darksector_conclusions.tex | qCdth | f3 | 1.010 | 1.010318000000e+00 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1725, -0.7, column "theta_today"
-421 | part5_darksector_conclusions.tex | qCdm | s4 | 6.191 | 6.190900000000e+00 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1725, -0.7, column "m_A/H0"
-422 | part5_darksector_conclusions.tex | qDaF | n0 | 0.34 | 3.400000000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.34, -0.95, column "F"
-423 | part5_darksector_conclusions.tex | cutD | f3 | 1.971 | 1.970865551659e+00 | reports/darkenergy/results_rust.tsv, row "II. F = 0.34: cutoff k_max / M_Pl"
-424 | part5_darksector_conclusions.tex | qDawt | f2 | -0.95 | -9.500000000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.34, -0.95, column "w0_target"
-425 | part5_darksector_conclusions.tex | qDadelta | g4 | 0.1866 | 1.866271030000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.34, -0.95, column "delta"
-426 | part5_darksector_conclusions.tex | qDav | f4 | 0.7182 | 7.181514800000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.34, -0.95, column "v0"
-427 | part5_darksector_conclusions.tex | qDawz | f4 | -0.9613 | -9.612730000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.34, -0.95, column "w0_fit"
-428 | part5_darksector_conclusions.tex | qDawa | f4 | -0.0740 | -7.403800000000e-02 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.34, -0.95, column "wa_fit"
-429 | part5_darksector_conclusions.tex | qDath | f3 | 0.536 | 5.355590000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.34, -0.95, column "theta_today"
-430 | part5_darksector_conclusions.tex | qDam | s4 | 3.053 | 3.052634000000e+00 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.34, -0.95, column "m_A/H0"
-431 | part5_darksector_conclusions.tex | qDbF | n0 | 0.34 | 3.400000000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.34, -0.9, column "F"
-432 | part5_darksector_conclusions.tex | cutD | f3 | 1.971 | 1.970865551659e+00 | reports/darkenergy/results_rust.tsv, row "II. F = 0.34: cutoff k_max / M_Pl"
-433 | part5_darksector_conclusions.tex | qDbwt | f2 | -0.90 | -9.000000000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.34, -0.9, column "w0_target"
-434 | part5_darksector_conclusions.tex | qDbdelta | g4 | 0.2557 | 2.556828530000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.34, -0.9, column "delta"
-435 | part5_darksector_conclusions.tex | qDbv | f4 | 0.7517 | 7.517135500000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.34, -0.9, column "v0"
-436 | part5_darksector_conclusions.tex | qDbwz | f4 | -0.9228 | -9.227880000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.34, -0.9, column "w0_fit"
-437 | part5_darksector_conclusions.tex | qDbwa | f4 | -0.1479 | -1.478790000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.34, -0.9, column "wa_fit"
-438 | part5_darksector_conclusions.tex | qDbth | f3 | 0.750 | 7.504570000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.34, -0.9, column "theta_today"
-439 | part5_darksector_conclusions.tex | qDbm | s4 | 3.123 | 3.123150000000e+00 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.34, -0.9, column "m_A/H0"
-440 | part5_darksector_conclusions.tex | qDcF | n0 | 0.34 | 3.400000000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.34, -0.82, column "F"
+415 | part5_darksector_conclusions.tex | qCbwt | f2 | -0.90 | -9.000000000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1725, -0.9, column "w0_target"
+416 | part5_darksector_conclusions.tex | qCbdelta | g4 | 0.02622 | 2.621644810000e-02 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1725, -0.9, column "delta"
+417 | part5_darksector_conclusions.tex | qCbv | f4 | 0.7093 | 7.093457300000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1725, -0.9, column "v0"
+418 | part5_darksector_conclusions.tex | qCbwz | f4 | -0.9483 | -9.483170000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1725, -0.9, column "w0_fit"
+419 | part5_darksector_conclusions.tex | qCbwa | f4 | -0.1152 | -1.152240000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1725, -0.9, column "wa_fit"
+420 | part5_darksector_conclusions.tex | qCbth | f3 | 0.583 | 5.830510000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1725, -0.9, column "theta_today"
+421 | part5_darksector_conclusions.tex | qCbm | s4 | 5.980 | 5.979784000000e+00 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1725, -0.9, column "m_A/H0"
+422 | part5_darksector_conclusions.tex | qCcF | n0 | 0.1725 | 1.725000000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1725, -0.82, column "F"
+423 | part5_darksector_conclusions.tex | cutC | f3 | 1.000 | 9.999244342975e-01 | reports/darkenergy/results_rust.tsv, row "II. F = 0.1725: cutoff k_max / M_Pl"
+424 | part5_darksector_conclusions.tex | qCcwt | f2 | -0.82 | -8.200000000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1725, -0.82, column "w0_target"
+425 | part5_darksector_conclusions.tex | qCcdelta | g4 | 0.03384 | 3.383539200000e-02 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1725, -0.82, column "delta"
+426 | part5_darksector_conclusions.tex | qCcv | f4 | 0.7294 | 7.293514600000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1725, -0.82, column "v0"
+427 | part5_darksector_conclusions.tex | qCcwz | f4 | -0.9070 | -9.069500000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1725, -0.82, column "w0_fit"
+428 | part5_darksector_conclusions.tex | qCcwa | f4 | -0.2076 | -2.075680000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1725, -0.82, column "wa_fit"
+429 | part5_darksector_conclusions.tex | qCcth | f3 | 0.782 | 7.822600000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1725, -0.82, column "theta_today"
+430 | part5_darksector_conclusions.tex | qCcm | s4 | 6.064 | 6.063522000000e+00 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1725, -0.82, column "m_A/H0"
+431 | part5_darksector_conclusions.tex | qCdF | n0 | 0.1725 | 1.725000000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1725, -0.7, column "F"
+432 | part5_darksector_conclusions.tex | cutC | f3 | 1.000 | 9.999244342975e-01 | reports/darkenergy/results_rust.tsv, row "II. F = 0.1725: cutoff k_max / M_Pl"
+433 | part5_darksector_conclusions.tex | qCdwt | f2 | -0.70 | -7.000000000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1725, -0.7, column "w0_target"
+434 | part5_darksector_conclusions.tex | qCddelta | g4 | 0.04122 | 4.121732670000e-02 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1725, -0.7, column "delta"
+435 | part5_darksector_conclusions.tex | qCdv | f4 | 0.7603 | 7.603166000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1725, -0.7, column "v0"
+436 | part5_darksector_conclusions.tex | qCdwz | f4 | -0.8448 | -8.447910000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1725, -0.7, column "w0_fit"
+437 | part5_darksector_conclusions.tex | qCdwa | f4 | -0.3465 | -3.465050000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1725, -0.7, column "wa_fit"
+438 | part5_darksector_conclusions.tex | qCdth | f3 | 1.010 | 1.010318000000e+00 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1725, -0.7, column "theta_today"
+439 | part5_darksector_conclusions.tex | qCdm | s4 | 6.191 | 6.190900000000e+00 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1725, -0.7, column "m_A/H0"
+440 | part5_darksector_conclusions.tex | qDaF | n0 | 0.34 | 3.400000000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.34, -0.95, column "F"
 441 | part5_darksector_conclusions.tex | cutD | f3 | 1.971 | 1.970865551659e+00 | reports/darkenergy/results_rust.tsv, row "II. F = 0.34: cutoff k_max / M_Pl"
-442 | part5_darksector_conclusions.tex | qDcwt | f2 | -0.82 | -8.200000000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.34, -0.82, column "w0_target"
-443 | part5_darksector_conclusions.tex | qDcdelta | g4 | 0.3265 | 3.264660760000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.34, -0.82, column "delta"
-444 | part5_darksector_conclusions.tex | qDcv | f4 | 0.8063 | 8.063261800000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.34, -0.82, column "v0"
-445 | part5_darksector_conclusions.tex | qDcwz | f4 | -0.8617 | -8.616880000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.34, -0.82, column "w0_fit"
-446 | part5_darksector_conclusions.tex | qDcwa | f4 | -0.2656 | -2.656420000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.34, -0.82, column "wa_fit"
-447 | part5_darksector_conclusions.tex | qDcth | f3 | 0.993 | 9.930380000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.34, -0.82, column "theta_today"
-448 | part5_darksector_conclusions.tex | qDcm | s4 | 3.235 | 3.234611000000e+00 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.34, -0.82, column "m_A/H0"
-449 | part5_darksector_conclusions.tex | qDdF | n0 | 0.34 | 3.400000000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.34, -0.7, column "F"
+442 | part5_darksector_conclusions.tex | qDawt | f2 | -0.95 | -9.500000000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.34, -0.95, column "w0_target"
+443 | part5_darksector_conclusions.tex | qDadelta | g4 | 0.1866 | 1.866271030000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.34, -0.95, column "delta"
+444 | part5_darksector_conclusions.tex | qDav | f4 | 0.7182 | 7.181514800000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.34, -0.95, column "v0"
+445 | part5_darksector_conclusions.tex | qDawz | f4 | -0.9613 | -9.612730000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.34, -0.95, column "w0_fit"
+446 | part5_darksector_conclusions.tex | qDawa | f4 | -0.0740 | -7.403800000000e-02 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.34, -0.95, column "wa_fit"
+447 | part5_darksector_conclusions.tex | qDath | f3 | 0.536 | 5.355590000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.34, -0.95, column "theta_today"
+448 | part5_darksector_conclusions.tex | qDam | s4 | 3.053 | 3.052634000000e+00 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.34, -0.95, column "m_A/H0"
+449 | part5_darksector_conclusions.tex | qDbF | n0 | 0.34 | 3.400000000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.34, -0.9, column "F"
 450 | part5_darksector_conclusions.tex | cutD | f3 | 1.971 | 1.970865551659e+00 | reports/darkenergy/results_rust.tsv, row "II. F = 0.34: cutoff k_max / M_Pl"
-451 | part5_darksector_conclusions.tex | qDdwt | f2 | -0.70 | -7.000000000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.34, -0.7, column "w0_target"
-452 | part5_darksector_conclusions.tex | qDddelta | g4 | 0.3923 | 3.923402040000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.34, -0.7, column "delta"
-453 | part5_darksector_conclusions.tex | qDdv | f4 | 0.8906 | 8.905562900000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.34, -0.7, column "v0"
-454 | part5_darksector_conclusions.tex | qDdwz | f4 | -0.7710 | -7.710370000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.34, -0.7, column "w0_fit"
-455 | part5_darksector_conclusions.tex | qDdwa | f4 | -0.4415 | -4.415120000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.34, -0.7, column "wa_fit"
-456 | part5_darksector_conclusions.tex | qDdth | f3 | 1.258 | 1.258118000000e+00 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.34, -0.7, column "theta_today"
-457 | part5_darksector_conclusions.tex | qDdm | s4 | 3.399 | 3.399362000000e+00 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.34, -0.7, column "m_A/H0"
-458 | part5_darksector_conclusions.tex | qEaF | n0 | 1 | 1.000000000000e+00 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 1, -0.95, column "F"
-459 | part5_darksector_conclusions.tex | cutE | f3 | 5.797 | 5.796663387232e+00 | reports/darkenergy/results_rust.tsv, row "II. F = 1: cutoff k_max / M_Pl"
-460 | part5_darksector_conclusions.tex | qEawt | f2 | -0.95 | -9.500000000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 1, -0.95, column "w0_target"
-461 | part5_darksector_conclusions.tex | qEadelta | g4 | 0.9497 | 9.497423650000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 1, -0.95, column "delta"
-462 | part5_darksector_conclusions.tex | qEav | f4 | 0.9241 | 9.241277800000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 1, -0.95, column "v0"
-463 | part5_darksector_conclusions.tex | qEawz | f4 | -0.9523 | -9.523130000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 1, -0.95, column "w0_fit"
-464 | part5_darksector_conclusions.tex | qEawa | f4 | -0.0759 | -7.590400000000e-02 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 1, -0.95, column "wa_fit"
-465 | part5_darksector_conclusions.tex | qEath | f3 | 1.109 | 1.109156000000e+00 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 1, -0.95, column "theta_today"
-466 | part5_darksector_conclusions.tex | qEam | s4 | 1.177 | 1.177366000000e+00 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 1, -0.95, column "m_A/H0"
-467 | part5_darksector_conclusions.tex | qEbF | n0 | 1 | 1.000000000000e+00 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 1, -0.9, column "F"
-468 | part5_darksector_conclusions.tex | cutE | f3 | 5.797 | 5.796663387232e+00 | reports/darkenergy/results_rust.tsv, row "II. F = 1: cutoff k_max / M_Pl"
-469 | part5_darksector_conclusions.tex | qEbwt | f2 | -0.90 | -9.000000000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 1, -0.9, column "w0_target"
-470 | part5_darksector_conclusions.tex | qEbdelta | g4 | 1.226 | 1.225767230000e+00 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 1, -0.9, column "delta"
-471 | part5_darksector_conclusions.tex | qEbv | f4 | 1.1647 | 1.164650040000e+00 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 1, -0.9, column "v0"
-472 | part5_darksector_conclusions.tex | qEbwz | f4 | -0.9051 | -9.050770000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 1, -0.9, column "w0_fit"
-473 | part5_darksector_conclusions.tex | qEbwa | f4 | -0.1514 | -1.513720000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 1, -0.9, column "wa_fit"
-474 | part5_darksector_conclusions.tex | qEbth | f3 | 1.453 | 1.453021000000e+00 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 1, -0.9, column "theta_today"
-475 | part5_darksector_conclusions.tex | qEbm | s4 | 1.322 | 1.321732000000e+00 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 1, -0.9, column "m_A/H0"
-476 | part5_darksector_conclusions.tex | qEcF | n0 | 1 | 1.000000000000e+00 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 1, -0.82, column "F"
+451 | part5_darksector_conclusions.tex | qDbwt | f2 | -0.90 | -9.000000000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.34, -0.9, column "w0_target"
+452 | part5_darksector_conclusions.tex | qDbdelta | g4 | 0.2557 | 2.556828530000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.34, -0.9, column "delta"
+453 | part5_darksector_conclusions.tex | qDbv | f4 | 0.7517 | 7.517135500000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.34, -0.9, column "v0"
+454 | part5_darksector_conclusions.tex | qDbwz | f4 | -0.9228 | -9.227880000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.34, -0.9, column "w0_fit"
+455 | part5_darksector_conclusions.tex | qDbwa | f4 | -0.1479 | -1.478790000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.34, -0.9, column "wa_fit"
+456 | part5_darksector_conclusions.tex | qDbth | f3 | 0.750 | 7.504570000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.34, -0.9, column "theta_today"
+457 | part5_darksector_conclusions.tex | qDbm | s4 | 3.123 | 3.123150000000e+00 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.34, -0.9, column "m_A/H0"
+458 | part5_darksector_conclusions.tex | qDcF | n0 | 0.34 | 3.400000000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.34, -0.82, column "F"
+459 | part5_darksector_conclusions.tex | cutD | f3 | 1.971 | 1.970865551659e+00 | reports/darkenergy/results_rust.tsv, row "II. F = 0.34: cutoff k_max / M_Pl"
+460 | part5_darksector_conclusions.tex | qDcwt | f2 | -0.82 | -8.200000000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.34, -0.82, column "w0_target"
+461 | part5_darksector_conclusions.tex | qDcdelta | g4 | 0.3265 | 3.264660760000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.34, -0.82, column "delta"
+462 | part5_darksector_conclusions.tex | qDcv | f4 | 0.8063 | 8.063261800000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.34, -0.82, column "v0"
+463 | part5_darksector_conclusions.tex | qDcwz | f4 | -0.8617 | -8.616880000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.34, -0.82, column "w0_fit"
+464 | part5_darksector_conclusions.tex | qDcwa | f4 | -0.2656 | -2.656420000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.34, -0.82, column "wa_fit"
+465 | part5_darksector_conclusions.tex | qDcth | f3 | 0.993 | 9.930380000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.34, -0.82, column "theta_today"
+466 | part5_darksector_conclusions.tex | qDcm | s4 | 3.235 | 3.234611000000e+00 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.34, -0.82, column "m_A/H0"
+467 | part5_darksector_conclusions.tex | qDdF | n0 | 0.34 | 3.400000000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.34, -0.7, column "F"
+468 | part5_darksector_conclusions.tex | cutD | f3 | 1.971 | 1.970865551659e+00 | reports/darkenergy/results_rust.tsv, row "II. F = 0.34: cutoff k_max / M_Pl"
+469 | part5_darksector_conclusions.tex | qDdwt | f2 | -0.70 | -7.000000000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.34, -0.7, column "w0_target"
+470 | part5_darksector_conclusions.tex | qDddelta | g4 | 0.3923 | 3.923402040000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.34, -0.7, column "delta"
+471 | part5_darksector_conclusions.tex | qDdv | f4 | 0.8906 | 8.905562900000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.34, -0.7, column "v0"
+472 | part5_darksector_conclusions.tex | qDdwz | f4 | -0.7710 | -7.710370000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.34, -0.7, column "w0_fit"
+473 | part5_darksector_conclusions.tex | qDdwa | f4 | -0.4415 | -4.415120000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.34, -0.7, column "wa_fit"
+474 | part5_darksector_conclusions.tex | qDdth | f3 | 1.258 | 1.258118000000e+00 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.34, -0.7, column "theta_today"
+475 | part5_darksector_conclusions.tex | qDdm | s4 | 3.399 | 3.399362000000e+00 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.34, -0.7, column "m_A/H0"
+476 | part5_darksector_conclusions.tex | qEaF | n0 | 1 | 1.000000000000e+00 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 1, -0.95, column "F"
 477 | part5_darksector_conclusions.tex | cutE | f3 | 5.797 | 5.796663387232e+00 | reports/darkenergy/results_rust.tsv, row "II. F = 1: cutoff k_max / M_Pl"
-478 | part5_darksector_conclusions.tex | qEcwt | f2 | -0.82 | -8.200000000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 1, -0.82, column "w0_target"
-479 | part5_darksector_conclusions.tex | qEcdelta | g4 | 1.461 | 1.460591210000e+00 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 1, -0.82, column "delta"
-480 | part5_darksector_conclusions.tex | qEcv | f4 | 1.5529 | 1.552943220000e+00 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 1, -0.82, column "v0"
-481 | part5_darksector_conclusions.tex | qEcwz | f4 | -0.8304 | -8.304170000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 1, -0.82, column "w0_fit"
-482 | part5_darksector_conclusions.tex | qEcwa | f4 | -0.2712 | -2.712400000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 1, -0.82, column "wa_fit"
-483 | part5_darksector_conclusions.tex | qEcth | f3 | 1.769 | 1.769299000000e+00 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 1, -0.82, column "theta_today"
-484 | part5_darksector_conclusions.tex | qEcm | s4 | 1.526 | 1.526242000000e+00 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 1, -0.82, column "m_A/H0"
-485 | part5_darksector_conclusions.tex | qEdF | n0 | 1 | 1.000000000000e+00 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 1, -0.7, column "F"
+478 | part5_darksector_conclusions.tex | qEawt | f2 | -0.95 | -9.500000000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 1, -0.95, column "w0_target"
+479 | part5_darksector_conclusions.tex | qEadelta | g4 | 0.9497 | 9.497423650000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 1, -0.95, column "delta"
+480 | part5_darksector_conclusions.tex | qEav | f4 | 0.9241 | 9.241277800000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 1, -0.95, column "v0"
+481 | part5_darksector_conclusions.tex | qEawz | f4 | -0.9523 | -9.523130000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 1, -0.95, column "w0_fit"
+482 | part5_darksector_conclusions.tex | qEawa | f4 | -0.0759 | -7.590400000000e-02 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 1, -0.95, column "wa_fit"
+483 | part5_darksector_conclusions.tex | qEath | f3 | 1.109 | 1.109156000000e+00 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 1, -0.95, column "theta_today"
+484 | part5_darksector_conclusions.tex | qEam | s4 | 1.177 | 1.177366000000e+00 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 1, -0.95, column "m_A/H0"
+485 | part5_darksector_conclusions.tex | qEbF | n0 | 1 | 1.000000000000e+00 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 1, -0.9, column "F"
 486 | part5_darksector_conclusions.tex | cutE | f3 | 5.797 | 5.796663387232e+00 | reports/darkenergy/results_rust.tsv, row "II. F = 1: cutoff k_max / M_Pl"
-487 | part5_darksector_conclusions.tex | qEdwt | f2 | -0.70 | -7.000000000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 1, -0.7, column "w0_target"
-488 | part5_darksector_conclusions.tex | qEddelta | g4 | 1.640 | 1.639868830000e+00 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 1, -0.7, column "delta"
-489 | part5_darksector_conclusions.tex | qEdv | f4 | 2.1452 | 2.145223020000e+00 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 1, -0.7, column "v0"
-490 | part5_darksector_conclusions.tex | qEdwz | f4 | -0.7205 | -7.204610000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 1, -0.7, column "w0_fit"
-491 | part5_darksector_conclusions.tex | qEdwa | f4 | -0.4491 | -4.491010000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 1, -0.7, column "wa_fit"
-492 | part5_darksector_conclusions.tex | qEdth | f3 | 2.046 | 2.045603000000e+00 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 1, -0.7, column "theta_today"
-493 | part5_darksector_conclusions.tex | qEdm | s4 | 1.794 | 1.793832000000e+00 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 1, -0.7, column "m_A/H0"
-494 | part5_darksector_conclusions.tex | wtargetC | f2 | -0.82 | -8.200000000000e-01 | not computed by a program: a parameter chosen by the project; typed into its programs
-495 | part5_darksector_conclusions.tex | obsAwz | f2 | -0.84 | -8.400000000000e-01 | not computed by a program: DES Collaboration, arXiv:2605.27221 (2026); the value was read in the abstract on 5 December 2026 and is typed into the program darkenergy.wls
-496 | part5_darksector_conclusions.tex | obsAwzup | f2 | 0.06 | 6.000000000000e-02 | not computed by a program: DES Collaboration, arXiv:2605.27221 (2026); the value was read in the abstract on 5 December 2026 and is typed into the program darkenergy.wls
-497 | part5_darksector_conclusions.tex | obsAwzdown | f2 | 0.07 | 7.000000000000e-02 | not computed by a program: DES Collaboration, arXiv:2605.27221 (2026); the value was read in the abstract on 5 December 2026 and is typed into the program darkenergy.wls
-498 | part5_darksector_conclusions.tex | obsAwa | f2 | -0.53 | -5.300000000000e-01 | not computed by a program: DES Collaboration, arXiv:2605.27221 (2026); the value was read in the abstract on 5 December 2026 and is typed into the program darkenergy.wls
-499 | part5_darksector_conclusions.tex | obsAwaup | f2 | 0.33 | 3.300000000000e-01 | not computed by a program: DES Collaboration, arXiv:2605.27221 (2026); the value was read in the abstract on 5 December 2026 and is typed into the program darkenergy.wls
-500 | part5_darksector_conclusions.tex | obsAwadown | f2 | 0.28 | 2.800000000000e-01 | not computed by a program: DES Collaboration, arXiv:2605.27221 (2026); the value was read in the abstract on 5 December 2026 and is typed into the program darkenergy.wls
-501 | part5_darksector_conclusions.tex | obsBwz | f2 | -0.82 | -8.200000000000e-01 | not computed by a program: DES Collaboration, arXiv:2605.27221 (2026); the value was read in the abstract on 5 December 2026 and is typed into the program darkenergy.wls
-502 | part5_darksector_conclusions.tex | obsBwzerr | f2 | 0.05 | 5.000000000000e-02 | not computed by a program: DES Collaboration, arXiv:2605.27221 (2026); the value was read in the abstract on 5 December 2026 and is typed into the program darkenergy.wls
-503 | part5_darksector_conclusions.tex | obsBwa | f2 | -0.63 | -6.300000000000e-01 | not computed by a program: DES Collaboration, arXiv:2605.27221 (2026); the value was read in the abstract on 5 December 2026 and is typed into the program darkenergy.wls
-504 | part5_darksector_conclusions.tex | obsBwaup | f2 | 0.21 | 2.100000000000e-01 | not computed by a program: DES Collaboration, arXiv:2605.27221 (2026); the value was read in the abstract on 5 December 2026 and is typed into the program darkenergy.wls
-505 | part5_darksector_conclusions.tex | obsBwadown | f2 | 0.18 | 1.800000000000e-01 | not computed by a program: DES Collaboration, arXiv:2605.27221 (2026); the value was read in the abstract on 5 December 2026 and is typed into the program darkenergy.wls
-506 | part5_darksector_conclusions.tex | obsBsig | f1 | 3.0 | 3.000000000000e+00 | not computed by a program: DES Collaboration, arXiv:2605.27221 (2026); the value was read in the abstract on 5 December 2026 and is typed into the program darkenergy.wls
-507 | part5_darksector_conclusions.tex | slopeC | f1 | 2.2 | 2.230714669533e+00 | arithmetic: -qCcwa/(1+qCcwz)   (the ratio -w_a/(1+w_0) of the fitted numbers for the present equation of state -0.82)
-508 | part5_darksector_conclusions.tex | slopeA | f1 | 2.4 | 2.441875208542e+00 | arithmetic: -qAcwa/(1+qAcwz)   (the ratio -w_a/(1+w_0) of the fitted numbers for the present equation of state -0.82)
-509 | part5_darksector_conclusions.tex | obsAratio | f1 | 3.3 | 3.312500000000e+00 | arithmetic: -obsAwa/(1+obsAwz)   (the ratio -w_a/(1+w_0) of the central values of the first observational result)
-510 | part5_darksector_conclusions.tex | obsBratio | f1 | 3.5 | 3.500000000000e+00 | arithmetic: -obsBwa/(1+obsBwz)   (the ratio -w_a/(1+w_0) of the central values of the second observational result)
-511 | part5_darksector_conclusions.tex | wtargetD | f2 | -0.70 | -7.000000000000e-01 | not computed by a program: a parameter chosen by the project; typed into its programs
-512 | part5_darksector_conclusions.tex | qCdwz | f3 | -0.845 | -8.447910000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1725, -0.7, column "w0_fit"
-513 | part5_darksector_conclusions.tex | qCdwa | f3 | -0.347 | -3.465050000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1725, -0.7, column "wa_fit"
-514 | part5_darksector_conclusions.tex | sigwzC | af1 | 0.5 | -4.958200000000e-01 | arithmetic: (qCdwz-obsBwz)/obsBwzerr   (distance of the fitted w_0 (cutoff at the Planck mass, present value -0.70) from the observed one, in standard deviations)
-515 | part5_darksector_conclusions.tex | sigwaC | af1 | 1.3 | 1.349976190476e+00 | arithmetic: (qCdwa-obsBwa)/obsBwaup   (distance of the fitted w_a (cutoff at the Planck mass, present value -0.70) from the observed one, in standard deviations)
-516 | part5_darksector_conclusions.tex | obsBpast | f2 | -1.45 | -1.450000000000e+00 | arithmetic: obsBwz+obsBwa   (the equation of state in the distant past according to the central values of the second observational result, w_0 + w_a)
-517 | part5_darksector_conclusions.tex | wtargetA | f2 | -0.95 | -9.500000000000e-01 | not computed by a program: a parameter chosen by the project; typed into its programs
-518 | part5_darksector_conclusions.tex | wtargetB | f2 | -0.90 | -9.000000000000e-01 | not computed by a program: a parameter chosen by the project; typed into its programs
-519 | part5_darksector_conclusions.tex | wtargetC | f2 | -0.82 | -8.200000000000e-01 | not computed by a program: a parameter chosen by the project; typed into its programs
-520 | part5_darksector_conclusions.tex | wtargetD | f2 | -0.70 | -7.000000000000e-01 | not computed by a program: a parameter chosen by the project; typed into its programs
-521 | part5_darksector_conclusions.tex | mdskC | e1 | 4\times10^{-61} | 3.570478013123e-61 | reports/darkenergy/results_python.tsv, row "III. F = 0.1725: ratio m_ds / k_max"
-522 | part5_darksector_conclusions.tex | cutA | f1 | 0.3 | 2.898331693616e-01 | reports/darkenergy/results_rust.tsv, row "II. F = 0.05: cutoff k_max / M_Pl"
-523 | part5_darksector_conclusions.tex | qCadelta | f2 | 0.02 | 1.899330460000e-02 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1725, -0.95, column "delta"
-524 | part5_darksector_conclusions.tex | qCddelta | f2 | 0.04 | 4.121732670000e-02 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1725, -0.7, column "delta"
-525 | part5_darksector_conclusions.tex | chanceC | f3 | 0.011 | 1.077013977650e-02 | reports/darkenergy/results_python.tsv, row "III. F = 0.1725: chance delta/pi that a random starting angle is this close to the top (w_0 = -0.82)"
-526 | part5_darksector_conclusions.tex | wtargetC | f2 | -0.82 | -8.200000000000e-01 | not computed by a program: a parameter chosen by the project; typed into its programs
-527 | part5_darksector_conclusions.tex | cutB | f2 | 0.58 | 5.796663387232e-01 | reports/darkenergy/results_rust.tsv, row "II. F = 0.1: cutoff k_max / M_Pl"
-528 | part5_darksector_conclusions.tex | chanceB | e1 | 3\times10^{-4} | 3.019171177129e-04 | reports/darkenergy/results_python.tsv, row "III. F = 0.1: chance delta/pi that a random starting angle is this close to the top (w_0 = -0.82)"
-529 | part5_darksector_conclusions.tex | Gpair | i0 | 12 | 1.200000000000e+01 | reports/superfluid/results_rust.tsv, row "G_pair"
-530 | part5_darksector_conclusions.tex | OmegaAcoef | e3 | 3.28\times10^{-4} | 3.277361639925e-04 | reports/darkenergy/results_python.tsv, row "III. axial mode as cold matter: Omega_A / [(m_A/H_0)^(1/2) (f_A theta_i/Mbar)^2]"
-531 | part5_darksector_conclusions.tex | Omegarad | e3 | 9.21\times10^{-5} | 9.207133630169e-05 | reports/darkenergy/results_python.tsv, row "III. radiation today (photons and three kinds of massless neutrinos): Omega_rad"
-532 | part5_darksector_conclusions.tex | fuzzyA | e1 | 2\times10^{-20} | 2.000000000000e-20 | not computed by a program: K. K. Rogers and H. V. Peiris, arXiv:2007.12705: lower limit in eV; read in the summary given by a search tool on 5 December 2026; also typed into darkenergy.py
-533 | part5_darksector_conclusions.tex | fuzzyB | e1 | 3\times10^{-19} | 3.000000000000e-19 | not computed by a program: N. Dalal and A. Kravtsov, arXiv:2203.05750: lower limit in eV; read in the summary given by a search tool on 5 December 2026; also typed into darkenergy.py
-534 | part5_darksector_conclusions.tex | fuzzyAF | f4 | 0.0147 | 1.470042274695e-02 | reports/darkenergy/results_python.tsv, row "III. m_A = 2e-20 eV: f_A theta_i / Mbar for which the axial mode is all of the cold dark matter"
-535 | part5_darksector_conclusions.tex | fuzzyAcut | f3 | 0.085 | 8.521340231406e-02 | reports/darkenergy/results_python.tsv, row "III. m_A = 2e-20 eV: cutoff k_max / M_Pl for theta_i = 1"
-536 | part5_darksector_conclusions.tex | fuzzyBF | f4 | 0.0075 | 7.469766209441e-03 | reports/darkenergy/results_python.tsv, row "III. m_A = 3e-19 eV: f_A theta_i / Mbar for which the axial mode is all of the cold dark matter"
-537 | part5_darksector_conclusions.tex | fuzzyBcut | f3 | 0.043 | 4.329972029745e-02 | reports/darkenergy/results_python.tsv, row "III. m_A = 3e-19 eV: cutoff k_max / M_Pl for theta_i = 1"
-538 | part5_darksector_conclusions.tex | mstarPlanckGeV | e1 | 5\times10^{18} | 5.229624785015e+18 | arithmetic: mstar*MPlGeV   (the mass of the dark spinor in GeV when the cutoff is the Planck mass)
-539 | part5_darksector_conclusions.tex | mphase | i0 | 300 | 3.002509441126e+02 | reports/darkenergy/results_python.tsv, row "III. dwarf galaxy (10^7 solar masses within 300 pc): mass of the dark spinor for which the degenerate gas has this size, in eV"
-540 | part5_darksector_conclusions.tex | cutball | e2 | 4.5\times10^{5} | 4.500000000000e+05 | not computed by a program: a parameter chosen by the project; typed into its programs (the cutoff, in GeV, above which every ball is lighter than the microlensing limit)
-541 | part5_darksector_conclusions.tex | ximax | f3 | 0.505 | 5.048348064863e-01 | reports/darkenergy/results_python.tsv, row "III. largest temperature ratio xi of the zeugon gas"
-542 | part5_darksector_conclusions.tex | gIdecay | f1 | 12.5 | 1.253346302304e+01 | arithmetic: 2*mstar/mY   (the coupling above which a boson Y could decay into a pair of dark spinors: 2 m_star/(m_Y/g_I))
-543 | part5_darksector_conclusions.tex | fuzzyA | e1 | 2\times10^{-20} | 2.000000000000e-20 | not computed by a program: K. K. Rogers and H. V. Peiris, arXiv:2007.12705: lower limit in eV; read in the summary given by a search tool on 5 December 2026; also typed into darkenergy.py
-544 | part5_darksector_conclusions.tex | fuzzyBGeV | e1 | 2\times10^{16} | 1.819129497529e+16 | reports/darkenergy/results_python.tsv, row "III. m_A = 3e-19 eV: the same, f_A theta_i in GeV"
-545 | part5_darksector_conclusions.tex | fuzzyAGeV | e1 | 4\times10^{16} | 3.580028061832e+16 | reports/darkenergy/results_python.tsv, row "III. m_A = 2e-20 eV: the same, f_A theta_i in GeV"
-546 | part5_darksector_conclusions.tex | torsioncut | f2 | 0.92 | 9.213177319236e-01 | arithmetic: math.sqrt(Gpair/(4.5*math.pi))   (the cutoff, in Planck masses, at which the torsion pairing coupling equals the benchmark pairing coupling)
-547 | part5_darksector_conclusions.tex | cutA | f1 | 0.3 | 2.898331693616e-01 | reports/darkenergy/results_rust.tsv, row "II. F = 0.05: cutoff k_max / M_Pl"
-548 | part5_darksector_conclusions.tex | Mmax | f2 | 1.24 | 1.240691109804e+00 | reports/gravity/results_rust.tsv, row "maximum mass, paired: M_max"
-549 | part5_darksector_conclusions.tex | slopeC | f1 | 2.2 | 2.230714669533e+00 | arithmetic: -qCcwa/(1+qCcwz)   (the ratio -w_a/(1+w_0) of the fitted numbers for the present equation of state -0.82)
-550 | part5_darksector_conclusions.tex | slopeA | f1 | 2.4 | 2.441875208542e+00 | arithmetic: -qAcwa/(1+qAcwz)   (the ratio -w_a/(1+w_0) of the fitted numbers for the present equation of state -0.82)
-551 | part5_darksector_conclusions.tex | dNeffcoef | f2 | 4.40 | 4.403204662458e+00 | reports/darkenergy/results_python.tsv, row "III. zeugon gas: Delta N_eff / xi^4"
-552 | part5_darksector_conclusions.tex | Mmax | f2 | 1.24 | 1.240691109804e+00 | reports/gravity/results_rust.tsv, row "maximum mass, paired: M_max"
-553 | part5_darksector_conclusions.tex | pairingeffect | ap0 | 16 | -1.622068318520e-01 | reports/gravity/results_rust.tsv, row "effect of the pairing on the maximum mass: M_max(paired)/M_max(unpaired) - 1"
-554 | part5_darksector_conclusions.tex | nckexact | i0 | 135 | 1.350000000000e+02 | arithmetic: nckdark+nckaxial+nckcoupling+nckflrw+nckmetrics+ncktorsion+ncklordA+ncklordB+nckdict+nckmodes+nckalgebra   (the number of all exact checks made with the Wolfram Language)
-555 | part6_appendices.tex | MPlGeV | e5 | 1.2209\times10^{19} | 1.220890000000e+19 | not computed by a program: the Planck mass in GeV; typed into the programs from the assistant's knowledge of the literature
-556 | part6_appendices.tex | mds | f2 | 0.05 | 5.000000000000e-02 | reports/dark/first_breaking_rust.tsv, row "m_ds"
-557 | part6_appendices.tex | GP | i0 | 30 | 3.000000000000e+01 | reports/dark/first_breaking_rust.tsv, row "G_P (broken benchmark)"
-558 | part6_appendices.tex | muN | f1 | 0.6 | 6.000000000000e-01 | reports/superfluid/results_rust.tsv, row "mu_N"
-559 | part6_appendices.tex | Gpair | i0 | 12 | 1.200000000000e+01 | reports/superfluid/results_rust.tsv, row "G_pair"
-560 | part6_appendices.tex | firstexc | f4 | 0.1887 | 1.887426798900e-01 | reports/superfluid/results_rust.tsv, row "first excited state (one broken pair): 2 min_k E_-"
-561 | part6_appendices.tex | xizero | f4 | -0.1717 | -1.716547121350e-01 | arithmetic: mstar-muN   (the energy variable of the pair state of zero momentum, m_star - mu_N)
-562 | part6_appendices.tex | Ezero | f4 | 0.1959 | 1.958859106186e-01 | arithmetic: math.sqrt((mstar-muN)**2+gapHS**2)   (the quasi-particle energy at zero momentum, sqrt((m_star-mu_N)^2+Delta_0^2))
-563 | part6_appendices.tex | occzero | f3 | 0.938 | 9.381497158037e-01 | arithmetic: 0.5*(1-(mstar-muN)/math.sqrt((mstar-muN)**2+gapHS**2))   (the occupation of the pair state of zero momentum, (1/2)(1 - xi/E))
-564 | part6_appendices.tex | gapHS | f4 | 0.0944 | 9.437133982700e-02 | reports/superfluid/results_rust.tsv, row "Delta_0 (HS, gap equation)"
-565 | part6_appendices.tex | VHS | ae3 | 1.15\times10^{-4} | -1.153706112500e-04 | reports/superfluid/results_rust.tsv, row "ground state: V_HS(Delta_0) (condensation energy density)"
-566 | part6_appendices.tex | nckexact | i0 | 135 | 1.350000000000e+02 | arithmetic: nckdark+nckaxial+nckcoupling+nckflrw+nckmetrics+ncktorsion+ncklordA+ncklordB+nckdict+nckmodes+nckalgebra   (the number of all exact checks made with the Wolfram Language)
-567 | part6_appendices.tex | ncklordrust | i0 | 17 | 1.700000000000e+01 | reports/lord/checks_rust.tsv, number of rows
-568 | part6_appendices.tex | nckalgebrarust | i0 | 13 | 1.300000000000e+01 | reports/manuscript/algebra_rust.tsv, number of rows
-569 | part6_appendices.tex | nckalgebra | i0 | 13 | 1.300000000000e+01 | reports/manuscript/algebra_wolfram.tsv, number of rows
-570 | part6_appendices.tex | ncklord | i0 | 44 | 4.400000000000e+01 | arithmetic: ncklordA+ncklordB   (the number of exact checks of Lord's Sections 1 and 4)
-571 | part6_appendices.tex | nckdict | i0 | 8 | 8.000000000000e+00 | reports/lord/dictionary_wolfram.tsv, number of rows
-572 | part6_appendices.tex | nckdark | i0 | 11 | 1.100000000000e+01 | reports/dark/algebra_wolfram.tsv, number of rows
-573 | part6_appendices.tex | nckcoupling | i0 | 11 | 1.100000000000e+01 | reports/gravity/coupling_wolfram.tsv, number of rows
-574 | part6_appendices.tex | nckflrw | i0 | 6 | 6.000000000000e+00 | reports/gravity/flrw_wolfram.tsv, number of rows
-575 | part6_appendices.tex | nckmetrics | i0 | 9 | 9.000000000000e+00 | reports/gravity/metrics_wolfram.tsv, number of rows
-576 | part6_appendices.tex | ncktorsion | i0 | 13 | 1.300000000000e+01 | reports/gravity/torsion_wolfram.tsv, number of rows
-577 | part6_appendices.tex | nckmodes | i0 | 10 | 1.000000000000e+01 | reports/modes/checks_wolfram.tsv, number of rows
-578 | part6_appendices.tex | nckaxial | i0 | 10 | 1.000000000000e+01 | reports/darkenergy/axial_wolfram.tsv, number of rows
-579 | part6_appendices.tex | fbagree | e1 | 2\times10^{-9} | 1.593259968402e-09 | arithmetic: max(abs(upsPy/ups-1), abs(upsWl/ups-1))   (the largest relative difference of the order parameter of the first breaking among the Rust, Python and Wolfram programs)
-580 | part6_appendices.tex | dHSCJT | e1 | 3\times10^{-9} | 2.878824845200e-09 | reports/superfluid/results_rust.tsv, row "check |Delta_HS - Delta_CJT|"
-581 | part6_appendices.tex | sfagree | e1 | 3\times10^{-8} | 2.728582648714e-08 | arithmetic: max(abs(gapPy/gapHS-1), abs(gapWl/gapHS-1))   (the largest relative difference of the gap among the Rust, Python and Wolfram programs)
-582 | part6_appendices.tex | smallmax | e1 | 7\times10^{-11} | 6.825440213021e-11 | arithmetic: max(smallmaxPy, smallmaxWl)   (the largest relative difference of the three programs on the small system)
-583 | part6_appendices.tex | ballagree | e1 | 2\times10^{-8} | 2.007892163647e-08 | arithmetic: max(ballPy, ballWl, abs(MmaxPy), abs(MmaxWl))   (the largest relative difference among the three programs in the radius and the mass of three balls and in the largest mass)
-584 | part6_appendices.tex | pywmax | e1 | 7\times10^{-8} | 6.621750003877e-08 | arithmetic: max(abs(pywA-wtargetC), abs(pywB-wtargetC), abs(pywC-wtargetC), abs(pywD-wtargetC), abs(pywE-wtargetC))   (the largest difference between the present equation of state found by the Python program and the target -0.82)
+487 | part5_darksector_conclusions.tex | qEbwt | f2 | -0.90 | -9.000000000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 1, -0.9, column "w0_target"
+488 | part5_darksector_conclusions.tex | qEbdelta | g4 | 1.226 | 1.225767230000e+00 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 1, -0.9, column "delta"
+489 | part5_darksector_conclusions.tex | qEbv | f4 | 1.1647 | 1.164650040000e+00 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 1, -0.9, column "v0"
+490 | part5_darksector_conclusions.tex | qEbwz | f4 | -0.9051 | -9.050770000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 1, -0.9, column "w0_fit"
+491 | part5_darksector_conclusions.tex | qEbwa | f4 | -0.1514 | -1.513720000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 1, -0.9, column "wa_fit"
+492 | part5_darksector_conclusions.tex | qEbth | f3 | 1.453 | 1.453021000000e+00 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 1, -0.9, column "theta_today"
+493 | part5_darksector_conclusions.tex | qEbm | s4 | 1.322 | 1.321732000000e+00 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 1, -0.9, column "m_A/H0"
+494 | part5_darksector_conclusions.tex | qEcF | n0 | 1 | 1.000000000000e+00 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 1, -0.82, column "F"
+495 | part5_darksector_conclusions.tex | cutE | f3 | 5.797 | 5.796663387232e+00 | reports/darkenergy/results_rust.tsv, row "II. F = 1: cutoff k_max / M_Pl"
+496 | part5_darksector_conclusions.tex | qEcwt | f2 | -0.82 | -8.200000000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 1, -0.82, column "w0_target"
+497 | part5_darksector_conclusions.tex | qEcdelta | g4 | 1.461 | 1.460591210000e+00 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 1, -0.82, column "delta"
+498 | part5_darksector_conclusions.tex | qEcv | f4 | 1.5529 | 1.552943220000e+00 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 1, -0.82, column "v0"
+499 | part5_darksector_conclusions.tex | qEcwz | f4 | -0.8304 | -8.304170000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 1, -0.82, column "w0_fit"
+500 | part5_darksector_conclusions.tex | qEcwa | f4 | -0.2712 | -2.712400000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 1, -0.82, column "wa_fit"
+501 | part5_darksector_conclusions.tex | qEcth | f3 | 1.769 | 1.769299000000e+00 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 1, -0.82, column "theta_today"
+502 | part5_darksector_conclusions.tex | qEcm | s4 | 1.526 | 1.526242000000e+00 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 1, -0.82, column "m_A/H0"
+503 | part5_darksector_conclusions.tex | qEdF | n0 | 1 | 1.000000000000e+00 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 1, -0.7, column "F"
+504 | part5_darksector_conclusions.tex | cutE | f3 | 5.797 | 5.796663387232e+00 | reports/darkenergy/results_rust.tsv, row "II. F = 1: cutoff k_max / M_Pl"
+505 | part5_darksector_conclusions.tex | qEdwt | f2 | -0.70 | -7.000000000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 1, -0.7, column "w0_target"
+506 | part5_darksector_conclusions.tex | qEddelta | g4 | 1.640 | 1.639868830000e+00 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 1, -0.7, column "delta"
+507 | part5_darksector_conclusions.tex | qEdv | f4 | 2.1452 | 2.145223020000e+00 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 1, -0.7, column "v0"
+508 | part5_darksector_conclusions.tex | qEdwz | f4 | -0.7205 | -7.204610000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 1, -0.7, column "w0_fit"
+509 | part5_darksector_conclusions.tex | qEdwa | f4 | -0.4491 | -4.491010000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 1, -0.7, column "wa_fit"
+510 | part5_darksector_conclusions.tex | qEdth | f3 | 2.046 | 2.045603000000e+00 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 1, -0.7, column "theta_today"
+511 | part5_darksector_conclusions.tex | qEdm | s4 | 1.794 | 1.793832000000e+00 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 1, -0.7, column "m_A/H0"
+512 | part5_darksector_conclusions.tex | wtargetC | f2 | -0.82 | -8.200000000000e-01 | not computed by a program: a parameter chosen by the project; typed into its programs
+513 | part5_darksector_conclusions.tex | obsAwz | f2 | -0.84 | -8.400000000000e-01 | not computed by a program: DES Collaboration, arXiv:2605.27221 (2026); the value was read in the abstract on 5 December 2026 and is typed into the program darkenergy.wls
+514 | part5_darksector_conclusions.tex | obsAwzup | f2 | 0.06 | 6.000000000000e-02 | not computed by a program: DES Collaboration, arXiv:2605.27221 (2026); the value was read in the abstract on 5 December 2026 and is typed into the program darkenergy.wls
+515 | part5_darksector_conclusions.tex | obsAwzdown | f2 | 0.07 | 7.000000000000e-02 | not computed by a program: DES Collaboration, arXiv:2605.27221 (2026); the value was read in the abstract on 5 December 2026 and is typed into the program darkenergy.wls
+516 | part5_darksector_conclusions.tex | obsAwa | f2 | -0.53 | -5.300000000000e-01 | not computed by a program: DES Collaboration, arXiv:2605.27221 (2026); the value was read in the abstract on 5 December 2026 and is typed into the program darkenergy.wls
+517 | part5_darksector_conclusions.tex | obsAwaup | f2 | 0.33 | 3.300000000000e-01 | not computed by a program: DES Collaboration, arXiv:2605.27221 (2026); the value was read in the abstract on 5 December 2026 and is typed into the program darkenergy.wls
+518 | part5_darksector_conclusions.tex | obsAwadown | f2 | 0.28 | 2.800000000000e-01 | not computed by a program: DES Collaboration, arXiv:2605.27221 (2026); the value was read in the abstract on 5 December 2026 and is typed into the program darkenergy.wls
+519 | part5_darksector_conclusions.tex | obsBwz | f2 | -0.82 | -8.200000000000e-01 | not computed by a program: DES Collaboration, arXiv:2605.27221 (2026); the value was read in the abstract on 5 December 2026 and is typed into the program darkenergy.wls
+520 | part5_darksector_conclusions.tex | obsBwzerr | f2 | 0.05 | 5.000000000000e-02 | not computed by a program: DES Collaboration, arXiv:2605.27221 (2026); the value was read in the abstract on 5 December 2026 and is typed into the program darkenergy.wls
+521 | part5_darksector_conclusions.tex | obsBwa | f2 | -0.63 | -6.300000000000e-01 | not computed by a program: DES Collaboration, arXiv:2605.27221 (2026); the value was read in the abstract on 5 December 2026 and is typed into the program darkenergy.wls
+522 | part5_darksector_conclusions.tex | obsBwaup | f2 | 0.21 | 2.100000000000e-01 | not computed by a program: DES Collaboration, arXiv:2605.27221 (2026); the value was read in the abstract on 5 December 2026 and is typed into the program darkenergy.wls
+523 | part5_darksector_conclusions.tex | obsBwadown | f2 | 0.18 | 1.800000000000e-01 | not computed by a program: DES Collaboration, arXiv:2605.27221 (2026); the value was read in the abstract on 5 December 2026 and is typed into the program darkenergy.wls
+524 | part5_darksector_conclusions.tex | obsBsig | f1 | 3.0 | 3.000000000000e+00 | not computed by a program: DES Collaboration, arXiv:2605.27221 (2026); the value was read in the abstract on 5 December 2026 and is typed into the program darkenergy.wls
+525 | part5_darksector_conclusions.tex | slopeC | f1 | 2.2 | 2.230714669533e+00 | arithmetic: -qCcwa/(1+qCcwz)   (the ratio -w_a/(1+w_0) of the fitted numbers for the present equation of state -0.82)
+526 | part5_darksector_conclusions.tex | slopeA | f1 | 2.4 | 2.441875208542e+00 | arithmetic: -qAcwa/(1+qAcwz)   (the ratio -w_a/(1+w_0) of the fitted numbers for the present equation of state -0.82)
+527 | part5_darksector_conclusions.tex | obsAratio | f1 | 3.3 | 3.312500000000e+00 | arithmetic: -obsAwa/(1+obsAwz)   (the ratio -w_a/(1+w_0) of the central values of the first observational result)
+528 | part5_darksector_conclusions.tex | obsBratio | f1 | 3.5 | 3.500000000000e+00 | arithmetic: -obsBwa/(1+obsBwz)   (the ratio -w_a/(1+w_0) of the central values of the second observational result)
+529 | part5_darksector_conclusions.tex | wtargetD | f2 | -0.70 | -7.000000000000e-01 | not computed by a program: a parameter chosen by the project; typed into its programs
+530 | part5_darksector_conclusions.tex | qCdwz | f3 | -0.845 | -8.447910000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1725, -0.7, column "w0_fit"
+531 | part5_darksector_conclusions.tex | qCdwa | f3 | -0.347 | -3.465050000000e-01 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1725, -0.7, column "wa_fit"
+532 | part5_darksector_conclusions.tex | sigwzC | af1 | 0.5 | -4.958200000000e-01 | arithmetic: (qCdwz-obsBwz)/obsBwzerr   (distance of the fitted w_0 (cutoff at the Planck mass, present value -0.70) from the observed one, in standard deviations)
+533 | part5_darksector_conclusions.tex | sigwaC | af1 | 1.3 | 1.349976190476e+00 | arithmetic: (qCdwa-obsBwa)/obsBwaup   (distance of the fitted w_a (cutoff at the Planck mass, present value -0.70) from the observed one, in standard deviations)
+534 | part5_darksector_conclusions.tex | obsBpast | f2 | -1.45 | -1.450000000000e+00 | arithmetic: obsBwz+obsBwa   (the equation of state in the distant past according to the central values of the second observational result, w_0 + w_a)
+535 | part5_darksector_conclusions.tex | wtargetA | f2 | -0.95 | -9.500000000000e-01 | not computed by a program: a parameter chosen by the project; typed into its programs
+536 | part5_darksector_conclusions.tex | wtargetB | f2 | -0.90 | -9.000000000000e-01 | not computed by a program: a parameter chosen by the project; typed into its programs
+537 | part5_darksector_conclusions.tex | wtargetC | f2 | -0.82 | -8.200000000000e-01 | not computed by a program: a parameter chosen by the project; typed into its programs
+538 | part5_darksector_conclusions.tex | wtargetD | f2 | -0.70 | -7.000000000000e-01 | not computed by a program: a parameter chosen by the project; typed into its programs
+539 | part5_darksector_conclusions.tex | mdskC | e1 | 4\times10^{-61} | 3.570478013123e-61 | reports/darkenergy/results_python.tsv, row "III. F = 0.1725: ratio m_ds / k_max"
+540 | part5_darksector_conclusions.tex | cutA | f1 | 0.3 | 2.898331693616e-01 | reports/darkenergy/results_rust.tsv, row "II. F = 0.05: cutoff k_max / M_Pl"
+541 | part5_darksector_conclusions.tex | qCadelta | f2 | 0.02 | 1.899330460000e-02 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1725, -0.95, column "delta"
+542 | part5_darksector_conclusions.tex | qCddelta | f2 | 0.04 | 4.121732670000e-02 | reports/darkenergy/quintessence_rust.tsv, row with first column(s) 0.1725, -0.7, column "delta"
+543 | part5_darksector_conclusions.tex | chanceC | f3 | 0.011 | 1.077013977650e-02 | reports/darkenergy/results_python.tsv, row "III. F = 0.1725: chance delta/pi that a random starting angle is this close to the top (w_0 = -0.82)"
+544 | part5_darksector_conclusions.tex | wtargetC | f2 | -0.82 | -8.200000000000e-01 | not computed by a program: a parameter chosen by the project; typed into its programs
+545 | part5_darksector_conclusions.tex | cutB | f2 | 0.58 | 5.796663387232e-01 | reports/darkenergy/results_rust.tsv, row "II. F = 0.1: cutoff k_max / M_Pl"
+546 | part5_darksector_conclusions.tex | chanceB | e1 | 3\times10^{-4} | 3.019171177129e-04 | reports/darkenergy/results_python.tsv, row "III. F = 0.1: chance delta/pi that a random starting angle is this close to the top (w_0 = -0.82)"
+547 | part5_darksector_conclusions.tex | Gpair | i0 | 12 | 1.200000000000e+01 | reports/superfluid/results_rust.tsv, row "G_pair"
+548 | part5_darksector_conclusions.tex | OmegaAcoef | e3 | 3.28\times10^{-4} | 3.277361639925e-04 | reports/darkenergy/results_python.tsv, row "III. axial mode as cold matter: Omega_A / [(m_A/H_0)^(1/2) (f_A theta_i/Mbar)^2]"
+549 | part5_darksector_conclusions.tex | Omegarad | e3 | 9.21\times10^{-5} | 9.207133630169e-05 | reports/darkenergy/results_python.tsv, row "III. radiation today (photons and three kinds of massless neutrinos): Omega_rad"
+550 | part5_darksector_conclusions.tex | fuzzyA | e1 | 2\times10^{-20} | 2.000000000000e-20 | not computed by a program: K. K. Rogers and H. V. Peiris, arXiv:2007.12705: lower limit in eV; read in the summary given by a search tool on 5 December 2026; also typed into darkenergy.py
+551 | part5_darksector_conclusions.tex | fuzzyB | e1 | 3\times10^{-19} | 3.000000000000e-19 | not computed by a program: N. Dalal and A. Kravtsov, arXiv:2203.05750: lower limit in eV; read in the summary given by a search tool on 5 December 2026; also typed into darkenergy.py
+552 | part5_darksector_conclusions.tex | fuzzyAF | f4 | 0.0147 | 1.470042274695e-02 | reports/darkenergy/results_python.tsv, row "III. m_A = 2e-20 eV: f_A theta_i / Mbar for which the axial mode is all of the cold dark matter"
+553 | part5_darksector_conclusions.tex | fuzzyAcut | f3 | 0.085 | 8.521340231406e-02 | reports/darkenergy/results_python.tsv, row "III. m_A = 2e-20 eV: cutoff k_max / M_Pl for theta_i = 1"
+554 | part5_darksector_conclusions.tex | fuzzyBF | f4 | 0.0075 | 7.469766209441e-03 | reports/darkenergy/results_python.tsv, row "III. m_A = 3e-19 eV: f_A theta_i / Mbar for which the axial mode is all of the cold dark matter"
+555 | part5_darksector_conclusions.tex | fuzzyBcut | f3 | 0.043 | 4.329972029745e-02 | reports/darkenergy/results_python.tsv, row "III. m_A = 3e-19 eV: cutoff k_max / M_Pl for theta_i = 1"
+556 | part5_darksector_conclusions.tex | mstarPlanckGeV | e1 | 5\times10^{18} | 5.229624785015e+18 | arithmetic: mstar*MPlGeV   (the mass of the dark spinor in GeV when the cutoff is the Planck mass)
+557 | part5_darksector_conclusions.tex | mphase | i0 | 300 | 3.002509441126e+02 | reports/darkenergy/results_python.tsv, row "III. dwarf galaxy (10^7 solar masses within 300 pc): mass of the dark spinor for which the degenerate gas has this size, in eV"
+558 | part5_darksector_conclusions.tex | cutball | e2 | 4.5\times10^{5} | 4.500000000000e+05 | not computed by a program: a parameter chosen by the project; typed into its programs (the cutoff, in GeV, above which every ball is lighter than the microlensing limit)
+559 | part5_darksector_conclusions.tex | ximax | f3 | 0.505 | 5.048348064863e-01 | reports/darkenergy/results_python.tsv, row "III. largest temperature ratio xi of the zeugon gas"
+560 | part5_darksector_conclusions.tex | gIdecay | f1 | 12.5 | 1.253346302304e+01 | arithmetic: 2*mstar/mY   (the coupling above which a boson Y could decay into a pair of dark spinors: 2 m_star/(m_Y/g_I))
+561 | part5_darksector_conclusions.tex | fuzzyA | e1 | 2\times10^{-20} | 2.000000000000e-20 | not computed by a program: K. K. Rogers and H. V. Peiris, arXiv:2007.12705: lower limit in eV; read in the summary given by a search tool on 5 December 2026; also typed into darkenergy.py
+562 | part5_darksector_conclusions.tex | fuzzyBGeV | e1 | 2\times10^{16} | 1.819129497529e+16 | reports/darkenergy/results_python.tsv, row "III. m_A = 3e-19 eV: the same, f_A theta_i in GeV"
+563 | part5_darksector_conclusions.tex | fuzzyAGeV | e1 | 4\times10^{16} | 3.580028061832e+16 | reports/darkenergy/results_python.tsv, row "III. m_A = 2e-20 eV: the same, f_A theta_i in GeV"
+564 | part5_darksector_conclusions.tex | torsioncut | f2 | 0.92 | 9.213177319236e-01 | arithmetic: math.sqrt(Gpair/(4.5*math.pi))   (the cutoff, in Planck masses, at which the torsion pairing coupling equals the benchmark pairing coupling)
+565 | part5_darksector_conclusions.tex | cutA | f1 | 0.3 | 2.898331693616e-01 | reports/darkenergy/results_rust.tsv, row "II. F = 0.05: cutoff k_max / M_Pl"
+566 | part5_darksector_conclusions.tex | Mmax | f2 | 1.24 | 1.240691109804e+00 | reports/gravity/results_rust.tsv, row "maximum mass, paired: M_max"
+567 | part5_darksector_conclusions.tex | slopeC | f1 | 2.2 | 2.230714669533e+00 | arithmetic: -qCcwa/(1+qCcwz)   (the ratio -w_a/(1+w_0) of the fitted numbers for the present equation of state -0.82)
+568 | part5_darksector_conclusions.tex | slopeA | f1 | 2.4 | 2.441875208542e+00 | arithmetic: -qAcwa/(1+qAcwz)   (the ratio -w_a/(1+w_0) of the fitted numbers for the present equation of state -0.82)
+569 | part5_darksector_conclusions.tex | dNeffcoef | f2 | 4.40 | 4.403204662458e+00 | reports/darkenergy/results_python.tsv, row "III. zeugon gas: Delta N_eff / xi^4"
+570 | part5_darksector_conclusions.tex | Mmax | f2 | 1.24 | 1.240691109804e+00 | reports/gravity/results_rust.tsv, row "maximum mass, paired: M_max"
+571 | part5_darksector_conclusions.tex | pairingeffect | ap0 | 16 | -1.622068318520e-01 | reports/gravity/results_rust.tsv, row "effect of the pairing on the maximum mass: M_max(paired)/M_max(unpaired) - 1"
+572 | part5_darksector_conclusions.tex | nckexact | i0 | 143 | 1.430000000000e+02 | arithmetic: nckdark+nckaxial+nckcoupling+nckflrw+nckmetrics+ncktorsion+ncklordA+ncklordB+nckdict+nckmodes+nckalgebra+nckpair   (the number of all exact checks made with the Wolfram Language)
+573 | part6_appendices.tex | MPlGeV | e5 | 1.2209\times10^{19} | 1.220890000000e+19 | not computed by a program: the Planck mass in GeV; typed into the programs from the assistant's knowledge of the literature
+574 | part6_appendices.tex | mds | f2 | 0.05 | 5.000000000000e-02 | reports/dark/first_breaking_rust.tsv, row "m_ds"
+575 | part6_appendices.tex | GP | i0 | 30 | 3.000000000000e+01 | reports/dark/first_breaking_rust.tsv, row "G_P (broken benchmark)"
+576 | part6_appendices.tex | muN | f1 | 0.6 | 6.000000000000e-01 | reports/superfluid/results_rust.tsv, row "mu_N"
+577 | part6_appendices.tex | Gpair | i0 | 12 | 1.200000000000e+01 | reports/superfluid/results_rust.tsv, row "G_pair"
+578 | part6_appendices.tex | firstexc | f4 | 0.1887 | 1.887426798900e-01 | reports/superfluid/results_rust.tsv, row "first excited state (one broken pair): 2 min_k E_-"
+579 | part6_appendices.tex | xizero | f4 | -0.1717 | -1.716547121350e-01 | arithmetic: mstar-muN   (the energy variable of the pair state of zero momentum, m_star - mu_N)
+580 | part6_appendices.tex | Ezero | f4 | 0.1959 | 1.958859106186e-01 | arithmetic: math.sqrt((mstar-muN)**2+gapHS**2)   (the quasi-particle energy at zero momentum, sqrt((m_star-mu_N)^2+Delta_0^2))
+581 | part6_appendices.tex | occzero | f3 | 0.938 | 9.381497158037e-01 | arithmetic: 0.5*(1-(mstar-muN)/math.sqrt((mstar-muN)**2+gapHS**2))   (the occupation of the pair state of zero momentum, (1/2)(1 - xi/E))
+582 | part6_appendices.tex | gapHS | f4 | 0.0944 | 9.437133982700e-02 | reports/superfluid/results_rust.tsv, row "Delta_0 (HS, gap equation)"
+583 | part6_appendices.tex | VHS | ae3 | 1.15\times10^{-4} | -1.153706112500e-04 | reports/superfluid/results_rust.tsv, row "ground state: V_HS(Delta_0) (condensation energy density)"
+584 | part6_appendices.tex | nckexact | i0 | 143 | 1.430000000000e+02 | arithmetic: nckdark+nckaxial+nckcoupling+nckflrw+nckmetrics+ncktorsion+ncklordA+ncklordB+nckdict+nckmodes+nckalgebra+nckpair   (the number of all exact checks made with the Wolfram Language)
+585 | part6_appendices.tex | ncklordrust | i0 | 17 | 1.700000000000e+01 | reports/lord/checks_rust.tsv, number of rows
+586 | part6_appendices.tex | nckalgebrarust | i0 | 13 | 1.300000000000e+01 | reports/manuscript/algebra_rust.tsv, number of rows
+587 | part6_appendices.tex | nckalgebra | i0 | 13 | 1.300000000000e+01 | reports/manuscript/algebra_wolfram.tsv, number of rows
+588 | part6_appendices.tex | ncklord | i0 | 44 | 4.400000000000e+01 | arithmetic: ncklordA+ncklordB   (the number of exact checks of Lord's Sections 1 and 4)
+589 | part6_appendices.tex | nckdict | i0 | 8 | 8.000000000000e+00 | reports/lord/dictionary_wolfram.tsv, number of rows
+590 | part6_appendices.tex | nckdark | i0 | 11 | 1.100000000000e+01 | reports/dark/algebra_wolfram.tsv, number of rows
+591 | part6_appendices.tex | nckcoupling | i0 | 11 | 1.100000000000e+01 | reports/gravity/coupling_wolfram.tsv, number of rows
+592 | part6_appendices.tex | nckflrw | i0 | 6 | 6.000000000000e+00 | reports/gravity/flrw_wolfram.tsv, number of rows
+593 | part6_appendices.tex | nckmetrics | i0 | 9 | 9.000000000000e+00 | reports/gravity/metrics_wolfram.tsv, number of rows
+594 | part6_appendices.tex | ncktorsion | i0 | 13 | 1.300000000000e+01 | reports/gravity/torsion_wolfram.tsv, number of rows
+595 | part6_appendices.tex | nckmodes | i0 | 10 | 1.000000000000e+01 | reports/modes/checks_wolfram.tsv, number of rows
+596 | part6_appendices.tex | nckpair | i0 | 8 | 8.000000000000e+00 | reports/pair/checks_wolfram.tsv, number of rows
+597 | part6_appendices.tex | nckaxial | i0 | 10 | 1.000000000000e+01 | reports/darkenergy/axial_wolfram.tsv, number of rows
+598 | part6_appendices.tex | fbagree | e1 | 2\times10^{-9} | 1.593259968402e-09 | arithmetic: max(abs(upsPy/ups-1), abs(upsWl/ups-1))   (the largest relative difference of the order parameter of the first breaking among the Rust, Python and Wolfram programs)
+599 | part6_appendices.tex | dHSCJT | e1 | 3\times10^{-9} | 2.878824845200e-09 | reports/superfluid/results_rust.tsv, row "check |Delta_HS - Delta_CJT|"
+600 | part6_appendices.tex | sfagree | e1 | 3\times10^{-8} | 2.728582648714e-08 | arithmetic: max(abs(gapPy/gapHS-1), abs(gapWl/gapHS-1))   (the largest relative difference of the gap among the Rust, Python and Wolfram programs)
+601 | part6_appendices.tex | smallmax | e1 | 7\times10^{-11} | 6.825440213021e-11 | arithmetic: max(smallmaxPy, smallmaxWl)   (the largest relative difference of the three programs on the small system)
+602 | part6_appendices.tex | ballagree | e1 | 2\times10^{-8} | 2.007892163647e-08 | arithmetic: max(ballPy, ballWl, abs(MmaxPy), abs(MmaxWl))   (the largest relative difference among the three programs in the radius and the mass of three balls and in the largest mass)
+603 | part6_appendices.tex | pywmax | e1 | 7\times10^{-8} | 6.621750003877e-08 | arithmetic: max(abs(pywA-wtargetC), abs(pywB-wtargetC), abs(pywC-wtargetC), abs(pywD-wtargetC), abs(pywE-wtargetC))   (the largest difference between the present equation of state found by the Python program and the target -0.82)
 ~~~~
 <!-- GQ:END -->
 
@@ -831,14 +853,14 @@ the symbols of the project; what the reading found is in Section 8.
 File `reports/manuscript/symbols_used.txt`:
 
 ```
-lines    392
-bytes    26953
-sha256   d7b451ceca662f996e6d7bc874fb1e8424cf1a20fb45faa48b62f75a43fa5d95
+lines    396
+bytes    27240
+sha256   295d5173ae585660dac5f92b50016b177268d4d31fde1a9fee4ea05ee35b0643
 ```
 
 ~~~~
 The letters of the mathematics of the manuscript "Toward Quantum Gravity"
-137 letters; 655 forms at the base level, 396 forms inside subscripts and superscripts.
+137 letters; 662 forms at the base level, 399 forms inside subscripts and superscripts.
 Each entry: the form, and in brackets how often it occurs.
 'base': the letter with what stands in front of it and behind it.
 'script': the letter stands inside the subscript or superscript shown.
@@ -852,13 +874,13 @@ Greek Delta, base: \Delta [46]   \Delta_0 [31]   \Delta_0^2 [8]   \Delta_1 [4]  
       [4]   \Delta_{\mathrm{KS}} [4]   \delta\Delta_1 [4]   \delta\Delta_2 [4]
       \Delta_\infty [3]   \Delta^* [1]   \Delta^2 [1]
 Greek Delta, script: \varphi_\Delta [16]   \delta\varphi_\Delta [1]
-Greek delta, base: \delta [26]   \delta^3 [5]   \delta_{\mathrm{A}} [5]   \delta^K_J [2]
+Greek delta, base: \delta [26]   \delta^3 [6]   \delta_{\mathrm{A}} [5]   \delta^K_J [2]
       \delta^L_J [2]   \delta_{ab} [2]   \delta_{jk} [2]   \delta^K_I [1]   \delta^L_I [1]
 Greek ell, base: \ell [6]
 Greek ell, script: E_\ell [12]   \mathsf{w}_\ell [11]   \sum_\ell [9]   \xi_\ell [8]
       \vec{\mathsf{s}}_\ell [5]   \mathsf{s}_{\ell,1} [4]   \mathsf{s}_{\ell,2} [4]
       \mathsf{s}_{\ell,3} [4]   \vec{\mathsf{b}}_\ell [4]
-Greek epsilon, base: \epsilon_k [8]
+Greek epsilon, base: \epsilon_k [11]   \epsilon_{k'} [3]
 Greek eta, base: \eta_{IJ} [6]   \eta_{\mu\nu} [4]   \eta^{IJ} [3]   \eta^{\mu\nu} [3]
       \eta [1]   \eta^{IK} [1]   \eta^{JK} [1]
 Greek Gamma, base: \Gamma^{\mathrm{Lord}}_I [8]   \mathsf{\Gamma} [8]
@@ -866,7 +888,7 @@ Greek Gamma, base: \Gamma^{\mathrm{Lord}}_I [8]   \mathsf{\Gamma} [8]
       [3]   \Gamma^{\mathrm{Lord}}_\nu [2]   \Gamma^\lambda{}_{\nu\mu} [1]
       \Gamma^\rho{}_{\mu I} [1]   \Gamma^\rho{}_{\nu\mu} [1]
       \Gamma^{\mathrm{Lord}\,\prime}_I [1]
-Greek gamma, base: \gamma^\mu [29]   \gamma^{\mathrm{ch}} [17]   \gamma^I [15]   \gamma^J
+Greek gamma, base: \gamma^\mu [29]   \gamma^{\mathrm{ch}} [21]   \gamma^I [15]   \gamma^J
       [10]   \gamma^K [10]   \gamma^\nu [10]   \gamma^0 [9]   \gamma [4]   \gamma^j [4]
       \gamma_J [4]   \gamma^2 [3]   \gamma^5 [3]   \gamma^{JK}_{\mathrm{Lord}} [3]
       \gamma^1 [2]   \gamma^3 [2]   \gamma^\kappa [2]   \gamma^\rho [2]
@@ -893,10 +915,10 @@ Greek mu, script: \gamma^\mu [29]   \partial_\mu [24]   \mathcal{D}_\mu [16]
       \Theta_{\mu\nu} [6]   \mathcal{A}_\mu [6]   \mathcal{Y}^\iota_\mu [6]
       \mathfrak{e}_I{}^\mu [6]   \omega^I{}_{J\mu} [6]   R^I{}_{J\mu\nu} [5]
       \bar\sigma^\mu [5]   \mathcal{B}_{\mu\nu} [5]   \mathcal{Y}^\iota_{\mu\nu} [5]
-      \mathcal{Z}_\mu [5]   \sigma^\mu [5]   \eta_{\mu\nu} [4]   \nabla_\mu [4]
-      \omega_{IJ\mu} [4]   g^{\mu\nu} [4]   k_\mu [4]   v^\mu [4]   \Gamma^\rho{}_{\mu\nu}
-      [3]   \Gamma^{\mathrm{Lord}}_\mu [3]   \eta^{\mu\nu} [3]   \mathcal{Y}^1_\mu [3]
-      \mathcal{Y}^2_\mu [3]   \mathcal{Y}^\pm_\mu [3]   \omega^{\mathrm{LC}}_{IJ\mu} [3]
+      \mathcal{Z}_\mu [5]   \sigma^\mu [5]   \eta_{\mu\nu} [4]   \mathcal{Y}^1_\mu [4]
+      \mathcal{Y}^2_\mu [4]   \nabla_\mu [4]   \omega_{IJ\mu} [4]   g^{\mu\nu} [4]   k_\mu
+      [4]   v^\mu [4]   \Gamma^\rho{}_{\mu\nu} [3]   \Gamma^{\mathrm{Lord}}_\mu [3]
+      \eta^{\mu\nu} [3]   \mathcal{Y}^\pm_\mu [3]   \omega^{\mathrm{LC}}_{IJ\mu} [3]
       \partial^\mu [3]   R_{\mu\nu} [2]   \gamma_\mu [2]   \mathcal{B}^{\mu\nu} [2]
       \mathcal{T}^\rho{}_{\mu\nu} [2]   \mathcal{Y}^3_\mu [2]   \mathcal{Y}^{\iota\,\mu\nu}
       [2]   \mathsf{a}^\mu [2]   \mathsf{p}_\mu [2]   \omega^K{}_{J\mu} [2]   ]_{\mu\nu} [2]
@@ -938,7 +960,7 @@ Greek Phi, base: \Phi_{\mathrm{gr}}' [3]   \Phi_{\mathrm{gr}} [1]
 Greek Phi, script: e^{\Phi_{\mathrm{gr}}(0)} [2]   e^{2\Phi_{\mathrm{gr}}(r)} [1]
       e^{\Phi_{\mathrm{gr}}(r)} [1]
 Greek phi, base: \delta\phi [5]   \delta\phi^2 [1]
-Greek pi, base: \pi [24]   \pi^2 [7]
+Greek pi, base: \pi [26]   \pi^2 [7]
 Greek Psi, base: \Psi [60]   \bar\Psi [22]   \Psi' [5]   \Psi_a [3]   \Psi^{\mathsf{T}} [2]
       \Psi_b [2]   \Psi^\dagger [1]   \Psi^\dagger_b [1]   \hat\Psi_{\mathrm{ds}} [1]
       \partial\bar\Psi [1]
@@ -959,12 +981,12 @@ Greek sigma, base: \sigma_0 [9]   \sigma_\mu [7]   \sigma^I [6]   \bar\sigma^\mu
       \sigma^\mu [5]   \sigma_2 [5]   \sigma_3 [5]   \sigma_j [5]   \sigma_1 [4]
       \bar\sigma^I [2]   \bar\sigma^J [2]   \sigma^J [2]   \sigma_k [2]   \vec\sigma_{(+)}
       [2]   \vec\sigma_{(-)} [2]   \sigma_I [1]   \sigma_\nu [1]   \sigma_l [1]
-Greek tau, base: \tau_\iota [13]   \tau_3 [5]   \tau_1 [1]   \tau_2 [1]   \tau_{1,2} [1]
+Greek tau, base: \tau_\iota [13]   \tau_3 [7]   \tau_1 [3]   \tau_2 [3]   \tau_{1,2} [1]
 Greek Theta, base: \Theta_{\mu\nu} [6]
-Greek theta, base: \theta_{\mathrm{i}} [7]
+Greek theta, base: \theta_\star [19]   \theta_{\mathrm{i}} [7]
 Greek Upsilon, base: \Upsilon^\iota [20]   \vec\Upsilon [5]   \Upsilon^1 [1]   \Upsilon^2
       [1]   \delta\Upsilon^3 [1]   \delta\Upsilon^{1,2} [1]
-Greek upsilon, base: \upsilon_\star [20]   \upsilon [13]   \upsilon^2 [5]   \upsilon_\star^2
+Greek upsilon, base: \upsilon_\star [21]   \upsilon [13]   \upsilon^2 [5]   \upsilon_\star^2
       [3]
 Greek varepsilon, base: \varepsilon_{\mathrm{LC}}^{IJKL} [4]
       \varepsilon_{\mathrm{LC}}^{0123} [2]   \varepsilon_{\mathrm{LC}\,IJKL} [1]
@@ -1006,17 +1028,19 @@ italic d, base: d [56]   d_I [15]   d^4 [6]   d^3 [2]   d_J [2]   d_K [1]   d_{I
 italic E, base: E [11]   E^-_k [8]   E_\ell [8]   E^+_k [5]   E^\mp_k [2]   E_\ell^2 [2]
       E_\ell^3 [1]   E_\ell^5 [1]
 italic e, base: e^{-im_\star t} [3]   e^{\Phi_{\mathrm{gr}}(0)} [2]   e^{(\cdot)} [1]
-      e^{-imt} [1]   e^{2\Phi_{\mathrm{gr}}(r)} [1]   e^{\Phi_{\mathrm{gr}}(r)} [1]
-      e^{i\alpha_{\mathrm{g}}} [1]   e^{i\varphi_\Delta(x)} [1]
+      e^{-imt} [1]   e^{-m_{\mathcal{Y}}r} [1]   e^{2\Phi_{\mathrm{gr}}(r)} [1]
+      e^{\Phi_{\mathrm{gr}}(r)} [1]   e^{i\alpha_{\mathrm{g}}} [1]   e^{i\varphi_\Delta(x)}
+      [1]
 italic F, base: F_{\mathrm{A}} [6]
 italic f, base: f_{\mathrm{A}} [12]   f_{\mathrm{A}}^2 [5]
-italic G, base: G_{\mathrm{pair}} [27]   G_{\mathrm{P}} [18]   G_{\mathrm{XXX}} [9]
-      G_{\mathrm{Newton}} [7]   G_{\mathrm{gq}} [6]   G_{\mathcal{Z}} [5]
+italic G, base: G_{\mathrm{pair}} [29]   G_{\mathrm{P}} [22]   G_{\mathrm{XXX}} [9]
+      G_{\mathrm{Newton}} [7]   G_{\mathcal{Z}} [6]   G_{\mathrm{gq}} [6]
       G_{\mathrm{crit}} [4]   G^{\mathrm{torsion}}_{\mathrm{pair}} [3]   G_{\mathrm{cg}} [3]
-      G_{\mathrm{ncg}} [3]   G_{\mathrm{Newton}}^{-1/2} [2]   G_{\mathrm{Newton}}^3 [1]
-      G_{\mathrm{P}}^2 [1]
-italic g, base: g_{\mathrm{I}} [28]   g_{\mathrm{N}} [24]   g_{\mathrm{Lord}} [12]
-      g_{\mathrm{I}}^2 [9]   g_{\mu\nu} [7]   g^{\mu\nu} [4]   g_{\mathrm{N}}^2 [4]
+      G_{\mathrm{ncg}} [3]   G^{\mathrm{ds}}_{\mathrm{like}} [2]
+      G^{\mathrm{ds}}_{\mathrm{pair}} [2]   G_{\mathrm{Newton}}^{-1/2} [2]
+      G_{\mathrm{Newton}}^3 [1]   G_{\mathrm{P}}^2 [1]
+italic g, base: g_{\mathrm{I}} [30]   g_{\mathrm{N}} [24]   g_{\mathrm{Lord}} [12]
+      g_{\mathrm{I}}^2 [11]   g_{\mu\nu} [7]   g_{\mathrm{N}}^2 [5]   g^{\mu\nu} [4]
       g^{\kappa\nu} [1]
 italic H, base: H_0 [13]   H_{\mathrm{FL}} [8]   H_{\mathrm{FL}}^2 [5]   H_0^2 [2]   \hat H
       [2]
@@ -1036,7 +1060,7 @@ italic I, script: \gamma^I [15]   d_I [15]   \mathfrak{e}^I [10]   \omega^I [9]
       \omega'^I [1]   \omega_{IJK} [1]   \omega_{JI\mu} [1]   \sigma_I [1]   \sum_{I'} [1]
       \varepsilon_{\mathrm{LC}\,IJKL} [1]   ]_{JI} [1]   a^{\mathrm{Lord}}_{IJ} [1]
       a^{\mathrm{Lord}}_{IKJ} [1]   a^{\mathrm{Lord}}_{\mu IJ} [1]   d_{I'} [1]
-italic i, base: i [53]
+italic i, base: i [57]
 italic i, script: e^{-im_\star t} [3]   e^{-imt} [1]   e^{i\alpha_{\mathrm{g}}} [1]
       e^{i\varphi_\Delta(x)} [1]
 italic J, base: J [2]
@@ -1066,14 +1090,14 @@ italic K, script: \gamma^K [10]   \mathfrak{K}_{IJK} [6]   \omega^K [4]
       \mathfrak{K}_{JIK} [1]   \mathfrak{e}^K [1]   \omega^I{}_{K\mu} [1]
       \omega^I{}_{K\nu} [1]   \omega_{IJK} [1]   \varepsilon_{\mathrm{LC}\,IJKL} [1]
       a^{\mathrm{Lord}}_{IJ}{}^K [1]   a^{\mathrm{Lord}}_{IKJ} [1]   d_K [1]   v_K [1]
-italic k, base: k [17]   k^2 [9]   \vec{k} [8]   k_\mu [4]   \vec{k}' [2]   k'^\mu [1]
-      k'_\mu [1]   k^3 [1]
-italic k, script: \int_k [9]   E^-_k [8]   \epsilon_k [8]   \xi^-_k [8]   E^+_k [5]
-      \xi^+_k [5]   \hat c^{(\pm)}_{\vec{k},s} [3]   \xi^\mp_k [3]   E^\mp_k [2]
-      \delta_{jk} [2]   \mathbf{e}_k [2]   \sigma_k [2]   \hat c^{(+)}_{\vec{k},\downarrow}
-      [1]   \hat c^{(+)}_{\vec{k},\uparrow} [1]   \hat c^{(-)}_{-\vec{k},\downarrow} [1]
-      \hat c^{(-)}_{-\vec{k},\uparrow} [1]   \hat c^{(\pm)\dagger}_{\vec{k},s} [1]
-      \sum_{\vec{k},s,\pm} [1]   \sum_{\vec{k}} [1]
+italic k, base: k [20]   \vec{k} [12]   k^2 [9]   \vec{k}' [6]   k_\mu [4]   k' [3]   k'^\mu
+      [1]   k'_\mu [1]   k^3 [1]
+italic k, script: \epsilon_k [11]   \int_k [9]   E^-_k [8]   \xi^-_k [8]   E^+_k [5]
+      \xi^+_k [5]   \epsilon_{k'} [3]   \hat c^{(\pm)}_{\vec{k},s} [3]   \xi^\mp_k [3]
+      E^\mp_k [2]   \delta_{jk} [2]   \mathbf{e}_k [2]   \sigma_k [2]   \hat
+      c^{(+)}_{\vec{k},\downarrow} [1]   \hat c^{(+)}_{\vec{k},\uparrow} [1]   \hat
+      c^{(-)}_{-\vec{k},\downarrow} [1]   \hat c^{(-)}_{-\vec{k},\uparrow} [1]   \hat
+      c^{(\pm)\dagger}_{\vec{k},s} [1]   \sum_{\vec{k},s,\pm} [1]   \sum_{\vec{k}} [1]
 italic L, base: L [2]
 italic L, script: \varepsilon_{\mathrm{LC}}^{IJKL} [4]   \delta^L [3]   \gamma^{KL} [2]
       )^L [1]   \gamma^L [1]   \gamma_L [1]   \mathcal{J}_{\mathrm{ax}\,L} [1]
@@ -1085,12 +1109,13 @@ italic M, base: M_{\mathrm{LL}} [42]   M_{\mathrm{Pl}} [21]   M [10]   \bar{M}_{
       [9]   M^2 [8]   M_{\mathrm{Pl}}^3 [7]   M_{\mathrm{ball}} [7]
       \bar{M}_{\mathrm{Pl}}^2 [3]   M_{\mathrm{Pl}}^2 [2]   M_{\max} [2]   M_\pm [1]
       M_\pm^2 [1]
-italic m, base: m_{\mathrm{ds}} [26]   m_\star [18]   m_\star^2 [12]   m_{\mathrm{A}} [12]
-      m_{\mathrm{ds}}^2 [12]   m_{\mathcal{Y}} [7]   m_{\mathrm{mode}} [7]   m [6]
+italic m, base: m_{\mathrm{ds}} [27]   m_\star [21]   m_\star^2 [14]   m_{\mathcal{Y}} [12]
+      m_{\mathrm{A}} [12]   m_{\mathrm{ds}}^2 [12]   m_{\mathrm{mode}} [7]   m [6]
       m_{\mathrm{gr}} [5]   m_{\mathrm{D}} [4]   m_{\mathrm{D}}^2 [4]   m_{\mathrm{mag}} [3]
-      m_{\mathrm{el}} [2]   m_{\mathrm{mode}}^2 [2]   m^2 [1]   m^8 [1]   m_{\mathcal{Z}}
-      [1]   m_{\mathcal{Z}}^2 [1]   m_{\mathrm{ds}}^4 [1]   m_{\mathrm{gr}}' [1]
-italic m, script: e^{-im_\star t} [3]   e^{-imt} [1]
+      m_{\mathrm{el}} [2]   m_{\mathrm{mode}}^2 [2]   m^2 [1]   m^8 [1]   m_{\mathcal{Y}}^2
+      [1]   m_{\mathcal{Z}} [1]   m_{\mathcal{Z}}^2 [1]   m_{\mathrm{ds}}^4 [1]
+      m_{\mathrm{gr}}' [1]
+italic m, script: e^{-im_\star t} [3]   e^{-imt} [1]   e^{-m_{\mathcal{Y}}r} [1]
 italic N, base: N_{\mathrm{LL}} [19]   N_{\mathrm{eff}} [3]   N_{\mathrm{f}} [3]
 italic n, base: n_{\mathrm{N}} [33]   n^\iota [4]   n [2]
 italic n, script: 1_n [2]   \int_{n_{\mathrm{N}}(\mu_{\mathrm{N}})} [1]
@@ -1105,8 +1130,9 @@ italic R, base: R [11]   R_{\mathrm{ball}} [6]   R^I{}_{J\mu\nu} [5]   R^{\mathr
       R_{\kappa\nu} [2]   R_{\mathrm{ball}}^3 [2]   R_{\mu\nu} [2]   R^\rho{}_{\kappa\mu\nu}
       [1]   R^\rho{}_{\kappa\rho\nu} [1]   R^{\mathrm{Lord}}_{\mu\nu\rho\kappa} [1]
       R_{IJ\mu\nu} [1]   R_{\mu\nu\rho\kappa} [1]   R_{\rho\kappa\mu\nu} [1]
-italic r, base: r [21]   \vec{r} [5]   r^2 [3]   r^3 [1]
-italic r, script: e^{2\Phi_{\mathrm{gr}}(r)} [1]   e^{\Phi_{\mathrm{gr}}(r)} [1]
+italic r, base: r [24]   \vec{r} [7]   r^2 [3]   r^3 [1]
+italic r, script: e^{-m_{\mathcal{Y}}r} [1]   e^{2\Phi_{\mathrm{gr}}(r)} [1]
+      e^{\Phi_{\mathrm{gr}}(r)} [1]
 italic S, base: S_{\mathrm{Lord}} [14]   S_{\mathrm{Lord}}^\dagger [9]   S_\iota [7]   S [4]
       \hat S [3]   S_\iota^2 [2]   S_{\mathrm{Lord}}^{-1} [1]   \hat S^\dagger [1]
 italic s, base: s [4]   s^2 [3]
@@ -1120,7 +1146,7 @@ italic u, base: u^\mu [2]   u_\mu [1]   u_\nu [1]
 italic V, base: V''_{\mathrm{eff}} [7]   V_{\mathrm{A}0} [7]   V [6]   V_{\mathrm{ds}} [6]
       V_{\mathrm{A}} [5]   V_{\mathrm{c}} [5]   V^{\mathrm{X}}_{\mathrm{eff}} [4]
       V^{\mathrm{CJT}}_{\mathrm{eff}} [3]   V^{\mathrm{HS}}_{\mathrm{eff}} [3]   V_2 [3]
-      V^{\mathrm{KS}}_{\mathrm{eff}} [2]   V_{(+)(-)} [2]   V_{\mathrm{ds}}^{(2)} [1]
+      V_{(+)(-)} [3]   V^{\mathrm{KS}}_{\mathrm{eff}} [2]   V_{\mathrm{ds}}^{(2)} [1]
 italic v, base: v^I [7]   v^J [6]   v^\mu [4]   v_J [3]   v [2]   v'^I [2]   v^\rho [2]
       v_K [1]
 italic w, base: w_0 [13]   w_a [13]   w_{\mathrm{E}} [12]   w_{\mathrm{de}} [10]   w [8]
@@ -1168,9 +1194,9 @@ mathsf D, base: \mathsf{D}_{\mathrm{F}} [4]
 mathsf E, base: \mathsf{E}_{\mathrm{LL}} [18]   \mathsf{E}_{\mathrm{LL}}^{-1} [3]
 mathsf J, base: \mathsf{J} [12]   \mathsf{J}^2 [1]
 mathsf K, base: \mathsf{K}_{11} [8]   \mathsf{K}_{12} [5]   \mathsf{K}_{22} [4]
-mathsf k, base: \mathsf{k}_{\max} [55]   \mathsf{k}_{\max}^2 [36]   \mathsf{k}_{\max}^4 [7]
-      \mathsf{k}_{\mathrm{F}}^2 [6]   \mathsf{k}_{\mathrm{F}} [5]   \mathsf{k}_{\max}^3 [2]
-      \mathsf{k}_{\max}^6 [1]
+mathsf k, base: \mathsf{k}_{\max} [59]   \mathsf{k}_{\max}^2 [41]   \mathsf{k}_{\mathrm{F}}
+      [7]   \mathsf{k}_{\max}^4 [7]   \mathsf{k}_{\mathrm{F}}^2 [6]   \mathsf{k}_{\max}^3
+      [2]   \mathsf{k}_{\max}^6 [1]
 mathsf k, script: \int_0^{\mathsf{k}_{\max}} [2]
 mathsf L, base: \mathsf{L}_{\mathrm{LL}} [12]   \mathsf{L}^{-1} [6]   \mathsf{L} [3]
       \mathsf{L}^I{}_J [3]   \mathsf{L}^I{}_K [2]
@@ -1205,14 +1231,14 @@ mathcal L, base: \mathcal{L}^{\mathrm{X}} [3]   \mathcal{L}^{\mathrm{X}}_{\mathr
 mathcal T, base: \mathcal{T}^\rho{}_{\mu\nu} [2]
 mathcal X, base: \mathcal{X}^I [6]   \mathcal{X}^J [2]
 mathcal Y, base: \mathcal{Y}^\iota_\mu [6]   \mathcal{Y}^\iota_{\mu\nu} [5]
-      \mathcal{Y}^\pm [4]   \mathcal{Y}^1_\mu [3]   \mathcal{Y}^2_\mu [3]
+      \mathcal{Y}^1_\mu [4]   \mathcal{Y}^2_\mu [4]   \mathcal{Y}^\pm [4]
       \mathcal{Y}^\pm_\mu [3]   \mathcal{Y}^3_\mu [2]   \mathcal{Y}^{\iota\,\mu\nu} [2]
       \mathcal{Y} [1]   \mathcal{Y}^+ [1]   \mathcal{Y}^+_\mu [1]   \mathcal{Y}^-_\mu [1]
       \mathcal{Y}^\iota_\nu [1]   \mathcal{Y}^{\iota''}_\nu [1]   \mathcal{Y}^{\iota'}_\mu
       [1]
-mathcal Y, script: m_{\mathcal{Y}} [7]
+mathcal Y, script: m_{\mathcal{Y}} [14]
 mathcal Z, base: \mathcal{Z}_\mu [5]   \mathcal{Z}^\mu [1]
-mathcal Z, script: \xi_{\mathcal{Z}} [8]   G_{\mathcal{Z}} [5]   \alpha_{\mathcal{Z}} [4]
+mathcal Z, script: \xi_{\mathcal{Z}} [8]   G_{\mathcal{Z}} [6]   \alpha_{\mathcal{Z}} [4]
       m_{\mathcal{Z}} [2]
 mathfrak a, base: \mathfrak{a} [6]
 mathfrak b, base: \mathfrak{b}^I{}_\mu [7]   \mathfrak{b} [1]   \mathfrak{b}^I{}_\nu [1]
@@ -1283,15 +1309,15 @@ code/scripts/run_all.sh
 code/scripts/build_all.sh
 ```
 
-The first command runs the 32 programs; the second builds the manuscript and every document of the project.
+The first command runs the 35 programs; the second builds the manuscript and every document of the project.
 
 <!-- GQ:FILE code/scripts/run_all.sh -->
 File `code/scripts/run_all.sh`:
 
 ```
-lines    109
-bytes    7379
-sha256   fead699b41f74f72e3913a9d70f7d4bd642444c7f7ca4b37088de5b09b1b2781
+lines    115
+bytes    7889
+sha256   4f86a381bede47d55d067e4ebd3239fcf2310ee53a97265de05bff3df17997b9
 ```
 
 ~~~~
@@ -1318,11 +1344,14 @@ sha256   fead699b41f74f72e3913a9d70f7d4bd642444c7f7ca4b37088de5b09b1b2781
 # and the files they are run from, as found at the time of the run.
 #
 # USE (from any folder):   code/scripts/run_all.sh
-# The order matters in five places: superfluid_wolfram reads the table written
+# The order matters in six places: superfluid_wolfram reads the table written
 # by superfluid_rust; gravity_python and gravity_wolfram read the results
 # written by gravity_rust; darkenergy_python and darkenergy_wolfram read the
 # results written by darkenergy_rust; modes_python and modes_wolfram read the
-# results written by modes_rust; and the four programs of the manuscript come
+# results written by modes_rust; pair_forces_rust and pair_forces_python read
+# the tables of the first breaking (written by dark_breaking_rust and
+# dark_breaking_python), and pair_forces_python compares itself with the table
+# written by pair_forces_rust; and the four programs of the manuscript come
 # last, in this order: manuscript_numbers reads the result tables of all other
 # programs and writes the registry of the numbers of the manuscript,
 # manuscript_figures reads the result tables and that registry and draws the
@@ -1366,7 +1395,7 @@ run() {
   return 0
 }
 # compile the Rust programs (not timed as runs)
-for c in lord_check dark_breaking superfluid eos gravity darkenergy modes algebra_check; do
+for c in lord_check dark_breaking superfluid eos gravity darkenergy modes pair_forces algebra_check; do
   (cd "code/rust/$c" && timeout -k 10 360 cargo build --release -q) || { echo "build failed: $c"; fail=1; }
 done
 W="code/scripts/wolfram_run.sh"
@@ -1396,6 +1425,9 @@ run darkenergy_wolfram      Wolfram "$W code/wolfram/darkenergy.wls"
 run modes_rust              Rust    "cd code/rust/modes && timeout -k 10 360 cargo run --release -q"
 run modes_python            Python  "timeout -k 10 360 python3 code/python/modes.py"
 run modes_wolfram           Wolfram "$W code/wolfram/modes.wls"
+run pair_forces_wolfram     Wolfram "$W code/wolfram/check_pair_forces.wls"
+run pair_forces_rust        Rust    "cd code/rust/pair_forces && timeout -k 10 360 cargo run --release -q"
+run pair_forces_python      Python  "timeout -k 10 360 python3 code/python/pair_forces.py"
 run manuscript_algebra_rust Rust    "cd code/rust/algebra_check && timeout -k 10 360 cargo run --release -q"
 run manuscript_algebra_wolfram Wolfram "$W code/wolfram/check_manuscript_algebra.wls"
 run manuscript_numbers_python Python "timeout -k 10 360 python3 code/python/manuscript_numbers.py"
@@ -1529,9 +1561,9 @@ exit $bad
 File `code/python/manuscript_numbers.py`:
 
 ```
-lines    674
-bytes    41492
-sha256   56c5f2bc2172c3c34afb60de2ecd0c31aee095af0acac2624f4cb1f3c10b5e19
+lines    698
+bytes    43322
+sha256   6e551a04d6cae4f1ea15ab967ab6bee4c7fd01ae5b08e2bc632264c811968e46
 ```
 
 ~~~~
@@ -1637,6 +1669,9 @@ SOURCES = {
     "sfpy": "reports/superfluid/results_python.tsv",
     "sfwl": "reports/superfluid/results_wolfram.tsv",
     "grwl": "reports/gravity/results_wolfram.tsv",
+    "pf": "reports/pair/forces_rust.tsv",
+    "pfpy": "reports/pair/forces_python.tsv",
+    "ck_pair": "reports/pair/checks_wolfram.tsv",
 }
 
 REGISTRY: dict[str, dict] = {}
@@ -1994,9 +2029,30 @@ N("nckmodes", "ck_modes")
 N("ncklordrust", "ck_lordrust")
 N("nckalgebra", "ck_algebra")
 N("nckalgebrarust", "ck_algebrarust")
+N("nckpair", "ck_pair")
 X("nckgravity", "nckcoupling+nckflrw+nckmetrics+ncktorsion", "the number of exact checks of the coupling to gravity")
 X("ncklord", "ncklordA+ncklordB", "the number of exact checks of Lord's Sections 1 and 4")
-X("nckexact", "nckdark+nckaxial+nckcoupling+nckflrw+nckmetrics+ncktorsion+ncklordA+ncklordB+nckdict+nckmodes+nckalgebra", "the number of all exact checks made with the Wolfram Language")
+X("nckexact", "nckdark+nckaxial+nckcoupling+nckflrw+nckmetrics+ncktorsion+ncklordA+ncklordB+nckdict+nckmodes+nckalgebra+nckpair", "the number of all exact checks made with the Wolfram Language")
+
+# ---- the forces in the pair channels (programs pair_forces) -------------------
+Q("sinsq", "pf", "sine squared")
+Q("Ystrength", "pf", "heavy bosons, slow particles: strength of their Yukawa repulsion in units of the zeugon attraction, 2(1+s^2)")
+Q("Yrange", "pf", "gauge bosons, slow particles: the zeugon wins beyond the distance ln(2(1+s^2)) / m_Y; ln(2(1+s^2))")
+Q("Ycontact", "pf", "heavy bosons, slow particles: contact term g_I^2 s^2/(2 m_Y^2) = 1/(2 f^2)")
+Q("VdsSlowContact", "pf", "V_ds, slow particles: contact potential -G_P s^2")
+X("GPsinsq", "-VdsSlowContact", "the strength G_P sin^2(theta_star) of the contact attraction by the potential between slow particles")
+Q("twokF", "pf", "largest momentum transferred at the Fermi surface, 2 k_F")
+Q("GdsSlow", "pf", "V_ds, pair of the project, coupling for slow particles: G_P s^2/2")
+Q("GdsFS", "pf", "V_ds, pair of the project, coupling at the Fermi surface (k = q = k_F)")
+Q("GdsCut", "pf", "V_ds, pair of the project, coupling at the cutoff (k = q = 1)")
+Q("GdsLikeSlow", "pf", "V_ds, pair of like members, coupling for slow particles")
+Q("GdsLikeFS", "pf", "V_ds, pair of like members, coupling at the Fermi surface")
+Q("GdsLikeCut", "pf", "V_ds, pair of like members, coupling at the cutoff")
+Q("GdsDiff", "pf", "V_ds at the Fermi surface: like members minus pair of the project")
+Q("GdsHalf", "pf", "half of the difference of the two couplings of V_ds at the Fermi surface")
+M("pairdevrust", "pf", "check N", ")")
+M("pairdevpy", "pfpy", "check Q", ")")
+X("pairdev", "max(pairdevrust,pairdevpy)", "the largest deviation of the two numerical programs from the closed forms of the pair forces")
 
 
 # ---- the tables of the manuscript ---------------------------------------------
@@ -2221,11 +2277,11 @@ Execution record of the program `manuscript_numbers_python`:
 program         manuscript_numbers_python
 language        Python
 command         timeout -k 10 360 python3 code/python/manuscript_numbers.py
-started (UTC)   2026-12-05T09:05:26Z
+started (UTC)   2026-12-05T10:32:13Z
 run time        1 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
-output lines    685
-output sha256   054c55d060d83e97d503a1d1c4a70ecd1c62d62b0647e69acad43706e98559fb
+output lines    704
+output sha256   b7ca3705bd73ed41c6c2854e2ea2e7920a5d8864a9cfe6402950aa0ada1791e3
 ```
 
 Complete output of this execution (standard output and error output):
@@ -2912,10 +2968,29 @@ nckmodes         1.000000000000e+01  reports/modes/checks_wolfram.tsv, number of
 ncklordrust      1.700000000000e+01  reports/lord/checks_rust.tsv, number of rows
 nckalgebra       1.300000000000e+01  reports/manuscript/algebra_wolfram.tsv, number of rows
 nckalgebrarust   1.300000000000e+01  reports/manuscript/algebra_rust.tsv, number of rows
+nckpair          8.000000000000e+00  reports/pair/checks_wolfram.tsv, number of rows
 nckgravity       3.900000000000e+01  arithmetic: nckcoupling+nckflrw+nckmetrics+ncktorsion   (the number of exact checks of the coupling to gravity)
 ncklord          4.400000000000e+01  arithmetic: ncklordA+ncklordB   (the number of exact checks of Lord's Sections 1 and 4)
-nckexact         1.350000000000e+02  arithmetic: nckdark+nckaxial+nckcoupling+nckflrw+nckmetrics+ncktorsion+ncklordA+ncklordB+nckdict+nckmodes+nckalgebra   (the number of all exact checks made with the Wolfram Language)
-684 aliases; table: reports/manuscript/numbers_registry.tsv
+nckexact         1.430000000000e+02  arithmetic: nckdark+nckaxial+nckcoupling+nckflrw+nckmetrics+ncktorsion+ncklordA+ncklordB+nckdict+nckmodes+nckalgebra+nckpair   (the number of all exact checks made with the Wolfram Language)
+sinsq            9.863745133892e-01  reports/pair/forces_rust.tsv, row "sine squared"
+Ystrength        3.972749026778e+00  reports/pair/forces_rust.tsv, row "heavy bosons, slow particles: strength of their Yukawa repulsion in units of the zeugon attraction, 2(1+s^2)"
+Yrange           1.379458305136e+00  reports/pair/forces_rust.tsv, row "gauge bosons, slow particles: the zeugon wins beyond the distance ln(2(1+s^2)) / m_Y; ln(2(1+s^2))"
+Ycontact         1.055616174367e+02  reports/pair/forces_rust.tsv, row "heavy bosons, slow particles: contact term g_I^2 s^2/(2 m_Y^2) = 1/(2 f^2)"
+VdsSlowContact  -2.959123540168e+01  reports/pair/forces_rust.tsv, row "V_ds, slow particles: contact potential -G_P s^2"
+GPsinsq          2.959123540168e+01  arithmetic: -VdsSlowContact   (the strength G_P sin^2(theta_star) of the contact attraction by the potential between slow particles)
+twokF            8.402864139419e-01  reports/pair/forces_rust.tsv, row "largest momentum transferred at the Fermi surface, 2 k_F"
+GdsSlow          1.479561770084e+01  reports/pair/forces_rust.tsv, row "V_ds, pair of the project, coupling for slow particles: G_P s^2/2"
+GdsFS            3.863313685593e+00  reports/pair/forces_rust.tsv, row "V_ds, pair of the project, coupling at the Fermi surface (k = q = k_F)"
+GdsCut          -4.043419395818e+00  reports/pair/forces_rust.tsv, row "V_ds, pair of the project, coupling at the cutoff (k = q = 1)"
+GdsLikeSlow      1.479561770084e+01  reports/pair/forces_rust.tsv, row "V_ds, pair of like members, coupling for slow particles"
+GdsLikeFS        1.111811115159e+01  reports/pair/forces_rust.tsv, row "V_ds, pair of like members, coupling at the Fermi surface"
+GdsLikeCut       8.458373309550e+00  reports/pair/forces_rust.tsv, row "V_ds, pair of like members, coupling at the cutoff"
+GdsDiff          7.254797465998e+00  reports/pair/forces_rust.tsv, row "V_ds at the Fermi surface: like members minus pair of the project"
+GdsHalf          3.627398732999e+00  reports/pair/forces_rust.tsv, row "half of the difference of the two couplings of V_ds at the Fermi surface"
+pairdevrust      1.060000000000e-14  reports/pair/forces_rust.tsv, largest absolute value of the rows that begin with "check N" and end with ")"
+pairdevpy        1.776000000000e-15  reports/pair/forces_python.tsv, largest absolute value of the rows that begin with "check Q" and end with ")"
+pairdev          1.060000000000e-14  arithmetic: max(pairdevrust,pairdevpy)   (the largest deviation of the two numerical programs from the closed forms of the pair forces)
+703 aliases; table: reports/manuscript/numbers_registry.tsv
 ~~~~
 <!-- GQ:END -->
 
@@ -3100,18 +3175,18 @@ Execution record of the program `manuscript_make_python`:
 program         manuscript_make_python
 language        Python
 command         timeout -k 10 360 python3 code/python/manuscript_make.py
-started (UTC)   2026-12-05T09:05:32Z
+started (UTC)   2026-12-05T10:32:19Z
 run time        1 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    3
-output sha256   46e518fb5fca2646456ab04f75305596563a07c337ddb0f07c1e9e7a19688ee8
+output sha256   c64029d74a7a03ecab7f2264c6ce630abff4ad717022942d6e1642ca55abb660
 ```
 
 Complete output of this execution (standard output and error output):
 
 ~~~~
 manuscript_make: wrote manuscript/toward_quantum_gravity.tex from 6 source parts
-manuscript_make: 584 numbers put in (506 different aliases); no decimal number is typed by hand
+manuscript_make: 603 numbers put in (522 different aliases); no decimal number is typed by hand
 manuscript_make: table of the numbers: reports/manuscript/numbers_used.tsv
 ~~~~
 <!-- GQ:END -->
@@ -4243,8 +4318,8 @@ Execution record of the program `manuscript_algebra_rust`:
 program         manuscript_algebra_rust
 language        Rust
 command         cd code/rust/algebra_check && timeout -k 10 360 cargo run --release -q
-started (UTC)   2026-12-05T09:05:22Z
-run time        0 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T10:32:08Z
+run time        1 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    17
 output sha256   456b7f7fea2f58f97639d9dc5d3f097417d9ce0e8d7008f4f919cda79fcc0976
@@ -4556,7 +4631,7 @@ Execution record of the program `manuscript_algebra_wolfram`:
 program         manuscript_algebra_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/check_manuscript_algebra.wls
-started (UTC)   2026-12-05T09:05:22Z
+started (UTC)   2026-12-05T10:32:09Z
 run time        4 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    14
@@ -4805,7 +4880,7 @@ Execution record of the program `manuscript_figures_wolfram`:
 program         manuscript_figures_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/manuscript_figures.wls
-started (UTC)   2026-12-05T09:05:27Z
+started (UTC)   2026-12-05T10:32:14Z
 run time        5 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    14
@@ -4838,9 +4913,9 @@ ALL ELEVEN FIGURES WRITTEN
 File `code/python/manuscript_symbols.py`:
 
 ```
-lines    450
-bytes    20109
-sha256   c1285f2bd5fb526fd77a2969fbed2e0aa0a01dce556647e9e718775092b13a4a
+lines    451
+bytes    20157
+sha256   765d3c108ce26d083d642654e8f445d256c6d8594a97a28b4ae154a37979a375
 ```
 
 ~~~~
@@ -4954,6 +5029,7 @@ DOCUMENTS = (
     "HANDOFF.md",
     "provenance/deviations/D1_wolfram_kernel.md",
     "provenance/deviations/D2_made_up_value.md",
+    "provenance/deviations/D3_pair_channel.md",
     "provenance/timeouts/T1_check_lord_part2.md",
     "provenance/timeouts/T2_check_gravity_metrics.md",
     "provenance/timeouts/HANDOFF_T1_check_lord_part2.md",
@@ -5306,39 +5382,40 @@ Execution record of the program `manuscript_symbols_python`:
 program         manuscript_symbols_python
 language        Python
 command         timeout -k 10 360 python3 code/python/manuscript_symbols.py
-started (UTC)   2026-12-05T09:05:33Z
+started (UTC)   2026-12-05T10:32:20Z
 run time        0 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
-output lines    28
-output sha256   aba196d4a9cf5cc35d2f5e7807379b01d0dd770f64483af1436813e32412b30c
+output lines    29
+output sha256   83de1cc036bb0e0d31f0fc70256c71b76a981973e8abceacd56fd5760b4ab6c7
 ```
 
 Complete output of this execution (standard output and error output):
 
 ~~~~
 manuscript_symbols: version 2: every letter, also next to another letter and inside subscripts and superscripts
-manuscript_symbols: manuscript/toward_quantum_gravity.tex                 137 letters   655 base forms   396 script forms
-manuscript_symbols: docs/S1_dark_sector.md                                 65 letters   170 base forms    73 script forms
-manuscript_symbols: docs/S4_superfluid.md                                  43 letters   106 base forms    35 script forms
-manuscript_symbols: docs/S5_superfluid_modes.md                            50 letters   111 base forms    25 script forms
+manuscript_symbols: manuscript/toward_quantum_gravity.tex                 137 letters   662 base forms   399 script forms
+manuscript_symbols: docs/S1_dark_sector.md                                 66 letters   183 base forms    77 script forms
+manuscript_symbols: docs/S4_superfluid.md                                  50 letters   133 base forms    38 script forms
+manuscript_symbols: docs/S5_superfluid_modes.md                            53 letters   129 base forms    31 script forms
 manuscript_symbols: docs/S6_dark_matter_dark_energy.md                     83 letters   252 base forms    60 script forms
 manuscript_symbols: docs/S7_Lord_gauge_theory.md                           75 letters   420 base forms   544 script forms
 manuscript_symbols: docs/S8_gravity.md                                     89 letters   393 base forms   329 script forms
-manuscript_symbols: docs/S1_dark_sector_provenance.md                      38 letters    71 base forms    16 script forms
-manuscript_symbols: docs/S4_superfluid_provenance.md                       20 letters    46 base forms    14 script forms
-manuscript_symbols: docs/S5_superfluid_modes_provenance.md                 47 letters   112 base forms    24 script forms
+manuscript_symbols: docs/S1_dark_sector_provenance.md                      40 letters    82 base forms    17 script forms
+manuscript_symbols: docs/S4_superfluid_provenance.md                       26 letters    65 base forms    16 script forms
+manuscript_symbols: docs/S5_superfluid_modes_provenance.md                 51 letters   125 base forms    26 script forms
 manuscript_symbols: docs/S6_dark_matter_dark_energy_provenance.md          57 letters   103 base forms    11 script forms
 manuscript_symbols: docs/S7_Lord_gauge_theory_provenance.md                39 letters    93 base forms    73 script forms
 manuscript_symbols: docs/S8_gravity_provenance.md                          64 letters   106 base forms    46 script forms
-manuscript_symbols: manuscript/toward_quantum_gravity_provenance.md        11 letters    14 base forms     1 script forms
+manuscript_symbols: manuscript/toward_quantum_gravity_provenance.md        16 letters    27 base forms     1 script forms
 manuscript_symbols: manuscript/cover_letter.md                              0 letters     0 base forms     0 script forms
 manuscript_symbols: manuscript/cover_letter_provenance.md                   0 letters     0 base forms     0 script forms
 manuscript_symbols: manuscript/submission_information.md                    1 letters     1 base forms     0 script forms
 manuscript_symbols: manuscript/submission_information_provenance.md         1 letters     1 base forms     0 script forms
-manuscript_symbols: TASK_RECORD.md                                         51 letters    84 base forms    38 script forms
-manuscript_symbols: HANDOFF.md                                             90 letters   206 base forms   118 script forms
+manuscript_symbols: TASK_RECORD.md                                         54 letters    91 base forms    38 script forms
+manuscript_symbols: HANDOFF.md                                             90 letters   228 base forms   126 script forms
 manuscript_symbols: provenance/deviations/D1_wolfram_kernel.md              0 letters     0 base forms     0 script forms
 manuscript_symbols: provenance/deviations/D2_made_up_value.md              10 letters    13 base forms     2 script forms
+manuscript_symbols: provenance/deviations/D3_pair_channel.md               29 letters    54 base forms    12 script forms
 manuscript_symbols: provenance/timeouts/T1_check_lord_part2.md             10 letters    10 base forms     7 script forms
 manuscript_symbols: provenance/timeouts/T2_check_gravity_metrics.md         1 letters     1 base forms     0 script forms
 manuscript_symbols: provenance/timeouts/HANDOFF_T1_check_lord_part2.md      4 letters     6 base forms     2 script forms
@@ -6260,16 +6337,16 @@ File `reports/manuscript/build_manuscript.out.txt`:
 ```
 lines    32
 bytes    1627
-sha256   b87e4c7b33f6185f17b09e206c65418b68992bf90d2d98abdb3178d634de7cbc
+sha256   aa5b80ab60b48ff274d3a7a3473ee5ad16cfbe2535422f706e60de1f3500bf1b
 ```
 
 ~~~~
-684 aliases; table: reports/manuscript/numbers_registry.tsv
+703 aliases; table: reports/manuscript/numbers_registry.tsv
 manuscript_make: wrote manuscript/toward_quantum_gravity.tex from 6 source parts
-manuscript_make: 584 numbers put in (506 different aliases); no decimal number is typed by hand
+manuscript_make: 603 numbers put in (522 different aliases); no decimal number is typed by hand
 manuscript_make: table of the numbers: reports/manuscript/numbers_used.tsv
-build_manuscript: manuscript/toward_quantum_gravity.pdf (38 pages, 0 overfull-box warnings)
-tex2md: wrote manuscript/toward_quantum_gravity.md: 13 sections, 4 appendices, 131 displayed equations, 11 figures, 11 tables, 52 references; all 112 labels have the numbers that LaTeX gave them
+build_manuscript: manuscript/toward_quantum_gravity.pdf (40 pages, 0 overfull-box warnings)
+tex2md: wrote manuscript/toward_quantum_gravity.md: 13 sections, 4 appendices, 134 displayed equations, 11 figures, 12 tables, 52 references; all 116 labels have the numbers that LaTeX gave them
 manuscript_submission: wrote manuscript/submission/toward_quantum_gravity.tex (list of references put in) and 11 figures:
     fig01.pdf  <-  figures/ms_first_breaking.pdf
     fig02.pdf  <-  figures/ms_superfluid_potentials.pdf
@@ -6283,7 +6360,7 @@ manuscript_submission: wrote manuscript/submission/toward_quantum_gravity.tex (l
     fig10.pdf  <-  figures/ms_w0_wa.pdf
     fig11.pdf  <-  figures/ms_axial_start.pdf
 manuscript_submission: table of the files: reports/manuscript/submission_files.tsv
-build_manuscript: manuscript/submission compiles by itself (38 pages, the same as the manuscript); files:
+build_manuscript: manuscript/submission compiles by itself (40 pages, the same as the manuscript); files:
     fig01.pdf
     fig02.pdf
     fig03.pdf
@@ -6691,7 +6768,7 @@ Execution record of the program `lord_part1_wolfram`:
 program         lord_part1_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/check_lord_part1.wls
-started (UTC)   2026-12-05T09:03:15Z
+started (UTC)   2026-12-05T10:29:59Z
 run time        3 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    30
@@ -7012,7 +7089,7 @@ Execution record of the program `lord_part2_wolfram`:
 program         lord_part2_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/check_lord_part2.wls
-started (UTC)   2026-12-05T09:03:18Z
+started (UTC)   2026-12-05T10:30:02Z
 run time        17 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    16
@@ -7172,7 +7249,7 @@ Execution record of the program `lord_dictionary_wolfram`:
 program         lord_dictionary_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/check_lord_dictionary.wls
-started (UTC)   2026-12-05T09:03:35Z
+started (UTC)   2026-12-05T10:30:19Z
 run time        2 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    9
@@ -8253,8 +8330,8 @@ Execution record of the program `lord_check_rust`:
 program         lord_check_rust
 language        Rust
 command         cd code/rust/lord_check && timeout -k 10 360 cargo run --release -q
-started (UTC)   2026-12-05T09:03:37Z
-run time        1 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T10:30:21Z
+run time        0 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    18
 output sha256   f2e53e90c059026d3989b95165b8cce7f1938460d600d9ef09dcb9157f5f3a4f
@@ -8475,7 +8552,7 @@ Execution record of the program `dark_algebra_wolfram`:
 program         dark_algebra_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/check_dark_sector.wls
-started (UTC)   2026-12-05T09:03:38Z
+started (UTC)   2026-12-05T10:30:21Z
 run time        2 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    12
@@ -8709,8 +8786,8 @@ Execution record of the program `dark_breaking_rust`:
 program         dark_breaking_rust
 language        Rust
 command         cd code/rust/dark_breaking && timeout -k 10 360 cargo run --release -q
-started (UTC)   2026-12-05T09:03:40Z
-run time        0 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T10:30:23Z
+run time        1 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    15
 output sha256   1accc5a24bceeaf460e399abc350a0b7c0bdf13d7b9a49de2d08f14a4088bd51
@@ -8865,7 +8942,7 @@ Execution record of the program `dark_breaking_python`:
 program         dark_breaking_python
 language        Python
 command         timeout -k 10 360 python3 code/python/dark_breaking.py
-started (UTC)   2026-12-05T09:03:40Z
+started (UTC)   2026-12-05T10:30:24Z
 run time        0 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    11
@@ -8973,7 +9050,7 @@ Execution record of the program `dark_breaking_wolfram`:
 program         dark_breaking_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/dark_breaking.wls
-started (UTC)   2026-12-05T09:03:40Z
+started (UTC)   2026-12-05T10:30:24Z
 run time        7 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    13
@@ -9347,8 +9424,8 @@ Execution record of the program `superfluid_rust`:
 program         superfluid_rust
 language        Rust
 command         cd code/rust/superfluid && timeout -k 10 360 cargo run --release -q
-started (UTC)   2026-12-05T09:03:47Z
-run time        1 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T10:30:31Z
+run time        0 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    33
 output sha256   07b0ee95a1249d1c4acf167e05d5c5550eb97036e01ad16ed8a88a0d62df7d1a
@@ -9538,7 +9615,7 @@ Execution record of the program `superfluid_python`:
 program         superfluid_python
 language        Python
 command         timeout -k 10 360 python3 code/python/superfluid.py
-started (UTC)   2026-12-05T09:03:48Z
+started (UTC)   2026-12-05T10:30:31Z
 run time        0 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    9
@@ -9645,8 +9722,8 @@ Execution record of the program `superfluid_wolfram`:
 program         superfluid_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/superfluid.wls
-started (UTC)   2026-12-05T09:03:48Z
-run time        4 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T10:30:31Z
+run time        5 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    11
 output sha256   c9134e1f7cb57cb7571cb96e91d43a65d8c7714c835d0ff19c684234abf42d29
@@ -9837,8 +9914,8 @@ Execution record of the program `eos_rust`:
 program         eos_rust
 language        Rust
 command         cd code/rust/eos && timeout -k 10 360 cargo run --release -q
-started (UTC)   2026-12-05T09:03:52Z
-run time        1 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T10:30:36Z
+run time        0 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    13
 output sha256   a77f65e20d60dadfc5fa578d858c1b44ceb121d957278231ac5e60271eca9a75
@@ -9957,7 +10034,7 @@ Execution record of the program `gravity_flrw_wolfram`:
 program         gravity_flrw_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/check_gravity_flrw.wls
-started (UTC)   2026-12-05T09:03:53Z
+started (UTC)   2026-12-05T10:30:36Z
 run time        2 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    6
@@ -10217,8 +10294,8 @@ Execution record of the program `gravity_coupling_wolfram`:
 program         gravity_coupling_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/check_gravity_coupling.wls
-started (UTC)   2026-12-05T09:03:55Z
-run time        2 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T10:30:38Z
+run time        3 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    12
 output sha256   48ddaf11d3ea51329cd6cdce3a0b5a3d616316b36bda5037189b5b6f3080d968
@@ -10427,8 +10504,8 @@ Execution record of the program `gravity_metrics_wolfram`:
 program         gravity_metrics_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/check_gravity_metrics.wls
-started (UTC)   2026-12-05T09:03:57Z
-run time        3 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T10:30:41Z
+run time        2 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    10
 output sha256   d31823aa3190bf8c6eae192ee8c9e7c7715061534ac391901ad97b20ca0a154a
@@ -10648,7 +10725,7 @@ Execution record of the program `torsion_wolfram`:
 program         torsion_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/check_torsion.wls
-started (UTC)   2026-12-05T09:04:00Z
+started (UTC)   2026-12-05T10:30:43Z
 run time        2 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    14
@@ -11329,7 +11406,7 @@ Execution record of the program `gravity_rust`:
 program         gravity_rust
 language        Rust
 command         cd code/rust/gravity && timeout -k 10 360 cargo run --release -q
-started (UTC)   2026-12-05T09:04:02Z
+started (UTC)   2026-12-05T10:30:45Z
 run time        3 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    85
@@ -11774,7 +11851,7 @@ Execution record of the program `gravity_python`:
 program         gravity_python
 language        Python
 command         timeout -k 10 360 python3 code/python/gravity.py
-started (UTC)   2026-12-05T09:04:05Z
+started (UTC)   2026-12-05T10:30:48Z
 run time        3 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    54
@@ -12035,8 +12112,8 @@ Execution record of the program `gravity_wolfram`:
 program         gravity_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/gravity.wls
-started (UTC)   2026-12-05T09:04:08Z
-run time        6 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T10:30:51Z
+run time        7 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    28
 output sha256   96d70f05b3e6bbe3dda259afde4b217366accdeb9b794e7af96942271a39485c
@@ -12281,8 +12358,8 @@ Execution record of the program `axial_wolfram`:
 program         axial_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/check_axial.wls
-started (UTC)   2026-12-05T09:04:14Z
-run time        3 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T10:30:58Z
+run time        2 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    11
 output sha256   33b27303425b6c61fbf86d4ec2d34b1eaf378b28fc2cc6a99e1844c3cc0e6bc5
@@ -12846,7 +12923,7 @@ Execution record of the program `darkenergy_rust`:
 program         darkenergy_rust
 language        Rust
 command         cd code/rust/darkenergy && timeout -k 10 360 cargo run --release -q
-started (UTC)   2026-12-05T09:04:17Z
+started (UTC)   2026-12-05T10:31:00Z
 run time        42 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    64
@@ -13286,8 +13363,8 @@ Execution record of the program `darkenergy_python`:
 program         darkenergy_python
 language        Python
 command         timeout -k 10 360 python3 code/python/darkenergy.py
-started (UTC)   2026-12-05T09:04:59Z
-run time        0 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T10:31:42Z
+run time        1 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    117
 output sha256   0ad186784e8c9ea37de16815157840d4ccd16bdd7591935775512a8036e55040
@@ -13580,7 +13657,7 @@ Execution record of the program `darkenergy_wolfram`:
 program         darkenergy_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/darkenergy.wls
-started (UTC)   2026-12-05T09:04:59Z
+started (UTC)   2026-12-05T10:31:43Z
 run time        5 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    17
@@ -14206,8 +14283,8 @@ Execution record of the program `modes_rust`:
 program         modes_rust
 language        Rust
 command         cd code/rust/modes && timeout -k 10 360 cargo run --release -q
-started (UTC)   2026-12-05T09:05:04Z
-run time        10 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T10:31:48Z
+run time        9 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    82
 output sha256   8591e1076560433037064a244405436545fdd338c1c08a1379ce7182be75a097
@@ -14564,7 +14641,7 @@ Execution record of the program `modes_python`:
 program         modes_python
 language        Python
 command         timeout -k 10 360 python3 code/python/modes.py
-started (UTC)   2026-12-05T09:05:14Z
+started (UTC)   2026-12-05T10:31:57Z
 run time        2 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    38
@@ -14838,8 +14915,8 @@ Execution record of the program `modes_wolfram`:
 program         modes_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/modes.wls
-started (UTC)   2026-12-05T09:05:16Z
-run time        6 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T10:32:00Z
+run time        5 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    24
 output sha256   188223f3a69abb10b875d33fb64a6c27be453814f05bcab13a70fffab04a0697
@@ -15756,6 +15833,1430 @@ if __name__ == "__main__":
 ~~~~
 <!-- GQ:END -->
 
+### 6.10 The programs on the forces in the pair channels (Sections VII and IX)
+
+The Wolfram program does the computation in exact algebra with symbols (checks F1 to F8); the Rust program repeats
+it in numbers with explicit spinors and two-particle states, putting the isospin factors in by hand (checks N1 to
+N5), and prints the numbers of the benchmark; the Python program repeats it in numbers from the anticommutation
+rules of the fermion operators alone, so that no sign and no isospin factor is put in by hand (checks Q1 to Q6). To
+make sure that the checks can fail, the Wolfram and the Python program were each run once with deliberately wrong
+formulas; the checks concerned then reported "FAILS". Those runs are not kept.
+
+<!-- GQ:FILE code/wolfram/check_pair_forces.wls -->
+File `code/wolfram/check_pair_forces.wls`:
+
+```
+lines    235
+bytes    17969
+sha256   46736217d3fe1a3a8ecb8d7aefaf6cee5f49a24440c841110029565052367e50
+```
+
+~~~~
+(* ::Package:: *)
+(* Rule 0 of PROJECT gq: this program may run only on the kernel of /Applications/Wolfram.app, started by the
+   wolframscript of /Applications/WolframScript.app.  Start it ONLY with: code/scripts/wolfram_run.sh <this file>
+   Never start it with the bare command "wolframscript": without the name of a kernel that command chooses a
+   kernel by itself.  (This file has no "#!" first line, so that it cannot be started as a command.) *)
+If[$InstallationDirectory =!= "/Applications/Wolfram.app/Contents",
+  Print["STOP: this is not the kernel of /Applications/Wolfram.app. Start the program with code/scripts/wolfram_run.sh"]; Exit[3]];
+(* ===========================================================================
+   check_pair_forces.wls  --  PROJECT gq: the forces between two dark spinors
+   in the channels of a spin-zero pair, after the first symmetry breaking.
+   Exact (symbolic) algebra.  Checks F1 to F8.
+
+   WHY THIS PROGRAM EXISTS.  Documents of the project said, until 5 December
+   2026, that the potential V_ds of the dark spinor does not act in the pair
+   channel.  That sentence had been written without a computation, and it is
+   false.  This program computes, in exact algebra, what V_ds and the gauge
+   bosons of dark isospin do in the pair channels.
+
+   SYMBOLS (registry of the MASTER provenance)
+     gamma^mu_LL  chiral Dirac matrices; g0 = gamma^0; gCh = diag(-1,-1,1,1) the chirality matrix
+     al_j = g0.gamma^j , be = g0 : the matrices of the Dirac Hamiltonian  h(k) = al.k + be m
+     C_LL = i gamma^2 gamma^0 ; Sing = C_LL gCh : the pairing matrix (4x4, real, antisymmetric)
+     tau_iota : Pauli matrices on dark isospin; an 8x8 matrix is (Dirac) (x) (isospin), Dirac index slower
+     m   : the mass m_star of the dark spinor after the first breaking;  m_ds = m c , upsilon_star = m s
+     c = cos(theta) = m_ds/m_star ,  s = sin(theta) = upsilon_star/m_star
+     k, q : momenta (three real components each);  ek = sqrt(k.k + m^2), eq = sqrt(q.q + m^2) : the energies
+     Lam(k) = (1 + h(k)/ek)/2 : the projector on the states of positive energy (particles) of momentum k
+     GP  : the quartic coupling G_P of V_ds;  gI : the gauge coupling of dark isospin
+     Phi(k) = Lam(k).Sing/sqrt2 : the Dirac part of the wave function of the pair (index 1: the particle of
+              momentum k, index 2: the particle of momentum -k)
+
+   THE MODEL (flat space-time, units c = hbar = 1)
+     V_ds = m_ds Psibar Psi - (GP/2) sum_iota (Psibar i gCh tau_iota Psi)^2 ; the vacuum of the first breaking gives
+     the mass matrix  m_ds + i upsilon_star gCh tau_3 .  The field Psi' with  Psi = R Psi',
+     R = exp(-i theta gCh (x) tau_3 / 2),  has the ordinary mass m_star (the "mass basis").  All forces are
+     written for Psi'.  A two-body force is  (coupling) x (O)_1 (O')_2 x (a function of the momentum
+     transferred), with 8x8 matrices O, O' acting on the two particles.
+
+   THE PAIR STATES.  The pair of the project (one member (+), one member (-), spin zero), with the member (+)
+     at momentum k and the member (-) at momentum -k, has the wave function  W(k) = Phi(k) (x) (chi_+ chi_-^T)
+     in the internal indices of particle 1 and particle 2, times exp(i k.(x1-x2)), made antisymmetric under the
+     exchange of the two particles.  A pair of two like members: W(k) = Phi(k) (x) (chi_+ chi_+^T).
+     Matrix element of a force between the pair at k and the pair at q (times the volume):
+        M = coupling x ( D(q-k) dir - D(q+k) exc ),
+        dir = Tr[ W(q)^dagger . O . W(k) . O'^T ],   exc = Tr[ W(q)^dagger . O . W(k)^T . O'^T ]
+     (the second term is the exchange term of two identical fermions; D is the function of the momentum
+     transferred, which is q-k in the first term and q+k in the second).
+     The pairing coupling in the convention of the project (reduced interaction -(G/Vol) P^dagger P, in which
+     a contact potential V_c corresponds to G = -V_c/2) is  G = -M/2 for the pair of the project and
+     G = -M/4 for a pair of like members (their pair states at k and at -k are one and the same state).
+
+   CHECKS
+     F1  the mass basis: R turns the mass matrix into m_star; it leaves the vertices i gCh tau_1, i gCh tau_2
+         and the zeugon current unchanged, turns i gCh tau_3 into  c i gCh tau_3 + s , and turns the currents
+         of Y^1, Y^2 into  gamma^mu ( c tau_1/2 - s gCh tau_2/2 ),  gamma^mu ( c tau_2/2 + s gCh tau_1/2 );
+         the pair matrix Sing (x) E tau_3 is unchanged.
+     F2  the pair wave function: Sing h(-k) Sing^-1 = h(k)^T; Lam(k) Sing Lam(-k)^T = Lam(k) Sing (so Phi is the
+         part of the pair matrix that lies in the particle states of both particles); norm 1; the wave function
+         of a pair of like members at -k equals the one at k.
+     F3  V_ds between pairs of the project:  M = -(GP/2) [ (1+2 s^2) m^2/(ek eq) - 1 - 3 k.q/(ek eq) ].
+     F4  V_ds between pairs of like members:  M = -GP [ (s^2 - c^2) + m^2/(ek eq) ].
+     F5  the zeugon (charges +gI/2, -gI/2): no exchange term;  density-density factor
+         F_L = (1/2)(1 + (k.q + m^2)/(ek eq));  current-current factor, transverse to p = q-k,
+         -F_T with  F_T = 1 - (m^2 + (k.p)(q.p)/p^2)/(ek eq).  Between two like members (charges of
+         equal sign) the density-density term has the opposite sign: direct term +(1/4) F_L(k,q),
+         exchange term +(1/4) F_L(-k,q).
+     F6  the heavy bosons Y^1, Y^2 between pairs of the project: no direct term; with p = k+q the exchange term
+         has the factors (time, space, longitudinal)
+           T = (1/4)[1 + (m^2 (c^2-s^2) - k.q)/(ek eq)]
+           S = -(1/4)[3 + (k.q - 3 m^2 (c^2-s^2))/(ek eq)]
+           L = -(1/4)[p^2 + (p^2 k.q - 2 (p.k)(p.q) - p^2 m^2 (c^2-s^2))/(ek eq)]
+         and for |k| = |q|:  L = -(1/2) s^2 p^2 m^2/ek^2.  Pairs of like members: no term at all.
+     F7  slow particles (k, q -> 0): V_ds acts with the same strength in all three pair channels; the static
+         force of the gauge bosons in the pair of the project is
+           -(gI^2/4)/p^2 + (gI^2/2)(c^2 + 3 s^2 + s^2 p^2/mY^2)/(p^2 + mY^2)
+           = -(gI^2/4)/p^2 + (gI^2/2)(1 + s^2)/(p^2 + mY^2) + gI^2 s^2/(2 mY^2).
+     F8  the function exp(-M r)/(4 pi r) is the Fourier transform of 1/(p^2 + M^2): it solves
+         (-Laplace + M^2) f = 0 for r > 0, its integral over space is 1/M^2, and r f -> 1/(4 pi) at r -> 0.
+   RUN: code/scripts/wolfram_run.sh code/wolfram/check_pair_forces.wls   (from the top folder of the repository)
+   OUTPUT: reports/pair/checks_wolfram.tsv  (columns: id, what, verdict)
+   =========================================================================== *)
+
+results = {};
+record[id_, what_, verdict_] := (AppendTo[results, {id, what, verdict}];
+   Print[StringPadRight[id, 5], StringPadRight[verdict, 10], what]);
+ok[b_] := If[TrueQ[b], "verified", "FAILS"];
+
+(* ---- matrices ---- *)
+s0 = IdentityMatrix[2]; sg = {PauliMatrix[1], PauliMatrix[2], PauliMatrix[3]};
+z2 = ConstantArray[0, {2, 2}];
+g0 = ArrayFlatten[{{z2, s0}, {s0, z2}}];
+gs = Table[ArrayFlatten[{{z2, sg[[j]]}, {-sg[[j]], z2}}], {j, 3}];
+gCh = DiagonalMatrix[{-1, -1, 1, 1}];
+i4 = IdentityMatrix[4]; i8 = IdentityMatrix[8];
+cLL = I gs[[2]] . g0; sing = cLL . gCh;
+al = Table[g0 . gs[[j]], {j, 3}]; be = g0;
+e2 = {{0, 1}, {-1, 0}};
+kp[a_, b_] := KroneckerProduct[a, b];
+
+(* ---- symbols ---- *)
+kv = {k1, k2, k3}; qv = {q1, q2, q3};
+c = Cos[th]; s = Sin[th];
+onshell = {ek -> Sqrt[k1^2 + k2^2 + k3^2 + m^2], eq -> Sqrt[q1^2 + q2^2 + q3^2 + m^2]};
+assum = Element[{k1, k2, k3, q1, q2, q3, th, GP, gI, mY}, Reals] && m > 0 && ek > 0 && eq > 0;
+zeroQ[x_] := Union[Flatten[{Simplify[x, assum]}]] === {0};
+zeroShellQ[x_] := Union[Flatten[{Simplify[x /. onshell, assum]}]] === {0};
+h[kk_] := Sum[kk[[j]] al[[j]], {j, 3}] + m be;
+lam[kk_, e_] := (i4 + h[kk]/e)/2;
+phi[kk_, e_] := lam[kk, e] . sing/Sqrt[2];
+chiP = {1, 0}; chiM = {0, 1};
+wPM[kk_, e_] := kp[phi[kk, e], Outer[Times, chiP, chiM]];     (* the pair of the project *)
+wPP[kk_, e_] := kp[phi[kk, e], Outer[Times, chiP, chiP]];     (* a pair of like members *)
+dir[wq_, wk_, o_, op_] := Tr[ConjugateTranspose[wq] . o . wk . Transpose[op]];
+exc[wq_, wk_, o_, op_] := Tr[ConjugateTranspose[wq] . o . Transpose[wk] . Transpose[op]];
+(* the wave functions contain only real symbols and explicit factors of i, so the conjugate is taken with ComplexExpand *)
+ct[w_] := ComplexExpand[ConjugateTranspose[w]];
+dirC[wq_, wk_, o_, op_] := Tr[ct[wq] . o . wk . Transpose[op]];
+excC[wq_, wk_, o_, op_] := Tr[ct[wq] . o . Transpose[wk] . Transpose[op]];
+
+(* ---- F1: the mass basis ---- *)
+Module[{gt3, rr, rbar, mass, v1, v2, v3, t1, t2, t3, pm, okA, okB, okC, okD, cur},
+  gt3 = kp[gCh, sg[[3]]];
+  rr = Cos[th/2] i8 - I Sin[th/2] gt3;                  (* R = exp(-i theta gCh(x)tau_3/2), since (gCh(x)tau_3)^2 = 1 *)
+  rbar = kp[g0, s0] . ConjugateTranspose[rr /. th -> Conjugate[th]] . kp[g0, s0] /. Conjugate[th] -> th;   (* Psibar = Psibar' Rbar *)
+  rbar = kp[g0, s0] . (Cos[th/2] i8 + I Sin[th/2] gt3) . kp[g0, s0];
+  mass = m Cos[th] i8 + I m Sin[th] gt3;                 (* m_ds + i upsilon gCh tau_3 *)
+  okA = zeroQ[rbar . mass . rr - m i8];
+  v1 = I kp[gCh, sg[[1]]]; v2 = I kp[gCh, sg[[2]]]; v3 = I kp[gCh, sg[[3]]];
+  okB = zeroQ[rbar . v1 . rr - v1] && zeroQ[rbar . v2 . rr - v2] && zeroQ[rbar . v3 . rr - (c v3 + s i8)];
+  cur[mu_, t_] := kp[If[mu == 0, g0, gs[[mu]]], t];
+  t1 = sg[[1]]/2; t2 = sg[[2]]/2; t3 = sg[[3]]/2;
+  okC = And @@ Table[
+      zeroQ[rbar . cur[mu, t3] . rr - cur[mu, t3]] &&
+      zeroQ[rbar . cur[mu, t1] . rr - kp[If[mu == 0, g0, gs[[mu]]], s0] . (c kp[i4, t1] - s kp[gCh, t2])] &&
+      zeroQ[rbar . cur[mu, t2] . rr - kp[If[mu == 0, g0, gs[[mu]]], s0] . (c kp[i4, t2] + s kp[gCh, t1])], {mu, 0, 3}];
+  pm = kp[sing, e2 . sg[[3]]];
+  okD = zeroQ[Transpose[rr] . pm . rr - pm];
+  record["F1", "mass basis: R = exp(-i theta gCh tau_3/2) gives the mass m_star; vertices i gCh tau_1, i gCh tau_2 and the zeugon current unchanged; i gCh tau_3 -> c i gCh tau_3 + s; currents of Y^1, Y^2 -> gamma^mu(c tau_1/2 - s gCh tau_2/2), gamma^mu(c tau_2/2 + s gCh tau_1/2); pair matrix unchanged",
+   ok[okA && okB && okC && okD]]];
+
+(* ---- F2: the pair wave function ---- *)
+Module[{okA, okB, okC, okD, okE},
+  okA = zeroQ[sing . h[-kv] . Inverse[sing] - Transpose[h[kv]]];
+  okB = zeroShellQ[lam[kv, ek] . sing . Transpose[lam[-kv, ek]] - lam[kv, ek] . sing];
+  okC = zeroShellQ[Tr[ct[phi[kv, ek]] . phi[kv, ek]] - 1];
+  okD = zeroShellQ[Transpose[phi[-kv, ek]] + phi[kv, ek]];           (* Phi(-k)^T = -Phi(k) *)
+  okE = zeroShellQ[lam[kv, ek] . lam[kv, ek] - lam[kv, ek]] && zeroQ[Transpose[sing] + sing] && zeroQ[sing . sing + i4];
+  record["F2", "pair wave function: Sing h(-k) Sing^-1 = h(k)^T; Lam(k) Sing Lam(-k)^T = Lam(k) Sing; norm 1; Phi(-k)^T = -Phi(k), so a pair of like members at -k is the same state as at k",
+   ok[okA && okB && okC && okD && okE]]];
+
+(* ---- vertices of V_ds in the mass basis (8x8, including gamma^0 of Psibar) ---- *)
+b8 = kp[g0, s0];
+oV = {b8 . (I kp[gCh, sg[[1]]]), b8 . (I kp[gCh, sg[[2]]]), b8 . (c I kp[gCh, sg[[3]]] + s i8)};
+
+(* ---- F3: V_ds between pairs of the project ---- *)
+kq = kv . qv;
+mV = -GP Sum[dirC[wPM[qv, eq], wPM[kv, ek], oV[[n]], oV[[n]]] - excC[wPM[qv, eq], wPM[kv, ek], oV[[n]], oV[[n]]], {n, 3}];
+mVform = -(GP/2) ((1 + 2 s^2) m^2/(ek eq) - 1 - 3 kq/(ek eq));
+record["F3", "V_ds between pairs of the project: M = -(GP/2)[(1+2 s^2) m^2/(ek eq) - 1 - 3 k.q/(ek eq)]; so the pairing coupling is G = -M/2 = (GP/4)[(1+2 s^2) m^2/(ek eq) - 1 - 3 k.q/(ek eq)], not zero",
+  ok[zeroQ[mV - mVform]]];
+
+(* ---- F4: V_ds between pairs of like members ---- *)
+mVlike = -GP Sum[dirC[wPP[qv, eq], wPP[kv, ek], oV[[n]], oV[[n]]] - excC[wPP[qv, eq], wPP[kv, ek], oV[[n]], oV[[n]]], {n, 3}];
+mVlikeform = -GP ((s^2 - c^2) + m^2/(ek eq));
+record["F4", "V_ds between pairs of like members: M = -GP[(s^2 - c^2) + m^2/(ek eq)]; pairing coupling G = -M/4 = (GP/4)[(s^2 - c^2) + m^2/(ek eq)]",
+  ok[zeroQ[mVlike - mVlikeform]]];
+
+(* ---- F5: the zeugon ---- *)
+Module[{t3 = kp[i4, sg[[3]]/2], rho, jj, pv, fl, ft, okA, okB, okC, okD, jdir},
+  pv = qv - kv;
+  rho = dirC[wPM[qv, eq], wPM[kv, ek], t3, t3];                        (* density-density, with the charges +1/2, -1/2 *)
+  okA = zeroQ[rho - (-(1/4)) (1/2) (1 + (kq + m^2)/(ek eq))];
+  okB = zeroQ[excC[wPM[qv, eq], wPM[kv, ek], t3, t3]] &&
+        And @@ Flatten[Table[zeroQ[excC[wPM[qv, eq], wPM[kv, ek], kp[al[[i]], sg[[3]]/2], kp[al[[j]], sg[[3]]/2]]], {i, 3}, {j, 3}]];
+  jdir = Table[dirC[wPM[qv, eq], wPM[kv, ek], kp[al[[i]], sg[[3]]/2], kp[al[[j]], sg[[3]]/2]], {i, 3}, {j, 3}];
+  jj = Sum[jdir[[i, j]] (KroneckerDelta[i, j] (pv . pv) - pv[[i]] pv[[j]]), {i, 3}, {j, 3}];   (* times p^2 *)
+  ft = (pv . pv) (1 - m^2/(ek eq)) - (kv . pv) (qv . pv)/(ek eq);                                (* F_T times p^2 *)
+  okC = zeroQ[jj - (-(1/4)) (-ft)];
+  (* two like members: charges (+1/2)(+1/2); the direct term (momentum transferred q-k) and the exchange term (q+k) *)
+  okD = zeroQ[dirC[wPP[qv, eq], wPP[kv, ek], t3, t3] - (1/4) (1/2) (1 + (kq + m^2)/(ek eq))] &&
+        zeroQ[-excC[wPP[qv, eq], wPP[kv, ek], t3, t3] - (1/4) (1/2) (1 + (-kq + m^2)/(ek eq))];
+  record["F5", "zeugon between pairs of the project: no exchange term; density-density factor (1/2)(1 + (k.q + m^2)/(ek eq)); current-current factor, transverse to p = q-k: -[1 - (m^2 + (k.p)(q.p)/p^2)/(ek eq)]; with the charges (+1/2)(-1/2) both parts attract; between two like members the density-density term has the opposite sign (it repels): direct term +(1/8)(1 + (k.q + m^2)/(ek eq)), exchange term +(1/8)(1 + (-k.q + m^2)/(ek eq))",
+   ok[okA && okB && okC && okD]]];
+
+(* ---- F6: the heavy bosons Y^1, Y^2 ---- *)
+Module[{vy, pv, tt, ss, ll, tform, sform, lform, okA, okB, okC, okD, okE, sij, okLike, lshell},
+  pv = kv + qv;
+  vy = {(c kp[i4, sg[[1]]] - s kp[gCh, sg[[2]]])/2, (c kp[i4, sg[[2]]] + s kp[gCh, sg[[1]]])/2};   (* Psi^dagger vy Psi: time components *)
+  (* direct terms vanish *)
+  okA = And @@ Table[zeroQ[dirC[wPM[qv, eq], wPM[kv, ek], vy[[a]], vy[[a]]]], {a, 2}] &&
+        And @@ Flatten[Table[zeroQ[dirC[wPM[qv, eq], wPM[kv, ek], kp[al[[i]], s0] . vy[[a]], kp[al[[j]], s0] . vy[[a]]]], {a, 2}, {i, 3}, {j, 3}]];
+  tt = -Sum[excC[wPM[qv, eq], wPM[kv, ek], vy[[a]], vy[[a]]], {a, 2}];
+  sij = Table[-Sum[excC[wPM[qv, eq], wPM[kv, ek], kp[al[[i]], s0] . vy[[a]], kp[al[[j]], s0] . vy[[a]]], {a, 2}], {i, 3}, {j, 3}];
+  ss = Tr[sij];
+  ll = Sum[pv[[i]] pv[[j]] sij[[i, j]], {i, 3}, {j, 3}];
+  tform = (1/4) (1 + (m^2 (c^2 - s^2) - kq)/(ek eq));
+  sform = -(1/4) (3 + (kq - 3 m^2 (c^2 - s^2))/(ek eq));
+  lform = -(1/4) (pv . pv + ((pv . pv) kq - 2 (pv . kv) (pv . qv) - (pv . pv) m^2 (c^2 - s^2))/(ek eq));
+  okB = zeroQ[tt - tform]; okC = zeroQ[ss - sform]; okD = zeroQ[ll - lform];
+  (* on the energy shell |k| = |q| : take q = a rotation of k, here q = (k3, k1, k2) and q = (-k1, k2, k3), which have the same length *)
+  lshell[qq_] := Module[{pp = kv + qq}, Simplify[(lform /. Thread[qv -> qq] /. eq -> ek) + (1/2) s^2 (pp . pp) m^2/ek^2 /. ek -> Sqrt[kv . kv + m^2], assum]];
+  okE = (lshell[{k3, k1, k2}] === 0) && (lshell[{-k1, k2, k3}] === 0) && (lshell[{k2, -k3, k1}] === 0);
+  okLike = And @@ Table[zeroQ[dirC[wPP[qv, eq], wPP[kv, ek], vy[[a]], vy[[a]]]] && zeroQ[excC[wPP[qv, eq], wPP[kv, ek], vy[[a]], vy[[a]]]], {a, 2}] &&
+           And @@ Flatten[Table[zeroQ[dirC[wPP[qv, eq], wPP[kv, ek], kp[al[[i]], s0] . vy[[a]], kp[al[[j]], s0] . vy[[a]]]] &&
+                                zeroQ[excC[wPP[qv, eq], wPP[kv, ek], kp[al[[i]], s0] . vy[[a]], kp[al[[j]], s0] . vy[[a]]]], {a, 2}, {i, 3}, {j, 3}]];
+  record["F6", "heavy bosons Y^1, Y^2 between pairs of the project: no direct term; exchange factors T = (1/4)[1 + (m^2(c^2-s^2) - k.q)/(ek eq)], S = -(1/4)[3 + (k.q - 3 m^2(c^2-s^2))/(ek eq)], L = -(1/4)[p^2 + (p^2 k.q - 2(p.k)(p.q) - p^2 m^2(c^2-s^2))/(ek eq)] with p = k+q; for |k| = |q|: L = -(1/2) s^2 p^2 m^2/ek^2; between pairs of like members: no term",
+   ok[okA && okB && okC && okD && okE && okLike]]];
+
+(* ---- F7: slow particles ---- *)
+Module[{slow, gT, gL, okA, okB, okC, p2, tS, sS, lS, force},
+  slow = {ek -> m, eq -> m, k1 -> 0, k2 -> 0, k3 -> 0, q1 -> 0, q2 -> 0, q3 -> 0};
+  gT = Simplify[-(mVform /. slow)/2]; gL = Simplify[-(mVlikeform /. slow)/4];
+  okA = zeroQ[gT - GP s^2/2] && zeroQ[gL - GP s^2/2];
+  (* the factors of F6 for slow particles: T -> c^2/2, -S -> 3 s^2/2, -L -> s^2 p^2/2 *)
+  tS = (1/4) (1 + (c^2 - s^2)); sS = -(1/4) (3 - 3 (c^2 - s^2)); lS = -(1/4) (p2 - p2 (c^2 - s^2));
+  okB = zeroQ[tS - c^2/2] && zeroQ[sS + 3 s^2/2] && zeroQ[lS + s^2 p2/2];
+  force = -(gI^2/4)/p2 + gI^2 (tS - sS - lS/mY^2)/(p2 + mY^2);
+  okC = zeroQ[force - (-(gI^2/4)/p2 + (gI^2/2) (c^2 + 3 s^2 + s^2 p2/mY^2)/(p2 + mY^2))] &&
+        zeroQ[force - (-(gI^2/4)/p2 + (gI^2/2) (1 + s^2)/(p2 + mY^2) + gI^2 s^2/(2 mY^2))];
+  record["F7", "slow particles: V_ds gives the same coupling GP s^2/2 in the channel of the project and in the channels of like members; the static force of the gauge bosons in the pair of the project is -(gI^2/4)/p^2 + (gI^2/2)(1 + s^2)/(p^2 + mY^2) + gI^2 s^2/(2 mY^2)",
+   ok[okA && okB && okC]]];
+
+(* ---- F8: the Fourier transform of 1/(p^2 + M^2) ---- *)
+Module[{f, r, mm, okA, okB, okC},
+  f = Exp[-mm r]/(4 Pi r);
+  okA = Simplify[-(D[r^2 D[f, r], r]/r^2) + mm^2 f] === 0;
+  okB = Integrate[4 Pi r^2 f, {r, 0, Infinity}, Assumptions -> mm > 0] === 1/mm^2;
+  okC = Limit[r f, r -> 0] === 1/(4 Pi);
+  record["F8", "exp(-M r)/(4 pi r) is the Fourier transform of 1/(p^2 + M^2): (-Laplace + M^2) f = 0 for r > 0, integral over space 1/M^2, r f -> 1/(4 pi) at r -> 0",
+   ok[okA && okB && okC]]];
+
+If[! DirectoryQ["reports/pair"], CreateDirectory["reports/pair"]];
+Export["reports/pair/checks_wolfram.tsv", Prepend[results, {"id", "what", "verdict"}], "TSV"];
+Print["written reports/pair/checks_wolfram.tsv"];
+Print[If[And @@ (#[[3]] === "verified" & /@ results), "ALL CHECKS VERIFIED", "SOME CHECK FAILS"]];
+~~~~
+<!-- GQ:END -->
+
+<!-- GQ:RUN pair_forces_wolfram -->
+Execution record of the program `pair_forces_wolfram`:
+
+```
+program         pair_forces_wolfram
+language        Wolfram
+command         code/scripts/wolfram_run.sh code/wolfram/check_pair_forces.wls
+started (UTC)   2026-12-05T10:32:05Z
+run time        3 s   (limit of the project: 360 s)
+exit code       0   (0 = the program ended without error)
+output lines    10
+output sha256   7ce1cc7e6b77487dba2ec567b887dca940dc5f9e548d68bb7213471206f397d2
+```
+
+Complete output of this execution (standard output and error output):
+
+~~~~
+F1   verified  mass basis: R = exp(-i theta gCh tau_3/2) gives the mass m_star; vertices i gCh tau_1, i gCh tau_2 and the zeugon current unchanged; i gCh tau_3 -> c i gCh tau_3 + s; currents of Y^1, Y^2 -> gamma^mu(c tau_1/2 - s gCh tau_2/2), gamma^mu(c tau_2/2 + s gCh tau_1/2); pair matrix unchanged
+F2   verified  pair wave function: Sing h(-k) Sing^-1 = h(k)^T; Lam(k) Sing Lam(-k)^T = Lam(k) Sing; norm 1; Phi(-k)^T = -Phi(k), so a pair of like members at -k is the same state as at k
+F3   verified  V_ds between pairs of the project: M = -(GP/2)[(1+2 s^2) m^2/(ek eq) - 1 - 3 k.q/(ek eq)]; so the pairing coupling is G = -M/2 = (GP/4)[(1+2 s^2) m^2/(ek eq) - 1 - 3 k.q/(ek eq)], not zero
+F4   verified  V_ds between pairs of like members: M = -GP[(s^2 - c^2) + m^2/(ek eq)]; pairing coupling G = -M/4 = (GP/4)[(s^2 - c^2) + m^2/(ek eq)]
+F5   verified  zeugon between pairs of the project: no exchange term; density-density factor (1/2)(1 + (k.q + m^2)/(ek eq)); current-current factor, transverse to p = q-k: -[1 - (m^2 + (k.p)(q.p)/p^2)/(ek eq)]; with the charges (+1/2)(-1/2) both parts attract; between two like members the density-density term has the opposite sign (it repels): direct term +(1/8)(1 + (k.q + m^2)/(ek eq)), exchange term +(1/8)(1 + (-k.q + m^2)/(ek eq))
+F6   verified  heavy bosons Y^1, Y^2 between pairs of the project: no direct term; exchange factors T = (1/4)[1 + (m^2(c^2-s^2) - k.q)/(ek eq)], S = -(1/4)[3 + (k.q - 3 m^2(c^2-s^2))/(ek eq)], L = -(1/4)[p^2 + (p^2 k.q - 2(p.k)(p.q) - p^2 m^2(c^2-s^2))/(ek eq)] with p = k+q; for |k| = |q|: L = -(1/2) s^2 p^2 m^2/ek^2; between pairs of like members: no term
+F7   verified  slow particles: V_ds gives the same coupling GP s^2/2 in the channel of the project and in the channels of like members; the static force of the gauge bosons in the pair of the project is -(gI^2/4)/p^2 + (gI^2/2)(1 + s^2)/(p^2 + mY^2) + gI^2 s^2/(2 mY^2)
+F8   verified  exp(-M r)/(4 pi r) is the Fourier transform of 1/(p^2 + M^2): (-Laplace + M^2) f = 0 for r > 0, integral over space 1/M^2, r f -> 1/(4 pi) at r -> 0
+written reports/pair/checks_wolfram.tsv
+ALL CHECKS VERIFIED
+~~~~
+<!-- GQ:END -->
+
+<!-- GQ:FILE code/rust/pair_forces/Cargo.toml -->
+File `code/rust/pair_forces/Cargo.toml`:
+
+```
+lines    16
+bytes    493
+sha256   f365410c26e37504286b6a8973aa3755fb3e42b63cfe054a2abc4ce102445fe4
+```
+
+~~~~
+# PROJECT gq: the forces between two dark spinors in the channels of a spin-zero
+# pair (the potential V_ds, the zeugon, the heavy bosons of dark isospin),
+# computed with explicit spinors and two-particle states.
+# The program uses the Rust standard library only (no dependency).
+[package]
+name = "pair_forces"
+version = "1.0.0"
+edition = "2021"
+
+[dependencies]
+
+[profile.release]
+opt-level = 3
+
+# its own workspace, so that cargo does not search the folders above the repository
+[workspace]
+~~~~
+<!-- GQ:END -->
+
+<!-- GQ:FILE code/rust/pair_forces/src/main.rs -->
+File `code/rust/pair_forces/src/main.rs`:
+
+```
+lines    578
+bytes    25306
+sha256   6bc10a34890c133ee9c9c73a777404124ca411951497c4f7782ee201f5168572
+```
+
+~~~~
+//! pair_forces -- PROJECT gq: the forces between two dark spinors in the channels of a
+//! spin-zero pair, after the first symmetry breaking.  Numerical computation with explicit
+//! spinors and explicit two-particle states (the Wolfram program check_pair_forces.wls does
+//! the same in exact algebra with projectors; the Python program pair_forces.py does it with
+//! the fermion operators themselves).
+//!
+//! WHY THIS PROGRAM EXISTS.  Documents of the project said, until 5 December 2026, that the
+//! potential V_ds of the dark spinor does not act in the pair channel.  That sentence had been
+//! written without a computation, and it is false.
+//!
+//! THE MODEL (flat space-time, units c = hbar = 1, momentum cutoff k_max = 1).
+//!   V_ds = m_ds Psibar Psi - (G_P/2) sum_iota (Psibar i gCh tau_iota Psi)^2 .
+//!   After the first breaking (vacuum value upsilon_star in the isospin direction 3) and in the
+//!   "mass basis" (the field with the ordinary mass m_star = sqrt(m_ds^2 + upsilon_star^2)):
+//!     quartic term:  -(G_P/2) [ (Psibar i gCh tau_1 Psi)^2 + (Psibar i gCh tau_2 Psi)^2
+//!                               + (Psibar (c i gCh tau_3 + s) Psi)^2 ],
+//!     c = m_ds/m_star,  s = upsilon_star/m_star   (cosine and sine of the mixing angle);
+//!     zeugon current:            g_I Psibar gamma^mu (tau_3/2) Psi          (charges +1/2, -1/2);
+//!     currents of Y^1 and Y^2:   g_I Psibar gamma^mu (c tau_1/2 - s gCh tau_2/2) Psi,
+//!                                g_I Psibar gamma^mu (c tau_2/2 + s gCh tau_1/2) Psi .
+//!   (These forms are check F1 of the Wolfram program.)
+//!
+//! DIRAC MATRICES (chiral basis, as everywhere in the project).
+//!   gamma^0 = [[0,1],[1,0]], gamma^j = [[0,sigma_j],[-sigma_j,0]], gCh = diag(-1,-1,1,1),
+//!   alpha_j = gamma^0 gamma^j = diag(-sigma_j, sigma_j), beta = gamma^0,
+//!   Dirac Hamiltonian h(k) = alpha.k + beta m,   C = i gamma^2 gamma^0,   Sing = C gCh.
+//!
+//! PARTICLE STATES.  A particle of momentum k (length |k|, direction n) and helicity h = +1 or -1
+//!   has the spinor  u_h(k) = ( sqrt((eps - h|k|)/(2 eps)) chi_h(n), sqrt((eps + h|k|)/(2 eps)) chi_h(n) ),
+//!   eps = sqrt(|k|^2 + m^2), with the two-component spinor chi_h(n) of spin h/2 along n.
+//!
+//! PAIR STATES.  The pair operator of the project, Psi^T (Sing (x) E tau_3) Psi, contains, for the
+//!   member (+) at momentum k and the member (-) at momentum -k, the coefficients
+//!       N_{h h'} = u_h(k)^T Sing u_h'(-k)        (a 2x2 matrix; the program checks that it is unitary).
+//!   The normalized pair state is  |pair k> = (1/sqrt 2) sum_{h h'} conj(N_{h h'}) |(+) k h ; (-) -k h'> .
+//!   A pair of two like members has the same coefficients with both particles of the kind (+).
+//!
+//! MATRIX ELEMENTS.  For a two-body force  coupling x (O)_1 (O')_2 x D(momentum transferred)  between two
+//!   identical fermions, <c d|V|a b> = V_{cd,ab} - V_{dc,ab} (direct term minus exchange term).
+//!   The isospin matrix elements are put in by hand here:
+//!     pair of the project, vertex with tau_3 or 1:   direct term only;
+//!     pair of the project, vertex with tau_1, tau_2: exchange term only (the member (+) becomes (-));
+//!       <-|tau_1|+><+|tau_1|-> = 1,  <-|tau_2|+><+|tau_2|-> = (i)(-i) = 1;
+//!     pair of like members, vertex with tau_3 or 1:  direct and exchange term.
+//!   M denotes the matrix element times the volume.  Pairing coupling in the convention of the project
+//!   (reduced interaction -(G/Vol) P^dagger P; a contact potential V_c corresponds to G = -V_c/2):
+//!     G = -M/2 for the pair of the project,  G = -M/4 for a pair of like members.
+//!
+//! WHAT IS COMPUTED.
+//!   Part 1: at 2000 random momenta, masses and mixing angles the explicit matrix elements are compared
+//!           with the closed forms (checks N1 to N5):
+//!     N1  N is unitary
+//!     N2  V_ds, pair of the project:  M = -(G_P/2)[(1+2s^2) m^2/(ek eq) - 1 - 3 k.q/(ek eq)]
+//!     N3  V_ds, pair of like members: M = -G_P[(s^2-c^2) + m^2/(ek eq)]
+//!     N4  zeugon: density-density factor (1/2)(1+(k.q+m^2)/(ek eq)); current-current factor, transverse
+//!         to p = q-k: -[1 - (m^2 + (k.p)(q.p)/p^2)/(ek eq)]
+//!     N5  heavy bosons, with p = k+q: T = (1/4)[1+(m^2(c^2-s^2)-k.q)/(ek eq)],
+//!         S = -(1/4)[3+(k.q-3m^2(c^2-s^2))/(ek eq)],
+//!         L = -(1/4)[p^2+(p^2 k.q-2(p.k)(p.q)-p^2 m^2(c^2-s^2))/(ek eq)]
+//!           (That the heavy bosons do not act between two like members is a statement about isospin
+//!           matrix elements, <+|tau_1|+> = <+|tau_2|+> = 0; this program puts the isospin in by hand and
+//!           therefore cannot test it.  It is tested by check F6 of the Wolfram program and by the Python
+//!           program, which both carry the isospin index through the computation.)
+//!   Part 2: the numbers for the benchmark of the project (read from reports/dark/first_breaking_rust.tsv).
+//!
+//! RUN (from the folder code/rust/pair_forces):  cargo run --release
+//! OUTPUT: reports/pair/forces_rust.tsv (columns: quantity, value); the same numbers on the screen.
+//! The program uses the Rust standard library only.
+
+use std::fs;
+use std::io::Write;
+use std::ops::{Add, Mul, Neg, Sub};
+
+// ----------------------------------------------------------------------------------------
+// complex numbers and 4x4 matrices
+// ----------------------------------------------------------------------------------------
+#[derive(Clone, Copy, Debug)]
+struct Cx {
+    re: f64,
+    im: f64,
+}
+const ZERO: Cx = Cx { re: 0.0, im: 0.0 };
+const ONE: Cx = Cx { re: 1.0, im: 0.0 };
+const IM: Cx = Cx { re: 0.0, im: 1.0 };
+impl Cx {
+    fn conj(self) -> Cx {
+        Cx { re: self.re, im: -self.im }
+    }
+    fn abs(self) -> f64 {
+        (self.re * self.re + self.im * self.im).sqrt()
+    }
+}
+impl Add for Cx {
+    type Output = Cx;
+    fn add(self, o: Cx) -> Cx {
+        Cx { re: self.re + o.re, im: self.im + o.im }
+    }
+}
+impl Sub for Cx {
+    type Output = Cx;
+    fn sub(self, o: Cx) -> Cx {
+        Cx { re: self.re - o.re, im: self.im - o.im }
+    }
+}
+impl Mul for Cx {
+    type Output = Cx;
+    fn mul(self, o: Cx) -> Cx {
+        Cx { re: self.re * o.re - self.im * o.im, im: self.re * o.im + self.im * o.re }
+    }
+}
+impl Mul<f64> for Cx {
+    type Output = Cx;
+    fn mul(self, o: f64) -> Cx {
+        Cx { re: self.re * o, im: self.im * o }
+    }
+}
+impl Neg for Cx {
+    type Output = Cx;
+    fn neg(self) -> Cx {
+        Cx { re: -self.re, im: -self.im }
+    }
+}
+type M4 = [[Cx; 4]; 4];
+type V4 = [Cx; 4];
+const Z4: M4 = [[ZERO; 4]; 4];
+
+fn mmul(a: &M4, b: &M4) -> M4 {
+    let mut c = Z4;
+    for i in 0..4 {
+        for j in 0..4 {
+            let mut s = ZERO;
+            for k in 0..4 {
+                s = s + a[i][k] * b[k][j];
+            }
+            c[i][j] = s;
+        }
+    }
+    c
+}
+fn madd(a: &M4, b: &M4) -> M4 {
+    let mut c = Z4;
+    for i in 0..4 {
+        for j in 0..4 {
+            c[i][j] = a[i][j] + b[i][j];
+        }
+    }
+    c
+}
+fn mscale(x: Cx, a: &M4) -> M4 {
+    let mut c = Z4;
+    for i in 0..4 {
+        for j in 0..4 {
+            c[i][j] = x * a[i][j];
+        }
+    }
+    c
+}
+fn ident() -> M4 {
+    let mut c = Z4;
+    for i in 0..4 {
+        c[i][i] = ONE;
+    }
+    c
+}
+/// u^dagger . A . v
+fn sandwich(u: &V4, a: &M4, v: &V4) -> Cx {
+    let mut s = ZERO;
+    for i in 0..4 {
+        for j in 0..4 {
+            s = s + u[i].conj() * a[i][j] * v[j];
+        }
+    }
+    s
+}
+/// u^T . A . v  (no complex conjugation)
+fn bilinear(u: &V4, a: &M4, v: &V4) -> Cx {
+    let mut s = ZERO;
+    for i in 0..4 {
+        for j in 0..4 {
+            s = s + u[i] * a[i][j] * v[j];
+        }
+    }
+    s
+}
+
+// ----------------------------------------------------------------------------------------
+// the Dirac matrices of the project (chiral basis)
+// ----------------------------------------------------------------------------------------
+struct Dirac {
+    g0: M4,
+    gch: M4,
+    al: [M4; 3],
+    sing: M4,
+    one: M4,
+}
+fn dirac() -> Dirac {
+    let sig: [[[Cx; 2]; 2]; 3] = [
+        [[ZERO, ONE], [ONE, ZERO]],
+        [[ZERO, -IM], [IM, ZERO]],
+        [[ONE, ZERO], [ZERO, -ONE]],
+    ];
+    let mut g0 = Z4;
+    for i in 0..2 {
+        g0[i][i + 2] = ONE;
+        g0[i + 2][i] = ONE;
+    }
+    let mut gam = [Z4; 3];
+    for j in 0..3 {
+        for a in 0..2 {
+            for b in 0..2 {
+                gam[j][a][b + 2] = sig[j][a][b];
+                gam[j][a + 2][b] = -sig[j][a][b];
+            }
+        }
+    }
+    let mut gch = Z4;
+    gch[0][0] = -ONE;
+    gch[1][1] = -ONE;
+    gch[2][2] = ONE;
+    gch[3][3] = ONE;
+    let al = [mmul(&g0, &gam[0]), mmul(&g0, &gam[1]), mmul(&g0, &gam[2])];
+    let c_ll = mscale(IM, &mmul(&gam[1], &g0)); // C = i gamma^2 gamma^0
+    let sing = mmul(&c_ll, &gch);
+    Dirac { g0, gch, al, sing, one: ident() }
+}
+
+/// the spinor of a particle of momentum k and helicity hel (+1 or -1), mass m
+fn spinor(k: [f64; 3], hel: i32, m: f64) -> V4 {
+    let kk = (k[0] * k[0] + k[1] * k[1] + k[2] * k[2]).sqrt();
+    let eps = (kk * kk + m * m).sqrt();
+    // direction; for |k| = 0 any direction serves
+    let (th, ph) = if kk > 0.0 { ((k[2] / kk).clamp(-1.0, 1.0).acos(), k[1].atan2(k[0])) } else { (0.0, 0.0) };
+    let (ch, sh) = ((th / 2.0).cos(), (th / 2.0).sin());
+    let eip = Cx { re: ph.cos(), im: ph.sin() };
+    let chi: [Cx; 2] = if hel > 0 { [ONE * ch, eip * sh] } else { [-(eip.conj()) * sh, ONE * ch] };
+    let h = hel as f64;
+    let a = ((eps - h * kk) / (2.0 * eps)).max(0.0).sqrt();
+    let b = ((eps + h * kk) / (2.0 * eps)).max(0.0).sqrt();
+    [chi[0] * a, chi[1] * a, chi[0] * b, chi[1] * b]
+}
+fn neg(k: [f64; 3]) -> [f64; 3] {
+    [-k[0], -k[1], -k[2]]
+}
+fn dot3(a: [f64; 3], b: [f64; 3]) -> f64 {
+    a[0] * b[0] + a[1] * b[1] + a[2] * b[2]
+}
+
+/// the particle states of a pair: spinors of the first particle (momentum k), of the second
+/// (momentum -k), and the normalized coefficients conj(N)/sqrt(2); also the deviation of N from a
+/// unitary matrix
+struct Pair {
+    u: [V4; 2],
+    w: [V4; 2],
+    a: [[Cx; 2]; 2],
+    unitarity: f64,
+}
+fn pair(d: &Dirac, k: [f64; 3], m: f64) -> Pair {
+    let u = [spinor(k, 1, m), spinor(k, -1, m)];
+    let w = [spinor(neg(k), 1, m), spinor(neg(k), -1, m)];
+    let mut n = [[ZERO; 2]; 2];
+    for s in 0..2 {
+        for t in 0..2 {
+            n[s][t] = bilinear(&u[s], &d.sing, &w[t]);
+        }
+    }
+    // N N^dagger - 1
+    let mut dev: f64 = 0.0;
+    for s in 0..2 {
+        for t in 0..2 {
+            let mut x = ZERO;
+            for r in 0..2 {
+                x = x + n[s][r] * n[t][r].conj();
+            }
+            if s == t {
+                x = x - ONE;
+            }
+            dev = dev.max(x.abs());
+        }
+    }
+    let mut a = [[ZERO; 2]; 2];
+    let f = 1.0 / 2.0_f64.sqrt();
+    for s in 0..2 {
+        for t in 0..2 {
+            a[s][t] = n[s][t].conj() * f;
+        }
+    }
+    Pair { u, w, a, unitarity: dev }
+}
+
+/// sum over the spin states of  conj(Aq) Ak [ <u_q|X|u_k> <w_q|Y|w_k> ]   (direct term), and of
+/// conj(Aq) Ak [ <w_q|X|u_k> <u_q|Y|w_k> ]   (exchange term: the first particle ends at -q)
+fn direct(pq: &Pair, pk: &Pair, x: &M4, y: &M4) -> Cx {
+    let mut tot = ZERO;
+    for a in 0..2 {
+        for b in 0..2 {
+            for t in 0..2 {
+                for u in 0..2 {
+                    tot = tot + pq.a[t][u].conj() * pk.a[a][b] * sandwich(&pq.u[t], x, &pk.u[a]) * sandwich(&pq.w[u], y, &pk.w[b]);
+                }
+            }
+        }
+    }
+    tot
+}
+fn exchange(pq: &Pair, pk: &Pair, x: &M4, y: &M4) -> Cx {
+    let mut tot = ZERO;
+    for a in 0..2 {
+        for b in 0..2 {
+            for t in 0..2 {
+                for u in 0..2 {
+                    tot = tot + pq.a[t][u].conj() * pk.a[a][b] * sandwich(&pq.w[u], x, &pk.u[a]) * sandwich(&pq.u[t], y, &pk.w[b]);
+                }
+            }
+        }
+    }
+    tot
+}
+
+/// everything that is compared, computed with explicit states
+struct Explicit {
+    m_v: Cx,       // V_ds, pair of the project, divided by G_P
+    m_like: Cx,    // V_ds, pair of like members, divided by G_P
+    z_rho: Cx,     // zeugon, density-density factor (without the charges)
+    z_jj: Cx,      // zeugon, current-current factor transverse to q-k (without the charges)
+    y_t: Cx,       // heavy bosons, time
+    y_s: Cx,       // heavy bosons, space
+    y_l: Cx,       // heavy bosons, longitudinal
+    unit: f64,
+}
+fn explicit(d: &Dirac, k: [f64; 3], q: [f64; 3], m: f64, c: f64, s: f64) -> Explicit {
+    let pk = pair(d, k, m);
+    let pq = pair(d, q, m);
+    let ig = mscale(IM, &d.gch);
+    // vertices of V_ds, with the gamma^0 of Psibar: beta (s + i c gCh) on (+), beta (s - i c gCh) on (-), beta i gCh
+    let vp = mmul(&d.g0, &madd(&mscale(ONE * s, &d.one), &mscale(ONE * c, &ig)));
+    let vm = mmul(&d.g0, &madd(&mscale(ONE * s, &d.one), &mscale(ONE * (-c), &ig)));
+    let vx = mmul(&d.g0, &ig);
+    // pair of the project: direct term with tau_3-type vertex, exchange term with tau_1 and tau_2 (factor 2)
+    let m_v = -(direct(&pq, &pk, &vp, &vm) - exchange(&pq, &pk, &vx, &vx) * 2.0);
+    // pair of like members (both (+)): direct minus exchange with the vertex vp
+    let m_like = -(direct(&pq, &pk, &vp, &vp) - exchange(&pq, &pk, &vp, &vp));
+    // zeugon
+    let z_rho = direct(&pq, &pk, &d.one, &d.one);
+    let p = [q[0] - k[0], q[1] - k[1], q[2] - k[2]];
+    let p2 = dot3(p, p);
+    let mut z_jj = ZERO;
+    for i in 0..3 {
+        for j in 0..3 {
+            let proj = (if i == j { 1.0 } else { 0.0 }) - if p2 > 0.0 { p[i] * p[j] / p2 } else { 0.0 };
+            z_jj = z_jj + direct(&pq, &pk, &d.al[i], &d.al[j]) * proj;
+        }
+    }
+    // heavy bosons.  Y^1: vertex (c tau_1 - s gCh tau_2)/2; the matrix element "(-) from (+)" is (c - i s gCh)/2,
+    // "(+) from (-)" is (c + i s gCh)/2.  Y^2 gives the same product (factors i and -i).  Exchange term, sign -1.
+    let v_mp = madd(&mscale(ONE * (c / 2.0), &d.one), &mscale(IM * (-s / 2.0), &d.gch));
+    let v_pm = madd(&mscale(ONE * (c / 2.0), &d.one), &mscale(IM * (s / 2.0), &d.gch));
+    let pp = [k[0] + q[0], k[1] + q[1], k[2] + q[2]];
+    let y_t = -(exchange(&pq, &pk, &v_mp, &v_pm) * 2.0);
+    let mut y_s = ZERO;
+    let mut y_l = ZERO;
+    for i in 0..3 {
+        for j in 0..3 {
+            let e = -(exchange(&pq, &pk, &mmul(&d.al[i], &v_mp), &mmul(&d.al[j], &v_pm)) * 2.0);
+            if i == j {
+                y_s = y_s + e;
+            }
+            y_l = y_l + e * (pp[i] * pp[j]);
+        }
+    }
+    Explicit { m_v, m_like, z_rho, z_jj, y_t, y_s, y_l, unit: pk.unitarity.max(pq.unitarity) }
+}
+
+/// the closed forms (checks F3 to F6 of the Wolfram program)
+struct Closed {
+    m_v: f64,
+    m_like: f64,
+    z_rho: f64,
+    z_jj: f64,
+    y_t: f64,
+    y_s: f64,
+    y_l: f64,
+}
+fn closed(k: [f64; 3], q: [f64; 3], m: f64, c: f64, s: f64) -> Closed {
+    let ek = (dot3(k, k) + m * m).sqrt();
+    let eq = (dot3(q, q) + m * m).sqrt();
+    let ee = ek * eq;
+    let kq = dot3(k, q);
+    let c2s2 = c * c - s * s;
+    let p = [q[0] - k[0], q[1] - k[1], q[2] - k[2]];
+    let p2 = dot3(p, p);
+    let pp = [k[0] + q[0], k[1] + q[1], k[2] + q[2]];
+    let pp2 = dot3(pp, pp);
+    Closed {
+        m_v: -0.5 * ((1.0 + 2.0 * s * s) * m * m / ee - 1.0 - 3.0 * kq / ee),
+        m_like: -((s * s - c * c) + m * m / ee),
+        z_rho: 0.5 * (1.0 + (kq + m * m) / ee),
+        z_jj: -(1.0 - (m * m + if p2 > 0.0 { dot3(k, p) * dot3(q, p) / p2 } else { 0.0 }) / ee),
+        y_t: 0.25 * (1.0 + (m * m * c2s2 - kq) / ee),
+        y_s: -0.25 * (3.0 + (kq - 3.0 * m * m * c2s2) / ee),
+        y_l: -0.25 * (pp2 + (pp2 * kq - 2.0 * dot3(pp, k) * dot3(pp, q) - pp2 * m * m * c2s2) / ee),
+    }
+}
+
+// ----------------------------------------------------------------------------------------
+// a small random number generator (xorshift64*), so that the run can be repeated exactly
+// ----------------------------------------------------------------------------------------
+struct Rng(u64);
+impl Rng {
+    fn next(&mut self) -> f64 {
+        self.0 ^= self.0 >> 12;
+        self.0 ^= self.0 << 25;
+        self.0 ^= self.0 >> 27;
+        let x = self.0.wrapping_mul(0x2545F4914F6CDD1D);
+        (x >> 11) as f64 / (1u64 << 53) as f64
+    }
+    fn vec(&mut self, rmax: f64) -> [f64; 3] {
+        loop {
+            let v = [2.0 * self.next() - 1.0, 2.0 * self.next() - 1.0, 2.0 * self.next() - 1.0];
+            let r2 = dot3(v, v);
+            if r2 <= 1.0 && r2 > 1e-6 {
+                return [v[0] * rmax, v[1] * rmax, v[2] * rmax];
+            }
+        }
+    }
+}
+
+fn read_value(text: &str, key: &str) -> f64 {
+    for line in text.lines() {
+        let mut it = line.split('\t');
+        if let (Some(a), Some(b)) = (it.next(), it.next()) {
+            if a == key {
+                return b.trim().parse::<f64>().expect("a number in the table of the first breaking");
+            }
+        }
+    }
+    panic!("the table of the first breaking has no row '{}'", key);
+}
+
+fn main() {
+    let d = dirac();
+    let mut rows: Vec<(String, String)> = Vec::new();
+    let mut all_ok = true;
+
+    // ---------------- Part 1: explicit states against the closed forms ----------------
+    println!("PART 1. Explicit two-particle states against the closed forms, 2000 random cases");
+    let mut rng = Rng(0x9E3779B97F4A7C15);
+    let mut dev = [0.0_f64; 8];
+    let ntest = 2000;
+    for it in 0..ntest {
+        let m = 0.1 + 0.9 * rng.next();
+        let th = 0.5 * std::f64::consts::PI * rng.next();
+        let (c, s) = (th.cos(), th.sin());
+        let k = rng.vec(1.5);
+        // every fourth case on the energy shell |q| = |k|
+        let q = if it % 4 == 0 {
+            let v = rng.vec(1.0);
+            let f = (dot3(k, k) / dot3(v, v)).sqrt();
+            [v[0] * f, v[1] * f, v[2] * f]
+        } else {
+            rng.vec(1.5)
+        };
+        let e = explicit(&d, k, q, m, c, s);
+        let f = closed(k, q, m, c, s);
+        dev[0] = dev[0].max(e.unit);
+        dev[1] = dev[1].max((e.m_v.re - f.m_v).abs()).max(e.m_v.im.abs());
+        dev[2] = dev[2].max((e.m_like.re - f.m_like).abs()).max(e.m_like.im.abs());
+        dev[3] = dev[3].max((e.z_rho.re - f.z_rho).abs()).max(e.z_rho.im.abs());
+        dev[4] = dev[4].max((e.z_jj.re - f.z_jj).abs()).max(e.z_jj.im.abs());
+        dev[5] = dev[5].max((e.y_t.re - f.y_t).abs()).max(e.y_t.im.abs());
+        dev[6] = dev[6].max((e.y_s.re - f.y_s).abs()).max(e.y_s.im.abs());
+        dev[7] = dev[7].max((e.y_l.re - f.y_l).abs()).max(e.y_l.im.abs());
+    }
+    let tol = 1e-11;
+    let checks = [
+        ("N1", "the coefficients N of the pair form a unitary 2x2 matrix", dev[0]),
+        ("N2", "V_ds, pair of the project: M/G_P = -(1/2)[(1+2s^2)m^2/(ek eq) - 1 - 3k.q/(ek eq)]", dev[1]),
+        ("N3", "V_ds, pair of like members: M/G_P = -[(s^2-c^2) + m^2/(ek eq)]", dev[2]),
+        ("N4", "zeugon: density-density and transverse current-current factors", dev[3].max(dev[4])),
+        ("N5", "heavy bosons, pair of the project: the factors T, S, L", dev[5].max(dev[6]).max(dev[7])),
+    ];
+    for (id, what, x) in checks.iter() {
+        let v = if *x < tol { "verified" } else { all_ok = false; "FAILS" };
+        println!("{:<4} {:<9} largest deviation {:9.2e}   {}", id, v, x, what);
+        rows.push((format!("check {}: largest deviation ({})", id, what), format!("{:.3e}", x)));
+    }
+
+    // ---------------- Part 2: the benchmark of the project ----------------
+    println!();
+    println!("PART 2. The benchmark of the project");
+    let text = fs::read_to_string("../../../reports/dark/first_breaking_rust.tsv")
+        .expect("run from code/rust/pair_forces; the table reports/dark/first_breaking_rust.tsv must exist");
+    let m_ds = read_value(&text, "m_ds");
+    let ups = read_value(&text, "upsilon_star");
+    let m = read_value(&text, "m_star = sqrt(m_ds^2+upsilon_star^2)");
+    let gp = read_value(&text, "G_P (broken benchmark)");
+    let f = read_value(&text, "f(m_star)");
+    let my_g = read_value(&text, "m_Y / g_I = (upsilon_star/m_star) f");
+    let (c, s) = (m_ds / m, ups / m);
+    let mu = 0.6_f64; // the chemical potential of the benchmark
+    let kf = (mu * mu - m * m).sqrt();
+    let pi = std::f64::consts::PI;
+    let put = |name: &str, x: f64, rows: &mut Vec<(String, String)>| {
+        println!("{:<78} {:>18.12}", name, x);
+        rows.push((name.to_string(), format!("{:.12e}", x)));
+    };
+    put("m_ds", m_ds, &mut rows);
+    put("upsilon_star", ups, &mut rows);
+    put("m_star", m, &mut rows);
+    put("G_P", gp, &mut rows);
+    put("cosine of the mixing angle, m_ds/m_star", c, &mut rows);
+    put("sine of the mixing angle, upsilon_star/m_star", s, &mut rows);
+    put("cosine squared", c * c, &mut rows);
+    put("sine squared", s * s, &mut rows);
+    put("mu_N (benchmark)", mu, &mut rows);
+    put("k_F = sqrt(mu_N^2 - m_star^2)", kf, &mut rows);
+    put("m_star^2/mu_N^2", m * m / (mu * mu), &mut rows);
+    // V_ds in the pair of the project, s-wave (the term with k.q averages to zero)
+    let g_pm = |k: f64, q: f64| -> f64 {
+        let ee = ((k * k + m * m) * (q * q + m * m)).sqrt();
+        0.25 * gp * ((1.0 + 2.0 * s * s) * m * m / ee - 1.0)
+    };
+    let g_pp = |k: f64, q: f64| -> f64 {
+        let ee = ((k * k + m * m) * (q * q + m * m)).sqrt();
+        0.25 * gp * ((s * s - c * c) + m * m / ee)
+    };
+    put("V_ds, pair of the project, coupling for slow particles: G_P s^2/2", g_pm(0.0, 0.0), &mut rows);
+    put("V_ds, pair of the project, coupling at the Fermi surface (k = q = k_F)", g_pm(kf, kf), &mut rows);
+    put("V_ds, pair of the project, coupling at the cutoff (k = q = 1)", g_pm(1.0, 1.0), &mut rows);
+    put("V_ds, pair of the project: momentum at which the coupling (k = q) changes sign, sqrt(2) s m_star", 2.0_f64.sqrt() * s * m, &mut rows);
+    put("V_ds, pair of the project: coefficient (G_P/4)(1+2s^2) of m_star^2/(ek eq)", 0.25 * gp * (1.0 + 2.0 * s * s), &mut rows);
+    put("V_ds, pair of the project: constant term -G_P/4", -0.25 * gp, &mut rows);
+    put("V_ds, pair of the project: coefficient -3G_P/4 of k.q/(ek eq)", -0.75 * gp, &mut rows);
+    put("V_ds, pair of the project, at the Fermi surface, forward (q = k)", g_pm(kf, kf) - 0.75 * gp * kf * kf / (mu * mu), &mut rows);
+    put("V_ds, pair of the project, at the Fermi surface, backward (q = -k)", g_pm(kf, kf) + 0.75 * gp * kf * kf / (mu * mu), &mut rows);
+    put("V_ds, pair of like members, coupling for slow particles", g_pp(0.0, 0.0), &mut rows);
+    put("V_ds, pair of like members, coupling at the Fermi surface", g_pp(kf, kf), &mut rows);
+    put("V_ds, pair of like members, coupling at the cutoff", g_pp(1.0, 1.0), &mut rows);
+    put("V_ds at the Fermi surface: like members minus pair of the project", g_pp(kf, kf) - g_pm(kf, kf), &mut rows);
+    // the same two numbers from the explicit states (one configuration with q perpendicular to k)
+    let e = explicit(&d, [0.0, 0.0, kf], [kf, 0.0, 0.0], m, c, s);
+    put("the same from explicit states, pair of the project (q perpendicular to k): -M/2", -0.5 * gp * e.m_v.re, &mut rows);
+    put("the same from explicit states, pair of like members: -M/4", -0.25 * gp * e.m_like.re, &mut rows);
+    if (-0.5 * gp * e.m_v.re - g_pm(kf, kf)).abs() > 1e-10 || (-0.25 * gp * e.m_like.re - g_pp(kf, kf)).abs() > 1e-10 {
+        all_ok = false;
+    }
+    // gauge bosons, slow particles
+    put("f(m_star)", f, &mut rows);
+    put("m_Y/g_I", my_g, &mut rows);
+    put("check: m_Y/g_I - s f", my_g - s * f, &mut rows);
+    put("heavy bosons, slow particles: strength of their Yukawa repulsion in units of the zeugon attraction, 2(1+s^2)", 2.0 * (1.0 + s * s), &mut rows);
+    put("gauge bosons, slow particles: the zeugon wins beyond the distance ln(2(1+s^2)) / m_Y; ln(2(1+s^2))", (2.0 * (1.0 + s * s)).ln(), &mut rows);
+    put("largest momentum transferred at the Fermi surface, 2 k_F", 2.0 * kf, &mut rows);
+    put("half of the difference of the two couplings of V_ds at the Fermi surface", 0.5 * (g_pp(kf, kf) - g_pm(kf, kf)), &mut rows);
+    put("heavy bosons, slow particles: contact term g_I^2 s^2/(2 m_Y^2) = 1/(2 f^2)", 1.0 / (2.0 * f * f), &mut rows);
+    put("V_ds, slow particles: contact potential -G_P s^2", -gp * s * s, &mut rows);
+    put("sum of the two contact terms for slow particles, 1/(2f^2) - G_P s^2", 1.0 / (2.0 * f * f) - gp * s * s, &mut rows);
+    put("zeugon: alpha_Z/g_I^2 = 1/(16 pi)", 1.0 / (16.0 * pi), &mut rows);
+    put("Bohr radius times g_I^2: 32 pi/m_star", 32.0 * pi / m, &mut rows);
+    put("Rydberg energy divided by g_I^4: m_star/(1024 pi^2)", m / (1024.0 * pi * pi), &mut rows);
+    put("(mass of the heavy bosons) x (Bohr radius) x g_I", my_g * 32.0 * pi / m, &mut rows);
+    if (my_g - s * f).abs() > 1e-10 {
+        all_ok = false;
+    }
+
+    fs::create_dir_all("../../../reports/pair").expect("create reports/pair");
+    let mut out = fs::File::create("../../../reports/pair/forces_rust.tsv").expect("create forces_rust.tsv");
+    writeln!(out, "quantity\tvalue").unwrap();
+    for (a, b) in rows.iter() {
+        writeln!(out, "{}\t{}", a, b).unwrap();
+    }
+    writeln!(out, "all checks pass (1 = yes)\t{}", if all_ok { 1 } else { 0 }).unwrap();
+    println!();
+    println!("written reports/pair/forces_rust.tsv");
+    println!("{}", if all_ok { "ALL CHECKS VERIFIED" } else { "SOME CHECK FAILS" });
+    if !all_ok {
+        std::process::exit(1);
+    }
+}
+~~~~
+<!-- GQ:END -->
+
+<!-- GQ:RUN pair_forces_rust -->
+Execution record of the program `pair_forces_rust`:
+
+```
+program         pair_forces_rust
+language        Rust
+command         cd code/rust/pair_forces && timeout -k 10 360 cargo run --release -q
+started (UTC)   2026-12-05T10:32:08Z
+run time        0 s   (limit of the project: 360 s)
+exit code       0   (0 = the program ended without error)
+output lines    51
+output sha256   a2d099324bc7560de53b1f4be6494aca15d147d86fdb93cb4a0a7fc3b95833df
+```
+
+Complete output of this execution (standard output and error output):
+
+~~~~
+PART 1. Explicit two-particle states against the closed forms, 2000 random cases
+N1   verified  largest deviation  8.88e-16   the coefficients N of the pair form a unitary 2x2 matrix
+N2   verified  largest deviation  1.06e-14   V_ds, pair of the project: M/G_P = -(1/2)[(1+2s^2)m^2/(ek eq) - 1 - 3k.q/(ek eq)]
+N3   verified  largest deviation  1.55e-15   V_ds, pair of like members: M/G_P = -[(s^2-c^2) + m^2/(ek eq)]
+N4   verified  largest deviation  4.00e-15   zeugon: density-density and transverse current-current factors
+N5   verified  largest deviation  1.78e-15   heavy bosons, pair of the project: the factors T, S, L
+
+PART 2. The benchmark of the project
+m_ds                                                                               0.050000000000
+upsilon_star                                                                       0.425417072572
+m_star                                                                             0.428345287865
+G_P                                                                               30.000000000000
+cosine of the mixing angle, m_ds/m_star                                            0.116728259693
+sine of the mixing angle, upsilon_star/m_star                                      0.993163890498
+cosine squared                                                                     0.013625486611
+sine squared                                                                       0.986374513389
+mu_N (benchmark)                                                                   0.600000000000
+k_F = sqrt(mu_N^2 - m_star^2)                                                      0.420143206971
+m_star^2/mu_N^2                                                                    0.509665793434
+V_ds, pair of the project, coupling for slow particles: G_P s^2/2                 14.795617700838
+V_ds, pair of the project, coupling at the Fermi surface (k = q = k_F)             3.863313685593
+V_ds, pair of the project, coupling at the cutoff (k = q = 1)                     -4.043419395818
+V_ds, pair of the project: momentum at which the coupling (k = q) changes sign, sqrt(2) s m_star     0.601630593697
+V_ds, pair of the project: coefficient (G_P/4)(1+2s^2) of m_star^2/(ek eq)        22.295617700838
+V_ds, pair of the project: constant term -G_P/4                                   -7.500000000000
+V_ds, pair of the project: coefficient -3G_P/4 of k.q/(ek eq)                    -22.500000000000
+V_ds, pair of the project, at the Fermi surface, forward (q = k)                  -7.169205962148
+V_ds, pair of the project, at the Fermi surface, backward (q = -k)                14.895833333334
+V_ds, pair of like members, coupling for slow particles                           14.795617700837
+V_ds, pair of like members, coupling at the Fermi surface                         11.118111151590
+V_ds, pair of like members, coupling at the cutoff                                 8.458373309550
+V_ds at the Fermi surface: like members minus pair of the project                  7.254797465998
+the same from explicit states, pair of the project (q perpendicular to k): -M/2     3.863313685593
+the same from explicit states, pair of like members: -M/4                         11.118111151591
+f(m_star)                                                                          0.068822744001
+m_Y/g_I                                                                            0.068352264187
+check: m_Y/g_I - s f                                                              -0.000000000000
+heavy bosons, slow particles: strength of their Yukawa repulsion in units of the zeugon attraction, 2(1+s^2)     3.972749026778
+gauge bosons, slow particles: the zeugon wins beyond the distance ln(2(1+s^2)) / m_Y; ln(2(1+s^2))     1.379458305136
+largest momentum transferred at the Fermi surface, 2 k_F                           0.840286413942
+half of the difference of the two couplings of V_ds at the Fermi surface           3.627398732999
+heavy bosons, slow particles: contact term g_I^2 s^2/(2 m_Y^2) = 1/(2 f^2)       105.561617436744
+V_ds, slow particles: contact potential -G_P s^2                                 -29.591235401675
+sum of the two contact terms for slow particles, 1/(2f^2) - G_P s^2               75.970382035069
+zeugon: alpha_Z/g_I^2 = 1/(16 pi)                                                  0.019894367886
+Bohr radius times g_I^2: 32 pi/m_star                                            234.696091594586
+Rydberg energy divided by g_I^4: m_star/(1024 pi^2)                                0.000042383253
+(mass of the heavy bosons) x (Bohr radius) x g_I                                  16.042009256346
+
+written reports/pair/forces_rust.tsv
+ALL CHECKS VERIFIED
+~~~~
+<!-- GQ:END -->
+
+<!-- GQ:FILE code/python/pair_forces.py -->
+File `code/python/pair_forces.py`:
+
+```
+lines    390
+bytes    18396
+sha256   ad7ec1649e2a9b5a15cd4079792cbee10f0363abfb9f671b4b5ba6304476c3b7
+```
+
+~~~~
+#!/usr/bin/env python3
+"""
+pair_forces.py -- PROJECT gq: the forces between two dark spinors in the channels of a
+spin-zero pair, after the first symmetry breaking, computed with the fermion operators
+themselves (second quantization), independently of the Wolfram program
+check_pair_forces.wls (exact algebra with projectors) and of the Rust program pair_forces
+(explicit spinors, isospin put in by hand).
+
+WHY THIS PROGRAM EXISTS.  Documents of the project said, until 5 December 2026, that the
+potential V_ds of the dark spinor does not act in the pair channel.  That sentence had been
+written without a computation, and it is false.
+
+THE MODEL (flat space-time, units c = hbar = 1), in the "mass basis" (the field with the
+ordinary mass m_star = sqrt(m_ds^2 + upsilon_star^2)); c = m_ds/m_star, s = upsilon_star/m_star:
+  quartic term of V_ds:  -(G_P/2) sum_n (Psi^dagger O_n Psi)^2 ,
+      O_1 = beta i gCh (x) tau_1,  O_2 = beta i gCh (x) tau_2,  O_3 = beta (c i gCh (x) tau_3 + s)
+  zeugon:        density  Psi^dagger (1 (x) tau_3/2) Psi,   current  Psi^dagger (alpha_j (x) tau_3/2) Psi
+  heavy bosons:  densities Psi^dagger Y_a Psi, currents Psi^dagger alpha_j Y_a Psi  (a = 1, 2) with
+      Y_1 = (c 1 (x) tau_1 - s gCh (x) tau_2)/2,   Y_2 = (c 1 (x) tau_2 + s gCh (x) tau_1)/2 .
+An 8-component index is (Dirac index, isospin index), Dirac index slower.
+
+METHOD.  Sixteen one-particle states ("modes"): momentum k, -k, q or -q; member (+) or (-);
+helicity +1 or -1.  Each has an 8-component wave function U = (Dirac spinor) (x) (isospin).
+A two-body force  V = (1/2) sum v[a,b,c,d] c^dagger_a c^dagger_b c_d c_c  with
+    v[a,b,c,d] = sum_terms  coupling x (U_a^dagger O U_c) (U_b^dagger O' U_d) x D(p_a - p_c)
+has, between the two-particle states |k,l> = c^dagger_k c^dagger_l |0>, the matrix element
+    <i,j| V |k,l> = (1/2) ( v[i,j,k,l] - v[i,j,l,k] - v[j,i,k,l] + v[j,i,l,k] ),
+which follows from the anticommutation rules alone.  No sign and no isospin factor is put in
+by hand.  The pair state is the one that the pair operator of the project creates:
+    |pair k> = sum conj(N[i,j]) c^dagger_i c^dagger_j |0> / norm,   N[i,j] = U_i^T Pmat U_j,
+with Pmat = Sing (x) E tau_3 for the pair of the project (i: member (+) at k, j: member (-) at -k)
+and Pmat = Sing (x) diag(1, 0) for a pair of two like members (+).
+
+CHECKS (at random momenta, masses and mixing angles; the closed forms are those of the
+checks F3 to F6 of the Wolfram program):
+  Q1  V_ds, pair of the project:  M/G_P = -(1/2)[(1+2s^2) m^2/(ek eq) - 1 - 3 k.q/(ek eq)]
+  Q2  V_ds, pair of like members: M/G_P = -[(s^2-c^2) + m^2/(ek eq)]
+  Q3  zeugon, pair of the project: density-density -(1/4)(1/2)(1+(k.q+m^2)/(ek eq));
+      current-current transverse to the momentum transferred: +(1/4)[1-(m^2+(k.p)(q.p)/p^2)/(ek eq)], p = q-k
+  Q4  zeugon, pair of like members, density-density: +(1/4)(1 + m^2/(ek eq))   (it repels them)
+  Q5  heavy bosons, pair of the project: T, S, L (p = k+q)
+  Q6  heavy bosons, pair of like members: every term is zero
+Then the numbers of the benchmark are computed and compared with those of the Rust program.
+
+USE:    python3 code/python/pair_forces.py      (standard library only; about ten seconds)
+OUTPUT: reports/pair/forces_python.tsv  (quantity, value)
+"""
+import cmath
+import math
+import random
+import sys
+from pathlib import Path
+
+# ---------------------------------------------------------------------------
+# small matrix tools (lists of lists of complex numbers)
+# ---------------------------------------------------------------------------
+Matrix = list[list[complex]]
+
+
+def zeros(n: int, m: int) -> Matrix:
+    return [[0j] * m for _ in range(n)]
+
+
+def mul(a: Matrix, b: Matrix) -> Matrix:
+    n, m, p = len(a), len(b), len(b[0])
+    out = zeros(n, p)
+    for i in range(n):
+        ai = a[i]
+        for k in range(m):
+            x = ai[k]
+            if x != 0:
+                bk = b[k]
+                oi = out[i]
+                for j in range(p):
+                    oi[j] += x * bk[j]
+    return out
+
+
+def add(a: Matrix, b: Matrix, fb: complex = 1.0) -> Matrix:
+    return [[a[i][j] + fb * b[i][j] for j in range(len(a[0]))] for i in range(len(a))]
+
+
+def scale(x: complex, a: Matrix) -> Matrix:
+    return [[x * y for y in row] for row in a]
+
+
+def kron(a: Matrix, b: Matrix) -> Matrix:
+    n, m, p, q = len(a), len(a[0]), len(b), len(b[0])
+    out = zeros(n * p, m * q)
+    for i in range(n):
+        for j in range(m):
+            for k in range(p):
+                for l in range(q):
+                    out[i * p + k][j * q + l] = a[i][j] * b[k][l]
+    return out
+
+
+def apply(a: Matrix, v: list[complex]) -> list[complex]:
+    return [sum(x * y for x, y in zip(row, v)) for row in a]
+
+
+# ---------------------------------------------------------------------------
+# the matrices of the project (chiral basis)
+# ---------------------------------------------------------------------------
+S0: Matrix = [[1, 0], [0, 1]]
+SIG: list[Matrix] = [[[0, 1], [1, 0]], [[0, -1j], [1j, 0]], [[1, 0], [0, -1]]]
+Z2: Matrix = [[0, 0], [0, 0]]
+
+
+def blocks(a: Matrix, b: Matrix, c: Matrix, d: Matrix) -> Matrix:
+    return [a[0] + b[0], a[1] + b[1], c[0] + d[0], c[1] + d[1]]
+
+
+G0 = blocks(Z2, S0, S0, Z2)
+GAM = [blocks(Z2, sg, scale(-1, sg), Z2) for sg in SIG]
+GCH: Matrix = [[-1, 0, 0, 0], [0, -1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
+I4: Matrix = [[1 if i == j else 0 for j in range(4)] for i in range(4)]
+ALPHA = [mul(G0, g) for g in GAM]
+C_LL = scale(1j, mul(GAM[1], G0))
+SING = mul(C_LL, GCH)
+E2: Matrix = [[0, 1], [-1, 0]]
+
+
+def helicity_spinor(k: tuple[float, float, float], hel: int, m: float) -> list[complex]:
+    """Dirac spinor of a particle of momentum k, helicity hel = +1 or -1, mass m (chiral basis)."""
+    kk = math.sqrt(sum(x * x for x in k))
+    eps = math.sqrt(kk * kk + m * m)
+    th = math.acos(max(-1.0, min(1.0, k[2] / kk)))
+    ph = math.atan2(k[1], k[0])
+    if hel > 0:
+        chi = [math.cos(th / 2), cmath.exp(1j * ph) * math.sin(th / 2)]
+    else:
+        chi = [-cmath.exp(-1j * ph) * math.sin(th / 2), math.cos(th / 2)]
+    a = math.sqrt(max(0.0, (eps - hel * kk) / (2 * eps)))
+    b = math.sqrt(max(0.0, (eps + hel * kk) / (2 * eps)))
+    return [a * chi[0], a * chi[1], b * chi[0], b * chi[1]]
+
+
+class Mode:
+    """One one-particle state: momentum, member (0: (+), 1: (-)), helicity, 8-component wave function."""
+
+    def __init__(self, p: tuple[float, float, float], member: int, hel: int, m: float) -> None:
+        self.p = p
+        self.member = member
+        self.hel = hel
+        u = helicity_spinor(p, hel, m)
+        iso = [1.0, 0.0] if member == 0 else [0.0, 1.0]
+        self.wave = [u[a] * iso[i] for a in range(4) for i in range(2)]
+
+
+def sandwich_table(modes: list[Mode], op: Matrix) -> Matrix:
+    """table[a][c] = U_a^dagger . op . U_c for all pairs of modes."""
+    n = len(modes)
+    out = zeros(n, n)
+    for c_ in range(n):
+        v = apply(op, modes[c_].wave)
+        for a_ in range(n):
+            out[a_][c_] = sum(x.conjugate() * y for x, y in zip(modes[a_].wave, v))
+    return out
+
+
+def neg(p: tuple[float, float, float]) -> tuple[float, float, float]:
+    return (-p[0], -p[1], -p[2])
+
+
+def dot(a: tuple[float, float, float], b: tuple[float, float, float]) -> float:
+    return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]
+
+
+def pair_state(modes: list[Mode], p: tuple[float, float, float], pmat: Matrix, members: tuple[int, int]) -> dict[tuple[int, int], complex]:
+    """The state created by the pair operator Psi^T pmat Psi: first particle at p, second at -p."""
+    first = [i for i, md in enumerate(modes) if md.p == p and md.member == members[0]]
+    second = [i for i, md in enumerate(modes) if md.p == neg(p) and md.member == members[1]]
+    amp: dict[tuple[int, int], complex] = {}
+    for i in first:
+        pw = apply([list(r) for r in zip(*pmat)], modes[i].wave)      # pmat^T . U_i
+        for j in second:
+            n_ij = sum(x * y for x, y in zip(pw, modes[j].wave))       # U_i^T pmat U_j
+            amp[(i, j)] = n_ij.conjugate()
+    norm = math.sqrt(sum(abs(x) ** 2 for x in amp.values()))
+    return {key: x / norm for key, x in amp.items()}
+
+
+class Term:
+    """One term of a two-body force: tables of the two vertices and the kind of momentum factor."""
+
+    def __init__(self, ta: Matrix, tb: Matrix, kind: str, i: int = 0, j: int = 0) -> None:
+        self.ta, self.tb, self.kind, self.i, self.j = ta, tb, kind, i, j
+
+
+def element(modes: list[Mode], terms: list[Term], bra: dict[tuple[int, int], complex], ket: dict[tuple[int, int], complex]) -> complex:
+    """<bra| V |ket> from the anticommutation rules: (1/2)(v[ijkl] - v[ijlk] - v[jikl] + v[jilk])."""
+
+    def v(a: int, b: int, c_: int, d: int) -> complex:
+        tot = 0j
+        pa, pc = modes[a].p, modes[c_].p
+        t = (pa[0] - pc[0], pa[1] - pc[1], pa[2] - pc[2])        # the momentum transferred
+        t2 = dot(t, t)
+        for term in terms:
+            x = term.ta[a][c_] * term.tb[b][d]
+            if x == 0:
+                continue
+            if term.kind == "one":
+                fac = 1.0
+            elif term.kind == "transverse":                       # delta_ij - t_i t_j / t^2
+                fac = (1.0 if term.i == term.j else 0.0) - t[term.i] * t[term.j] / t2
+            elif term.kind == "delta":
+                fac = 1.0 if term.i == term.j else 0.0
+            else:                                                 # "long": t_i t_j
+                fac = t[term.i] * t[term.j]
+            tot += x * fac
+        return tot
+
+    total = 0j
+    for (i, j), aq in bra.items():
+        for (k, l), ak in ket.items():
+            total += aq.conjugate() * ak * 0.5 * (v(i, j, k, l) - v(i, j, l, k) - v(j, i, k, l) + v(j, i, l, k))
+    return total
+
+
+def all_quantities(k: tuple[float, float, float], q: tuple[float, float, float], m: float, c: float, s: float) -> dict[str, complex]:
+    modes = [Mode(p, member, hel, m) for p in (k, neg(k), q, neg(q)) for member in (0, 1) for hel in (1, -1)]
+    b8 = kron(G0, S0)
+    one8 = kron(I4, S0)
+    v_ds = [mul(b8, scale(1j, kron(GCH, SIG[0]))), mul(b8, scale(1j, kron(GCH, SIG[1]))),
+            mul(b8, add(scale(1j * c, kron(GCH, SIG[2])), scale(s, one8)))]
+    t3 = kron(I4, scale(0.5, SIG[2]))
+    y_a = [add(scale(c / 2, kron(I4, SIG[0])), scale(-s / 2, kron(GCH, SIG[1]))),
+           add(scale(c / 2, kron(I4, SIG[1])), scale(s / 2, kron(GCH, SIG[0])))]
+    al8 = [kron(a, S0) for a in ALPHA]
+    tab = lambda op: sandwich_table(modes, op)
+    t_vds = [tab(o) for o in v_ds]
+    t_t3 = tab(t3)
+    t_j3 = [tab(mul(al8[i], t3)) for i in range(3)]
+    t_y = [tab(y) for y in y_a]
+    t_jy = [[tab(mul(al8[i], y)) for i in range(3)] for y in y_a]
+    force_vds = [Term(t, t, "one") for t in t_vds]
+    force_zrho = [Term(t_t3, t_t3, "one")]
+    force_zjj = [Term(t_j3[i], t_j3[j], "transverse", i, j) for i in range(3) for j in range(3)]
+    force_yt = [Term(t, t, "one") for t in t_y]
+    force_ys = [Term(t_jy[a][i], t_jy[a][j], "delta", i, j) for a in range(2) for i in range(3) for j in range(3)]
+    force_yl = [Term(t_jy[a][i], t_jy[a][j], "long", i, j) for a in range(2) for i in range(3) for j in range(3)]
+    p_project = kron(SING, mul(E2, SIG[2]))
+    p_like = kron(SING, [[1, 0], [0, 0]])
+    bra, ket = pair_state(modes, q, p_project, (0, 1)), pair_state(modes, k, p_project, (0, 1))
+    bra_l, ket_l = pair_state(modes, q, p_like, (0, 0)), pair_state(modes, k, p_like, (0, 0))
+    return {
+        "vds": -element(modes, force_vds, bra, ket),
+        "vds_like": -element(modes, force_vds, bra_l, ket_l),
+        "z_rho": element(modes, force_zrho, bra, ket),
+        "z_jj": element(modes, force_zjj, bra, ket),
+        "z_rho_like": element(modes, force_zrho, bra_l, ket_l),
+        "y_t": element(modes, force_yt, bra, ket),
+        "y_s": element(modes, force_ys, bra, ket),
+        "y_l": element(modes, force_yl, bra, ket),
+        "y_like": abs(element(modes, force_yt, bra_l, ket_l)) + abs(element(modes, force_ys, bra_l, ket_l)) + abs(element(modes, force_yl, bra_l, ket_l)),
+    }
+
+
+def closed_forms(k: tuple[float, float, float], q: tuple[float, float, float], m: float, c: float, s: float) -> dict[str, float]:
+    ek, eq = math.sqrt(dot(k, k) + m * m), math.sqrt(dot(q, q) + m * m)
+    ee, kq, c2s2 = ek * eq, dot(k, q), c * c - s * s
+    p = (q[0] - k[0], q[1] - k[1], q[2] - k[2])
+    pp = (q[0] + k[0], q[1] + k[1], q[2] + k[2])
+    p2, pp2 = dot(p, p), dot(pp, pp)
+    return {
+        "vds": -0.5 * ((1 + 2 * s * s) * m * m / ee - 1 - 3 * kq / ee),
+        "vds_like": -((s * s - c * c) + m * m / ee),
+        "z_rho": -0.25 * 0.5 * (1 + (kq + m * m) / ee),
+        "z_jj": 0.25 * (1 - (m * m + dot(k, p) * dot(q, p) / p2) / ee),
+        "z_rho_like": 0.25 * (1 + m * m / ee),
+        "y_t": 0.25 * (1 + (m * m * c2s2 - kq) / ee),
+        "y_s": -0.25 * (3 + (kq - 3 * m * m * c2s2) / ee),
+        "y_l": -0.25 * (pp2 + (pp2 * kq - 2 * dot(pp, k) * dot(pp, q) - pp2 * m * m * c2s2) / ee),
+        "y_like": 0.0,
+    }
+
+
+def random_vector(rng: random.Random, rmax: float) -> tuple[float, float, float]:
+    while True:
+        v = (rng.uniform(-1, 1), rng.uniform(-1, 1), rng.uniform(-1, 1))
+        r2 = dot(v, v)
+        if 1e-3 < r2 <= 1.0:
+            return (v[0] * rmax, v[1] * rmax, v[2] * rmax)
+
+
+def read_table(path: Path) -> dict[str, float]:
+    out: dict[str, float] = {}
+    for line in path.read_text().splitlines()[1:]:
+        parts = line.split("\t")
+        if len(parts) == 2:
+            try:
+                out[parts[0]] = float(parts[1])
+            except ValueError:
+                pass
+    return out
+
+
+def main() -> int:
+    root = Path(__file__).resolve().parents[2]
+    rows: list[tuple[str, str]] = []
+    all_ok = True
+
+    print("PART 1. The fermion operators against the closed forms, 120 random cases")
+    rng = random.Random(20261205)
+    dev: dict[str, float] = {}
+    for it in range(120):
+        m = rng.uniform(0.1, 1.0)
+        th = rng.uniform(0.0, math.pi / 2)
+        c, s = math.cos(th), math.sin(th)
+        k = random_vector(rng, 1.5)
+        q = random_vector(rng, 1.5)
+        if it % 4 == 0:                                   # every fourth case with |q| = |k|
+            f = math.sqrt(dot(k, k) / dot(q, q))
+            q = (q[0] * f, q[1] * f, q[2] * f)
+        num, form = all_quantities(k, q, m, c, s), closed_forms(k, q, m, c, s)
+        for key, val in num.items():
+            dev[key] = max(dev.get(key, 0.0), abs(val - form[key]))
+    checks = [
+        ("Q1", "V_ds, pair of the project: M/G_P = -(1/2)[(1+2s^2)m^2/(ek eq) - 1 - 3k.q/(ek eq)]", dev["vds"]),
+        ("Q2", "V_ds, pair of like members: M/G_P = -[(s^2-c^2) + m^2/(ek eq)]", dev["vds_like"]),
+        ("Q3", "zeugon, pair of the project: density-density and transverse current-current factors", max(dev["z_rho"], dev["z_jj"])),
+        ("Q4", "zeugon, pair of like members: density-density factor +(1/4)(1 + m^2/(ek eq))", dev["z_rho_like"]),
+        ("Q5", "heavy bosons, pair of the project: the factors T, S, L", max(dev["y_t"], dev["y_s"], dev["y_l"])),
+        ("Q6", "heavy bosons, pair of like members: every term is zero", dev["y_like"]),
+    ]
+    for ident, what, x in checks:
+        verdict = "verified" if x < 1e-11 else "FAILS"
+        all_ok = all_ok and x < 1e-11
+        print(f"{ident:<4} {verdict:<9} largest deviation {x:9.2e}   {what}")
+        rows.append((f"check {ident}: largest deviation ({what})", f"{x:.3e}"))
+
+    print()
+    print("PART 2. The benchmark of the project (first breaking as computed by the Python program dark_breaking.py)")
+    fb = read_table(root / "reports" / "dark" / "first_breaking_python.tsv")
+    m_ds, ups, m, gp = fb["m_ds"], fb["upsilon_star (minimum of V)"], fb["m_star"], fb["G_P (broken benchmark)"]
+    c, s = m_ds / m, ups / m
+    mu = 0.6
+    kf = math.sqrt(mu * mu - m * m)
+
+    def put(name: str, x: float) -> None:
+        print(f"{name:<78} {x:18.12f}")
+        rows.append((name, f"{x:.12e}"))
+
+    put("cosine squared", c * c)
+    put("sine squared", s * s)
+    put("k_F = sqrt(mu_N^2 - m_star^2)", kf)
+    # the pairing couplings from the operators: one configuration with q perpendicular to k (so that k.q = 0)
+    num = all_quantities((0.0, 0.0, kf), (kf, 0.0, 0.0), m, c, s)
+    g_project = -0.5 * gp * num["vds"].real
+    g_like = -0.25 * gp * num["vds_like"].real
+    put("V_ds, pair of the project, coupling at the Fermi surface (k = q = k_F)", g_project)
+    put("V_ds, pair of like members, coupling at the Fermi surface", g_like)
+    put("V_ds at the Fermi surface: like members minus pair of the project", g_like - g_project)
+    slow = all_quantities((0.0, 0.0, 1e-4), (1e-4, 0.0, 0.0), m, c, s)
+    put("V_ds, pair of the project, coupling for slow particles (|k| = |q| = 0.0001)", -0.5 * gp * slow["vds"].real)
+    put("V_ds, pair of like members, coupling for slow particles (|k| = |q| = 0.0001)", -0.25 * gp * slow["vds_like"].real)
+    put("heavy bosons, slow particles (|k| = |q| = 0.0001): T - S, to be compared with c^2/2 + 3 s^2/2", (slow["y_t"] - slow["y_s"]).real)
+    put("c^2/2 + 3 s^2/2", c * c / 2 + 1.5 * s * s)
+
+    rust_path = root / "reports" / "pair" / "forces_rust.tsv"
+    if rust_path.exists():
+        rust = read_table(rust_path)
+        pairs = [
+            ("V_ds, pair of the project, coupling at the Fermi surface (k = q = k_F)", g_project),
+            ("V_ds, pair of like members, coupling at the Fermi surface", g_like),
+        ]
+        worst = max(abs(rust[name] - val) for name, val in pairs)
+        put("largest difference from the Rust program (two couplings at the Fermi surface)", worst)
+        # the two programs take upsilon_star from two different programs of the first breaking, which agree to 1e-9
+        all_ok = all_ok and worst < 1e-6
+    else:
+        print("the table of the Rust program is not there; comparison skipped")
+        all_ok = False
+
+    out = root / "reports" / "pair"
+    out.mkdir(parents=True, exist_ok=True)
+    with open(out / "forces_python.tsv", "w") as fh:
+        fh.write("quantity\tvalue\n")
+        for a, b in rows:
+            fh.write(f"{a}\t{b}\n")
+        fh.write(f"all checks pass (1 = yes)\t{1 if all_ok else 0}\n")
+    print()
+    print("written reports/pair/forces_python.tsv")
+    print("ALL CHECKS VERIFIED" if all_ok else "SOME CHECK FAILS")
+    return 0 if all_ok else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+~~~~
+<!-- GQ:END -->
+
+<!-- GQ:RUN pair_forces_python -->
+Execution record of the program `pair_forces_python`:
+
+```
+program         pair_forces_python
+language        Python
+command         timeout -k 10 360 python3 code/python/pair_forces.py
+started (UTC)   2026-12-05T10:32:08Z
+run time        0 s   (limit of the project: 360 s)
+exit code       0   (0 = the program ended without error)
+output lines    23
+output sha256   b2e515b2373228d2f00731a8d7fd5fcc76e2febe9062a058d667c04752697280
+```
+
+Complete output of this execution (standard output and error output):
+
+~~~~
+PART 1. The fermion operators against the closed forms, 120 random cases
+Q1   verified  largest deviation  1.78e-15   V_ds, pair of the project: M/G_P = -(1/2)[(1+2s^2)m^2/(ek eq) - 1 - 3k.q/(ek eq)]
+Q2   verified  largest deviation  8.88e-16   V_ds, pair of like members: M/G_P = -[(s^2-c^2) + m^2/(ek eq)]
+Q3   verified  largest deviation  2.78e-16   zeugon, pair of the project: density-density and transverse current-current factors
+Q4   verified  largest deviation  1.67e-16   zeugon, pair of like members: density-density factor +(1/4)(1 + m^2/(ek eq))
+Q5   verified  largest deviation  1.03e-15   heavy bosons, pair of the project: the factors T, S, L
+Q6   verified  largest deviation  0.00e+00   heavy bosons, pair of like members: every term is zero
+
+PART 2. The benchmark of the project (first breaking as computed by the Python program dark_breaking.py)
+cosine squared                                                                     0.013625486654
+sine squared                                                                       0.986374513347
+k_F = sqrt(mu_N^2 - m_star^2)                                                      0.420143207657
+V_ds, pair of the project, coupling at the Fermi surface (k = q = k_F)             3.863313649550
+V_ds, pair of like members, coupling at the Fermi surface                         11.118111138935
+V_ds at the Fermi surface: like members minus pair of the project                  7.254797489385
+V_ds, pair of the project, coupling for slow particles (|k| = |q| = 0.0001)       14.795616485043
+V_ds, pair of like members, coupling for slow particles (|k| = |q| = 0.0001)      14.795617291433
+heavy bosons, slow particles (|k| = |q| = 0.0001): T - S, to be compared with c^2/2 + 3 s^2/2     1.486374486838
+c^2/2 + 3 s^2/2                                                                    1.486374513347
+largest difference from the Rust program (two couplings at the Fermi surface)      0.000000036043
+
+written reports/pair/forces_python.tsv
+ALL CHECKS VERIFIED
+~~~~
+<!-- GQ:END -->
+
 ## 7. What is not verified by a program, said plainly
 
 1. **The hypothesis.** That the eight spinor charges of the Lorentz super-loop are realized in nature as a quantized
@@ -15763,7 +17264,12 @@ if __name__ == "__main__":
    (Sections I, II and IV of the manuscript).
 2. **The models.** The quartic potentials, the mean-field treatment with a sharp cutoff, the reduced pairing
    interaction with a constant coupling, zero temperature, the benchmark values of the parameters: these are choices
-   and assumptions. The programs compute their consequences; they do not justify them.
+   and assumptions. The programs compute their consequences; they do not justify them. One of these assumptions is
+   now known not to be supported by the forces of the model: that the pair of the two unlike members is the pair that
+   condenses at the density of the benchmark (Sections VII and IX of the manuscript say so). The forces in the pair
+   channels were computed between particles in the lowest order (one action of the quartic term; the exchange of one
+   gauge boson); the repeated action of the quartic term, screening by the medium and the pairs of antiparticles were
+   not, and the comparison of the couplings is not a computation of the ground state.
 3. **Derivations by hand.** The steps from the Lagrangian to the formulas that the programs evaluate (the effective
    potential, the gap equations, the Coulomb law and its signs, the pseudospin form, the equation of state, the
    equations of the balls and of the expansion) are derived by hand in the earlier documents of the project and stated
@@ -15809,6 +17315,7 @@ if __name__ == "__main__":
 | The survey of every letter of the manuscript (rule 8 of the project) found seventeen kinds of places where one letter stood for two things | Each was removed; the list is in the MASTER provenance of the project, version 7. The manuscript was compiled and looked at again |
 | **A gap in the program that lists the letters.** The program `manuscript_symbols.py`, as it was when the manuscript was first pushed, listed an italic Latin letter only if no other letter stood directly next to it, and it listed no italic letter inside a subscript or superscript. Its description, the row above and the MASTER provenance of that time claimed every letter. The assistant found this a few hours later, when it applied the program to an earlier document of the project and a letter that it had just read in a formula was missing from the list | The program was completed and run again; the complete list of the letters of the manuscript is printed in Section 5.4, and it was read. Six more places where one letter stood for two things were found and removed: a second vector written $w$, the letter of the equation of state; a primed chemical potential that was both a variable of integration and a derivative; the squared lengths of two order parameters written like their second components; Lord's matrix, which is now $S_{\rm Lord}$ (the bare $S$ stays for the total spin in the author's phrase); Lord's connection after a transformation, which lacked its label; and the letters $x$, $y$, $z$ on the three components of a pseudospin, which are now numbered. The manuscript was compiled again (38 pages, no line too wide) and the changed pages were looked at |
 | A package of the Rust program was first named `examples`, which the build tool of Rust refuses | Renamed `algebra_check` |
+| **A false statement about the potential, written without a computation, and an incomplete list of forces (rule 2 of the project).** The manuscript said, in its section on the superfluid, that the potential of the dark spinor "has no attraction in the pair channel: with it alone" the pairing coupling is zero; and its section on the strength of the pairing estimated the zeugon's part and named the boson of dark fermion number and torsion as the other forces. Both passages were taken over from two earlier documents of the project. The first sentence had never been computed, and it is false; the list left out the two heavy gauge bosons and the potential. The assistant found this on 5 December 2026 between 09:15 and 10:00 UTC, when it set up the forces between two dark spinors term by term for a later stage of the work | Three programs computed the forces by three routes (Section 6.10). The manuscript now gives, in Section VII, the potential energy of a slow member $(+)$ and a slow member $(-)$ with the heavy bosons and the two contact terms, and the condition under which the zeugon selects the pair (slow particles, large distances); in Section IX, the coupling that the potential provides in the two pair channels (a new equation and Table VI: 3.8633 for the pair of the two unlike members and 11.1181 for two like members at the Fermi surface of the benchmark) and what follows: at the density of the benchmark the pair of the two unlike members is an assumption that the computed forces do not support. The abstract, the summary of the introduction and the conclusions say the same. No number of the earlier form of the manuscript changed; a table, three equations and 19 numbers were added. The owner was told at 10:06 UTC; the full account is the provenance note `provenance/deviations/D3_pair_channel` of the repository. The decision that this raises about the benchmark of the project is the author's and has not been taken |
 | **A required example was missing, and nine symbols had no row.** Item [8] of the task lists, among the worked examples, "a super-loop" and "a Lorentz super-loop" as two items. The manuscript had an example of the Lorentz super-loop only. Found on 5 December 2026, when the manuscript was compared once more, term by term, with the lists of item [8] (all 46 required definitions were present). The same comparison, made by a program for the symbols, showed that nine symbols of the text had no row of their own in the appendix of symbols | The example "A super-loop: the octonions of norm one" was added to Appendix C, with the new exact check E13 in both programs of exact arithmetic (both verify it); the number of exact checks is now 135. The nine rows were added (two vectors of isospin space and their squared lengths; the Pauli matrices of the two members; a mass of the zeugon; the components of one gauge field; the kinetic and the potential part of an effective Lagrangian; the dot, the prime, the arrow and the exponential function) |
 | The first run of the program that makes the Markdown form refused to write, because the LaTeX class had made a label of its own that the program did not expect | The label was added to the list of the labels that the class makes itself |
 | Two status lines sent to the author during the work contained wrong counts: "238 numbers" where the count was 237, and "22 places" where this file and the MASTER provenance say "seventeen kinds" (22 was the number of separate changes on the working list) | The first was corrected in the next status line. Both are recorded here. No document contained either number |
@@ -15821,11 +17328,11 @@ if __name__ == "__main__":
 |:--|:--|
 | 0: the Wolfram applications of the folder `/Applications`; no stage longer than 360 seconds | every Wolfram program was started by the script that names the two applications, and a test stops any program that is started otherwise. The longest program takes under one minute; every program and the compilation have a limit of 360 seconds |
 | 1: written for first-year doctoral students; a provenance file | every term is explained where it first occurs and in Appendix A; Appendix C gives worked examples; this file is the provenance |
-| 2: nothing invented, no shortcut | every number is put into the text by a program from a recorded output; the program refuses numbers typed by hand; what is assumed, estimated or taken from the literature is said at the place and in Section 7 of this file. The incidents are in Section 8 |
+| 2: nothing invented, no shortcut | every number is put into the text by a program from a recorded output; the program refuses numbers typed by hand; what is assumed, estimated or taken from the literature is said at the place and in Section 7 of this file. **Broken once in the text, and corrected:** a sentence about the potential in the pair channel had been written without a computation and was false. The incidents are in Section 8 |
 | 3: Markdown, LaTeX and PDF versions | the manuscript has the three forms; so have this file, the cover letter and the submission information |
 | 4 and 10: complete in itself, no reference to other files | the manuscript restates everything it needs. It mentions other files in two places only, as the task allows: the sentence on the Supplemental Material and the Data Availability statement. It does not cite earlier work of the author; whether his papers are listed for credit is his decision, he was asked on 5 December 2026, and until he answers they are not listed |
 | 5: pushed at once | the manuscript was pushed when it was complete; this file when it was complete |
 | 8: unique symbols | the symbols are those of the registry of the project, version 8. A program lists every letter of the mathematics of the manuscript (Section 5.4), and the list was read; the first form of the program had a gap, which is recorded in Section 8. The letters inside the eleven figures were read on the figures. The six earlier documents of the project have since been brought into line with the same registry |
-| 9: source code for all results and figures; executed, with provenance; one figure for each prediction | 32 programs, printed in Section 6 with their commands and outputs; Rust where a numerical computation is made, then Python, and the Wolfram Language for exact algebra, for a third numerical method and for the figures. Eleven figures, each drawn by a program from the result tables. No Runge-Kutta method is used (backward differentiation, the trapezoidal rule, and the solver IDA) |
+| 9: source code for all results and figures; executed, with provenance; one figure for each prediction | 35 programs, printed in Section 6 with their commands and outputs; Rust where a numerical computation is made, then Python, and the Wolfram Language for exact algebra, for a third numerical method and for the figures. Eleven figures, each drawn by a program from the result tables. No Runge-Kutta method is used (backward differentiation, the trapezoidal rule, and the solver IDA) |
 | the task: no postal address, no e-mail address of the author; no login to the journal, no submission | none is written anywhere; the assistant did not log in and did not submit |
 | the task: Lord's paper is under copyright | it is not in the repository; no passage of it is copied; its equations are quoted by their numbers |

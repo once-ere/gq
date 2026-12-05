@@ -1,0 +1,47 @@
+quantity	value
+check N1: largest deviation (the coefficients N of the pair form a unitary 2x2 matrix)	8.882e-16
+check N2: largest deviation (V_ds, pair of the project: M/G_P = -(1/2)[(1+2s^2)m^2/(ek eq) - 1 - 3k.q/(ek eq)])	1.060e-14
+check N3: largest deviation (V_ds, pair of like members: M/G_P = -[(s^2-c^2) + m^2/(ek eq)])	1.554e-15
+check N4: largest deviation (zeugon: density-density and transverse current-current factors)	3.997e-15
+check N5: largest deviation (heavy bosons, pair of the project: the factors T, S, L)	1.776e-15
+m_ds	5.000000000000e-2
+upsilon_star	4.254170725725e-1
+m_star	4.283452878650e-1
+G_P	3.000000000000e1
+cosine of the mixing angle, m_ds/m_star	1.167282596926e-1
+sine of the mixing angle, upsilon_star/m_star	9.931638904980e-1
+cosine squared	1.362548661086e-2
+sine squared	9.863745133892e-1
+mu_N (benchmark)	6.000000000000e-1
+k_F = sqrt(mu_N^2 - m_star^2)	4.201432069710e-1
+m_star^2/mu_N^2	5.096657934337e-1
+V_ds, pair of the project, coupling for slow particles: G_P s^2/2	1.479561770084e1
+V_ds, pair of the project, coupling at the Fermi surface (k = q = k_F)	3.863313685593e0
+V_ds, pair of the project, coupling at the cutoff (k = q = 1)	-4.043419395818e0
+V_ds, pair of the project: momentum at which the coupling (k = q) changes sign, sqrt(2) s m_star	6.016305936971e-1
+V_ds, pair of the project: coefficient (G_P/4)(1+2s^2) of m_star^2/(ek eq)	2.229561770084e1
+V_ds, pair of the project: constant term -G_P/4	-7.500000000000e0
+V_ds, pair of the project: coefficient -3G_P/4 of k.q/(ek eq)	-2.250000000000e1
+V_ds, pair of the project, at the Fermi surface, forward (q = k)	-7.169205962148e0
+V_ds, pair of the project, at the Fermi surface, backward (q = -k)	1.489583333333e1
+V_ds, pair of like members, coupling for slow particles	1.479561770084e1
+V_ds, pair of like members, coupling at the Fermi surface	1.111811115159e1
+V_ds, pair of like members, coupling at the cutoff	8.458373309550e0
+V_ds at the Fermi surface: like members minus pair of the project	7.254797465998e0
+the same from explicit states, pair of the project (q perpendicular to k): -M/2	3.863313685593e0
+the same from explicit states, pair of like members: -M/4	1.111811115159e1
+f(m_star)	6.882274400129e-2
+m_Y/g_I	6.835226418707e-2
+check: m_Y/g_I - s f	-8.187894806611e-16
+heavy bosons, slow particles: strength of their Yukawa repulsion in units of the zeugon attraction, 2(1+s^2)	3.972749026778e0
+gauge bosons, slow particles: the zeugon wins beyond the distance ln(2(1+s^2)) / m_Y; ln(2(1+s^2))	1.379458305136e0
+largest momentum transferred at the Fermi surface, 2 k_F	8.402864139419e-1
+half of the difference of the two couplings of V_ds at the Fermi surface	3.627398732999e0
+heavy bosons, slow particles: contact term g_I^2 s^2/(2 m_Y^2) = 1/(2 f^2)	1.055616174367e2
+V_ds, slow particles: contact potential -G_P s^2	-2.959123540168e1
+sum of the two contact terms for slow particles, 1/(2f^2) - G_P s^2	7.597038203507e1
+zeugon: alpha_Z/g_I^2 = 1/(16 pi)	1.989436788649e-2
+Bohr radius times g_I^2: 32 pi/m_star	2.346960915946e2
+Rydberg energy divided by g_I^4: m_star/(1024 pi^2)	4.238325349033e-5
+(mass of the heavy bosons) x (Bohr radius) x g_I	1.604200925635e1
+all checks pass (1 = yes)	1

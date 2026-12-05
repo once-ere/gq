@@ -1041,7 +1041,7 @@ Execution record of the program `lord_part1_wolfram`:
 program         lord_part1_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/check_lord_part1.wls
-started (UTC)   2026-12-05T09:03:15Z
+started (UTC)   2026-12-05T10:29:59Z
 run time        3 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    30
@@ -1364,7 +1364,7 @@ Execution record of the program `lord_part2_wolfram`:
 program         lord_part2_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/check_lord_part2.wls
-started (UTC)   2026-12-05T09:03:18Z
+started (UTC)   2026-12-05T10:30:02Z
 run time        17 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    16
@@ -1525,7 +1525,7 @@ Execution record of the program `lord_dictionary_wolfram`:
 program         lord_dictionary_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/check_lord_dictionary.wls
-started (UTC)   2026-12-05T09:03:35Z
+started (UTC)   2026-12-05T10:30:19Z
 run time        2 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    9
@@ -2608,8 +2608,8 @@ Execution record of the program `lord_check_rust`:
 program         lord_check_rust
 language        Rust
 command         cd code/rust/lord_check && timeout -k 10 360 cargo run --release -q
-started (UTC)   2026-12-05T09:03:37Z
-run time        1 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T10:30:21Z
+run time        0 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    18
 output sha256   f2e53e90c059026d3989b95165b8cce7f1938460d600d9ef09dcb9157f5f3a4f

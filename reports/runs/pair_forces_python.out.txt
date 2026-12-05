@@ -1,0 +1,23 @@
+PART 1. The fermion operators against the closed forms, 120 random cases
+Q1   verified  largest deviation  1.78e-15   V_ds, pair of the project: M/G_P = -(1/2)[(1+2s^2)m^2/(ek eq) - 1 - 3k.q/(ek eq)]
+Q2   verified  largest deviation  8.88e-16   V_ds, pair of like members: M/G_P = -[(s^2-c^2) + m^2/(ek eq)]
+Q3   verified  largest deviation  2.78e-16   zeugon, pair of the project: density-density and transverse current-current factors
+Q4   verified  largest deviation  1.67e-16   zeugon, pair of like members: density-density factor +(1/4)(1 + m^2/(ek eq))
+Q5   verified  largest deviation  1.03e-15   heavy bosons, pair of the project: the factors T, S, L
+Q6   verified  largest deviation  0.00e+00   heavy bosons, pair of like members: every term is zero
+
+PART 2. The benchmark of the project (first breaking as computed by the Python program dark_breaking.py)
+cosine squared                                                                     0.013625486654
+sine squared                                                                       0.986374513347
+k_F = sqrt(mu_N^2 - m_star^2)                                                      0.420143207657
+V_ds, pair of the project, coupling at the Fermi surface (k = q = k_F)             3.863313649550
+V_ds, pair of like members, coupling at the Fermi surface                         11.118111138935
+V_ds at the Fermi surface: like members minus pair of the project                  7.254797489385
+V_ds, pair of the project, coupling for slow particles (|k| = |q| = 0.0001)       14.795616485043
+V_ds, pair of like members, coupling for slow particles (|k| = |q| = 0.0001)      14.795617291433
+heavy bosons, slow particles (|k| = |q| = 0.0001): T - S, to be compared with c^2/2 + 3 s^2/2     1.486374486838
+c^2/2 + 3 s^2/2                                                                    1.486374513347
+largest difference from the Rust program (two couplings at the Fermi surface)      0.000000036043
+
+written reports/pair/forces_python.tsv
+ALL CHECKS VERIFIED

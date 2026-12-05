@@ -1,6 +1,6 @@
 # Provenance of the cover letter for the manuscript "Toward Quantum Gravity"
 Author: PROJECT gq (prepared for Patrick Lee Nash, Ph.D.)
-Date: 5 December 2026, version 2
+Date: 5 December 2026, version 3
 
 ## 0. What this file is
 
@@ -18,7 +18,7 @@ This file is complete in itself and uses no mathematical symbols.
 | title | Cover letter for the manuscript "Toward Quantum Gravity" |
 | what it is | a draft of a letter to the editors of Physical Review D, with a list of the sentences that only the author can confirm and a note on where its three numbers come from |
 | what it answers | the part of item [8] of the task of PROJECT gq that asks for a cover letter in Markdown, LaTeX and PDF |
-| version described here | version 2, of 5 December 2026 (version 2 changes one number, the count of the exact checks; see Section 8 of this file) |
+| version described here | version 3, of 5 December 2026 (version 3 changes the third of the five results and two numbers; see Section 8 of this file) |
 | who signs and sends the letter | the author of the manuscript, Patrick Lee Nash, Ph.D., after he has completed and changed it. The assistant sends nothing |
 | writer of the draft | the assistant of PROJECT gq, an artificial-intelligence model (Claude, made by Anthropic), working on the author's computer at his request |
 | how the three versions are made | the Markdown file is written by hand; the LaTeX file is made from it by the program `md2tex.py` of the project; the PDF file is made from the LaTeX file by pdfLaTeX, run by `latexmk` |
@@ -28,10 +28,10 @@ file):
 
 <!-- GQ:HASH manuscript/cover_letter.md manuscript/cover_letter.tex -->
 ```
-manuscript/cover_letter.md   (8041 bytes)
-    sha256 e2db89345ac46a2fee502517aa9ec96fea7cdb45d024cafe3d5b422fe2908d10
-manuscript/cover_letter.tex   (9734 bytes)
-    sha256 42b32d2424deee3d626e2d7d80e09c789362c513a7f137dc6979bbfdf2e3ab1e
+manuscript/cover_letter.md   (8298 bytes)
+    sha256 e13835450366fa0cd058bb900b5c91bb71c75adb52b074ae7f33def1cf56ae43
+manuscript/cover_letter.tex   (9982 bytes)
+    sha256 6a20a8b6dd2f75c8880ac6b26f059f4797107a005435b99cb150a0c68bcd3a39
 ```
 <!-- GQ:END -->
 
@@ -65,8 +65,8 @@ None.
 | statement of the letter | evidence |
 |:--|:--|
 | the paragraph "What the paper does", with its five results | a summary of the manuscript, written by the assistant. Each of the five results is a section of the manuscript, and the provenance file of the manuscript gives the evidence for each. The letter adds no claim of its own |
-| 135 checks | the count "exact checks named in the manuscript" of the table printed in Section 6.1 |
-| 38 pages; 11 figures | the counts "pages of the PDF" and "figures" of the same table |
+| 143 checks | the count "exact checks named in the manuscript" of the table printed in Section 6.1 |
+| 40 pages; 11 figures | the counts "pages of the PDF" and "figures" of the same table |
 | "every number was computed by at least two programs written independently ..., wherever that was possible" | the manuscript states which results rest on one program only (the long run of one figure; the conversions to units of the laboratory). The words "wherever that was possible" carry that exception |
 | "The programs, the records of their executions and their complete outputs are public" | the repository of the project is public; its address answered without a login when the assistant tested it on 5 December 2026 |
 | the paragraph on the Supplemental Material: six documents with the derivations, a seventh that lists every symbol, each with a record of how it was made | the six documents of the project on the dark sector, the superfluid, its motion, dark matter and dark energy, Lord's paper and gravity, each with its provenance file; and the MASTER provenance of the project, which carries its own record |
@@ -87,20 +87,20 @@ File `reports/manuscript/build_summary.txt`:
 ```
 lines    10
 bytes    850
-sha256   d950d91bcdaf85556f5848a1de07e0fa3decdf355b867cae14e3e0194c343b45
+sha256   cb51a2b636c112c7b015c7ce4670ef98241a2332567d89e623f9d7d90f6f2de0
 ```
 
 ~~~~
-pages of the PDF                              38   (the line 'Output written on' of the LaTeX log)
+pages of the PDF                              40   (the line 'Output written on' of the LaTeX log)
 sections                                      13   (counted by tex2md.py)
 appendices                                     4   (counted by tex2md.py)
-displayed equations                          131   (counted by tex2md.py)
+displayed equations                          134   (counted by tex2md.py)
 figures                                       11   (counted by tex2md.py)
-tables                                        11   (counted by tex2md.py)
+tables                                        12   (counted by tex2md.py)
 references                                    52   (the entries \bibcite of the .aux file)
-labels compared with the numbers of LaTeX    112   (tex2md.py; all agree, or nothing is written)
-numbers put into the text by a program       584   (the rows of reports/manuscript/numbers_used.tsv)
-exact checks named in the manuscript         135   (the alias nckexact of numbers_used.tsv)
+labels compared with the numbers of LaTeX    116   (tex2md.py; all agree, or nothing is written)
+numbers put into the text by a program       603   (the rows of reports/manuscript/numbers_used.tsv)
+exact checks named in the manuscript         143   (the alias nckexact of numbers_used.tsv)
 ~~~~
 <!-- GQ:END -->
 
@@ -1651,6 +1651,14 @@ more worked example, required by the task (an example of a super-loop), with one
 135, and version 2 of the letter says so. (The need for the paragraph on the use of an AI tool was found while this
 letter was prepared; the manuscript then received its section "AI use disclosure". That is recorded in the provenance
 file of the manuscript.)
+
+Two. Versions 1 and 2 of the letter said, as the third result of the paper, that the massless gauge boson "attracts
+the two members of the doublet into pairs of spin zero, which condense into a superfluid". On 5 December 2026 the
+assistant found that a sentence of the manuscript about the forces in the pair channel had been written without a
+computation and was false (the potential of the dark spinor does act there), and that the forces of the model
+select the pair of the two unlike members for slow particles only. The manuscript was corrected; version 3 of the
+letter states the third result as the manuscript now does, and gives the new counts (143 exact checks, of which
+eight are new; 40 pages). The account of the fault is in the provenance file of the manuscript.
 
 ## 9. How the document meets the rules of the project
 

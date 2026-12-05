@@ -1,0 +1,19 @@
+quantity	value
+check Q1: largest deviation (V_ds, pair of the project: M/G_P = -(1/2)[(1+2s^2)m^2/(ek eq) - 1 - 3k.q/(ek eq)])	1.776e-15
+check Q2: largest deviation (V_ds, pair of like members: M/G_P = -[(s^2-c^2) + m^2/(ek eq)])	8.882e-16
+check Q3: largest deviation (zeugon, pair of the project: density-density and transverse current-current factors)	2.776e-16
+check Q4: largest deviation (zeugon, pair of like members: density-density factor +(1/4)(1 + m^2/(ek eq)))	1.665e-16
+check Q5: largest deviation (heavy bosons, pair of the project: the factors T, S, L)	1.027e-15
+check Q6: largest deviation (heavy bosons, pair of like members: every term is zero)	0.000e+00
+cosine squared	1.362548665369e-02
+sine squared	9.863745133465e-01
+k_F = sqrt(mu_N^2 - m_star^2)	4.201432076573e-01
+V_ds, pair of the project, coupling at the Fermi surface (k = q = k_F)	3.863313649550e+00
+V_ds, pair of like members, coupling at the Fermi surface	1.111811113893e+01
+V_ds at the Fermi surface: like members minus pair of the project	7.254797489385e+00
+V_ds, pair of the project, coupling for slow particles (|k| = |q| = 0.0001)	1.479561648504e+01
+V_ds, pair of like members, coupling for slow particles (|k| = |q| = 0.0001)	1.479561729143e+01
+heavy bosons, slow particles (|k| = |q| = 0.0001): T - S, to be compared with c^2/2 + 3 s^2/2	1.486374486838e+00
+c^2/2 + 3 s^2/2	1.486374513347e+00
+largest difference from the Rust program (two couplings at the Fermi surface)	3.604342335706e-08
+all checks pass (1 = yes)	1

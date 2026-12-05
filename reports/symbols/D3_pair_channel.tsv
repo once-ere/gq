@@ -1,0 +1,67 @@
+kind	letter	place	form	count
+Greek	alpha	base	\alpha_{\mathcal Z}	3
+Greek	delta	base	\delta^3	3
+Greek	epsilon	base	\epsilon_k	4
+Greek	epsilon	base	\epsilon_{k'}	3
+Greek	gamma	base	\gamma^{\rm ch}_{\rm LL}	7
+Greek	iota	script	\tau_\iota	2
+Greek	iota	script	\sum_{\iota=1}	1
+Greek	mu	base	\mu_{\rm N}	3
+Greek	mu	base	\mu_{\rm N}^2	1
+Greek	mu	script	\mathcal Y^1_\mu	2
+Greek	mu	script	\mathcal Y^2_\mu	2
+Greek	mu	script	\mathcal Z_\mu	1
+Greek	pi	base	\pi	1
+Greek	Psi	base	\hat\Psi_{\rm ds}	7
+Greek	Psi	base	\bar{\hat\Psi}_{\rm ds}	3
+Greek	Psi	base	\hat\Psi^{\mathsf T}_{\rm ds}	1
+Greek	tau	base	\tau_3	3
+Greek	tau	base	\tau_1	2
+Greek	tau	base	\tau_2	2
+Greek	tau	base	\tau_\iota	2
+Greek	theta	base	\theta_\star	17
+Greek	upsilon	base	\upsilon_\star	2
+Greek	upsilon	base	\upsilon_\star^2	1
+sign	hbar	base	\hbar	1
+italic	c	base	c	1
+italic	e	base	e^{-m_{\mathcal Y}r}	1
+italic	f	base	f	2
+italic	f	base	f^2	2
+italic	G	base	G_{\rm pair}	10
+italic	G	base	G_{\rm P}	8
+italic	G	base	G^{\rm ds}_{\rm like}	4
+italic	G	base	G^{\rm ds}_{\rm pair}	4
+italic	g	base	g_{\rm I}	5
+italic	g	base	g_{\rm I}^2	1
+italic	i	base	i	5
+italic	k	base	\vec k	9
+italic	k	base	\vec k'	5
+italic	k	base	k	5
+italic	k	base	k'	4
+italic	k	base	k^2	1
+italic	k	script	\epsilon_k	4
+italic	k	script	\epsilon_{k'}	3
+italic	m	base	m_\star	5
+italic	m	base	m_{\mathcal Y}	5
+italic	m	base	m_\star^2	4
+italic	m	base	m_{\rm ds}	4
+italic	m	base	m_{\rm ds}^2	1
+italic	m	script	e^{-m_{\mathcal Y}r}	1
+italic	P	base	\hat P	2
+italic	P	base	\hat P^\dagger	1
+italic	r	base	\vec r	3
+italic	r	base	r	2
+italic	r	script	e^{-m_{\mathcal Y}r}	1
+italic	V	base	V_{\rm ds}	11
+italic	V	base	V_{\rm c}	4
+mathsf	E	base	\mathsf E_{\rm LL}	2
+mathsf	k	base	\mathsf k_{\max}	5
+mathsf	k	base	\mathsf k_{\rm F}	4
+mathsf	k	base	\mathsf k_{\max}^2	1
+mathsf	T	script	\hat\Psi^{\mathsf T}	1
+mathcal	Y	base	\mathcal Y^1_\mu	2
+mathcal	Y	base	\mathcal Y^2_\mu	2
+mathcal	Y	script	m_{\mathcal Y}	6
+mathcal	Z	base	\mathcal Z_\mu	1
+mathcal	Z	script	\alpha_{\mathcal Z}	3
+word	Sing	base	\mathsf{Sing}	2

@@ -20,6 +20,7 @@ Greek	ell	script	\mathsf s_{\ell,3}	2
 Greek	ell	script	\mathsf s_{\ell,1}	1
 Greek	ell	script	\mathsf s_{\ell,2}	1
 Greek	epsilon	base	\epsilon_k	6
+Greek	epsilon	base	\epsilon_{k'}	1
 Greek	gamma	base	\gamma^I	2
 Greek	gamma	base	\gamma^{\rm ch}	2
 Greek	gamma	base	\gamma^0	1
@@ -47,6 +48,9 @@ Greek	psi	base	\hat\psi^{(-)}_\uparrow	1
 Greek	psi	base	\hat\psi^{(\pm)}_\uparrow	1
 Greek	sigma	base	\vec\sigma_{(+)}	2
 Greek	sigma	base	\vec\sigma_{(-)}	2
+Greek	theta	base	\theta_\star	6
+Greek	upsilon	base	\upsilon_\star	2
+Greek	upsilon	base	\upsilon_\star^2	1
 Greek	varphi	base	\varphi_\Delta	5
 Greek	xi	base	\xi_\ell	5
 Greek	xi	base	\xi_\ell^2	1
@@ -63,13 +67,17 @@ italic	d	base	d	16
 italic	d	base	d^3	1
 italic	E	base	E_\ell	6
 italic	E	base	E_\ell^2	3
+italic	f	base	f	2
 italic	G	base	G_{\rm pair}	7
-italic	G	base	G_{\mathcal Z}	4
+italic	G	base	G_{\mathcal Z}	5
 italic	G	base	G_{\rm Newton}	3
+italic	G	base	G^{\rm ds}_{\rm like}	2
+italic	G	base	G^{\rm ds}_{\rm pair}	2
 italic	G	base	G_{\rm Newton}^{-1/2}	1
+italic	G	base	G_{\rm P}	1
 italic	G	base	G_{\rm f}	1
 italic	G	base	G_{\rm i}	1
-italic	g	base	g_{\rm I}	6
+italic	g	base	g_{\rm I}	8
 italic	g	base	g_{\rm N}	4
 italic	g	base	g_{\rm N}^2	3
 italic	g	base	g_{\rm I}^2	1
@@ -78,11 +86,14 @@ italic	I	script	\mathcal J^I	5
 italic	I	script	\mathcal J_{{\rm ax}\,I}	4
 italic	I	script	\gamma^I	2
 italic	i	base	i	3
-italic	k	base	\vec k	4
-italic	k	base	\vec k'	3
+italic	k	base	\vec k	7
+italic	k	base	\vec k'	5
 italic	k	base	k	1
+italic	k	base	k'	1
+italic	k	base	k'^2	1
 italic	k	base	k^2	1
 italic	k	script	\epsilon_k	6
+italic	k	script	\epsilon_{k'}	1
 italic	k	script	\hat c^{(+)}_{\vec k,\downarrow}	1
 italic	k	script	\hat c^{(+)}_{\vec k,\uparrow}	1
 italic	k	script	\hat c^{(-)}_{-\vec k,\downarrow}	1
@@ -91,12 +102,15 @@ italic	k	script	\hat c^{(\pm)}_{\vec k,\uparrow}	1
 italic	k	script	\sum_{\vec k}	1
 italic	M	base	M_{\rm Pl}	3
 italic	M	base	M_{\rm Pl}^2	1
-italic	m	base	m_\star^2	4
-italic	m	base	m_\star	3
+italic	m	base	m_\star^2	6
+italic	m	base	m_\star	5
+italic	m	base	m_{\mathcal Y}	2
+italic	m	base	m_{\rm ds}	2
 italic	m	base	m_{\rm el}	2
 italic	m	base	m_{\rm mag}	2
 italic	m	base	m_{\rm D}	1
 italic	m	base	m_{\rm D}^2	1
+italic	m	base	m_{\rm ds}^2	1
 italic	n	base	n_{\rm N}	12
 italic	P	base	\hat P	3
 italic	P	base	\hat P^\dagger	2
@@ -107,7 +121,7 @@ italic	S	base	\hat S^\dagger	1
 italic	t	base	t	2
 italic	t	script	\partial_t	5
 italic	V	base	V''_{\rm eff}	9
-italic	V	base	V_{\rm c}	7
+italic	V	base	V_{\rm c}	9
 italic	x	base	x	1
 mathsf	b	base	\vec{\mathsf b}_\ell	3
 mathsf	D	base	\mathsf D_{\rm F}	5
@@ -117,8 +131,8 @@ mathsf	K	base	\mathsf K_{11}	4
 mathsf	K	base	\mathsf K_{22}	4
 mathsf	K	base	\mathsf K_{12}	2
 mathsf	K	base	\mathsf K_{12}^2	1
-mathsf	k	base	\mathsf k_{\max}	7
-mathsf	k	base	\mathsf k_{\max}^2	3
+mathsf	k	base	\mathsf k_{\max}	10
+mathsf	k	base	\mathsf k_{\max}^2	4
 mathsf	k	base	\mathsf k_{\rm F}	3
 mathsf	s	base	\vec{\mathsf s}_\ell	3
 mathsf	s	base	\mathsf s_{\ell,3}	2
@@ -133,5 +147,6 @@ mathcal	B	base	\mathcal B_0^2	1
 mathcal	B	base	\vec{\mathcal B}^{\,2}	1
 mathcal	J	base	\mathcal J^I_{\rm ax}	5
 mathcal	J	base	\mathcal J_{{\rm ax}\,I}	4
+mathcal	Y	script	m_{\mathcal Y}	2
 mathcal	Z	base	\mathcal Z_\mu	1
-mathcal	Z	script	G_{\mathcal Z}	4
+mathcal	Z	script	G_{\mathcal Z}	5

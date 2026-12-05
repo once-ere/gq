@@ -108,6 +108,7 @@ DOCUMENTS = (
     "HANDOFF.md",
     "provenance/deviations/D1_wolfram_kernel.md",
     "provenance/deviations/D2_made_up_value.md",
+    "provenance/deviations/D3_pair_channel.md",
     "provenance/timeouts/T1_check_lord_part2.md",
     "provenance/timeouts/T2_check_gravity_metrics.md",
     "provenance/timeouts/HANDOFF_T1_check_lord_part2.md",

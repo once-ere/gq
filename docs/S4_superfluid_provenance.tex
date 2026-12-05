@@ -19,7 +19,7 @@
 \renewcommand{\arraystretch}{1.25}
 \title{Provenance of the document "The condensation of dark spinor pairs into a spin-zero superfluid, by the methods of Hubbard-Stratonovich, Cornwall-Jackiw-Tomboulis and Kohn-Sham"}
 \author{PROJECT gq (prepared for Patrick Lee Nash, Ph.D.)}
-\date{5 December 2026, version 2}
+\date{5 December 2026, version 3}
 \begin{document}
 \maketitle
 \tableofcontents
@@ -32,13 +32,13 @@ This is the provenance file of one document of PROJECT gq: the document with the
 \section*{1. The document}
 \addcontentsline{toc}{section}{1. The document}
 {\small
-\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr 0.257\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.743\linewidth-2\tabcolsep\relax}}
+\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr 0.255\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.745\linewidth-2\tabcolsep\relax}}
 \toprule
 \textbf{item} & \textbf{value} \\
 \midrule\endhead
 {}title & The condensation of dark spinor pairs into a spin-\allowbreak{}zero superfluid, by the methods of Hubbard-\allowbreak{}Stratonovich, Cornwall-\allowbreak{}Jackiw-\allowbreak{}Tomboulis and Kohn-\allowbreak{}Sham \\
 {}what it answers & item [4] and the first part of item [5] of the task of PROJECT gq (Section 2 of this file states them) \\
-{}version described here & version 4, of 5 December 2026 (version 4 changed letters only; see the last part of Section 8 of this file) \\
+{}version described here & version 5, of 5 December 2026 (version 5 corrects a false statement of Section 5 of the document and adds its Section 5.1; see Section 8 of this file. Version 4 had changed letters only) \\
 {}author of the task and of its rules & Patrick Lee Nash, Ph.D. \\
 {}writer of the text and of the programs & the assistant of PROJECT gq, an artificial-\allowbreak{}intelligence model (Claude, made by Anthropic), working on the author's computer at his request \\
 {}how the three versions are made & the Markdown file is written by hand; the LaTeX file is made from it by the program \texttt{md2tex.py} of the project; the PDF file is made from the LaTeX file by pdfLaTeX, run by \texttt{latexmk} \\
@@ -47,10 +47,10 @@ This is the provenance file of one document of PROJECT gq: the document with the
 The files of the document and the tables written by its programs, as they were when this provenance was made (SHA-256 is a fingerprint of the content of a file: two files with the same SHA-256 have the same content). The PDF file of the document and the two files of its figure (\texttt{figures/\allowbreak{}fig\_\allowbreak{}superfluid\_\allowbreak{}potentials.pdf} and \texttt{.png}) are not in the list, because each carries the date and time at which it was made and so changes its fingerprint each time it is made again, although its content stays the same.
 
 \begin{Verbatim}[fontsize=\small,frame=single,breaklines=true,breakanywhere=true]
-docs/S4_superfluid.md   (60224 bytes)
-    sha256 cf2ac7bdf5b46feb20df1e72c6e7fee69bdf876aafbe061f1e30b3b2b38a3699
-docs/S4_superfluid.tex   (65310 bytes)
-    sha256 474de1869d82ec4c92d51f6ea77e72f88d2ce892ca034f879ca3ad141fd0d454
+docs/S4_superfluid.md   (146856 bytes)
+    sha256 ac673e5f2bf6ce57c81d0cf102f92d5d2d106cbf44804f34a6aa2b726ba156aa
+docs/S4_superfluid.tex   (153771 bytes)
+    sha256 29d1bf91d26360a83571cdc48d5297f8150cc07d81d50bf4675c760bd5a3a9b3
 reports/superfluid/results_rust.tsv   (1185 bytes)
     sha256 3b9752235ecd2b7a3763552c1e789d41645a7197e7a4b42357db533ba1b64b98
 reports/superfluid/recursion_rust.tsv   (382 bytes)
@@ -61,6 +61,12 @@ reports/superfluid/results_python.tsv   (342 bytes)
     sha256 c0bb59d1dd9c903f116a883fd4b7dd5150d37cec9fe54d3a2cb062e2b6e2a359
 reports/superfluid/results_wolfram.tsv   (400 bytes)
     sha256 5b48322b02967d8dffe05cc82c2d0ef6539266b2060538191b8ad237471a1a90
+reports/pair/checks_wolfram.tsv   (2120 bytes)
+    sha256 df7d37b060e28704569b005536044a83d77df41fd2aa3dab23f7c7256e652127
+reports/pair/forces_rust.tsv   (3197 bytes)
+    sha256 6d704c006b9f70963086fd15ca8edc1b5ae08aa71ff98f3421d161bedf686cb4
+reports/pair/forces_python.tsv   (1502 bytes)
+    sha256 b0aef79f1064f73587e73e3a2a72b0d863cbf1f765c963f94a87d03f9f775bc2
 \end{Verbatim}
 The command that makes the \texttt{.tex} and the \texttt{.pdf} from the \texttt{.md} (given from the top folder of the repository):
 
@@ -93,7 +99,7 @@ No file of the author and no published work was read for this document. The work
 Units: $c=\hbar=1$; masses, energies and momenta in units of the momentum cutoff $\mathsf k_{\max}$.
 
 {\small
-\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr 0.157\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.843\linewidth-2\tabcolsep\relax}}
+\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr 0.196\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.804\linewidth-2\tabcolsep\relax}}
 \toprule
 \textbf{symbol} & \textbf{meaning} \\
 \midrule\endhead
@@ -114,6 +120,13 @@ Units: $c=\hbar=1$; masses, energies and momenta in units of the momentum cutoff
 {}the gap equation & $1/G_{\rm pair}=\int_k[1/E^-_k+1/E^+_k]$ \\
 {}$\Delta_{\rm KS}$, $\mu_{\rm KS}$ & the pairing potential and the chemical potential of the Kohn-\allowbreak{}Sham scheme \\
 {}$c_{\rm s}$ & the speed of the phase mode, $c_{\rm s}^2=n_{\rm N}/(\mu_{\rm N}\,dn_{\rm N}/d\mu_{\rm N})$ \\
+{}$m_{\rm ds}$, $G_{\rm P}$, $\upsilon_\star$ & the mass parameter ($0.05\,\mathsf k_{\max}$) and the quartic coupling ($30/\mathsf k_{\max}^2$) of the potential of the dark spinor; the value of the order parameter of the first symmetry breaking ($0.425417\,\mathsf k_{\max}$), with $m_\star^2=m_{\rm ds}^2+\upsilon_\star^2$ \\
+{}$\theta_\star$ & the mixing angle of the first breaking: $\cos\theta_\star=m_{\rm ds}/m_\star$, $\sin\theta_\star=\upsilon_\star/m_\star$ \\
+{}$k'$, $\epsilon_{k'}$ & the magnitude of a second momentum $\vec k'$; $\sqrt{k'^2+m_\star^2}$ \\
+{}the pair of the project; a pair of like members & a pair of one member $(+)$ at the momentum $\vec k$ and one member $(-)$ at $-\vec k$ in the state of spin zero that the pair operator of the project creates; the same with two members of the same kind \\
+{}$G^{\rm ds}_{\rm pair}$, $G^{\rm ds}_{\rm like}$ & the coupling that the quartic term of the potential provides between two pairs of the project, and between two pairs of like members, in the convention in which a contact potential of the strength $V_{\rm c}$ between the two particles counts as the coupling $-V_{\rm c}/2$ \\
+{}$g_{\rm I}$, $m_{\mathcal Y}$, $f$ & the gauge coupling of dark isospin; the mass of its two heavy gauge bosons, $g_{\rm I}\sin\theta_\star f$; the decay constant of the first breaking ($0.068823\,\mathsf k_{\max}$) \\
+{}F1 to F8; N1 to N5; Q1 to Q6 & names of the checks of the three programs on the forces in the pair channels (the last part of Section 6) \\
 \bottomrule
 \end{longtable}}
 \section*{5. Every statement of the document and the evidence for it}
@@ -121,7 +134,7 @@ Units: $c=\hbar=1$; masses, energies and momenta in units of the momentum cutoff
 "Rust", "Python" and "Wolfram" name the outputs printed in Sections 6.2, 6.3 and 6.4.
 
 {\small
-\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr 0.262\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.128\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.610\linewidth-2\tabcolsep\relax}}
+\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr 0.321\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.125\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.554\linewidth-2\tabcolsep\relax}}
 \toprule
 \textbf{statement of the document} & \textbf{section} & \textbf{evidence} \\
 \midrule\endhead
@@ -141,6 +154,14 @@ Units: $c=\hbar=1$; masses, energies and momenta in units of the momentum cutoff
 {}the form of the kinetic part of the phase & 6 & taken from the literature (Section 7) \\
 {}$c_{\rm s}^2=0.1659$, $c_{\rm s}=0.407$, and the two coefficients $8.837\times10^{-3}$ and $1.466\times10^{-3}$ & 6 & Rust: $0.1659368188$, $0.4073534323$, $0.0088366487$, $0.0014663254$; Python: $c_{\rm s}^2=0.1659373286$ \\
 {}the worked example & 7 & arithmetic: $m_\star-\mu_{\rm N}=-0.171655$, $\sqrt{0.171655^2+0.094371^2}=0.19589$, $\tfrac12(1+0.171655/0.19589)=0.938$ \\
+{}the forces that the model represents by one coupling & 2, 5.1 & a statement of what the model contains; the parts that were computed are in the rows below \\
+{}the potential in terms of the field of mass $m_\star$: the three densities & 5.1 & check F1 (exact) \\
+{}a quartic term of the energy density is a force of zero range between two particles; direct and exchange term; the matrix element $-2G_{\rm pair}$ of the reduced interaction & 5.1 & derived by hand in the text; the Wolfram program forms the direct and the exchange term explicitly (its header states the formulas), and the Python program obtains the same numbers from the anticommutation rules without using them \\
+{}the formulas for $G^{\rm ds}_{\rm pair}$ and $G^{\rm ds}_{\rm like}$ & 5.1 & checks F3, F4 (exact); N2, N3 (Rust, 2000 random cases, largest deviation $1.1\times10^{-14}$); Q1, Q2 (Python, 120 random cases, largest deviation $1.8\times10^{-15}$) \\
+{}the table of the two couplings (14.7956, 3.8633, $-4.0434$; 14.7956, 11.1181, 8.4584), the momentum 0.6016, the difference 7.2548 and its half 3.63 & 5.1 & Rust: 14.795617700838, 3.863313685593, $-4.043419395818$; 14.795617700837, 11.118111151590, 8.458373309550; 0.601630593697; 7.254797465998; 3.627398732999. Python reproduces the two values at the Fermi surface to $3.6\times10^{-8}$ (it takes $\upsilon_\star$ from a different program of the first breaking) \\
+{}for slow particles the potential gives the same coupling in all pair channels & 5.1 & check F7 (exact) \\
+{}the zeugon adds its coupling to the pair of the document and takes the same from the like pairs; the heavy bosons act on the pair of the document only & 5.1 & checks F5, F6 (exact); Q4, Q6 (Python) \\
+{}"at low density the forces of the model select the pair of this document" & 5.1 & follows from F7 and F5 for slow particles; the low-\allowbreak{}density state itself is not computed in the document, and its Section 8 says so \\
 \bottomrule
 \end{longtable}}
 \section*{6. The programs: source code, commands, outputs and execution records}
@@ -190,9 +211,9 @@ All programs of the project are executed together, and their executions recorded
 File \texttt{code/\allowbreak{}scripts/\allowbreak{}run\_\allowbreak{}all.sh}:
 
 \begin{Verbatim}[fontsize=\small,frame=single,breaklines=true,breakanywhere=true]
-lines    109
-bytes    7379
-sha256   fead699b41f74f72e3913a9d70f7d4bd642444c7f7ca4b37088de5b09b1b2781
+lines    115
+bytes    7889
+sha256   4f86a381bede47d55d067e4ebd3239fcf2310ee53a97265de05bff3df17997b9
 \end{Verbatim}
 \begin{GQListing}
 #!/usr/bin/env bash
@@ -218,11 +239,14 @@ sha256   fead699b41f74f72e3913a9d70f7d4bd642444c7f7ca4b37088de5b09b1b2781
 # and the files they are run from, as found at the time of the run.
 #
 # USE (from any folder):   code/scripts/run_all.sh
-# The order matters in five places: superfluid_wolfram reads the table written
+# The order matters in six places: superfluid_wolfram reads the table written
 # by superfluid_rust; gravity_python and gravity_wolfram read the results
 # written by gravity_rust; darkenergy_python and darkenergy_wolfram read the
 # results written by darkenergy_rust; modes_python and modes_wolfram read the
-# results written by modes_rust; and the four programs of the manuscript come
+# results written by modes_rust; pair_forces_rust and pair_forces_python read
+# the tables of the first breaking (written by dark_breaking_rust and
+# dark_breaking_python), and pair_forces_python compares itself with the table
+# written by pair_forces_rust; and the four programs of the manuscript come
 # last, in this order: manuscript_numbers reads the result tables of all other
 # programs and writes the registry of the numbers of the manuscript,
 # manuscript_figures reads the result tables and that registry and draws the
@@ -266,7 +290,7 @@ run() {
   return 0
 }
 # compile the Rust programs (not timed as runs)
-for c in lord_check dark_breaking superfluid eos gravity darkenergy modes algebra_check; do
+for c in lord_check dark_breaking superfluid eos gravity darkenergy modes pair_forces algebra_check; do
   (cd "code/rust/$c" && timeout -k 10 360 cargo build --release -q) || { echo "build failed: $c"; fail=1; }
 done
 W="code/scripts/wolfram_run.sh"
@@ -296,6 +320,9 @@ run darkenergy_wolfram      Wolfram "$W code/wolfram/darkenergy.wls"
 run modes_rust              Rust    "cd code/rust/modes && timeout -k 10 360 cargo run --release -q"
 run modes_python            Python  "timeout -k 10 360 python3 code/python/modes.py"
 run modes_wolfram           Wolfram "$W code/wolfram/modes.wls"
+run pair_forces_wolfram     Wolfram "$W code/wolfram/check_pair_forces.wls"
+run pair_forces_rust        Rust    "cd code/rust/pair_forces && timeout -k 10 360 cargo run --release -q"
+run pair_forces_python      Python  "timeout -k 10 360 python3 code/python/pair_forces.py"
 run manuscript_algebra_rust Rust    "cd code/rust/algebra_check && timeout -k 10 360 cargo run --release -q"
 run manuscript_algebra_wolfram Wolfram "$W code/wolfram/check_manuscript_algebra.wls"
 run manuscript_numbers_python Python "timeout -k 10 360 python3 code/python/manuscript_numbers.py"
@@ -682,8 +709,8 @@ Execution record of the program \texttt{superfluid\_\allowbreak{}rust}:
 program         superfluid_rust
 language        Rust
 command         cd code/rust/superfluid && timeout -k 10 360 cargo run --release -q
-started (UTC)   2026-12-05T09:03:47Z
-run time        1 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T10:30:31Z
+run time        0 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    33
 output sha256   07b0ee95a1249d1c4acf167e05d5c5550eb97036e01ad16ed8a88a0d62df7d1a
@@ -863,7 +890,7 @@ Execution record of the program \texttt{superfluid\_\allowbreak{}python}:
 program         superfluid_python
 language        Python
 command         timeout -k 10 360 python3 code/python/superfluid.py
-started (UTC)   2026-12-05T09:03:48Z
+started (UTC)   2026-12-05T10:30:31Z
 run time        0 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    9
@@ -960,8 +987,8 @@ Execution record of the program \texttt{superfluid\_\allowbreak{}wolfram}:
 program         superfluid_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/superfluid.wls
-started (UTC)   2026-12-05T09:03:48Z
-run time        4 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T10:30:31Z
+run time        5 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    11
 output sha256   c9134e1f7cb57cb7571cb96e91d43a65d8c7714c835d0ff19c684234abf42d29
@@ -1794,6 +1821,1397 @@ def main() -> int:
 if __name__ == "__main__":
     sys.exit(main())
 \end{GQListing}
+\subsection*{6.6 The three programs on the forces in the pair channels (Section 5.1 of the document)}
+\addcontentsline{toc}{subsection}{6.6 The three programs on the forces in the pair channels (Section 5.1 of the document)}
+The Wolfram program does the computation in exact algebra with symbols (checks F1 to F8); the Rust program repeats it in numbers with explicit spinors and two-particle states, putting the isospin factors in by hand (checks N1 to N5), and prints the numbers of the benchmark; the Python program repeats it in numbers from the anticommutation rules of the fermion operators alone, so that no sign and no isospin factor is put in by hand (checks Q1 to Q6). To make sure that the checks can fail, the Wolfram and the Python program were each run once with deliberately wrong formulas (a wrong coefficient of $\vec k\cdot\vec k'$ in F3 and Q1, a wrong sign in F4, F5, Q4, and in a factor of F6 and Q5); the checks concerned, and F7 which builds on F3 and F4, then reported "FAILS". Those runs are not kept.
+
+File \texttt{code/\allowbreak{}wolfram/\allowbreak{}check\_\allowbreak{}pair\_\allowbreak{}forces.wls}:
+
+\begin{Verbatim}[fontsize=\small,frame=single,breaklines=true,breakanywhere=true]
+lines    235
+bytes    17969
+sha256   46736217d3fe1a3a8ecb8d7aefaf6cee5f49a24440c841110029565052367e50
+\end{Verbatim}
+\begin{GQListing}
+(* ::Package:: *)
+(* Rule 0 of PROJECT gq: this program may run only on the kernel of /Applications/Wolfram.app, started by the
+   wolframscript of /Applications/WolframScript.app.  Start it ONLY with: code/scripts/wolfram_run.sh <this file>
+   Never start it with the bare command "wolframscript": without the name of a kernel that command chooses a
+   kernel by itself.  (This file has no "#!" first line, so that it cannot be started as a command.) *)
+If[$InstallationDirectory =!= "/Applications/Wolfram.app/Contents",
+  Print["STOP: this is not the kernel of /Applications/Wolfram.app. Start the program with code/scripts/wolfram_run.sh"]; Exit[3]];
+(* ===========================================================================
+   check_pair_forces.wls  --  PROJECT gq: the forces between two dark spinors
+   in the channels of a spin-zero pair, after the first symmetry breaking.
+   Exact (symbolic) algebra.  Checks F1 to F8.
+
+   WHY THIS PROGRAM EXISTS.  Documents of the project said, until 5 December
+   2026, that the potential V_ds of the dark spinor does not act in the pair
+   channel.  That sentence had been written without a computation, and it is
+   false.  This program computes, in exact algebra, what V_ds and the gauge
+   bosons of dark isospin do in the pair channels.
+
+   SYMBOLS (registry of the MASTER provenance)
+     gamma^mu_LL  chiral Dirac matrices; g0 = gamma^0; gCh = diag(-1,-1,1,1) the chirality matrix
+     al_j = g0.gamma^j , be = g0 : the matrices of the Dirac Hamiltonian  h(k) = al.k + be m
+     C_LL = i gamma^2 gamma^0 ; Sing = C_LL gCh : the pairing matrix (4x4, real, antisymmetric)
+     tau_iota : Pauli matrices on dark isospin; an 8x8 matrix is (Dirac) (x) (isospin), Dirac index slower
+     m   : the mass m_star of the dark spinor after the first breaking;  m_ds = m c , upsilon_star = m s
+     c = cos(theta) = m_ds/m_star ,  s = sin(theta) = upsilon_star/m_star
+     k, q : momenta (three real components each);  ek = sqrt(k.k + m^2), eq = sqrt(q.q + m^2) : the energies
+     Lam(k) = (1 + h(k)/ek)/2 : the projector on the states of positive energy (particles) of momentum k
+     GP  : the quartic coupling G_P of V_ds;  gI : the gauge coupling of dark isospin
+     Phi(k) = Lam(k).Sing/sqrt2 : the Dirac part of the wave function of the pair (index 1: the particle of
+              momentum k, index 2: the particle of momentum -k)
+
+   THE MODEL (flat space-time, units c = hbar = 1)
+     V_ds = m_ds Psibar Psi - (GP/2) sum_iota (Psibar i gCh tau_iota Psi)^2 ; the vacuum of the first breaking gives
+     the mass matrix  m_ds + i upsilon_star gCh tau_3 .  The field Psi' with  Psi = R Psi',
+     R = exp(-i theta gCh (x) tau_3 / 2),  has the ordinary mass m_star (the "mass basis").  All forces are
+     written for Psi'.  A two-body force is  (coupling) x (O)_1 (O')_2 x (a function of the momentum
+     transferred), with 8x8 matrices O, O' acting on the two particles.
+
+   THE PAIR STATES.  The pair of the project (one member (+), one member (-), spin zero), with the member (+)
+     at momentum k and the member (-) at momentum -k, has the wave function  W(k) = Phi(k) (x) (chi_+ chi_-^T)
+     in the internal indices of particle 1 and particle 2, times exp(i k.(x1-x2)), made antisymmetric under the
+     exchange of the two particles.  A pair of two like members: W(k) = Phi(k) (x) (chi_+ chi_+^T).
+     Matrix element of a force between the pair at k and the pair at q (times the volume):
+        M = coupling x ( D(q-k) dir - D(q+k) exc ),
+        dir = Tr[ W(q)^dagger . O . W(k) . O'^T ],   exc = Tr[ W(q)^dagger . O . W(k)^T . O'^T ]
+     (the second term is the exchange term of two identical fermions; D is the function of the momentum
+     transferred, which is q-k in the first term and q+k in the second).
+     The pairing coupling in the convention of the project (reduced interaction -(G/Vol) P^dagger P, in which
+     a contact potential V_c corresponds to G = -V_c/2) is  G = -M/2 for the pair of the project and
+     G = -M/4 for a pair of like members (their pair states at k and at -k are one and the same state).
+
+   CHECKS
+     F1  the mass basis: R turns the mass matrix into m_star; it leaves the vertices i gCh tau_1, i gCh tau_2
+         and the zeugon current unchanged, turns i gCh tau_3 into  c i gCh tau_3 + s , and turns the currents
+         of Y^1, Y^2 into  gamma^mu ( c tau_1/2 - s gCh tau_2/2 ),  gamma^mu ( c tau_2/2 + s gCh tau_1/2 );
+         the pair matrix Sing (x) E tau_3 is unchanged.
+     F2  the pair wave function: Sing h(-k) Sing^-1 = h(k)^T; Lam(k) Sing Lam(-k)^T = Lam(k) Sing (so Phi is the
+         part of the pair matrix that lies in the particle states of both particles); norm 1; the wave function
+         of a pair of like members at -k equals the one at k.
+     F3  V_ds between pairs of the project:  M = -(GP/2) [ (1+2 s^2) m^2/(ek eq) - 1 - 3 k.q/(ek eq) ].
+     F4  V_ds between pairs of like members:  M = -GP [ (s^2 - c^2) + m^2/(ek eq) ].
+     F5  the zeugon (charges +gI/2, -gI/2): no exchange term;  density-density factor
+         F_L = (1/2)(1 + (k.q + m^2)/(ek eq));  current-current factor, transverse to p = q-k,
+         -F_T with  F_T = 1 - (m^2 + (k.p)(q.p)/p^2)/(ek eq).  Between two like members (charges of
+         equal sign) the density-density term has the opposite sign: direct term +(1/4) F_L(k,q),
+         exchange term +(1/4) F_L(-k,q).
+     F6  the heavy bosons Y^1, Y^2 between pairs of the project: no direct term; with p = k+q the exchange term
+         has the factors (time, space, longitudinal)
+           T = (1/4)[1 + (m^2 (c^2-s^2) - k.q)/(ek eq)]
+           S = -(1/4)[3 + (k.q - 3 m^2 (c^2-s^2))/(ek eq)]
+           L = -(1/4)[p^2 + (p^2 k.q - 2 (p.k)(p.q) - p^2 m^2 (c^2-s^2))/(ek eq)]
+         and for |k| = |q|:  L = -(1/2) s^2 p^2 m^2/ek^2.  Pairs of like members: no term at all.
+     F7  slow particles (k, q -> 0): V_ds acts with the same strength in all three pair channels; the static
+         force of the gauge bosons in the pair of the project is
+           -(gI^2/4)/p^2 + (gI^2/2)(c^2 + 3 s^2 + s^2 p^2/mY^2)/(p^2 + mY^2)
+           = -(gI^2/4)/p^2 + (gI^2/2)(1 + s^2)/(p^2 + mY^2) + gI^2 s^2/(2 mY^2).
+     F8  the function exp(-M r)/(4 pi r) is the Fourier transform of 1/(p^2 + M^2): it solves
+         (-Laplace + M^2) f = 0 for r > 0, its integral over space is 1/M^2, and r f -> 1/(4 pi) at r -> 0.
+   RUN: code/scripts/wolfram_run.sh code/wolfram/check_pair_forces.wls   (from the top folder of the repository)
+   OUTPUT: reports/pair/checks_wolfram.tsv  (columns: id, what, verdict)
+   =========================================================================== *)
+
+results = {};
+record[id_, what_, verdict_] := (AppendTo[results, {id, what, verdict}];
+   Print[StringPadRight[id, 5], StringPadRight[verdict, 10], what]);
+ok[b_] := If[TrueQ[b], "verified", "FAILS"];
+
+(* ---- matrices ---- *)
+s0 = IdentityMatrix[2]; sg = {PauliMatrix[1], PauliMatrix[2], PauliMatrix[3]};
+z2 = ConstantArray[0, {2, 2}];
+g0 = ArrayFlatten[{{z2, s0}, {s0, z2}}];
+gs = Table[ArrayFlatten[{{z2, sg[[j]]}, {-sg[[j]], z2}}], {j, 3}];
+gCh = DiagonalMatrix[{-1, -1, 1, 1}];
+i4 = IdentityMatrix[4]; i8 = IdentityMatrix[8];
+cLL = I gs[[2]] . g0; sing = cLL . gCh;
+al = Table[g0 . gs[[j]], {j, 3}]; be = g0;
+e2 = {{0, 1}, {-1, 0}};
+kp[a_, b_] := KroneckerProduct[a, b];
+
+(* ---- symbols ---- *)
+kv = {k1, k2, k3}; qv = {q1, q2, q3};
+c = Cos[th]; s = Sin[th];
+onshell = {ek -> Sqrt[k1^2 + k2^2 + k3^2 + m^2], eq -> Sqrt[q1^2 + q2^2 + q3^2 + m^2]};
+assum = Element[{k1, k2, k3, q1, q2, q3, th, GP, gI, mY}, Reals] && m > 0 && ek > 0 && eq > 0;
+zeroQ[x_] := Union[Flatten[{Simplify[x, assum]}]] === {0};
+zeroShellQ[x_] := Union[Flatten[{Simplify[x /. onshell, assum]}]] === {0};
+h[kk_] := Sum[kk[[j]] al[[j]], {j, 3}] + m be;
+lam[kk_, e_] := (i4 + h[kk]/e)/2;
+phi[kk_, e_] := lam[kk, e] . sing/Sqrt[2];
+chiP = {1, 0}; chiM = {0, 1};
+wPM[kk_, e_] := kp[phi[kk, e], Outer[Times, chiP, chiM]];     (* the pair of the project *)
+wPP[kk_, e_] := kp[phi[kk, e], Outer[Times, chiP, chiP]];     (* a pair of like members *)
+dir[wq_, wk_, o_, op_] := Tr[ConjugateTranspose[wq] . o . wk . Transpose[op]];
+exc[wq_, wk_, o_, op_] := Tr[ConjugateTranspose[wq] . o . Transpose[wk] . Transpose[op]];
+(* the wave functions contain only real symbols and explicit factors of i, so the conjugate is taken with ComplexExpand *)
+ct[w_] := ComplexExpand[ConjugateTranspose[w]];
+dirC[wq_, wk_, o_, op_] := Tr[ct[wq] . o . wk . Transpose[op]];
+excC[wq_, wk_, o_, op_] := Tr[ct[wq] . o . Transpose[wk] . Transpose[op]];
+
+(* ---- F1: the mass basis ---- *)
+Module[{gt3, rr, rbar, mass, v1, v2, v3, t1, t2, t3, pm, okA, okB, okC, okD, cur},
+  gt3 = kp[gCh, sg[[3]]];
+  rr = Cos[th/2] i8 - I Sin[th/2] gt3;                  (* R = exp(-i theta gCh(x)tau_3/2), since (gCh(x)tau_3)^2 = 1 *)
+  rbar = kp[g0, s0] . ConjugateTranspose[rr /. th -> Conjugate[th]] . kp[g0, s0] /. Conjugate[th] -> th;   (* Psibar = Psibar' Rbar *)
+  rbar = kp[g0, s0] . (Cos[th/2] i8 + I Sin[th/2] gt3) . kp[g0, s0];
+  mass = m Cos[th] i8 + I m Sin[th] gt3;                 (* m_ds + i upsilon gCh tau_3 *)
+  okA = zeroQ[rbar . mass . rr - m i8];
+  v1 = I kp[gCh, sg[[1]]]; v2 = I kp[gCh, sg[[2]]]; v3 = I kp[gCh, sg[[3]]];
+  okB = zeroQ[rbar . v1 . rr - v1] && zeroQ[rbar . v2 . rr - v2] && zeroQ[rbar . v3 . rr - (c v3 + s i8)];
+  cur[mu_, t_] := kp[If[mu == 0, g0, gs[[mu]]], t];
+  t1 = sg[[1]]/2; t2 = sg[[2]]/2; t3 = sg[[3]]/2;
+  okC = And @@ Table[
+      zeroQ[rbar . cur[mu, t3] . rr - cur[mu, t3]] &&
+      zeroQ[rbar . cur[mu, t1] . rr - kp[If[mu == 0, g0, gs[[mu]]], s0] . (c kp[i4, t1] - s kp[gCh, t2])] &&
+      zeroQ[rbar . cur[mu, t2] . rr - kp[If[mu == 0, g0, gs[[mu]]], s0] . (c kp[i4, t2] + s kp[gCh, t1])], {mu, 0, 3}];
+  pm = kp[sing, e2 . sg[[3]]];
+  okD = zeroQ[Transpose[rr] . pm . rr - pm];
+  record["F1", "mass basis: R = exp(-i theta gCh tau_3/2) gives the mass m_star; vertices i gCh tau_1, i gCh tau_2 and the zeugon current unchanged; i gCh tau_3 -> c i gCh tau_3 + s; currents of Y^1, Y^2 -> gamma^mu(c tau_1/2 - s gCh tau_2/2), gamma^mu(c tau_2/2 + s gCh tau_1/2); pair matrix unchanged",
+   ok[okA && okB && okC && okD]]];
+
+(* ---- F2: the pair wave function ---- *)
+Module[{okA, okB, okC, okD, okE},
+  okA = zeroQ[sing . h[-kv] . Inverse[sing] - Transpose[h[kv]]];
+  okB = zeroShellQ[lam[kv, ek] . sing . Transpose[lam[-kv, ek]] - lam[kv, ek] . sing];
+  okC = zeroShellQ[Tr[ct[phi[kv, ek]] . phi[kv, ek]] - 1];
+  okD = zeroShellQ[Transpose[phi[-kv, ek]] + phi[kv, ek]];           (* Phi(-k)^T = -Phi(k) *)
+  okE = zeroShellQ[lam[kv, ek] . lam[kv, ek] - lam[kv, ek]] && zeroQ[Transpose[sing] + sing] && zeroQ[sing . sing + i4];
+  record["F2", "pair wave function: Sing h(-k) Sing^-1 = h(k)^T; Lam(k) Sing Lam(-k)^T = Lam(k) Sing; norm 1; Phi(-k)^T = -Phi(k), so a pair of like members at -k is the same state as at k",
+   ok[okA && okB && okC && okD && okE]]];
+
+(* ---- vertices of V_ds in the mass basis (8x8, including gamma^0 of Psibar) ---- *)
+b8 = kp[g0, s0];
+oV = {b8 . (I kp[gCh, sg[[1]]]), b8 . (I kp[gCh, sg[[2]]]), b8 . (c I kp[gCh, sg[[3]]] + s i8)};
+
+(* ---- F3: V_ds between pairs of the project ---- *)
+kq = kv . qv;
+mV = -GP Sum[dirC[wPM[qv, eq], wPM[kv, ek], oV[[n]], oV[[n]]] - excC[wPM[qv, eq], wPM[kv, ek], oV[[n]], oV[[n]]], {n, 3}];
+mVform = -(GP/2) ((1 + 2 s^2) m^2/(ek eq) - 1 - 3 kq/(ek eq));
+record["F3", "V_ds between pairs of the project: M = -(GP/2)[(1+2 s^2) m^2/(ek eq) - 1 - 3 k.q/(ek eq)]; so the pairing coupling is G = -M/2 = (GP/4)[(1+2 s^2) m^2/(ek eq) - 1 - 3 k.q/(ek eq)], not zero",
+  ok[zeroQ[mV - mVform]]];
+
+(* ---- F4: V_ds between pairs of like members ---- *)
+mVlike = -GP Sum[dirC[wPP[qv, eq], wPP[kv, ek], oV[[n]], oV[[n]]] - excC[wPP[qv, eq], wPP[kv, ek], oV[[n]], oV[[n]]], {n, 3}];
+mVlikeform = -GP ((s^2 - c^2) + m^2/(ek eq));
+record["F4", "V_ds between pairs of like members: M = -GP[(s^2 - c^2) + m^2/(ek eq)]; pairing coupling G = -M/4 = (GP/4)[(s^2 - c^2) + m^2/(ek eq)]",
+  ok[zeroQ[mVlike - mVlikeform]]];
+
+(* ---- F5: the zeugon ---- *)
+Module[{t3 = kp[i4, sg[[3]]/2], rho, jj, pv, fl, ft, okA, okB, okC, okD, jdir},
+  pv = qv - kv;
+  rho = dirC[wPM[qv, eq], wPM[kv, ek], t3, t3];                        (* density-density, with the charges +1/2, -1/2 *)
+  okA = zeroQ[rho - (-(1/4)) (1/2) (1 + (kq + m^2)/(ek eq))];
+  okB = zeroQ[excC[wPM[qv, eq], wPM[kv, ek], t3, t3]] &&
+        And @@ Flatten[Table[zeroQ[excC[wPM[qv, eq], wPM[kv, ek], kp[al[[i]], sg[[3]]/2], kp[al[[j]], sg[[3]]/2]]], {i, 3}, {j, 3}]];
+  jdir = Table[dirC[wPM[qv, eq], wPM[kv, ek], kp[al[[i]], sg[[3]]/2], kp[al[[j]], sg[[3]]/2]], {i, 3}, {j, 3}];
+  jj = Sum[jdir[[i, j]] (KroneckerDelta[i, j] (pv . pv) - pv[[i]] pv[[j]]), {i, 3}, {j, 3}];   (* times p^2 *)
+  ft = (pv . pv) (1 - m^2/(ek eq)) - (kv . pv) (qv . pv)/(ek eq);                                (* F_T times p^2 *)
+  okC = zeroQ[jj - (-(1/4)) (-ft)];
+  (* two like members: charges (+1/2)(+1/2); the direct term (momentum transferred q-k) and the exchange term (q+k) *)
+  okD = zeroQ[dirC[wPP[qv, eq], wPP[kv, ek], t3, t3] - (1/4) (1/2) (1 + (kq + m^2)/(ek eq))] &&
+        zeroQ[-excC[wPP[qv, eq], wPP[kv, ek], t3, t3] - (1/4) (1/2) (1 + (-kq + m^2)/(ek eq))];
+  record["F5", "zeugon between pairs of the project: no exchange term; density-density factor (1/2)(1 + (k.q + m^2)/(ek eq)); current-current factor, transverse to p = q-k: -[1 - (m^2 + (k.p)(q.p)/p^2)/(ek eq)]; with the charges (+1/2)(-1/2) both parts attract; between two like members the density-density term has the opposite sign (it repels): direct term +(1/8)(1 + (k.q + m^2)/(ek eq)), exchange term +(1/8)(1 + (-k.q + m^2)/(ek eq))",
+   ok[okA && okB && okC && okD]]];
+
+(* ---- F6: the heavy bosons Y^1, Y^2 ---- *)
+Module[{vy, pv, tt, ss, ll, tform, sform, lform, okA, okB, okC, okD, okE, sij, okLike, lshell},
+  pv = kv + qv;
+  vy = {(c kp[i4, sg[[1]]] - s kp[gCh, sg[[2]]])/2, (c kp[i4, sg[[2]]] + s kp[gCh, sg[[1]]])/2};   (* Psi^dagger vy Psi: time components *)
+  (* direct terms vanish *)
+  okA = And @@ Table[zeroQ[dirC[wPM[qv, eq], wPM[kv, ek], vy[[a]], vy[[a]]]], {a, 2}] &&
+        And @@ Flatten[Table[zeroQ[dirC[wPM[qv, eq], wPM[kv, ek], kp[al[[i]], s0] . vy[[a]], kp[al[[j]], s0] . vy[[a]]]], {a, 2}, {i, 3}, {j, 3}]];
+  tt = -Sum[excC[wPM[qv, eq], wPM[kv, ek], vy[[a]], vy[[a]]], {a, 2}];
+  sij = Table[-Sum[excC[wPM[qv, eq], wPM[kv, ek], kp[al[[i]], s0] . vy[[a]], kp[al[[j]], s0] . vy[[a]]], {a, 2}], {i, 3}, {j, 3}];
+  ss = Tr[sij];
+  ll = Sum[pv[[i]] pv[[j]] sij[[i, j]], {i, 3}, {j, 3}];
+  tform = (1/4) (1 + (m^2 (c^2 - s^2) - kq)/(ek eq));
+  sform = -(1/4) (3 + (kq - 3 m^2 (c^2 - s^2))/(ek eq));
+  lform = -(1/4) (pv . pv + ((pv . pv) kq - 2 (pv . kv) (pv . qv) - (pv . pv) m^2 (c^2 - s^2))/(ek eq));
+  okB = zeroQ[tt - tform]; okC = zeroQ[ss - sform]; okD = zeroQ[ll - lform];
+  (* on the energy shell |k| = |q| : take q = a rotation of k, here q = (k3, k1, k2) and q = (-k1, k2, k3), which have the same length *)
+  lshell[qq_] := Module[{pp = kv + qq}, Simplify[(lform /. Thread[qv -> qq] /. eq -> ek) + (1/2) s^2 (pp . pp) m^2/ek^2 /. ek -> Sqrt[kv . kv + m^2], assum]];
+  okE = (lshell[{k3, k1, k2}] === 0) && (lshell[{-k1, k2, k3}] === 0) && (lshell[{k2, -k3, k1}] === 0);
+  okLike = And @@ Table[zeroQ[dirC[wPP[qv, eq], wPP[kv, ek], vy[[a]], vy[[a]]]] && zeroQ[excC[wPP[qv, eq], wPP[kv, ek], vy[[a]], vy[[a]]]], {a, 2}] &&
+           And @@ Flatten[Table[zeroQ[dirC[wPP[qv, eq], wPP[kv, ek], kp[al[[i]], s0] . vy[[a]], kp[al[[j]], s0] . vy[[a]]]] &&
+                                zeroQ[excC[wPP[qv, eq], wPP[kv, ek], kp[al[[i]], s0] . vy[[a]], kp[al[[j]], s0] . vy[[a]]]], {a, 2}, {i, 3}, {j, 3}]];
+  record["F6", "heavy bosons Y^1, Y^2 between pairs of the project: no direct term; exchange factors T = (1/4)[1 + (m^2(c^2-s^2) - k.q)/(ek eq)], S = -(1/4)[3 + (k.q - 3 m^2(c^2-s^2))/(ek eq)], L = -(1/4)[p^2 + (p^2 k.q - 2(p.k)(p.q) - p^2 m^2(c^2-s^2))/(ek eq)] with p = k+q; for |k| = |q|: L = -(1/2) s^2 p^2 m^2/ek^2; between pairs of like members: no term",
+   ok[okA && okB && okC && okD && okE && okLike]]];
+
+(* ---- F7: slow particles ---- *)
+Module[{slow, gT, gL, okA, okB, okC, p2, tS, sS, lS, force},
+  slow = {ek -> m, eq -> m, k1 -> 0, k2 -> 0, k3 -> 0, q1 -> 0, q2 -> 0, q3 -> 0};
+  gT = Simplify[-(mVform /. slow)/2]; gL = Simplify[-(mVlikeform /. slow)/4];
+  okA = zeroQ[gT - GP s^2/2] && zeroQ[gL - GP s^2/2];
+  (* the factors of F6 for slow particles: T -> c^2/2, -S -> 3 s^2/2, -L -> s^2 p^2/2 *)
+  tS = (1/4) (1 + (c^2 - s^2)); sS = -(1/4) (3 - 3 (c^2 - s^2)); lS = -(1/4) (p2 - p2 (c^2 - s^2));
+  okB = zeroQ[tS - c^2/2] && zeroQ[sS + 3 s^2/2] && zeroQ[lS + s^2 p2/2];
+  force = -(gI^2/4)/p2 + gI^2 (tS - sS - lS/mY^2)/(p2 + mY^2);
+  okC = zeroQ[force - (-(gI^2/4)/p2 + (gI^2/2) (c^2 + 3 s^2 + s^2 p2/mY^2)/(p2 + mY^2))] &&
+        zeroQ[force - (-(gI^2/4)/p2 + (gI^2/2) (1 + s^2)/(p2 + mY^2) + gI^2 s^2/(2 mY^2))];
+  record["F7", "slow particles: V_ds gives the same coupling GP s^2/2 in the channel of the project and in the channels of like members; the static force of the gauge bosons in the pair of the project is -(gI^2/4)/p^2 + (gI^2/2)(1 + s^2)/(p^2 + mY^2) + gI^2 s^2/(2 mY^2)",
+   ok[okA && okB && okC]]];
+
+(* ---- F8: the Fourier transform of 1/(p^2 + M^2) ---- *)
+Module[{f, r, mm, okA, okB, okC},
+  f = Exp[-mm r]/(4 Pi r);
+  okA = Simplify[-(D[r^2 D[f, r], r]/r^2) + mm^2 f] === 0;
+  okB = Integrate[4 Pi r^2 f, {r, 0, Infinity}, Assumptions -> mm > 0] === 1/mm^2;
+  okC = Limit[r f, r -> 0] === 1/(4 Pi);
+  record["F8", "exp(-M r)/(4 pi r) is the Fourier transform of 1/(p^2 + M^2): (-Laplace + M^2) f = 0 for r > 0, integral over space 1/M^2, r f -> 1/(4 pi) at r -> 0",
+   ok[okA && okB && okC]]];
+
+If[! DirectoryQ["reports/pair"], CreateDirectory["reports/pair"]];
+Export["reports/pair/checks_wolfram.tsv", Prepend[results, {"id", "what", "verdict"}], "TSV"];
+Print["written reports/pair/checks_wolfram.tsv"];
+Print[If[And @@ (#[[3]] === "verified" & /@ results), "ALL CHECKS VERIFIED", "SOME CHECK FAILS"]];
+\end{GQListing}
+Execution record of the program \texttt{pair\_\allowbreak{}forces\_\allowbreak{}wolfram}:
+
+\begin{Verbatim}[fontsize=\small,frame=single,breaklines=true,breakanywhere=true]
+program         pair_forces_wolfram
+language        Wolfram
+command         code/scripts/wolfram_run.sh code/wolfram/check_pair_forces.wls
+started (UTC)   2026-12-05T10:32:05Z
+run time        3 s   (limit of the project: 360 s)
+exit code       0   (0 = the program ended without error)
+output lines    10
+output sha256   7ce1cc7e6b77487dba2ec567b887dca940dc5f9e548d68bb7213471206f397d2
+\end{Verbatim}
+Complete output of this execution (standard output and error output):
+
+\begin{GQListing}
+F1   verified  mass basis: R = exp(-i theta gCh tau_3/2) gives the mass m_star; vertices i gCh tau_1, i gCh tau_2 and the zeugon current unchanged; i gCh tau_3 -> c i gCh tau_3 + s; currents of Y^1, Y^2 -> gamma^mu(c tau_1/2 - s gCh tau_2/2), gamma^mu(c tau_2/2 + s gCh tau_1/2); pair matrix unchanged
+F2   verified  pair wave function: Sing h(-k) Sing^-1 = h(k)^T; Lam(k) Sing Lam(-k)^T = Lam(k) Sing; norm 1; Phi(-k)^T = -Phi(k), so a pair of like members at -k is the same state as at k
+F3   verified  V_ds between pairs of the project: M = -(GP/2)[(1+2 s^2) m^2/(ek eq) - 1 - 3 k.q/(ek eq)]; so the pairing coupling is G = -M/2 = (GP/4)[(1+2 s^2) m^2/(ek eq) - 1 - 3 k.q/(ek eq)], not zero
+F4   verified  V_ds between pairs of like members: M = -GP[(s^2 - c^2) + m^2/(ek eq)]; pairing coupling G = -M/4 = (GP/4)[(s^2 - c^2) + m^2/(ek eq)]
+F5   verified  zeugon between pairs of the project: no exchange term; density-density factor (1/2)(1 + (k.q + m^2)/(ek eq)); current-current factor, transverse to p = q-k: -[1 - (m^2 + (k.p)(q.p)/p^2)/(ek eq)]; with the charges (+1/2)(-1/2) both parts attract; between two like members the density-density term has the opposite sign (it repels): direct term +(1/8)(1 + (k.q + m^2)/(ek eq)), exchange term +(1/8)(1 + (-k.q + m^2)/(ek eq))
+F6   verified  heavy bosons Y^1, Y^2 between pairs of the project: no direct term; exchange factors T = (1/4)[1 + (m^2(c^2-s^2) - k.q)/(ek eq)], S = -(1/4)[3 + (k.q - 3 m^2(c^2-s^2))/(ek eq)], L = -(1/4)[p^2 + (p^2 k.q - 2(p.k)(p.q) - p^2 m^2(c^2-s^2))/(ek eq)] with p = k+q; for |k| = |q|: L = -(1/2) s^2 p^2 m^2/ek^2; between pairs of like members: no term
+F7   verified  slow particles: V_ds gives the same coupling GP s^2/2 in the channel of the project and in the channels of like members; the static force of the gauge bosons in the pair of the project is -(gI^2/4)/p^2 + (gI^2/2)(1 + s^2)/(p^2 + mY^2) + gI^2 s^2/(2 mY^2)
+F8   verified  exp(-M r)/(4 pi r) is the Fourier transform of 1/(p^2 + M^2): (-Laplace + M^2) f = 0 for r > 0, integral over space 1/M^2, r f -> 1/(4 pi) at r -> 0
+written reports/pair/checks_wolfram.tsv
+ALL CHECKS VERIFIED
+\end{GQListing}
+File \texttt{code/\allowbreak{}rust/\allowbreak{}pair\_\allowbreak{}forces/\allowbreak{}Cargo.toml}:
+
+\begin{Verbatim}[fontsize=\small,frame=single,breaklines=true,breakanywhere=true]
+lines    16
+bytes    493
+sha256   f365410c26e37504286b6a8973aa3755fb3e42b63cfe054a2abc4ce102445fe4
+\end{Verbatim}
+\begin{GQListing}
+# PROJECT gq: the forces between two dark spinors in the channels of a spin-zero
+# pair (the potential V_ds, the zeugon, the heavy bosons of dark isospin),
+# computed with explicit spinors and two-particle states.
+# The program uses the Rust standard library only (no dependency).
+[package]
+name = "pair_forces"
+version = "1.0.0"
+edition = "2021"
+
+[dependencies]
+
+[profile.release]
+opt-level = 3
+
+# its own workspace, so that cargo does not search the folders above the repository
+[workspace]
+\end{GQListing}
+File \texttt{code/\allowbreak{}rust/\allowbreak{}pair\_\allowbreak{}forces/\allowbreak{}src/\allowbreak{}main.rs}:
+
+\begin{Verbatim}[fontsize=\small,frame=single,breaklines=true,breakanywhere=true]
+lines    578
+bytes    25306
+sha256   6bc10a34890c133ee9c9c73a777404124ca411951497c4f7782ee201f5168572
+\end{Verbatim}
+\begin{GQListing}
+//! pair_forces -- PROJECT gq: the forces between two dark spinors in the channels of a
+//! spin-zero pair, after the first symmetry breaking.  Numerical computation with explicit
+//! spinors and explicit two-particle states (the Wolfram program check_pair_forces.wls does
+//! the same in exact algebra with projectors; the Python program pair_forces.py does it with
+//! the fermion operators themselves).
+//!
+//! WHY THIS PROGRAM EXISTS.  Documents of the project said, until 5 December 2026, that the
+//! potential V_ds of the dark spinor does not act in the pair channel.  That sentence had been
+//! written without a computation, and it is false.
+//!
+//! THE MODEL (flat space-time, units c = hbar = 1, momentum cutoff k_max = 1).
+//!   V_ds = m_ds Psibar Psi - (G_P/2) sum_iota (Psibar i gCh tau_iota Psi)^2 .
+//!   After the first breaking (vacuum value upsilon_star in the isospin direction 3) and in the
+//!   "mass basis" (the field with the ordinary mass m_star = sqrt(m_ds^2 + upsilon_star^2)):
+//!     quartic term:  -(G_P/2) [ (Psibar i gCh tau_1 Psi)^2 + (Psibar i gCh tau_2 Psi)^2
+//!                               + (Psibar (c i gCh tau_3 + s) Psi)^2 ],
+//!     c = m_ds/m_star,  s = upsilon_star/m_star   (cosine and sine of the mixing angle);
+//!     zeugon current:            g_I Psibar gamma^mu (tau_3/2) Psi          (charges +1/2, -1/2);
+//!     currents of Y^1 and Y^2:   g_I Psibar gamma^mu (c tau_1/2 - s gCh tau_2/2) Psi,
+//!                                g_I Psibar gamma^mu (c tau_2/2 + s gCh tau_1/2) Psi .
+//!   (These forms are check F1 of the Wolfram program.)
+//!
+//! DIRAC MATRICES (chiral basis, as everywhere in the project).
+//!   gamma^0 = [[0,1],[1,0]], gamma^j = [[0,sigma_j],[-sigma_j,0]], gCh = diag(-1,-1,1,1),
+//!   alpha_j = gamma^0 gamma^j = diag(-sigma_j, sigma_j), beta = gamma^0,
+//!   Dirac Hamiltonian h(k) = alpha.k + beta m,   C = i gamma^2 gamma^0,   Sing = C gCh.
+//!
+//! PARTICLE STATES.  A particle of momentum k (length |k|, direction n) and helicity h = +1 or -1
+//!   has the spinor  u_h(k) = ( sqrt((eps - h|k|)/(2 eps)) chi_h(n), sqrt((eps + h|k|)/(2 eps)) chi_h(n) ),
+//!   eps = sqrt(|k|^2 + m^2), with the two-component spinor chi_h(n) of spin h/2 along n.
+//!
+//! PAIR STATES.  The pair operator of the project, Psi^T (Sing (x) E tau_3) Psi, contains, for the
+//!   member (+) at momentum k and the member (-) at momentum -k, the coefficients
+//!       N_{h h'} = u_h(k)^T Sing u_h'(-k)        (a 2x2 matrix; the program checks that it is unitary).
+//!   The normalized pair state is  |pair k> = (1/sqrt 2) sum_{h h'} conj(N_{h h'}) |(+) k h ; (-) -k h'> .
+//!   A pair of two like members has the same coefficients with both particles of the kind (+).
+//!
+//! MATRIX ELEMENTS.  For a two-body force  coupling x (O)_1 (O')_2 x D(momentum transferred)  between two
+//!   identical fermions, <c d|V|a b> = V_{cd,ab} - V_{dc,ab} (direct term minus exchange term).
+//!   The isospin matrix elements are put in by hand here:
+//!     pair of the project, vertex with tau_3 or 1:   direct term only;
+//!     pair of the project, vertex with tau_1, tau_2: exchange term only (the member (+) becomes (-));
+//!       <-|tau_1|+><+|tau_1|-> = 1,  <-|tau_2|+><+|tau_2|-> = (i)(-i) = 1;
+//!     pair of like members, vertex with tau_3 or 1:  direct and exchange term.
+//!   M denotes the matrix element times the volume.  Pairing coupling in the convention of the project
+//!   (reduced interaction -(G/Vol) P^dagger P; a contact potential V_c corresponds to G = -V_c/2):
+//!     G = -M/2 for the pair of the project,  G = -M/4 for a pair of like members.
+//!
+//! WHAT IS COMPUTED.
+//!   Part 1: at 2000 random momenta, masses and mixing angles the explicit matrix elements are compared
+//!           with the closed forms (checks N1 to N5):
+//!     N1  N is unitary
+//!     N2  V_ds, pair of the project:  M = -(G_P/2)[(1+2s^2) m^2/(ek eq) - 1 - 3 k.q/(ek eq)]
+//!     N3  V_ds, pair of like members: M = -G_P[(s^2-c^2) + m^2/(ek eq)]
+//!     N4  zeugon: density-density factor (1/2)(1+(k.q+m^2)/(ek eq)); current-current factor, transverse
+//!         to p = q-k: -[1 - (m^2 + (k.p)(q.p)/p^2)/(ek eq)]
+//!     N5  heavy bosons, with p = k+q: T = (1/4)[1+(m^2(c^2-s^2)-k.q)/(ek eq)],
+//!         S = -(1/4)[3+(k.q-3m^2(c^2-s^2))/(ek eq)],
+//!         L = -(1/4)[p^2+(p^2 k.q-2(p.k)(p.q)-p^2 m^2(c^2-s^2))/(ek eq)]
+//!           (That the heavy bosons do not act between two like members is a statement about isospin
+//!           matrix elements, <+|tau_1|+> = <+|tau_2|+> = 0; this program puts the isospin in by hand and
+//!           therefore cannot test it.  It is tested by check F6 of the Wolfram program and by the Python
+//!           program, which both carry the isospin index through the computation.)
+//!   Part 2: the numbers for the benchmark of the project (read from reports/dark/first_breaking_rust.tsv).
+//!
+//! RUN (from the folder code/rust/pair_forces):  cargo run --release
+//! OUTPUT: reports/pair/forces_rust.tsv (columns: quantity, value); the same numbers on the screen.
+//! The program uses the Rust standard library only.
+
+use std::fs;
+use std::io::Write;
+use std::ops::{Add, Mul, Neg, Sub};
+
+// ----------------------------------------------------------------------------------------
+// complex numbers and 4x4 matrices
+// ----------------------------------------------------------------------------------------
+#[derive(Clone, Copy, Debug)]
+struct Cx {
+    re: f64,
+    im: f64,
+}
+const ZERO: Cx = Cx { re: 0.0, im: 0.0 };
+const ONE: Cx = Cx { re: 1.0, im: 0.0 };
+const IM: Cx = Cx { re: 0.0, im: 1.0 };
+impl Cx {
+    fn conj(self) -> Cx {
+        Cx { re: self.re, im: -self.im }
+    }
+    fn abs(self) -> f64 {
+        (self.re * self.re + self.im * self.im).sqrt()
+    }
+}
+impl Add for Cx {
+    type Output = Cx;
+    fn add(self, o: Cx) -> Cx {
+        Cx { re: self.re + o.re, im: self.im + o.im }
+    }
+}
+impl Sub for Cx {
+    type Output = Cx;
+    fn sub(self, o: Cx) -> Cx {
+        Cx { re: self.re - o.re, im: self.im - o.im }
+    }
+}
+impl Mul for Cx {
+    type Output = Cx;
+    fn mul(self, o: Cx) -> Cx {
+        Cx { re: self.re * o.re - self.im * o.im, im: self.re * o.im + self.im * o.re }
+    }
+}
+impl Mul<f64> for Cx {
+    type Output = Cx;
+    fn mul(self, o: f64) -> Cx {
+        Cx { re: self.re * o, im: self.im * o }
+    }
+}
+impl Neg for Cx {
+    type Output = Cx;
+    fn neg(self) -> Cx {
+        Cx { re: -self.re, im: -self.im }
+    }
+}
+type M4 = [[Cx; 4]; 4];
+type V4 = [Cx; 4];
+const Z4: M4 = [[ZERO; 4]; 4];
+
+fn mmul(a: &M4, b: &M4) -> M4 {
+    let mut c = Z4;
+    for i in 0..4 {
+        for j in 0..4 {
+            let mut s = ZERO;
+            for k in 0..4 {
+                s = s + a[i][k] * b[k][j];
+            }
+            c[i][j] = s;
+        }
+    }
+    c
+}
+fn madd(a: &M4, b: &M4) -> M4 {
+    let mut c = Z4;
+    for i in 0..4 {
+        for j in 0..4 {
+            c[i][j] = a[i][j] + b[i][j];
+        }
+    }
+    c
+}
+fn mscale(x: Cx, a: &M4) -> M4 {
+    let mut c = Z4;
+    for i in 0..4 {
+        for j in 0..4 {
+            c[i][j] = x * a[i][j];
+        }
+    }
+    c
+}
+fn ident() -> M4 {
+    let mut c = Z4;
+    for i in 0..4 {
+        c[i][i] = ONE;
+    }
+    c
+}
+/// u^dagger . A . v
+fn sandwich(u: &V4, a: &M4, v: &V4) -> Cx {
+    let mut s = ZERO;
+    for i in 0..4 {
+        for j in 0..4 {
+            s = s + u[i].conj() * a[i][j] * v[j];
+        }
+    }
+    s
+}
+/// u^T . A . v  (no complex conjugation)
+fn bilinear(u: &V4, a: &M4, v: &V4) -> Cx {
+    let mut s = ZERO;
+    for i in 0..4 {
+        for j in 0..4 {
+            s = s + u[i] * a[i][j] * v[j];
+        }
+    }
+    s
+}
+
+// ----------------------------------------------------------------------------------------
+// the Dirac matrices of the project (chiral basis)
+// ----------------------------------------------------------------------------------------
+struct Dirac {
+    g0: M4,
+    gch: M4,
+    al: [M4; 3],
+    sing: M4,
+    one: M4,
+}
+fn dirac() -> Dirac {
+    let sig: [[[Cx; 2]; 2]; 3] = [
+        [[ZERO, ONE], [ONE, ZERO]],
+        [[ZERO, -IM], [IM, ZERO]],
+        [[ONE, ZERO], [ZERO, -ONE]],
+    ];
+    let mut g0 = Z4;
+    for i in 0..2 {
+        g0[i][i + 2] = ONE;
+        g0[i + 2][i] = ONE;
+    }
+    let mut gam = [Z4; 3];
+    for j in 0..3 {
+        for a in 0..2 {
+            for b in 0..2 {
+                gam[j][a][b + 2] = sig[j][a][b];
+                gam[j][a + 2][b] = -sig[j][a][b];
+            }
+        }
+    }
+    let mut gch = Z4;
+    gch[0][0] = -ONE;
+    gch[1][1] = -ONE;
+    gch[2][2] = ONE;
+    gch[3][3] = ONE;
+    let al = [mmul(&g0, &gam[0]), mmul(&g0, &gam[1]), mmul(&g0, &gam[2])];
+    let c_ll = mscale(IM, &mmul(&gam[1], &g0)); // C = i gamma^2 gamma^0
+    let sing = mmul(&c_ll, &gch);
+    Dirac { g0, gch, al, sing, one: ident() }
+}
+
+/// the spinor of a particle of momentum k and helicity hel (+1 or -1), mass m
+fn spinor(k: [f64; 3], hel: i32, m: f64) -> V4 {
+    let kk = (k[0] * k[0] + k[1] * k[1] + k[2] * k[2]).sqrt();
+    let eps = (kk * kk + m * m).sqrt();
+    // direction; for |k| = 0 any direction serves
+    let (th, ph) = if kk > 0.0 { ((k[2] / kk).clamp(-1.0, 1.0).acos(), k[1].atan2(k[0])) } else { (0.0, 0.0) };
+    let (ch, sh) = ((th / 2.0).cos(), (th / 2.0).sin());
+    let eip = Cx { re: ph.cos(), im: ph.sin() };
+    let chi: [Cx; 2] = if hel > 0 { [ONE * ch, eip * sh] } else { [-(eip.conj()) * sh, ONE * ch] };
+    let h = hel as f64;
+    let a = ((eps - h * kk) / (2.0 * eps)).max(0.0).sqrt();
+    let b = ((eps + h * kk) / (2.0 * eps)).max(0.0).sqrt();
+    [chi[0] * a, chi[1] * a, chi[0] * b, chi[1] * b]
+}
+fn neg(k: [f64; 3]) -> [f64; 3] {
+    [-k[0], -k[1], -k[2]]
+}
+fn dot3(a: [f64; 3], b: [f64; 3]) -> f64 {
+    a[0] * b[0] + a[1] * b[1] + a[2] * b[2]
+}
+
+/// the particle states of a pair: spinors of the first particle (momentum k), of the second
+/// (momentum -k), and the normalized coefficients conj(N)/sqrt(2); also the deviation of N from a
+/// unitary matrix
+struct Pair {
+    u: [V4; 2],
+    w: [V4; 2],
+    a: [[Cx; 2]; 2],
+    unitarity: f64,
+}
+fn pair(d: &Dirac, k: [f64; 3], m: f64) -> Pair {
+    let u = [spinor(k, 1, m), spinor(k, -1, m)];
+    let w = [spinor(neg(k), 1, m), spinor(neg(k), -1, m)];
+    let mut n = [[ZERO; 2]; 2];
+    for s in 0..2 {
+        for t in 0..2 {
+            n[s][t] = bilinear(&u[s], &d.sing, &w[t]);
+        }
+    }
+    // N N^dagger - 1
+    let mut dev: f64 = 0.0;
+    for s in 0..2 {
+        for t in 0..2 {
+            let mut x = ZERO;
+            for r in 0..2 {
+                x = x + n[s][r] * n[t][r].conj();
+            }
+            if s == t {
+                x = x - ONE;
+            }
+            dev = dev.max(x.abs());
+        }
+    }
+    let mut a = [[ZERO; 2]; 2];
+    let f = 1.0 / 2.0_f64.sqrt();
+    for s in 0..2 {
+        for t in 0..2 {
+            a[s][t] = n[s][t].conj() * f;
+        }
+    }
+    Pair { u, w, a, unitarity: dev }
+}
+
+/// sum over the spin states of  conj(Aq) Ak [ <u_q|X|u_k> <w_q|Y|w_k> ]   (direct term), and of
+/// conj(Aq) Ak [ <w_q|X|u_k> <u_q|Y|w_k> ]   (exchange term: the first particle ends at -q)
+fn direct(pq: &Pair, pk: &Pair, x: &M4, y: &M4) -> Cx {
+    let mut tot = ZERO;
+    for a in 0..2 {
+        for b in 0..2 {
+            for t in 0..2 {
+                for u in 0..2 {
+                    tot = tot + pq.a[t][u].conj() * pk.a[a][b] * sandwich(&pq.u[t], x, &pk.u[a]) * sandwich(&pq.w[u], y, &pk.w[b]);
+                }
+            }
+        }
+    }
+    tot
+}
+fn exchange(pq: &Pair, pk: &Pair, x: &M4, y: &M4) -> Cx {
+    let mut tot = ZERO;
+    for a in 0..2 {
+        for b in 0..2 {
+            for t in 0..2 {
+                for u in 0..2 {
+                    tot = tot + pq.a[t][u].conj() * pk.a[a][b] * sandwich(&pq.w[u], x, &pk.u[a]) * sandwich(&pq.u[t], y, &pk.w[b]);
+                }
+            }
+        }
+    }
+    tot
+}
+
+/// everything that is compared, computed with explicit states
+struct Explicit {
+    m_v: Cx,       // V_ds, pair of the project, divided by G_P
+    m_like: Cx,    // V_ds, pair of like members, divided by G_P
+    z_rho: Cx,     // zeugon, density-density factor (without the charges)
+    z_jj: Cx,      // zeugon, current-current factor transverse to q-k (without the charges)
+    y_t: Cx,       // heavy bosons, time
+    y_s: Cx,       // heavy bosons, space
+    y_l: Cx,       // heavy bosons, longitudinal
+    unit: f64,
+}
+fn explicit(d: &Dirac, k: [f64; 3], q: [f64; 3], m: f64, c: f64, s: f64) -> Explicit {
+    let pk = pair(d, k, m);
+    let pq = pair(d, q, m);
+    let ig = mscale(IM, &d.gch);
+    // vertices of V_ds, with the gamma^0 of Psibar: beta (s + i c gCh) on (+), beta (s - i c gCh) on (-), beta i gCh
+    let vp = mmul(&d.g0, &madd(&mscale(ONE * s, &d.one), &mscale(ONE * c, &ig)));
+    let vm = mmul(&d.g0, &madd(&mscale(ONE * s, &d.one), &mscale(ONE * (-c), &ig)));
+    let vx = mmul(&d.g0, &ig);
+    // pair of the project: direct term with tau_3-type vertex, exchange term with tau_1 and tau_2 (factor 2)
+    let m_v = -(direct(&pq, &pk, &vp, &vm) - exchange(&pq, &pk, &vx, &vx) * 2.0);
+    // pair of like members (both (+)): direct minus exchange with the vertex vp
+    let m_like = -(direct(&pq, &pk, &vp, &vp) - exchange(&pq, &pk, &vp, &vp));
+    // zeugon
+    let z_rho = direct(&pq, &pk, &d.one, &d.one);
+    let p = [q[0] - k[0], q[1] - k[1], q[2] - k[2]];
+    let p2 = dot3(p, p);
+    let mut z_jj = ZERO;
+    for i in 0..3 {
+        for j in 0..3 {
+            let proj = (if i == j { 1.0 } else { 0.0 }) - if p2 > 0.0 { p[i] * p[j] / p2 } else { 0.0 };
+            z_jj = z_jj + direct(&pq, &pk, &d.al[i], &d.al[j]) * proj;
+        }
+    }
+    // heavy bosons.  Y^1: vertex (c tau_1 - s gCh tau_2)/2; the matrix element "(-) from (+)" is (c - i s gCh)/2,
+    // "(+) from (-)" is (c + i s gCh)/2.  Y^2 gives the same product (factors i and -i).  Exchange term, sign -1.
+    let v_mp = madd(&mscale(ONE * (c / 2.0), &d.one), &mscale(IM * (-s / 2.0), &d.gch));
+    let v_pm = madd(&mscale(ONE * (c / 2.0), &d.one), &mscale(IM * (s / 2.0), &d.gch));
+    let pp = [k[0] + q[0], k[1] + q[1], k[2] + q[2]];
+    let y_t = -(exchange(&pq, &pk, &v_mp, &v_pm) * 2.0);
+    let mut y_s = ZERO;
+    let mut y_l = ZERO;
+    for i in 0..3 {
+        for j in 0..3 {
+            let e = -(exchange(&pq, &pk, &mmul(&d.al[i], &v_mp), &mmul(&d.al[j], &v_pm)) * 2.0);
+            if i == j {
+                y_s = y_s + e;
+            }
+            y_l = y_l + e * (pp[i] * pp[j]);
+        }
+    }
+    Explicit { m_v, m_like, z_rho, z_jj, y_t, y_s, y_l, unit: pk.unitarity.max(pq.unitarity) }
+}
+
+/// the closed forms (checks F3 to F6 of the Wolfram program)
+struct Closed {
+    m_v: f64,
+    m_like: f64,
+    z_rho: f64,
+    z_jj: f64,
+    y_t: f64,
+    y_s: f64,
+    y_l: f64,
+}
+fn closed(k: [f64; 3], q: [f64; 3], m: f64, c: f64, s: f64) -> Closed {
+    let ek = (dot3(k, k) + m * m).sqrt();
+    let eq = (dot3(q, q) + m * m).sqrt();
+    let ee = ek * eq;
+    let kq = dot3(k, q);
+    let c2s2 = c * c - s * s;
+    let p = [q[0] - k[0], q[1] - k[1], q[2] - k[2]];
+    let p2 = dot3(p, p);
+    let pp = [k[0] + q[0], k[1] + q[1], k[2] + q[2]];
+    let pp2 = dot3(pp, pp);
+    Closed {
+        m_v: -0.5 * ((1.0 + 2.0 * s * s) * m * m / ee - 1.0 - 3.0 * kq / ee),
+        m_like: -((s * s - c * c) + m * m / ee),
+        z_rho: 0.5 * (1.0 + (kq + m * m) / ee),
+        z_jj: -(1.0 - (m * m + if p2 > 0.0 { dot3(k, p) * dot3(q, p) / p2 } else { 0.0 }) / ee),
+        y_t: 0.25 * (1.0 + (m * m * c2s2 - kq) / ee),
+        y_s: -0.25 * (3.0 + (kq - 3.0 * m * m * c2s2) / ee),
+        y_l: -0.25 * (pp2 + (pp2 * kq - 2.0 * dot3(pp, k) * dot3(pp, q) - pp2 * m * m * c2s2) / ee),
+    }
+}
+
+// ----------------------------------------------------------------------------------------
+// a small random number generator (xorshift64*), so that the run can be repeated exactly
+// ----------------------------------------------------------------------------------------
+struct Rng(u64);
+impl Rng {
+    fn next(&mut self) -> f64 {
+        self.0 ^= self.0 >> 12;
+        self.0 ^= self.0 << 25;
+        self.0 ^= self.0 >> 27;
+        let x = self.0.wrapping_mul(0x2545F4914F6CDD1D);
+        (x >> 11) as f64 / (1u64 << 53) as f64
+    }
+    fn vec(&mut self, rmax: f64) -> [f64; 3] {
+        loop {
+            let v = [2.0 * self.next() - 1.0, 2.0 * self.next() - 1.0, 2.0 * self.next() - 1.0];
+            let r2 = dot3(v, v);
+            if r2 <= 1.0 && r2 > 1e-6 {
+                return [v[0] * rmax, v[1] * rmax, v[2] * rmax];
+            }
+        }
+    }
+}
+
+fn read_value(text: &str, key: &str) -> f64 {
+    for line in text.lines() {
+        let mut it = line.split('\t');
+        if let (Some(a), Some(b)) = (it.next(), it.next()) {
+            if a == key {
+                return b.trim().parse::<f64>().expect("a number in the table of the first breaking");
+            }
+        }
+    }
+    panic!("the table of the first breaking has no row '{}'", key);
+}
+
+fn main() {
+    let d = dirac();
+    let mut rows: Vec<(String, String)> = Vec::new();
+    let mut all_ok = true;
+
+    // ---------------- Part 1: explicit states against the closed forms ----------------
+    println!("PART 1. Explicit two-particle states against the closed forms, 2000 random cases");
+    let mut rng = Rng(0x9E3779B97F4A7C15);
+    let mut dev = [0.0_f64; 8];
+    let ntest = 2000;
+    for it in 0..ntest {
+        let m = 0.1 + 0.9 * rng.next();
+        let th = 0.5 * std::f64::consts::PI * rng.next();
+        let (c, s) = (th.cos(), th.sin());
+        let k = rng.vec(1.5);
+        // every fourth case on the energy shell |q| = |k|
+        let q = if it % 4 == 0 {
+            let v = rng.vec(1.0);
+            let f = (dot3(k, k) / dot3(v, v)).sqrt();
+            [v[0] * f, v[1] * f, v[2] * f]
+        } else {
+            rng.vec(1.5)
+        };
+        let e = explicit(&d, k, q, m, c, s);
+        let f = closed(k, q, m, c, s);
+        dev[0] = dev[0].max(e.unit);
+        dev[1] = dev[1].max((e.m_v.re - f.m_v).abs()).max(e.m_v.im.abs());
+        dev[2] = dev[2].max((e.m_like.re - f.m_like).abs()).max(e.m_like.im.abs());
+        dev[3] = dev[3].max((e.z_rho.re - f.z_rho).abs()).max(e.z_rho.im.abs());
+        dev[4] = dev[4].max((e.z_jj.re - f.z_jj).abs()).max(e.z_jj.im.abs());
+        dev[5] = dev[5].max((e.y_t.re - f.y_t).abs()).max(e.y_t.im.abs());
+        dev[6] = dev[6].max((e.y_s.re - f.y_s).abs()).max(e.y_s.im.abs());
+        dev[7] = dev[7].max((e.y_l.re - f.y_l).abs()).max(e.y_l.im.abs());
+    }
+    let tol = 1e-11;
+    let checks = [
+        ("N1", "the coefficients N of the pair form a unitary 2x2 matrix", dev[0]),
+        ("N2", "V_ds, pair of the project: M/G_P = -(1/2)[(1+2s^2)m^2/(ek eq) - 1 - 3k.q/(ek eq)]", dev[1]),
+        ("N3", "V_ds, pair of like members: M/G_P = -[(s^2-c^2) + m^2/(ek eq)]", dev[2]),
+        ("N4", "zeugon: density-density and transverse current-current factors", dev[3].max(dev[4])),
+        ("N5", "heavy bosons, pair of the project: the factors T, S, L", dev[5].max(dev[6]).max(dev[7])),
+    ];
+    for (id, what, x) in checks.iter() {
+        let v = if *x < tol { "verified" } else { all_ok = false; "FAILS" };
+        println!("{:<4} {:<9} largest deviation {:9.2e}   {}", id, v, x, what);
+        rows.push((format!("check {}: largest deviation ({})", id, what), format!("{:.3e}", x)));
+    }
+
+    // ---------------- Part 2: the benchmark of the project ----------------
+    println!();
+    println!("PART 2. The benchmark of the project");
+    let text = fs::read_to_string("../../../reports/dark/first_breaking_rust.tsv")
+        .expect("run from code/rust/pair_forces; the table reports/dark/first_breaking_rust.tsv must exist");
+    let m_ds = read_value(&text, "m_ds");
+    let ups = read_value(&text, "upsilon_star");
+    let m = read_value(&text, "m_star = sqrt(m_ds^2+upsilon_star^2)");
+    let gp = read_value(&text, "G_P (broken benchmark)");
+    let f = read_value(&text, "f(m_star)");
+    let my_g = read_value(&text, "m_Y / g_I = (upsilon_star/m_star) f");
+    let (c, s) = (m_ds / m, ups / m);
+    let mu = 0.6_f64; // the chemical potential of the benchmark
+    let kf = (mu * mu - m * m).sqrt();
+    let pi = std::f64::consts::PI;
+    let put = |name: &str, x: f64, rows: &mut Vec<(String, String)>| {
+        println!("{:<78} {:>18.12}", name, x);
+        rows.push((name.to_string(), format!("{:.12e}", x)));
+    };
+    put("m_ds", m_ds, &mut rows);
+    put("upsilon_star", ups, &mut rows);
+    put("m_star", m, &mut rows);
+    put("G_P", gp, &mut rows);
+    put("cosine of the mixing angle, m_ds/m_star", c, &mut rows);
+    put("sine of the mixing angle, upsilon_star/m_star", s, &mut rows);
+    put("cosine squared", c * c, &mut rows);
+    put("sine squared", s * s, &mut rows);
+    put("mu_N (benchmark)", mu, &mut rows);
+    put("k_F = sqrt(mu_N^2 - m_star^2)", kf, &mut rows);
+    put("m_star^2/mu_N^2", m * m / (mu * mu), &mut rows);
+    // V_ds in the pair of the project, s-wave (the term with k.q averages to zero)
+    let g_pm = |k: f64, q: f64| -> f64 {
+        let ee = ((k * k + m * m) * (q * q + m * m)).sqrt();
+        0.25 * gp * ((1.0 + 2.0 * s * s) * m * m / ee - 1.0)
+    };
+    let g_pp = |k: f64, q: f64| -> f64 {
+        let ee = ((k * k + m * m) * (q * q + m * m)).sqrt();
+        0.25 * gp * ((s * s - c * c) + m * m / ee)
+    };
+    put("V_ds, pair of the project, coupling for slow particles: G_P s^2/2", g_pm(0.0, 0.0), &mut rows);
+    put("V_ds, pair of the project, coupling at the Fermi surface (k = q = k_F)", g_pm(kf, kf), &mut rows);
+    put("V_ds, pair of the project, coupling at the cutoff (k = q = 1)", g_pm(1.0, 1.0), &mut rows);
+    put("V_ds, pair of the project: momentum at which the coupling (k = q) changes sign, sqrt(2) s m_star", 2.0_f64.sqrt() * s * m, &mut rows);
+    put("V_ds, pair of the project: coefficient (G_P/4)(1+2s^2) of m_star^2/(ek eq)", 0.25 * gp * (1.0 + 2.0 * s * s), &mut rows);
+    put("V_ds, pair of the project: constant term -G_P/4", -0.25 * gp, &mut rows);
+    put("V_ds, pair of the project: coefficient -3G_P/4 of k.q/(ek eq)", -0.75 * gp, &mut rows);
+    put("V_ds, pair of the project, at the Fermi surface, forward (q = k)", g_pm(kf, kf) - 0.75 * gp * kf * kf / (mu * mu), &mut rows);
+    put("V_ds, pair of the project, at the Fermi surface, backward (q = -k)", g_pm(kf, kf) + 0.75 * gp * kf * kf / (mu * mu), &mut rows);
+    put("V_ds, pair of like members, coupling for slow particles", g_pp(0.0, 0.0), &mut rows);
+    put("V_ds, pair of like members, coupling at the Fermi surface", g_pp(kf, kf), &mut rows);
+    put("V_ds, pair of like members, coupling at the cutoff", g_pp(1.0, 1.0), &mut rows);
+    put("V_ds at the Fermi surface: like members minus pair of the project", g_pp(kf, kf) - g_pm(kf, kf), &mut rows);
+    // the same two numbers from the explicit states (one configuration with q perpendicular to k)
+    let e = explicit(&d, [0.0, 0.0, kf], [kf, 0.0, 0.0], m, c, s);
+    put("the same from explicit states, pair of the project (q perpendicular to k): -M/2", -0.5 * gp * e.m_v.re, &mut rows);
+    put("the same from explicit states, pair of like members: -M/4", -0.25 * gp * e.m_like.re, &mut rows);
+    if (-0.5 * gp * e.m_v.re - g_pm(kf, kf)).abs() > 1e-10 || (-0.25 * gp * e.m_like.re - g_pp(kf, kf)).abs() > 1e-10 {
+        all_ok = false;
+    }
+    // gauge bosons, slow particles
+    put("f(m_star)", f, &mut rows);
+    put("m_Y/g_I", my_g, &mut rows);
+    put("check: m_Y/g_I - s f", my_g - s * f, &mut rows);
+    put("heavy bosons, slow particles: strength of their Yukawa repulsion in units of the zeugon attraction, 2(1+s^2)", 2.0 * (1.0 + s * s), &mut rows);
+    put("gauge bosons, slow particles: the zeugon wins beyond the distance ln(2(1+s^2)) / m_Y; ln(2(1+s^2))", (2.0 * (1.0 + s * s)).ln(), &mut rows);
+    put("largest momentum transferred at the Fermi surface, 2 k_F", 2.0 * kf, &mut rows);
+    put("half of the difference of the two couplings of V_ds at the Fermi surface", 0.5 * (g_pp(kf, kf) - g_pm(kf, kf)), &mut rows);
+    put("heavy bosons, slow particles: contact term g_I^2 s^2/(2 m_Y^2) = 1/(2 f^2)", 1.0 / (2.0 * f * f), &mut rows);
+    put("V_ds, slow particles: contact potential -G_P s^2", -gp * s * s, &mut rows);
+    put("sum of the two contact terms for slow particles, 1/(2f^2) - G_P s^2", 1.0 / (2.0 * f * f) - gp * s * s, &mut rows);
+    put("zeugon: alpha_Z/g_I^2 = 1/(16 pi)", 1.0 / (16.0 * pi), &mut rows);
+    put("Bohr radius times g_I^2: 32 pi/m_star", 32.0 * pi / m, &mut rows);
+    put("Rydberg energy divided by g_I^4: m_star/(1024 pi^2)", m / (1024.0 * pi * pi), &mut rows);
+    put("(mass of the heavy bosons) x (Bohr radius) x g_I", my_g * 32.0 * pi / m, &mut rows);
+    if (my_g - s * f).abs() > 1e-10 {
+        all_ok = false;
+    }
+
+    fs::create_dir_all("../../../reports/pair").expect("create reports/pair");
+    let mut out = fs::File::create("../../../reports/pair/forces_rust.tsv").expect("create forces_rust.tsv");
+    writeln!(out, "quantity\tvalue").unwrap();
+    for (a, b) in rows.iter() {
+        writeln!(out, "{}\t{}", a, b).unwrap();
+    }
+    writeln!(out, "all checks pass (1 = yes)\t{}", if all_ok { 1 } else { 0 }).unwrap();
+    println!();
+    println!("written reports/pair/forces_rust.tsv");
+    println!("{}", if all_ok { "ALL CHECKS VERIFIED" } else { "SOME CHECK FAILS" });
+    if !all_ok {
+        std::process::exit(1);
+    }
+}
+\end{GQListing}
+Execution record of the program \texttt{pair\_\allowbreak{}forces\_\allowbreak{}rust}:
+
+\begin{Verbatim}[fontsize=\small,frame=single,breaklines=true,breakanywhere=true]
+program         pair_forces_rust
+language        Rust
+command         cd code/rust/pair_forces && timeout -k 10 360 cargo run --release -q
+started (UTC)   2026-12-05T10:32:08Z
+run time        0 s   (limit of the project: 360 s)
+exit code       0   (0 = the program ended without error)
+output lines    51
+output sha256   a2d099324bc7560de53b1f4be6494aca15d147d86fdb93cb4a0a7fc3b95833df
+\end{Verbatim}
+Complete output of this execution (standard output and error output):
+
+\begin{GQListing}
+PART 1. Explicit two-particle states against the closed forms, 2000 random cases
+N1   verified  largest deviation  8.88e-16   the coefficients N of the pair form a unitary 2x2 matrix
+N2   verified  largest deviation  1.06e-14   V_ds, pair of the project: M/G_P = -(1/2)[(1+2s^2)m^2/(ek eq) - 1 - 3k.q/(ek eq)]
+N3   verified  largest deviation  1.55e-15   V_ds, pair of like members: M/G_P = -[(s^2-c^2) + m^2/(ek eq)]
+N4   verified  largest deviation  4.00e-15   zeugon: density-density and transverse current-current factors
+N5   verified  largest deviation  1.78e-15   heavy bosons, pair of the project: the factors T, S, L
+
+PART 2. The benchmark of the project
+m_ds                                                                               0.050000000000
+upsilon_star                                                                       0.425417072572
+m_star                                                                             0.428345287865
+G_P                                                                               30.000000000000
+cosine of the mixing angle, m_ds/m_star                                            0.116728259693
+sine of the mixing angle, upsilon_star/m_star                                      0.993163890498
+cosine squared                                                                     0.013625486611
+sine squared                                                                       0.986374513389
+mu_N (benchmark)                                                                   0.600000000000
+k_F = sqrt(mu_N^2 - m_star^2)                                                      0.420143206971
+m_star^2/mu_N^2                                                                    0.509665793434
+V_ds, pair of the project, coupling for slow particles: G_P s^2/2                 14.795617700838
+V_ds, pair of the project, coupling at the Fermi surface (k = q = k_F)             3.863313685593
+V_ds, pair of the project, coupling at the cutoff (k = q = 1)                     -4.043419395818
+V_ds, pair of the project: momentum at which the coupling (k = q) changes sign, sqrt(2) s m_star     0.601630593697
+V_ds, pair of the project: coefficient (G_P/4)(1+2s^2) of m_star^2/(ek eq)        22.295617700838
+V_ds, pair of the project: constant term -G_P/4                                   -7.500000000000
+V_ds, pair of the project: coefficient -3G_P/4 of k.q/(ek eq)                    -22.500000000000
+V_ds, pair of the project, at the Fermi surface, forward (q = k)                  -7.169205962148
+V_ds, pair of the project, at the Fermi surface, backward (q = -k)                14.895833333334
+V_ds, pair of like members, coupling for slow particles                           14.795617700837
+V_ds, pair of like members, coupling at the Fermi surface                         11.118111151590
+V_ds, pair of like members, coupling at the cutoff                                 8.458373309550
+V_ds at the Fermi surface: like members minus pair of the project                  7.254797465998
+the same from explicit states, pair of the project (q perpendicular to k): -M/2     3.863313685593
+the same from explicit states, pair of like members: -M/4                         11.118111151591
+f(m_star)                                                                          0.068822744001
+m_Y/g_I                                                                            0.068352264187
+check: m_Y/g_I - s f                                                              -0.000000000000
+heavy bosons, slow particles: strength of their Yukawa repulsion in units of the zeugon attraction, 2(1+s^2)     3.972749026778
+gauge bosons, slow particles: the zeugon wins beyond the distance ln(2(1+s^2)) / m_Y; ln(2(1+s^2))     1.379458305136
+largest momentum transferred at the Fermi surface, 2 k_F                           0.840286413942
+half of the difference of the two couplings of V_ds at the Fermi surface           3.627398732999
+heavy bosons, slow particles: contact term g_I^2 s^2/(2 m_Y^2) = 1/(2 f^2)       105.561617436744
+V_ds, slow particles: contact potential -G_P s^2                                 -29.591235401675
+sum of the two contact terms for slow particles, 1/(2f^2) - G_P s^2               75.970382035069
+zeugon: alpha_Z/g_I^2 = 1/(16 pi)                                                  0.019894367886
+Bohr radius times g_I^2: 32 pi/m_star                                            234.696091594586
+Rydberg energy divided by g_I^4: m_star/(1024 pi^2)                                0.000042383253
+(mass of the heavy bosons) x (Bohr radius) x g_I                                  16.042009256346
+
+written reports/pair/forces_rust.tsv
+ALL CHECKS VERIFIED
+\end{GQListing}
+File \texttt{code/\allowbreak{}python/\allowbreak{}pair\_\allowbreak{}forces.py}:
+
+\begin{Verbatim}[fontsize=\small,frame=single,breaklines=true,breakanywhere=true]
+lines    390
+bytes    18396
+sha256   ad7ec1649e2a9b5a15cd4079792cbee10f0363abfb9f671b4b5ba6304476c3b7
+\end{Verbatim}
+\begin{GQListing}
+#!/usr/bin/env python3
+"""
+pair_forces.py -- PROJECT gq: the forces between two dark spinors in the channels of a
+spin-zero pair, after the first symmetry breaking, computed with the fermion operators
+themselves (second quantization), independently of the Wolfram program
+check_pair_forces.wls (exact algebra with projectors) and of the Rust program pair_forces
+(explicit spinors, isospin put in by hand).
+
+WHY THIS PROGRAM EXISTS.  Documents of the project said, until 5 December 2026, that the
+potential V_ds of the dark spinor does not act in the pair channel.  That sentence had been
+written without a computation, and it is false.
+
+THE MODEL (flat space-time, units c = hbar = 1), in the "mass basis" (the field with the
+ordinary mass m_star = sqrt(m_ds^2 + upsilon_star^2)); c = m_ds/m_star, s = upsilon_star/m_star:
+  quartic term of V_ds:  -(G_P/2) sum_n (Psi^dagger O_n Psi)^2 ,
+      O_1 = beta i gCh (x) tau_1,  O_2 = beta i gCh (x) tau_2,  O_3 = beta (c i gCh (x) tau_3 + s)
+  zeugon:        density  Psi^dagger (1 (x) tau_3/2) Psi,   current  Psi^dagger (alpha_j (x) tau_3/2) Psi
+  heavy bosons:  densities Psi^dagger Y_a Psi, currents Psi^dagger alpha_j Y_a Psi  (a = 1, 2) with
+      Y_1 = (c 1 (x) tau_1 - s gCh (x) tau_2)/2,   Y_2 = (c 1 (x) tau_2 + s gCh (x) tau_1)/2 .
+An 8-component index is (Dirac index, isospin index), Dirac index slower.
+
+METHOD.  Sixteen one-particle states ("modes"): momentum k, -k, q or -q; member (+) or (-);
+helicity +1 or -1.  Each has an 8-component wave function U = (Dirac spinor) (x) (isospin).
+A two-body force  V = (1/2) sum v[a,b,c,d] c^dagger_a c^dagger_b c_d c_c  with
+    v[a,b,c,d] = sum_terms  coupling x (U_a^dagger O U_c) (U_b^dagger O' U_d) x D(p_a - p_c)
+has, between the two-particle states |k,l> = c^dagger_k c^dagger_l |0>, the matrix element
+    <i,j| V |k,l> = (1/2) ( v[i,j,k,l] - v[i,j,l,k] - v[j,i,k,l] + v[j,i,l,k] ),
+which follows from the anticommutation rules alone.  No sign and no isospin factor is put in
+by hand.  The pair state is the one that the pair operator of the project creates:
+    |pair k> = sum conj(N[i,j]) c^dagger_i c^dagger_j |0> / norm,   N[i,j] = U_i^T Pmat U_j,
+with Pmat = Sing (x) E tau_3 for the pair of the project (i: member (+) at k, j: member (-) at -k)
+and Pmat = Sing (x) diag(1, 0) for a pair of two like members (+).
+
+CHECKS (at random momenta, masses and mixing angles; the closed forms are those of the
+checks F3 to F6 of the Wolfram program):
+  Q1  V_ds, pair of the project:  M/G_P = -(1/2)[(1+2s^2) m^2/(ek eq) - 1 - 3 k.q/(ek eq)]
+  Q2  V_ds, pair of like members: M/G_P = -[(s^2-c^2) + m^2/(ek eq)]
+  Q3  zeugon, pair of the project: density-density -(1/4)(1/2)(1+(k.q+m^2)/(ek eq));
+      current-current transverse to the momentum transferred: +(1/4)[1-(m^2+(k.p)(q.p)/p^2)/(ek eq)], p = q-k
+  Q4  zeugon, pair of like members, density-density: +(1/4)(1 + m^2/(ek eq))   (it repels them)
+  Q5  heavy bosons, pair of the project: T, S, L (p = k+q)
+  Q6  heavy bosons, pair of like members: every term is zero
+Then the numbers of the benchmark are computed and compared with those of the Rust program.
+
+USE:    python3 code/python/pair_forces.py      (standard library only; about ten seconds)
+OUTPUT: reports/pair/forces_python.tsv  (quantity, value)
+"""
+import cmath
+import math
+import random
+import sys
+from pathlib import Path
+
+# ---------------------------------------------------------------------------
+# small matrix tools (lists of lists of complex numbers)
+# ---------------------------------------------------------------------------
+Matrix = list[list[complex]]
+
+
+def zeros(n: int, m: int) -> Matrix:
+    return [[0j] * m for _ in range(n)]
+
+
+def mul(a: Matrix, b: Matrix) -> Matrix:
+    n, m, p = len(a), len(b), len(b[0])
+    out = zeros(n, p)
+    for i in range(n):
+        ai = a[i]
+        for k in range(m):
+            x = ai[k]
+            if x != 0:
+                bk = b[k]
+                oi = out[i]
+                for j in range(p):
+                    oi[j] += x * bk[j]
+    return out
+
+
+def add(a: Matrix, b: Matrix, fb: complex = 1.0) -> Matrix:
+    return [[a[i][j] + fb * b[i][j] for j in range(len(a[0]))] for i in range(len(a))]
+
+
+def scale(x: complex, a: Matrix) -> Matrix:
+    return [[x * y for y in row] for row in a]
+
+
+def kron(a: Matrix, b: Matrix) -> Matrix:
+    n, m, p, q = len(a), len(a[0]), len(b), len(b[0])
+    out = zeros(n * p, m * q)
+    for i in range(n):
+        for j in range(m):
+            for k in range(p):
+                for l in range(q):
+                    out[i * p + k][j * q + l] = a[i][j] * b[k][l]
+    return out
+
+
+def apply(a: Matrix, v: list[complex]) -> list[complex]:
+    return [sum(x * y for x, y in zip(row, v)) for row in a]
+
+
+# ---------------------------------------------------------------------------
+# the matrices of the project (chiral basis)
+# ---------------------------------------------------------------------------
+S0: Matrix = [[1, 0], [0, 1]]
+SIG: list[Matrix] = [[[0, 1], [1, 0]], [[0, -1j], [1j, 0]], [[1, 0], [0, -1]]]
+Z2: Matrix = [[0, 0], [0, 0]]
+
+
+def blocks(a: Matrix, b: Matrix, c: Matrix, d: Matrix) -> Matrix:
+    return [a[0] + b[0], a[1] + b[1], c[0] + d[0], c[1] + d[1]]
+
+
+G0 = blocks(Z2, S0, S0, Z2)
+GAM = [blocks(Z2, sg, scale(-1, sg), Z2) for sg in SIG]
+GCH: Matrix = [[-1, 0, 0, 0], [0, -1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
+I4: Matrix = [[1 if i == j else 0 for j in range(4)] for i in range(4)]
+ALPHA = [mul(G0, g) for g in GAM]
+C_LL = scale(1j, mul(GAM[1], G0))
+SING = mul(C_LL, GCH)
+E2: Matrix = [[0, 1], [-1, 0]]
+
+
+def helicity_spinor(k: tuple[float, float, float], hel: int, m: float) -> list[complex]:
+    """Dirac spinor of a particle of momentum k, helicity hel = +1 or -1, mass m (chiral basis)."""
+    kk = math.sqrt(sum(x * x for x in k))
+    eps = math.sqrt(kk * kk + m * m)
+    th = math.acos(max(-1.0, min(1.0, k[2] / kk)))
+    ph = math.atan2(k[1], k[0])
+    if hel > 0:
+        chi = [math.cos(th / 2), cmath.exp(1j * ph) * math.sin(th / 2)]
+    else:
+        chi = [-cmath.exp(-1j * ph) * math.sin(th / 2), math.cos(th / 2)]
+    a = math.sqrt(max(0.0, (eps - hel * kk) / (2 * eps)))
+    b = math.sqrt(max(0.0, (eps + hel * kk) / (2 * eps)))
+    return [a * chi[0], a * chi[1], b * chi[0], b * chi[1]]
+
+
+class Mode:
+    """One one-particle state: momentum, member (0: (+), 1: (-)), helicity, 8-component wave function."""
+
+    def __init__(self, p: tuple[float, float, float], member: int, hel: int, m: float) -> None:
+        self.p = p
+        self.member = member
+        self.hel = hel
+        u = helicity_spinor(p, hel, m)
+        iso = [1.0, 0.0] if member == 0 else [0.0, 1.0]
+        self.wave = [u[a] * iso[i] for a in range(4) for i in range(2)]
+
+
+def sandwich_table(modes: list[Mode], op: Matrix) -> Matrix:
+    """table[a][c] = U_a^dagger . op . U_c for all pairs of modes."""
+    n = len(modes)
+    out = zeros(n, n)
+    for c_ in range(n):
+        v = apply(op, modes[c_].wave)
+        for a_ in range(n):
+            out[a_][c_] = sum(x.conjugate() * y for x, y in zip(modes[a_].wave, v))
+    return out
+
+
+def neg(p: tuple[float, float, float]) -> tuple[float, float, float]:
+    return (-p[0], -p[1], -p[2])
+
+
+def dot(a: tuple[float, float, float], b: tuple[float, float, float]) -> float:
+    return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]
+
+
+def pair_state(modes: list[Mode], p: tuple[float, float, float], pmat: Matrix, members: tuple[int, int]) -> dict[tuple[int, int], complex]:
+    """The state created by the pair operator Psi^T pmat Psi: first particle at p, second at -p."""
+    first = [i for i, md in enumerate(modes) if md.p == p and md.member == members[0]]
+    second = [i for i, md in enumerate(modes) if md.p == neg(p) and md.member == members[1]]
+    amp: dict[tuple[int, int], complex] = {}
+    for i in first:
+        pw = apply([list(r) for r in zip(*pmat)], modes[i].wave)      # pmat^T . U_i
+        for j in second:
+            n_ij = sum(x * y for x, y in zip(pw, modes[j].wave))       # U_i^T pmat U_j
+            amp[(i, j)] = n_ij.conjugate()
+    norm = math.sqrt(sum(abs(x) ** 2 for x in amp.values()))
+    return {key: x / norm for key, x in amp.items()}
+
+
+class Term:
+    """One term of a two-body force: tables of the two vertices and the kind of momentum factor."""
+
+    def __init__(self, ta: Matrix, tb: Matrix, kind: str, i: int = 0, j: int = 0) -> None:
+        self.ta, self.tb, self.kind, self.i, self.j = ta, tb, kind, i, j
+
+
+def element(modes: list[Mode], terms: list[Term], bra: dict[tuple[int, int], complex], ket: dict[tuple[int, int], complex]) -> complex:
+    """<bra| V |ket> from the anticommutation rules: (1/2)(v[ijkl] - v[ijlk] - v[jikl] + v[jilk])."""
+
+    def v(a: int, b: int, c_: int, d: int) -> complex:
+        tot = 0j
+        pa, pc = modes[a].p, modes[c_].p
+        t = (pa[0] - pc[0], pa[1] - pc[1], pa[2] - pc[2])        # the momentum transferred
+        t2 = dot(t, t)
+        for term in terms:
+            x = term.ta[a][c_] * term.tb[b][d]
+            if x == 0:
+                continue
+            if term.kind == "one":
+                fac = 1.0
+            elif term.kind == "transverse":                       # delta_ij - t_i t_j / t^2
+                fac = (1.0 if term.i == term.j else 0.0) - t[term.i] * t[term.j] / t2
+            elif term.kind == "delta":
+                fac = 1.0 if term.i == term.j else 0.0
+            else:                                                 # "long": t_i t_j
+                fac = t[term.i] * t[term.j]
+            tot += x * fac
+        return tot
+
+    total = 0j
+    for (i, j), aq in bra.items():
+        for (k, l), ak in ket.items():
+            total += aq.conjugate() * ak * 0.5 * (v(i, j, k, l) - v(i, j, l, k) - v(j, i, k, l) + v(j, i, l, k))
+    return total
+
+
+def all_quantities(k: tuple[float, float, float], q: tuple[float, float, float], m: float, c: float, s: float) -> dict[str, complex]:
+    modes = [Mode(p, member, hel, m) for p in (k, neg(k), q, neg(q)) for member in (0, 1) for hel in (1, -1)]
+    b8 = kron(G0, S0)
+    one8 = kron(I4, S0)
+    v_ds = [mul(b8, scale(1j, kron(GCH, SIG[0]))), mul(b8, scale(1j, kron(GCH, SIG[1]))),
+            mul(b8, add(scale(1j * c, kron(GCH, SIG[2])), scale(s, one8)))]
+    t3 = kron(I4, scale(0.5, SIG[2]))
+    y_a = [add(scale(c / 2, kron(I4, SIG[0])), scale(-s / 2, kron(GCH, SIG[1]))),
+           add(scale(c / 2, kron(I4, SIG[1])), scale(s / 2, kron(GCH, SIG[0])))]
+    al8 = [kron(a, S0) for a in ALPHA]
+    tab = lambda op: sandwich_table(modes, op)
+    t_vds = [tab(o) for o in v_ds]
+    t_t3 = tab(t3)
+    t_j3 = [tab(mul(al8[i], t3)) for i in range(3)]
+    t_y = [tab(y) for y in y_a]
+    t_jy = [[tab(mul(al8[i], y)) for i in range(3)] for y in y_a]
+    force_vds = [Term(t, t, "one") for t in t_vds]
+    force_zrho = [Term(t_t3, t_t3, "one")]
+    force_zjj = [Term(t_j3[i], t_j3[j], "transverse", i, j) for i in range(3) for j in range(3)]
+    force_yt = [Term(t, t, "one") for t in t_y]
+    force_ys = [Term(t_jy[a][i], t_jy[a][j], "delta", i, j) for a in range(2) for i in range(3) for j in range(3)]
+    force_yl = [Term(t_jy[a][i], t_jy[a][j], "long", i, j) for a in range(2) for i in range(3) for j in range(3)]
+    p_project = kron(SING, mul(E2, SIG[2]))
+    p_like = kron(SING, [[1, 0], [0, 0]])
+    bra, ket = pair_state(modes, q, p_project, (0, 1)), pair_state(modes, k, p_project, (0, 1))
+    bra_l, ket_l = pair_state(modes, q, p_like, (0, 0)), pair_state(modes, k, p_like, (0, 0))
+    return {
+        "vds": -element(modes, force_vds, bra, ket),
+        "vds_like": -element(modes, force_vds, bra_l, ket_l),
+        "z_rho": element(modes, force_zrho, bra, ket),
+        "z_jj": element(modes, force_zjj, bra, ket),
+        "z_rho_like": element(modes, force_zrho, bra_l, ket_l),
+        "y_t": element(modes, force_yt, bra, ket),
+        "y_s": element(modes, force_ys, bra, ket),
+        "y_l": element(modes, force_yl, bra, ket),
+        "y_like": abs(element(modes, force_yt, bra_l, ket_l)) + abs(element(modes, force_ys, bra_l, ket_l)) + abs(element(modes, force_yl, bra_l, ket_l)),
+    }
+
+
+def closed_forms(k: tuple[float, float, float], q: tuple[float, float, float], m: float, c: float, s: float) -> dict[str, float]:
+    ek, eq = math.sqrt(dot(k, k) + m * m), math.sqrt(dot(q, q) + m * m)
+    ee, kq, c2s2 = ek * eq, dot(k, q), c * c - s * s
+    p = (q[0] - k[0], q[1] - k[1], q[2] - k[2])
+    pp = (q[0] + k[0], q[1] + k[1], q[2] + k[2])
+    p2, pp2 = dot(p, p), dot(pp, pp)
+    return {
+        "vds": -0.5 * ((1 + 2 * s * s) * m * m / ee - 1 - 3 * kq / ee),
+        "vds_like": -((s * s - c * c) + m * m / ee),
+        "z_rho": -0.25 * 0.5 * (1 + (kq + m * m) / ee),
+        "z_jj": 0.25 * (1 - (m * m + dot(k, p) * dot(q, p) / p2) / ee),
+        "z_rho_like": 0.25 * (1 + m * m / ee),
+        "y_t": 0.25 * (1 + (m * m * c2s2 - kq) / ee),
+        "y_s": -0.25 * (3 + (kq - 3 * m * m * c2s2) / ee),
+        "y_l": -0.25 * (pp2 + (pp2 * kq - 2 * dot(pp, k) * dot(pp, q) - pp2 * m * m * c2s2) / ee),
+        "y_like": 0.0,
+    }
+
+
+def random_vector(rng: random.Random, rmax: float) -> tuple[float, float, float]:
+    while True:
+        v = (rng.uniform(-1, 1), rng.uniform(-1, 1), rng.uniform(-1, 1))
+        r2 = dot(v, v)
+        if 1e-3 < r2 <= 1.0:
+            return (v[0] * rmax, v[1] * rmax, v[2] * rmax)
+
+
+def read_table(path: Path) -> dict[str, float]:
+    out: dict[str, float] = {}
+    for line in path.read_text().splitlines()[1:]:
+        parts = line.split("\t")
+        if len(parts) == 2:
+            try:
+                out[parts[0]] = float(parts[1])
+            except ValueError:
+                pass
+    return out
+
+
+def main() -> int:
+    root = Path(__file__).resolve().parents[2]
+    rows: list[tuple[str, str]] = []
+    all_ok = True
+
+    print("PART 1. The fermion operators against the closed forms, 120 random cases")
+    rng = random.Random(20261205)
+    dev: dict[str, float] = {}
+    for it in range(120):
+        m = rng.uniform(0.1, 1.0)
+        th = rng.uniform(0.0, math.pi / 2)
+        c, s = math.cos(th), math.sin(th)
+        k = random_vector(rng, 1.5)
+        q = random_vector(rng, 1.5)
+        if it % 4 == 0:                                   # every fourth case with |q| = |k|
+            f = math.sqrt(dot(k, k) / dot(q, q))
+            q = (q[0] * f, q[1] * f, q[2] * f)
+        num, form = all_quantities(k, q, m, c, s), closed_forms(k, q, m, c, s)
+        for key, val in num.items():
+            dev[key] = max(dev.get(key, 0.0), abs(val - form[key]))
+    checks = [
+        ("Q1", "V_ds, pair of the project: M/G_P = -(1/2)[(1+2s^2)m^2/(ek eq) - 1 - 3k.q/(ek eq)]", dev["vds"]),
+        ("Q2", "V_ds, pair of like members: M/G_P = -[(s^2-c^2) + m^2/(ek eq)]", dev["vds_like"]),
+        ("Q3", "zeugon, pair of the project: density-density and transverse current-current factors", max(dev["z_rho"], dev["z_jj"])),
+        ("Q4", "zeugon, pair of like members: density-density factor +(1/4)(1 + m^2/(ek eq))", dev["z_rho_like"]),
+        ("Q5", "heavy bosons, pair of the project: the factors T, S, L", max(dev["y_t"], dev["y_s"], dev["y_l"])),
+        ("Q6", "heavy bosons, pair of like members: every term is zero", dev["y_like"]),
+    ]
+    for ident, what, x in checks:
+        verdict = "verified" if x < 1e-11 else "FAILS"
+        all_ok = all_ok and x < 1e-11
+        print(f"{ident:<4} {verdict:<9} largest deviation {x:9.2e}   {what}")
+        rows.append((f"check {ident}: largest deviation ({what})", f"{x:.3e}"))
+
+    print()
+    print("PART 2. The benchmark of the project (first breaking as computed by the Python program dark_breaking.py)")
+    fb = read_table(root / "reports" / "dark" / "first_breaking_python.tsv")
+    m_ds, ups, m, gp = fb["m_ds"], fb["upsilon_star (minimum of V)"], fb["m_star"], fb["G_P (broken benchmark)"]
+    c, s = m_ds / m, ups / m
+    mu = 0.6
+    kf = math.sqrt(mu * mu - m * m)
+
+    def put(name: str, x: float) -> None:
+        print(f"{name:<78} {x:18.12f}")
+        rows.append((name, f"{x:.12e}"))
+
+    put("cosine squared", c * c)
+    put("sine squared", s * s)
+    put("k_F = sqrt(mu_N^2 - m_star^2)", kf)
+    # the pairing couplings from the operators: one configuration with q perpendicular to k (so that k.q = 0)
+    num = all_quantities((0.0, 0.0, kf), (kf, 0.0, 0.0), m, c, s)
+    g_project = -0.5 * gp * num["vds"].real
+    g_like = -0.25 * gp * num["vds_like"].real
+    put("V_ds, pair of the project, coupling at the Fermi surface (k = q = k_F)", g_project)
+    put("V_ds, pair of like members, coupling at the Fermi surface", g_like)
+    put("V_ds at the Fermi surface: like members minus pair of the project", g_like - g_project)
+    slow = all_quantities((0.0, 0.0, 1e-4), (1e-4, 0.0, 0.0), m, c, s)
+    put("V_ds, pair of the project, coupling for slow particles (|k| = |q| = 0.0001)", -0.5 * gp * slow["vds"].real)
+    put("V_ds, pair of like members, coupling for slow particles (|k| = |q| = 0.0001)", -0.25 * gp * slow["vds_like"].real)
+    put("heavy bosons, slow particles (|k| = |q| = 0.0001): T - S, to be compared with c^2/2 + 3 s^2/2", (slow["y_t"] - slow["y_s"]).real)
+    put("c^2/2 + 3 s^2/2", c * c / 2 + 1.5 * s * s)
+
+    rust_path = root / "reports" / "pair" / "forces_rust.tsv"
+    if rust_path.exists():
+        rust = read_table(rust_path)
+        pairs = [
+            ("V_ds, pair of the project, coupling at the Fermi surface (k = q = k_F)", g_project),
+            ("V_ds, pair of like members, coupling at the Fermi surface", g_like),
+        ]
+        worst = max(abs(rust[name] - val) for name, val in pairs)
+        put("largest difference from the Rust program (two couplings at the Fermi surface)", worst)
+        # the two programs take upsilon_star from two different programs of the first breaking, which agree to 1e-9
+        all_ok = all_ok and worst < 1e-6
+    else:
+        print("the table of the Rust program is not there; comparison skipped")
+        all_ok = False
+
+    out = root / "reports" / "pair"
+    out.mkdir(parents=True, exist_ok=True)
+    with open(out / "forces_python.tsv", "w") as fh:
+        fh.write("quantity\tvalue\n")
+        for a, b in rows:
+            fh.write(f"{a}\t{b}\n")
+        fh.write(f"all checks pass (1 = yes)\t{1 if all_ok else 0}\n")
+    print()
+    print("written reports/pair/forces_python.tsv")
+    print("ALL CHECKS VERIFIED" if all_ok else "SOME CHECK FAILS")
+    return 0 if all_ok else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+\end{GQListing}
+Execution record of the program \texttt{pair\_\allowbreak{}forces\_\allowbreak{}python}:
+
+\begin{Verbatim}[fontsize=\small,frame=single,breaklines=true,breakanywhere=true]
+program         pair_forces_python
+language        Python
+command         timeout -k 10 360 python3 code/python/pair_forces.py
+started (UTC)   2026-12-05T10:32:08Z
+run time        0 s   (limit of the project: 360 s)
+exit code       0   (0 = the program ended without error)
+output lines    23
+output sha256   b2e515b2373228d2f00731a8d7fd5fcc76e2febe9062a058d667c04752697280
+\end{Verbatim}
+Complete output of this execution (standard output and error output):
+
+\begin{GQListing}
+PART 1. The fermion operators against the closed forms, 120 random cases
+Q1   verified  largest deviation  1.78e-15   V_ds, pair of the project: M/G_P = -(1/2)[(1+2s^2)m^2/(ek eq) - 1 - 3k.q/(ek eq)]
+Q2   verified  largest deviation  8.88e-16   V_ds, pair of like members: M/G_P = -[(s^2-c^2) + m^2/(ek eq)]
+Q3   verified  largest deviation  2.78e-16   zeugon, pair of the project: density-density and transverse current-current factors
+Q4   verified  largest deviation  1.67e-16   zeugon, pair of like members: density-density factor +(1/4)(1 + m^2/(ek eq))
+Q5   verified  largest deviation  1.03e-15   heavy bosons, pair of the project: the factors T, S, L
+Q6   verified  largest deviation  0.00e+00   heavy bosons, pair of like members: every term is zero
+
+PART 2. The benchmark of the project (first breaking as computed by the Python program dark_breaking.py)
+cosine squared                                                                     0.013625486654
+sine squared                                                                       0.986374513347
+k_F = sqrt(mu_N^2 - m_star^2)                                                      0.420143207657
+V_ds, pair of the project, coupling at the Fermi surface (k = q = k_F)             3.863313649550
+V_ds, pair of like members, coupling at the Fermi surface                         11.118111138935
+V_ds at the Fermi surface: like members minus pair of the project                  7.254797489385
+V_ds, pair of the project, coupling for slow particles (|k| = |q| = 0.0001)       14.795616485043
+V_ds, pair of like members, coupling for slow particles (|k| = |q| = 0.0001)      14.795617291433
+heavy bosons, slow particles (|k| = |q| = 0.0001): T - S, to be compared with c^2/2 + 3 s^2/2     1.486374486838
+c^2/2 + 3 s^2/2                                                                    1.486374513347
+largest difference from the Rust program (two couplings at the Fermi surface)      0.000000036043
+
+written reports/pair/forces_python.tsv
+ALL CHECKS VERIFIED
+\end{GQListing}
 \section*{7. What is not verified by a program, said plainly}
 \addcontentsline{toc}{section}{7. What is not verified by a program, said plainly}
 \begin{enumerate}
@@ -1805,10 +3223,12 @@ if __name__ == "__main__":
 \item \textbf{Small couplings.} Gaps below $10^{-5}\,\mathsf k_{\max}$ are not resolved by the quadrature of the programs.
 \item \textbf{The cited works.} None of the works listed in the document under "References" was read during this work.
 \end{enumerate}
+\textbf{The forces in the pair channels (added on 5 December 2026): what the three programs do not establish.} They compute the forces between two \emph{particles} (states of positive energy) in the lowest order: one action of the quartic term of the potential, or the exchange of one gauge boson with the static field of a massive vector boson, which is taken from the literature. They do not compute what the repeated action of the quartic term adds (the exchange of the collective modes of the first breaking between two dark spinors), nor screening by the medium, nor the pairs of antiparticles. The statement of the document about which pair is favoured at the density of the benchmark compares the couplings that were computed; it is not a computation of the ground state.
+
 \section*{8. Corrections and incidents}
 \addcontentsline{toc}{section}{8. Corrections and incidents}
 {\small
-\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr 0.133\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.305\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.561\linewidth-2\tabcolsep\relax}}
+\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr 0.132\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.322\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.546\linewidth-2\tabcolsep\relax}}
 \toprule
 \textbf{date (UTC)} & \textbf{what happened} & \textbf{what was done} \\
 \midrule\endhead
@@ -1819,6 +3239,7 @@ if __name__ == "__main__":
 {}5 December 2026 & two rounded numbers in the new paragraph of Section 1 were wrong in the last digit ($1.864106$, $0.342027$) & recomputed with Python and corrected to $1.864110$ and $0.342026$ before the document was committed \\
 {}5 December 2026 & the message of the kernel at the writing of the PNG file (Section 6.4) & explained in Section 6.4; the figure was inspected \\
 {}5 December 2026 & \textbf{an error in a formula of versions 1 and 2.} The pair operator of the model was printed as a sum over the two spin orders with equal signs. With equal signs the sum is not the pair of total spin zero but the member with zero spin component of the pairs of total spin one. The error was found when the pairing by a spin-\allowbreak{}dependent contact force was worked out for the coupling to gravity & version 3 prints the operator with the relative minus sign, $\hat P=\sum_{\vec k}(\hat c^{(-)}_{-\vec k,\downarrow}\hat c^{(+)}_{\vec k,\uparrow}-\hat c^{(-)}_{-\vec k,\uparrow}\hat c^{(+)}_{\vec k,\downarrow})$, and explains it. An exact check was added to the algebra program of the project: for slow particles the pairing matrix gives the antisymmetric combination of the two spins, whose total spin is zero. No number changes: the quasi-particle energies and the three effective potentials depend only on the magnitude of the pair field. The comment in the Rust program was corrected in the same way \\
+{}5 December 2026 & \textbf{a false statement, written without a computation (rule 2 of the project).} Versions 1 to 4 of the document said in Section 5 that the potential $V_{\rm ds}$ "has no attraction in the pair channel: with it alone $G_{\rm pair}=0$". The assistant had not computed this. It had reasoned that a term written as the square of a density of one $\bar{\hat\Psi}_{\rm ds}$ and one $\hat\Psi_{\rm ds}$ does not concern a pair of two $\hat\Psi_{\rm ds}$, which is wrong: the four fields of such a term can be grouped in a second way, and the term then acts between two particles. The table row for $G_{\rm pair}=0$ was marked as "the statement of the first sentence, not a run of the program", which was true, but the statement itself was presented as a fact. The assistant found the fault on 5 December 2026 between 09:15 and 10:00 UTC, when it set up the forces between two dark spinors term by term for a later stage of the work & the matrix elements were computed by three programs by three routes (Section 6.6); the potential provides the coupling 3.8633 to the pair of the document and 11.1181 to a pair of like members at the Fermi surface of the benchmark, and 14.7956 to both for slow particles. Version 5 of the document replaces the sentence by Section 5.1, which gives the formulas, the numbers and their consequences: the numbers of the document stand, because its model has the coupling as a parameter; what changes is that the pair of the document is, at the density of the benchmark, an assumption that the computed forces do not support. The owner of the project was told at 10:06 UTC. The full account is the provenance note \texttt{provenance/\allowbreak{}deviations/\allowbreak{}D3\_\allowbreak{}\allowbreak{}pair\_\allowbreak{}\allowbreak{}channel} (\texttt{.md}, \texttt{.tex}, \texttt{.pdf}) of the repository \\
 \bottomrule
 \end{longtable}}
 \textbf{The letters of the document (rule 8 of the project), 5 December 2026.} Rule 8 of the project asks that no symbol stand for two different objects anywhere in the project. To apply it to this document, a program of the project (\texttt{manuscript\_\allowbreak{}symbols.py}, printed below) listed every letter of the mathematics of the document: each Greek letter, each Latin letter in a special font and each italic Latin letter, with the accents and signs in front of it, its labels, its subscripts and its superscripts, and, for a letter that stands inside a subscript or a superscript, the symbol that carries it. The list was read letter by letter against the registry of the symbols of the project, and every letter that stood for a second thing was changed: the two components of a two-component spinor are $\zeta_\uparrow$, $\zeta_\downarrow$ (they were written with the letter of a scalar field); the chemical potential of the Kohn-Sham scheme is $\mu_{\rm KS}$ in every formula; the pressure is $P_{\rm E}$; the momentum of a particle is the italic $\vec k$ everywhere (the sans-serif letter is kept for the cutoff $\mathsf k_{\max}$ and the Fermi momentum $\mathsf k_{\rm F}$). In the figure of the document the labels are now typeset with the symbols of the text, and the number in one of them is written by the program (it had been typed by hand and agreed with its output). The document says the same in the note of its version 4, in the section that says how its results were obtained; that note quotes the former letters, which is why some of them still stand in the list below. No statement and no number of the document changed.
@@ -1830,13 +3251,13 @@ The list of the letters of the document as it now is (the file \texttt{reports/\
 File \texttt{reports/\allowbreak{}symbols/\allowbreak{}S4\_\allowbreak{}superfluid.txt}:
 
 \begin{Verbatim}[fontsize=\small,frame=single,breaklines=true,breakanywhere=true]
-lines    75
-bytes    4196
-sha256   6d76fca1a73d587656936ebf8ef0b59eba5049c151fa8d5b1cde6905905014c2
+lines    87
+bytes    4961
+sha256   530cf14ed10874797611087929975dc53893d650b9e8b71fc0aef6d3b37304ef
 \end{Verbatim}
 \begin{GQListing}
 The letters of the mathematics of the document docs/S4_superfluid.md
-43 letters; 106 forms at the base level, 35 forms inside subscripts and superscripts.
+50 letters; 133 forms at the base level, 38 forms inside subscripts and superscripts.
 Each entry: the form, and in brackets how often it occurs.
 'base': the letter with what stands in front of it and behind it.
 'script': the letter stands inside the subscript or superscript shown.
@@ -1846,17 +3267,25 @@ Greek chi, base: \chi [9]   \chi^2 [3]   \chi^* [1]   \partial\chi^* [1]
 Greek Delta, base: \Delta [30]   \Delta_0 [18]   \Delta_{\rm KS} [7]   \Delta^* [1]
 Greek Delta, script: \varphi_\Delta [13]   ]_{\mu_{\rm KS}=\mu_{\rm
       KS}(\vert\Delta\vert;n_{\rm N})} [1]
-Greek epsilon, base: \epsilon_k [3]
+Greek delta, base: \delta^3 [3]
+Greek epsilon, base: \epsilon_k [6]   \epsilon_{k'} [3]
 Greek Gamma, base: \Gamma_2 [4]
-Greek mu, base: \mu_{\rm N} [20]   \mu_{\rm KS} [7]   \mu [1]   \mu_{\rm N}^2 [1]
+Greek gamma, base: \gamma^{\rm ch}_{\rm LL} [10]   \gamma^0_{\rm LL} [5]
+Greek iota, base: \iota [1]
+Greek iota, script: \tau_\iota [3]   \sum_{\iota=1} [1]
+Greek mu, base: \mu_{\rm N} [21]   \mu_{\rm KS} [7]   \mu [1]   \mu_{\rm N}^2 [1]
 Greek mu, script: ]_{\mu_{\rm KS}=\mu_{\rm KS}(\vert\Delta\vert;n_{\rm N})} [2]
 Greek phi, base: \phi [1]
 Greek pi, base: \pi^2 [3]   \pi [1]
-Greek Psi, base: \hat\Psi_{\rm ds} [3]   \hat\Psi^{\mathsf T}_{\rm ds} [1]
+Greek Psi, base: \hat\Psi_\star [10]   \hat\Psi_{\rm ds} [7]   \bar{\hat\Psi}_\star [4]
+      \bar{\hat\Psi}_{\rm ds} [3]   \hat\Psi_\star^\dagger [2]   \hat\Psi^{\mathsf T}_{\rm
+      ds} [1]   \hat\Psi_{\rm ds}^\dagger [1]
 Greek psi, base: \psi' [2]   \psi [1]   \psi^{(+)\mathsf T} [1]   \psi^{(-)} [1]
       \psi^{\mathsf T} [1]
 Greek sigma, base: \sigma_1 [1]
-Greek tau, base: \tau_3 [3]
+Greek tau, base: \tau_3 [7]   \tau_1 [4]   \tau_2 [4]   \tau_\iota [3]
+Greek theta, base: \theta_\star [16]
+Greek upsilon, base: \upsilon_\star [3]   \upsilon_\star^2 [1]
 Greek varphi, base: \varphi_\Delta [11]
 Greek varphi, script: e^{i\varphi_\Delta(x)} [1]   e^{i\varphi_\Delta} [1]
 Greek xi, base: \xi^-_k [11]   \xi^+_k [8]   \xi [3]   \xi^- [3]   \xi^2 [2]   \xi^\mp_k [1]
@@ -1872,40 +3301,44 @@ italic d, base: d [13]   d^3 [1]
 italic E, base: E^-_k [10]   E^+_k [6]   E^- [4]   E [3]   E^3 [2]   E_{\rm xc} [2]
       E^\mp_k [1]   \partial E_{\rm xc} [1]
 italic e, base: e^{i\varphi_\Delta(x)} [1]   e^{i\varphi_\Delta} [1]
-italic G, base: G_{\rm pair} [24]   G_{\rm P} [4]
+italic G, base: G_{\rm pair} [28]   G_{\rm P} [13]   G^{\rm ds}_{\rm pair} [4]   G^{\rm
+      ds}_{\rm like} [3]
 italic g, base: g_{\rm I} [5]   g_{\rm N} [3]
 italic H, base: \hat H [1]
+italic i, base: i [8]
 italic i, script: e^{i\varphi_\Delta(x)} [1]   e^{i\varphi_\Delta} [1]
-italic k, base: \vec k [7]   k [5]   k^2 [2]
+italic k, base: \vec k [19]   k [9]   k' [5]   \vec k' [4]   k^2 [2]
 italic k, script: \xi^-_k [11]   E^-_k [10]   \int_k [9]   \xi^+_k [8]   E^+_k [6]
-      \epsilon_k [3]   \hat c^{(\pm)}_{\vec k,s} [3]   \min_k [2]   E^\mp_k [1]   \hat
-      c^{(+)}_{\vec k,\downarrow} [1]   \hat c^{(+)}_{\vec k,\uparrow} [1]   \hat
-      c^{(-)}_{-\vec k,\downarrow} [1]   \hat c^{(-)}_{-\vec k,\uparrow} [1]   \hat
-      c^{(\pm)\dagger}_{\vec k,s} [1]   \sum_{\vec k,s,\pm} [1]   \sum_{\vec k} [1]
+      \epsilon_k [6]   \epsilon_{k'} [3]   \hat c^{(\pm)}_{\vec k,s} [3]   \min_k [2]
+      E^\mp_k [1]   \hat c^{(+)}_{\vec k,\downarrow} [1]   \hat c^{(+)}_{\vec k,\uparrow}
+      [1]   \hat c^{(-)}_{-\vec k,\downarrow} [1]   \hat c^{(-)}_{-\vec k,\uparrow} [1]
+      \hat c^{(\pm)\dagger}_{\vec k,s} [1]   \sum_{\vec k,s,\pm} [1]   \sum_{\vec k} [1]
       \xi^\mp_k [1]
 italic M, base: M^2 [6]   M [1]
-italic m, base: m_\star [8]   m_\star^2 [2]
+italic m, base: m_\star [13]   m_\star^2 [5]   m_{\rm ds} [4]   m_{\rm ds}^2 [1]
 italic n, base: n_{\rm N} [18]
 italic n, script: ]_{\mu_{\rm KS}=\mu_{\rm KS}(\vert\Delta\vert;n_{\rm N})} [1]
-italic P, base: \hat P [7]   P_{\rm E} [3]   \hat P^\dagger [3]   P [1]
+italic P, base: \hat P [8]   \hat P^\dagger [4]   P_{\rm E} [3]   P [1]
+italic r, base: \vec r [5]
 italic S, base: S [1]
 italic s, base: s [4]
 italic s, script: \hat c^{(\pm)}_{\vec k,s} [3]   \hat c^{(\pm)\dagger}_{\vec k,s} [1]
       \sum_{\vec k,s,\pm} [1]
 italic t, script: \partial_t [5]
-italic V, base: V^{\rm CJT}_{\rm eff} [8]   V^{\rm HS}_{\rm eff} [7]   V^{\rm KS}_{\rm eff}
-      [3]   V^{\rm X}_{\rm eff} [1]   V_{\rm ds} [1]
+italic V, base: V^{\rm CJT}_{\rm eff} [8]   V^{\rm HS}_{\rm eff} [7]   V_{\rm ds} [6]
+      V^{\rm KS}_{\rm eff} [3]   V^{\rm X}_{\rm eff} [1]
 italic X, base: X [1]   X^{\mathsf T} [1]
 italic x, base: x [2]
 italic x, script: e^{i\varphi_\Delta(x)} [1]
 mathsf E, base: \mathsf E_{\rm LL} [5]
-mathsf k, base: \mathsf k_{\max} [8]   \mathsf k_{\max}^2 [8]   \mathsf k_{\rm F} [3]
+mathsf k, base: \mathsf k_{\max} [12]   \mathsf k_{\max}^2 [10]   \mathsf k_{\rm F} [5]
       \mathsf k_{\max}^4 [2]
 mathsf k, script: \int_0^{\mathsf k_{\max}} [1]
+mathsf Q, base: \mathsf Q [4]   \mathsf Q_{(1)} [3]   \mathsf Q_{(2)} [3]
 mathsf T, script: X^{\mathsf T} [1]   \hat\Psi^{\mathsf T} [1]   \psi^{(+)\mathsf T} [1]
       \psi^{\mathsf T} [1]
 mathcal G, base: \mathcal G [3]
-mathcal K, base: \hat{\mathcal K} [2]
+mathcal K, base: \hat{\mathcal K} [3]
 mathcal L, base: \mathcal L^{\rm X}_{\rm kin} [2]   \mathcal L^{\rm X}_{\rm pot} [2]
       \mathcal L^{\rm CJT} [1]   \mathcal L^{\rm HS} [1]   \mathcal L^{\rm KS} [1]
       \mathcal L^{\rm X} [1]
@@ -1916,9 +3349,9 @@ The program that makes the list, and the record of its last execution:
 File \texttt{code/\allowbreak{}python/\allowbreak{}manuscript\_\allowbreak{}symbols.py}:
 
 \begin{Verbatim}[fontsize=\small,frame=single,breaklines=true,breakanywhere=true]
-lines    450
-bytes    20109
-sha256   c1285f2bd5fb526fd77a2969fbed2e0aa0a01dce556647e9e718775092b13a4a
+lines    451
+bytes    20157
+sha256   765d3c108ce26d083d642654e8f445d256c6d8594a97a28b4ae154a37979a375
 \end{Verbatim}
 \begin{GQListing}
 #!/usr/bin/env python3
@@ -2031,6 +3464,7 @@ DOCUMENTS = (
     "HANDOFF.md",
     "provenance/deviations/D1_wolfram_kernel.md",
     "provenance/deviations/D2_made_up_value.md",
+    "provenance/deviations/D3_pair_channel.md",
     "provenance/timeouts/T1_check_lord_part2.md",
     "provenance/timeouts/T2_check_gravity_metrics.md",
     "provenance/timeouts/HANDOFF_T1_check_lord_part2.md",
@@ -2378,38 +3812,39 @@ Execution record of the program \texttt{manuscript\_\allowbreak{}symbols\_\allow
 program         manuscript_symbols_python
 language        Python
 command         timeout -k 10 360 python3 code/python/manuscript_symbols.py
-started (UTC)   2026-12-05T09:05:33Z
+started (UTC)   2026-12-05T10:32:20Z
 run time        0 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
-output lines    28
-output sha256   aba196d4a9cf5cc35d2f5e7807379b01d0dd770f64483af1436813e32412b30c
+output lines    29
+output sha256   83de1cc036bb0e0d31f0fc70256c71b76a981973e8abceacd56fd5760b4ab6c7
 \end{Verbatim}
 Complete output of this execution (standard output and error output):
 
 \begin{GQListing}
 manuscript_symbols: version 2: every letter, also next to another letter and inside subscripts and superscripts
-manuscript_symbols: manuscript/toward_quantum_gravity.tex                 137 letters   655 base forms   396 script forms
-manuscript_symbols: docs/S1_dark_sector.md                                 65 letters   170 base forms    73 script forms
-manuscript_symbols: docs/S4_superfluid.md                                  43 letters   106 base forms    35 script forms
-manuscript_symbols: docs/S5_superfluid_modes.md                            50 letters   111 base forms    25 script forms
+manuscript_symbols: manuscript/toward_quantum_gravity.tex                 137 letters   662 base forms   399 script forms
+manuscript_symbols: docs/S1_dark_sector.md                                 66 letters   183 base forms    77 script forms
+manuscript_symbols: docs/S4_superfluid.md                                  50 letters   133 base forms    38 script forms
+manuscript_symbols: docs/S5_superfluid_modes.md                            53 letters   129 base forms    31 script forms
 manuscript_symbols: docs/S6_dark_matter_dark_energy.md                     83 letters   252 base forms    60 script forms
 manuscript_symbols: docs/S7_Lord_gauge_theory.md                           75 letters   420 base forms   544 script forms
 manuscript_symbols: docs/S8_gravity.md                                     89 letters   393 base forms   329 script forms
-manuscript_symbols: docs/S1_dark_sector_provenance.md                      38 letters    71 base forms    16 script forms
-manuscript_symbols: docs/S4_superfluid_provenance.md                       20 letters    46 base forms    14 script forms
-manuscript_symbols: docs/S5_superfluid_modes_provenance.md                 47 letters   112 base forms    24 script forms
+manuscript_symbols: docs/S1_dark_sector_provenance.md                      40 letters    82 base forms    17 script forms
+manuscript_symbols: docs/S4_superfluid_provenance.md                       26 letters    65 base forms    16 script forms
+manuscript_symbols: docs/S5_superfluid_modes_provenance.md                 51 letters   125 base forms    26 script forms
 manuscript_symbols: docs/S6_dark_matter_dark_energy_provenance.md          57 letters   103 base forms    11 script forms
 manuscript_symbols: docs/S7_Lord_gauge_theory_provenance.md                39 letters    93 base forms    73 script forms
 manuscript_symbols: docs/S8_gravity_provenance.md                          64 letters   106 base forms    46 script forms
-manuscript_symbols: manuscript/toward_quantum_gravity_provenance.md        11 letters    14 base forms     1 script forms
+manuscript_symbols: manuscript/toward_quantum_gravity_provenance.md        16 letters    27 base forms     1 script forms
 manuscript_symbols: manuscript/cover_letter.md                              0 letters     0 base forms     0 script forms
 manuscript_symbols: manuscript/cover_letter_provenance.md                   0 letters     0 base forms     0 script forms
 manuscript_symbols: manuscript/submission_information.md                    1 letters     1 base forms     0 script forms
 manuscript_symbols: manuscript/submission_information_provenance.md         1 letters     1 base forms     0 script forms
-manuscript_symbols: TASK_RECORD.md                                         51 letters    84 base forms    38 script forms
-manuscript_symbols: HANDOFF.md                                             90 letters   206 base forms   118 script forms
+manuscript_symbols: TASK_RECORD.md                                         54 letters    91 base forms    38 script forms
+manuscript_symbols: HANDOFF.md                                             90 letters   228 base forms   126 script forms
 manuscript_symbols: provenance/deviations/D1_wolfram_kernel.md              0 letters     0 base forms     0 script forms
 manuscript_symbols: provenance/deviations/D2_made_up_value.md              10 letters    13 base forms     2 script forms
+manuscript_symbols: provenance/deviations/D3_pair_channel.md               29 letters    54 base forms    12 script forms
 manuscript_symbols: provenance/timeouts/T1_check_lord_part2.md             10 letters    10 base forms     7 script forms
 manuscript_symbols: provenance/timeouts/T2_check_gravity_metrics.md         1 letters     1 base forms     0 script forms
 manuscript_symbols: provenance/timeouts/HANDOFF_T1_check_lord_part2.md      4 letters     6 base forms     2 script forms
@@ -2419,13 +3854,13 @@ manuscript_symbols: tables and lists: reports/manuscript/symbols_used.tsv, .txt 
 \section*{9. How the document meets the rules of the project}
 \addcontentsline{toc}{section}{9. How the document meets the rules of the project}
 {\small
-\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr 0.376\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.624\linewidth-2\tabcolsep\relax}}
+\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr 0.373\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.627\linewidth-2\tabcolsep\relax}}
 \toprule
 \textbf{rule (in brief)} & \textbf{how it is met, or where it is not} \\
 \midrule\endhead
 {}0: the Wolfram applications of the folder \texttt{/\allowbreak{}Applications}; this computer; no stage longer than 360 seconds & met since the correction of Section 8; the longest program of this document ran 5 seconds \\
 {}1: written for first-\allowbreak{}year Ph.D. students; a provenance file & every term is defined in Section 1 of the document; this file is the provenance \\
-{}2: nothing invented; no shortcut & every number is the output of a program printed here; what is not verified is listed in Section 7 \\
+{}2: nothing invented; no shortcut & \textbf{broken once, and corrected} (Section 8): versions 1 to 4 stated without a computation that the potential does not act in the pair channel, which is false. In the present version every number is the output of a program printed here; what is not verified is listed in Section 7 \\
 {}3: Markdown, LaTeX and PDF versions & the document and this file each exist as \texttt{.md}, \texttt{.tex} and \texttt{.pdf} \\
 {}4 and 10: complete in itself, no reference to other files & version 2 of the document defines every symbol it uses and mentions no other document; literature is cited for credit only \\
 {}5: pushed at once & committed and pushed to the repository of the project when made \\

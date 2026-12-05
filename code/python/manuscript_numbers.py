@@ -100,6 +100,9 @@ SOURCES = {
     "sfpy": "reports/superfluid/results_python.tsv",
     "sfwl": "reports/superfluid/results_wolfram.tsv",
     "grwl": "reports/gravity/results_wolfram.tsv",
+    "pf": "reports/pair/forces_rust.tsv",
+    "pfpy": "reports/pair/forces_python.tsv",
+    "ck_pair": "reports/pair/checks_wolfram.tsv",
 }
 
 REGISTRY: dict[str, dict] = {}
@@ -457,9 +460,30 @@ N("nckmodes", "ck_modes")
 N("ncklordrust", "ck_lordrust")
 N("nckalgebra", "ck_algebra")
 N("nckalgebrarust", "ck_algebrarust")
+N("nckpair", "ck_pair")
 X("nckgravity", "nckcoupling+nckflrw+nckmetrics+ncktorsion", "the number of exact checks of the coupling to gravity")
 X("ncklord", "ncklordA+ncklordB", "the number of exact checks of Lord's Sections 1 and 4")
-X("nckexact", "nckdark+nckaxial+nckcoupling+nckflrw+nckmetrics+ncktorsion+ncklordA+ncklordB+nckdict+nckmodes+nckalgebra", "the number of all exact checks made with the Wolfram Language")
+X("nckexact", "nckdark+nckaxial+nckcoupling+nckflrw+nckmetrics+ncktorsion+ncklordA+ncklordB+nckdict+nckmodes+nckalgebra+nckpair", "the number of all exact checks made with the Wolfram Language")
+
+# ---- the forces in the pair channels (programs pair_forces) -------------------
+Q("sinsq", "pf", "sine squared")
+Q("Ystrength", "pf", "heavy bosons, slow particles: strength of their Yukawa repulsion in units of the zeugon attraction, 2(1+s^2)")
+Q("Yrange", "pf", "gauge bosons, slow particles: the zeugon wins beyond the distance ln(2(1+s^2)) / m_Y; ln(2(1+s^2))")
+Q("Ycontact", "pf", "heavy bosons, slow particles: contact term g_I^2 s^2/(2 m_Y^2) = 1/(2 f^2)")
+Q("VdsSlowContact", "pf", "V_ds, slow particles: contact potential -G_P s^2")
+X("GPsinsq", "-VdsSlowContact", "the strength G_P sin^2(theta_star) of the contact attraction by the potential between slow particles")
+Q("twokF", "pf", "largest momentum transferred at the Fermi surface, 2 k_F")
+Q("GdsSlow", "pf", "V_ds, pair of the project, coupling for slow particles: G_P s^2/2")
+Q("GdsFS", "pf", "V_ds, pair of the project, coupling at the Fermi surface (k = q = k_F)")
+Q("GdsCut", "pf", "V_ds, pair of the project, coupling at the cutoff (k = q = 1)")
+Q("GdsLikeSlow", "pf", "V_ds, pair of like members, coupling for slow particles")
+Q("GdsLikeFS", "pf", "V_ds, pair of like members, coupling at the Fermi surface")
+Q("GdsLikeCut", "pf", "V_ds, pair of like members, coupling at the cutoff")
+Q("GdsDiff", "pf", "V_ds at the Fermi surface: like members minus pair of the project")
+Q("GdsHalf", "pf", "half of the difference of the two couplings of V_ds at the Fermi surface")
+M("pairdevrust", "pf", "check N", ")")
+M("pairdevpy", "pfpy", "check Q", ")")
+X("pairdev", "max(pairdevrust,pairdevpy)", "the largest deviation of the two numerical programs from the closed forms of the pair forces")
 
 
 # ---- the tables of the manuscript ---------------------------------------------
