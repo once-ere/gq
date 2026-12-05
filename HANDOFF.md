@@ -58,3 +58,44 @@ git add ... && git commit && git push origin main
 5. The converter `code/python/md2tex.py` accepts only ASCII outside mathematics (plus a short list of characters);
    headings carry their numbers by hand.
 6. A safety check of the assistant rejects some shell heredocs; edit files with the editor instead.
+
+## 5. Working plan of 5 December 2026, and results derived by hand that no program has verified yet
+
+**5.1 Compliance with the hard rules (found on re-reading them).** (a) Rule 0: until 5 December the Wolfram programs ran
+with the program `wolframscript` of `/Applications/WolframScript.app` (correct) but on the kernel of a second installation
+in the home folder (not `/Applications/Wolfram.app`). From now on every Wolfram program is run by
+`code/scripts/wolfram_run.sh`, which names both applications of `/Applications`, and every program checks its kernel. All
+programs are to be run again and the deviation recorded in a provenance note. (b) Rules 1 and 3: every document needs
+its own provenance file (.md, .tex, .pdf) beside it; these are to be generated from the execution records (a script that
+runs every program and stores command, time, exit code, output) and must contain the complete source code and output.
+(c) Rules 4 and 10: sentences that send the reader to another document are to be removed from every document, and the
+needed statement written out in place.
+
+**5.2 Conventions for gravity.** Signature $(+,-,-,-)$. Affine connection $\Gamma^\rho{}_{\mu\nu}$ with $\nu$ the derivative index;
+torsion $\mathcal T^\rho{}_{\mu\nu}=\Gamma^\rho{}_{\mu\nu}-\Gamma^\rho{}_{\nu\mu}$. Curvature in the convention of Landau and Lifshitz (the same formula as
+Misner, Thorne and Wheeler): $R^\rho{}_{\sigma\mu\nu}=\partial_\mu\Gamma^\rho{}_{\sigma\nu}-\partial_\nu\Gamma^\rho{}_{\sigma\mu}+\Gamma^\rho{}_{\lambda\mu}\Gamma^\lambda{}_{\sigma\nu}-\Gamma^\rho{}_{\lambda\nu}\Gamma^\lambda{}_{\sigma\mu}$
+(for a symmetric connection), $R_{\sigma\nu}=R^\rho{}_{\sigma\rho\nu}$; Einstein's equations $R_{\mu\nu}-\tfrac12g_{\mu\nu}R=\kappa_{\rm E}T_{\mu\nu}$ with
+$\kappa_{\rm E}=8\pi G_{\rm Newton}$; action $-\frac{1}{2\kappa_{\rm E}}\int\sqrt{-g}\,R$ plus matter. Flat FLRW: $R=-6(\ddot a/a+\dot a^2/a^2)$, $3H^2=\kappa_{\rm E}\rho$
+(checked by `check_gravity_flrw.wls`). Tetrad postulate $\partial_\mu\mathfrak e^I{}_\nu+\omega^I{}_{J\mu}\mathfrak e^J{}_\nu-\Gamma^\lambda{}_{\nu\mu}\mathfrak e^I{}_\lambda=0$; spinor derivative
+$\partial_\mu+\tfrac18\omega_{IJ\mu}[\gamma^I,\gamma^J]$; in flat FLRW the Dirac operator is $\gamma^0(\partial_t+\tfrac32H)+\tfrac1a\gamma^j\partial_j$ (checked).
+
+**5.3 Torsion (hand derivation, to be verified).** In the Einstein-Cartan theory the torsion is fixed algebraically by the
+axial current $J_5^\mu=\bar\Psi\gamma^\mu\gamma^{\rm ch}\Psi$ of the dark spinor, and eliminating it leaves the contact term
+$-\tfrac{3}{16}\kappa_{\rm E}J_5^\mu J_{5\mu}$ in the Lagrangian (Hehl and Datta 1971; coefficient and sign to be re-derived by program).
+In the vacuum after the first breaking the equal-point propagator is $I_1(m_{\rm ds}-i\gamma^{\rm ch}\tau_3\upsilon_\star)$ with
+$I_1=\int\frac{d^4k}{(2\pi)^4}\frac{1}{k^2+m_\star^2}=\frac{1}{8G_{\rm P}}$ (gap equation), and Wick's theorem gives
+$\langle J_5^\mu J_{5\mu}\rangle=32\,m_\star^2I_1^2>0$, hence a constant, positive vacuum energy density
+$\rho_{\rm tors}=\tfrac{3}{16}\kappa_{\rm E}\cdot32m_\star^2I_1^2=\tfrac{3}{32}\kappa_{\rm E}m_\star^2/G_{\rm P}^2$ with equation of state $-1$: a dark energy
+candidate. For the benchmark it is $1.91\times10^{-5}\kappa_{\rm E}\mathsf k_{\max}^6$; it equals the observed $(2.24\ {\rm meV})^4$ for
+$\mathsf k_{\max}\approx140$ MeV. Caveat to state: the much larger energies of order $\mathsf k_{\max}^4$ must cancel (cosmological constant
+problem). In the non-relativistic limit the same contact term between a member $(+)$ and a member $(-)$ is
+$-\tfrac38\kappa_{\rm E}\,\vec\sigma_+\cdot\vec\sigma_-\,\delta^3(\vec r)$: repulsive ($+\tfrac98\kappa_{\rm E}\delta^3$) in the spin-zero pair, so torsion opposes the
+pairing, with a strength smaller than the zeugon's by the factor $(\mathsf k_{\max}/M_{\rm Pl})^2$.
+
+**5.4 Plan of the gravity programs.** (i) Wolfram, exact: covariance of the full covariant derivative; square of the
+Dirac operator; elimination of torsion; the trace identity behind $32m_\star^2I_1^2$. (ii) FLRW with the superfluid: at zero
+temperature $n_{\rm N}a^3$ is constant, so $a(\mu_{\rm N})$ is algebraic and $t(a)=\int da/(aH)$ is a quadrature: no differential
+equation solver is needed. (iii) Static example: a ball of the superfluid in hydrostatic equilibrium; with the variable
+$\mu_{\rm N}$ the equations are $d\mu_{\rm N}/dr=-\mu_{\rm N}G_{\rm Newton}(m+4\pi r^3P_{\rm E})/(r(r-2G_{\rm Newton}m))$, $dm/dr=4\pi r^2\rho_{\rm E}$; in units
+$r=\hat r/(\sqrt{G_{\rm Newton}}\mathsf k_{\max}^2)$, $m=\hat m/(G_{\rm Newton}^{3/2}\mathsf k_{\max}^2)$ they contain no parameter. The author's earlier
+instructions ask for the SUNDIALS integrators (IDA in Wolfram's NDSolve), never a fourth-order Runge-Kutta method.
