@@ -537,7 +537,13 @@ $\mathsf{Ten}$, $V_{\mathrm{ten}}(r)$: the tensor operator of two spins and the 
 distance that multiplies it, Eq.~\eqref{eq:spinone}.\\
 $r_{\mathrm{B}}$, $E_{\mathrm{Ry}}$; $E_{\mathrm{b}}$; $r_{\mathrm{c}}$: the Bohr radius and the
 Rydberg energy of a pair held by the zeugon, Eq.~\eqref{eq:bohr}; the binding energy of a pair; the
-radius of a hard core.
+radius of a hard core.\\
+${}^{1}\mathrm{S}_{0}$, ${}^{3}\mathrm{S}_{1}$--${}^{3}\mathrm{D}_{1}$, ${}^{3}\mathrm{P}_{0}$,
+${}^{3}\mathrm{P}_{2}$--${}^{3}\mathrm{F}_{2}$, ${}^{3}\mathrm{D}_{2}$ and the like: names of the states
+of two dark spinors. The upper index is twice the total spin plus one, the upright letter S, P, D,
+F, G stands for the orbital angular momentum $0$ to $4$, the lower index is the total angular
+momentum; two names joined by a dash are one state with two parts that the tensor force couples
+(Sec.~\ref{sec:boundpairs}).
 
 \subsection{Dark matter and dark energy}
 
@@ -805,8 +811,8 @@ G1 to G6; M1A to M6 with M4b & $\gqnum{nckflrw}{i0}$, $\gqnum{nckmetrics}{i0}$ &
 T0a to T7 & $\gqnum{ncktorsion}{i0}$ & the conventions of Einstein's equations; the elimination of torsion; the contact term and its sign; its vacuum expectation value and spin structure (Secs.~\ref{sec:torsion}, \ref{sec:zeugon}, \ref{sec:dark}) \\
 L1 to L10 & $\gqnum{nckmodes}{i0}$ & the equations of motion of the pair field, their linear form, the kernels and the Lagrangian of slow changes (Sec.~\ref{sec:dynamics}) \\
 F1 to F8 & $\gqnum{nckpair}{i0}$ & the forces of the potential, of the zeugon and of the heavy bosons between two dark spinors in the channels of a pair of spin zero (Secs.~\ref{sec:superfluid}, \ref{sec:zeugon}) \\
-W1 to W8, W10 & $\gqnum{nckspinexact}{i0}$ & the same forces between a member $(+)$ and a member $(-)$ at rest in all four states of their spins; the tensor operator; the pair matrices of spin one (Sec.~\ref{sec:boundpairs}) \\
-U1 to U9 & $\gqnum{nckbound}{i0}$ & the equations of the bound pair in its units, their limits, the two coupled equations of the pair of spin one, the expansions for low density (Sec.~\ref{sec:boundpairs}); U4 with numbers of 40 digits \\
+W1 to W8, W10 to W12 & $\gqnum{nckspinexact}{i0}$ & the same forces between a member $(+)$ and a member $(-)$ at rest in all four states of their spins; the tensor operator; the pair matrices of spin one; the tensor operator in the states with orbital angular momentum one and two (Sec.~\ref{sec:boundpairs}) \\
+U1 to U10 & $\gqnum{nckbound}{i0}$ & the equations of the bound pair in its units, their limits, the two coupled equations of the pair of spin one, the expansions for low density, the solution for an inverse-cube attraction (Sec.~\ref{sec:boundpairs}); U4 with numbers of 40 digits \\
 A1 to A9 with A2s & $\gqnum{nckaxial}{i0}$ & the axial symmetry, the mass spectrum, the potential of the angle, the collective modes, the oscillating field (Secs.~\ref{sec:modes1}, \ref{sec:dark}) \\
 \end{tabular}
 \end{ruledtabular}
@@ -821,7 +827,9 @@ $\gqnum{pywmax}{e1}$ in the present equation of state. The forces between two da
 numerical programs agree with the closed forms of the family F to $\gqnum{pairdev}{e1}$; for the
 four spin states of the family W, two numerical programs and the algebra program (its check W9, a
 comparison of numbers for moving particles) agree to $\gqnum{spindev}{e1}$. The bound pairs: three
-programs with three methods agree on the binding energies to $\gqnum{bounddev}{e1}$.
+programs with three methods agree on the binding energies to $\gqnum{bounddev}{e1}$ for the states
+without orbital angular momentum, and to $\gqnum{orbdev}{e1}$ of their values for the states with
+orbital angular momentum.
 
 \emph{What the checks do not establish.} An exact check proves what it is given, not that its
 premise is right. The physical assumptions (the mean field, the sharp cutoff, the pairing model, the

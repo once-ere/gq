@@ -1,5 +1,5 @@
 The letters of the mathematics of the manuscript "Toward Quantum Gravity"
-138 letters; 671 forms at the base level, 399 forms inside subscripts and superscripts.
+138 letters; 673 forms at the base level, 401 forms inside subscripts and superscripts.
 Each entry: the form, and in brackets how often it occurs.
 'base': the letter with what stands in front of it and behind it.
 'script': the letter stands inside the subscript or superscript shown.
@@ -13,8 +13,8 @@ Greek Delta, base: \Delta [46]   \Delta_0 [31]   \Delta_0^2 [8]   \Delta_1 [4]  
       [4]   \Delta_{\mathrm{KS}} [4]   \delta\Delta_1 [4]   \delta\Delta_2 [4]
       \Delta_\infty [3]   \Delta^* [1]   \Delta^2 [1]
 Greek Delta, script: \varphi_\Delta [16]   \delta\varphi_\Delta [1]
-Greek delta, base: \delta [26]   \delta^3 [8]   \delta_{\mathrm{A}} [5]   \delta^K_J [2]
-      \delta^L_J [2]   \delta_{ab} [2]   \delta_{jk} [2]   \delta^K_I [1]   \delta^L_I [1]
+Greek delta, base: \delta [26]   \delta^3 [8]   \delta_{\mathrm{A}} [5]   \delta_{ab} [3]
+      \delta^K_J [2]   \delta^L_J [2]   \delta_{jk} [2]   \delta^K_I [1]   \delta^L_I [1]
 Greek ell, base: \ell [6]
 Greek ell, script: E_\ell [12]   \mathsf{w}_\ell [11]   \sum_\ell [9]   \xi_\ell [8]
       \vec{\mathsf{s}}_\ell [5]   \mathsf{s}_{\ell,1} [4]   \mathsf{s}_{\ell,2} [4]
@@ -147,16 +147,16 @@ Greek zeta, base: \zeta [4]   \zeta_\downarrow [2]   \zeta_\uparrow [2]
       \zeta^{(-)}_\uparrow [1]
 sign hbar, base: \hbar [3]
 sign nabla, base: \nabla_\mu [4]   \nabla [3]
-italic a, base: a_{\mathrm{FL}} [22]   a [5]   \dot a_{\mathrm{FL}} [4]
+italic a, base: a_{\mathrm{FL}} [22]   a [6]   \dot a_{\mathrm{FL}} [4]
       a^{\mathrm{Lord}}_{IJK} [4]   \ddot a_{\mathrm{FL}} [2]   a^{\mathrm{Lord}} [2]
       a^{\mathrm{Lord}}_{IJ}{}^K [1]   a^{\mathrm{Lord}}_{IKJ} [1]   a^{\mathrm{Lord}}_{\mu
       IJ} [1]   a_{\mathrm{FL}}^3 [1]   a_{\mathrm{FL}}^{-2} [1]   a_{\mathrm{FL}}^{-3/2}
       [1]   a_{\mathrm{FL}}^{-3} [1]
-italic a, script: w_a [13]   \Psi_a [3]   \delta_{ab} [2]   \mathsf{P}_{ab} [1]   \sum_{a,b}
-      [1]
-italic b, base: b [5]
-italic b, script: \Psi_b [2]   \delta_{ab} [2]   \Psi^\dagger_b [1]   \mathsf{P}_{ab} [1]
-      \sum_{a,b} [1]
+italic a, script: w_a [13]   \Psi_a [3]   \delta_{ab} [3]   \mathsf{P}_{ab} [1]   \sum_{a,b}
+      [1]   r_a [1]
+italic b, base: b [6]
+italic b, script: \delta_{ab} [3]   \Psi_b [2]   \Psi^\dagger_b [1]   \mathsf{P}_{ab} [1]
+      \sum_{a,b} [1]   r_b [1]
 italic C, base: C_{\mathrm{LL}} [5]   C^{\mathrm{Lord}}_{JI}{}^K [3]   C_{\mathrm{LE}} [3]
       C_{\mathrm{wc}} [3]   C^{\mathrm{Lord}} [2]
 italic c, base: c_{\mathrm{s}} [4]   \hat c^{(\pm)}_{\vec{k},s} [3]   c [3]   \hat c [2]
@@ -179,7 +179,7 @@ italic G, base: G_{\mathrm{pair}} [30]   G_{\mathrm{P}} [23]   G_{\mathrm{XXX}} 
       G_{\mathrm{ncg}} [3]   G^{\mathrm{ds}}_{\mathrm{like}} [2]
       G^{\mathrm{ds}}_{\mathrm{pair}} [2]   G_{\mathrm{Newton}}^{-1/2} [2]
       G_{\mathrm{Newton}}^3 [1]   G_{\mathrm{P}}^2 [1]
-italic g, base: g_{\mathrm{I}} [36]   g_{\mathrm{N}} [25]   g_{\mathrm{I}}^2 [16]
+italic g, base: g_{\mathrm{I}} [40]   g_{\mathrm{N}} [25]   g_{\mathrm{I}}^2 [16]
       g_{\mathrm{Lord}} [12]   g_{\mu\nu} [7]   g_{\mathrm{N}}^2 [6]   g^{\mu\nu} [4]
       g_{\mathrm{I}}^4 [2]   g^{\kappa\nu} [1]
 italic H, base: H_0 [13]   H_{\mathrm{FL}} [8]   H_{\mathrm{FL}}^2 [5]   H_0^2 [2]   \hat H
@@ -248,7 +248,7 @@ italic l, script: \mathbf{e}_l [1]   \sigma_l [1]
 italic M, base: M_{\mathrm{LL}} [42]   M_{\mathrm{Pl}} [21]   M [10]   \bar{M}_{\mathrm{Pl}}
       [9]   M^2 [8]   M_{\mathrm{Pl}}^3 [7]   M_{\mathrm{ball}} [7]   M_{\mathrm{Pl}}^2 [3]
       \bar{M}_{\mathrm{Pl}}^2 [3]   M_{\max} [2]   M_\pm [1]   M_\pm^2 [1]
-italic m, base: m_{\mathrm{ds}} [27]   m_\star [26]   m_{\mathcal{Y}} [15]   m_\star^2 [14]
+italic m, base: m_\star [28]   m_{\mathrm{ds}} [27]   m_{\mathcal{Y}} [15]   m_\star^2 [14]
       m_{\mathrm{A}} [12]   m_{\mathrm{ds}}^2 [12]   m_{\mathrm{mode}} [7]   m [6]
       m_{\mathrm{gr}} [5]   m_{\mathrm{D}} [4]   m_{\mathrm{D}}^2 [4]   m_{\mathrm{mag}} [3]
       m_{\mathcal{Y}}^2 [2]   m_{\mathrm{el}} [2]   m_{\mathrm{mode}}^2 [2]   m^2 [1]   m^8
@@ -269,8 +269,8 @@ italic R, base: R [11]   R_{\mathrm{ball}} [6]   R^I{}_{J\mu\nu} [5]   R^{\mathr
       R_{\kappa\nu} [2]   R_{\mathrm{ball}}^3 [2]   R_{\mu\nu} [2]   R^\rho{}_{\kappa\mu\nu}
       [1]   R^\rho{}_{\kappa\rho\nu} [1]   R^{\mathrm{Lord}}_{\mu\nu\rho\kappa} [1]
       R_{IJ\mu\nu} [1]   R_{\mu\nu\rho\kappa} [1]   R_{\rho\kappa\mu\nu} [1]
-italic r, base: r [33]   \vec{r} [12]   r_{\mathrm{c}} [7]   r^2 [4]   r^3 [2]
-      r_{\mathrm{B}} [2]   r_{\mathrm{B}}^3 [2]
+italic r, base: r [33]   \vec{r} [16]   r_{\mathrm{c}} [13]   r^2 [5]   r^3 [3]
+      r_{\mathrm{B}} [2]   r_{\mathrm{B}}^3 [2]   r_a [1]   r_b [1]
 italic r, script: e^{-m_{\mathcal{Y}}r} [3]   e^{2\Phi_{\mathrm{gr}}(r)} [1]
       e^{\Phi_{\mathrm{gr}}(r)} [1]
 italic S, base: S_{\mathrm{Lord}} [14]   S_{\mathrm{Lord}}^\dagger [9]   S_\iota [7]   S [4]
@@ -284,10 +284,10 @@ italic t, script: \partial_t [9]   e^{-im_\star t} [3]   \mathfrak{e}^0{}_t [2] 
       [1]   e^{-imt} [1]
 italic u, base: u^\mu [2]   u_\mu [1]   u_\nu [1]
 italic V, base: V''_{\mathrm{eff}} [7]   V_{\mathrm{A}0} [7]   V [6]   V_{\mathrm{ds}} [6]
-      V_{\mathrm{A}} [5]   V_{\mathrm{c}} [5]   V^{\mathrm{X}}_{\mathrm{eff}} [4]
-      V_{(+)(-)} [4]   V_{\mathrm{ten}} [4]   V^{\mathrm{CJT}}_{\mathrm{eff}} [3]
-      V^{\mathrm{HS}}_{\mathrm{eff}} [3]   V_2 [3]   V^{\mathrm{KS}}_{\mathrm{eff}} [2]
-      V_{\mathrm{ds}}^{(2)} [1]
+      V_{\mathrm{ten}} [6]   V_{\mathrm{A}} [5]   V_{\mathrm{c}} [5]
+      V^{\mathrm{X}}_{\mathrm{eff}} [4]   V_{(+)(-)} [4]   V^{\mathrm{CJT}}_{\mathrm{eff}}
+      [3]   V^{\mathrm{HS}}_{\mathrm{eff}} [3]   V_2 [3]   V^{\mathrm{KS}}_{\mathrm{eff}}
+      [2]   V_{\mathrm{ds}}^{(2)} [1]
 italic v, base: v^I [7]   v^J [6]   v^\mu [4]   v_J [3]   v [2]   v'^I [2]   v^\rho [2]
       v_K [1]
 italic w, base: w_0 [13]   w_a [13]   w_{\mathrm{E}} [12]   w_{\mathrm{de}} [10]   w [8]
@@ -335,7 +335,7 @@ mathsf D, base: \mathsf{D}_{\mathrm{F}} [4]
 mathsf E, base: \mathsf{E}_{\mathrm{LL}} [19]   \mathsf{E}_{\mathrm{LL}}^{-1} [3]
 mathsf J, base: \mathsf{J} [12]   \mathsf{J}^2 [1]
 mathsf K, base: \mathsf{K}_{11} [8]   \mathsf{K}_{12} [5]   \mathsf{K}_{22} [4]
-mathsf k, base: \mathsf{k}_{\max} [66]   \mathsf{k}_{\max}^2 [45]   \mathsf{k}_{\mathrm{F}}
+mathsf k, base: \mathsf{k}_{\max} [77]   \mathsf{k}_{\max}^2 [46]   \mathsf{k}_{\mathrm{F}}
       [7]   \mathsf{k}_{\max}^4 [7]   \mathsf{k}_{\mathrm{F}}^2 [6]   \mathsf{k}_{\max}^3
       [2]   \mathsf{k}_{\max}^6 [1]
 mathsf k, script: \int_0^{\mathsf{k}_{\max}} [2]
@@ -396,4 +396,4 @@ mathbb C, base: \mathbb{C} [41]
 mathbb L, base: \mathbb{L}_{\mathrm{LL}} [7]
 mathbb R, base: \mathbb{R}^{3,1} [6]
 word Sing, base: \mathsf{Sing} [12]
-word Ten, base: \mathsf{Ten} [3]
+word Ten, base: \mathsf{Ten} [4]

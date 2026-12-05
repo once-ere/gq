@@ -52,6 +52,37 @@ CHECKS
   J3  moving particles, the benchmark of the project at three pairs of momenta: all quantities agree
       with the table of the Rust program (which must have run before; the mass and the mixing angle are
       read from that table, so that both programs use exactly the same numbers)
+  J4  THE SIGN OF THE FORCE OF THE HEAVY BOSONS IN STATES WITH ODD ORBITAL ANGULAR MOMENTUM.  Here the force
+      is built with its dependence on the momentum that the boson carries: for the modes c -> a at the
+      first vertex and d -> b at the second, with p = (momentum of c) - (momentum of a),
+          v[a,b,c,d] = sum_bosons [ rho rho - j.j - (p.j)(p.j)/m_Y^2 ] / (p^2 + m_Y^2) ,
+      rho = U_a^dagger Y U_c, j_i = U_a^dagger alpha_i Y U_c (and the same with b, d), the static field of a
+      massive vector boson; nothing else is put in.  For two slow pairs the program verifies, at two speeds
+      (momenta of 3.5e-5 and of 3.5e-3 times the mass; mass of the boson 1.5 times the unit of these momenta):
+      (a) <q; n'| V |k; n> = F_n'n(k + q), where F(p) = [T - S_ii - p_i p_j S_ij/m_Y^2]/(p^2 + m_Y^2) is built
+          from the factors T, S_ij of particles at rest (check J2): the boson carries the SUM of the two
+          relative momenta, because it turns the member (+) into the member (-);
+      (b) between the combinations |k; n; even> = (|k; n> + |-k; n>)/sqrt2 the element is F(q-k) + F(q+k), which
+          is the element of a force of the strength +F acting at the distance of the two particles; between
+          the combinations |k; n; odd> = (|k; n> - |-k; n>)/sqrt2 it is -[F(q-k) - F(q+k)], the element of
+          a force of the strength -F: THE OPPOSITE SIGN; between an even and an odd combination it vanishes;
+      (c) for comparison, the zeugon (which leaves each member what it is): its element is Z(k - q), and it
+          has the same sign between even and between odd combinations.
+      (|-k; n> is the pair with the member (+) at -k and the member (-) at k.  A state with even orbital
+      angular momentum is made of even combinations, a state with odd orbital angular momentum of odd ones.)
+      These statements hold for slow particles, and the program measures how well.  Between two even or two
+      odd combinations the deviations are of second order in the speed (ten thousand times smaller at the
+      hundred times smaller momenta), for the heavy bosons and for the zeugon alike: the opposite sign in the
+      states with odd orbital angular momentum is exact up to that order.  The deviation of (a), and the
+      element between an even and an odd combination, are of first order in the speed (a hundred times
+      smaller at the hundred times smaller momenta): the force of the heavy bosons has a correction of first
+      order in the speed that connects even with odd combinations.  It is not part of the force for slow
+      particles that the project uses.  Between the state of spin zero and the states of spin one there is no
+      force at the speeds of Part 2 either (the entries <0|n> of the table of Part 2 vanish).
+
+  J5  moving particles (the three pairs of momenta of J3): none of the five quantities has an element
+      between the state of spin zero and a state of spin one (the two currents enter through their trace and
+      through their part along k + q, as in the force)
 
 USE:    python3 code/python/pair_spin1.py      (standard library only; a few seconds)
 OUTPUT: reports/pair/spin1_forces_python.tsv  (quantity, value)
@@ -187,10 +218,12 @@ def sandwich_table(modes: list[Mode], op: Matrix) -> Matrix:
 State = dict[tuple[int, int], complex]
 
 
-def pair_state(modes: list[Mode], place: int, n: int, m: float) -> State:
-    """|p; n>: the member (+) at the place `place` (momentum p), the member (-) at the place place+1 (momentum -p)."""
-    first = [i for i, md in enumerate(modes) if md.place == place and md.member == 0]
-    second = [i for i, md in enumerate(modes) if md.place == place + 1 and md.member == 1]
+def pair_state(modes: list[Mode], place: int, n: int, m: float, mirrored: bool = False) -> State:
+    """|p; n>: the member (+) at the place `place` (momentum p), the member (-) at the place place+1 (momentum -p).
+    mirrored: the member (+) at the place place+1 (momentum -p) and the member (-) at the place `place`."""
+    place_plus, place_minus = (place + 1, place) if mirrored else (place, place + 1)
+    first = [i for i, md in enumerate(modes) if md.place == place_plus and md.member == 0]
+    second = [i for i, md in enumerate(modes) if md.place == place_minus and md.member == 1]
     phi = pair_wave(modes[first[0]].p, n, m)
     amp: State = {}
     for i in first:
@@ -249,6 +282,107 @@ def kd(a: int, b: int) -> float:
     return 1.0 if a == b else 0.0
 
 
+def combine(x: State, y: State, sign: float) -> State:
+    """(x + sign y)/sqrt2 for two pair states."""
+    out: State = {}
+    for key, val in x.items():
+        out[key] = out.get(key, 0j) + val / ROOT2
+    for key, val in y.items():
+        out[key] = out.get(key, 0j) + sign * val / ROOT2
+    return out
+
+
+def sign_check(k: Vec3, q: Vec3, m: float, c: float, s: float, m_y: float) -> tuple[float, float, float, float, float]:
+    """Check J4 (see the head of the file).  Returns the largest deviations of (a), of (b) between combinations of
+    the same kind, of (b) between an even and an odd combination, and of (c), each divided by the largest element
+    of F(k+q) (for (c): of Z(k-q)); and for (a) the same deviation when k - q is put in the place of k + q."""
+    places = [k, neg(k), q, neg(q)]
+    modes = [Mode(pl, places[pl], member, t, m) for pl in range(4) for member in (0, 1) for t in (0, 1)]
+    t3 = kron(I4, scale(0.5, SIG[2]))
+    y_a = [add(scale(c / 2, kron(I4, SIG[0])), scale(-s / 2, kron(GCH, SIG[1]))),
+           add(scale(c / 2, kron(I4, SIG[1])), scale(s / 2, kron(GCH, SIG[0])))]
+    al8 = [kron(a, S0) for a in ALPHA]
+    t_t3 = sandwich_table(modes, t3)
+    t_y = [sandwich_table(modes, y) for y in y_a]
+    t_jy = [[sandwich_table(modes, mul(al8[i], y)) for i in range(3)] for y in y_a]
+    my2 = m_y * m_y
+
+    def carried(a: int, c_: int) -> Vec3:
+        return (modes[c_].p[0] - modes[a].p[0], modes[c_].p[1] - modes[a].p[1], modes[c_].p[2] - modes[a].p[2])
+
+    def v_heavy(a: int, b: int, c_: int, d: int) -> complex:
+        p = carried(a, c_)
+        out = 0j
+        for n in range(2):
+            out += t_y[n][a][c_] * t_y[n][b][d]
+            pj_a = 0j
+            pj_b = 0j
+            for i in range(3):
+                out -= t_jy[n][i][a][c_] * t_jy[n][i][b][d]
+                pj_a += p[i] * t_jy[n][i][a][c_]
+                pj_b += p[i] * t_jy[n][i][b][d]
+            out -= pj_a * pj_b / my2
+        return out / (dot(p, p) + my2)
+
+    def v_zeugon(a: int, b: int, c_: int, d: int) -> complex:
+        p = carried(a, c_)
+        x = t_t3[a][c_] * t_t3[b][d]
+        return x / dot(p, p) if x != 0 else 0j
+
+    def element_of(vfun, bra: State, ket: State) -> complex:
+        total = 0j
+        for (i, j), aq in bra.items():
+            for (kk, l), ak in ket.items():
+                total += aq.conjugate() * ak * 0.5 * (vfun(i, j, kk, l) - vfun(i, j, l, kk) - vfun(j, i, kk, l) + vfun(j, i, l, kk))
+        return total
+
+    # the factors of particles at rest, and the force F(p) built from them
+    zero: Vec3 = (0.0, 0.0, 0.0)
+    rest = Forces(zero, zero, m, c, s)
+
+    def force(pv: Vec3, nb: int, na: int) -> complex:
+        tr = sum(rest.ys[nb][na][i][i] for i in range(3))
+        lo = sum(rest.ys[nb][na][i][j] * pv[i] * pv[j] for i in range(3) for j in range(3))
+        return (rest.yt[nb][na] - tr - lo / my2) / (dot(pv, pv) + my2)
+
+    def coulomb(pv: Vec3, nb: int, na: int) -> complex:
+        return rest.zrho[nb][na] / dot(pv, pv)
+
+    psum = (k[0] + q[0], k[1] + q[1], k[2] + q[2])
+    pdif = (q[0] - k[0], q[1] - k[1], q[2] - k[2])
+    rng4 = range(4)
+    ket = [pair_state(modes, 0, n, m) for n in rng4]
+    ket_m = [pair_state(modes, 0, n, m, mirrored=True) for n in rng4]
+    bra = [pair_state(modes, 2, n, m) for n in rng4]
+    bra_m = [pair_state(modes, 2, n, m, mirrored=True) for n in rng4]
+    scale_f = max(abs(force(psum, nb, na)) for nb in rng4 for na in rng4)
+    scale_z = max(abs(coulomb(pdif, nb, na)) for nb in rng4 for na in rng4)
+    dev_a = dev_wrong = dev_same = dev_mixed = dev_c = 0.0
+    for nb in rng4:
+        for na in rng4:
+            e = element_of(v_heavy, bra[nb], ket[na])
+            dev_a = max(dev_a, abs(e - force(psum, nb, na)) / scale_f)
+            dev_wrong = max(dev_wrong, abs(e - force(pdif, nb, na)) / scale_f)
+            f_sum, f_dif = force(psum, nb, na), force(pdif, nb, na)
+            z_sum, z_dif = coulomb(psum, nb, na), coulomb(pdif, nb, na)
+            for sb in (1.0, -1.0):
+                for sa in (1.0, -1.0):
+                    eh = element_of(v_heavy, combine(bra[nb], bra_m[nb], sb), combine(ket[na], ket_m[na], sa))
+                    ez = element_of(v_zeugon, combine(bra[nb], bra_m[nb], sb), combine(ket[na], ket_m[na], sa))
+                    if sb != sa:
+                        want_h, want_z = 0j, 0j
+                    elif sa > 0:
+                        want_h, want_z = f_dif + f_sum, z_dif + z_sum
+                    else:
+                        want_h, want_z = -(f_dif - f_sum), z_dif - z_sum
+                    if sb == sa:
+                        dev_same = max(dev_same, abs(eh - want_h) / scale_f)
+                    else:
+                        dev_mixed = max(dev_mixed, abs(eh - want_h) / scale_f)
+                    dev_c = max(dev_c, abs(ez - want_z) / scale_z)
+    return dev_a, dev_same, dev_mixed, dev_c, dev_wrong
+
+
 def read_table(path: Path) -> dict[str, float]:
     out: dict[str, float] = {}
     for line in path.read_text().splitlines()[1:]:
@@ -304,12 +438,14 @@ def main() -> int:
     # ---- J3: the benchmark at three pairs of momenta, against the table of the Rust program ----
     rust_path = root / "reports" / "pair" / "spin1_forces_rust.tsv"
     dev3 = float("inf")
+    dev5 = float("inf")
     cases: list[tuple[Vec3, Vec3]] = [((0.1, -0.2, 0.3), (0.25, 0.15, -0.1)), ((0.0, 0.0, 0.4), (0.4, 0.0, 0.0)), ((0.3, 0.4, 0.5), (-0.6, 0.2, 0.7))]
     shown: list[str] = []
     if rust_path.exists():
         rust = read_table(rust_path)
         m, c, s = rust["m_star"], rust["cosine of the mixing angle, m_ds/m_star"], rust["sine of the mixing angle, upsilon_star/m_star"]
         dev3 = 0.0
+        dev5 = 0.0
         for ic, (k, q) in enumerate(cases):
             f = Forces(k, q, m, c, s)
             pp = (k[0] + q[0], k[1] + q[1], k[2] + q[2])
@@ -321,6 +457,8 @@ def main() -> int:
                     tag = f"case {ic + 1} <{nb}|{na}>"
                     for qn, x in (("vds", f.vds[nb][na]), ("zrho", f.zrho[nb][na]), ("yt", f.yt[nb][na]), ("ys trace", tr), ("ys longitudinal", lo)):
                         dev3 = max(dev3, abs(x.real - rust[f"{tag} {qn} re"]), abs(x.imag - rust[f"{tag} {qn} im"]))
+                        if (na == 0) != (nb == 0):
+                            dev5 = max(dev5, abs(x))
                         rows.append((f"{tag} {qn} re", f"{x.real:.12e}"))
                         rows.append((f"{tag} {qn} im", f"{x.imag:.12e}"))
             shown.append(f"case {ic + 1}: k = {k}, q = {q}")
@@ -329,9 +467,48 @@ def main() -> int:
     else:
         print("the table of the Rust program is not there: run the Rust program pair_spin1 first")
 
+    # ---- J4: the sign of the force of the heavy bosons between odd combinations (slow particles) ----
+    dev4 = float("inf")
+    j4_lines: list[str] = []
+    j4_good = False
+    if rust_path.exists():
+        results4 = []
+        for unit in (1.0e-5, 1.0e-3):
+            k_slow: Vec3 = (0.6 * unit, -0.8 * unit, 1.1 * unit)
+            q_slow: Vec3 = (-0.9 * unit, 0.5 * unit, 0.7 * unit)
+            res = sign_check(k_slow, q_slow, m, c, s, 1.5 * unit)
+            results4.append(res)
+            speed = math.sqrt(dot(k_slow, k_slow)) / m
+            j4_lines.append(f"     momenta of {speed:.2e} times the mass: (a) {res[0]:.2e}   (b) same kind {res[1]:.2e}, even with odd {res[2]:.2e}   (c) {res[3]:.2e}   with F(k-q) in the place of F(k+q): {res[4]:.3f}")
+            tag = f"check J4, momenta of {speed:.2e} times the mass: "
+            rows.append((tag + "(a) <q|V|k> of the heavy bosons minus F(k+q), largest deviation relative to the largest element", f"{res[0]:.3e}"))
+            rows.append((tag + "(a) the same with F(k-q) in the place of F(k+q) (it must be large)", f"{res[4]:.3e}"))
+            rows.append((tag + "(b) heavy bosons between two even or two odd combinations, largest relative deviation", f"{res[1]:.3e}"))
+            rows.append((tag + "(b) heavy bosons between an even and an odd combination, largest relative size", f"{res[2]:.3e}"))
+            rows.append((tag + "(c) zeugon between even and odd combinations, largest relative deviation", f"{res[3]:.3e}"))
+        slow, fast = results4
+        dev4 = max(slow[0], slow[1], slow[2], slow[3])
+        # at the hundred times larger momenta a deviation of first order in the speed is a hundred times larger,
+        # one of second order ten thousand times
+        ratios = [fast[i] / slow[i] for i in (0, 1, 2, 3)]
+        j4_good = (50.0 < ratios[0] < 200.0 and 5.0e3 < ratios[1] < 2.0e4 and 50.0 < ratios[2] < 200.0 and 5.0e3 < ratios[3] < 2.0e4
+                   and slow[4] > 0.1 and fast[4] > 0.1 and max(fast[:4]) < 1e-3)
+        j4_lines.append(f"     ratios of the two rows: (a) {ratios[0]:.1f}   (b) same kind {ratios[1]:.0f}, even with odd {ratios[2]:.1f}   (c) {ratios[3]:.0f}   (100: first order in the speed; 10000: second order)")
+        rows.append(("check J4: ratio of the deviations (a) at the two speeds (100: first order in the speed)", f"{ratios[0]:.3e}"))
+        rows.append(("check J4: ratio of the deviations (b), two even or two odd combinations, at the two speeds (10000: second order in the speed)", f"{ratios[1]:.3e}"))
+        rows.append(("check J4: ratio of the sizes (b), even with odd, at the two speeds (100: first order)", f"{ratios[2]:.3e}"))
+        rows.append(("check J4: ratio of the deviations (c), zeugon, at the two speeds (10000: second order)", f"{ratios[3]:.3e}"))
+
     record("J1", "the four pair states are orthonormal (at rest and for moving particles)", dev1, 1e-12)
     record("J2", "particles at rest: V_ds -s^2 and zeugon -1/4 in all four spin states; heavy bosons T = +c^2/2 (spin zero), -c^2/2 (spin one), S_ij as in check W5", dev2, 1e-12)
     record("J3", "moving particles, benchmark, three pairs of momenta, 4x4 spin states, five quantities: difference from the Rust program", dev3, 1e-10)
+    record("J4", "slow particles, heavy bosons with the momentum they carry: <q|V|k> = F(k+q); between even combinations the force +F, between odd combinations the force -F (the opposite sign); the zeugon has the same sign in both (deviation at the lower speed)", dev4, 1e-5)
+    record("J5", "moving particles, three pairs of momenta: largest element of the five quantities between the state of spin zero and a state of spin one", dev5, 1e-12)
+    for line in j4_lines:
+        print(line)
+    print(f"     J4: the deviations between combinations of the same kind are of second order in the speed, the others of first order, and F(k-q) in the place of F(k+q) fails at both speeds: {'yes' if j4_good else 'NO'}")
+    all_ok = all_ok and j4_good
+    rows.append(("check J4: orders in the speed as stated, and the formula with k - q fails (1 = yes)", f"{1 if j4_good else 0}"))
     print()
     print("PART 2. The benchmark of the project at three pairs of momenta (to be compared with the output of the Rust program)")
     for line in shown:

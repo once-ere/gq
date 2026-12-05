@@ -6,7 +6,7 @@
 If[$InstallationDirectory =!= "/Applications/Wolfram.app/Contents",
   Print["STOP: this is not the kernel of /Applications/Wolfram.app. Start the program with code/scripts/wolfram_run.sh"]; Exit[3]];
 (* ===========================================================================
-   manuscript_figures.wls -- PROJECT gq, item [8]: the twelve figures of the manuscript "Toward Quantum
+   manuscript_figures.wls -- PROJECT gq, item [8]: the thirteen figures of the manuscript "Toward Quantum
    Gravity", at the width of one column of Physical Review D (246 points), with lettering of 8 points.
 
    THIS PROGRAM COMPUTES NOTHING NEW.  Every curve and every point is read from a result table that another
@@ -21,6 +21,7 @@ If[$InstallationDirectory =!= "/Applications/Wolfram.app/Contents",
    figure file                       prediction shown                                  tables read
    ms_first_breaking                 the first symmetry breaking                       reports/dark/potential_rust.tsv, first_breaking_rust.tsv
    ms_pair_spin                      the bound pairs of spin zero and of spin one      reports/pair/bound_core_scan_rust.tsv, bound_rust.tsv
+   ms_pair_orbital                   all nine kinds of state of two dark spinors       reports/pair/bound_orbital_scan_rust.tsv, bound_rust.tsv
    ms_superfluid_potentials          the superfluid by three methods                   reports/superfluid/potentials_rust.tsv, results_rust.tsv
    ms_amplitude_kernel               the amplitude mode at twice the gap               reports/modes/kernel_rust.tsv, results_rust.tsv
    ms_gap_oscillation                the motion after a small disturbance              reports/modes/quench_rust.tsv, results_rust.tsv
@@ -208,4 +209,23 @@ fig = Show[
     PlotLegends -> legend[{solid, dashed, dotdash}, {"spin zero", "spin one, central force only", "spin one, with the tensor force"}, {0.62, 0.74}], common],
    Graphics[{GrayLevel[0.3], AbsoluteThickness[0.9], AbsoluteDashing[{1.5, 2.5}], Line[{{rcrit, 0.8}, {rcrit, 1.7}}]}]];
 save["ms_pair_spin", fig];
-Print["ALL TWELVE FIGURES WRITTEN"];
+
+(* ---- 13. the nine kinds of state of a member (+) and a member (-) against the radius of the hard core ---- *)
+(* names of the states: number 2 x spin + 1, letter of the orbital angular momentum (S, P, D, F, G for 0 to 4), total angular momentum *)
+os = table["reports/pair/bound_orbital_scan_rust.tsv"];     (* g_I, radius of the hard core, E_b/E_Ry of 1S0, 3S1-3D1, 1P1, 3P0, 3P1, 3P2-3F2, 1D2, 3D2, 3D3-3G3 *)
+osOne = Select[os, Abs[#[[1]] - 1] < 10^-9 &];
+term[a_, b_, c_] := Row[{Superscript["", a], Subscript[b, c]}];
+tenth = 0.1 pb["m_star"]/pb["Rydberg energy divided by g_I^4: m_star/(1024 pi^2)"];     (* a tenth of the mass, in Rydberg energies, for g_I = 1 *)
+grayLine = Directive[GrayLevel[0.35], AbsoluteThickness[0.9]]; grayDots = Directive[GrayLevel[0.35], AbsoluteThickness[0.9], AbsoluteDashing[{1, 2}]];
+fig = Show[
+   ListLogPlot[{osOne[[All, {2, 3}]], osOne[[All, {2, 4}]], osOne[[All, {2, 6}]], osOne[[All, {2, 8}]], osOne[[All, {2, 5}]], osOne[[All, {2, 9}]]},
+    Joined -> True, PlotStyle -> {solid, dashed, dotdash, dotted, grayLine, grayDots}, PlotRange -> {{0.5, 4.05}, {0.02, 2. 10^6}},
+    FrameLabel -> {lab[Row[{"radius of the hard core  (units 1/", kmaxS, ")"}]], lab[Row[{"binding energy  ", Subscript[it["E"], "b"], " / ", Subscript[it["E"], "Ry"]}]]},
+    PlotLegends -> legend[{solid, dashed, dotdash, dotted}, {term[1, "S", 0], Row[{term[3, "S", 1], "\[Dash]", term[3, "D", 1]}], term[3, "P", 0],
+       Row[{term[3, "P", 2], "\[Dash]", term[3, "F", 2]}]}, {0.76, 0.8}], common],
+   Graphics[{GrayLevel[0.3], AbsoluteThickness[0.7], AbsoluteDashing[{3, 2}], Line[{{0.5, Log[tenth]}, {4.05, Log[tenth]}}],
+     Text[small[Row[{Subscript[it["E"], "b"], " = ", Subscript[it["m"], "\[FivePointedStar]"], " / 10"}]], {3.95, Log[tenth]}, {1, 1.5}],
+     Text[small[Row[{term[1, "P", 1], ", ", term[3, "P", 1]}]], {3.95, Log[0.48]}, {1, 0}],
+     Text[small[Row[{term[1, "D", 2], ", ", term[3, "D", 2], ", ", term[3, "D", 3], "\[Dash]", term[3, "G", 3]}]], {3.95, Log[0.048]}, {1, 0}]}]];
+save["ms_pair_orbital", fig];
+Print["ALL THIRTEEN FIGURES WRITTEN"];

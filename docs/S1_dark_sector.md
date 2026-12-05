@@ -1,6 +1,6 @@
 # The dark spinor, its gauge group, its potential, and the two symmetry breakings
 Author: PROJECT gq (prepared for Patrick Lee Nash, Ph.D.)
-Date: 5 December 2026, version 8
+Date: 5 December 2026, version 9
 
 ## 0. What this document is
 
@@ -9,7 +9,8 @@ spinor*; chooses a gauge group for it, the product of a compact group and of a n
 Poincare group; chooses a self-interaction potential; shows by three independent programs that this potential breaks the
 symmetry spontaneously; identifies the new gauge boson that survives, the *zeugon*; and shows which pairs of dark spinors
 the zeugon attracts (version 8 adds the pair of spin one, which the earlier versions had not examined, and which the
-forces of the model bind more strongly than the pair of spin zero on which the project is built). The condensation of these pairs into a superfluid, the coupling to gravity and the questions of dark
+forces of the model bind more strongly than the pair of spin zero on which the project is built; version 9 adds what
+the same forces do in the states with orbital angular momentum). The condensation of these pairs into a superfluid, the coupling to gravity and the questions of dark
 matter and dark energy are not treated in this document; Section 9 says plainly what is established here and what is
 not. Every symbol used is defined in Section 1. The complete source code of every program whose result is quoted, the
 command that runs it and its complete output are printed in Appendix A.
@@ -402,10 +403,22 @@ labels of the two particles, and the heavy bosons, which turn a member $(+)$ int
 signs in the two cases. The consequence needs no further number: for every wave function without orbital angular
 momentum the energy is lower in the state of spin one than in the state of spin zero, so the lowest energy is
 lower, and the tensor force can only lower it further. **Among the states without orbital angular momentum, the lowest
-state of a slow member $(+)$ and a slow member $(-)$ is a pair of spin one, not the pair $\hat{\mathcal K}$.** (States with
-orbital angular momentum were not examined.) The zeugon binds the two members; which spin their pair has
-is decided by the heavy bosons, against the pair on which the project is built. How strongly the pair of spin one
-is bound is not evaluated in this document.
+state of a slow member $(+)$ and a slow member $(-)$ is a pair of spin one, not the pair $\hat{\mathcal K}$.** The zeugon binds the
+two members; which spin their pair has is decided by the heavy bosons, against the pair on which the project is
+built. How strongly the pair of spin one is bound is not evaluated in this document.
+
+States with orbital angular
+momentum change this picture at short distance. In a state that changes its sign when the two particles exchange
+their places, as every state with odd orbital angular momentum does, the force of the heavy bosons has the opposite
+sign, because it is an exchange force (check J4 confirms this with the fermion operators themselves). In the state
+of spin one with the orbital angular momentum one and the total angular momentum zero the spin vector points along
+the line that joins the two particles; the tensor operator has the value $-4$ there (check W11), and the tensor
+force, with its sign reversed, attracts like the inverse cube of the distance, twice as strongly as in the pair of
+spin one without orbital angular momentum. The centrifugal term grows only like the inverse square of the distance
+and cannot balance it. If the forces are followed down to short enough distances, this state therefore lies below
+all the others, with an energy that is no longer small compared with the mass. At which distance this happens, and
+whether it happens within the model, whose forces are cut off at the momentum $\mathsf k_{\max}$, is not evaluated in this
+document.
 
 ## 7. The second breaking (what follows if the pairs condense; the condensation is not proved in this document)
 
@@ -438,10 +451,13 @@ combined with the group XXX of the task (check X1);
 the gap equation, the critical coupling and the numbers of Section 5.3; the sign of the zeugon force; the forces of
 the potential and of the three gauge bosons of dark isospin between two dark spinors of mass $m_\star$ in the spin-zero
 pair channels (checks F1 to F8, and two numerical programs), and between a slow member $(+)$ and a slow member $(-)$
-in all four states of their spins (checks W1 to W10, and two numerical programs).
+in all four states of their spins (checks W1 to W10, and two numerical programs); the value of the tensor operator in
+the states with orbital angular momentum one and two (checks W11 and W12).
 
 **Established by an argument in the text.** That, among the states without orbital angular momentum, the lowest state
-of a slow member $(+)$ and a slow member $(-)$ has spin one (the end of Section 6).
+of a slow member $(+)$ and a slow member $(-)$ has spin one (the end of Section 6). That the force of the heavy bosons
+has the opposite sign in the states with odd orbital angular momentum (the end of Section 6; confirmed by check J4),
+and that in one of these states the tensor force attracts like the inverse cube of the distance.
 
 **Assumed or taken from the literature.** The mean-field treatment of $V_{\rm ds}$ (fluctuations of $\Upsilon^\iota$ are neglected);
 the formula for $f$; the absence of anomalies for vector-like couplings; the Coulomb law for one-boson exchange and the
@@ -454,14 +470,16 @@ potential with a cutoff is an effective description, valid for momenta below $\m
 translations (item [7]); dark matter and dark energy (items [3], [6]); the wave function, the size and the binding
 energy of a pair, of spin zero or of spin one; which pair condenses: at low density the forces bind the pair of spin
 one more strongly than the pair $\hat{\mathcal K}$, and in a dense gas the potential and the heavy bosons act against the pair
-$\hat{\mathcal K}$ in comparison with the pairs of like members (Section 6); a condensate of pairs of spin one.
+$\hat{\mathcal K}$ in comparison with the pairs of like members (Section 6); a condensate of pairs of spin one; the energies
+of the states with orbital angular momentum, and whether one of them is the lowest state of two dark spinors when
+the forces are cut off at the momentum $\mathsf k_{\max}$ (the end of Section 6).
 
 
 ## 10. How the results of this document were obtained
 
 | item | value |
 |:--|:--|
-| programs | ten programs, printed in full in Appendix A: `check_dark_sector.wls` (Wolfram Language, 11 exact checks), `dark_breaking` (Rust), `dark_breaking.py` (Python), `dark_breaking.wls` (Wolfram Language; it also draws the figure); for the forces at short distance of Section 6, `check_pair_forces.wls` (Wolfram Language, 8 exact checks), `pair_forces` (Rust), `pair_forces.py` (Python); and, for the pairs of spin one, `check_pair_spin1.wls` (Wolfram Language, 10 checks), `pair_spin1` (Rust), `pair_spin1.py` (Python) |
+| programs | ten programs, printed in full in Appendix A: `check_dark_sector.wls` (Wolfram Language, 11 exact checks), `dark_breaking` (Rust), `dark_breaking.py` (Python), `dark_breaking.wls` (Wolfram Language; it also draws the figure); for the forces at short distance of Section 6, `check_pair_forces.wls` (Wolfram Language, 8 exact checks), `pair_forces` (Rust), `pair_forces.py` (Python); and, for the pairs of spin one and the states with orbital angular momentum, `check_pair_spin1.wls` (Wolfram Language, 12 checks), `pair_spin1` (Rust), `pair_spin1.py` (Python) |
 | the numbers of Section 5.3 | the three columns of the table are the outputs of the three programs of Appendix A.3, A.4 and A.5 |
 | the checks P0 to P4, B1 to B4 and X1 | the output of the program of Appendix A.2 |
 | added in version 4 (5 December 2026) | the paragraph of Section 3 on the factor that the task calls XXX, and the check of it (called G1 in version 4, X1 from version 5 on). The author of the task defined XXX on 5 December 2026 (the gauge group is ${\rm SL}(2,\mathbb C)$ combined with XXX); versions 1 to 3 of this document did not mention XXX |
@@ -476,7 +494,8 @@ $\hat{\mathcal K}$ in comparison with the pairs of like members (Section 6); a c
 | version 3 of this document | adds the statement that the pair is the spin singlet for slow particles, with check P4 |
 | added in version 7 (5 December 2026) | the last paragraph of Section 6, on the forces at short distance after the first breaking: the strength of the repulsion by the heavy bosons (about four times the zeugon's attraction for slow particles in the state of spin zero, where the earlier versions gave only the value $+\tfrac12$ of the vector current, which is twice), its contact term, the force of the potential $V_{\rm ds}$ itself, and the condition under which "the zeugon selects the pair" holds. The earlier versions stated that sentence without a condition, and they did not mention that the potential is itself a force between two dark spinors. The assistant found this on 5 December 2026 when it set up the forces term by term for the first time; the incident is recorded in the provenance note `provenance/deviations/D3_pair_channel` of the repository. No number of the earlier versions changes |
 | added in version 8 (5 December 2026) | the paragraph on the pairs of spin one near the beginning of Section 6 and the last paragraph of Section 6. Version 7 said that the zeugon selects the pair $\hat{\mathcal K}$ "at low density". Only the three pairs of spin zero had been compared; the three states of spin one of a member $(+)$ and a member $(-)$ had not been examined. They are bound more strongly. The assistant found this on 5 December 2026 while it checked the draft of a later document of the project; the incident is recorded in the provenance note `provenance/deviations/D4_spin_one_pair` of the repository. No number of the earlier versions changes |
-| the formulas and numbers of the last paragraph of Section 6 (the pair of spin one) | the formulas: checks W1 to W10 of `check_pair_spin1.wls` (exact for particles at rest; W9 compares numbers for moving particles with the Rust program), H2 of `pair_spin1` (Rust), J2 of `pair_spin1.py`; the numbers 1.2879 and 35.19: output of the Rust program; the difference of the two strengths: arithmetic; the conclusion about the lowest state: an argument in the text |
+| added in version 9 (5 December 2026) | the last paragraph of Section 6, on the states with orbital angular momentum. Version 8 said in a bracket that they had not been examined. The sign of the force of the heavy bosons in the odd states: an argument in the text, confirmed by check J4 of `pair_spin1.py` (the element between two pair states that are odd under the exchange of the places has the opposite sign, up to corrections of second order in the speed); the value $-4$ of the tensor operator: check W11 of `check_pair_spin1.wls`; that an attraction like the inverse cube of the distance is not balanced by a centrifugal term: from the literature (a particle in such a field has no lowest state unless the force is cut off). No number of the earlier versions changes |
+| the formulas and numbers of the last paragraph but one of Section 6 (the pair of spin one) | the formulas: checks W1 to W10 of `check_pair_spin1.wls` (exact for particles at rest; W9 compares numbers for moving particles with the Rust program), H2 of `pair_spin1` (Rust), J2 of `pair_spin1.py`; the numbers 1.2879 and 35.19: output of the Rust program; the difference of the two strengths: arithmetic; the conclusion about the lowest state: an argument in the text |
 | the formulas and numbers of the paragraphs on the forces at short distance of Section 6 | the formulas: checks F1 to F8 of `check_pair_forces.wls` (exact), N2 to N5 of `pair_forces` (Rust), Q1 to Q6 of `pair_forces.py`; the numbers 0.986375, 3.9727, 1.38, 105.56, 29.59, 14.7956, 3.8633, 11.1181: output of the Rust program |
 | written by | the assistant of PROJECT gq (an artificial-intelligence model), for Patrick Lee Nash, Ph.D.; 5 December 2026 |
 
@@ -777,8 +796,8 @@ Execution record of the program `dark_algebra_wolfram`:
 program         dark_algebra_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/check_dark_sector.wls
-started (UTC)   2026-12-05T12:16:38Z
-run time        1 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T13:35:33Z
+run time        2 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    12
 output sha256   d9ae752f075183f70c0afa18deeb85db844d1d205da0bee22fea5c868ab6c0dc
@@ -1012,7 +1031,7 @@ Execution record of the program `dark_breaking_rust`:
 program         dark_breaking_rust
 language        Rust
 command         cd code/rust/dark_breaking && timeout -k 10 360 cargo run --release -q
-started (UTC)   2026-12-05T12:16:39Z
+started (UTC)   2026-12-05T13:35:35Z
 run time        0 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    15
@@ -1169,7 +1188,7 @@ Execution record of the program `dark_breaking_python`:
 program         dark_breaking_python
 language        Python
 command         timeout -k 10 360 python3 code/python/dark_breaking.py
-started (UTC)   2026-12-05T12:16:39Z
+started (UTC)   2026-12-05T13:35:35Z
 run time        0 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    11
@@ -1278,7 +1297,7 @@ Execution record of the program `dark_breaking_wolfram`:
 program         dark_breaking_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/dark_breaking.wls
-started (UTC)   2026-12-05T12:16:39Z
+started (UTC)   2026-12-05T13:35:35Z
 run time        7 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    13
@@ -1565,7 +1584,7 @@ Execution record of the program `pair_forces_wolfram`:
 program         pair_forces_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/check_pair_forces.wls
-started (UTC)   2026-12-05T12:18:16Z
+started (UTC)   2026-12-05T13:37:19Z
 run time        2 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    10
@@ -2217,8 +2236,8 @@ Execution record of the program `pair_forces_rust`:
 program         pair_forces_rust
 language        Rust
 command         cd code/rust/pair_forces && timeout -k 10 360 cargo run --release -q
-started (UTC)   2026-12-05T12:18:18Z
-run time        0 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T13:37:21Z
+run time        1 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    51
 output sha256   a2d099324bc7560de53b1f4be6494aca15d147d86fdb93cb4a0a7fc3b95833df
@@ -2693,7 +2712,7 @@ Execution record of the program `pair_forces_python`:
 program         pair_forces_python
 language        Python
 command         timeout -k 10 360 python3 code/python/pair_forces.py
-started (UTC)   2026-12-05T12:18:18Z
+started (UTC)   2026-12-05T13:37:22Z
 run time        0 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    23
@@ -2740,7 +2759,7 @@ python3 code/python/pair_spin1.py
 code/scripts/wolfram_run.sh code/wolfram/check_pair_spin1.wls
 ```
 
-**Exact algebra: the Wolfram program `check_pair_spin1.wls`** (checks W1 to W10). It treats the state of spin zero and
+**Exact algebra: the Wolfram program `check_pair_spin1.wls`** (checks W1 to W12; the last two give the tensor operator in the states with orbital angular momentum one and two). It treats the state of spin zero and
 the three states of spin one of two particles at rest in the same way as the program of A.6, compares numbers for
 moving particles with the Rust program, and checks the pair matrices of spin one.
 
@@ -2748,9 +2767,9 @@ moving particles with the Rust program, and checks the pair matrices of spin one
 File `code/wolfram/check_pair_spin1.wls`:
 
 ```
-lines    298
-bytes    24362
-sha256   0fb93a59cf151bc36cbc24beef57da62592c2a7ad5be25ce21ec5bd4fd8e574d
+lines    399
+bytes    34553
+sha256   43af33d708ba4baac6c5cbc7e3ada37e67e25a9ed5bee263c5a765cb88e99fc6
 ```
 
 ~~~~
@@ -2764,8 +2783,8 @@ If[$InstallationDirectory =!= "/Applications/Wolfram.app/Contents",
 (* ===========================================================================
    check_pair_spin1.wls  --  PROJECT gq: the forces between a member (+) and a
    member (-) of the dark spinor in the state of SPIN ONE, after the first
-   symmetry breaking.  Exact (symbolic) algebra, checks W1 to W8 and W10; and
-   one numerical comparison with the Rust program pair_spin1 for moving
+   symmetry breaking.  Exact (symbolic) algebra, checks W1 to W8, W10, W11 and W12;
+   and one numerical comparison with the Rust program pair_spin1 for moving
    particles, check W9.
 
    WHY THIS PROGRAM EXISTS.  Until 5 December 2026 the documents of the project
@@ -2854,6 +2873,42 @@ If[$InstallationDirectory =!= "/Applications/Wolfram.app/Contents",
          this for tau_3 only.)  It is unchanged by the rotation R of check F1 of check_pair_forces.wls that leads
          to the field of mass m_star:  R^T P1_a R = P1_a.  And between two particles at rest it gives the three
          states of spin one:  Lam(0)^T (Sing.Sig_a) Lam(0) = -sqrt2 conj(Phi1_a).
+     W11 the states of spin one with orbital angular momentum one.  THE SIGN.  The heavy bosons have no direct
+         term (W5): the matrix element of their force between a pair with the relative momentum k and a pair with
+         the relative momentum q is  -D(q+k) E,  where D is the function of the momentum transferred and E the
+         exchange factor in the spin states, which for slow particles does not depend on the momenta.  For a state
+         that is even under k -> -k this is the matrix element of a force  -D E  that acts at the distance r; for
+         a state that is odd under k -> -k (odd orbital angular momentum) it is that of the force  +D E.  So for
+         odd orbital angular momentum the force of the heavy bosons has the opposite sign: its central part
+         attracts, and the tensor operator is multiplied by  -V_ten.  THE VALUES OF THE TENSOR OPERATOR.  A state
+         of spin one is a vector function psi_a(n) of the direction n; orbital angular momentum one means that its
+         components are linear in n.  Total angular momentum zero: psi = n, and Ten.n = -4 n.  Total angular
+         momentum one: psi = e x n with a constant vector e, and Ten.(e x n) = +2 (e x n).  Total angular momentum
+         two: psi_P = S.n with a constant symmetric traceless matrix S; the tensor operator couples it to the
+         function psi_F = n (n.S.n) - (2/5) S.n, which has orbital angular momentum three:
+             Ten.psi_P = -(2/5) psi_P - 6 psi_F ,      Ten.psi_F = -(8/5) psi_F - (36/25) psi_P ,
+         and the average of psi_F.psi_F over the directions is 6/25 of that of psi_P.psi_P, so that between the
+         two normalized functions the tensor operator is the matrix {{-2/5, -6 sqrt6/5}, {-6 sqrt6/5, -8/5}},
+         whose eigenvalues are 2 and -4.  THE RADIAL EQUATION.  x, e x x and S.x solve Laplace's equation (orbital
+         angular momentum one), and so does x (x.S.x) - (2/5) r^2 S.x (orbital angular momentum three);
+         Laplace[(f(r)/r) psi] = ((f'' - L(L+1) f/r^2)/r) psi  with L(L+1) = 2 and 12.
+     W12 the states of spin one with orbital angular momentum two, and the general rule.  THE RULE: the tensor
+         operator is the matrix Ten = 2 - 6 n n; on a vector along n it is -4, on a vector perpendicular to n it is +2.
+         So, whatever the orbital angular momentum, a state whose spin vector points along n everywhere has the
+         value -4 and a state whose spin vector is perpendicular to n everywhere has the value +2; every state is a
+         sum of the two kinds.  Total angular momentum two, orbital angular momentum two (the state 3D2):
+         psi = n x (S.n) with a constant symmetric traceless matrix S; it is perpendicular to n, so Ten.psi = +2 psi.
+         Total angular momentum three (the coupled state 3D3-3G3): psi_D = T.n.n with a constant symmetric traceless
+         tensor T of three indices, and psi_G = n (T.n.n.n) - (3/7) T.n.n with orbital angular momentum four:
+             Ten.psi_D = -(4/7) psi_D - 6 psi_G ,      Ten.psi_G = -(10/7) psi_G - (72/49) psi_D ,
+         the average of psi_G.psi_G over the directions is 12/49 of that of psi_D.psi_D, so that between the two
+         normalized functions the tensor operator is {{-4/7, -6 sqrt12/7}, {-6 sqrt12/7, -10/7}}.  The general
+         matrix for the total angular momentum J,
+             {{-2(J-1)/(2J+1), 6 sqrt(J(J+1))/(2J+1)}, {6 sqrt(J(J+1))/(2J+1), -2(J+2)/(2J+1)}},
+         has the trace -2 and the determinant -8 for every J, hence the eigenvalues 2 and -4, and it gives the
+         matrices of the checks W8 (J = 1), W11 (J = 2) and of this check (J = 3), up to the sign of the function
+         psi_G or psi_F, which is a matter of convention.  THE RADIAL EQUATION: the functions solve Laplace's
+         equation, and Laplace[(f(r)/r) psi] = ((f'' - L(L+1) f/r^2)/r) psi with L(L+1) = 6 and 20.
    RUN: code/scripts/wolfram_run.sh code/wolfram/check_pair_spin1.wls   (from the top folder of the repository)
    OUTPUT: reports/pair/spin1_checks_wolfram.tsv  (columns: id, what, verdict)
    =========================================================================== *)
@@ -3048,6 +3103,71 @@ Module[{e2 = {{0, 1}, {-1, 0}}, p1, p0, gen, rr, okA, okB, okC, okD, okE},
   record["W10", "pair matrix of spin one, P1_a = (Sing.Sig_a) (x) E: antisymmetric; unchanged by all three generators of dark isospin (no charge of the zeugon, none of the heavy bosons), whereas the pair matrix of spin zero is unchanged by tau_3 only; unchanged by the rotation to the field of mass m_star; between two particles at rest it gives the three states of spin one, Lam(0)^T (Sing.Sig_a) Lam(0) = -sqrt2 conj(Phi1_a)",
    ok[okA && okB && okC && okD && okE]]];
 
+(* ---- W11: the states of spin one with orbital angular momentum one ---- *)
+Module[{nv, xv = {x1, x2, x3}, ev = {e1, e2, e3}, r, ten, sm, psiP, psiF, avg, nP, nF, polyF, zer, f, lap, okA, okB, okC, okD, okE, okF, okG},
+  nv = {Sin[tha] Cos[pha], Sin[tha] Sin[pha], Cos[tha]};
+  ten = Table[2 kd[a, b] - 6 nv[[a]] nv[[b]], {a, 3}, {b, 3}];
+  zer[x_] := Union[Flatten[{Simplify[x]}]] === {0};
+  okA = zer[ten . nv + 4 nv];
+  okB = zer[ten . Cross[ev, nv] - 2 Cross[ev, nv]];
+  sm = {{s11, s12, s13}, {s12, s22, s23}, {s13, s23, -s11 - s22}};
+  psiP = sm . nv; psiF = nv (nv . sm . nv) - (2/5) sm . nv;
+  okC = zer[ten . psiP - (-(2/5) psiP - 6 psiF)] && zer[ten . psiF - (-(8/5) psiF - (36/25) psiP)];
+  avg[x_] := Integrate[x Sin[tha], {tha, 0, Pi}, {pha, 0, 2 Pi}]/(4 Pi);
+  nP = avg[Expand[psiP . psiP]]; nF = avg[Expand[psiF . psiF]];
+  okD = Simplify[nF - (6/25) nP] === 0 && Simplify[avg[Expand[psiP . psiF]]] === 0;
+  (* between the normalized functions: off-diagonal elements -6 sqrt(nF/nP) and -(36/25) sqrt(nP/nF), both -6 sqrt6/5 *)
+  okE = Simplify[-6 Sqrt[6/25] + 6 Sqrt[6]/5] === 0 && Simplify[-(36/25) Sqrt[25/6] + 6 Sqrt[6]/5] === 0 &&
+        Sort[Eigenvalues[{{-2/5, -6 Sqrt[6]/5}, {-6 Sqrt[6]/5, -8/5}}]] === {-4, 2};
+  (* Laplace's equation, and the radial Laplacian *)
+  r = Sqrt[x1^2 + x2^2 + x3^2];
+  polyF = xv (xv . sm . xv) - (2/5) (xv . xv) sm . xv;
+  lap[v_] := Table[Sum[D[v[[a]], {xv[[i]], 2}], {i, 3}], {a, 3}];
+  okF = zer[lap[xv]] && zer[lap[Cross[ev, xv]]] && zer[lap[sm . xv]] && zer[lap[polyF]];
+  okG = Union[Flatten[Simplify[lap[(f[r]/r) xv/r] - ((f''[r] - 2 f[r]/r^2)/r) xv/r, Element[{x1, x2, x3}, Reals]]]] === {0} &&
+        Union[Flatten[Simplify[lap[(f[r]/r) polyF/r^3] - ((f''[r] - 12 f[r]/r^2)/r) polyF/r^3, Element[{x1, x2, x3, s11, s12, s13, s22, s23}, Reals]]]] === {0};
+  record["W11", "spin one with orbital angular momentum one: the tensor operator is -4 for total angular momentum zero (psi = n), +2 for total angular momentum one (psi = e x n), and for total angular momentum two it couples psi_P = S.n to psi_F = n (n.S.n) - (2/5) S.n: Ten.psi_P = -(2/5) psi_P - 6 psi_F, Ten.psi_F = -(8/5) psi_F - (36/25) psi_P, norms in the ratio 6/25, so that between normalized functions it is {{-2/5, -6 sqrt6/5}, {-6 sqrt6/5, -8/5}} with the eigenvalues 2 and -4; the functions solve Laplace's equation with orbital angular momentum one and three, and Laplace[(f/r) psi] = ((f'' - L(L+1) f/r^2)/r) psi with L(L+1) = 2 and 12",
+   ok[okA && okB && okC && okD && okE && okF && okG]]];
+
+(* ---- W12: the states of spin one with orbital angular momentum two, and the general rule ---- *)
+Module[{nv, xv = {x1, x2, x3}, vv = {v1, v2, v3}, r, ten, sm, tsym, t3, psi2, psiD, psiG, tnnn, avg, nD, nG, polyD, polyG, poly2, zer, f, lap, jj, mat,
+   okA, okB, okC, okD, okE, okF, okG},
+  nv = {Sin[tha] Cos[pha], Sin[tha] Sin[pha], Cos[tha]};
+  ten = Table[2 kd[a, b] - 6 nv[[a]] nv[[b]], {a, 3}, {b, 3}];
+  zer[x_] := Union[Flatten[{Simplify[x]}]] === {0};
+  (* the rule: -4 along n, +2 perpendicular to n, for an arbitrary vector v *)
+  okA = zer[ten . (nv (nv . vv)) + 4 nv (nv . vv)] && zer[ten . (vv - nv (nv . vv)) - 2 (vv - nv (nv . vv))];
+  (* 3D2 *)
+  sm = {{s11, s12, s13}, {s12, s22, s23}, {s13, s23, -s11 - s22}};
+  psi2 = Cross[nv, sm . nv];
+  okB = zer[nv . psi2] && zer[ten . psi2 - 2 psi2];
+  (* 3D3-3G3: a symmetric traceless tensor of three indices has seven independent components *)
+  tsym = Table[tt @@ Sort[{a, b, c}], {a, 3}, {b, 3}, {c, 3}];
+  t3 = tsym /. First[Solve[Table[Sum[tsym[[a, a, b]], {a, 3}], {b, 3}] == {0, 0, 0}, {tt[1, 3, 3], tt[2, 3, 3], tt[3, 3, 3]}]];
+  psiD = (t3 . nv) . nv; tnnn = psiD . nv; psiG = nv tnnn - (3/7) psiD;
+  okC = zer[ten . psiD - (-(4/7) psiD - 6 psiG)] && zer[ten . psiG - (-(10/7) psiG - (72/49) psiD)];
+  avg[x_] := Integrate[x Sin[tha], {tha, 0, Pi}, {pha, 0, 2 Pi}]/(4 Pi);
+  nD = avg[Expand[psiD . psiD]]; nG = avg[Expand[psiG . psiG]];
+  okD = Simplify[nG - (12/49) nD] === 0 && Simplify[avg[Expand[psiD . psiG]]] === 0 &&
+        Simplify[-6 Sqrt[12/49] + 6 Sqrt[12]/7] === 0 && Simplify[-(72/49) Sqrt[49/12] + 6 Sqrt[12]/7] === 0;
+  (* the general matrix: trace -2 and determinant -8 for every J; its values for J = 1, 2, 3 *)
+  mat[j_] := {{-2 (j - 1)/(2 j + 1), 6 Sqrt[j (j + 1)]/(2 j + 1)}, {6 Sqrt[j (j + 1)]/(2 j + 1), -2 (j + 2)/(2 j + 1)}};
+  okE = Simplify[Tr[mat[jj]] + 2] === 0 && Simplify[Det[mat[jj]] + 8, jj > 0] === 0 &&
+        Simplify[mat[1] - {{0, Sqrt[8]}, {Sqrt[8], -2}}] === {{0, 0}, {0, 0}} &&
+        Simplify[mat[2] - {{-2/5, 6 Sqrt[6]/5}, {6 Sqrt[6]/5, -8/5}}] === {{0, 0}, {0, 0}} &&
+        Simplify[mat[3] - {{-4/7, 6 Sqrt[12]/7}, {6 Sqrt[12]/7, -10/7}}] === {{0, 0}, {0, 0}};
+  (* Laplace's equation, and the radial Laplacian *)
+  r = Sqrt[x1^2 + x2^2 + x3^2];
+  poly2 = Cross[xv, sm . xv]; polyD = (t3 . xv) . xv; polyG = xv (polyD . xv) - (3/7) (xv . xv) polyD;
+  lap[v_] := Table[Sum[D[v[[a]], {xv[[i]], 2}], {i, 3}], {a, 3}];
+  okF = zer[lap[poly2]] && zer[lap[polyD]] && zer[lap[polyG]];
+  okG = Union[Flatten[Simplify[lap[(f[r]/r) polyD/r^2] - ((f''[r] - 6 f[r]/r^2)/r) polyD/r^2]]] === {0} &&
+        Union[Flatten[Simplify[lap[(f[r]/r) poly2/r^2] - ((f''[r] - 6 f[r]/r^2)/r) poly2/r^2]]] === {0} &&
+        Union[Flatten[Simplify[lap[(f[r]/r) polyG/r^4] - ((f''[r] - 20 f[r]/r^2)/r) polyG/r^4]]] === {0};
+  record["W12", "spin one with orbital angular momentum two, and the rule: Ten = 2 - 6 n n is -4 on a vector along n and +2 on a vector perpendicular to n; the state 3D2, psi = n x (S.n), is perpendicular to n and has Ten = +2; for the total angular momentum three, psi_D = T.n.n and psi_G = n (T.n.n.n) - (3/7) T.n.n obey Ten.psi_D = -(4/7) psi_D - 6 psi_G, Ten.psi_G = -(10/7) psi_G - (72/49) psi_D, norms in the ratio 12/49, so that between normalized functions the matrix is {{-4/7, -6 sqrt12/7}, {-6 sqrt12/7, -10/7}}; the general matrix for the total angular momentum J has the trace -2 and the determinant -8 and gives the matrices for J = 1, 2, 3; the functions solve Laplace's equation, and Laplace[(f/r) psi] = ((f'' - L(L+1) f/r^2)/r) psi with L(L+1) = 6 and 20",
+   ok[okA && okB && okC && okD && okE && okF && okG]];
+  If[! (okA && okB && okC && okD && okE && okF && okG), Print["   parts of W12: ", {okA, okB, okC, okD, okE, okF, okG}]]];
+
 If[! DirectoryQ["reports/pair"], CreateDirectory["reports/pair"]];
 Export["reports/pair/spin1_checks_wolfram.tsv", Prepend[results, {"id", "what", "verdict"}], "TSV"];
 Print["written reports/pair/spin1_checks_wolfram.tsv"];
@@ -3062,11 +3182,11 @@ Execution record of the program `pair_spin1_wolfram`:
 program         pair_spin1_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/check_pair_spin1.wls
-started (UTC)   2026-12-05T12:18:19Z
-run time        9 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T13:37:22Z
+run time        58 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
-output lines    13
-output sha256   dbc4b9fe9293c2973016cf845c7e91682eba639186b9ad308c51e76e0910abc8
+output lines    15
+output sha256   1cb64110f5f1aa91b9d2287bc7a27c175389c0fe24bb24456627707a9565a5b9
 ```
 
 Complete output of this execution (standard output and error output):
@@ -3083,6 +3203,8 @@ W8   verified  tensor operator: Ten_ab(n) = 2 delta_ab - 6 n_a n_b is the matrix
 W9: 480 numbers compared with the Rust program; largest difference 3.1952218648712005*^-13
 W9   verified  moving particles, benchmark, three pairs of momenta, 4 x 4 spin states, five quantities (480 numbers): the projector computation agrees with the Rust program pair_spin1 to 10^-10
 W10  verified  pair matrix of spin one, P1_a = (Sing.Sig_a) (x) E: antisymmetric; unchanged by all three generators of dark isospin (no charge of the zeugon, none of the heavy bosons), whereas the pair matrix of spin zero is unchanged by tau_3 only; unchanged by the rotation to the field of mass m_star; between two particles at rest it gives the three states of spin one, Lam(0)^T (Sing.Sig_a) Lam(0) = -sqrt2 conj(Phi1_a)
+W11  verified  spin one with orbital angular momentum one: the tensor operator is -4 for total angular momentum zero (psi = n), +2 for total angular momentum one (psi = e x n), and for total angular momentum two it couples psi_P = S.n to psi_F = n (n.S.n) - (2/5) S.n: Ten.psi_P = -(2/5) psi_P - 6 psi_F, Ten.psi_F = -(8/5) psi_F - (36/25) psi_P, norms in the ratio 6/25, so that between normalized functions it is {{-2/5, -6 sqrt6/5}, {-6 sqrt6/5, -8/5}} with the eigenvalues 2 and -4; the functions solve Laplace's equation with orbital angular momentum one and three, and Laplace[(f/r) psi] = ((f'' - L(L+1) f/r^2)/r) psi with L(L+1) = 2 and 12
+W12  verified  spin one with orbital angular momentum two, and the rule: Ten = 2 - 6 n n is -4 on a vector along n and +2 on a vector perpendicular to n; the state 3D2, psi = n x (S.n), is perpendicular to n and has Ten = +2; for the total angular momentum three, psi_D = T.n.n and psi_G = n (T.n.n.n) - (3/7) T.n.n obey Ten.psi_D = -(4/7) psi_D - 6 psi_G, Ten.psi_G = -(10/7) psi_G - (72/49) psi_D, norms in the ratio 12/49, so that between normalized functions the matrix is {{-4/7, -6 sqrt12/7}, {-6 sqrt12/7, -10/7}}; the general matrix for the total angular momentum J has the trace -2 and the determinant -8 and gives the matrices for J = 1, 2, 3; the functions solve Laplace's equation, and Laplace[(f/r) psi] = ((f'' - L(L+1) f/r^2)/r) psi with L(L+1) = 6 and 20
 written reports/pair/spin1_checks_wolfram.tsv
 ALL CHECKS VERIFIED
 ~~~~
@@ -3745,7 +3867,7 @@ Execution record of the program `pair_spin1_rust`:
 program         pair_spin1_rust
 language        Rust
 command         cd code/rust/pair_spin1 && timeout -k 10 360 cargo run --release -q
-started (UTC)   2026-12-05T12:18:19Z
+started (UTC)   2026-12-05T13:37:22Z
 run time        0 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    41
@@ -3799,15 +3921,15 @@ ALL CHECKS VERIFIED
 ~~~~
 <!-- GQ:END -->
 
-**Numbers from the fermion operators: the Python program `pair_spin1.py`** (checks J1 to J3).
+**Numbers from the fermion operators: the Python program `pair_spin1.py`** (checks J1 to J5; check J4 shows the opposite sign of the force of the heavy bosons between pair states that are odd under the exchange of the two places).
 
 <!-- GQ:FILE code/python/pair_spin1.py -->
 File `code/python/pair_spin1.py`:
 
 ```
-lines    354
-bytes    16411
-sha256   b1b6996e29950cfd662684187a6f6cce72163afa1b1359c81df2bcded910ecb5
+lines    531
+bytes    28415
+sha256   5424f48304719c5ae685bdedc7c9c8e1e85df1d1f5e6103651cd8c186aa31a4c
 ```
 
 ~~~~
@@ -3865,6 +3987,37 @@ CHECKS
   J3  moving particles, the benchmark of the project at three pairs of momenta: all quantities agree
       with the table of the Rust program (which must have run before; the mass and the mixing angle are
       read from that table, so that both programs use exactly the same numbers)
+  J4  THE SIGN OF THE FORCE OF THE HEAVY BOSONS IN STATES WITH ODD ORBITAL ANGULAR MOMENTUM.  Here the force
+      is built with its dependence on the momentum that the boson carries: for the modes c -> a at the
+      first vertex and d -> b at the second, with p = (momentum of c) - (momentum of a),
+          v[a,b,c,d] = sum_bosons [ rho rho - j.j - (p.j)(p.j)/m_Y^2 ] / (p^2 + m_Y^2) ,
+      rho = U_a^dagger Y U_c, j_i = U_a^dagger alpha_i Y U_c (and the same with b, d), the static field of a
+      massive vector boson; nothing else is put in.  For two slow pairs the program verifies, at two speeds
+      (momenta of 3.5e-5 and of 3.5e-3 times the mass; mass of the boson 1.5 times the unit of these momenta):
+      (a) <q; n'| V |k; n> = F_n'n(k + q), where F(p) = [T - S_ii - p_i p_j S_ij/m_Y^2]/(p^2 + m_Y^2) is built
+          from the factors T, S_ij of particles at rest (check J2): the boson carries the SUM of the two
+          relative momenta, because it turns the member (+) into the member (-);
+      (b) between the combinations |k; n; even> = (|k; n> + |-k; n>)/sqrt2 the element is F(q-k) + F(q+k), which
+          is the element of a force of the strength +F acting at the distance of the two particles; between
+          the combinations |k; n; odd> = (|k; n> - |-k; n>)/sqrt2 it is -[F(q-k) - F(q+k)], the element of
+          a force of the strength -F: THE OPPOSITE SIGN; between an even and an odd combination it vanishes;
+      (c) for comparison, the zeugon (which leaves each member what it is): its element is Z(k - q), and it
+          has the same sign between even and between odd combinations.
+      (|-k; n> is the pair with the member (+) at -k and the member (-) at k.  A state with even orbital
+      angular momentum is made of even combinations, a state with odd orbital angular momentum of odd ones.)
+      These statements hold for slow particles, and the program measures how well.  Between two even or two
+      odd combinations the deviations are of second order in the speed (ten thousand times smaller at the
+      hundred times smaller momenta), for the heavy bosons and for the zeugon alike: the opposite sign in the
+      states with odd orbital angular momentum is exact up to that order.  The deviation of (a), and the
+      element between an even and an odd combination, are of first order in the speed (a hundred times
+      smaller at the hundred times smaller momenta): the force of the heavy bosons has a correction of first
+      order in the speed that connects even with odd combinations.  It is not part of the force for slow
+      particles that the project uses.  Between the state of spin zero and the states of spin one there is no
+      force at the speeds of Part 2 either (the entries <0|n> of the table of Part 2 vanish).
+
+  J5  moving particles (the three pairs of momenta of J3): none of the five quantities has an element
+      between the state of spin zero and a state of spin one (the two currents enter through their trace and
+      through their part along k + q, as in the force)
 
 USE:    python3 code/python/pair_spin1.py      (standard library only; a few seconds)
 OUTPUT: reports/pair/spin1_forces_python.tsv  (quantity, value)
@@ -4000,10 +4153,12 @@ def sandwich_table(modes: list[Mode], op: Matrix) -> Matrix:
 State = dict[tuple[int, int], complex]
 
 
-def pair_state(modes: list[Mode], place: int, n: int, m: float) -> State:
-    """|p; n>: the member (+) at the place `place` (momentum p), the member (-) at the place place+1 (momentum -p)."""
-    first = [i for i, md in enumerate(modes) if md.place == place and md.member == 0]
-    second = [i for i, md in enumerate(modes) if md.place == place + 1 and md.member == 1]
+def pair_state(modes: list[Mode], place: int, n: int, m: float, mirrored: bool = False) -> State:
+    """|p; n>: the member (+) at the place `place` (momentum p), the member (-) at the place place+1 (momentum -p).
+    mirrored: the member (+) at the place place+1 (momentum -p) and the member (-) at the place `place`."""
+    place_plus, place_minus = (place + 1, place) if mirrored else (place, place + 1)
+    first = [i for i, md in enumerate(modes) if md.place == place_plus and md.member == 0]
+    second = [i for i, md in enumerate(modes) if md.place == place_minus and md.member == 1]
     phi = pair_wave(modes[first[0]].p, n, m)
     amp: State = {}
     for i in first:
@@ -4062,6 +4217,107 @@ def kd(a: int, b: int) -> float:
     return 1.0 if a == b else 0.0
 
 
+def combine(x: State, y: State, sign: float) -> State:
+    """(x + sign y)/sqrt2 for two pair states."""
+    out: State = {}
+    for key, val in x.items():
+        out[key] = out.get(key, 0j) + val / ROOT2
+    for key, val in y.items():
+        out[key] = out.get(key, 0j) + sign * val / ROOT2
+    return out
+
+
+def sign_check(k: Vec3, q: Vec3, m: float, c: float, s: float, m_y: float) -> tuple[float, float, float, float, float]:
+    """Check J4 (see the head of the file).  Returns the largest deviations of (a), of (b) between combinations of
+    the same kind, of (b) between an even and an odd combination, and of (c), each divided by the largest element
+    of F(k+q) (for (c): of Z(k-q)); and for (a) the same deviation when k - q is put in the place of k + q."""
+    places = [k, neg(k), q, neg(q)]
+    modes = [Mode(pl, places[pl], member, t, m) for pl in range(4) for member in (0, 1) for t in (0, 1)]
+    t3 = kron(I4, scale(0.5, SIG[2]))
+    y_a = [add(scale(c / 2, kron(I4, SIG[0])), scale(-s / 2, kron(GCH, SIG[1]))),
+           add(scale(c / 2, kron(I4, SIG[1])), scale(s / 2, kron(GCH, SIG[0])))]
+    al8 = [kron(a, S0) for a in ALPHA]
+    t_t3 = sandwich_table(modes, t3)
+    t_y = [sandwich_table(modes, y) for y in y_a]
+    t_jy = [[sandwich_table(modes, mul(al8[i], y)) for i in range(3)] for y in y_a]
+    my2 = m_y * m_y
+
+    def carried(a: int, c_: int) -> Vec3:
+        return (modes[c_].p[0] - modes[a].p[0], modes[c_].p[1] - modes[a].p[1], modes[c_].p[2] - modes[a].p[2])
+
+    def v_heavy(a: int, b: int, c_: int, d: int) -> complex:
+        p = carried(a, c_)
+        out = 0j
+        for n in range(2):
+            out += t_y[n][a][c_] * t_y[n][b][d]
+            pj_a = 0j
+            pj_b = 0j
+            for i in range(3):
+                out -= t_jy[n][i][a][c_] * t_jy[n][i][b][d]
+                pj_a += p[i] * t_jy[n][i][a][c_]
+                pj_b += p[i] * t_jy[n][i][b][d]
+            out -= pj_a * pj_b / my2
+        return out / (dot(p, p) + my2)
+
+    def v_zeugon(a: int, b: int, c_: int, d: int) -> complex:
+        p = carried(a, c_)
+        x = t_t3[a][c_] * t_t3[b][d]
+        return x / dot(p, p) if x != 0 else 0j
+
+    def element_of(vfun, bra: State, ket: State) -> complex:
+        total = 0j
+        for (i, j), aq in bra.items():
+            for (kk, l), ak in ket.items():
+                total += aq.conjugate() * ak * 0.5 * (vfun(i, j, kk, l) - vfun(i, j, l, kk) - vfun(j, i, kk, l) + vfun(j, i, l, kk))
+        return total
+
+    # the factors of particles at rest, and the force F(p) built from them
+    zero: Vec3 = (0.0, 0.0, 0.0)
+    rest = Forces(zero, zero, m, c, s)
+
+    def force(pv: Vec3, nb: int, na: int) -> complex:
+        tr = sum(rest.ys[nb][na][i][i] for i in range(3))
+        lo = sum(rest.ys[nb][na][i][j] * pv[i] * pv[j] for i in range(3) for j in range(3))
+        return (rest.yt[nb][na] - tr - lo / my2) / (dot(pv, pv) + my2)
+
+    def coulomb(pv: Vec3, nb: int, na: int) -> complex:
+        return rest.zrho[nb][na] / dot(pv, pv)
+
+    psum = (k[0] + q[0], k[1] + q[1], k[2] + q[2])
+    pdif = (q[0] - k[0], q[1] - k[1], q[2] - k[2])
+    rng4 = range(4)
+    ket = [pair_state(modes, 0, n, m) for n in rng4]
+    ket_m = [pair_state(modes, 0, n, m, mirrored=True) for n in rng4]
+    bra = [pair_state(modes, 2, n, m) for n in rng4]
+    bra_m = [pair_state(modes, 2, n, m, mirrored=True) for n in rng4]
+    scale_f = max(abs(force(psum, nb, na)) for nb in rng4 for na in rng4)
+    scale_z = max(abs(coulomb(pdif, nb, na)) for nb in rng4 for na in rng4)
+    dev_a = dev_wrong = dev_same = dev_mixed = dev_c = 0.0
+    for nb in rng4:
+        for na in rng4:
+            e = element_of(v_heavy, bra[nb], ket[na])
+            dev_a = max(dev_a, abs(e - force(psum, nb, na)) / scale_f)
+            dev_wrong = max(dev_wrong, abs(e - force(pdif, nb, na)) / scale_f)
+            f_sum, f_dif = force(psum, nb, na), force(pdif, nb, na)
+            z_sum, z_dif = coulomb(psum, nb, na), coulomb(pdif, nb, na)
+            for sb in (1.0, -1.0):
+                for sa in (1.0, -1.0):
+                    eh = element_of(v_heavy, combine(bra[nb], bra_m[nb], sb), combine(ket[na], ket_m[na], sa))
+                    ez = element_of(v_zeugon, combine(bra[nb], bra_m[nb], sb), combine(ket[na], ket_m[na], sa))
+                    if sb != sa:
+                        want_h, want_z = 0j, 0j
+                    elif sa > 0:
+                        want_h, want_z = f_dif + f_sum, z_dif + z_sum
+                    else:
+                        want_h, want_z = -(f_dif - f_sum), z_dif - z_sum
+                    if sb == sa:
+                        dev_same = max(dev_same, abs(eh - want_h) / scale_f)
+                    else:
+                        dev_mixed = max(dev_mixed, abs(eh - want_h) / scale_f)
+                    dev_c = max(dev_c, abs(ez - want_z) / scale_z)
+    return dev_a, dev_same, dev_mixed, dev_c, dev_wrong
+
+
 def read_table(path: Path) -> dict[str, float]:
     out: dict[str, float] = {}
     for line in path.read_text().splitlines()[1:]:
@@ -4117,12 +4373,14 @@ def main() -> int:
     # ---- J3: the benchmark at three pairs of momenta, against the table of the Rust program ----
     rust_path = root / "reports" / "pair" / "spin1_forces_rust.tsv"
     dev3 = float("inf")
+    dev5 = float("inf")
     cases: list[tuple[Vec3, Vec3]] = [((0.1, -0.2, 0.3), (0.25, 0.15, -0.1)), ((0.0, 0.0, 0.4), (0.4, 0.0, 0.0)), ((0.3, 0.4, 0.5), (-0.6, 0.2, 0.7))]
     shown: list[str] = []
     if rust_path.exists():
         rust = read_table(rust_path)
         m, c, s = rust["m_star"], rust["cosine of the mixing angle, m_ds/m_star"], rust["sine of the mixing angle, upsilon_star/m_star"]
         dev3 = 0.0
+        dev5 = 0.0
         for ic, (k, q) in enumerate(cases):
             f = Forces(k, q, m, c, s)
             pp = (k[0] + q[0], k[1] + q[1], k[2] + q[2])
@@ -4134,6 +4392,8 @@ def main() -> int:
                     tag = f"case {ic + 1} <{nb}|{na}>"
                     for qn, x in (("vds", f.vds[nb][na]), ("zrho", f.zrho[nb][na]), ("yt", f.yt[nb][na]), ("ys trace", tr), ("ys longitudinal", lo)):
                         dev3 = max(dev3, abs(x.real - rust[f"{tag} {qn} re"]), abs(x.imag - rust[f"{tag} {qn} im"]))
+                        if (na == 0) != (nb == 0):
+                            dev5 = max(dev5, abs(x))
                         rows.append((f"{tag} {qn} re", f"{x.real:.12e}"))
                         rows.append((f"{tag} {qn} im", f"{x.imag:.12e}"))
             shown.append(f"case {ic + 1}: k = {k}, q = {q}")
@@ -4142,9 +4402,48 @@ def main() -> int:
     else:
         print("the table of the Rust program is not there: run the Rust program pair_spin1 first")
 
+    # ---- J4: the sign of the force of the heavy bosons between odd combinations (slow particles) ----
+    dev4 = float("inf")
+    j4_lines: list[str] = []
+    j4_good = False
+    if rust_path.exists():
+        results4 = []
+        for unit in (1.0e-5, 1.0e-3):
+            k_slow: Vec3 = (0.6 * unit, -0.8 * unit, 1.1 * unit)
+            q_slow: Vec3 = (-0.9 * unit, 0.5 * unit, 0.7 * unit)
+            res = sign_check(k_slow, q_slow, m, c, s, 1.5 * unit)
+            results4.append(res)
+            speed = math.sqrt(dot(k_slow, k_slow)) / m
+            j4_lines.append(f"     momenta of {speed:.2e} times the mass: (a) {res[0]:.2e}   (b) same kind {res[1]:.2e}, even with odd {res[2]:.2e}   (c) {res[3]:.2e}   with F(k-q) in the place of F(k+q): {res[4]:.3f}")
+            tag = f"check J4, momenta of {speed:.2e} times the mass: "
+            rows.append((tag + "(a) <q|V|k> of the heavy bosons minus F(k+q), largest deviation relative to the largest element", f"{res[0]:.3e}"))
+            rows.append((tag + "(a) the same with F(k-q) in the place of F(k+q) (it must be large)", f"{res[4]:.3e}"))
+            rows.append((tag + "(b) heavy bosons between two even or two odd combinations, largest relative deviation", f"{res[1]:.3e}"))
+            rows.append((tag + "(b) heavy bosons between an even and an odd combination, largest relative size", f"{res[2]:.3e}"))
+            rows.append((tag + "(c) zeugon between even and odd combinations, largest relative deviation", f"{res[3]:.3e}"))
+        slow, fast = results4
+        dev4 = max(slow[0], slow[1], slow[2], slow[3])
+        # at the hundred times larger momenta a deviation of first order in the speed is a hundred times larger,
+        # one of second order ten thousand times
+        ratios = [fast[i] / slow[i] for i in (0, 1, 2, 3)]
+        j4_good = (50.0 < ratios[0] < 200.0 and 5.0e3 < ratios[1] < 2.0e4 and 50.0 < ratios[2] < 200.0 and 5.0e3 < ratios[3] < 2.0e4
+                   and slow[4] > 0.1 and fast[4] > 0.1 and max(fast[:4]) < 1e-3)
+        j4_lines.append(f"     ratios of the two rows: (a) {ratios[0]:.1f}   (b) same kind {ratios[1]:.0f}, even with odd {ratios[2]:.1f}   (c) {ratios[3]:.0f}   (100: first order in the speed; 10000: second order)")
+        rows.append(("check J4: ratio of the deviations (a) at the two speeds (100: first order in the speed)", f"{ratios[0]:.3e}"))
+        rows.append(("check J4: ratio of the deviations (b), two even or two odd combinations, at the two speeds (10000: second order in the speed)", f"{ratios[1]:.3e}"))
+        rows.append(("check J4: ratio of the sizes (b), even with odd, at the two speeds (100: first order)", f"{ratios[2]:.3e}"))
+        rows.append(("check J4: ratio of the deviations (c), zeugon, at the two speeds (10000: second order)", f"{ratios[3]:.3e}"))
+
     record("J1", "the four pair states are orthonormal (at rest and for moving particles)", dev1, 1e-12)
     record("J2", "particles at rest: V_ds -s^2 and zeugon -1/4 in all four spin states; heavy bosons T = +c^2/2 (spin zero), -c^2/2 (spin one), S_ij as in check W5", dev2, 1e-12)
     record("J3", "moving particles, benchmark, three pairs of momenta, 4x4 spin states, five quantities: difference from the Rust program", dev3, 1e-10)
+    record("J4", "slow particles, heavy bosons with the momentum they carry: <q|V|k> = F(k+q); between even combinations the force +F, between odd combinations the force -F (the opposite sign); the zeugon has the same sign in both (deviation at the lower speed)", dev4, 1e-5)
+    record("J5", "moving particles, three pairs of momenta: largest element of the five quantities between the state of spin zero and a state of spin one", dev5, 1e-12)
+    for line in j4_lines:
+        print(line)
+    print(f"     J4: the deviations between combinations of the same kind are of second order in the speed, the others of first order, and F(k-q) in the place of F(k+q) fails at both speeds: {'yes' if j4_good else 'NO'}")
+    all_ok = all_ok and j4_good
+    rows.append(("check J4: orders in the speed as stated, and the formula with k - q fails (1 = yes)", f"{1 if j4_good else 0}"))
     print()
     print("PART 2. The benchmark of the project at three pairs of momenta (to be compared with the output of the Rust program)")
     for line in shown:
@@ -4175,11 +4474,11 @@ Execution record of the program `pair_spin1_python`:
 program         pair_spin1_python
 language        Python
 command         timeout -k 10 360 python3 code/python/pair_spin1.py
-started (UTC)   2026-12-05T12:18:19Z
+started (UTC)   2026-12-05T13:37:22Z
 run time        0 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
-output lines    24
-output sha256   bf8588437f18fb5dff4204753c899997d69f4a05492d7b62bd1841d5fdf657b8
+output lines    30
+output sha256   7e634069670bbcee76682c166195c23268669494a09d36088114c1411f873620
 ```
 
 Complete output of this execution (standard output and error output):
@@ -4189,6 +4488,12 @@ PART 1. Checks
 J1   verified  largest deviation  1.11e-15   the four pair states are orthonormal (at rest and for moving particles)
 J2   verified  largest deviation  8.88e-16   particles at rest: V_ds -s^2 and zeugon -1/4 in all four spin states; heavy bosons T = +c^2/2 (spin zero), -c^2/2 (spin one), S_ij as in check W5
 J3   verified  largest deviation  3.20e-13   moving particles, benchmark, three pairs of momenta, 4x4 spin states, five quantities: difference from the Rust program
+J4   verified  largest deviation  2.81e-06   slow particles, heavy bosons with the momentum they carry: <q|V|k> = F(k+q); between even combinations the force +F, between odd combinations the force -F (the opposite sign); the zeugon has the same sign in both (deviation at the lower speed)
+J5   verified  largest deviation  5.95e-17   moving particles, three pairs of momenta: largest element of the five quantities between the state of spin zero and a state of spin one
+     momenta of 3.47e-05 times the mass: (a) 1.76e-06   (b) same kind 1.20e-09, even with odd 2.81e-06   (c) 1.12e-09   with F(k-q) in the place of F(k+q): 0.608
+     momenta of 3.47e-03 times the mass: (a) 1.77e-04   (b) same kind 1.20e-05, even with odd 2.81e-04   (c) 1.12e-05   with F(k-q) in the place of F(k+q): 0.608
+     ratios of the two rows: (a) 100.7   (b) same kind 10000, even with odd 100.0   (c) 10000   (100: first order in the speed; 10000: second order)
+     J4: the deviations between combinations of the same kind are of second order in the speed, the others of first order, and F(k-q) in the place of F(k+q) fails at both speeds: yes
 
 PART 2. The benchmark of the project at three pairs of momenta (to be compared with the output of the Rust program)
 case 1: k = (0.1, -0.2, 0.3), q = (0.25, 0.15, -0.1)

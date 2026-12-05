@@ -1,5 +1,5 @@
 The letters of the mathematics of the document HANDOFF.md
-92 letters; 239 forms at the base level, 130 forms inside subscripts and superscripts.
+92 letters; 242 forms at the base level, 134 forms inside subscripts and superscripts.
 Each entry: the form, and in brackets how often it occurs.
 'base': the letter with what stands in front of it and behind it.
 'script': the letter stands inside the subscript or superscript shown.
@@ -9,7 +9,7 @@ Greek beta, script: e^{i\beta_{\rm A}\gamma^{\rm ch}} [1]
 Greek Delta, base: \Delta_0 [6]   \Delta [2]   \Delta_1 [2]   \Delta_2 [2]   \Delta^2 [1]
       \Delta_0^2 [1]   \Delta_k [1]   \Delta_{k'} [1]
 Greek Delta, script: \varphi_\Delta [1]
-Greek delta, base: \delta^3 [5]   \delta [1]
+Greek delta, base: \delta^3 [5]   \delta [1]   \delta_{ab} [1]
 Greek ell, base: \ell [2]
 Greek ell, script: \xi_\ell [2]   \mathsf s_{\ell,1} [1]   \mathsf s_{\ell,2} [1]   \mathsf
       s_{\ell,3} [1]   \mathsf w_\ell [1]
@@ -65,9 +65,10 @@ sign hbar, base: \hbar [1]
 sign nabla, base: \nabla_\mu [1]
 italic a, base: a_{\rm FL} [2]   \ddot a_{\rm FL} [1]   a^{\rm Lord}_{\mu IJ} [1]   a_{abc}
       [1]   a_{ab}{}^e [1]
-italic a, script: C_{ba} [2]   d_a [2]   )_a [1]   \Gamma_a [1]   a_{abc} [1]   a_{ab} [1]
-      h_a [1]   w_a [1]
-italic b, script: C_{ba} [2]   \gamma_b [2]   a_{abc} [1]   a_{ab} [1]
+italic a, script: C_{ba} [2]   d_a [2]   )_a [1]   \Gamma_a [1]   \delta_{ab} [1]   a_{abc}
+      [1]   a_{ab} [1]   h_a [1]   r_a [1]   w_a [1]
+italic b, script: C_{ba} [2]   \gamma_b [2]   \delta_{ab} [1]   a_{abc} [1]   a_{ab} [1]
+      r_b [1]
 italic C, base: C_{ba}{}^e [2]
 italic c, base: \hat c^{(+)}_{\vec k,\downarrow} [1]   \hat c^{(+)}_{\vec k,\uparrow} [1]
       \hat c^{(-)}_{-\vec k,\downarrow} [1]   \hat c^{(-)}_{-\vec k,\uparrow} [1]   c [1]
@@ -83,7 +84,7 @@ italic f, base: f^2 [4]   f_{\rm A} [4]   f_{\rm A}^2 [1]
 italic f, script: )_a{}^f [1]   d_f [1]
 italic G, base: G_{\rm P} [11]   G_{\rm pair} [5]   G_{\rm crit} [2]   G^{\rm ds}_{\rm like}
       [1]   G^{\rm ds}_{\rm pair} [1]   G_{\rm Newton} [1]   G_{\rm P}^2 [1]
-italic g, base: g_{\rm I} [9]   g_{\rm N} [6]   g [5]   g_{\rm I}^2 [3]   g^{\mu\nu} [1]
+italic g, base: g_{\rm I} [13]   g_{\rm N} [6]   g [5]   g_{\rm I}^2 [3]   g^{\mu\nu} [1]
       g_{\mu\nu} [1]   g_{\rm I}^4 [1]   g_{\rm Lord} [1]   g_{\rm N}^2 [1]
 italic H, base: H_0 [3]   H_{\rm FL} [1]   H_{\rm FL}^2 [1]
 italic h, base: h_a{}^\mu [1]
@@ -108,13 +109,14 @@ italic k, script: \epsilon_k [8]   \epsilon_{k'} [3]   \int_k [3]   \xi^\mp_k [2
 italic L, base: L [3]   L_{\rm Lord} [3]   L^{-1} [1]
 italic M, base: M_{\rm LL} [10]   \bar M_{\rm Pl} [3]   M_{\rm Pl} [2]   M_{\rm Pl}^2 [2]
       M_{\rm Pl}^3 [2]
-italic m, base: m_\star [12]   m_{\rm ds} [9]   m_\star^2 [4]   m_{\rm A} [4]   m_{\mathcal
-      Y} [3]   m_{\rm ds}^2 [3]
+italic m, base: m_\star [15]   m_{\rm ds} [9]   m_\star^2 [4]   m_{\mathcal Y} [4]   m_{\rm
+      A} [4]   m_{\rm ds}^2 [3]
 italic m, script: e^{-m_{\mathcal Y}r} [4]
 italic n, base: n_{\rm N} [2]
 italic P, base: P_{\rm E} [3]   \hat P [2]   \hat P^\dagger [1]
 italic R, base: R [4]   R_{IJ\mu\nu} [1]   R_{\mu\nu\rho}{}^\sigma [1]   R_{\mu\nu} [1]
-italic r, base: r [10]   \vec r [2]   r^3 [2]   r^2 [1]   r_{\rm B}^3 [1]
+italic r, base: r [10]   \vec r [3]   r^3 [2]   r^2 [1]   r_a [1]   r_b [1]   r_{\rm B}^3
+      [1]
 italic r, script: e^{-m_{\mathcal Y}r} [4]
 italic S, base: S_{\rm Lord} [6]   S [2]   S_{\rm Lord}^\dagger [2]   S^{-1} [1]
 italic T, base: T^\iota_{\rm I} [1]   T_{\mu\nu}{}^\rho [1]
@@ -130,7 +132,7 @@ mathbf h, base: \mathbf h [1]   \tilde{\mathbf h} [1]
 mathsf D, base: \mathsf D_{\rm F} [1]
 mathsf E, base: \mathsf E_{\rm LL} [5]
 mathsf J, base: \mathsf J [2]
-mathsf k, base: \mathsf k_{\max} [9]   \mathsf k_{\max}^2 [2]   \mathsf k_{\max}^4 [2]
+mathsf k, base: \mathsf k_{\max} [8]   \mathsf k_{\max}^2 [2]   \mathsf k_{\max}^4 [2]
       \mathsf k_{\max}^6 [2]
 mathsf L, base: \mathsf L [2]   \mathsf L_{\rm LL} [2]
 mathsf S, base: \mathsf S_{\rm LL} [2]
@@ -147,7 +149,7 @@ mathcal K, base: \hat{\mathcal K} [1]
 mathcal X, base: \mathcal X^I [3]   \mathcal X^J [1]
 mathcal Y, base: \mathcal Y^\iota_\mu [2]   \mathcal Y^1_\mu [1]   \mathcal Y^2_\mu [1]
       \mathcal Y^3_\mu [1]   \mathcal Y^\pm [1]   \mathcal Y^{1,2}_\mu [1]
-mathcal Y, script: m_{\mathcal Y} [7]
+mathcal Y, script: m_{\mathcal Y} [8]
 mathcal Z, base: \mathcal Z_\mu [1]
 mathcal Z, script: \alpha_{\mathcal Z} [5]
 mathfrak b, base: \mathfrak b^I{}_\mu [4]
@@ -155,4 +157,4 @@ mathfrak e, base: \mathfrak e^I{}_\mu [2]   \mathfrak e [1]   \mathfrak e_I{}^\m
 mathbb C, base: \mathbb C [3]
 mathbb R, base: \mathbb R^{3,1} [1]
 word Sing, base: \mathsf{Sing} [5]
-word Ten, base: \mathsf{Ten} [1]
+word Ten, base: \mathsf{Ten} [2]

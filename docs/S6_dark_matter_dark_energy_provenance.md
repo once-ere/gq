@@ -33,9 +33,9 @@ made and so changes its fingerprint each time it is made again, although its con
 <!-- GQ:HASH docs/S6_dark_matter_dark_energy.md docs/S6_dark_matter_dark_energy.tex reports/darkenergy/axial_wolfram.tsv reports/darkenergy/results_rust.tsv reports/darkenergy/alpha_curve_rust.tsv reports/darkenergy/quintessence_rust.tsv reports/darkenergy/wz_curves_rust.tsv reports/darkenergy/results_python.tsv reports/darkenergy/results_wolfram.tsv reports/eos/eos_rust.tsv reports/gravity/results_rust.tsv reports/gravity/torsion_wolfram.tsv -->
 ```
 docs/S6_dark_matter_dark_energy.md   (258439 bytes)
-    sha256 8d678277920b6d1f3b92d6af16fb5e5bbc5738368c7122c4f26b072cab5987b3
+    sha256 05480f46e6c5f91e616a4b2eb2e5a4d1c1b54f653b6f5799d90cabb88c1a7940
 docs/S6_dark_matter_dark_energy.tex   (272072 bytes)
-    sha256 e9084966c21a30c31cb052e5a58ea92a28ea4ca5a6be6dc820c004d2cbff7d09
+    sha256 53f28565ce934bac96d39dbee9f959e9db28a86fb96ade41f4c4e3bf7ce222e5
 reports/darkenergy/axial_wolfram.tsv   (2021 bytes)
     sha256 f2c78d6100ec167c7dc2525b841fba9af034880f6ad79dd6e562ad3a806c78d3
 reports/darkenergy/results_rust.tsv   (9224 bytes)
@@ -237,8 +237,8 @@ File `code/scripts/run_all.sh`:
 
 ```
 lines    125
-bytes    8762
-sha256   32b8f0fa464e1e4ae5317f0d3b0c43576f64a7e92dc9efa26242e8979d3b4a1e
+bytes    8764
+sha256   d7673a7982c782408a5c09529cf45ceb7720aa0d4a33256cceeb6ad23ac636f9
 ```
 
 ~~~~
@@ -280,7 +280,7 @@ sha256   32b8f0fa464e1e4ae5317f0d3b0c43576f64a7e92dc9efa26242e8979d3b4a1e
 # last, in this order: manuscript_numbers reads the result tables of all other
 # programs and writes the registry of the numbers of the manuscript,
 # manuscript_figures reads the result tables and that registry and draws the
-# twelve figures, manuscript_make puts the numbers into the text, and
+# thirteen figures, manuscript_make puts the numbers into the text, and
 # manuscript_symbols lists every letter of that text and of the other documents
 # (for rule 8).
 # -----------------------------------------------------------------------------
@@ -685,7 +685,7 @@ Execution record of the program `axial_wolfram`:
 program         axial_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/check_axial.wls
-started (UTC)   2026-12-05T12:17:10Z
+started (UTC)   2026-12-05T13:36:10Z
 run time        2 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    11
@@ -1248,8 +1248,8 @@ Execution record of the program `darkenergy_rust`:
 program         darkenergy_rust
 language        Rust
 command         cd code/rust/darkenergy && timeout -k 10 360 cargo run --release -q
-started (UTC)   2026-12-05T12:17:12Z
-run time        42 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T13:36:12Z
+run time        43 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    64
 output sha256   745d0d72cf998ab3a302296f92c69803e4c2665fad2f66a08be7312d88ea6da8
@@ -1686,7 +1686,7 @@ Execution record of the program `darkenergy_python`:
 program         darkenergy_python
 language        Python
 command         timeout -k 10 360 python3 code/python/darkenergy.py
-started (UTC)   2026-12-05T12:17:54Z
+started (UTC)   2026-12-05T13:36:55Z
 run time        0 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    117
@@ -1978,8 +1978,8 @@ Execution record of the program `darkenergy_wolfram`:
 program         darkenergy_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/darkenergy.wls
-started (UTC)   2026-12-05T12:17:54Z
-run time        5 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T13:36:55Z
+run time        6 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    17
 output sha256   98ff510d69dd3c8634c1cfcc2e5bc19cde0fc1224149479c2398d1a6929dbab0
@@ -2180,7 +2180,7 @@ Execution record of the program `eos_rust`:
 program         eos_rust
 language        Rust
 command         cd code/rust/eos && timeout -k 10 360 cargo run --release -q
-started (UTC)   2026-12-05T12:16:51Z
+started (UTC)   2026-12-05T13:35:48Z
 run time        0 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    13
@@ -2858,7 +2858,7 @@ Execution record of the program `gravity_rust`:
 program         gravity_rust
 language        Rust
 command         cd code/rust/gravity && timeout -k 10 360 cargo run --release -q
-started (UTC)   2026-12-05T12:16:58Z
+started (UTC)   2026-12-05T13:35:57Z
 run time        3 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    85
@@ -3152,7 +3152,7 @@ Execution record of the program `torsion_wolfram`:
 program         torsion_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/check_torsion.wls
-started (UTC)   2026-12-05T12:16:56Z
+started (UTC)   2026-12-05T13:35:55Z
 run time        2 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    14
@@ -4198,43 +4198,43 @@ Execution record of the program `manuscript_symbols_python`:
 program         manuscript_symbols_python
 language        Python
 command         timeout -k 10 360 python3 code/python/manuscript_symbols.py
-started (UTC)   2026-12-05T12:19:39Z
-run time        0 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T13:40:28Z
+run time        1 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    32
-output sha256   be458ac68c7e87582375f1eac4b732c8591b3af44cc1c2c12d1b7073e34cd47c
+output sha256   7d7ee563c6c61c16ca3b80f23e7c58f03f3545dea0f659f46e830ecf2e41580a
 ```
 
 Complete output of this execution (standard output and error output):
 
 ~~~~
 manuscript_symbols: version 2: every letter, also next to another letter and inside subscripts and superscripts
-manuscript_symbols: manuscript/toward_quantum_gravity.tex                 138 letters   671 base forms   399 script forms
+manuscript_symbols: manuscript/toward_quantum_gravity.tex                 138 letters   673 base forms   401 script forms
 manuscript_symbols: docs/S1_dark_sector.md                                 66 letters   183 base forms    77 script forms
 manuscript_symbols: docs/S4_superfluid.md                                  50 letters   133 base forms    38 script forms
 manuscript_symbols: docs/S5_superfluid_modes.md                            53 letters   129 base forms    31 script forms
 manuscript_symbols: docs/S6_dark_matter_dark_energy.md                     83 letters   252 base forms    60 script forms
 manuscript_symbols: docs/S7_Lord_gauge_theory.md                           75 letters   420 base forms   544 script forms
 manuscript_symbols: docs/S8_gravity.md                                     89 letters   393 base forms   329 script forms
-manuscript_symbols: docs/S9_pair_bound_state.md                            47 letters   116 base forms    42 script forms
+manuscript_symbols: docs/S9_pair_bound_state.md                            50 letters   123 base forms    46 script forms
 manuscript_symbols: docs/S1_dark_sector_provenance.md                      40 letters    82 base forms    17 script forms
 manuscript_symbols: docs/S4_superfluid_provenance.md                       26 letters    65 base forms    16 script forms
 manuscript_symbols: docs/S5_superfluid_modes_provenance.md                 51 letters   125 base forms    26 script forms
 manuscript_symbols: docs/S6_dark_matter_dark_energy_provenance.md          57 letters   103 base forms    11 script forms
 manuscript_symbols: docs/S7_Lord_gauge_theory_provenance.md                39 letters    93 base forms    73 script forms
 manuscript_symbols: docs/S8_gravity_provenance.md                          64 letters   106 base forms    46 script forms
-manuscript_symbols: docs/S9_pair_bound_state_provenance.md                 27 letters    44 base forms     4 script forms
+manuscript_symbols: docs/S9_pair_bound_state_provenance.md                 28 letters    46 base forms     4 script forms
 manuscript_symbols: manuscript/toward_quantum_gravity_provenance.md        16 letters    27 base forms     1 script forms
 manuscript_symbols: manuscript/cover_letter.md                              0 letters     0 base forms     0 script forms
 manuscript_symbols: manuscript/cover_letter_provenance.md                   0 letters     0 base forms     0 script forms
 manuscript_symbols: manuscript/submission_information.md                    1 letters     1 base forms     0 script forms
 manuscript_symbols: manuscript/submission_information_provenance.md         1 letters     1 base forms     0 script forms
-manuscript_symbols: TASK_RECORD.md                                         63 letters   115 base forms    41 script forms
-manuscript_symbols: HANDOFF.md                                             92 letters   238 base forms   130 script forms
+manuscript_symbols: TASK_RECORD.md                                         63 letters   117 base forms    41 script forms
+manuscript_symbols: HANDOFF.md                                             92 letters   242 base forms   134 script forms
 manuscript_symbols: provenance/deviations/D1_wolfram_kernel.md              0 letters     0 base forms     0 script forms
 manuscript_symbols: provenance/deviations/D2_made_up_value.md              10 letters    13 base forms     2 script forms
 manuscript_symbols: provenance/deviations/D3_pair_channel.md               29 letters    54 base forms    12 script forms
-manuscript_symbols: provenance/deviations/D4_spin_one_pair.md              21 letters    34 base forms     7 script forms
+manuscript_symbols: provenance/deviations/D4_spin_one_pair.md              21 letters    35 base forms     7 script forms
 manuscript_symbols: provenance/timeouts/T1_check_lord_part2.md             10 letters    10 base forms     7 script forms
 manuscript_symbols: provenance/timeouts/T2_check_gravity_metrics.md         1 letters     1 base forms     0 script forms
 manuscript_symbols: provenance/timeouts/HANDOFF_T1_check_lord_part2.md      4 letters     6 base forms     2 script forms

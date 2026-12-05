@@ -1,6 +1,6 @@
 # Provenance of the submission information for the manuscript "Toward Quantum Gravity"
 Author: PROJECT gq (prepared for Patrick Lee Nash, Ph.D.)
-Date: 5 December 2026, version 4
+Date: 5 December 2026, version 5
 
 ## 0. What this file is
 
@@ -19,7 +19,7 @@ mathematical symbol, which Section 4 defines.
 | title | Submission information for the manuscript "Toward Quantum Gravity" |
 | what it is | the title and the abstract in the form of a submission form; suggested subject headings; the list of the files to upload; the two statements that the journal asks for; what remains for the author to do |
 | what it answers | the part of item [8] of the task of PROJECT gq that asks for "a short file of submission information for the author (title, abstract, PhySH concepts that you suggest, the files to upload)" |
-| version described here | version 4, of 5 December 2026 (version 4 rewrites the item on the pair that condenses in the list of what remains for the author, and adds one document to the suggested Supplemental Material; version 3 had added that item; the abstract and the counts, which a program copies in, changed with the manuscript each time; see Section 8 of this file) |
+| version described here | version 5, of 5 December 2026 (version 5 adds to the item on the pair that condenses what was found in the states with orbital angular momentum, names the document on the bound pairs with its new title, and records an open point about the references of that document; the abstract and the counts, which a program copies in, changed with the manuscript; version 4 rewrites the item on the pair that condenses in the list of what remains for the author, and adds one document to the suggested Supplemental Material; version 3 had added that item; the abstract and the counts, which a program copies in, changed with the manuscript each time; see Section 8 of this file) |
 | writer | the assistant of PROJECT gq, an artificial-intelligence model (Claude, made by Anthropic), working on the author's computer at his request |
 | how the three versions are made | the Markdown file is written by hand, except three blocks that a program copies into it from files written by the programs of the manuscript; the LaTeX file is made from it by the program `md2tex.py`; the PDF file is made from the LaTeX file by pdfLaTeX, run by `latexmk` |
 
@@ -29,16 +29,16 @@ drawn again, because each figure file carries the time at which it was made.
 
 <!-- GQ:HASH manuscript/submission_information.md manuscript/submission_information.tex reports/manuscript/abstract.txt reports/manuscript/build_summary.tsv reports/manuscript/submission_files.tsv -->
 ```
-manuscript/submission_information.md   (17364 bytes)
-    sha256 8ec79cb596d1f2bdbf9454948c398eecdd5f6ad9c2f65d74ce8256e699a55c7f
-manuscript/submission_information.tex   (20912 bytes)
-    sha256 89e570f5771bba1b877b166b0ae5e04bfb535ce8150ba3b04e16aaa4544f1457
-reports/manuscript/abstract.txt   (2612 bytes)
-    sha256 7548c017963334e4eed536e90528288d4970bd5c85492f54eb0e86f1712d7dbd
+manuscript/submission_information.md   (19287 bytes)
+    sha256 646f4166fd714284d3846d4f05c7cfe78bd425ab388f4ee1a5326099032cf6b1
+manuscript/submission_information.tex   (22819 bytes)
+    sha256 88ee3735408d953b3a4ef49d43e2c04bb49158e1f861dee9f989d74df8941b42
+reports/manuscript/abstract.txt   (2716 bytes)
+    sha256 f4ac9fea8e11cb9477f2205d743b68314a30b8fcfaf86b6235fd6adf7d84f614
 reports/manuscript/build_summary.tsv   (589 bytes)
-    sha256 b28fcb1c51f377d1a88ab301c69cd81ecc261d42e16acb7063abdca2b1ccae91
-reports/manuscript/submission_files.tsv   (1711 bytes)
-    sha256 3e662b9577aa717636d7d3b06b3858833cb0df5622d904fc3a6749b6253afaef
+    sha256 c8a3aa41cc9c0a39382af020638f761c76b81d7503fe91dcd0294272d64d9d80
+reports/manuscript/submission_files.tsv   (1832 bytes)
+    sha256 24a3b3f459cfe19d873c143e7d4b216aa08f004d59c1d45189aa51babc2728c7
 ```
 <!-- GQ:END -->
 
@@ -768,8 +768,8 @@ File `reports/manuscript/abstract.txt`:
 
 ```
 lines    25
-bytes    2612
-sha256   7548c017963334e4eed536e90528288d4970bd5c85492f54eb0e86f1712d7dbd
+bytes    2716
+sha256   f4ac9fea8e11cb9477f2205d743b68314a30b8fcfaf86b6235fd6adf7d84f614
 ```
 
 ~~~~
@@ -789,15 +789,15 @@ self-interaction breaks $\mathrm{SU}(2)_{\mathrm{I}}$ to a custodial $\mathrm{U}
 zeugon, attracts the two members of the doublet and binds them. The condensation of their pairs of spin zero into a
 superfluid is treated, in a model with one pairing coupling, by the methods of Hubbard and Stratonovich, of Cornwall,
 Jackiw and Tomboulis, and of Kohn and Sham, which agree. The forces of the model between two dark spinors are
-computed. They do not select the pair of spin zero: for slow particles a pair of spin one is bound more strongly, and
-at the density of our benchmark the self-interaction favours pairs of like members. That the pair of spin zero
-condenses is an assumption. We compute the motion of the pair field, the masses given to the gauge bosons, the
-expanding universe filled with the superfluid, and static balls with the largest mass
-$1.24\,M_{\mathrm{Pl}}^3/\mathsf{k}_{\max}^2$ ($\mathsf{k}_{\max}$: the momentum cutoff). All vacuum energies of the
-first potential are negative. A second potential has a light axial mode of twice the mass parameter of the dark
-spinor; for a cutoff near the Planck mass it acts as thawing dark energy, compatible with the surveys of 2026 at
-stated costs. The gravitational field itself is not quantized here; what is classical and what is quantum is stated
-for every result.
+computed. They do not select the pair of spin zero: for slow particles a pair of spin one is bound more strongly, at
+short distance a tensor force of the heavy gauge bosons makes the lowest state depend on the cutoff, and at the
+density of our benchmark the self-interaction favours pairs of like members. That the pair of spin zero condenses is
+an assumption. We compute the motion of the pair field, the masses given to the gauge bosons, the expanding universe
+filled with the superfluid, and static balls with the largest mass $1.24\,M_{\mathrm{Pl}}^3/\mathsf{k}_{\max}^2$
+($\mathsf{k}_{\max}$: the momentum cutoff). All vacuum energies of the first potential are negative. A second
+potential has a light axial mode of twice the mass parameter of the dark spinor; for a cutoff near the Planck mass it
+acts as thawing dark energy, compatible with the surveys of 2026 at stated costs. The gravitational field itself is
+not quantized here; what is classical and what is quantum is stated for every result.
 ~~~~
 <!-- GQ:END -->
 
@@ -807,20 +807,20 @@ File `reports/manuscript/build_summary.txt`:
 ```
 lines    10
 bytes    850
-sha256   988ac40a498c79b8464e1ed242a45699b57cdea4eb03167bbd637b541849d6c1
+sha256   4033692bd5ee3b5930f3f9edf4ccaa8fddae776bddd5e2a2633484ae3ac44a65
 ```
 
 ~~~~
-pages of the PDF                              41   (the line 'Output written on' of the LaTeX log)
+pages of the PDF                              43   (the line 'Output written on' of the LaTeX log)
 sections                                      13   (counted by tex2md.py)
 appendices                                     4   (counted by tex2md.py)
 displayed equations                          136   (counted by tex2md.py)
-figures                                       12   (counted by tex2md.py)
+figures                                       13   (counted by tex2md.py)
 tables                                        13   (counted by tex2md.py)
 references                                    52   (the entries \bibcite of the .aux file)
-labels compared with the numbers of LaTeX    121   (tex2md.py; all agree, or nothing is written)
-numbers put into the text by a program       641   (the rows of reports/manuscript/numbers_used.tsv)
-exact checks named in the manuscript         161   (the alias nckexact of numbers_used.tsv)
+labels compared with the numbers of LaTeX    122   (tex2md.py; all agree, or nothing is written)
+numbers put into the text by a program       658   (the rows of reports/manuscript/numbers_used.tsv)
+exact checks named in the manuscript         164   (the alias nckexact of numbers_used.tsv)
 ~~~~
 <!-- GQ:END -->
 
@@ -951,51 +951,54 @@ The table it wrote at the last build:
 File `reports/manuscript/submission_files.txt`:
 
 ```
-lines    39
-bytes    2098
-sha256   14a52e8614fa10d6e7f95209420571edfdcadb314cc15e492e4453186bc51745
+lines    42
+bytes    2252
+sha256   abc28a452b8042f0aa6433d29b4cf2e4adb537392053bb40218b238e1a04311d
 ```
 
 ~~~~
 toward_quantum_gravity.tex
     made from: manuscript/toward_quantum_gravity.tex, with the list of references of manuscript/toward_quantum_gravity.bbl put in
-    270479 bytes, sha256 7c31c68290efa5e43fd2788dcfa3a7a618e26200bbe8d60c8440bf29e5fb1280
+    276304 bytes, sha256 2425daf2910c46c70f1e63fd9b11f0645ea5b34e60c0e91ea59f71061cae2610
 fig01.pdf
     made from: figures/ms_first_breaking.pdf (Figure 1)
-    24701 bytes, sha256 a72d49321ee6fab21840a4e4f0aed1a51fc79420e39da7cfa61fc2b779906b60
+    24701 bytes, sha256 e0258e74595d8278632b07fead658cd552783f0d17ab6581d3203b2a7dbd258a
 fig02.pdf
     made from: figures/ms_pair_spin.pdf (Figure 2)
-    21612 bytes, sha256 5fc90b5883924451c90778da3b1395488b0217e71e5de3f905bd3ffe3eb3990a
+    21612 bytes, sha256 1726d64af6c2f6abb6d3803c1176e3d64e4b75fee3f11f47afd8ca8536177612
 fig03.pdf
-    made from: figures/ms_superfluid_potentials.pdf (Figure 3)
-    30245 bytes, sha256 358143600f461f78f8749df13f37f13387afa3d69a9e19c7e257996ba87418f2
+    made from: figures/ms_pair_orbital.pdf (Figure 3)
+    26860 bytes, sha256 72d9ef92b4d0448c6bd5b71670bd813bd50e4a7b051f973f42b8c074b1a23d36
 fig04.pdf
-    made from: figures/ms_amplitude_kernel.pdf (Figure 4)
-    20791 bytes, sha256 d297fbe75505e4bda4dbcafa86b44316379cf90b751f2dc0f15a96736f8fd9d8
+    made from: figures/ms_superfluid_potentials.pdf (Figure 4)
+    30245 bytes, sha256 c7a9f5845a8bcc5aaeea923f9c44a10a8390324968bf470a828dc3188bda106c
 fig05.pdf
-    made from: figures/ms_gap_oscillation.pdf (Figure 5)
-    41341 bytes, sha256 9c759d4d12e91d9a5d17788c955b40d5f4d2b553ecb0cc5f8b7810bb08da3a0f
+    made from: figures/ms_amplitude_kernel.pdf (Figure 5)
+    20791 bytes, sha256 1f087b5057bd766d37d501da2de1c41b7150b9b1c8edde0758aa212639855ae3
 fig06.pdf
-    made from: figures/ms_zeugon_pairing.pdf (Figure 6)
-    22870 bytes, sha256 ad54b01aa0403700764e731e4fb9d71f8cfcb27f4edff5e39a49760f734a2838
+    made from: figures/ms_gap_oscillation.pdf (Figure 6)
+    41341 bytes, sha256 a4fc6b7243f889c6dc4db74b1ad2e92f34e47d4fb9f55759ea73becfee71af22
 fig07.pdf
-    made from: figures/ms_flrw_superfluid.pdf (Figure 7)
-    19732 bytes, sha256 f69c9c77e72d4a4d18fc2b0bb91604d4579c433b16e3d4ffbb6f7acb4760ec82
+    made from: figures/ms_zeugon_pairing.pdf (Figure 7)
+    22870 bytes, sha256 cf1736eecd2e16c5a7fd028f2c8cc7bec899a6eed7491df8d8f2aa072ccf1372
 fig08.pdf
-    made from: figures/ms_mass_radius.pdf (Figure 8)
-    27742 bytes, sha256 08e6bd6d3883afee907439d8739446669efcd6688ab187fc8d91f1c2b2a357bf
+    made from: figures/ms_flrw_superfluid.pdf (Figure 8)
+    19732 bytes, sha256 d0d1a0712ddc2f9f6596f5be95e92a7492e1a78292a9bcb04a00a8830927888d
 fig09.pdf
-    made from: figures/ms_ball_profile.pdf (Figure 9)
-    21249 bytes, sha256 580703f9e3f46b0eb162e928fe245f6fc9b5fd3282aac1f16442c5b281467ff9
+    made from: figures/ms_mass_radius.pdf (Figure 9)
+    27742 bytes, sha256 50d06e79233ce50e2f1a8c2be728befffd533dffa4c06530fd1f922f57db3186
 fig10.pdf
-    made from: figures/ms_dark_energy_w.pdf (Figure 10)
-    25665 bytes, sha256 7a15d077e3746c1d8e6572bc99cf8f061ffa3b7419d61b80e651598977792d7f
+    made from: figures/ms_ball_profile.pdf (Figure 10)
+    21249 bytes, sha256 4db6ce1939b89ea1b28ccab05f795073a85f85315dea455de7a275194a9fbcab
 fig11.pdf
-    made from: figures/ms_w0_wa.pdf (Figure 11)
-    27014 bytes, sha256 6a5e0a439414443e1b9c60226312f64e39ec98e50f74bbf14b15c4f4cfff72bf
+    made from: figures/ms_dark_energy_w.pdf (Figure 11)
+    25665 bytes, sha256 98c7ff3bad9a2d8924c4410a1b5f278dccbb2553f5c6550c0ac6f2ecfe0ebea8
 fig12.pdf
-    made from: figures/ms_axial_start.pdf (Figure 12)
-    24943 bytes, sha256 a43187289b7c148eccc0a1503e30ebf416146f0cf81472c72b3920f7ee754e93
+    made from: figures/ms_w0_wa.pdf (Figure 12)
+    27014 bytes, sha256 daddefb260db77bb78763823fe31bb5321b42cb017e3752bb8f9c5580cf51ad0
+fig13.pdf
+    made from: figures/ms_axial_start.pdf (Figure 13)
+    24943 bytes, sha256 8022ddf6433cd814ca723e79217fd6148674013ab44af779206ea38b12c158ff
 ~~~~
 <!-- GQ:END -->
 
@@ -1123,33 +1126,34 @@ Its output at the last build:
 File `reports/manuscript/build_manuscript.out.txt`:
 
 ```
-lines    34
-bytes    1685
-sha256   f2046a3cae35cb430edbf14b065ea8482a12bc583f8f2d7e9f9faa1c4696b7ae
+lines    36
+bytes    1746
+sha256   ed9b0a9df5cce560b75437d6c736f02ed5054be73d869d78f88c2b41903cd32e
 ```
 
 ~~~~
-742 aliases; table: reports/manuscript/numbers_registry.tsv
+766 aliases; table: reports/manuscript/numbers_registry.tsv
 manuscript_make: wrote manuscript/toward_quantum_gravity.tex from 6 source parts
-manuscript_make: 641 numbers put in (555 different aliases); no decimal number is typed by hand
+manuscript_make: 658 numbers put in (569 different aliases); no decimal number is typed by hand
 manuscript_make: table of the numbers: reports/manuscript/numbers_used.tsv
-build_manuscript: manuscript/toward_quantum_gravity.pdf (41 pages, 0 overfull-box warnings)
-tex2md: wrote manuscript/toward_quantum_gravity.md: 13 sections, 4 appendices, 136 displayed equations, 12 figures, 13 tables, 52 references; all 121 labels have the numbers that LaTeX gave them
-manuscript_submission: wrote manuscript/submission/toward_quantum_gravity.tex (list of references put in) and 12 figures:
+build_manuscript: manuscript/toward_quantum_gravity.pdf (43 pages, 0 overfull-box warnings)
+tex2md: wrote manuscript/toward_quantum_gravity.md: 13 sections, 4 appendices, 136 displayed equations, 13 figures, 13 tables, 52 references; all 122 labels have the numbers that LaTeX gave them
+manuscript_submission: wrote manuscript/submission/toward_quantum_gravity.tex (list of references put in) and 13 figures:
     fig01.pdf  <-  figures/ms_first_breaking.pdf
     fig02.pdf  <-  figures/ms_pair_spin.pdf
-    fig03.pdf  <-  figures/ms_superfluid_potentials.pdf
-    fig04.pdf  <-  figures/ms_amplitude_kernel.pdf
-    fig05.pdf  <-  figures/ms_gap_oscillation.pdf
-    fig06.pdf  <-  figures/ms_zeugon_pairing.pdf
-    fig07.pdf  <-  figures/ms_flrw_superfluid.pdf
-    fig08.pdf  <-  figures/ms_mass_radius.pdf
-    fig09.pdf  <-  figures/ms_ball_profile.pdf
-    fig10.pdf  <-  figures/ms_dark_energy_w.pdf
-    fig11.pdf  <-  figures/ms_w0_wa.pdf
-    fig12.pdf  <-  figures/ms_axial_start.pdf
+    fig03.pdf  <-  figures/ms_pair_orbital.pdf
+    fig04.pdf  <-  figures/ms_superfluid_potentials.pdf
+    fig05.pdf  <-  figures/ms_amplitude_kernel.pdf
+    fig06.pdf  <-  figures/ms_gap_oscillation.pdf
+    fig07.pdf  <-  figures/ms_zeugon_pairing.pdf
+    fig08.pdf  <-  figures/ms_flrw_superfluid.pdf
+    fig09.pdf  <-  figures/ms_mass_radius.pdf
+    fig10.pdf  <-  figures/ms_ball_profile.pdf
+    fig11.pdf  <-  figures/ms_dark_energy_w.pdf
+    fig12.pdf  <-  figures/ms_w0_wa.pdf
+    fig13.pdf  <-  figures/ms_axial_start.pdf
 manuscript_submission: table of the files: reports/manuscript/submission_files.tsv
-build_manuscript: manuscript/submission compiles by itself (41 pages, the same as the manuscript); files:
+build_manuscript: manuscript/submission compiles by itself (43 pages, the same as the manuscript); files:
     fig01.pdf
     fig02.pdf
     fig03.pdf
@@ -1162,6 +1166,7 @@ build_manuscript: manuscript/submission compiles by itself (41 pages, the same a
     fig10.pdf
     fig11.pdf
     fig12.pdf
+    fig13.pdf
     toward_quantum_gravity.tex
 ~~~~
 <!-- GQ:END -->
@@ -2042,6 +2047,7 @@ timeout
 | Version 1 of the document said that the six earlier documents still used some old letters, and listed among the things that remain for the author the decision whether they should be brought into line | That work was done a few hours later, on 5 December 2026, under rule 8 of the task. Version 2 says so in its Section 5, and item 8 of its Section 7 is no longer a decision. Nothing else in the document changed |
 | Version 3 (5 December 2026): the manuscript was corrected after the assistant found a false sentence in it about the forces between two dark spinors (the account is in the provenance file of the manuscript). The abstract changed with it, and the counts (40 pages, 12 tables, 603 numbers, 143 exact checks) | The abstract and the counts of this document are copied in by a program, so they changed by themselves. One item was added by hand to the list of what remains for the author: the decision about the pair that condenses, which the correction leaves to him |
 | Version 4 (5 December 2026): that item of version 3 said that the pair of the paper "is what the forces of the model produce at low density". The sentence was false: it had been written after a comparison of the pairs of spin zero only, and a pair of spin one of the same two members is bound more strongly (the account is in the provenance file of the manuscript). The manuscript was corrected again; the abstract changed with it, and the counts (41 pages, 12 figures, 13 tables, 641 numbers, 161 exact checks) | The abstract and the counts are copied in by a program. The item was rewritten by hand; the document on the bound pairs, written on the same day, was added to the suggested Supplemental Material |
+| Version 5 (5 December 2026): the states of two slow dark spinors with orbital angular momentum were computed, and the manuscript received a paragraph and a figure on them; the abstract changed with it, and the counts (43 pages, 13 figures, 13 tables, 658 numbers, 164 exact checks). While this version was prepared the assistant saw that the eleven references of the document on the bound pairs, which version 4 had added to the suggested Supplemental Material, are not in the reference list of the manuscript, although the journal asks for that | The abstract and the counts are copied in by a program. By hand: the title of the document on the bound pairs in the table of the Supplemental Material; a paragraph "One point is open here" below that table, which says what is missing and that it is the next thing the assistant does; and four sentences added to the item on the pair that condenses in the list of what remains for the author |
 
 ## 9. How the document meets the rules of the project
 

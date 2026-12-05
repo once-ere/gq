@@ -1,10 +1,10 @@
 The letters of the mathematics of the document docs/S9_pair_bound_state.md
-49 letters; 121 forms at the base level, 46 forms inside subscripts and superscripts.
+50 letters; 123 forms at the base level, 46 forms inside subscripts and superscripts.
 Each entry: the form, and in brackets how often it occurs.
 'base': the letter with what stands in front of it and behind it.
 'script': the letter stands inside the subscript or superscript shown.
 
-Greek alpha, base: \alpha_{\mathcal Z} [15]   \alpha_{\mathcal Z}^2 [1]
+Greek alpha, base: \alpha_{\mathcal Z} [19]   \alpha_{\mathcal Z}^2 [1]
 Greek chi, base: \chi_k [10]   \chi_{k'} [4]   \chi_k^2 [3]
 Greek Delta, base: \Delta_k [7]   \Delta_k^2 [1]   \Delta_{k'} [1]
 Greek delta, base: \delta^3 [10]   \delta_{ab} [1]
@@ -20,13 +20,13 @@ Greek Psi, base: \hat\Psi_{\rm ds} [6]   \bar{\hat\Psi}_{\rm ds} [3]   \hat\Psi^
       T}_{\rm ds} [1]   \hat\Psi_{\rm ds}^\dagger [1]
 Greek sigma, base: \vec\sigma_{(+)} [7]   \vec\sigma_{(-)} [7]
 Greek tau, base: \tau_3 [4]   \tau_\iota [2]
-Greek theta, base: \theta_\star [52]
+Greek theta, base: \theta_\star [59]
 Greek upsilon, base: \upsilon_\star [5]   \upsilon_\star^2 [1]
-Greek varrho, base: \varrho [23]   \varrho^2 [4]
-Greek varrho, script: e^{-m_{\mathcal Y}r_{\rm B}\varrho} [2]   e^{-\varrho/2} [1]
+Greek varrho, base: \varrho [27]   \varrho^2 [16]
+Greek varrho, script: e^{-m_{\mathcal Y}r_{\rm B}\varrho} [3]   e^{-\varrho/2} [1]
       e^{-\varrho} [1]   e^{-m_{\mathcal Y}r_{\rm B}\,\varrho} [1]
 Greek xi, base: \xi^-_k [14]
-sign hbar, base: \hbar [1]
+sign hbar, base: \hbar [2]
 sign nabla, base: \nabla^2 [1]
 italic a, base: a [1]
 italic a, script: \delta_{ab} [1]   r_a [1]
@@ -35,18 +35,19 @@ italic b, script: \delta_{ab} [1]   r_b [1]
 italic c, base: \hat c^{(\pm)}_{\vec k,s} [2]   \hat c^{(+)}_{\vec k,\downarrow} [1]   \hat
       c^{(+)}_{\vec k,\uparrow} [1]   \hat c^{(-)}_{-\vec k,\downarrow} [1]   \hat
       c^{(-)}_{-\vec k,\uparrow} [1]   \hat c^{(\pm)\dagger}_{\vec k,s} [1]   c [1]
-italic d, base: d [3]   d^2 [3]   d^3 [1]
-italic E, base: E_{\rm Ry} [30]   E_{\rm b} [30]   E^-_k [9]   E'_{\rm b} [5]
-italic e, base: e^{-m_{\mathcal Y}r} [3]   e^{-m_{\mathcal Y}r_{\rm B}\varrho} [2]
+italic d, base: d [5]   d^2 [5]   d^3 [1]
+italic E, base: E_{\rm Ry} [36]   E_{\rm b} [31]   E^-_k [9]   E'_{\rm b} [5]
+italic e, base: e^{-m_{\mathcal Y}r} [6]   e^{-m_{\mathcal Y}r_{\rm B}\varrho} [3]
       e^{-\varrho/2} [1]   e^{-\varrho} [1]   e^{-m_{\mathcal Y}r_{\rm B}\,\varrho} [1]
-italic f, base: f^2 [7]   f [4]
+italic f, base: f^2 [9]   f [5]
 italic G, base: G_{\rm P} [10]   G_{\rm pair} [7]   G_{\rm Newton} [3]   G_{\rm pair}^{-1}
       [2]   G_{\rm Newton}^{-1/2} [1]
-italic g, base: g_{\rm I} [37]   g_{\rm I}^2 [13]   g_{\rm N} [4]   g_{\rm I}^4 [2]   g_{\rm
+italic g, base: g_{\rm I} [50]   g_{\rm I}^2 [13]   g_{\rm N} [4]   g_{\rm I}^4 [2]   g_{\rm
       N}^2 [2]
 italic H, base: \hat H [2]
 italic i, base: i [4]
-italic k, base: \vec k [14]   \vec k' [10]   k^2 [6]   k [5]
+italic J, base: J_3 [4]   J_5 [2]
+italic k, base: \vec k [17]   \vec k' [13]   k^2 [6]   k [5]
 italic k, script: \xi^-_k [14]   \chi_k [13]   E^-_k [9]   \Delta_k [8]   \int_k [8]
       \int_{k'} [5]   \chi_{k'} [4]   \epsilon_k [3]   \hat P_{\vec k} [2]   \hat
       c^{(\pm)}_{\vec k,s} [2]   \sum_{\vec k,\vec k'} [2]   \Delta_{k'} [1]   \hat
@@ -55,32 +56,32 @@ italic k, script: \xi^-_k [14]   \chi_k [13]   E^-_k [9]   \Delta_k [8]   \int_k
       c^{(-)}_{-\vec k,\uparrow} [1]   \hat c^{(\pm)\dagger}_{\vec k,s} [1]   \sum_{\vec
       k,s,\pm} [1]
 italic M, base: M_{\rm Pl}^2 [3]   M_{\rm Pl} [2]
-italic m, base: m_\star [40]   m_{\mathcal Y} [24]   m_{\mathcal Y}^2 [8]   m_{\rm ds} [5]
+italic m, base: m_\star [46]   m_{\mathcal Y} [28]   m_{\mathcal Y}^2 [8]   m_{\rm ds} [5]
       m_\star^2 [3]   m_{\rm ds}^2 [1]
-italic m, script: e^{-m_{\mathcal Y}r} [3]   e^{-m_{\mathcal Y}r_{\rm B}\varrho} [2]
+italic m, script: e^{-m_{\mathcal Y}r} [6]   e^{-m_{\mathcal Y}r_{\rm B}\varrho} [3]
       e^{-m_{\mathcal Y}r_{\rm B}\,\varrho} [1]
 italic n, base: n_{\rm N} [10]
 italic P, base: \hat P_{\vec k} [2]   \hat P^\dagger_{\vec k} [1]   \hat P_{\vec k'} [1]
-italic r, base: r [26]   r_{\rm B} [24]   \vec r [20]   r_{\rm c} [9]   r_{\rm B}^3 [7]
-      r^3 [4]   r^2 [3]   r_a [1]   r_b [1]   r_{\rm B}^2 [1]
-italic r, script: e^{-m_{\mathcal Y}r} [3]   e^{-m_{\mathcal Y}r_{\rm B}\varrho} [2]
+italic r, base: r [37]   r_{\rm B} [24]   \vec r [21]   r_{\rm c} [10]   r^3 [7]   r_{\rm
+      B}^3 [7]   r^2 [6]   r_a [1]   r_b [1]   r_{\rm B}^2 [1]
+italic r, script: e^{-m_{\mathcal Y}r} [6]   e^{-m_{\mathcal Y}r_{\rm B}\varrho} [3]
       e^{-m_{\mathcal Y}r_{\rm B}\,\varrho} [1]
 italic s, base: s [1]
 italic s, script: \hat c^{(\pm)}_{\vec k,s} [2]   \hat c^{(\pm)\dagger}_{\vec k,s} [1]
       \sum_{\vec k,s,\pm} [1]
-italic V, base: V_{\rm c} [15]   V_{\rm ten} [7]   V_{(+)(-)} [4]   V_{\rm ds} [4]   V^{\rm
+italic V, base: V_{\rm ten} [19]   V_{\rm c} [15]   V_{(+)(-)} [6]   V_{\rm ds} [4]   V^{\rm
       CJT}_{\rm eff} [3]   V^{\rm HS}_{\rm eff} [3]   V_{(+)(+)} [2]
-italic v, base: v_{\rm ten} [5]   v_{\rm cen} [4]
-mathsf d, base: \mathsf d [6]
+italic v, base: v_{\rm ten} [7]   v_{\rm cen} [4]
+mathsf d, base: \mathsf d [7]
 mathsf E, base: \mathsf E_{\rm LL} [2]
-mathsf k, base: \mathsf k_{\max} [75]   \mathsf k_{\max}^2 [11]   \mathsf k_{\rm F} [3]
+mathsf k, base: \mathsf k_{\max} [127]   \mathsf k_{\max}^2 [14]   \mathsf k_{\rm F} [3]
       \mathsf k_{\max}^3 [2]   \mathsf k_{\rm F}^3 [1]
 mathsf q, base: \mathsf q^2 [8]   \mathsf q [2]
 mathsf T, script: \hat\Psi^{\mathsf T} [1]
-mathsf u, base: \mathsf u [17]
+mathsf u, base: \mathsf u [24]
 mathcal Y, base: \mathcal Y^1_\mu [4]   \mathcal Y^2_\mu [4]   \mathcal Y^3_\mu [2]
-mathcal Y, script: m_{\mathcal Y} [38]
+mathcal Y, script: m_{\mathcal Y} [46]
 mathcal Z, base: \mathcal Z_\mu [3]
-mathcal Z, script: \alpha_{\mathcal Z} [16]
+mathcal Z, script: \alpha_{\mathcal Z} [20]
 word Sing, base: \mathsf{Sing} [2]
-word Ten, base: \mathsf{Ten} [4]
+word Ten, base: \mathsf{Ten} [7]

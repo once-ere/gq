@@ -18,25 +18,26 @@ italic	e	base	e^{-m_{\mathcal Y}r}	3
 italic	f	base	f^2	5
 italic	f	base	f	2
 italic	G	base	G_{\rm P}	5
-italic	g	base	g_{\rm I}	5
+italic	g	base	g_{\rm I}	7
 italic	g	base	g_{\rm I}^2	2
 italic	g	base	g_{\rm I}^4	1
-italic	m	base	m_{\mathcal Y}	6
-italic	m	base	m_\star	5
+italic	m	base	m_\star	9
+italic	m	base	m_{\mathcal Y}	7
 italic	m	script	e^{-m_{\mathcal Y}r}	3
 italic	r	base	r	12
 italic	r	base	\vec r	6
+italic	r	base	r^3	2
 italic	r	base	r_{\rm c}	2
 italic	r	base	r^2	1
-italic	r	base	r^3	1
 italic	r	base	r_{\rm B}	1
 italic	r	script	e^{-m_{\mathcal Y}r}	3
 italic	V	base	V_{\rm ten}	4
 italic	V	base	V_{\rm ds}	2
 mathsf	k	base	\mathsf k_{\max}	12
+mathsf	k	base	\mathsf k_{\max}^2	1
 mathcal	Y	base	\mathcal Y^1_\mu	1
 mathcal	Y	base	\mathcal Y^2_\mu	1
-mathcal	Y	script	m_{\mathcal Y}	9
+mathcal	Y	script	m_{\mathcal Y}	10
 mathcal	Z	base	\mathcal Z_\mu	1
 mathcal	Z	script	\alpha_{\mathcal Z}	7
 word	Ten	base	\mathsf{Ten}	4

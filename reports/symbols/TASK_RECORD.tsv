@@ -123,6 +123,7 @@ italic	r	base	\vec r	2
 italic	r	base	r	2
 italic	r	base	r_{\rm B}	2
 italic	r	base	r^2	1
+italic	r	base	r^3	1
 italic	r	base	r_{\rm c}	1
 italic	S	base	S_{\rm Lord}	3
 italic	S	base	S_{\rm Lord}^\dagger	1
@@ -137,16 +138,17 @@ mathbf	g	base	\mathbf g	10
 mathbf	g	base	\tilde{\mathbf g}	4
 mathbf	h	base	\mathbf h	1
 mathbf	h	base	\tilde{\mathbf h}	1
-mathsf	d	base	\mathsf d	1
+mathsf	d	base	\mathsf d	2
 mathsf	E	base	\mathsf E_{\rm LL}	1
 mathsf	k	base	\mathsf k_{\max}	2
+mathsf	k	base	\mathsf k_{\max}^2	1
 mathsf	L	base	\mathsf L_{\rm LL}	2
 mathsf	p	base	\mathsf p	1
 mathsf	q	base	\mathsf q	1
 mathsf	S	base	\mathsf S_{\rm LL}	2
 mathsf	S	base	\mathsf S	1
 mathsf	S	base	\mathsf S^{-1}	1
-mathsf	u	base	\mathsf u	1
+mathsf	u	base	\mathsf u	2
 mathcal	B	base	\mathcal B_\mu	1
 mathcal	Y	base	\mathcal Y^3_\mu	1
 mathcal	Y	base	\mathcal Y^\iota_\mu	1

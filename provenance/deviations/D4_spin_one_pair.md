@@ -1,6 +1,6 @@
 # Provenance note D4: the pair of spin one had not been examined, and the sentence that the forces of the model select the pair of the project at low density is false
 Author: PROJECT gq (for Patrick Lee Nash, Ph.D.)
-Date: 5 December 2026, version 1
+Date: 5 December 2026, version 2 (version 2 adds Section 10: the states with orbital angular momentum, which version 1 named as not examined, were computed)
 
 ## 1. The rule
 
@@ -105,8 +105,8 @@ project is not an estimate.
 The sentences of the table at the head of this section are therefore false as they stand. What is true: at low
 density the zeugon binds a member $(+)$ and a member $(-)$, in both spin states; among the pairs of spin zero it
 selects the pair of the project; and the forces of the model as a whole prefer the pair of spin one to the pair of
-spin zero. (All of this is for states without orbital angular momentum. The states with orbital angular momentum
-have not been computed; Section 6, point 6.)
+spin zero. (All of this is for states without orbital angular momentum. When version 1 of this note was written the
+states with orbital angular momentum had not been computed; Section 10 says what was found when they were.)
 
 ## 4. Why the assistant did it
 
@@ -199,7 +199,7 @@ that distinguishes the pair of the project from the two pairs of like members.
    opposite sign, because it is an exchange force. In the state of spin one with orbital angular momentum one and
    total angular momentum zero the tensor operator has the value $-4$, so that the tensor force attracts there, twice
    as strongly as in the pair of spin one without orbital angular momentum. For a small hard core that state may
-   lie lower still. This is the next computation.
+   lie lower still. This is the next computation. (Done since: Section 10.)
 
 ## 7. What was corrected
 
@@ -253,3 +253,59 @@ programs were written, and it did not pause. This is the third incident under ru
 one matter. The reading is stated here as a reading, so that the owner can overrule it; if he says that rule 2 means
 a pause every time, the assistant pauses. What it holds back until he decides is everything that would change the
 model or the conclusions of the manuscript beyond the corrections of Section 7.
+
+## 10. Added in version 2: the states with orbital angular momentum
+
+**Why this section exists.** Point 6 of Section 6 said that the states with orbital angular momentum had not been
+examined and that one of them might lie lower for a small hard core. They were computed on the same day, in this
+order: first the exact checks, then the three programs, and only then the sentences. Nothing of what follows was
+written into a document before the programs agreed.
+
+**What was computed.** The lowest state of each of the nine kinds of state of a member $(+)$ and a member $(-)$ in which
+a part of the wave function has the orbital angular momentum zero, one or two, for six gauge couplings and with a
+hard core of a chosen radius, by the three programs of Section 5 for the binding energies (`code/rust/pair_bound`,
+`code/python/pair_bound.py`, `code/wolfram/pair_bound.wls`), after two new exact checks of the tensor operator in
+these states (W11 and W12 of `code/wolfram/check_pair_spin1.wls`) and a new check, with the fermion operators and no
+sign put in by hand, that the force of the heavy bosons has the opposite sign between pair states that are odd under
+the exchange of the two places (J4 of `code/python/pair_spin1.py`).
+
+**What was found.**
+
+1. In the states with odd orbital angular momentum the force of the heavy bosons has the opposite sign (check J4:
+   up to corrections of second order in the speed of the particles).
+2. In the state of spin one with the orbital angular momentum one and the total angular momentum zero the tensor
+   operator has the value $-4$ (check W11). The tensor force, with its sign reversed, attracts there like
+   $-33.60/(\mathsf k_{\max}^2r^3)$ at distances below $1/m_{\mathcal Y}$, twice as strongly as in the pair of spin one.
+3. With a hard core of one and a half cutoff lengths or more, the states with orbital angular momentum one are bound
+   by about a quarter of a Rydberg energy and those with two by about a ninth, as with the zeugon alone. The pair of
+   spin one remains the most strongly bound of the nine kinds of state, and the pair of the project the second.
+4. With a smaller hard core the state of point 2 falls below all the others. It is bound as strongly as the pair of
+   spin one when the radius of the core is between $1.42$ and $1.47$ cutoff lengths (for the gauge couplings from $0.5$
+   to $4$); the forces of short range alone, without the zeugon, bind it when the core is smaller than $1.41$ to $1.31$
+   cutoff lengths. Its binding energy then grows very fast: for $g_{\rm I}=1$ it is $0.105\,m_\star$ at $1.3$ cutoff lengths and
+   $1.50\,m_\star$ at one cutoff length; for $g_{\rm I}=2$ it is $0.120\,m_\star$ and $1.53\,m_\star$.
+5. The three programs agree: the Python program with all 168 binding energies of the seven kinds of state with
+   orbital angular momentum to $7.1\times10^{-9}$ of their values, the Wolfram program with the 120 of them that it computes
+   to $6.7\times10^{-9}$; ten of the radii of point 4 were computed again by the Python program and twelve by the Wolfram
+   program, with relative differences below $5.0\times10^{-9}$.
+
+**What this changes.** The sentence of Section 3 that the forces of the model prefer the pair of spin one to the pair
+of spin zero stays true. What is no longer known is which state of two slow dark spinors is the lowest: it is the
+pair of spin one if the hard core that stands for the cutoff is larger than about $1.4$ cutoff lengths, and the state
+of point 2 if it is smaller. The model does not fix that radius, and where the state of point 2 is the lowest its
+binding energy is of the order of the mass, where the treatment for slow particles does not hold. For the three ways
+forward of Section 8: the first is unchanged. The second, to build the project on the pair of spin one, now needs
+first the answer to the question whether the pair of spin one is the lowest state. The third is unchanged. The
+computation that all three need, and that the last paragraph of Section 8 names, has become more urgent: the
+two-body problem with the momentum cutoff of the model itself and with the forces for particles of any speed.
+
+**A correction of numbers.** The same work showed that six numbers which the Rust program printed for the critical
+radius of the hard core of the pair of spin one were wrong in their fifth and sixth decimals (the search for the
+state of zero binding energy had not gone far enough out). This note gives these radii with three decimals
+(Section 3), which did not change.
+
+**Under rule 2.** No sentence of the documents was false in this matter: they said that these states had not been
+examined and that one might lie lower. The fault that this note records, a conclusion drawn before the list of the
+states was complete, would have been repeated if the words "the lowest state is a pair of spin one" had stood
+without the condition "among the states without orbital angular momentum"; the last build before the push of
+version 1 had put that condition into every such sentence.

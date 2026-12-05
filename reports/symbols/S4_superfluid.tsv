@@ -149,7 +149,7 @@ italic	X	base	X^{\mathsf T}	1
 italic	x	base	x	2
 italic	x	script	e^{i\varphi_\Delta(x)}	1
 mathsf	E	base	\mathsf E_{\rm LL}	5
-mathsf	k	base	\mathsf k_{\max}	12
+mathsf	k	base	\mathsf k_{\max}	14
 mathsf	k	base	\mathsf k_{\max}^2	10
 mathsf	k	base	\mathsf k_{\rm F}	5
 mathsf	k	base	\mathsf k_{\max}^4	2

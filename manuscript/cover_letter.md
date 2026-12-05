@@ -1,6 +1,6 @@
 # Cover letter for the manuscript "Toward Quantum Gravity"
 Author: PROJECT gq (prepared for Patrick Lee Nash, Ph.D.)
-Date: 5 December 2026, version 4
+Date: 5 December 2026, version 5
 
 ## 0. What this file is
 
@@ -43,8 +43,9 @@ quantized field, the dark spinor, which carries no charge of the Standard Model.
    in a model with one pairing coupling, by three methods (Hubbard and Stratonovich; Cornwall, Jackiw and Tomboulis;
    Kohn and Sham), which agree. The forces of the model between two dark spinors are computed, and the paper says
    plainly what they give: for slow particles a pair of spin one is bound more strongly than the pair of spin zero,
-   and at the density of the benchmark the self-interaction favours pairs of like members; that the pair of spin
-   zero condenses is an assumption.
+   which state of two slow dark spinors is the lowest depends on how the model is cut off at short distance, and at
+   the density of the benchmark the self-interaction favours pairs of like members; that the pair of spin zero
+   condenses is an assumption.
 4. The motion of the pair field, the masses that the condensate gives to the gauge bosons, an expanding universe
    filled with the superfluid, and static balls with a largest mass are computed.
 5. Every field of the model is examined as a candidate for dark matter and for dark energy. A light collective mode
@@ -58,12 +59,12 @@ classical and what is quantum.
 field, and on candidates for dark matter and dark energy, which are subjects of the journal.
 
 **How the results were checked.** Every equation that a program can check was checked in exact or symbolic
-arithmetic (161 checks, listed in an appendix), and every number was computed by at least two programs written
+arithmetic (164 checks, listed in an appendix), and every number was computed by at least two programs written
 independently, in different programming languages and with different numerical methods, wherever that was possible.
 The programs, the records of their executions and their complete outputs are public; the Data Availability statement
 of the manuscript names the repository.
 
-**Length and form.** The manuscript has 41 pages in the two-column form of the journal and 12 figures. Four
+**Length and form.** The manuscript has 43 pages in the two-column form of the journal and 13 figures. Four
 appendices (definitions of all technical terms, a list of all symbols, worked examples of every kind of object that
 the paper uses, and the list of the computer checks) make it readable for a first-year doctoral student without any
 other source. If the editors prefer, the first three appendices can be moved to the Supplemental Material.
@@ -107,9 +108,9 @@ memory. If the manuscript is changed, the letter is compared with these outputs 
 
 | number in the letter | where it comes from |
 |:--|:--|
-| 161 checks | the sum of the numbers of rows of the fourteen tables that the programs of exact checks write, less one row of one of them, which is a comparison of numbers and not an exact check; the manuscript prints the same number in the caption of its table of checks, where a program puts it |
-| 41 pages | the line "manuscript/toward_quantum_gravity.pdf (41 pages, 0 overfull-box warnings)" printed by the script that builds the manuscript |
-| 12 figures | the line "... 12 figures, 13 tables, 52 references ..." printed by the program that makes the Markdown form of the manuscript |
+| 164 checks | the sum of the numbers of rows of the fourteen tables that the programs of exact checks write, less one row of one of them, which is a comparison of numbers and not an exact check; the manuscript prints the same number in the caption of its table of checks, where a program puts it |
+| 43 pages | the line "manuscript/toward_quantum_gravity.pdf (43 pages, 0 overfull-box warnings)" printed by the script that builds the manuscript |
+| 13 figures | the line "... 13 figures, 13 tables, 52 references ..." printed by the program that makes the Markdown form of the manuscript |
 
 The statements about the policy of the journal on AI tools (that substantive use must be disclosed in the paper with
 the name and the version of the tool, with how it was directed and how its output was verified, and that an AI tool

@@ -1,6 +1,6 @@
 # Handoff of PROJECT gq: how to continue
 Author: PROJECT gq (for Patrick Lee Nash, Ph.D.)
-Date: 5 December 2026, version 7
+Date: 5 December 2026, version 8
 
 ## 1. The first things to know
 
@@ -41,18 +41,18 @@ quote at most a short phrase.
 
 | item of the task | state | files |
 |:--|:--|:--|
-| rule 8: registry of symbols | done (version 10; versions 9 and 10 add the symbols of the forces between two dark spinors and of the bound pairs). Since version 8: the manuscript, the six earlier documents, their provenance files and their figures use the letters of the registry; a program lists every letter of each (Section 5.4) | `docs/MASTER_provenance.*`, `code/python/manuscript_symbols.py`, `reports/symbols/` |
+| rule 8: registry of symbols | done (version 11; versions 9 and 10 add the symbols of the forces between two dark spinors and of the bound pairs, version 11 the names of the states such as ${}^3{\rm P}_0$). Since version 8: the manuscript, the six earlier documents, their provenance files and their figures use the letters of the registry; a program lists every letter of each (Section 5.4) | `docs/MASTER_provenance.*`, `code/python/manuscript_symbols.py`, `reports/symbols/` |
 | [7](i)-(iv): Lord's paper | done, version 3, with its provenance file | `docs/S7_Lord_gauge_theory.*`, `docs/S7_Lord_gauge_theory_provenance.*` |
-| [1]-[3], first part: dark spinor, group, potential, first breaking, the pair | done, version 8 (version 7 added the forces at short distance after the fault of note D3; version 8 adds the pairs of spin one after the fault of note D4), with its provenance file | `docs/S1_dark_sector.*`, `docs/S1_dark_sector_provenance.*` |
-| [4], [5] first part: the superfluid by three methods | done, version 6 (corrected after the faults of notes D3 and D4: its Section 5.1 gives what the potential does in the pair channels and says that the pair of spin one is bound more strongly at low density), with its provenance file | `docs/S4_superfluid.*`, `docs/S4_superfluid_provenance.*` |
+| [1]-[3], first part: dark spinor, group, potential, first breaking, the pair | done, version 9 (version 9 adds a paragraph on the states with orbital angular momentum; version 7 added the forces at short distance after the fault of note D3; version 8 adds the pairs of spin one after the fault of note D4), with its provenance file | `docs/S1_dark_sector.*`, `docs/S1_dark_sector_provenance.*` |
+| [4], [5] first part: the superfluid by three methods | done, version 7 (version 7 adds a sixth consequence on the states with orbital angular momentum; corrected after the faults of notes D3 and D4: its Section 5.1 gives what the potential does in the pair channels and says that the pair of spin one is bound more strongly at low density), with its provenance file | `docs/S4_superfluid.*`, `docs/S4_superfluid_provenance.*` |
 | [7](v)-(vi): coupling to gravity | done, version 3 (with the author's definition of XXX), with its provenance file | `docs/S8_gravity.*`, `docs/S8_gravity_provenance.*` |
 | [3], [6]: dark matter and dark energy | done, version 3, with its provenance file (results: Section 4.6) | `docs/S6_dark_matter_dark_energy.*`, `docs/S6_dark_matter_dark_energy_provenance.*` |
-| [5], rest | done, version 5 (the heavy bosons and the potential were added to its estimate of the pairing strength after the fault of note D3; the sentence on the pair at low density was corrected after the fault of note D4), with its provenance file (field equation of the pair field in time, amplitude mode, gauge bosons in the superfluid, strength of the pairing; results in Section 4.7) | `docs/S5_superfluid_modes.*`, `docs/S5_superfluid_modes_provenance.*` |
-| [3], [4] at low density: the bound pairs of two slow dark spinors, spin zero and spin one | done, version 1, with its provenance file (results: Section 4.9) | `docs/S9_pair_bound_state.*`, `docs/S9_pair_bound_state_provenance.*` |
-| [8]: the manuscript | done and pushed (Section 5.3; since the fault of note D4 with a subsection on the bound pairs of both spins, a thirteenth table and a twelfth figure): manuscript, its provenance file, the folder of the files to upload, cover letter and submission information with their provenance files. Not submitted: the author does that | `manuscript/`, `reports/manuscript/` |
+| [5], rest | done, version 6 (version 6 adds a point on the states with orbital angular momentum; the heavy bosons and the potential were added to its estimate of the pairing strength after the fault of note D3; the sentence on the pair at low density was corrected after the fault of note D4), with its provenance file (field equation of the pair field in time, amplitude mode, gauge bosons in the superfluid, strength of the pairing; results in Section 4.7) | `docs/S5_superfluid_modes.*`, `docs/S5_superfluid_modes_provenance.*` |
+| [3], [4] at low density: the bound pairs of two slow dark spinors, spin zero and spin one, and the states with orbital angular momentum | done, version 2 (version 2 adds the states with orbital angular momentum), with its provenance file (results: Section 4.9) | `docs/S9_pair_bound_state.*`, `docs/S9_pair_bound_state_provenance.*` |
+| [8]: the manuscript | done and pushed (Section 5.3; since the fault of note D4 with a subsection on the bound pairs of both spins, a thirteenth table and a twelfth figure; since the states with orbital angular momentum were computed, with a paragraph on them and a thirteenth figure: 43 pages, 164 exact checks): manuscript, its provenance file, the folder of the files to upload, cover letter and submission information with their provenance files. Not submitted: the author does that | `manuscript/`, `reports/manuscript/` |
 | incidents | two runs exceeded 360 seconds (notes T1, T2, each with a handoff); one deviation from rule 0 (note D1); one value written without a computation, with a false statement about it (note D2), after which the assistant paused as rule 2 requires; the owner ended the pause 41 minutes later (Section 8, item 4); **one false statement about the forces in the pair channel, written without a computation (note D3; Sections 4.8, 5.6 and 8, item 9), and a second one in its correction: that the forces select the pair of the project at low density, written after a comparison of the pairs of spin zero only (note D4; Section 4.9)**, both reported at once and corrected without a pause, for the reason given in that note | `provenance/timeouts/`, `provenance/deviations/` |
 
-All 41 programs of the repository are executed by `code/scripts/run_all.sh` (about three and a half minutes), which records each
+All 41 programs of the repository are executed by `code/scripts/run_all.sh` (about five minutes), which records each
 execution in `reports/runs/`. All documents are rebuilt by `code/scripts/build_all.sh`.
 
 ## 3. What must be remembered about Lord's paper
@@ -217,7 +217,7 @@ pair channel. It does. What three programs established (exact checks F1 to F8 of
   of the project is an assumption. The numbers of the superfluid (Sections 4.4, 4.7) are those of a model with one
   coupling and are not changed.
 
-**4.9 The bound pairs of two slow dark spinors: spin zero and spin one (note D4; document S9).**
+**4.9 The bound pairs of two slow dark spinors: spin zero, spin one, and the states with orbital angular momentum (note D4; document S9, version 2).**
 
 - *States.* A member $(+)$ and a member $(-)$ without orbital angular momentum have four spin states: spin zero (the
   pair of the project; symmetric in the dark-isospin labels) and three of spin one (antisymmetric in the labels;
@@ -231,15 +231,34 @@ pair channel. It does. What three programs established (exact checks F1 to F8 of
   exchange). The difference of the two strengths, $2+\tfrac23\sin^2\theta_\star+2\cos^2\theta_\star$, is positive for every mixing angle.
 - *Consequence.* Among the states without orbital angular momentum, the lowest state of a slow member $(+)$ and a slow
   member $(-)$ has spin one (variational argument; confirmed in every case computed).
-- *States with orbital angular momentum one: NOT YET COMPUTED, DO THIS NEXT.* For odd orbital angular momentum the force
-  of the heavy bosons changes sign (exchange force). Spin one, orbital angular momentum one, total angular momentum
-  zero: the tensor operator is $-4$ and the sign is reversed, so the tensor force there is $4V_{\rm ten}$, an attraction
-  $-33.6/r^3$ at short distance against the centrifugal $2/(m_\star r^2)$. A scratch run (not a program of the repository, so
-  no number of it may be quoted in a document) indicates that the forces of short range alone bind this state for
-  a hard core below about $1.4/\mathsf k_{\max}$, that is, before the state without orbital angular momentum (critical core $0.918$),
-  and that for larger cores all states with orbital angular momentum one are bound by about a quarter of a Rydberg
-  energy. To do: the single-channel problems for the four states with orbital angular momentum one in the three
-  programs `pair_bound`, exact checks of the tensor values, and a section in document S9.
+- *States with orbital angular momentum: computed* (names as in spectroscopy: ${}^3{\rm P}_0$ is spin one, orbital angular
+  momentum one, total angular momentum zero; the pair of the project is ${}^1{\rm S}_0$, the pair of spin one
+  ${}^3{\rm S}_1$-${}^3{\rm D}_1$). (i) For odd orbital angular momentum the force of the heavy bosons changes its sign, because it is
+  an exchange force: the boson carries the sum of the two relative momenta (check J4 of `pair_spin1.py`, fermion
+  operators, exact up to second order in the speed). The contact terms do not act there. (ii) On the three states
+  of spin one $\mathsf{Ten}=2\delta_{ab}-6r_ar_b/r^2$: $-4$ where the spin vector is along $\vec r$, $+2$ where it is perpendicular
+  (checks W11, W12). ${}^3{\rm P}_0$: $-4$; ${}^3{\rm P}_1$: $+2$; ${}^3{\rm D}_2$: $+2$; coupled states with total angular momentum 2 and 3:
+  matrices with rows $(-\tfrac25,\tfrac65\sqrt6)$, $(\tfrac65\sqrt6,-\tfrac85)$ and $(-\tfrac47,\tfrac67\sqrt{12})$, $(\tfrac67\sqrt{12},-\tfrac{10}7)$; centrifugal
+  terms 2, 6, 12, 20 for orbital angular momentum 1 to 4. (iii) So ${}^3{\rm P}_0$ has the tensor force $4V_{\rm ten}\to-33.60/r^3$,
+  an attraction, and an attractive central force of the heavy bosons. (iv) Results (three programs `pair_bound`,
+  168 binding energies agree to $7.1\times10^{-9}$ of their values): for a hard core of 1.5 cutoff lengths or more the
+  states with orbital angular momentum one and two are bound by about $\tfrac14$ and $\tfrac19$ of a Rydberg energy and the
+  pair of spin one is the lowest of the nine kinds of state. Critical radius of the core (zeugon off) for
+  $g_{\rm I}=1$: 1.408 (${}^3{\rm P}_0$), 0.918 (${}^3{\rm S}_1$-${}^3{\rm D}_1$), 0.742 (${}^3{\rm P}_2$-${}^3{\rm F}_2$), 0.374 (${}^3{\rm D}_2$), 0.249 (${}^3{\rm D}_3$-${}^3{\rm G}_3$); the
+  pure inverse-cube force gives $4\times14.393/6.380162^2=1.4143$ for ${}^3{\rm P}_0$ (first zero of the Bessel function of
+  order 3; check U10). ${}^3{\rm P}_0$ and the pair of spin one are bound equally at a core of 1.417 to 1.473 cutoff
+  lengths ($g_{\rm I}=0.5$ to 4; 1.423 for $g_{\rm I}=1$). Below that ${}^3{\rm P}_0$ is the lowest: $0.0106\,m_\star$ at 1.4, $0.105\,m_\star$ at
+  1.3, $1.50\,m_\star$ at 1.0 ($g_{\rm I}=1$). (v) **Conclusion: which state is the lowest is decided at the cutoff; the
+  hard core cannot say.** (vi) Also found by check J4: a correction of first order in the speed to the force of
+  the heavy bosons that connects even with odd wave functions within the states of spin one; not included
+  anywhere. Check J5: no force between spin zero and spin one for moving particles. (An argument that was not
+  written into any document, to be checked before use: the model is unchanged under a reflection of space combined
+  with a rotation by half a turn about the first axis of dark isospin, which exchanges the members $(+)$ and $(-)$;
+  on a pair of one member $(+)$ and one member $(-)$ this operation exchanges the two spins and leaves the relative
+  momentum, so it separates spin zero from spin one exactly, while the orbital parity is not conserved. The states
+  ${}^1{\rm S}_0$ and ${}^3{\rm P}_0$ are each alone in their sector.) (vii) An accuracy fault corrected: the critical radii of the
+  pair of spin one are 0.936864, 0.917960, 0.896388, 0.874258, 0.831475, 0.792314 (the search must go out to
+  $4\times10^{7}/m_{\mathcal Y}$; check K11).
 - *Numbers* (three programs `pair_bound` with three methods, agreement $6.1\times10^{-9}$; units: Bohr radius $234.70/g_{\rm I}^2$,
   Rydberg energy $4.2383\times10^{-5}g_{\rm I}^4$). $g_{\rm I}=1$: spin zero 0.9286 (0.9227 with the hard core 0.978 of its contact terms);
   spin one with the central force alone 0.9717 (a lower bound); with the tensor force and a hard core of 3, 2, 1.5, 1
@@ -313,14 +332,24 @@ provenance file prints the list of the letters of its document). Four things to 
 **5.6 The stage in progress (5 December 2026): what the forces of the model themselves give.** The author's order in
 force: "push everything you have to repo NOW , then continue all stages and do not stop". Done: the forces in all
 pairs of spin zero (note D3, Section 4.8); the forces in the pair of spin one and the bound pairs of both spins for
-slow particles (note D4, Section 4.9, document S9). Next, in this order:
+slow particles (note D4, Section 4.9, document S9); the states with orbital angular momentum one and two (Section
+4.9, document S9 version 2). Next, in this order:
 
+0. *The references of document S9 in the manuscript.* The manuscript names S9 as Supplemental Material, and the
+   journal asks that every reference cited there be in the reference list of the article. The references of S9
+   (Schroedinger 1926; Numerov 1924; Johnson 1978; Ritz 1909; Rarita and Schwinger 1941; Landau and Lifshitz,
+   Quantum Mechanics; Leggett 1980; Nozieres and Schmitt-Rink 1985; Comte and Nozieres 1982; Balian and Werthamer
+   1963; Leggett 1975) are not yet in the list. Add them to `manuscript/toward_quantum_gravity.bib`, compare each
+   with a record on the internet as the other 52 were (Section 5.3 of the provenance file of the manuscript), cite
+   each where it belongs in Section VII of the manuscript, and correct the counts of references in the cover
+   letter, the submission information and the provenance files.
 1. *The two-body problem with the cutoff of the model.* In place of the hard core: the momenta of the particles
    limited to $\mathsf k_{\max}$, as everywhere in the model, and the forces for particles of any speed (for spin zero the closed
    forms F3 to F6 exist; for spin one the three programs `pair_spin1` give the matrix elements at any momenta, and
    they agree to $3\times10^{-13}$). The equation is the linear gap equation of Section 4.9 with the kinetic energy
-   $2(\epsilon_k-m_\star)$; partial waves: orbital angular momentum zero for spin zero, zero and two for spin one. This
-   settles the binding energy of the pair of spin one within the model, which the hard core cannot.
+   $2(\epsilon_k-m_\star)$; partial waves: every state of Section 4.9, above all the pair of spin one and the state ${}^3{\rm P}_0$,
+   whose order the hard core cannot decide. Watch for a binding energy near or above $2m_\star$: a pair of zero or
+   negative energy would concern the vacuum of the model. This is now the most important open computation.
 2. *The dense gas at the benchmark.* The gap equation with a coupling that depends on the momenta,
    $\Delta_k=\int_{k'}G_{\rm pair}(\vec k,\vec k')\Delta_{k'}/E^-_{k'}$, for the pair of the project, for pairs of like members and for the pair of spin
    one, with the forces of Sections 4.8 and 4.9 and screening. Known in advance: the long-range magnetic part of the
@@ -330,7 +359,8 @@ slow particles (note D4, Section 4.9, document S9). Next, in this order:
    spin states).
 3. *Lesson of notes D3 and D4.* Before writing that the forces "select" anything: list every term of the Lagrangian
    and every state of the two particles (kinds, total spin, orbital angular momentum), and say in the document which
-   were examined.
+   were examined. And compute before writing: for the states with orbital angular momentum this was done, and no
+   sentence had to be withdrawn.
 
 New symbols are registered in the MASTER provenance first.
 
@@ -412,4 +442,8 @@ program: `run_all.sh`, then `build_all.sh`, then commit and push.
    take the pair of spin one as the pair of the project and work out its condensate (a vector order parameter);
    (c) change the model so that its forces favour the pair of spin zero (items [3] and [5] of the task allow a new
    potential or a new gauge group). Not answered yet. Do not change the model, the benchmark or the conclusions of
-   the manuscript beyond the corrections of notes D3 and D4 before he answers.
+   the manuscript beyond the corrections of notes D3 and D4 before he answers. Since the states with orbital
+   angular momentum were computed (Section 4.9), way (b) is no longer clear-cut: for a hard core below about 1.4
+   cutoff lengths the state ${}^3{\rm P}_0$ lies below the pair of spin one. The author was told this in the thread on
+   5 December 2026, without a new question: the two-body problem with the cutoff of the model (Section 5.6, step 1)
+   must be solved before the three ways can be weighed again.

@@ -102,5 +102,64 @@ g_I   core       spin zero    spin one, central     spin one, tensor   the same,
 4     3        0.593950295          0.633685588          0.642502154              0.642502154          0.197669442
 V6  verified  spin zero and spin one with the same hard core: largest difference from the Rust program 6.06e-09; largest excess over it 2.86e-10; no value falls on the finer grid (largest fall 0.0e+00)
 
+V7  verified  method B with a centrifugal term, hydrogen: eps = 0.249999999874, 0.111111111110, 0.062499999999 (exact 1/4, 1/9, 1/16); largest error 1.26e-10
+
+States with orbital angular momentum, lowest state of each kind, with the same hard cores (method B); E_b/E_Ry
+g_I   core               1P1              3P0              3P1          3P2-3F2              1D2              3D2          3D3-3G3
+0.5   1          0.250001677 240679.875906888      0.249999161      0.250000854      0.111111111      0.111111111      0.111111111
+0.5   1.5        0.250001677      0.250004256      0.249999161      0.250000850      0.111111111      0.111111111      0.111111111
+0.5   2          0.250001676      0.250003712      0.249999161      0.250000848      0.111111111      0.111111111      0.111111111
+0.5   3          0.250001673      0.250003618      0.249999160      0.250000842      0.111111111      0.111111111      0.111111111
+1     1          0.250024175  15152.230179692      0.249988010      0.250012942      0.111111108      0.111111112      0.111111109
+1     1.5        0.250024144      0.250093823      0.249988008      0.250012704      0.111111108      0.111111112      0.111111109
+1     2          0.250024085      0.250061243      0.249987999      0.250012555      0.111111108      0.111111112      0.111111109
+1     3          0.250023849      0.250056057      0.249987937      0.250012201      0.111111108      0.111111112      0.111111109
+1.5   1          0.250111008   3024.187625044      0.249945663      0.250063123      0.111111075      0.111111121      0.111111093
+1.5   1.5        0.250110609      0.250686521      0.249945633      0.250060398      0.111111075      0.111111121      0.111111093
+1.5   2          0.250109862      0.250320610      0.249945523      0.250058724      0.111111075      0.111111121      0.111111093
+1.5   3          0.250106967      0.250269602      0.249944769      0.250054810      0.111111075      0.111111121      0.111111093
+2     1          0.250320475    968.861114494      0.249846102      0.250194984      0.111110932      0.111111162      0.111111023
+2     1.5        0.250317960      0.253237729      0.249845919      0.250179734      0.111110932      0.111111162      0.111111023
+2     2          0.250313379      0.251040262      0.249845262      0.250170567      0.111110932      0.111111162      0.111111023
+2     3          0.250296320      0.250791393      0.249840845      0.250149505      0.111110932      0.111111162      0.111111023
+3     1          0.251381811    196.963450126      0.249373309      0.250974667      0.111109497      0.111111601      0.111110311
+3     1.5        0.251346764      0.303245823      0.249371014      0.250804676      0.111109497      0.111111600      0.111110311
+3     2          0.251287574      0.255357971      0.249363020      0.250708429      0.111109496      0.111111598      0.111110310
+3     3          0.251088829      0.253200353      0.249311969      0.250498059      0.111109491      0.111111587      0.111110305
+4     1          0.253810166     64.346497951      0.248404542      0.253127491      0.111103872      0.111113448      0.111107511
+4     1.5        0.253578174      0.550792979      0.248391110      0.252206226      0.111103870      0.111113434      0.111107508
+4     2          0.253224853      0.266005030      0.248346093      0.251728076      0.111103862      0.111113404      0.111107497
+4     3          0.252188519      0.257114099      0.248078118      0.250754316      0.111103788      0.111113240      0.111107410
+V8  verified  states with orbital angular momentum: largest difference from the Rust program 7.08e-09; largest excess over it 6.71e-12 (both relative to the larger of the value and 1)
+
+g_I = 1    core 1.4/k_max: state 3P0: E_b/E_Ry = 107.222771
+g_I = 1    core 1.3/k_max: state 3P0: E_b/E_Ry = 1065.227052
+g_I = 1    core 1.2/k_max: state 3P0: E_b/E_Ry = 3153.318100
+g_I = 1    core 1.1/k_max: state 3P0: E_b/E_Ry = 7264.253428
+g_I = 2    core 1.4/k_max: state 3P0: E_b/E_Ry = 12.559698
+g_I = 2    core 1.3/k_max: state 3P0: E_b/E_Ry = 75.688696
+g_I = 2    core 1.2/k_max: state 3P0: E_b/E_Ry = 209.693678
+g_I = 2    core 1.1/k_max: state 3P0: E_b/E_Ry = 470.781600
+g_I = 0.5  radius of equal binding of the Rust program 1.417084/k_max: E_b/E_Ry of 3P0 minus that of 3S1-3D1 is +7.285e-02 at 0.999999 times that radius and -7.270e-02 at 1.000001 times
+g_I = 1    radius of equal binding of the Rust program 1.423254/k_max: E_b/E_Ry of 3P0 minus that of 3S1-3D1 is +4.203e-03 at 0.999999 times that radius and -4.206e-03 at 1.000001 times
+g_I = 1.5  radius of equal binding of the Rust program 1.431213/k_max: E_b/E_Ry of 3P0 minus that of 3S1-3D1 is +7.849e-04 at 0.999999 times that radius and -7.858e-04 at 1.000001 times
+g_I = 2    radius of equal binding of the Rust program 1.440089/k_max: E_b/E_Ry of 3P0 minus that of 3S1-3D1 is +2.413e-04 at 0.999999 times that radius and -2.416e-04 at 1.000001 times
+g_I = 3    radius of equal binding of the Rust program 1.457984/k_max: E_b/E_Ry of 3P0 minus that of 3S1-3D1 is +4.815e-05 at 0.999999 times that radius and -4.821e-05 at 1.000001 times
+g_I = 4    radius of equal binding of the Rust program 1.472729/k_max: E_b/E_Ry of 3P0 minus that of 3S1-3D1 is +1.637e-05 at 0.999999 times that radius and -1.639e-05 at 1.000001 times
+V9  verified  3P0 below its critical radius: largest relative difference from the Rust program 4.39e-08; the radius of equal binding lies within one part in a million of that of the Rust program: yes
+
+The radius of the hard core below which the forces of short range alone bind a state (units of 1/k_max), method B
+g_I = 1    3P0      1.4082042   Rust program 1.4082041
+g_I = 1    3S1-3D1  0.9179601   Rust program 0.9179601
+g_I = 1    3P2-3F2  0.7416853   Rust program 0.7416853
+g_I = 1    3D2      0.3735792   Rust program 0.3735792
+g_I = 1    3D3-3G3  0.2494229   Rust program 0.2494229
+g_I = 2    3P0      1.3846795   Rust program 1.3846795
+g_I = 2    3S1-3D1  0.8742578   Rust program 0.8742578
+g_I = 2    3P2-3F2  0.7413709   Rust program 0.7413709
+g_I = 2    3D2      0.3720258   Rust program 0.3720258
+g_I = 2    3D3-3G3  0.2490163   Rust program 0.2490163
+V10 verified  critical radii of the hard core: largest relative difference from the Rust program 4.95e-09
+
 written reports/pair/bound_python.tsv
 ALL CHECKS VERIFIED

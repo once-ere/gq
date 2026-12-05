@@ -1,6 +1,6 @@
-# Two slow dark spinors held together by the zeugon: the bound pairs of spin zero and of spin one, and the regime of low density
+# Two slow dark spinors held together by the zeugon: the bound pairs of spin zero and of spin one, the states with orbital angular momentum, and the regime of low density
 Author: PROJECT gq (prepared for Patrick Lee Nash, Ph.D.)
-Date: 5 December 2026, version 1
+Date: 5 December 2026, version 2 (version 2 adds the states with orbital angular momentum: Sections 2.6 and 6.3 and Figure 5; it also corrects the fifth decimal of six numbers that version 1 printed in its appendix, which Section 11 records)
 
 ## 0. What this document is
 
@@ -19,9 +19,17 @@ spinors that move slowly, which is the situation at low density. It contains:
    project.** This is the main finding of the document, and it corrects a sentence of the earlier documents of the
    project, which said that at low density the forces of the model select the pair of the project. That sentence had
    been written after an examination of the pairs of spin zero only;
-4. many pairs at low density (Section 7): the three methods of item [4] all lead to the equation of one pair; the
+4. **the states with orbital angular momentum** of the same two members (Sections 2.6 and 6.3): all nine kinds of
+   state in which a part of the wave function has the orbital angular momentum zero, one or two. In the states with
+   odd orbital angular momentum the force of the heavy gauge bosons has the opposite sign. In one of them (spin one,
+   orbital angular momentum one, total angular momentum zero) the tensor force attracts twice as strongly as in the
+   pair of spin one. **When the hard core that stands for the cutoff of the model is smaller than about 1.4 cutoff
+   lengths, this state lies below all the others, and its binding energy is then no longer small compared with the
+   mass.** Which state of two dark spinors is the lowest therefore depends on the forces at distances of about one
+   cutoff length, where the treatment for slow particles ends. This is the second finding of the document;
+5. many pairs at low density (Section 7): the three methods of item [4] all lead to the equation of one pair; the
    gap is half the binding energy of the pair;
-5. where the density used elsewhere in the project stands in the units of the pair (Section 8): far outside this
+6. where the density used elsewhere in the project stands in the units of the pair (Section 8): far outside this
    regime.
 
 Every symbol is defined in Section 1. Every number was produced by a program that is printed in full in Appendix A
@@ -74,7 +82,19 @@ line that joins the two particles, and it mixes states whose orbital angular mom
 The *chemical potential* is the energy needed to add one particle. A *quasi-particle* is the elementary fermionic
 excitation of a condensate of pairs; the *gap* is the smallest energy of a quasi-particle. *Spin zero* and *spin one*:
 the two values that the total spin of two particles of spin one half can have; there is one state of spin zero and
-there are three of spin one.
+there are three of spin one. *Orbital angular momentum*: the angular momentum of the motion of the two particles
+around each other; in units in which $\hbar=1$ it is a whole number, zero or positive. A radial function that belongs
+to the orbital angular momentum one, two, three, four feels, in addition to the forces, the *centrifugal term*
+$2/\varrho^2$, $6/\varrho^2$, $12/\varrho^2$, $20/\varrho^2$ (with the distance $\varrho$ of the table below). *Total angular momentum*:
+the sum of the orbital angular momentum and of the total spin; here also a whole number.
+
+**Names of the states.** This document uses the names that are usual in spectroscopy. A state of two particles is
+named by a symbol such as ${}^3{\rm P}_0$: the upper number is twice the total spin plus one (1 for spin zero, 3 for spin
+one); the upright capital letter gives the orbital angular momentum (S, P, D, F, G for 0, 1, 2, 3, 4); the lower
+number is the total angular momentum. Two names joined by a dash, as in ${}^3{\rm S}_1$-${}^3{\rm D}_1$, name one state whose wave
+function has two parts with different orbital angular momenta, which the tensor force couples. The pair of the
+project is the state ${}^1{\rm S}_0$; the pair of spin one of Section 6 is the state ${}^3{\rm S}_1$-${}^3{\rm D}_1$; the state of item 4 of
+Section 0 is ${}^3{\rm P}_0$.
 
 | symbol | meaning |
 |:--|:--|
@@ -93,7 +113,9 @@ there are three of spin one.
 | $r_{\rm B}$, $E_{\rm Ry}$ | the Bohr radius and the Rydberg energy of the pair (Section 3) |
 | $\varrho$ | the distance in units of the Bohr radius, $\varrho=r/r_{\rm B}$ |
 | $v_{\rm cen}(\varrho)$, $v_{\rm ten}(\varrho)$ | the central potential energy of the pair of spin one, and $V_{\rm ten}$, each in units of the Rydberg energy and as a function of $\varrho$ (Section 3) |
-| $\mathsf u(\varrho)$, $\mathsf d(\varrho)$ | the radial functions of the pair: of its part without orbital angular momentum, and of its part with orbital angular momentum two, which occurs for spin one only (the programs call them u and w) |
+| $\mathsf u(\varrho)$, $\mathsf d(\varrho)$ | the radial functions of a state: $\mathsf u$ of a state with one radial function, or of the part with the lower orbital angular momentum of a state with two parts; $\mathsf d$ of the part with the higher orbital angular momentum (the programs call them u and w). In Sections 3 to 6.2: the part without orbital angular momentum and the part with orbital angular momentum two |
+| ${}^1{\rm S}_0$, ${}^3{\rm S}_1$-${}^3{\rm D}_1$, ${}^1{\rm P}_1$, ${}^3{\rm P}_0$, ${}^3{\rm P}_1$, ${}^3{\rm P}_2$-${}^3{\rm F}_2$, ${}^1{\rm D}_2$, ${}^3{\rm D}_2$, ${}^3{\rm D}_3$-${}^3{\rm G}_3$ | the names of the nine kinds of state of a member $(+)$ and a member $(-)$ that this document computes (see "Names of the states" above) |
+| $J_3$, $J_5$ | the Bessel functions of the first kind of the orders 3 and 5 (Section 6.3) |
 | $E_{\rm b}$, $E'_{\rm b}$ | the binding energy of a pair in its lowest state, and in its next state without orbital angular momentum |
 | $\mu_{\rm N}$, $n_{\rm N}$ | the chemical potential and the density of dark fermion number (each dark spinor counts one) |
 | $\vec k$, $k$; $\vec k'$ | a momentum and its magnitude; a second momentum; $\int_k$ stands for $\int\frac{d^3k}{(2\pi)^3}$ over $k\le\mathsf k_{\max}$ |
@@ -104,7 +126,7 @@ there are three of spin one.
 | $V^{\rm HS}_{\rm eff}$, $V^{\rm CJT}_{\rm eff}$, $\mu_{\rm KS}$ | the effective potentials of the methods of Hubbard and Stratonovich and of Cornwall, Jackiw and Tomboulis; the chemical potential of the Kohn-Sham scheme |
 | $\mathsf k_{\rm F}$ | the Fermi momentum of an unpaired gas |
 | $G_{\rm Newton}$, $M_{\rm Pl}$, $\kappa_{\rm E}$ | Newton's constant of gravitation; the Planck mass $G_{\rm Newton}^{-1/2}$; Einstein's coupling $8\pi G_{\rm Newton}$ |
-| F1 to F8, W1 to W10, H1 to H3, J1 to J3, U1 to U9, K1 to K6, V1 to V6 | names of checks made by the programs of Appendix A |
+| F1 to F8, W1 to W12, H1 to H3, J1 to J5, U1 to U10, K1 to K11, V1 to V10 | names of checks made by the programs of Appendix A |
 
 ## 2. The forces between two slow dark spinors
 
@@ -206,21 +228,85 @@ momentum two, can only lower it further. **For every gauge coupling and every mi
 without orbital angular momentum, the lowest state of a member $(+)$ and a member $(-)$ is a state of spin one.**
 Sections 4 to 6 give the numbers.
 
-**States with orbital angular momentum were not computed, and one of them may matter.** The force of the heavy bosons
-is an exchange force: in a state that changes sign when the two particles are exchanged in space, as every state
-with odd orbital angular momentum does, it has the opposite sign. With the zeugon alone such states are bound by a
-quarter of a Rydberg energy at most. But check W8 gives the tensor operator, in the three states of spin one, as the
-matrix $2\delta_{ab}-6r_ar_b/r^2$ (the indices $a$, $b$ number the three states and the three components of $\vec r$). In the
-state of spin one with orbital angular momentum one and total angular momentum zero the spin points along $\vec r$, and
-the matrix applied to $\vec r$ gives $2\vec r-6\vec r=-4\vec r$: the tensor operator has the value $-4$ there, and the tensor
-force, with its sign reversed, attracts twice as strongly as in the attracting combination of Section 6.2. For a
-small hard core that state may lie lower than the states of this document. This is named in Section 10 as not
-done.
+**States with orbital angular momentum** are the subject of Sections 2.6 and 6.3. For a small hard core one of them
+lies lower than the states without orbital angular momentum.
 
 **What torsion would change.** The contact term of torsion is $-\tfrac98\kappa_{\rm E}=-9\pi/M_{\rm Pl}^2$ in the state of spin zero and
 $+\tfrac38\kappa_{\rm E}=+3\pi/M_{\rm Pl}^2$ in the states of spin one: it prefers spin zero, by $12\pi/M_{\rm Pl}^2=37.70\,(\mathsf k_{\max}/M_{\rm Pl})^2/\mathsf k_{\max}^2$. The
 contact terms of the heavy bosons prefer spin one by $1/(2f^2)-1/(6f^2)=70.37/\mathsf k_{\max}^2$, and their force of finite range
 prefers it in addition. Torsion therefore does not reverse the order unless the cutoff lies above the Planck mass.
+
+### 2.6 The states with orbital angular momentum
+
+**Which states there are.** A member $(+)$ and a member $(-)$ can move around each other with any orbital angular
+momentum, in the state of spin zero or in a state of spin one; they are different particles, so every combination is
+allowed. A state with even orbital angular momentum is unchanged when the two places are exchanged, and a state with
+odd orbital angular momentum changes its sign. As in Section 2.2, the exchange of the two places together with the
+exchange of the two spins and of the two dark-isospin labels must change the sign of the state. So the states of spin
+zero with odd orbital angular momentum and the states of spin one with even orbital angular momentum are
+antisymmetric in the dark-isospin labels, and all the others are symmetric in them, as the pair of the project is.
+
+**The zeugon** attracts in all of them as before, $-\alpha_{\mathcal Z}/r$.
+
+**The contact terms** do not act on slow particles in a part of the wave function that has orbital angular momentum,
+because such a part vanishes where the two particles touch.
+
+**The heavy bosons: the sign of their force.** Their force is an exchange force (Section 2.4): a heavy boson turns the
+member $(+)$ at the one place into a member $(-)$, and the member $(-)$ at the other place into a member $(+)$. After the
+exchange the member $(+)$ sits where the member $(-)$ was. If the relative momentum of the pair is $\vec k$ before and
+$\vec k'$ after, the momentum that the heavy boson carries is therefore $\vec k+\vec k'$, and not $\vec k-\vec k'$ as for a force
+that leaves each particle what it is. Acting on a wave function that is unchanged under the exchange of the two
+places, this is the force of Sections 2.3 and 2.4 at the distance $r$; acting on a wave function that changes its
+sign, it is the same force with the opposite sign. (Said with the dark-isospin labels: the force between the two
+sources is multiplied by the operator that exchanges the labels, which is $+1$ in the states that are symmetric in
+them and $-1$ in the others.) Check J4 confirms this with the fermion operators themselves, with no sign put in by
+hand: between two pair states that are odd under the exchange of the two places the force of the heavy bosons has
+the opposite sign, up to corrections of second order in the speed of the particles, and the force of the zeugon
+does not change its sign. So, for odd orbital angular momentum:
+$$\text{spin zero:}\qquad V_{(+)(-)}(r)=-\frac{\alpha_{\mathcal Z}}{r}\Big[1+2(1+\sin^2\theta_\star)\,e^{-m_{\mathcal Y}r}\Big],$$
+$$\text{spin one:}\qquad V_{(+)(-)}(r)=-\frac{\alpha_{\mathcal Z}}{r}\Big[1+\big(\tfrac43\sin^2\theta_\star-2\cos^2\theta_\star\big)\,e^{-m_{\mathcal Y}r}\Big]-V_{\rm ten}(r)\,\mathsf{Ten} ,$$
+and for even orbital angular momentum the formulas of Sections 2.3 and 2.4. In the states with odd orbital angular
+momentum the central force of the heavy bosons attracts: for spin zero whatever the mixing angle is, and for spin one
+when $\tfrac43\sin^2\theta_\star-2\cos^2\theta_\star$ is positive, as it is for the benchmark ($1.2879$).
+
+**The tensor operator in these states.** On the three states of spin one the tensor operator is the matrix
+$2\delta_{ab}-6r_ar_b/r^2$ (check W8; the indices $a$, $b$ number the three states of spin one and the three components of $\vec r$).
+A state of spin one is described by a vector, its spin vector, for every direction of $\vec r$. The matrix multiplies a
+spin vector along $\vec r$ by $2-6=-4$ and a spin vector perpendicular to $\vec r$ by $2$. So $\mathsf{Ten}=-4$ in a state whose spin
+vector points along $\vec r$ everywhere, $\mathsf{Ten}=+2$ in a state whose spin vector is perpendicular to $\vec r$ everywhere, and every
+state is a sum of the two kinds (check W12). The table lists all the states in which a part of the wave function
+has the orbital angular momentum zero, one or two (checks W8, W11 and W12; for the names see Section 1).
+
+| name of the state | spin | orbital angular momentum | total angular momentum | dark-isospin labels | central force of the heavy bosons, in units of $(\alpha_{\mathcal Z}/r)e^{-m_{\mathcal Y}r}$ | tensor force |
+|:--|:--|:--|:--|:--|:--|:--|
+| ${}^1{\rm S}_0$ (the pair of the project) | 0 | 0 | 0 | symmetric | $+3.9727$, a repulsion | none |
+| ${}^3{\rm S}_1$-${}^3{\rm D}_1$ (the pair of spin one of Section 6) | 1 | 0 and 2 | 1 | antisymmetric | $+1.2879$ | $V_{\rm ten}$ times the matrix with the rows $(0,\sqrt8)$, $(\sqrt8,-2)$ |
+| ${}^1{\rm P}_1$ | 0 | 1 | 1 | antisymmetric | $-3.9727$, an attraction | none |
+| ${}^3{\rm P}_0$ | 1 | 1 | 0 | symmetric | $-1.2879$ | $-V_{\rm ten}$ times $-4$, that is, $4V_{\rm ten}$: an attraction |
+| ${}^3{\rm P}_1$ | 1 | 1 | 1 | symmetric | $-1.2879$ | $-V_{\rm ten}$ times $2$: a repulsion |
+| ${}^3{\rm P}_2$-${}^3{\rm F}_2$ | 1 | 1 and 3 | 2 | symmetric | $-1.2879$ | $-V_{\rm ten}$ times the matrix with the rows $(-\tfrac25,\tfrac65\sqrt6)$, $(\tfrac65\sqrt6,-\tfrac85)$ |
+| ${}^1{\rm D}_2$ | 0 | 2 | 2 | symmetric | $+3.9727$ | none |
+| ${}^3{\rm D}_2$ | 1 | 2 | 2 | antisymmetric | $+1.2879$ | $V_{\rm ten}$ times $2$: an attraction |
+| ${}^3{\rm D}_3$-${}^3{\rm G}_3$ | 1 | 2 and 4 | 3 | antisymmetric | $+1.2879$ | $V_{\rm ten}$ times the matrix with the rows $(-\tfrac47,\tfrac67\sqrt{12})$, $(\tfrac67\sqrt{12},-\tfrac{10}{7})$ |
+
+Each of the three matrices has the eigenvalues $2$ and $-4$, and $V_{\rm ten}$ is negative. The tensor force therefore attracts
+with the strength $4\vert V_{\rm ten}\vert$ in the state ${}^3{\rm P}_0$ and in one mixture of the two parts of ${}^3{\rm P}_2$-${}^3{\rm F}_2$, and with the
+strength $2\vert V_{\rm ten}\vert$ in the state ${}^3{\rm D}_2$ and in one mixture of the two parts of ${}^3{\rm S}_1$-${}^3{\rm D}_1$ and of ${}^3{\rm D}_3$-${}^3{\rm G}_3$.
+The state ${}^3{\rm P}_0$ combines the strongest attraction with the smallest centrifugal term that a state with orbital
+angular momentum can have: at distances well below $1/m_{\mathcal Y}$ its tensor force is
+$4V_{\rm ten}\to-33.60/(\mathsf k_{\max}^2r^3)$, twice the attraction that acts in the pair of spin one of Section 6.
+
+**What remains true for moving particles.** The same check finds that the force of the heavy bosons has a correction
+of first order in the speed which connects wave functions that are even with wave functions that are odd under the
+exchange of the two places. The orbital angular momentum of a state, and with it the names of the table, are
+therefore well defined for slow particles only. The division into the state of spin zero and the states of spin one
+remains: for moving particles too the programs find no force between them (check J5). This correction is not
+included in this document.
+
+**Two like members.** A heavy boson turns a member $(+)$ into a member $(-)$, so two like members cannot exchange one,
+in any state (check F6 computes this for the state of spin zero). The zeugon repels them, and the contact term of
+the potential does not act in a state with orbital angular momentum. Within the forces of Section 2.1, two like
+members with orbital angular momentum feel only a repulsion.
 
 ## 3. The equation of a pair and its units
 
@@ -256,6 +342,17 @@ $$v_{\rm cen}=-\frac{2}{\varrho}\Big[1-\big(\tfrac43\sin^2\theta_\star-2\cos^2\t
 $$v_{\rm ten}=\frac{V_{\rm ten}}{E_{\rm Ry}}=-\frac43\sin^2\theta_\star\,\frac1\varrho\Big(1+\frac{3}{m_{\mathcal Y}r_{\rm B}\varrho}+\frac{3}{(m_{\mathcal Y}r_{\rm B}\varrho)^2}\Big)e^{-m_{\mathcal Y}r_{\rm B}\varrho}$$
 (check U8). Both radial functions vanish at a hard core of the radius $r_{\rm c}$, that is, at $\varrho=r_{\rm c}/r_{\rm B}$, and far outside.
 
+**A state with orbital angular momentum.** The wave function is $\mathsf u(\varrho)/\varrho$ times a fixed function of the direction
+of $\vec r$ (checks W11 and W12 give these functions), and the radial function obeys the equation for one state with a
+centrifugal term and with the forces of Section 2.6. For the state ${}^3{\rm P}_0$:
+$$-\frac{d^2\mathsf u}{d\varrho^2}+\Big[\frac{2}{\varrho^2}-\frac{2}{\varrho}\Big(1+\big(\tfrac43\sin^2\theta_\star-2\cos^2\theta_\star\big)e^{-m_{\mathcal Y}r_{\rm B}\varrho}\Big)+4\,v_{\rm ten}\Big]\mathsf u=-\frac{E_{\rm b}}{E_{\rm Ry}}\,\mathsf u .$$
+The other states with one radial function have the same form, each with its own centrifugal term ($2/\varrho^2$ for the
+orbital angular momentum one, $6/\varrho^2$ for two), its own central force and its own multiple of $v_{\rm ten}$ from the table of
+Section 2.6. The two states with two parts obey two coupled equations like those above, with the centrifugal terms
+$2/\varrho^2$ and $12/\varrho^2$ and the matrix of the table for ${}^3{\rm P}_2$-${}^3{\rm F}_2$, and with $6/\varrho^2$ and $20/\varrho^2$ for ${}^3{\rm D}_3$-${}^3{\rm G}_3$.
+Without the heavy bosons these are the equations of the hydrogen atom, whose lowest states with the orbital angular
+momentum one, two and three have the binding energies $\tfrac14E_{\rm Ry}$, $\tfrac19E_{\rm Ry}$ and $\tfrac1{16}E_{\rm Ry}$ (checks K7, K9 and V7).
+
 **Three methods.** (i) *Rust:* written for the function $\mathsf u/\sqrt\varrho$ of the logarithm of $\varrho$, the equation has no
 singular point; it is solved by the three-term recurrence of Numerov on a uniform grid in that logarithm. For a
 trial value of the binding energy the
@@ -269,7 +366,9 @@ in the logarithm of the distance. The binding energy is minus the lowest eigenva
 bound that rises towards the true value as the basis grows. (iii) *Wolfram:* the equations are integrated by the
 solver IDA (backward differentiation formulas) outward from the origin or from the hard core and inward from far
 outside; the binding energy is the value for which the solutions fit together. No Runge-Kutta method is used in any
-of the three.
+of the three. The states with orbital angular momentum are computed by the same three methods: in the Rust program
+by the recurrence in the form of Johnson for one or for two radial functions, in the Python program by the pieces of
+cubic polynomials, in the Wolfram program by the solver IDA.
 
 ## 4. The pair of spin zero, the pair of the project: its binding energy and its size
 
@@ -444,7 +543,144 @@ $3.05\times10^{-9}$.)
 momentum, the pair of spin one lies below the pair of spin zero. Its binding energy is not established: it lies above the lower bound of Section 6.1, and how far above depends
 on the forces at distances of about one cutoff length. The computation that could settle it within the model uses
 the momentum cutoff $\mathsf k_{\max}$ itself in place of a hard core, with the forces for particles of any speed; it was not
-done here.
+done here. Section 6.3 shows that for a hard core below about $1.4/\mathsf k_{\max}$ a state with orbital angular momentum lies
+lower still.
+
+### 6.3 The states with orbital angular momentum: for a small hard core one of them is the lowest
+
+**The seven kinds of state with orbital angular momentum** of Section 2.6 were computed with the same four hard cores
+as the two states of Section 6.2. Their lowest states have the binding energies, in units of the Rydberg energy:
+
+| $g_{\rm I}$ | radius of the hard core | ${}^1{\rm P}_1$ | ${}^3{\rm P}_0$ | ${}^3{\rm P}_1$ | ${}^3{\rm P}_2$-${}^3{\rm F}_2$ |
+|:--|:--|:--|:--|:--|:--|
+| 0.5 | $1/\mathsf k_{\max}$ | 0.250002 | 240680 | 0.249999 | 0.250001 |
+| 0.5 | $1.5/\mathsf k_{\max}$ | 0.250002 | 0.250004 | 0.249999 | 0.250001 |
+| 0.5 | $2/\mathsf k_{\max}$ | 0.250002 | 0.250004 | 0.249999 | 0.250001 |
+| 0.5 | $3/\mathsf k_{\max}$ | 0.250002 | 0.250004 | 0.249999 | 0.250001 |
+| 1 | $1/\mathsf k_{\max}$ | 0.250024 | 15152.2 | 0.249988 | 0.250013 |
+| 1 | $1.5/\mathsf k_{\max}$ | 0.250024 | 0.250094 | 0.249988 | 0.250013 |
+| 1 | $2/\mathsf k_{\max}$ | 0.250024 | 0.250061 | 0.249988 | 0.250013 |
+| 1 | $3/\mathsf k_{\max}$ | 0.250024 | 0.250056 | 0.249988 | 0.250012 |
+| 1.5 | $1/\mathsf k_{\max}$ | 0.250111 | 3024.19 | 0.249946 | 0.250063 |
+| 1.5 | $1.5/\mathsf k_{\max}$ | 0.250111 | 0.250687 | 0.249946 | 0.250060 |
+| 1.5 | $2/\mathsf k_{\max}$ | 0.250110 | 0.250321 | 0.249946 | 0.250059 |
+| 1.5 | $3/\mathsf k_{\max}$ | 0.250107 | 0.250270 | 0.249945 | 0.250055 |
+| 2 | $1/\mathsf k_{\max}$ | 0.250320 | 968.861 | 0.249846 | 0.250195 |
+| 2 | $1.5/\mathsf k_{\max}$ | 0.250318 | 0.253238 | 0.249846 | 0.250180 |
+| 2 | $2/\mathsf k_{\max}$ | 0.250313 | 0.251040 | 0.249845 | 0.250171 |
+| 2 | $3/\mathsf k_{\max}$ | 0.250296 | 0.250791 | 0.249841 | 0.250150 |
+| 3 | $1/\mathsf k_{\max}$ | 0.251382 | 196.963 | 0.249373 | 0.250975 |
+| 3 | $1.5/\mathsf k_{\max}$ | 0.251347 | 0.303246 | 0.249371 | 0.250805 |
+| 3 | $2/\mathsf k_{\max}$ | 0.251288 | 0.255358 | 0.249363 | 0.250708 |
+| 3 | $3/\mathsf k_{\max}$ | 0.251089 | 0.253200 | 0.249312 | 0.250498 |
+| 4 | $1/\mathsf k_{\max}$ | 0.253810 | 64.3465 | 0.248405 | 0.253127 |
+| 4 | $1.5/\mathsf k_{\max}$ | 0.253578 | 0.550793 | 0.248391 | 0.252206 |
+| 4 | $2/\mathsf k_{\max}$ | 0.253225 | 0.266005 | 0.248346 | 0.251728 |
+| 4 | $3/\mathsf k_{\max}$ | 0.252189 | 0.257114 | 0.248078 | 0.250754 |
+
+(Orbital angular momentum one. Numbers of the Rust program.) The three kinds of state with orbital angular momentum
+two, ${}^1{\rm D}_2$, ${}^3{\rm D}_2$ and ${}^3{\rm D}_3$-${}^3{\rm G}_3$, have binding energies between $0.111104$ and $0.111113$ Rydberg energies in all
+24 cases; the hydrogen value is $\tfrac19=0.111111$. (The Python program agrees with all 168 numbers to $7.1\times10^{-9}$ of
+the larger of the number and one, and exceeds none by more than $6.8\times10^{-12}$ of it; the Wolfram program agrees with the
+120 of them that it computes, the four kinds of this table in all cases and the three other kinds for $g_{\rm I}=1$ and
+$2$, to $6.7\times10^{-9}$.)
+
+**Reading the table.**
+
+1. *For a hard core of one and a half cutoff lengths or more, the states with orbital angular momentum are bound
+   about as weakly as with the zeugon alone:* by a quarter of a Rydberg energy for the orbital angular momentum one
+   and by a ninth for two. They lie far above the two states without orbital angular momentum, which are bound by
+   0.59 to 1.00 Rydberg energies for these cores (Section 6.2). The largest entry is $0.5508$ (the state ${}^3{\rm P}_0$
+   for $g_{\rm I}=4$ and the core $1.5/\mathsf k_{\max}$), and the pair of spin zero has $0.6320$ there.
+2. *For a hard core of one cutoff length one state is bound enormously:* the state ${}^3{\rm P}_0$, by between 64 and
+   240680 Rydberg energies. The tensor force, which attracts in this state like $-33.60/(\mathsf k_{\max}^2r^3)$, has taken over.
+
+**The radius of the hard core below which the forces of short range alone bind a state.** As in Section 6.2 the zeugon
+is switched off, and the radius of the core is sought at which a bound state appears. All five kinds of state in
+which the tensor force attracts have such a radius. The other four kinds have none: in the pair of the project and
+in the state ${}^1{\rm D}_2$ the remaining forces only repel, and for the states ${}^1{\rm P}_1$ and ${}^3{\rm P}_1$ (and again for ${}^1{\rm D}_2$) the
+program finds no bound state without the zeugon, down to a core of a thousandth of $1/m_{\mathcal Y}$.
+
+| $g_{\rm I}$ | 0.5 | 1 | 1.5 | 2 | 3 | 4 |
+|:--|:--|:--|:--|:--|:--|:--|
+| ${}^3{\rm P}_0$ | 1.413 | 1.408 | 1.398 | 1.385 | 1.348 | 1.306 |
+| ${}^3{\rm S}_1$-${}^3{\rm D}_1$ (Section 6.2) | 0.937 | 0.918 | 0.896 | 0.874 | 0.831 | 0.792 |
+| ${}^3{\rm P}_2$-${}^3{\rm F}_2$ | 0.742 | 0.742 | 0.742 | 0.741 | 0.740 | 0.736 |
+| ${}^3{\rm D}_2$ | 0.374 | 0.374 | 0.373 | 0.372 | 0.370 | 0.367 |
+| ${}^3{\rm D}_3$-${}^3{\rm G}_3$ | 0.250 | 0.249 | 0.249 | 0.249 | 0.248 | 0.248 |
+
+(Critical radius of the core in units of $1/\mathsf k_{\max}$. Numbers of the Rust program. For $g_{\rm I}=1$ and $2$ the Python program
+finds all ten radii again with relative differences of at most $5.0\times10^{-9}$, and for all six couplings the Wolfram
+program finds those of ${}^3{\rm P}_0$ and ${}^3{\rm D}_2$ again to $6.8\times10^{-10}$.) The state ${}^3{\rm P}_0$ has by far the largest critical radius.
+
+**A check with a formula.** For small couplings the critical radius of a state with one radial function follows from a
+formula. At distances well below $1/m_{\mathcal Y}$ the equation of the state ${}^3{\rm P}_0$ at zero binding energy, without the zeugon,
+is, written with the distance $r$ itself,
+$$\frac{d^2\mathsf u}{dr^2}=\Big(\frac{2}{r^2}-\frac{14.393}{\mathsf k_{\max}\,r^3}\Big)\mathsf u ,$$
+where $14.393/\mathsf k_{\max}$ is the mass $m_\star$ times the strength $33.60/\mathsf k_{\max}^2$ of the tensor force (four times the number
+$3.59824$ that the program prints). Its solution that falls off far outside is $\sqrt r\,J_3\big(2\sqrt{14.393/(\mathsf k_{\max}r)}\big)$ with the
+Bessel function $J_3$ (check U10). It vanishes at the hard core when the argument of $J_3$ equals its first zero,
+which is $6.380162$:
+$$r_{\rm c}=\frac{4\times14.393}{6.380162^2\,\mathsf k_{\max}}=\frac{1.4143}{\mathsf k_{\max}} .$$
+The program finds $1.4133/\mathsf k_{\max}$ for $g_{\rm I}=0.5$ and $1.4082/\mathsf k_{\max}$ for $g_{\rm I}=1$; the small difference is the effect of the mass
+of the heavy bosons, which grows with the coupling. For the state ${}^3{\rm D}_2$ the same formula with half the strength,
+the centrifugal term $6/r^2$ and the first zero $8.771484$ of $J_5$ gives $0.37414/\mathsf k_{\max}$, and the program finds
+$0.37400/\mathsf k_{\max}$ for $g_{\rm I}=0.5$. (For the pure force the program reproduces the formula to $1.4\times10^{-10}$: check K8.)
+
+**Where the state ${}^3{\rm P}_0$ becomes the lowest.** With the zeugon switched on, the states ${}^3{\rm P}_0$ and ${}^3{\rm S}_1$-${}^3{\rm D}_1$ are
+bound equally at the following radius of the hard core:
+
+| $g_{\rm I}$ | 0.5 | 1 | 1.5 | 2 | 3 | 4 |
+|:--|:--|:--|:--|:--|:--|:--|
+| radius of the hard core, in units of $1/\mathsf k_{\max}$ | 1.417 | 1.423 | 1.431 | 1.440 | 1.458 | 1.473 |
+| binding energy of both states there, in units of $E_{\rm Ry}$ | 1.0026 | 1.0005 | 0.9860 | 0.9588 | 0.8810 | 0.7942 |
+
+(Numbers of the Rust program; the Python program confirms each radius to one part in a million.) For a larger core
+the pair of spin one of Section 6 is the most strongly bound of the nine kinds of state; for a smaller core it is
+the state ${}^3{\rm P}_0$, and its binding energy then grows very fast:
+
+| radius of the hard core | $1.4/\mathsf k_{\max}$ | $1.3/\mathsf k_{\max}$ | $1.2/\mathsf k_{\max}$ | $1.1/\mathsf k_{\max}$ | $1/\mathsf k_{\max}$ |
+|:--|:--|:--|:--|:--|:--|
+| $g_{\rm I}=1$: binding energy of the state ${}^3{\rm P}_0$ in units of $\mathsf k_{\max}$ | 0.00454 | 0.0451 | 0.1336 | 0.3079 | 0.6422 |
+| the same in units of the mass $m_\star$ | 0.0106 | 0.1054 | 0.3120 | 0.7188 | 1.4993 |
+| $g_{\rm I}=2$: binding energy of the state ${}^3{\rm P}_0$ in units of $\mathsf k_{\max}$ | 0.00852 | 0.0513 | 0.1422 | 0.3193 | 0.6570 |
+| the same in units of the mass $m_\star$ | 0.0199 | 0.1198 | 0.3320 | 0.7453 | 1.5338 |
+
+(Numbers of the Rust program; the Python and the Wolfram program agree with them to $4.4\times10^{-8}$ and $3.5\times10^{-8}$ of their
+values.) In units of the cutoff the binding energy hardly depends on the gauge coupling: it is the work of the
+tensor force, whose strength at short distance, $1/(2f^2)$, does not contain the coupling. At $1.3$ cutoff lengths the
+binding energy is a tenth of the mass, and at one cutoff length it is one and a half times the mass, three quarters
+of the rest energy $2m_\star$ of the two particles.
+
+![Figure 5. The binding energy of the lowest state of each of the nine kinds of state of a member (+) and a member (-), in units of the Rydberg energy and on a logarithmic scale, as a function of the radius of the hard core that stands for the cutoff of the model, for the gauge couplings 1 (left) and 2 (right). The names of the states are explained in Section 1. Above the dashed horizontal line the binding energy exceeds a tenth of the mass of a dark spinor, and the treatment for slow particles is no longer valid. For a core larger than about 1.4 cutoff lengths the order is that of the hydrogen atom (about 1, 1/4 and 1/9 Rydberg energies for the orbital angular momentum zero, one, two), with the pair of spin one slightly below the pair of the project in energy. For smaller cores first the state of spin one with orbital angular momentum one and total angular momentum zero, then the pair of spin one, then the state with total angular momentum two are pulled down by the tensor force of the heavy gauge bosons. Made by the program pair_bound.wls from a table of the Rust program pair_bound.](figures/fig_pair_orbital.pdf)
+
+**What this means.**
+
+1. *The order of the states of two slow dark spinors depends on the radius of the hard core.* If the core is larger
+   than the radius of the last but one table (1.42 to 1.47 cutoff lengths), the lowest of the nine kinds of state is
+   the pair of spin one of Section 6, then comes the pair of the project, then the states with orbital angular
+   momentum. If the core is smaller, the lowest is the state ${}^3{\rm P}_0$. It has spin one, like the pair of Section 6, but
+   it is symmetric in the dark-isospin labels, like the pair of the project, and its two particles move around each
+   other.
+2. *The hard core is not part of the model.* It stands for the momentum cutoff $\mathsf k_{\max}$, below whose length $1/\mathsf k_{\max}$ the
+   forces are not defined, and nothing in this document fixes whether the radius that represents the cutoff best is
+   one cutoff length, one and a half, or two. The change of the order happens inside this range.
+3. *Where that state is the lowest, this document cannot give its binding energy.* It reaches a tenth of the mass
+   within a tenth of a cutoff length below the critical radius. The two particles are then not slow, the forces of
+   Section 2 in their form for slow particles do not apply, and a binding energy of the order of the mass would
+   concern the model as a whole, not only its regime of low density. Whether the model has such a state can only be
+   decided by the computation with the momentum cutoff itself and with the forces for particles of any speed. It
+   was not done here.
+4. *States with higher orbital angular momentum were not computed.* In the nine kinds of state the critical radius
+   falls as the orbital angular momentum grows (1.41, 0.92, 0.74, 0.37 and 0.25 cutoff lengths for $g_{\rm I}=1$), as the
+   formula above shows for a state with one radial function: the centrifugal term grows and the attraction does
+   not. That the states with orbital angular momentum three and more in all their parts have still smaller critical
+   radii is expected for this reason; it was not computed.
+
+**A condensate of such pairs in nature.** Pairs with spin one, orbital angular momentum one and total angular momentum
+zero are known: the superfluid phase B of liquid helium three is a condensate of such pairs of helium atoms, with a
+gap that is the same in all directions. (This is said for orientation; it is taken from the literature and enters
+nothing here.)
 
 ## 7. Many pairs at low density: what the three methods say
 
@@ -571,6 +807,14 @@ $0.970234\,E_{\rm Ry}$, where the pair of spin zero with the same core has $0.91
 length it is $1.335574\,E_{\rm Ry}$ against $0.922560\,E_{\rm Ry}$; and with a core smaller than $0.918/\mathsf k_{\max}$ the pair of spin one is
 bound by the forces of short range alone.
 
+*The states with orbital angular momentum.* With a hard core of two cutoff lengths the four kinds of state with
+orbital angular momentum one are bound by $0.250024$ (${}^1{\rm P}_1$), $0.250061$ (${}^3{\rm P}_0$), $0.249988$ (${}^3{\rm P}_1$) and $0.250013$
+(${}^3{\rm P}_2$-${}^3{\rm F}_2$) Rydberg energies, and the three kinds with orbital angular momentum two by $0.111111$: almost the
+hydrogen values $\tfrac14$ and $\tfrac19$. The state ${}^3{\rm P}_0$ is bound by the forces of short range alone when the core is
+smaller than $1.408/\mathsf k_{\max}$. With the zeugon it is bound as strongly as the pair of spin one for the core
+$1.423/\mathsf k_{\max}$ (both by $1.0005\,E_{\rm Ry}$); for the core $1.3/\mathsf k_{\max}$ its binding energy is $0.0451\,\mathsf k_{\max}=0.105\,m_\star$, and for
+the core $1/\mathsf k_{\max}$ it is $0.642\,\mathsf k_{\max}=1.50\,m_\star$, that is, $15152$ Rydberg energies.
+
 ## 10. What is established here, and what is not
 
 **Established by exact computation.** The forces of Section 2 in all four spin states of a member $(+)$ and a member
@@ -579,29 +823,50 @@ moving particles 480 numbers agree between three programs to $3.2\times10^{-13}$
 zero more than the pair of spin one for every mixing angle (check U8). The equations of the pair in its units, the
 hydrogen limit, the first order in the repulsion, the solution with a hard core, the sum of the repeated contact
 scatterings, the expansions for low density, the Fourier transform of the potential energy, the two coupled
-equations of the pair of spin one (checks U1 to U9).
+equations of the pair of spin one (checks U1 to U9). The values of the tensor operator in the states with orbital
+angular momentum one and two, and the radial equations of these states (checks W11 and W12). The solution for a
+force that attracts like the inverse cube of the distance, and the critical radius of the hard core that follows
+from it (check U10).
 
-**Established by an argument given in the text.** That, among the states without orbital angular momentum, the lowest
-state of a member $(+)$ and a member $(-)$ has spin one (Section 2.5), within the forces of Section 2.
+**Established by an argument given in the text and confirmed by a program.** That, among the states without orbital
+angular momentum, the lowest state of a member $(+)$ and a member $(-)$ has spin one (Section 2.5; check K6), within
+the forces of Section 2. That the force of the heavy bosons has the opposite sign in the states with odd orbital
+angular momentum (Section 2.6; check J4, with the fermion operators and no sign put in by hand).
 
 **Established by three agreeing numerical programs.** The binding energies of the pair of spin zero for six gauge
 couplings, with and without its hard core; those of the pair of spin one with the central force only; and those of
 both pairs with a common hard core of four radii, the pair of spin one with and without the tensor force (agreement
-to $6.1\times10^{-9}$).
+to $6.1\times10^{-9}$). The binding energies of the seven kinds of state with orbital angular momentum for the same six
+couplings and four hard cores (168 numbers; agreement to $7.1\times10^{-9}$ of the value, the Wolfram program computing 120 of
+them). **Established by two agreeing numerical programs:** the radii of the hard core below which the forces of short
+range alone bind a state (the Rust program for all; the Python program for two couplings; the Wolfram program for
+two of the five kinds of state), and the radius at which the state ${}^3{\rm P}_0$ and the pair of spin one are bound equally
+(the Rust and the Python program).
 
-**Assumed.** That the two particles are slow (good for the small couplings). That the heavy bosons have a mass that
+**Assumed.** That the two particles are slow (good for the small couplings, and only as long as the binding energy
+is small compared with the mass). That the heavy bosons have a mass that
 does not depend on the momentum, and the static field of a massive vector boson (the mass of the heavy bosons comes
-from a composite order parameter and is itself an estimate of the project). That the gauge coupling of dark fermion
+from a composite order parameter and is itself an estimate of the project). The tensor force at short distance
+rests entirely on this assumption: its strength $1/(2f^2)$ is built from the decay constant $f$, which is the value at
+zero momentum of a quantity that, for a composite order parameter, depends on the momentum transferred; at momenta
+near the cutoff it was not computed. That the gauge coupling of dark fermion
 number is zero. Zero temperature. For Section 7: the mean field, and a pairing model that contains the pair of spin
 zero only.
 
 **Estimates, not results.** The effect of the contact terms (Section 5): they are replaced by a hard core whose radius
 depends on the treatment of fast particles (two values are given). That two like members have no bound state. The
 binding energy of the pair of spin one beyond its lower bound (Section 6.2): it depends on the radius of the hard
-core that stands for the cutoff. The last two rows of the tables ($g_{\rm I}=3$ and $4$).
+core that stands for the cutoff. **Which state is the lowest (Section 6.3):** for a hard core above 1.42 to 1.47 cutoff
+lengths it is the pair of spin one, for a smaller one the state ${}^3{\rm P}_0$; the hard core only stands for the cutoff, and
+the model does not fix its radius. The binding energies of the states that the forces of short range bind by
+themselves: they are of the order of the mass, where the treatment for slow particles does not hold. The last two
+rows of the tables ($g_{\rm I}=3$ and $4$).
 
 **Not done.** The two-body problem with the momentum cutoff of the model itself and with the forces for particles of
-any speed, which could settle the binding energy of the pair of spin one. What the repeated action of the term of
+any speed. It could settle the binding energy of the pair of spin one; whether the model has a state like ${}^3{\rm P}_0$
+that is bound by an energy of the order of the mass; and with that which state of two dark spinors is the lowest.
+After Section 6.3 it is the most important open point of this document. The correction of first order in the speed
+to the force of the heavy bosons (Section 2.6). What the repeated action of the term of
 fourth order adds to the forces (the exchange of the collective modes of the first breaking between two dark
 spinors): its part without a spin matrix is an attraction of short range in every state, which does not change the
 order of the two spin states but changes the contact terms, and could change the statement about two like members.
@@ -609,25 +874,27 @@ The condensate of pairs of spin one: its order parameter is a vector, and its gr
 were not worked out. The forces between two pairs, and with them: whether a dilute gas of pairs is stable, whether
 two pairs bind to a larger object, the rate at which pairs of spin zero turn into pairs of spin one, and the next
 order in the density. Whether dense drops of dark spinors have a lower energy for each particle than separate
-pairs. The temperature at which the pairs condense. The passage from this regime to high density. The states with
-orbital angular momentum, of which one (spin one, orbital angular momentum one, total angular momentum zero) has a
-tensor force that attracts twice as strongly as the one of Section 6.2 and may lie lower for a small hard core
-(Section 2.5).
+pairs. The temperature at which the pairs condense. The passage from this regime to high density. The states in
+which every part of the wave function has the orbital angular momentum three or more (Section 6.3, point 4). A
+condensate of pairs in the state ${}^3{\rm P}_0$.
 
 ## 11. How the results of this document were obtained
 
 | item | value |
 |:--|:--|
-| programs | seven programs, printed in full in Appendix A. For the forces: `check_pair_forces.wls` (Wolfram Language, exact checks F1 to F8, pairs of spin zero); `check_pair_spin1.wls` (Wolfram Language, exact checks W1 to W10, all four spin states); `pair_spin1` (Rust, explicit spinors, checks H1 to H3); `pair_spin1.py` (Python, fermion operators, checks J1 to J3). For the bound pairs: `pair_bound` (Rust: the recurrence of Numerov, checks K1 to K6, all tables); `pair_bound.py` (Python: the variational method, checks V1 to V6); `pair_bound.wls` (Wolfram Language: exact checks U1 to U9, the solver IDA, the four figures) |
-| the formulas of Section 2 | checks F1, F5 to F8, W3 to W8, W10, U7 and U8. The static field of a massive vector boson, Coulomb's law and Newton's law are taken from the literature. The contact term of torsion is a result of the project's computation of the coupling of the dark spinor to gravitation; its checks are not repeated here, and it enters no number of this document except the comparison at the end of Section 2.5 |
+| programs | seven programs, printed in full in Appendix A. For the forces: `check_pair_forces.wls` (Wolfram Language, exact checks F1 to F8, pairs of spin zero); `check_pair_spin1.wls` (Wolfram Language, exact checks W1 to W12, all four spin states and the states with orbital angular momentum); `pair_spin1` (Rust, explicit spinors, checks H1 to H3); `pair_spin1.py` (Python, fermion operators, checks J1 to J5). For the bound pairs: `pair_bound` (Rust: the recurrence of Numerov, checks K1 to K11, all tables); `pair_bound.py` (Python: the variational method, checks V1 to V10); `pair_bound.wls` (Wolfram Language: exact checks U1 to U10, the solver IDA, the five figures) |
+| the formulas of Section 2 | checks F1, F5 to F8, W3 to W8, W10, U7 and U8; for Section 2.6 the checks W11 and W12 (the tensor operator in the states with orbital angular momentum) and J4, J5 (the sign of the force of the heavy bosons in the odd states; no force between spin zero and spin one for moving particles). The numbers $3.9727$ and $1.2879$ of the table of Section 2.6 are those of Sections 2.3 and 2.4; $33.60$ is four times the printed coefficient $8.4003$. The static field of a massive vector boson, Coulomb's law and Newton's law are taken from the literature. The contact term of torsion is a result of the project's computation of the coupling of the dark spinor to gravitation; its checks are not repeated here, and it enters no number of this document except the comparison at the end of Section 2.5 |
 | the argument of Section 2.5 | given in the text; it uses the forces of Section 2 and the variational method; check K6 confirms it in every case that was computed |
 | the numbers of Sections 1 to 6, 8 and 9 | the output of the Rust program `pair_bound`; the benchmark values of Section 1 are read by it from the table of the first breaking of the project. The numbers $37.70$, $70.37$ and $16.80$ of Sections 2.5 and 6.2 are $12\pi$, the difference of the two printed contact terms $105.5616-35.1872$, and twice the printed coefficient $8.4003$; the differences of binding energies quoted in the text are differences of numbers of the tables; the ratio $9.2\times10^{-5}$ of Section 4 is the printed binding energy divided by the printed mass; in the small table of Section 6.2 the entry for the core $1/\mathsf k_{\max}$ is the printed binding energy $5.6606\times10^{-5}$ and its ratio to the mass, and the other entries are printed by the program |
+| the numbers of Section 6.3 and of the last paragraph of Section 9 | the output of the Rust program `pair_bound`: its table of the seven kinds of state, its table of the critical radii, the radii of equal binding, and the binding energies of the state ${}^3{\rm P}_0$ below its critical radius with their ratios to the mass. The bounds $0.111104$ and $0.111113$ are the smallest and the largest of the 72 printed values for the three kinds of state with orbital angular momentum two. $14.393$ is four times the printed number $3.59824$; $1.4143$ and $0.37414$ are printed by the program, and so are the two zeros of the Bessel functions, which the Wolfram program computes again (check U10: differences below $10^{-13}$). The numbers $0.59$ to $1.00$ and $0.6320$ in the reading of the table are entries of the table of Section 6.2 |
+| a correction of version 1 | the six critical radii of the pair of spin one (Section 6.2) are printed in the body of the document with three decimals, and these did not change. In the output of the Rust program in Appendix A, and in the provenance file, version 1 gave them with six decimals: 0.936853, 0.917942, 0.896365, 0.874231, 0.831445, 0.792282. The last two of these decimals were wrong. The program had looked for the state of zero binding energy as a node of the solution inside the distance $4000/m_{\mathcal Y}$; for a state that has a part without orbital angular momentum the radius of the core found in this way depends on that outer distance. The fault was seen when the same search was written for the states with orbital angular momentum and its dependence on the outer radius was tried. The search now goes ten thousand times farther; the values are 0.936864, 0.917960, 0.896388, 0.874258, 0.831475, 0.792314; a new check (K11) shows that a ten times smaller outer radius changes none of the critical radii by more than $3.7\times10^{-8}$ of its value, and the Python program finds the two of them that it computes again to $5.0\times10^{-9}$ |
 | the agreement of the three programs | the outputs of the Python and of the Wolfram program, which compare themselves with the tables of the Rust program |
 | the table of Section 7 | the output of the Rust program: the chemical potential and the binding energy with the hard core; the gap is half of that binding energy (arithmetic); the energy to excite one pair is printed by the program |
 | derived by hand in the text | the passage from the gap equation to the equation of the pair (Section 7), with the expansions of check U6; the reading of the three methods at low density |
+| how the states with orbital angular momentum came into this document | version 1 said that they had not been computed and that one of them might lie lower for a small hard core. They were then computed in this order: first the exact checks of the tensor operator in them (W11, W12), then the Rust program, then the Python and the Wolfram program, then a program check of the sign of the force of the heavy bosons in the odd states (J4), and only then the text. The rule that the tensor operator is $-4$ along the line that joins the particles and $+2$ across it was found while the list of the states was made complete |
 | how the pair of spin one came into this document | it was not in the first draft. That draft treated the pair of spin zero only and said, as the earlier documents of the project did, that at low density the zeugon selects the pair of the project. While the draft was checked against the outputs of the programs, at the passage on the first excited states, the states of two particles were gone through by orbital angular momentum and by spin; the state of spin one without orbital angular momentum had never been examined. Its forces were then computed by three programs and its binding energy by three programs. The false sentence of the earlier documents was corrected in them, and a provenance note of the project records the fault |
-| errors on the way | the first form of the Rust program used a uniform grid in the distance. Its eigenvalues without the hard core were right, but (i) the mean distance came out as 39 Bohr radii because the diverging tail of the numerical solution was not cut off correctly, and (ii) for a small hard core the series that starts the recurrence did not converge. Both were seen at once (the hydrogen value of the mean distance is 1.5; the accuracy check K3 failed), and the program was rewritten with the logarithmic grid; check U4 compares its hard-core result with an exact solution. The first form of the Python program used basis functions that fall off as slowly as the wave function; for $g_{\rm I}=0.5$ its binding energy was still $1.5\times10^{-7}$ too low with 48 functions, which the comparison with the Rust program showed; the basis now falls off faster. For the two coupled states that basis was tried and given up: with 64 functions the binding energy was still 0.005 too low for $g_{\rm I}=0.5$, because the tensor force acts at distances a thousand times smaller than the pair; the piecewise cubic functions took its place. The first form of the Wolfram program asked the solver IDA for more accuracy than it can deliver; it failed for some trial energies and returned wrong eigenvalues in six of eighteen cases, which the comparison with the Rust program showed; the tolerances were changed, a short list of tolerances is now tried in turn, and the program stops if the solver does not reach the matching radius. For the two coupled states the first form of the Wolfram program followed two solutions outward over the whole distance; they became almost parallel, the kernel reported a badly conditioned matrix, and two eigenvalues differed from those of the Rust program by $3.4\times10^{-4}$ and $1.1\times10^{-5}$; the solutions are now made orthogonal after each of fourteen pieces of the way. In the Rust program the count of the bound states of the coupled problem gave nonsense for trial binding energies of a thousand Rydberg energies and more (needed only below the critical radius of the core), because far outside the step of the recurrence was then too large; the count now ends where that happens, and the values of the tables did not change. A first form of the check W5 demanded that the space factor of the heavy bosons vanish between the state of spin zero and the states of spin one; it does not vanish but is antisymmetric in its two indices and drops out of the force; the check failed and was restated. A first form of the check H2 used particles of the small momentum 0.00001 instead of particles at rest; a force that is linear in the momentum and couples spin zero to spin one made it fail by $4.6\times10^{-5}$; the check now uses particles exactly at rest |
-| a message in the output of the Wolfram program | the line "RegisterFormat::interr ... ImageMetadataTools could not be installed" is printed by the Wolfram kernel when it writes the image files; the files are written, and the four figures were looked at |
+| errors on the way | the first form of the Rust program used a uniform grid in the distance. Its eigenvalues without the hard core were right, but (i) the mean distance came out as 39 Bohr radii because the diverging tail of the numerical solution was not cut off correctly, and (ii) for a small hard core the series that starts the recurrence did not converge. Both were seen at once (the hydrogen value of the mean distance is 1.5; the accuracy check K3 failed), and the program was rewritten with the logarithmic grid; check U4 compares its hard-core result with an exact solution. The first form of the Python program used basis functions that fall off as slowly as the wave function; for $g_{\rm I}=0.5$ its binding energy was still $1.5\times10^{-7}$ too low with 48 functions, which the comparison with the Rust program showed; the basis now falls off faster. For the two coupled states that basis was tried and given up: with 64 functions the binding energy was still 0.005 too low for $g_{\rm I}=0.5$, because the tensor force acts at distances a thousand times smaller than the pair; the piecewise cubic functions took its place. The first form of the Wolfram program asked the solver IDA for more accuracy than it can deliver; it failed for some trial energies and returned wrong eigenvalues in six of eighteen cases, which the comparison with the Rust program showed; the tolerances were changed, a short list of tolerances is now tried in turn, and the program stops if the solver does not reach the matching radius. For the two coupled states the first form of the Wolfram program followed two solutions outward over the whole distance; they became almost parallel, the kernel reported a badly conditioned matrix, and two eigenvalues differed from those of the Rust program by $3.4\times10^{-4}$ and $1.1\times10^{-5}$; the solutions are now made orthogonal after each of fourteen pieces of the way. In the Rust program the count of the bound states of the coupled problem gave nonsense for trial binding energies of a thousand Rydberg energies and more (needed only below the critical radius of the core), because far outside the step of the recurrence was then too large; the count now ends where that happens, and the values of the tables did not change. A first form of the check W5 demanded that the space factor of the heavy bosons vanish between the state of spin zero and the states of spin one; it does not vanish but is antisymmetric in its two indices and drops out of the force; the check failed and was restated. A first form of the check H2 used particles of the small momentum 0.00001 instead of particles at rest; a force that is linear in the momentum and couples spin zero to spin one made it fail by $4.6\times10^{-5}$; the check now uses particles exactly at rest. In version 2: the first form of the check V9 of the Python program compared the binding energies of the state ${}^3{\rm P}_0$ and of the pair of spin one at the radius of equal binding found by the Rust program; they differed by up to $4.8\times10^{-5}$, because near that radius the binding energy of the state ${}^3{\rm P}_0$ changes by 0.07 Rydberg energies when the radius changes by one part in a million (for $g_{\rm I}=0.5$); the check now brackets the radius instead. The first form of the comparison in the Wolfram program asked for an agreement of $2\times10^{-8}$ also for the state ${}^3{\rm P}_0$ just below its critical radius, where the three programs agree to $4.4\times10^{-8}$ only, for the same reason; these eight numbers now have their own tolerance. The first form of the check J4 asked for a deviation below $10^{-4}$ at one speed and failed with $2.8\times10^{-4}$; the deviation was then measured at two speeds and found to be of first order in the speed between an even and an odd combination and of second order otherwise, and the check now tests these orders. The first form of the fifth figure had its legend running out of the frame and too few points where the curves rise steeply; both were repaired |
+| a message in the output of the Wolfram program | the line "RegisterFormat::interr ... ImageMetadataTools could not be installed" is printed by the Wolfram kernel when it writes the image files; the files are written, and the five figures were looked at |
 | written by | the assistant of PROJECT gq (an artificial-intelligence model), for Patrick Lee Nash, Ph.D.; 5 December 2026 |
 
 **References** (for credit; nothing in this document depends on the reader consulting them; none was opened during this
@@ -637,7 +904,9 @@ work, and what is said about them is from the assistant's knowledge of the liter
 bound states). W. Ritz, J. Reine Angew. Math. 135, 1 (1909) (the variational method). W. Rarita and J. Schwinger, Phys.
 Rev. 59, 436 (1941) (the tensor force and the deuteron). L. D. Landau and E. M. Lifshitz, *Quantum Mechanics*, 3rd edition
 (Pergamon, 1977), Section 35 (a particle in a field that attracts more strongly than the inverse square of the
-distance). A. J. Leggett, in *Modern Trends in the Theory of Condensed Matter* (Springer, 1980), p. 13, and P. Nozieres
+distance). R. Balian and N. R. Werthamer, Phys. Rev. 131, 1553 (1963), and A. J. Leggett, Rev. Mod. Phys. 47, 331 (1975)
+(the condensate of pairs with spin one, orbital angular momentum one and total angular momentum zero, and the
+superfluid phases of helium three). A. J. Leggett, in *Modern Trends in the Theory of Condensed Matter* (Springer, 1980), p. 13, and P. Nozieres
 and S. Schmitt-Rink, J. Low Temp. Phys. 59, 195 (1985) (the passage from a condensate of bound pairs to a superfluid of
 the Bardeen-Cooper-Schrieffer kind). C. Comte and P. Nozieres, J. Phys. (Paris) 43, 1069 (1982) (the same for particles
 that attract each other with Coulomb's law). A. C. Hindmarsh et al., ACM Trans. Math. Softw. 31, 363 (2005) (the solver
@@ -1007,7 +1276,7 @@ Execution record of the program `pair_forces_wolfram`:
 program         pair_forces_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/check_pair_forces.wls
-started (UTC)   2026-12-05T12:18:16Z
+started (UTC)   2026-12-05T13:37:19Z
 run time        2 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    10
@@ -1032,16 +1301,17 @@ ALL CHECKS VERIFIED
 
 ### A.3 The forces in all four spin states of a member (+) and a member (-): three programs
 
-**The Wolfram program `check_pair_spin1.wls` (checks W1 to W10).** Exact algebra, as in A.2, for the state of spin zero
-and the three states of spin one; check W9 compares numbers for moving particles with the Rust program.
+**The Wolfram program `check_pair_spin1.wls` (checks W1 to W12).** Exact algebra, as in A.2, for the state of spin zero
+and the three states of spin one; check W9 compares numbers for moving particles with the Rust program; the checks
+W11 and W12 give the tensor operator in the states with orbital angular momentum one and two.
 
 <!-- GQ:FILE code/wolfram/check_pair_spin1.wls -->
 File `code/wolfram/check_pair_spin1.wls`:
 
 ```
-lines    298
-bytes    24362
-sha256   0fb93a59cf151bc36cbc24beef57da62592c2a7ad5be25ce21ec5bd4fd8e574d
+lines    399
+bytes    34553
+sha256   43af33d708ba4baac6c5cbc7e3ada37e67e25a9ed5bee263c5a765cb88e99fc6
 ```
 
 ~~~~
@@ -1055,8 +1325,8 @@ If[$InstallationDirectory =!= "/Applications/Wolfram.app/Contents",
 (* ===========================================================================
    check_pair_spin1.wls  --  PROJECT gq: the forces between a member (+) and a
    member (-) of the dark spinor in the state of SPIN ONE, after the first
-   symmetry breaking.  Exact (symbolic) algebra, checks W1 to W8 and W10; and
-   one numerical comparison with the Rust program pair_spin1 for moving
+   symmetry breaking.  Exact (symbolic) algebra, checks W1 to W8, W10, W11 and W12;
+   and one numerical comparison with the Rust program pair_spin1 for moving
    particles, check W9.
 
    WHY THIS PROGRAM EXISTS.  Until 5 December 2026 the documents of the project
@@ -1145,6 +1415,42 @@ If[$InstallationDirectory =!= "/Applications/Wolfram.app/Contents",
          this for tau_3 only.)  It is unchanged by the rotation R of check F1 of check_pair_forces.wls that leads
          to the field of mass m_star:  R^T P1_a R = P1_a.  And between two particles at rest it gives the three
          states of spin one:  Lam(0)^T (Sing.Sig_a) Lam(0) = -sqrt2 conj(Phi1_a).
+     W11 the states of spin one with orbital angular momentum one.  THE SIGN.  The heavy bosons have no direct
+         term (W5): the matrix element of their force between a pair with the relative momentum k and a pair with
+         the relative momentum q is  -D(q+k) E,  where D is the function of the momentum transferred and E the
+         exchange factor in the spin states, which for slow particles does not depend on the momenta.  For a state
+         that is even under k -> -k this is the matrix element of a force  -D E  that acts at the distance r; for
+         a state that is odd under k -> -k (odd orbital angular momentum) it is that of the force  +D E.  So for
+         odd orbital angular momentum the force of the heavy bosons has the opposite sign: its central part
+         attracts, and the tensor operator is multiplied by  -V_ten.  THE VALUES OF THE TENSOR OPERATOR.  A state
+         of spin one is a vector function psi_a(n) of the direction n; orbital angular momentum one means that its
+         components are linear in n.  Total angular momentum zero: psi = n, and Ten.n = -4 n.  Total angular
+         momentum one: psi = e x n with a constant vector e, and Ten.(e x n) = +2 (e x n).  Total angular momentum
+         two: psi_P = S.n with a constant symmetric traceless matrix S; the tensor operator couples it to the
+         function psi_F = n (n.S.n) - (2/5) S.n, which has orbital angular momentum three:
+             Ten.psi_P = -(2/5) psi_P - 6 psi_F ,      Ten.psi_F = -(8/5) psi_F - (36/25) psi_P ,
+         and the average of psi_F.psi_F over the directions is 6/25 of that of psi_P.psi_P, so that between the
+         two normalized functions the tensor operator is the matrix {{-2/5, -6 sqrt6/5}, {-6 sqrt6/5, -8/5}},
+         whose eigenvalues are 2 and -4.  THE RADIAL EQUATION.  x, e x x and S.x solve Laplace's equation (orbital
+         angular momentum one), and so does x (x.S.x) - (2/5) r^2 S.x (orbital angular momentum three);
+         Laplace[(f(r)/r) psi] = ((f'' - L(L+1) f/r^2)/r) psi  with L(L+1) = 2 and 12.
+     W12 the states of spin one with orbital angular momentum two, and the general rule.  THE RULE: the tensor
+         operator is the matrix Ten = 2 - 6 n n; on a vector along n it is -4, on a vector perpendicular to n it is +2.
+         So, whatever the orbital angular momentum, a state whose spin vector points along n everywhere has the
+         value -4 and a state whose spin vector is perpendicular to n everywhere has the value +2; every state is a
+         sum of the two kinds.  Total angular momentum two, orbital angular momentum two (the state 3D2):
+         psi = n x (S.n) with a constant symmetric traceless matrix S; it is perpendicular to n, so Ten.psi = +2 psi.
+         Total angular momentum three (the coupled state 3D3-3G3): psi_D = T.n.n with a constant symmetric traceless
+         tensor T of three indices, and psi_G = n (T.n.n.n) - (3/7) T.n.n with orbital angular momentum four:
+             Ten.psi_D = -(4/7) psi_D - 6 psi_G ,      Ten.psi_G = -(10/7) psi_G - (72/49) psi_D ,
+         the average of psi_G.psi_G over the directions is 12/49 of that of psi_D.psi_D, so that between the two
+         normalized functions the tensor operator is {{-4/7, -6 sqrt12/7}, {-6 sqrt12/7, -10/7}}.  The general
+         matrix for the total angular momentum J,
+             {{-2(J-1)/(2J+1), 6 sqrt(J(J+1))/(2J+1)}, {6 sqrt(J(J+1))/(2J+1), -2(J+2)/(2J+1)}},
+         has the trace -2 and the determinant -8 for every J, hence the eigenvalues 2 and -4, and it gives the
+         matrices of the checks W8 (J = 1), W11 (J = 2) and of this check (J = 3), up to the sign of the function
+         psi_G or psi_F, which is a matter of convention.  THE RADIAL EQUATION: the functions solve Laplace's
+         equation, and Laplace[(f(r)/r) psi] = ((f'' - L(L+1) f/r^2)/r) psi with L(L+1) = 6 and 20.
    RUN: code/scripts/wolfram_run.sh code/wolfram/check_pair_spin1.wls   (from the top folder of the repository)
    OUTPUT: reports/pair/spin1_checks_wolfram.tsv  (columns: id, what, verdict)
    =========================================================================== *)
@@ -1339,6 +1645,71 @@ Module[{e2 = {{0, 1}, {-1, 0}}, p1, p0, gen, rr, okA, okB, okC, okD, okE},
   record["W10", "pair matrix of spin one, P1_a = (Sing.Sig_a) (x) E: antisymmetric; unchanged by all three generators of dark isospin (no charge of the zeugon, none of the heavy bosons), whereas the pair matrix of spin zero is unchanged by tau_3 only; unchanged by the rotation to the field of mass m_star; between two particles at rest it gives the three states of spin one, Lam(0)^T (Sing.Sig_a) Lam(0) = -sqrt2 conj(Phi1_a)",
    ok[okA && okB && okC && okD && okE]]];
 
+(* ---- W11: the states of spin one with orbital angular momentum one ---- *)
+Module[{nv, xv = {x1, x2, x3}, ev = {e1, e2, e3}, r, ten, sm, psiP, psiF, avg, nP, nF, polyF, zer, f, lap, okA, okB, okC, okD, okE, okF, okG},
+  nv = {Sin[tha] Cos[pha], Sin[tha] Sin[pha], Cos[tha]};
+  ten = Table[2 kd[a, b] - 6 nv[[a]] nv[[b]], {a, 3}, {b, 3}];
+  zer[x_] := Union[Flatten[{Simplify[x]}]] === {0};
+  okA = zer[ten . nv + 4 nv];
+  okB = zer[ten . Cross[ev, nv] - 2 Cross[ev, nv]];
+  sm = {{s11, s12, s13}, {s12, s22, s23}, {s13, s23, -s11 - s22}};
+  psiP = sm . nv; psiF = nv (nv . sm . nv) - (2/5) sm . nv;
+  okC = zer[ten . psiP - (-(2/5) psiP - 6 psiF)] && zer[ten . psiF - (-(8/5) psiF - (36/25) psiP)];
+  avg[x_] := Integrate[x Sin[tha], {tha, 0, Pi}, {pha, 0, 2 Pi}]/(4 Pi);
+  nP = avg[Expand[psiP . psiP]]; nF = avg[Expand[psiF . psiF]];
+  okD = Simplify[nF - (6/25) nP] === 0 && Simplify[avg[Expand[psiP . psiF]]] === 0;
+  (* between the normalized functions: off-diagonal elements -6 sqrt(nF/nP) and -(36/25) sqrt(nP/nF), both -6 sqrt6/5 *)
+  okE = Simplify[-6 Sqrt[6/25] + 6 Sqrt[6]/5] === 0 && Simplify[-(36/25) Sqrt[25/6] + 6 Sqrt[6]/5] === 0 &&
+        Sort[Eigenvalues[{{-2/5, -6 Sqrt[6]/5}, {-6 Sqrt[6]/5, -8/5}}]] === {-4, 2};
+  (* Laplace's equation, and the radial Laplacian *)
+  r = Sqrt[x1^2 + x2^2 + x3^2];
+  polyF = xv (xv . sm . xv) - (2/5) (xv . xv) sm . xv;
+  lap[v_] := Table[Sum[D[v[[a]], {xv[[i]], 2}], {i, 3}], {a, 3}];
+  okF = zer[lap[xv]] && zer[lap[Cross[ev, xv]]] && zer[lap[sm . xv]] && zer[lap[polyF]];
+  okG = Union[Flatten[Simplify[lap[(f[r]/r) xv/r] - ((f''[r] - 2 f[r]/r^2)/r) xv/r, Element[{x1, x2, x3}, Reals]]]] === {0} &&
+        Union[Flatten[Simplify[lap[(f[r]/r) polyF/r^3] - ((f''[r] - 12 f[r]/r^2)/r) polyF/r^3, Element[{x1, x2, x3, s11, s12, s13, s22, s23}, Reals]]]] === {0};
+  record["W11", "spin one with orbital angular momentum one: the tensor operator is -4 for total angular momentum zero (psi = n), +2 for total angular momentum one (psi = e x n), and for total angular momentum two it couples psi_P = S.n to psi_F = n (n.S.n) - (2/5) S.n: Ten.psi_P = -(2/5) psi_P - 6 psi_F, Ten.psi_F = -(8/5) psi_F - (36/25) psi_P, norms in the ratio 6/25, so that between normalized functions it is {{-2/5, -6 sqrt6/5}, {-6 sqrt6/5, -8/5}} with the eigenvalues 2 and -4; the functions solve Laplace's equation with orbital angular momentum one and three, and Laplace[(f/r) psi] = ((f'' - L(L+1) f/r^2)/r) psi with L(L+1) = 2 and 12",
+   ok[okA && okB && okC && okD && okE && okF && okG]]];
+
+(* ---- W12: the states of spin one with orbital angular momentum two, and the general rule ---- *)
+Module[{nv, xv = {x1, x2, x3}, vv = {v1, v2, v3}, r, ten, sm, tsym, t3, psi2, psiD, psiG, tnnn, avg, nD, nG, polyD, polyG, poly2, zer, f, lap, jj, mat,
+   okA, okB, okC, okD, okE, okF, okG},
+  nv = {Sin[tha] Cos[pha], Sin[tha] Sin[pha], Cos[tha]};
+  ten = Table[2 kd[a, b] - 6 nv[[a]] nv[[b]], {a, 3}, {b, 3}];
+  zer[x_] := Union[Flatten[{Simplify[x]}]] === {0};
+  (* the rule: -4 along n, +2 perpendicular to n, for an arbitrary vector v *)
+  okA = zer[ten . (nv (nv . vv)) + 4 nv (nv . vv)] && zer[ten . (vv - nv (nv . vv)) - 2 (vv - nv (nv . vv))];
+  (* 3D2 *)
+  sm = {{s11, s12, s13}, {s12, s22, s23}, {s13, s23, -s11 - s22}};
+  psi2 = Cross[nv, sm . nv];
+  okB = zer[nv . psi2] && zer[ten . psi2 - 2 psi2];
+  (* 3D3-3G3: a symmetric traceless tensor of three indices has seven independent components *)
+  tsym = Table[tt @@ Sort[{a, b, c}], {a, 3}, {b, 3}, {c, 3}];
+  t3 = tsym /. First[Solve[Table[Sum[tsym[[a, a, b]], {a, 3}], {b, 3}] == {0, 0, 0}, {tt[1, 3, 3], tt[2, 3, 3], tt[3, 3, 3]}]];
+  psiD = (t3 . nv) . nv; tnnn = psiD . nv; psiG = nv tnnn - (3/7) psiD;
+  okC = zer[ten . psiD - (-(4/7) psiD - 6 psiG)] && zer[ten . psiG - (-(10/7) psiG - (72/49) psiD)];
+  avg[x_] := Integrate[x Sin[tha], {tha, 0, Pi}, {pha, 0, 2 Pi}]/(4 Pi);
+  nD = avg[Expand[psiD . psiD]]; nG = avg[Expand[psiG . psiG]];
+  okD = Simplify[nG - (12/49) nD] === 0 && Simplify[avg[Expand[psiD . psiG]]] === 0 &&
+        Simplify[-6 Sqrt[12/49] + 6 Sqrt[12]/7] === 0 && Simplify[-(72/49) Sqrt[49/12] + 6 Sqrt[12]/7] === 0;
+  (* the general matrix: trace -2 and determinant -8 for every J; its values for J = 1, 2, 3 *)
+  mat[j_] := {{-2 (j - 1)/(2 j + 1), 6 Sqrt[j (j + 1)]/(2 j + 1)}, {6 Sqrt[j (j + 1)]/(2 j + 1), -2 (j + 2)/(2 j + 1)}};
+  okE = Simplify[Tr[mat[jj]] + 2] === 0 && Simplify[Det[mat[jj]] + 8, jj > 0] === 0 &&
+        Simplify[mat[1] - {{0, Sqrt[8]}, {Sqrt[8], -2}}] === {{0, 0}, {0, 0}} &&
+        Simplify[mat[2] - {{-2/5, 6 Sqrt[6]/5}, {6 Sqrt[6]/5, -8/5}}] === {{0, 0}, {0, 0}} &&
+        Simplify[mat[3] - {{-4/7, 6 Sqrt[12]/7}, {6 Sqrt[12]/7, -10/7}}] === {{0, 0}, {0, 0}};
+  (* Laplace's equation, and the radial Laplacian *)
+  r = Sqrt[x1^2 + x2^2 + x3^2];
+  poly2 = Cross[xv, sm . xv]; polyD = (t3 . xv) . xv; polyG = xv (polyD . xv) - (3/7) (xv . xv) polyD;
+  lap[v_] := Table[Sum[D[v[[a]], {xv[[i]], 2}], {i, 3}], {a, 3}];
+  okF = zer[lap[poly2]] && zer[lap[polyD]] && zer[lap[polyG]];
+  okG = Union[Flatten[Simplify[lap[(f[r]/r) polyD/r^2] - ((f''[r] - 6 f[r]/r^2)/r) polyD/r^2]]] === {0} &&
+        Union[Flatten[Simplify[lap[(f[r]/r) poly2/r^2] - ((f''[r] - 6 f[r]/r^2)/r) poly2/r^2]]] === {0} &&
+        Union[Flatten[Simplify[lap[(f[r]/r) polyG/r^4] - ((f''[r] - 20 f[r]/r^2)/r) polyG/r^4]]] === {0};
+  record["W12", "spin one with orbital angular momentum two, and the rule: Ten = 2 - 6 n n is -4 on a vector along n and +2 on a vector perpendicular to n; the state 3D2, psi = n x (S.n), is perpendicular to n and has Ten = +2; for the total angular momentum three, psi_D = T.n.n and psi_G = n (T.n.n.n) - (3/7) T.n.n obey Ten.psi_D = -(4/7) psi_D - 6 psi_G, Ten.psi_G = -(10/7) psi_G - (72/49) psi_D, norms in the ratio 12/49, so that between normalized functions the matrix is {{-4/7, -6 sqrt12/7}, {-6 sqrt12/7, -10/7}}; the general matrix for the total angular momentum J has the trace -2 and the determinant -8 and gives the matrices for J = 1, 2, 3; the functions solve Laplace's equation, and Laplace[(f/r) psi] = ((f'' - L(L+1) f/r^2)/r) psi with L(L+1) = 6 and 20",
+   ok[okA && okB && okC && okD && okE && okF && okG]];
+  If[! (okA && okB && okC && okD && okE && okF && okG), Print["   parts of W12: ", {okA, okB, okC, okD, okE, okF, okG}]]];
+
 If[! DirectoryQ["reports/pair"], CreateDirectory["reports/pair"]];
 Export["reports/pair/spin1_checks_wolfram.tsv", Prepend[results, {"id", "what", "verdict"}], "TSV"];
 Print["written reports/pair/spin1_checks_wolfram.tsv"];
@@ -1353,11 +1724,11 @@ Execution record of the program `pair_spin1_wolfram`:
 program         pair_spin1_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/check_pair_spin1.wls
-started (UTC)   2026-12-05T12:18:19Z
-run time        9 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T13:37:22Z
+run time        58 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
-output lines    13
-output sha256   dbc4b9fe9293c2973016cf845c7e91682eba639186b9ad308c51e76e0910abc8
+output lines    15
+output sha256   1cb64110f5f1aa91b9d2287bc7a27c175389c0fe24bb24456627707a9565a5b9
 ```
 
 Complete output of this execution (standard output and error output):
@@ -1374,6 +1745,8 @@ W8   verified  tensor operator: Ten_ab(n) = 2 delta_ab - 6 n_a n_b is the matrix
 W9: 480 numbers compared with the Rust program; largest difference 3.1952218648712005*^-13
 W9   verified  moving particles, benchmark, three pairs of momenta, 4 x 4 spin states, five quantities (480 numbers): the projector computation agrees with the Rust program pair_spin1 to 10^-10
 W10  verified  pair matrix of spin one, P1_a = (Sing.Sig_a) (x) E: antisymmetric; unchanged by all three generators of dark isospin (no charge of the zeugon, none of the heavy bosons), whereas the pair matrix of spin zero is unchanged by tau_3 only; unchanged by the rotation to the field of mass m_star; between two particles at rest it gives the three states of spin one, Lam(0)^T (Sing.Sig_a) Lam(0) = -sqrt2 conj(Phi1_a)
+W11  verified  spin one with orbital angular momentum one: the tensor operator is -4 for total angular momentum zero (psi = n), +2 for total angular momentum one (psi = e x n), and for total angular momentum two it couples psi_P = S.n to psi_F = n (n.S.n) - (2/5) S.n: Ten.psi_P = -(2/5) psi_P - 6 psi_F, Ten.psi_F = -(8/5) psi_F - (36/25) psi_P, norms in the ratio 6/25, so that between normalized functions it is {{-2/5, -6 sqrt6/5}, {-6 sqrt6/5, -8/5}} with the eigenvalues 2 and -4; the functions solve Laplace's equation with orbital angular momentum one and three, and Laplace[(f/r) psi] = ((f'' - L(L+1) f/r^2)/r) psi with L(L+1) = 2 and 12
+W12  verified  spin one with orbital angular momentum two, and the rule: Ten = 2 - 6 n n is -4 on a vector along n and +2 on a vector perpendicular to n; the state 3D2, psi = n x (S.n), is perpendicular to n and has Ten = +2; for the total angular momentum three, psi_D = T.n.n and psi_G = n (T.n.n.n) - (3/7) T.n.n obey Ten.psi_D = -(4/7) psi_D - 6 psi_G, Ten.psi_G = -(10/7) psi_G - (72/49) psi_D, norms in the ratio 12/49, so that between normalized functions the matrix is {{-4/7, -6 sqrt12/7}, {-6 sqrt12/7, -10/7}}; the general matrix for the total angular momentum J has the trace -2 and the determinant -8 and gives the matrices for J = 1, 2, 3; the functions solve Laplace's equation, and Laplace[(f/r) psi] = ((f'' - L(L+1) f/r^2)/r) psi with L(L+1) = 6 and 20
 written reports/pair/spin1_checks_wolfram.tsv
 ALL CHECKS VERIFIED
 ~~~~
@@ -2036,7 +2409,7 @@ Execution record of the program `pair_spin1_rust`:
 program         pair_spin1_rust
 language        Rust
 command         cd code/rust/pair_spin1 && timeout -k 10 360 cargo run --release -q
-started (UTC)   2026-12-05T12:18:19Z
+started (UTC)   2026-12-05T13:37:22Z
 run time        0 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    41
@@ -2090,16 +2463,17 @@ ALL CHECKS VERIFIED
 ~~~~
 <!-- GQ:END -->
 
-**The Python program `pair_spin1.py` (checks J1 to J3).** Numbers from the anticommutation rules of the fermion
-operators alone.
+**The Python program `pair_spin1.py` (checks J1 to J5).** Numbers from the anticommutation rules of the fermion
+operators alone. Check J4 shows that the force of the heavy bosons has the opposite sign between pair states that
+are odd under the exchange of the two places.
 
 <!-- GQ:FILE code/python/pair_spin1.py -->
 File `code/python/pair_spin1.py`:
 
 ```
-lines    354
-bytes    16411
-sha256   b1b6996e29950cfd662684187a6f6cce72163afa1b1359c81df2bcded910ecb5
+lines    531
+bytes    28415
+sha256   5424f48304719c5ae685bdedc7c9c8e1e85df1d1f5e6103651cd8c186aa31a4c
 ```
 
 ~~~~
@@ -2157,6 +2531,37 @@ CHECKS
   J3  moving particles, the benchmark of the project at three pairs of momenta: all quantities agree
       with the table of the Rust program (which must have run before; the mass and the mixing angle are
       read from that table, so that both programs use exactly the same numbers)
+  J4  THE SIGN OF THE FORCE OF THE HEAVY BOSONS IN STATES WITH ODD ORBITAL ANGULAR MOMENTUM.  Here the force
+      is built with its dependence on the momentum that the boson carries: for the modes c -> a at the
+      first vertex and d -> b at the second, with p = (momentum of c) - (momentum of a),
+          v[a,b,c,d] = sum_bosons [ rho rho - j.j - (p.j)(p.j)/m_Y^2 ] / (p^2 + m_Y^2) ,
+      rho = U_a^dagger Y U_c, j_i = U_a^dagger alpha_i Y U_c (and the same with b, d), the static field of a
+      massive vector boson; nothing else is put in.  For two slow pairs the program verifies, at two speeds
+      (momenta of 3.5e-5 and of 3.5e-3 times the mass; mass of the boson 1.5 times the unit of these momenta):
+      (a) <q; n'| V |k; n> = F_n'n(k + q), where F(p) = [T - S_ii - p_i p_j S_ij/m_Y^2]/(p^2 + m_Y^2) is built
+          from the factors T, S_ij of particles at rest (check J2): the boson carries the SUM of the two
+          relative momenta, because it turns the member (+) into the member (-);
+      (b) between the combinations |k; n; even> = (|k; n> + |-k; n>)/sqrt2 the element is F(q-k) + F(q+k), which
+          is the element of a force of the strength +F acting at the distance of the two particles; between
+          the combinations |k; n; odd> = (|k; n> - |-k; n>)/sqrt2 it is -[F(q-k) - F(q+k)], the element of
+          a force of the strength -F: THE OPPOSITE SIGN; between an even and an odd combination it vanishes;
+      (c) for comparison, the zeugon (which leaves each member what it is): its element is Z(k - q), and it
+          has the same sign between even and between odd combinations.
+      (|-k; n> is the pair with the member (+) at -k and the member (-) at k.  A state with even orbital
+      angular momentum is made of even combinations, a state with odd orbital angular momentum of odd ones.)
+      These statements hold for slow particles, and the program measures how well.  Between two even or two
+      odd combinations the deviations are of second order in the speed (ten thousand times smaller at the
+      hundred times smaller momenta), for the heavy bosons and for the zeugon alike: the opposite sign in the
+      states with odd orbital angular momentum is exact up to that order.  The deviation of (a), and the
+      element between an even and an odd combination, are of first order in the speed (a hundred times
+      smaller at the hundred times smaller momenta): the force of the heavy bosons has a correction of first
+      order in the speed that connects even with odd combinations.  It is not part of the force for slow
+      particles that the project uses.  Between the state of spin zero and the states of spin one there is no
+      force at the speeds of Part 2 either (the entries <0|n> of the table of Part 2 vanish).
+
+  J5  moving particles (the three pairs of momenta of J3): none of the five quantities has an element
+      between the state of spin zero and a state of spin one (the two currents enter through their trace and
+      through their part along k + q, as in the force)
 
 USE:    python3 code/python/pair_spin1.py      (standard library only; a few seconds)
 OUTPUT: reports/pair/spin1_forces_python.tsv  (quantity, value)
@@ -2292,10 +2697,12 @@ def sandwich_table(modes: list[Mode], op: Matrix) -> Matrix:
 State = dict[tuple[int, int], complex]
 
 
-def pair_state(modes: list[Mode], place: int, n: int, m: float) -> State:
-    """|p; n>: the member (+) at the place `place` (momentum p), the member (-) at the place place+1 (momentum -p)."""
-    first = [i for i, md in enumerate(modes) if md.place == place and md.member == 0]
-    second = [i for i, md in enumerate(modes) if md.place == place + 1 and md.member == 1]
+def pair_state(modes: list[Mode], place: int, n: int, m: float, mirrored: bool = False) -> State:
+    """|p; n>: the member (+) at the place `place` (momentum p), the member (-) at the place place+1 (momentum -p).
+    mirrored: the member (+) at the place place+1 (momentum -p) and the member (-) at the place `place`."""
+    place_plus, place_minus = (place + 1, place) if mirrored else (place, place + 1)
+    first = [i for i, md in enumerate(modes) if md.place == place_plus and md.member == 0]
+    second = [i for i, md in enumerate(modes) if md.place == place_minus and md.member == 1]
     phi = pair_wave(modes[first[0]].p, n, m)
     amp: State = {}
     for i in first:
@@ -2354,6 +2761,107 @@ def kd(a: int, b: int) -> float:
     return 1.0 if a == b else 0.0
 
 
+def combine(x: State, y: State, sign: float) -> State:
+    """(x + sign y)/sqrt2 for two pair states."""
+    out: State = {}
+    for key, val in x.items():
+        out[key] = out.get(key, 0j) + val / ROOT2
+    for key, val in y.items():
+        out[key] = out.get(key, 0j) + sign * val / ROOT2
+    return out
+
+
+def sign_check(k: Vec3, q: Vec3, m: float, c: float, s: float, m_y: float) -> tuple[float, float, float, float, float]:
+    """Check J4 (see the head of the file).  Returns the largest deviations of (a), of (b) between combinations of
+    the same kind, of (b) between an even and an odd combination, and of (c), each divided by the largest element
+    of F(k+q) (for (c): of Z(k-q)); and for (a) the same deviation when k - q is put in the place of k + q."""
+    places = [k, neg(k), q, neg(q)]
+    modes = [Mode(pl, places[pl], member, t, m) for pl in range(4) for member in (0, 1) for t in (0, 1)]
+    t3 = kron(I4, scale(0.5, SIG[2]))
+    y_a = [add(scale(c / 2, kron(I4, SIG[0])), scale(-s / 2, kron(GCH, SIG[1]))),
+           add(scale(c / 2, kron(I4, SIG[1])), scale(s / 2, kron(GCH, SIG[0])))]
+    al8 = [kron(a, S0) for a in ALPHA]
+    t_t3 = sandwich_table(modes, t3)
+    t_y = [sandwich_table(modes, y) for y in y_a]
+    t_jy = [[sandwich_table(modes, mul(al8[i], y)) for i in range(3)] for y in y_a]
+    my2 = m_y * m_y
+
+    def carried(a: int, c_: int) -> Vec3:
+        return (modes[c_].p[0] - modes[a].p[0], modes[c_].p[1] - modes[a].p[1], modes[c_].p[2] - modes[a].p[2])
+
+    def v_heavy(a: int, b: int, c_: int, d: int) -> complex:
+        p = carried(a, c_)
+        out = 0j
+        for n in range(2):
+            out += t_y[n][a][c_] * t_y[n][b][d]
+            pj_a = 0j
+            pj_b = 0j
+            for i in range(3):
+                out -= t_jy[n][i][a][c_] * t_jy[n][i][b][d]
+                pj_a += p[i] * t_jy[n][i][a][c_]
+                pj_b += p[i] * t_jy[n][i][b][d]
+            out -= pj_a * pj_b / my2
+        return out / (dot(p, p) + my2)
+
+    def v_zeugon(a: int, b: int, c_: int, d: int) -> complex:
+        p = carried(a, c_)
+        x = t_t3[a][c_] * t_t3[b][d]
+        return x / dot(p, p) if x != 0 else 0j
+
+    def element_of(vfun, bra: State, ket: State) -> complex:
+        total = 0j
+        for (i, j), aq in bra.items():
+            for (kk, l), ak in ket.items():
+                total += aq.conjugate() * ak * 0.5 * (vfun(i, j, kk, l) - vfun(i, j, l, kk) - vfun(j, i, kk, l) + vfun(j, i, l, kk))
+        return total
+
+    # the factors of particles at rest, and the force F(p) built from them
+    zero: Vec3 = (0.0, 0.0, 0.0)
+    rest = Forces(zero, zero, m, c, s)
+
+    def force(pv: Vec3, nb: int, na: int) -> complex:
+        tr = sum(rest.ys[nb][na][i][i] for i in range(3))
+        lo = sum(rest.ys[nb][na][i][j] * pv[i] * pv[j] for i in range(3) for j in range(3))
+        return (rest.yt[nb][na] - tr - lo / my2) / (dot(pv, pv) + my2)
+
+    def coulomb(pv: Vec3, nb: int, na: int) -> complex:
+        return rest.zrho[nb][na] / dot(pv, pv)
+
+    psum = (k[0] + q[0], k[1] + q[1], k[2] + q[2])
+    pdif = (q[0] - k[0], q[1] - k[1], q[2] - k[2])
+    rng4 = range(4)
+    ket = [pair_state(modes, 0, n, m) for n in rng4]
+    ket_m = [pair_state(modes, 0, n, m, mirrored=True) for n in rng4]
+    bra = [pair_state(modes, 2, n, m) for n in rng4]
+    bra_m = [pair_state(modes, 2, n, m, mirrored=True) for n in rng4]
+    scale_f = max(abs(force(psum, nb, na)) for nb in rng4 for na in rng4)
+    scale_z = max(abs(coulomb(pdif, nb, na)) for nb in rng4 for na in rng4)
+    dev_a = dev_wrong = dev_same = dev_mixed = dev_c = 0.0
+    for nb in rng4:
+        for na in rng4:
+            e = element_of(v_heavy, bra[nb], ket[na])
+            dev_a = max(dev_a, abs(e - force(psum, nb, na)) / scale_f)
+            dev_wrong = max(dev_wrong, abs(e - force(pdif, nb, na)) / scale_f)
+            f_sum, f_dif = force(psum, nb, na), force(pdif, nb, na)
+            z_sum, z_dif = coulomb(psum, nb, na), coulomb(pdif, nb, na)
+            for sb in (1.0, -1.0):
+                for sa in (1.0, -1.0):
+                    eh = element_of(v_heavy, combine(bra[nb], bra_m[nb], sb), combine(ket[na], ket_m[na], sa))
+                    ez = element_of(v_zeugon, combine(bra[nb], bra_m[nb], sb), combine(ket[na], ket_m[na], sa))
+                    if sb != sa:
+                        want_h, want_z = 0j, 0j
+                    elif sa > 0:
+                        want_h, want_z = f_dif + f_sum, z_dif + z_sum
+                    else:
+                        want_h, want_z = -(f_dif - f_sum), z_dif - z_sum
+                    if sb == sa:
+                        dev_same = max(dev_same, abs(eh - want_h) / scale_f)
+                    else:
+                        dev_mixed = max(dev_mixed, abs(eh - want_h) / scale_f)
+                    dev_c = max(dev_c, abs(ez - want_z) / scale_z)
+    return dev_a, dev_same, dev_mixed, dev_c, dev_wrong
+
+
 def read_table(path: Path) -> dict[str, float]:
     out: dict[str, float] = {}
     for line in path.read_text().splitlines()[1:]:
@@ -2409,12 +2917,14 @@ def main() -> int:
     # ---- J3: the benchmark at three pairs of momenta, against the table of the Rust program ----
     rust_path = root / "reports" / "pair" / "spin1_forces_rust.tsv"
     dev3 = float("inf")
+    dev5 = float("inf")
     cases: list[tuple[Vec3, Vec3]] = [((0.1, -0.2, 0.3), (0.25, 0.15, -0.1)), ((0.0, 0.0, 0.4), (0.4, 0.0, 0.0)), ((0.3, 0.4, 0.5), (-0.6, 0.2, 0.7))]
     shown: list[str] = []
     if rust_path.exists():
         rust = read_table(rust_path)
         m, c, s = rust["m_star"], rust["cosine of the mixing angle, m_ds/m_star"], rust["sine of the mixing angle, upsilon_star/m_star"]
         dev3 = 0.0
+        dev5 = 0.0
         for ic, (k, q) in enumerate(cases):
             f = Forces(k, q, m, c, s)
             pp = (k[0] + q[0], k[1] + q[1], k[2] + q[2])
@@ -2426,6 +2936,8 @@ def main() -> int:
                     tag = f"case {ic + 1} <{nb}|{na}>"
                     for qn, x in (("vds", f.vds[nb][na]), ("zrho", f.zrho[nb][na]), ("yt", f.yt[nb][na]), ("ys trace", tr), ("ys longitudinal", lo)):
                         dev3 = max(dev3, abs(x.real - rust[f"{tag} {qn} re"]), abs(x.imag - rust[f"{tag} {qn} im"]))
+                        if (na == 0) != (nb == 0):
+                            dev5 = max(dev5, abs(x))
                         rows.append((f"{tag} {qn} re", f"{x.real:.12e}"))
                         rows.append((f"{tag} {qn} im", f"{x.imag:.12e}"))
             shown.append(f"case {ic + 1}: k = {k}, q = {q}")
@@ -2434,9 +2946,48 @@ def main() -> int:
     else:
         print("the table of the Rust program is not there: run the Rust program pair_spin1 first")
 
+    # ---- J4: the sign of the force of the heavy bosons between odd combinations (slow particles) ----
+    dev4 = float("inf")
+    j4_lines: list[str] = []
+    j4_good = False
+    if rust_path.exists():
+        results4 = []
+        for unit in (1.0e-5, 1.0e-3):
+            k_slow: Vec3 = (0.6 * unit, -0.8 * unit, 1.1 * unit)
+            q_slow: Vec3 = (-0.9 * unit, 0.5 * unit, 0.7 * unit)
+            res = sign_check(k_slow, q_slow, m, c, s, 1.5 * unit)
+            results4.append(res)
+            speed = math.sqrt(dot(k_slow, k_slow)) / m
+            j4_lines.append(f"     momenta of {speed:.2e} times the mass: (a) {res[0]:.2e}   (b) same kind {res[1]:.2e}, even with odd {res[2]:.2e}   (c) {res[3]:.2e}   with F(k-q) in the place of F(k+q): {res[4]:.3f}")
+            tag = f"check J4, momenta of {speed:.2e} times the mass: "
+            rows.append((tag + "(a) <q|V|k> of the heavy bosons minus F(k+q), largest deviation relative to the largest element", f"{res[0]:.3e}"))
+            rows.append((tag + "(a) the same with F(k-q) in the place of F(k+q) (it must be large)", f"{res[4]:.3e}"))
+            rows.append((tag + "(b) heavy bosons between two even or two odd combinations, largest relative deviation", f"{res[1]:.3e}"))
+            rows.append((tag + "(b) heavy bosons between an even and an odd combination, largest relative size", f"{res[2]:.3e}"))
+            rows.append((tag + "(c) zeugon between even and odd combinations, largest relative deviation", f"{res[3]:.3e}"))
+        slow, fast = results4
+        dev4 = max(slow[0], slow[1], slow[2], slow[3])
+        # at the hundred times larger momenta a deviation of first order in the speed is a hundred times larger,
+        # one of second order ten thousand times
+        ratios = [fast[i] / slow[i] for i in (0, 1, 2, 3)]
+        j4_good = (50.0 < ratios[0] < 200.0 and 5.0e3 < ratios[1] < 2.0e4 and 50.0 < ratios[2] < 200.0 and 5.0e3 < ratios[3] < 2.0e4
+                   and slow[4] > 0.1 and fast[4] > 0.1 and max(fast[:4]) < 1e-3)
+        j4_lines.append(f"     ratios of the two rows: (a) {ratios[0]:.1f}   (b) same kind {ratios[1]:.0f}, even with odd {ratios[2]:.1f}   (c) {ratios[3]:.0f}   (100: first order in the speed; 10000: second order)")
+        rows.append(("check J4: ratio of the deviations (a) at the two speeds (100: first order in the speed)", f"{ratios[0]:.3e}"))
+        rows.append(("check J4: ratio of the deviations (b), two even or two odd combinations, at the two speeds (10000: second order in the speed)", f"{ratios[1]:.3e}"))
+        rows.append(("check J4: ratio of the sizes (b), even with odd, at the two speeds (100: first order)", f"{ratios[2]:.3e}"))
+        rows.append(("check J4: ratio of the deviations (c), zeugon, at the two speeds (10000: second order)", f"{ratios[3]:.3e}"))
+
     record("J1", "the four pair states are orthonormal (at rest and for moving particles)", dev1, 1e-12)
     record("J2", "particles at rest: V_ds -s^2 and zeugon -1/4 in all four spin states; heavy bosons T = +c^2/2 (spin zero), -c^2/2 (spin one), S_ij as in check W5", dev2, 1e-12)
     record("J3", "moving particles, benchmark, three pairs of momenta, 4x4 spin states, five quantities: difference from the Rust program", dev3, 1e-10)
+    record("J4", "slow particles, heavy bosons with the momentum they carry: <q|V|k> = F(k+q); between even combinations the force +F, between odd combinations the force -F (the opposite sign); the zeugon has the same sign in both (deviation at the lower speed)", dev4, 1e-5)
+    record("J5", "moving particles, three pairs of momenta: largest element of the five quantities between the state of spin zero and a state of spin one", dev5, 1e-12)
+    for line in j4_lines:
+        print(line)
+    print(f"     J4: the deviations between combinations of the same kind are of second order in the speed, the others of first order, and F(k-q) in the place of F(k+q) fails at both speeds: {'yes' if j4_good else 'NO'}")
+    all_ok = all_ok and j4_good
+    rows.append(("check J4: orders in the speed as stated, and the formula with k - q fails (1 = yes)", f"{1 if j4_good else 0}"))
     print()
     print("PART 2. The benchmark of the project at three pairs of momenta (to be compared with the output of the Rust program)")
     for line in shown:
@@ -2467,11 +3018,11 @@ Execution record of the program `pair_spin1_python`:
 program         pair_spin1_python
 language        Python
 command         timeout -k 10 360 python3 code/python/pair_spin1.py
-started (UTC)   2026-12-05T12:18:19Z
+started (UTC)   2026-12-05T13:37:22Z
 run time        0 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
-output lines    24
-output sha256   bf8588437f18fb5dff4204753c899997d69f4a05492d7b62bd1841d5fdf657b8
+output lines    30
+output sha256   7e634069670bbcee76682c166195c23268669494a09d36088114c1411f873620
 ```
 
 Complete output of this execution (standard output and error output):
@@ -2481,6 +3032,12 @@ PART 1. Checks
 J1   verified  largest deviation  1.11e-15   the four pair states are orthonormal (at rest and for moving particles)
 J2   verified  largest deviation  8.88e-16   particles at rest: V_ds -s^2 and zeugon -1/4 in all four spin states; heavy bosons T = +c^2/2 (spin zero), -c^2/2 (spin one), S_ij as in check W5
 J3   verified  largest deviation  3.20e-13   moving particles, benchmark, three pairs of momenta, 4x4 spin states, five quantities: difference from the Rust program
+J4   verified  largest deviation  2.81e-06   slow particles, heavy bosons with the momentum they carry: <q|V|k> = F(k+q); between even combinations the force +F, between odd combinations the force -F (the opposite sign); the zeugon has the same sign in both (deviation at the lower speed)
+J5   verified  largest deviation  5.95e-17   moving particles, three pairs of momenta: largest element of the five quantities between the state of spin zero and a state of spin one
+     momenta of 3.47e-05 times the mass: (a) 1.76e-06   (b) same kind 1.20e-09, even with odd 2.81e-06   (c) 1.12e-09   with F(k-q) in the place of F(k+q): 0.608
+     momenta of 3.47e-03 times the mass: (a) 1.77e-04   (b) same kind 1.20e-05, even with odd 2.81e-04   (c) 1.12e-05   with F(k-q) in the place of F(k+q): 0.608
+     ratios of the two rows: (a) 100.7   (b) same kind 10000, even with odd 100.0   (c) 10000   (100: first order in the speed; 10000: second order)
+     J4: the deviations between combinations of the same kind are of second order in the speed, the others of first order, and F(k-q) in the place of F(k+q) fails at both speeds: yes
 
 PART 2. The benchmark of the project at three pairs of momenta (to be compared with the output of the Rust program)
 case 1: k = (0.1, -0.2, 0.3), q = (0.25, 0.15, -0.1)
@@ -2504,7 +3061,7 @@ ALL CHECKS VERIFIED
 ~~~~
 <!-- GQ:END -->
 
-### A.4 The bound pairs by the recurrence of Numerov: the Rust program `pair_bound` (checks K1 to K6)
+### A.4 The bound pairs by the recurrence of Numerov: the Rust program `pair_bound` (checks K1 to K11)
 
 <!-- GQ:FILE code/rust/pair_bound/Cargo.toml -->
 File `code/rust/pair_bound/Cargo.toml`:
@@ -2540,9 +3097,9 @@ opt-level = 3
 File `code/rust/pair_bound/src/main.rs`:
 
 ```
-lines    860
-bytes    47906
-sha256   8f8b4dbda1bb5595c6bef0900c252faba0824dc9d2e70d789e36fcd23fedf161
+lines    1278
+bytes    74103
+sha256   484dc85db5dd40ad05ffae4b47966ecfc76fae40a87ecac5e961ea35ab0dade8
 ```
 
 ~~~~
@@ -2611,6 +3168,33 @@ sha256   8f8b4dbda1bb5595c6bef0900c252faba0824dc9d2e70d789e36fcd23fedf161
 //! is the number of negative eigenvalues of all the R[n] together (for one state: the number of nodes).
 //! No Runge-Kutta method is used.
 //!
+//! STATES WITH ORBITAL ANGULAR MOMENTUM (checks W11 and W12 of check_pair_spin1.wls).  The heavy bosons turn a
+//! member (+) into a member (-): their force exchanges the two particles.  Between two states of the relative
+//! motion that are even under the exchange of the two places it is the force written above; between two states
+//! that are odd (odd orbital angular momentum) it has the opposite sign.  The contact terms do not act on slow
+//! particles in a state with orbital angular momentum (the wave function vanishes where the particles touch).
+//! With L for the orbital angular momentum, the radial equation has the centrifugal term L(L+1)/rho^2 and
+//!     spin zero, L even:  v_C = -(2/rho)(1 - gamma_0 exp(-sigma rho)) ;
+//!     spin zero, L odd:   v_C = -(2/rho)(1 + gamma_0 exp(-sigma rho)) ;
+//!     spin one,  L even:  v_C = -(2/rho)(1 - gamma_1 exp(-sigma rho))  and the tensor force  +v_T Ten ;
+//!     spin one,  L odd:   v_C = -(2/rho)(1 + gamma_1 exp(-sigma rho))  and the tensor force  -v_T Ten .
+//! On the three states of spin one the tensor operator is the matrix Ten = 2 - 6 n n (n: the direction from one
+//! particle to the other): it has the value -4 where the spin vector points along n, and +2 where it is
+//! perpendicular to n.  NAMES OF THE STATES, in the usual way of spectroscopy: first the number 2 x (spin) + 1,
+//! then a letter for the orbital angular momentum (S, P, D, F, G for 0, 1, 2, 3, 4), then the total angular
+//! momentum J; two names joined by a dash are two radial functions coupled by the tensor force:
+//!     1S0 (the pair of the project), 3S1-3D1, 1P1, 3P0, 3P1, 3P2-3F2, 1D2, 3D2, 3D3-3G3
+//! are all the states in which a part has the orbital angular momentum zero, one or two.  Values of Ten:
+//! 3P0: -4;  3P1: +2;  3D2: +2;  between the two parts (orbital angular momentum J-1 and J+1) of a coupled state:
+//!     {{-2(J-1)/(2J+1), 6 sqrt(J(J+1))/(2J+1)}, {6 sqrt(J(J+1))/(2J+1), -2(J+2)/(2J+1)}} ,
+//! which is {{0, sqrt8}, {sqrt8, -2}} for J = 1, {{-2/5, 6 sqrt6/5}, {6 sqrt6/5, -8/5}} for J = 2 and
+//! {{-4/7, 6 sqrt12/7}, {6 sqrt12/7, -10/7}} for J = 3.  The attraction of the tensor force is therefore
+//! 4 |v_T| in the state 3P0 and in one mixture of 3P2-3F2 (odd L), and 2 |v_T| in one mixture of 3S1-3D1, in 3D2
+//! and in one mixture of 3D3-3G3 (even L).  Because |v_T| grows like 1/rho^3, each of these states is bound by
+//! the forces of short range alone when the hard core is small enough; the program finds that radius for each.
+//! METHOD, ONE STATE WITH ORBITAL ANGULAR MOMENTUM: the same recurrence in the form of Johnson for one function,
+//! R[n] = U[n] - 1/R[n-1]; the number of states bound more strongly than eps is the number of negative R[n].
+//!
 //! CHECKS printed by the program:
 //!   K1  gamma = 0 (hydrogen): eps = 1 and 1/4
 //!   K2  a weak heavy-boson term (gamma = 0.01): eps = 1 - 8 gamma/(2 + sigma)^2 to first order
@@ -2623,6 +3207,19 @@ sha256   8f8b4dbda1bb5595c6bef0900c252faba0824dc9d2e70d789e36fcd23fedf161
 //!   K6  for every gauge coupling and every radius of the hard core the pair of spin one is bound more
 //!       strongly than the pair of spin zero, already without the tensor force; and the tensor force
 //!       increases its binding energy further (as the variational principle demands)
+//!   K7  the program for one state with orbital angular momentum: hydrogen, eps = 1/4, 1/9, 1/16 for the lowest
+//!       state with the orbital angular momentum one, two, three; and without orbital angular momentum it gives
+//!       the same eigenvalues as the first program for one state with a hard core (to 2e-9)
+//!   K8  a pure force -beta/rho^3 with the centrifugal term L(L+1)/rho^2 and no other force: the radius of the
+//!       hard core at which a state of zero binding energy appears is 4 beta/j^2, where j is the first zero of
+//!       the Bessel function of the order 2L+1 (L = 1 and 2)
+//!   K9  the program for two coupled states with centrifugal terms: hydrogen gives 1/4, 1/9, 1/16, 1/16 for the
+//!       parts with the orbital angular momentum one and three; and with the tensor force switched off the
+//!       coupled state 3P2-3F2 gives the eigenvalue of the program for one state
+//!   K10 accuracy of the eigenvalues of the states with orbital angular momentum in the table (difference of
+//!       two extrapolations and change by a larger outer radius, relative to the eigenvalue): below 2e-8
+//!   K11 the radii of the hard core below which the forces of short range alone bind a state do not change by
+//!       more than 1e-7 of their value when the outer radius of the search is made ten times smaller
 //!
 //! RUN (from the folder code/rust/pair_bound):  cargo run --release
 //! OUTPUT: reports/pair/bound_rust.tsv (quantity, value), reports/pair/bound_table_rust.tsv (one row for each
@@ -2630,7 +3227,11 @@ sha256   8f8b4dbda1bb5595c6bef0900c252faba0824dc9d2e70d789e36fcd23fedf161
 //! reports/pair/bound_wave_rust.tsv (potential and radial function for the figure),
 //! reports/pair/bound_spin_rust.tsv (spin zero and spin one for each gauge coupling and each radius of the core),
 //! reports/pair/bound_spin1_central_rust.tsv (spin one with the central force only, one row for each gauge coupling),
-//! reports/pair/bound_core_scan_rust.tsv (the binding energies as functions of the radius of the hard core, for a figure).
+//! reports/pair/bound_core_scan_rust.tsv (the binding energies as functions of the radius of the hard core, for a figure),
+//! reports/pair/bound_orbital_rust.tsv (the seven kinds of state with orbital angular momentum, for each gauge
+//! coupling and each radius of the core), reports/pair/bound_orbital_scan_rust.tsv (all nine kinds of state as
+//! functions of the radius of the hard core, for a figure), reports/pair/bound_critical_rust.tsv (the radius of
+//! the hard core below which the forces of short range alone bind each kind of state).
 //! The program uses the Rust standard library only.
 
 use std::fs;
@@ -2870,10 +3471,24 @@ impl State {
     }
 }
 
+/// The central force and the function v_T of the tensor force, in units of the Rydberg energy:
+/// v_C = -(2/rho)(zeugon - gamma exp(-sigma rho)),  v_T = -ten (1/rho)(1 + 3/(sigma rho) + 3/(sigma rho)^2) exp(-sigma rho).
+/// `zeugon` is a switch for the attraction of the zeugon (1: on; 0: off, to ask whether the forces of short
+/// range alone bind the pair).  For odd orbital angular momentum the force of the heavy bosons has the opposite
+/// sign: then gamma is given with a minus sign, and so is the value of the tensor operator.
+fn v_central(gamma: f64, zeugon: f64, sigma: f64, rho: f64) -> f64 {
+    -(2.0 / rho) * (zeugon - gamma * (-sigma * rho).exp())
+}
+fn v_tensor(ten: f64, sigma: f64, rho: f64) -> f64 {
+    let x = sigma * rho;
+    -ten * (1.0 / rho) * (1.0 + 3.0 / x + 3.0 / (x * x)) * (-x).exp()
+}
+
 /// The problem of two coupled states (spin one with the tensor force): central strength gamma, strength
-/// `ten` of the tensor force (v_T = -ten (1/rho)(1 + 3/(sigma rho) + 3/(sigma rho)^2) exp(-sigma rho)),
-/// inverse range sigma, radius of the hard core (it must be positive), and a switch for the attraction of
-/// the zeugon (1: on; 0: off, to ask whether the forces of short range alone bind the pair).
+/// `ten` of the tensor force, inverse range sigma, radius of the hard core (it must be positive), the switch
+/// for the zeugon, the centrifugal terms cen[0], cen[1] (L(L+1) of the two radial functions), and the matrix
+/// {{tm[0], tm[1]}, {tm[1], tm[2]}} that multiplies v_T: the matrix of the tensor operator between the two
+/// parts, with the opposite sign for odd orbital angular momentum (see the head of the file).
 #[derive(Clone, Copy)]
 struct Coupled {
     gamma: f64,
@@ -2881,15 +3496,12 @@ struct Coupled {
     sigma: f64,
     core: f64,
     zeugon: f64,
+    cen: [f64; 2],
+    tm: [f64; 3],
 }
-impl Coupled {
-    fn v_c(&self, rho: f64) -> f64 {
-        -(2.0 / rho) * (self.zeugon - self.gamma * (-self.sigma * rho).exp())
-    }
-    fn v_t(&self, rho: f64) -> f64 {
-        let x = self.sigma * rho;
-        -self.ten * (1.0 / rho) * (1.0 + 3.0 / x + 3.0 / (x * x)) * (-x).exp()
-    }
+/// The coupled state 3S1-3D1: orbital angular momentum zero and two, tensor matrix {{0, sqrt8}, {sqrt8, -2}}.
+fn sd(gamma: f64, ten: f64, sigma: f64, core: f64, zeugon: f64) -> Coupled {
+    Coupled { gamma, ten, sigma, core, zeugon, cen: [0.0, 6.0], tm: [0.0, 8.0_f64.sqrt(), -2.0] }
 }
 /// The number of states of the coupled problem that are bound more strongly than eps: the number of
 /// negative eigenvalues of the matrices R[n] of Johnson's form of Numerov's recurrence (see the head of the file).
@@ -2897,17 +3509,18 @@ fn count_coupled(p: &Coupled, eps: f64, dt: f64, rho_max: f64) -> usize {
     let t0 = p.core.ln();
     let m = ((rho_max.ln() - t0) / dt).round() as usize;
     let h2 = dt * dt / 12.0;
-    let root8 = 8.0_f64.sqrt();
+    let (ca, cd) = (p.cen[0] + 0.25, p.cen[1] + 0.25);
     let mut count = 0usize;
     // the inverse of R[0] is zero, because the solutions vanish at the hard core
     let (mut ia, mut ib, mut id) = (0.0_f64, 0.0_f64, 0.0_f64);
     for i in 1..=m {
         let rho = (t0 + (i as f64) * dt).exp();
-        let (vc, vt) = (p.v_c(rho), p.v_t(rho));
-        // Q = rho^2 (V + eps) + 1/4, V = {{vc, sqrt8 vt}, {sqrt8 vt, vc - 2 vt + 6/rho^2}}
-        let qa = rho * rho * (vc + eps) + 0.25;
-        let qb = rho * rho * root8 * vt;
-        let qd = rho * rho * (vc - 2.0 * vt + eps) + 6.25;
+        let (vc, vt) = (v_central(p.gamma, p.zeugon, p.sigma, rho), v_tensor(p.ten, p.sigma, rho));
+        // Q = rho^2 (V + eps) + 1/4,
+        // V = {{vc + tm[0] vt + cen[0]/rho^2, tm[1] vt}, {tm[1] vt, vc + tm[2] vt + cen[1]/rho^2}}
+        let qa = rho * rho * (vc + p.tm[0] * vt + eps) + ca;
+        let qb = rho * rho * p.tm[1] * vt;
+        let qd = rho * rho * (vc + p.tm[2] * vt + eps) + cd;
         // Far outside, for a large trial binding energy, dt^2 Q/12 approaches 1 and the recurrence loses its
         // meaning.  There both solutions only grow (Q is huge and positive), no further bound state can be
         // counted, and the count ends.  (For the binding energies of the tables this point is never reached.)
@@ -2931,12 +3544,52 @@ fn count_coupled(p: &Coupled, eps: f64, dt: f64, rho_max: f64) -> usize {
     }
     count
 }
-/// Eigenvalue number `level` of the coupled problem for the step dt.
-fn eigen_coupled_h(p: &Coupled, level: usize, dt: f64, rho_max: f64) -> f64 {
+
+/// One state with orbital angular momentum: centrifugal term cen = L(L+1), central strength gamma, and the
+/// tensor force tval * v_T, where tval is the value of the tensor operator in the state (gamma and tval with
+/// the opposite sign for odd orbital angular momentum).  The radius of the hard core must be positive.
+#[derive(Clone, Copy)]
+struct Single {
+    gamma: f64,
+    ten: f64,
+    sigma: f64,
+    core: f64,
+    zeugon: f64,
+    cen: f64,
+    tval: f64,
+}
+/// The number of states of the problem `Single` that are bound more strongly than eps: Johnson's form of
+/// Numerov's recurrence for one function, R[n] = U[n] - 1/R[n-1]; every negative R[n] is one node.
+fn count_single(p: &Single, eps: f64, dt: f64, rho_max: f64) -> usize {
+    let t0 = p.core.ln();
+    let m = ((rho_max.ln() - t0) / dt).round() as usize;
+    let h2 = dt * dt / 12.0;
+    let c = p.cen + 0.25;
+    let mut count = 0usize;
+    let mut inv = 0.0_f64; // the inverse of R[0] is zero, because the solution vanishes at the hard core
+    for i in 1..=m {
+        let rho = (t0 + (i as f64) * dt).exp();
+        let q = rho * rho * (v_central(p.gamma, p.zeugon, p.sigma, rho) + p.tval * v_tensor(p.ten, p.sigma, rho) + eps) + c;
+        if h2 * q > 0.5 {
+            break; // as in the coupled problem: far outside the solution only grows
+        }
+        let r = 12.0 / (1.0 - h2 * q) - 10.0 - inv;
+        if r < 0.0 {
+            count += 1;
+        }
+        inv = 1.0 / r;
+    }
+    count
+}
+
+/// A count of the states that are bound more strongly than eps, as a function of (eps, dt, rho_max).
+type Count<'a> = &'a dyn Fn(f64, f64, f64) -> usize;
+/// Eigenvalue number `level` for the step dt, by bisection on such a count.
+fn eigen_count_h(count: Count, level: usize, dt: f64, rho_max: f64) -> f64 {
     let mut lo = 1e-6;
     let mut hi = 4.0;
     // a strongly bound state can lie above 4: widen the interval until no more than `level` states lie above hi
-    while count_coupled(p, hi, dt, rho_max) > level {
+    while count(hi, dt, rho_max) > level {
         hi *= 4.0;
         if hi > 1e12 {
             return f64::INFINITY;
@@ -2944,7 +3597,7 @@ fn eigen_coupled_h(p: &Coupled, level: usize, dt: f64, rho_max: f64) -> f64 {
     }
     for _ in 0..200 {
         let mid = 0.5 * (lo + hi);
-        if count_coupled(p, mid, dt, rho_max) <= level {
+        if count(mid, dt, rho_max) <= level {
             hi = mid;
         } else {
             lo = mid;
@@ -2955,31 +3608,47 @@ fn eigen_coupled_h(p: &Coupled, level: usize, dt: f64, rho_max: f64) -> f64 {
     }
     0.5 * (lo + hi)
 }
-/// Eigenvalue of the coupled problem with extrapolation in the step (as in `eigen`): the value, the difference
-/// of the two extrapolated values, and the change by a larger outer radius.
-fn eigen_coupled(p: &Coupled, level: usize, dt: f64) -> (f64, f64, f64) {
-    let rough = eigen_coupled_h(p, level, 2.0 * dt, 60.0);
+/// Eigenvalue with extrapolation in the step (as in `eigen`): the value, the difference of the two
+/// extrapolated values, and the change by a larger outer radius.
+fn eigen_count(count: Count, level: usize, dt: f64) -> (f64, f64, f64) {
+    let rough = eigen_count_h(count, level, 2.0 * dt, 60.0);
     let rho_max = (34.0 / rough.sqrt()).max(40.0);
-    let e1 = eigen_coupled_h(p, level, dt, rho_max);
-    let e2 = eigen_coupled_h(p, level, 0.5 * dt, rho_max);
-    let e4 = eigen_coupled_h(p, level, 0.25 * dt, rho_max);
+    let e1 = eigen_count_h(count, level, dt, rho_max);
+    let e2 = eigen_count_h(count, level, 0.5 * dt, rho_max);
+    let e4 = eigen_count_h(count, level, 0.25 * dt, rho_max);
     let ex_a = e2 + (e2 - e1) / 15.0;
     let ex_b = e4 + (e4 - e2) / 15.0;
-    let e2_far = eigen_coupled_h(p, level, 0.5 * dt, 1.25 * rho_max);
+    let e2_far = eigen_count_h(count, level, 0.5 * dt, 1.25 * rho_max);
     (ex_b, (ex_b - ex_a).abs(), (e2_far - e2).abs())
 }
-/// The radius of the hard core (in units of r_B) below which the forces of short range alone, without the
-/// attraction of the zeugon, bind the pair of spin one: the radius at which a state of zero binding energy
-/// appears.  Found by bisection on the count of states at a very small binding energy.
-fn critical_core(gamma: f64, ten: f64, sigma: f64, dt: f64) -> f64 {
-    let bound = |core: f64| -> bool {
-        let p = Coupled { gamma, ten, sigma, core, zeugon: 0.0 };
-        // without the zeugon the forces end at a few times 1/sigma; a state of almost zero energy is seen
-        // as a node of the solution far outside
-        count_coupled(&p, 1e-12, dt, 4000.0 / sigma) > 0
-    };
-    let mut lo = 1e-3 / sigma; // bound
-    let mut hi = 20.0 / sigma; // not bound
+fn eigen_coupled(p: &Coupled, level: usize, dt: f64) -> (f64, f64, f64) {
+    eigen_count(&|eps, d, r| count_coupled(p, eps, d, r), level, dt)
+}
+fn eigen_single(p: &Single, level: usize, dt: f64) -> (f64, f64, f64) {
+    eigen_count(&|eps, d, r| count_single(p, eps, d, r), level, dt)
+}
+/// One of the kinds of state with orbital angular momentum: one radial function, or two coupled ones.
+#[derive(Clone, Copy)]
+enum Kind {
+    One(Single),
+    Two(Coupled),
+}
+impl Kind {
+    fn count(&self, eps: f64, dt: f64, rho_max: f64) -> usize {
+        match self {
+            Kind::One(s) => count_single(s, eps, dt, rho_max),
+            Kind::Two(c) => count_coupled(c, eps, dt, rho_max),
+        }
+    }
+    fn eigen(&self, level: usize, dt: f64) -> (f64, f64, f64) {
+        eigen_count(&|eps, d, r| self.count(eps, d, r), level, dt)
+    }
+}
+
+/// The radius of the hard core at which a state of zero binding energy appears.  `bound(core)` says whether a
+/// bound state exists for that radius; it must be true at `lo` and false at `hi`.  Bisection on a logarithmic scale.
+fn critical_radius(bound: &dyn Fn(f64) -> bool, lo0: f64, hi0: f64) -> f64 {
+    let (mut lo, mut hi) = (lo0, hi0);
     if !bound(lo) || bound(hi) {
         return f64::NAN;
     }
@@ -2995,6 +3664,53 @@ fn critical_core(gamma: f64, ten: f64, sigma: f64, dt: f64) -> f64 {
         }
     }
     (lo * hi).sqrt()
+}
+/// A state of almost zero binding energy is seen as a node of the solution far outside: the states are counted
+/// at the binding energy CRIT_EPS, and the solution is followed out to the radius `far`/sigma (without the zeugon
+/// the forces end at a few times 1/sigma).  For a state that has a part without orbital angular momentum the radius
+/// of the core found in this way differs from the true one by about (range of the forces)/(outer radius), so the
+/// outer radius must be very large: CRIT_FAR.  (The first version of this program used 4000/sigma and the binding
+/// energy 1e-12; its radii for the state 3S1-3D1 were too small by 1 to 4 units in the fifth decimal.  Check K11.)
+const CRIT_EPS: f64 = 1.0e-18;
+const CRIT_FAR: f64 = 4.0e7;
+/// The radius of the hard core (in units of r_B) below which the forces of short range alone, without the
+/// attraction of the zeugon, bind the pair of spin one in the state 3S1-3D1.
+fn critical_core(gamma: f64, ten: f64, sigma: f64, dt: f64, far: f64) -> f64 {
+    let bound = |core: f64| -> bool { count_coupled(&sd(gamma, ten, sigma, core, 0.0), CRIT_EPS, dt, far / sigma) > 0 };
+    critical_radius(&bound, 1e-3 / sigma, 20.0 / sigma)
+}
+
+/// The Bessel function J_n(x) of whole order n by its power series (for the check K8 only; x below 12).
+fn bessel_j(n: usize, x: f64) -> f64 {
+    let half = 0.5 * x;
+    let mut term = 1.0;
+    for k in 1..=n {
+        term *= half / (k as f64); // (x/2)^n / n!
+    }
+    let mut sum = term;
+    for k in 1..80 {
+        term *= -half * half / ((k as f64) * ((k + n) as f64));
+        sum += term;
+    }
+    sum
+}
+/// The first positive zero of J_n: J_n is positive between 0 and that zero, which lies above n.
+fn bessel_zero(n: usize) -> f64 {
+    let mut a = n as f64;
+    let mut b = a + 0.25;
+    while bessel_j(n, b) > 0.0 {
+        a = b;
+        b += 0.25;
+    }
+    for _ in 0..80 {
+        let mid = 0.5 * (a + b);
+        if bessel_j(n, mid) > 0.0 {
+            a = mid;
+        } else {
+            b = mid;
+        }
+    }
+    0.5 * (a + b)
 }
 
 fn read_value(text: &str, key: &str) -> f64 {
@@ -3174,7 +3890,7 @@ fn main() {
         let mut k5: f64 = 0.0;
         for &gam in [gamma, gamma1].iter() {
             let one = Problem { gamma: gam, sigma, core };
-            let two = Coupled { gamma: gam, ten: 0.0, sigma, core, zeugon: 1.0 };
+            let two = sd(gam, 0.0, sigma, core, 1.0);
             for level in 0..2 {
                 let (ea, _, _) = eigen(&one, level, h);
                 let (eb, _, _) = eigen_coupled(&two, level, h);
@@ -3183,7 +3899,7 @@ fn main() {
         }
         // hydrogen with a small hard core: the levels are 1 (1s), 1/4 (2s), then the state with orbital angular
         // momentum two at 1/9 (the hard core lowers the third state without orbital angular momentum below it)
-        let hyd2 = Coupled { gamma: 0.0, ten: 0.0, sigma: 1.0, core: 1.0e-3, zeugon: 1.0 };
+        let hyd2 = sd(0.0, 0.0, 1.0, 1.0e-3, 1.0);
         let (ed, _, _) = eigen_coupled(&hyd2, 2, h);
         let k5d = (ed - 1.0 / 9.0).abs();
         let good = k5 < 2e-9 && k5d < 2e-9;
@@ -3241,7 +3957,7 @@ fn main() {
             let core = rc / rb;
             let (e_s0, a0, b0) = eigen(&Problem { gamma, sigma, core }, 0, h);
             let (e_s1, a1, b1) = eigen(&Problem { gamma: gamma1, sigma, core }, 0, h);
-            let cp = Coupled { gamma: gamma1, ten, sigma, core, zeugon: 1.0 };
+            let cp = sd(gamma1, ten, sigma, core, 1.0);
             let (e_t0, at0, bt0) = eigen_coupled(&cp, 0, h);
             let (e_t1, at1, bt1) = eigen_coupled(&cp, 1, h);
             worst_num = worst_num.max(a0).max(b0).max(a1).max(b1);
@@ -3271,7 +3987,7 @@ fn main() {
     for &g in couplings.iter() {
         let sigma = sigma_g / g;
         let rb = rb_g2 / (g * g);
-        let rstar = critical_core(gamma1, ten, sigma, h) * rb;
+        let rstar = critical_core(gamma1, ten, sigma, h, CRIT_FAR) * rb;
         println!("g_I = {:<4} critical radius of the core = {:.6} / k_max", g, rstar);
         rows.push((format!("g_I = {}: spin one: radius of the hard core below which the forces of short range alone bind the pair (units of 1/k_max)", g), format!("{:.12e}", rstar)));
     }
@@ -3284,7 +4000,7 @@ fn main() {
         let rb = rb_g2 / (g * g);
         let ery = ery_g4 * g.powi(4);
         for &rc in [0.9_f64, 0.8, 0.7].iter() {
-            let (e, _, _) = eigen_coupled(&Coupled { gamma: gamma1, ten, sigma, core: rc / rb, zeugon: 1.0 }, 0, h);
+            let (e, _, _) = eigen_coupled(&sd(gamma1, ten, sigma, rc / rb, 1.0), 0, h);
             println!("g_I = {:<4} core {:.1}/k_max:  E_b/E_Ry = {:>14.4}   E_b = {:.6} k_max = {:.4} m_star", g, rc, e, e * ery, e * ery / m);
             let tag = format!("g_I = {}, hard core {}/k_max: spin one with the tensor force: ", g, rc);
             rows.push((format!("{}E_b/E_Ry", tag), format!("{:.12e}", e)));
@@ -3298,6 +4014,247 @@ fn main() {
         if worst_num < 2e-9 { "verified" } else { "FAILS  " }, worst_num);
     all_ok &= worst_num < 2e-9;
     rows.push(("check K3: largest difference of the two extrapolated values of an eigenvalue, or change by a larger outer radius".into(), format!("{:.3e}", worst_num)));
+
+    // ---------------- states with orbital angular momentum one and two ----------------
+    println!();
+    println!("STATES WITH ORBITAL ANGULAR MOMENTUM (one member (+) and one member (-); the names are explained at the head of the program)");
+    let root6 = 6.0_f64.sqrt();
+    let root12 = 12.0_f64.sqrt();
+    let names = ["1P1", "3P0", "3P1", "3P2-3F2", "1D2", "3D2", "3D3-3G3"];
+    // the state number `which` (in the order of `names`); for odd orbital angular momentum the central term of
+    // the heavy bosons and the tensor operator enter with the opposite sign
+    let kind = |which: usize, sigma: f64, core: f64, zeugon: f64| -> Kind {
+        match which {
+            0 => Kind::One(Single { gamma: -gamma, ten, sigma, core, zeugon, cen: 2.0, tval: 0.0 }),
+            1 => Kind::One(Single { gamma: -gamma1, ten, sigma, core, zeugon, cen: 2.0, tval: 4.0 }),
+            2 => Kind::One(Single { gamma: -gamma1, ten, sigma, core, zeugon, cen: 2.0, tval: -2.0 }),
+            3 => Kind::Two(Coupled { gamma: -gamma1, ten, sigma, core, zeugon, cen: [2.0, 12.0], tm: [0.4, -1.2 * root6, 1.6] }),
+            4 => Kind::One(Single { gamma, ten, sigma, core, zeugon, cen: 6.0, tval: 0.0 }),
+            5 => Kind::One(Single { gamma: gamma1, ten, sigma, core, zeugon, cen: 6.0, tval: 2.0 }),
+            _ => Kind::Two(Coupled { gamma: gamma1, ten, sigma, core, zeugon, cen: [6.0, 20.0], tm: [-4.0 / 7.0, 6.0 * root12 / 7.0, -10.0 / 7.0] }),
+        }
+    };
+
+    // K7: the program for one state with a centrifugal term
+    {
+        let mut k7a: f64 = 0.0;
+        let mut vals = [0.0_f64; 3];
+        for (i, (cen, exact)) in [(2.0, 0.25), (6.0, 1.0 / 9.0), (12.0, 1.0 / 16.0)].iter().enumerate() {
+            let (e, _, _) = eigen_single(&Single { gamma: 0.0, ten: 0.0, sigma: 1.0, core: 1.0e-3, zeugon: 1.0, cen: *cen, tval: 0.0 }, 0, h);
+            vals[i] = e;
+            k7a = k7a.max((e - exact).abs());
+        }
+        let mut k7b: f64 = 0.0;
+        let core = 1.0 / rb_g2; // g_I = 1, a hard core of the radius 1/k_max
+        for &gam in [gamma, gamma1].iter() {
+            for level in 0..2 {
+                let (ea, _, _) = eigen(&Problem { gamma: gam, sigma: sigma_g, core }, level, h);
+                let (eb, _, _) = eigen_single(&Single { gamma: gam, ten: 0.0, sigma: sigma_g, core, zeugon: 1.0, cen: 0.0, tval: 0.0 }, level, h);
+                k7b = k7b.max((ea - eb).abs());
+            }
+        }
+        let good = k7a < 2e-9 && k7b < 2e-9;
+        println!("K7  {}  one state with orbital angular momentum: hydrogen eps = {:.12}, {:.12}, {:.12} (exact 1/4, 1/9, 1/16), largest error {:.2e}; without orbital angular momentum against the first program: largest difference {:.2e}",
+            if good { "verified" } else { "FAILS  " }, vals[0], vals[1], vals[2], k7a, k7b);
+        all_ok &= good;
+        rows.push(("check K7: hydrogen, lowest states with the orbital angular momentum one, two, three: largest error".into(), format!("{:.3e}", k7a)));
+        rows.push(("check K7: program for one state with orbital angular momentum, set to zero, minus the first program for one state: largest difference".into(), format!("{:.3e}", k7b)));
+    }
+    // K8: a pure force -beta/rho^3 (beta = 1) with the centrifugal term: critical radius of the hard core 4 beta/j^2
+    {
+        let mut k8: f64 = 0.0;
+        let mut text = String::new();
+        let sig = 1.0e-4; // v_T -> -(3 ten/sigma^2)/rho^3 for sigma rho << 1; ten = sigma^2/3 gives beta = 1
+        for &(ell, cen) in [(1usize, 2.0_f64), (2usize, 6.0_f64)].iter() {
+            let j = bessel_zero(2 * ell + 1);
+            let exact = 4.0 / (j * j);
+            let bound = |core: f64| -> bool {
+                count_single(&Single { gamma: 0.0, ten: sig * sig / 3.0, sigma: sig, core, zeugon: 0.0, cen, tval: 1.0 }, 1e-12, h, 1.0e7) > 0
+            };
+            let found = critical_radius(&bound, 1.0e-2, 1.0);
+            k8 = k8.max((found / exact - 1.0).abs());
+            text.push_str(&format!(" L = {}: first zero of J_{} = {:.12}, 4/j^2 = {:.10}, found {:.10};", ell, 2 * ell + 1, j, exact, found));
+            rows.push((format!("check K8: first zero of the Bessel function of the order {}", 2 * ell + 1), format!("{:.12e}", j)));
+            rows.push((format!("check K8: pure force -1/rho^3 with orbital angular momentum {}: critical radius of the hard core, found", ell), format!("{:.12e}", found)));
+        }
+        println!("K8  {}  a pure force -1/rho^3 with a centrifugal term:{} largest relative difference {:.2e} (allowed: 1e-6)",
+            if k8 < 1e-6 { "verified" } else { "FAILS  " }, text, k8);
+        all_ok &= k8 < 1e-6;
+        rows.push(("check K8: critical radius of the hard core for a pure force -1/rho^3, largest relative difference from 4/j^2".into(), format!("{:.3e}", k8)));
+    }
+    // K9: the program for two coupled states with centrifugal terms
+    {
+        let hyd3 = Coupled { gamma: 0.0, ten: 0.0, sigma: 1.0, core: 1.0e-3, zeugon: 1.0, cen: [2.0, 12.0], tm: [0.0, 0.0, 0.0] };
+        let exact = [0.25, 1.0 / 9.0, 1.0 / 16.0, 1.0 / 16.0];
+        let mut k9a: f64 = 0.0;
+        for (level, ex) in exact.iter().enumerate() {
+            let (e, _, _) = eigen_coupled(&hyd3, level, h);
+            k9a = k9a.max((e - ex).abs());
+        }
+        let core = 1.0 / rb_g2;
+        let mut k9b: f64 = 0.0;
+        for level in 0..2 {
+            let (ea, _, _) = eigen_coupled(&Coupled { gamma: -gamma1, ten: 0.0, sigma: sigma_g, core, zeugon: 1.0, cen: [2.0, 12.0], tm: [0.4, -1.2 * root6, 1.6] }, level, h);
+            let (eb, _, _) = eigen_single(&Single { gamma: -gamma1, ten: 0.0, sigma: sigma_g, core, zeugon: 1.0, cen: 2.0, tval: 0.0 }, level, h);
+            k9b = k9b.max((ea - eb).abs());
+        }
+        let good = k9a < 2e-9 && k9b < 2e-9;
+        println!("K9  {}  two coupled states with centrifugal terms: hydrogen (1/4, 1/9, 1/16, 1/16), largest error {:.2e}; 3P2-3F2 with the tensor force switched off against one state: largest difference {:.2e}",
+            if good { "verified" } else { "FAILS  " }, k9a, k9b);
+        all_ok &= good;
+        rows.push(("check K9: hydrogen by the coupled program with the orbital angular momentum one and three, largest error".into(), format!("{:.3e}", k9a)));
+        rows.push(("check K9: 3P2-3F2 with the tensor force off minus the program for one state, largest difference".into(), format!("{:.3e}", k9b)));
+    }
+
+    // the table: every kind of state with the same hard cores as above
+    println!();
+    println!("Lowest state of each kind, E_b/E_Ry, with the same hard cores (radius in units of 1/k_max)");
+    println!("{:<6} {:<6} {:>16} {:>16} {:>16} {:>16} {:>16} {:>16} {:>16}", "g_I", "core", names[0], names[1], names[2], names[3], names[4], names[5], names[6]);
+    let mut orbital_table: Vec<Vec<f64>> = Vec::new();
+    let mut worst_orb: f64 = 0.0;
+    for &g in couplings.iter() {
+        let sigma = sigma_g / g;
+        let rb = rb_g2 / (g * g);
+        let ery = ery_g4 * g.powi(4);
+        for &rc in cores.iter() {
+            let core = rc / rb;
+            let mut line = vec![g, rc, core];
+            let mut text = format!("{:<6} {:<6}", g, rc);
+            for (which, name) in names.iter().enumerate() {
+                let (e, a, b) = kind(which, sigma, core, 1.0).eigen(0, h);
+                worst_orb = worst_orb.max(a.max(b) / e.max(1.0));
+                text.push_str(&format!(" {:>16.9}", e));
+                line.push(e);
+                rows.push((format!("g_I = {}, hard core {}/k_max: state {}: E_b/E_Ry", g, rc, name), format!("{:.12e}", e)));
+                rows.push((format!("g_I = {}, hard core {}/k_max: state {}: E_b", g, rc, name), format!("{:.12e}", e * ery)));
+            }
+            println!("{}", text);
+            orbital_table.push(line);
+        }
+    }
+    println!("K10 {}  accuracy of these eigenvalues (difference of two extrapolations and change by a larger outer radius, relative to the eigenvalue where it exceeds 1): {:.2e}",
+        if worst_orb < 2e-8 { "verified" } else { "FAILS  " }, worst_orb);
+    all_ok &= worst_orb < 2e-8;
+    rows.push(("check K10: accuracy of the eigenvalues of the states with orbital angular momentum".into(), format!("{:.3e}", worst_orb)));
+
+    // the radius of the hard core below which the forces of short range alone bind each kind of state
+    println!();
+    println!("The radius of the hard core below which the forces of short range alone (zeugon switched off) bind the pair, in units of 1/k_max");
+    println!("{:<6} {:>12} {:>12} {:>12} {:>12} {:>12}", "g_I", "3P0", "3S1-3D1", "3P2-3F2", "3D2", "3D3-3G3");
+    let mut critical_table: Vec<Vec<f64>> = Vec::new();
+    let mut k11: f64 = 0.0;
+    for &g in couplings.iter() {
+        let sigma = sigma_g / g;
+        let rb = rb_g2 / (g * g);
+        let crit_far = |which: usize, far: f64| -> f64 {
+            let bound = |core: f64| -> bool { kind(which, sigma, core, 0.0).count(CRIT_EPS, h, far / sigma) > 0 };
+            critical_radius(&bound, 1e-3 / sigma, 20.0 / sigma) * rb
+        };
+        let crit = |which: usize| -> f64 { crit_far(which, CRIT_FAR) };
+        let c_sd = critical_core(gamma1, ten, sigma, h, CRIT_FAR) * rb;
+        let (c_p0, c_pf, c_d2, c_dg) = (crit(1), crit(3), crit(5), crit(6));
+        // K11: the same radii with a ten times smaller outer radius
+        k11 = k11.max((critical_core(gamma1, ten, sigma, h, 0.1 * CRIT_FAR) * rb / c_sd - 1.0).abs());
+        for (which, c) in [(1usize, c_p0), (3, c_pf), (5, c_d2), (6, c_dg)].iter() {
+            k11 = k11.max((crit_far(*which, 0.1 * CRIT_FAR) / c - 1.0).abs());
+        }
+        println!("{:<6} {:>12.6} {:>12.6} {:>12.6} {:>12.6} {:>12.6}", g, c_p0, c_sd, c_pf, c_d2, c_dg);
+        for (name, x) in [("3P0", c_p0), ("3P2-3F2", c_pf), ("3D2", c_d2), ("3D3-3G3", c_dg)].iter() {
+            rows.push((format!("g_I = {}: state {}: radius of the hard core below which the forces of short range alone bind the pair (units of 1/k_max)", g, name), format!("{:.12e}", x)));
+        }
+        // the states without an attraction of short range: no bound state without the zeugon even for a very small core
+        let none = [0usize, 2, 4].iter().all(|&w| kind(w, sigma, 1e-3 / sigma, 0.0).count(CRIT_EPS, h, CRIT_FAR / sigma) == 0);
+        rows.push((format!("g_I = {}: the states 1P1, 3P1, 1D2 have no bound state without the zeugon for a hard core of 0.001/sigma (1 = yes)", g), format!("{}", if none { 1 } else { 0 })));
+        all_ok &= none;
+        critical_table.push(vec![g, c_p0, c_sd, c_pf, c_d2, c_dg]);
+    }
+    println!("K11 {}  a ten times smaller outer radius changes none of these radii by more than 1e-7 of its value: largest relative change {:.2e}",
+        if k11 < 1e-7 { "verified" } else { "FAILS  " }, k11);
+    all_ok &= k11 < 1e-7;
+    rows.push(("check K11: critical radii of the hard core, largest relative change by a ten times smaller outer radius".into(), format!("{:.3e}", k11)));
+    // the same radii for the pure force 1/rho^3 of the tensor force at short distance, state 3P0 and state 3D2:
+    // 4 beta/j^2 with beta = 4 x (3 ten/sigma^2) and 2 x (3 ten/sigma^2), in units of 1/k_max (the same for every g_I)
+    {
+        let beta_unit = 3.0 * ten / (sigma_g * sigma_g) * rb_g2; // (3 ten/sigma^2) r_B, the same for every g_I
+        let (j3, j5) = (bessel_zero(3), bessel_zero(5));
+        put("pure force 1/r^3 of the tensor force at short distance: its strength m_star |V_T| r^3 in units of 1/k_max", beta_unit, &mut rows);
+        put("pure force 1/r^3: critical radius of the hard core for the state 3P0, 16 x (that strength)/j^2 with the first zero j of J_3", 16.0 * beta_unit / (j3 * j3), &mut rows);
+        put("pure force 1/r^3: critical radius of the hard core for the state 3D2, 8 x (that strength)/j^2 with the first zero j of J_5", 8.0 * beta_unit / (j5 * j5), &mut rows);
+    }
+
+    // the radius of the hard core at which the state 3P0 and the state 3S1-3D1 are bound equally (zeugon on)
+    println!();
+    println!("The radius of the hard core at which the states 3P0 and 3S1-3D1 are bound equally (zeugon switched on)");
+    for &g in couplings.iter() {
+        let sigma = sigma_g / g;
+        let rb = rb_g2 / (g * g);
+        let both = |rc: f64| -> (f64, f64) {
+            let core = rc / rb;
+            let (ep, _, _) = kind(1, sigma, core, 1.0).eigen(0, h);
+            let (es, _, _) = eigen_coupled(&sd(gamma1, ten, sigma, core, 1.0), 0, h);
+            (ep, es)
+        };
+        let (mut lo, mut hi) = (0.95_f64, 1.6_f64);
+        let (pl, sl) = both(lo);
+        let (ph, sh) = both(hi);
+        let good = pl > sl && ph < sh;
+        all_ok &= good;
+        if good {
+            for _ in 0..40 {
+                let mid = 0.5 * (lo + hi);
+                let (pm, sm) = both(mid);
+                if pm > sm {
+                    lo = mid;
+                } else {
+                    hi = mid;
+                }
+            }
+        }
+        let rx = 0.5 * (lo + hi);
+        let (px, sx) = both(rx);
+        println!("g_I = {:<4} radius = {:.6} / k_max   there E_b/E_Ry = {:.6} (3P0) and {:.6} (3S1-3D1)", g, rx, px, sx);
+        rows.push((format!("g_I = {}: radius of the hard core at which the states 3P0 and 3S1-3D1 are bound equally (units of 1/k_max)", g), format!("{:.12e}", rx)));
+        rows.push((format!("g_I = {}: E_b/E_Ry of the state 3S1-3D1 at that radius", g), format!("{:.12e}", sx)));
+    }
+
+    // the state 3P0 below its critical radius: where the treatment for slow particles ends
+    println!();
+    println!("The state 3P0 for hard cores below its critical radius (zeugon switched on)");
+    for &g in [1.0_f64, 2.0].iter() {
+        let sigma = sigma_g / g;
+        let rb = rb_g2 / (g * g);
+        let ery = ery_g4 * g.powi(4);
+        for &rc in [1.4_f64, 1.3, 1.2, 1.1, 1.0].iter() {
+            let (e, _, _) = kind(1, sigma, rc / rb, 1.0).eigen(0, h);
+            println!("g_I = {:<4} core {:.1}/k_max:  E_b/E_Ry = {:>14.4}   E_b = {:.6} k_max = {:.4} m_star", g, rc, e, e * ery, e * ery / m);
+            let tag = format!("g_I = {}, hard core {}/k_max: state 3P0: ", g, rc);
+            if rc != 1.0 {
+                rows.push((format!("{}E_b/E_Ry", tag), format!("{:.12e}", e)));
+                rows.push((format!("{}E_b", tag), format!("{:.12e}", e * ery)));
+            }
+            rows.push((format!("{}E_b divided by m_star", tag), format!("{:.12e}", e * ery / m)));
+        }
+    }
+
+    // all nine kinds of state as functions of the radius of the hard core (for a figure)
+    let mut orbital_scan: Vec<Vec<f64>> = Vec::new();
+    for &g in [1.0_f64, 2.0].iter() {
+        let sigma = sigma_g / g;
+        let rb = rb_g2 / (g * g);
+        let nsc = 96;
+        for i in 0..=nsc {
+            let rc = 0.5 * (8.0_f64).powf(i as f64 / nsc as f64); // from 0.5 to 4 cutoff lengths
+            let core = rc / rb;
+            let (e_s0, _, _) = eigen(&Problem { gamma, sigma, core }, 0, h);
+            let (e_sd, _, _) = eigen_coupled(&sd(gamma1, ten, sigma, core, 1.0), 0, h);
+            let mut line = vec![g, rc, e_s0, e_sd];
+            for which in 0..names.len() {
+                let (e, _, _) = kind(which, sigma, core, 1.0).eigen(0, h);
+                line.push(e);
+            }
+            orbital_scan.push(line);
+        }
+    }
 
     // ---------------- the density at which the pairs overlap, and the benchmark ----------------
     println!();
@@ -3338,7 +4295,7 @@ fn main() {
             let core = rc / rb;
             let (e_s0, _, _) = eigen(&Problem { gamma, sigma, core }, 0, h);
             let (e_s1, _, _) = eigen(&Problem { gamma: gamma1, sigma, core }, 0, h);
-            let (e_t0, _, _) = eigen_coupled(&Coupled { gamma: gamma1, ten, sigma, core, zeugon: 1.0 }, 0, h);
+            let (e_t0, _, _) = eigen_coupled(&sd(gamma1, ten, sigma, core, 1.0), 0, h);
             core_scan.push(vec![g, rc, e_s0, e_s1, e_t0]);
         }
     }
@@ -3374,6 +4331,24 @@ fn main() {
         let s: Vec<String> = r.iter().map(|x| format!("{:.10e}", x)).collect();
         writeln!(out, "{}", s.join("\t")).unwrap();
     }
+    let mut out = fs::File::create("../../../reports/pair/bound_orbital_rust.tsv").expect("bound_orbital_rust.tsv");
+    writeln!(out, "g_I\tcore_kmax\tcore_rB\teps_1P1\teps_3P0\teps_3P1\teps_3P2_3F2\teps_1D2\teps_3D2\teps_3D3_3G3").unwrap();
+    for r in orbital_table.iter() {
+        let s: Vec<String> = r.iter().map(|x| format!("{:.10e}", x)).collect();
+        writeln!(out, "{}", s.join("\t")).unwrap();
+    }
+    let mut out = fs::File::create("../../../reports/pair/bound_orbital_scan_rust.tsv").expect("bound_orbital_scan_rust.tsv");
+    writeln!(out, "g_I\tcore_kmax\teps_1S0\teps_3S1_3D1\teps_1P1\teps_3P0\teps_3P1\teps_3P2_3F2\teps_1D2\teps_3D2\teps_3D3_3G3").unwrap();
+    for r in orbital_scan.iter() {
+        let s: Vec<String> = r.iter().map(|x| format!("{:.10e}", x)).collect();
+        writeln!(out, "{}", s.join("\t")).unwrap();
+    }
+    let mut out = fs::File::create("../../../reports/pair/bound_critical_rust.tsv").expect("bound_critical_rust.tsv");
+    writeln!(out, "g_I\tcrit_3P0\tcrit_3S1_3D1\tcrit_3P2_3F2\tcrit_3D2\tcrit_3D3_3G3").unwrap();
+    for r in critical_table.iter() {
+        let s: Vec<String> = r.iter().map(|x| format!("{:.10e}", x)).collect();
+        writeln!(out, "{}", s.join("\t")).unwrap();
+    }
     let mut out = fs::File::create("../../../reports/pair/bound_spin1_central_rust.tsv").expect("bound_spin1_central_rust.tsv");
     writeln!(out, "g_I\teps_ground\teps_next\tmean_radius_rB\tcore_rB\teps_core\teps_core_rel").unwrap();
     for r in central1.iter() {
@@ -3400,7 +4375,7 @@ fn main() {
         writeln!(out, "{}", cells.join("\t")).unwrap();
     }
     println!();
-    println!("written reports/pair/bound_rust.tsv, bound_table_rust.tsv, bound_scan_rust.tsv, bound_wave_rust.tsv, bound_spin_rust.tsv, bound_spin1_central_rust.tsv, bound_core_scan_rust.tsv");
+    println!("written reports/pair/bound_rust.tsv, bound_table_rust.tsv, bound_scan_rust.tsv, bound_wave_rust.tsv, bound_spin_rust.tsv, bound_spin1_central_rust.tsv, bound_core_scan_rust.tsv, bound_orbital_rust.tsv, bound_orbital_scan_rust.tsv, bound_critical_rust.tsv");
     println!("{}", if all_ok { "ALL CHECKS VERIFIED" } else { "SOME CHECK FAILS" });
     if !all_ok {
         std::process::exit(1);
@@ -3416,11 +4391,11 @@ Execution record of the program `pair_bound_rust`:
 program         pair_bound_rust
 language        Rust
 command         cd code/rust/pair_bound && timeout -k 10 360 cargo run --release -q
-started (UTC)   2026-12-05T12:18:28Z
-run time        3 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T13:38:20Z
+run time        18 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
-output lines    126
-output sha256   b399370b81ea74b7bdea3ff788c477b338596e5162557f3337f9954bac2b4971
+output lines    192
+output sha256   f59a0dcc01f7e15010c3a54a9fd7033190b809a0c8e54c4449b978bc5d071c4e
 ```
 
 Complete output of this execution (standard output and error output):
@@ -3523,12 +4498,12 @@ g_I    core        spin zero      spin one, central       spin one, tensor     s
 K6  verified  for every gauge coupling and every radius of the hard core: spin one (central force only) is bound more strongly than spin zero, and the tensor force increases the binding energy; accuracy of the coupled eigenvalues (difference of two extrapolations, larger outer radius): 4.48e-10
 
 The radius of the hard core below which the forces of short range alone (zeugon switched off) bind the pair of spin one
-g_I = 0.5  critical radius of the core = 0.936853 / k_max
-g_I = 1    critical radius of the core = 0.917942 / k_max
-g_I = 1.5  critical radius of the core = 0.896365 / k_max
-g_I = 2    critical radius of the core = 0.874231 / k_max
-g_I = 3    critical radius of the core = 0.831445 / k_max
-g_I = 4    critical radius of the core = 0.792282 / k_max
+g_I = 0.5  critical radius of the core = 0.936864 / k_max
+g_I = 1    critical radius of the core = 0.917960 / k_max
+g_I = 1.5  critical radius of the core = 0.896388 / k_max
+g_I = 2    critical radius of the core = 0.874258 / k_max
+g_I = 3    critical radius of the core = 0.831475 / k_max
+g_I = 4    critical radius of the core = 0.792314 / k_max
 
 Below the critical radius: the lowest state of the pair of spin one (zeugon switched on)
 g_I = 1    core 0.9/k_max:  E_b/E_Ry =        59.3100   E_b = 0.002514 k_max = 0.0059 m_star
@@ -3540,6 +4515,72 @@ g_I = 2    core 0.7/k_max:  E_b/E_Ry =       341.7827   E_b = 0.231774 k_max = 0
 
 K3  verified  largest difference of the two extrapolated values of an eigenvalue, or change by a larger outer radius: 1.67e-11
 
+STATES WITH ORBITAL ANGULAR MOMENTUM (one member (+) and one member (-); the names are explained at the head of the program)
+K7  verified  one state with orbital angular momentum: hydrogen eps = 0.249999999876, 0.111111111111, 0.062500000000 (exact 1/4, 1/9, 1/16), largest error 1.24e-10; without orbital angular momentum against the first program: largest difference 4.21e-11
+K8  verified  a pure force -1/rho^3 with a centrifugal term: L = 1: first zero of J_3 = 6.380161895924, 4/j^2 = 0.0982644875, found 0.0982644874; L = 2: first zero of J_5 = 8.771483815960, 4/j^2 = 0.0519892867, found 0.0519892867; largest relative difference 1.35e-10 (allowed: 1e-6)
+K9  verified  two coupled states with centrifugal terms: hydrogen (1/4, 1/9, 1/16, 1/16), largest error 1.21e-10; 3P2-3F2 with the tensor force switched off against one state: largest difference 4.59e-12
+
+Lowest state of each kind, E_b/E_Ry, with the same hard cores (radius in units of 1/k_max)
+g_I    core                1P1              3P0              3P1          3P2-3F2              1D2              3D2          3D3-3G3
+0.5    1           0.250001677 240679.876019285      0.249999161      0.250000854      0.111111111      0.111111111      0.111111111
+0.5    1.5         0.250001677      0.250004256      0.249999161      0.250000850      0.111111111      0.111111111      0.111111111
+0.5    2           0.250001676      0.250003712      0.249999161      0.250000848      0.111111111      0.111111111      0.111111111
+0.5    3           0.250001673      0.250003618      0.249999160      0.250000842      0.111111111      0.111111111      0.111111111
+1      1           0.250024175  15152.230187150      0.249988010      0.250012942      0.111111108      0.111111112      0.111111109
+1      1.5         0.250024144      0.250093823      0.249988008      0.250012704      0.111111108      0.111111112      0.111111109
+1      2           0.250024085      0.250061243      0.249987999      0.250012555      0.111111108      0.111111112      0.111111109
+1      3           0.250023849      0.250056057      0.249987937      0.250012201      0.111111108      0.111111112      0.111111109
+1.5    1           0.250111008   3024.187626415      0.249945663      0.250063123      0.111111075      0.111111121      0.111111093
+1.5    1.5         0.250110609      0.250686521      0.249945633      0.250060398      0.111111075      0.111111121      0.111111093
+1.5    2           0.250109862      0.250320610      0.249945523      0.250058724      0.111111075      0.111111121      0.111111093
+1.5    3           0.250106967      0.250269602      0.249944769      0.250054810      0.111111075      0.111111121      0.111111093
+2      1           0.250320475    968.861114974      0.249846102      0.250194984      0.111110932      0.111111162      0.111111023
+2      1.5         0.250317960      0.253237729      0.249845919      0.250179734      0.111110932      0.111111162      0.111111023
+2      2           0.250313379      0.251040262      0.249845262      0.250170567      0.111110932      0.111111162      0.111111023
+2      3           0.250296320      0.250791393      0.249840845      0.250149505      0.111110932      0.111111162      0.111111023
+3      1           0.251381811    196.963450211      0.249373309      0.250974667      0.111109497      0.111111601      0.111110311
+3      1.5         0.251346764      0.303245825      0.249371014      0.250804676      0.111109497      0.111111600      0.111110311
+3      2           0.251287574      0.255357971      0.249363020      0.250708429      0.111109496      0.111111598      0.111110310
+3      3           0.251088829      0.253200353      0.249311969      0.250498059      0.111109491      0.111111587      0.111110305
+4      1           0.253810166     64.346497978      0.248404542      0.253127491      0.111103872      0.111113448      0.111107511
+4      1.5         0.253578174      0.550792986      0.248391110      0.252206226      0.111103870      0.111113434      0.111107508
+4      2           0.253224853      0.266005030      0.248346093      0.251728076      0.111103862      0.111113404      0.111107497
+4      3           0.252188519      0.257114099      0.248078118      0.250754316      0.111103788      0.111113240      0.111107410
+K10 verified  accuracy of these eigenvalues (difference of two extrapolations and change by a larger outer radius, relative to the eigenvalue where it exceeds 1): 2.04e-10
+
+The radius of the hard core below which the forces of short range alone (zeugon switched off) bind the pair, in units of 1/k_max
+g_I             3P0      3S1-3D1      3P2-3F2          3D2      3D3-3G3
+0.5        1.413256     0.936864     0.741534     0.373996     0.249528
+1          1.408204     0.917960     0.741685     0.373579     0.249423
+1.5        1.398490     0.896388     0.741675     0.372914     0.249251
+2          1.384680     0.874258     0.741371     0.372026     0.249016
+3          1.348428     0.831475     0.739577     0.369672     0.248373
+4          1.305992     0.792314     0.736018     0.366695     0.247521
+K11 verified  a ten times smaller outer radius changes none of these radii by more than 1e-7 of its value: largest relative change 3.62e-8
+pure force 1/r^3 of the tensor force at short distance: its strength m_star |V_T| r^3 in units of 1/k_max       3.5982403190
+pure force 1/r^3: critical radius of the hard core for the state 3P0, 16 x (that strength)/j^2 with the first zero j of J_3       1.4143169629
+pure force 1/r^3: critical radius of the hard core for the state 3D2, 8 x (that strength)/j^2 with the first zero j of J_5       0.3741398948
+
+The radius of the hard core at which the states 3P0 and 3S1-3D1 are bound equally (zeugon switched on)
+g_I = 0.5  radius = 1.417084 / k_max   there E_b/E_Ry = 1.002632 (3P0) and 1.002632 (3S1-3D1)
+g_I = 1    radius = 1.423254 / k_max   there E_b/E_Ry = 1.000547 (3P0) and 1.000547 (3S1-3D1)
+g_I = 1.5  radius = 1.431213 / k_max   there E_b/E_Ry = 0.985991 (3P0) and 0.985991 (3S1-3D1)
+g_I = 2    radius = 1.440089 / k_max   there E_b/E_Ry = 0.958831 (3P0) and 0.958831 (3S1-3D1)
+g_I = 3    radius = 1.457984 / k_max   there E_b/E_Ry = 0.881015 (3P0) and 0.881015 (3S1-3D1)
+g_I = 4    radius = 1.472729 / k_max   there E_b/E_Ry = 0.794184 (3P0) and 0.794184 (3S1-3D1)
+
+The state 3P0 for hard cores below its critical radius (zeugon switched on)
+g_I = 1    core 1.4/k_max:  E_b/E_Ry =       107.2228   E_b = 0.004544 k_max = 0.0106 m_star
+g_I = 1    core 1.3/k_max:  E_b/E_Ry =      1065.2271   E_b = 0.045148 k_max = 0.1054 m_star
+g_I = 1    core 1.2/k_max:  E_b/E_Ry =      3153.3181   E_b = 0.133648 k_max = 0.3120 m_star
+g_I = 1    core 1.1/k_max:  E_b/E_Ry =      7264.2534   E_b = 0.307883 k_max = 0.7188 m_star
+g_I = 1    core 1.0/k_max:  E_b/E_Ry =     15152.2302   E_b = 0.642201 k_max = 1.4993 m_star
+g_I = 2    core 1.4/k_max:  E_b/E_Ry =        12.5597   E_b = 0.008517 k_max = 0.0199 m_star
+g_I = 2    core 1.3/k_max:  E_b/E_Ry =        75.6887   E_b = 0.051327 k_max = 0.1198 m_star
+g_I = 2    core 1.2/k_max:  E_b/E_Ry =       209.6937   E_b = 0.142200 k_max = 0.3320 m_star
+g_I = 2    core 1.1/k_max:  E_b/E_Ry =       470.7816   E_b = 0.319252 k_max = 0.7453 m_star
+g_I = 2    core 1.0/k_max:  E_b/E_Ry =       968.8611   E_b = 0.657016 k_max = 1.5338 m_star
+
 The density of the benchmark in the units of the pair
 benchmark: Fermi momentum k_F                                                                      0.4201432070
 benchmark: density of the unpaired gas, 2 k_F^3/(3 pi^2)                                           0.0050095767
@@ -3550,20 +4591,20 @@ g_I = 2    (density of the benchmark) x r_B^3 = 1.0119e3     k_F r_B = 24.651
 g_I = 3    (density of the benchmark) x r_B^3 = 8.8836e1     k_F r_B = 10.956
 g_I = 4    (density of the benchmark) x r_B^3 = 1.5811e1     k_F r_B = 6.163
 
-written reports/pair/bound_rust.tsv, bound_table_rust.tsv, bound_scan_rust.tsv, bound_wave_rust.tsv, bound_spin_rust.tsv, bound_spin1_central_rust.tsv, bound_core_scan_rust.tsv
+written reports/pair/bound_rust.tsv, bound_table_rust.tsv, bound_scan_rust.tsv, bound_wave_rust.tsv, bound_spin_rust.tsv, bound_spin1_central_rust.tsv, bound_core_scan_rust.tsv, bound_orbital_rust.tsv, bound_orbital_scan_rust.tsv, bound_critical_rust.tsv
 ALL CHECKS VERIFIED
 ~~~~
 <!-- GQ:END -->
 
-### A.5 The bound pairs by the variational method: the Python program `pair_bound.py` (checks V1 to V6)
+### A.5 The bound pairs by the variational method: the Python program `pair_bound.py` (checks V1 to V10)
 
 <!-- GQ:FILE code/python/pair_bound.py -->
 File `code/python/pair_bound.py`:
 
 ```
-lines    532
-bytes    26965
-sha256   5f4fac6787b009113bef449880bb3d7fd40017f62d3d199acc60a7293e507a14
+lines    736
+bytes    39741
+sha256   3a5efb3a524856852750159a67cb19263b2c67a6982aa8eef5e473d048b79ec7
 ```
 
 ~~~~
@@ -3609,6 +4650,26 @@ polynomials on each interval that are fixed by the values and the slopes of y at
 finite elements).  The eigenvalue problem  A c = E B c,  A = Int (y'.y' + y.P y) dx,  B = Int rho^2 y.y dx,
 has matrices with a narrow band.  The same method with the tensor force switched off treats one state.
 
+STATES WITH ORBITAL ANGULAR MOMENTUM (method B; checks W11 and W12 of check_pair_spin1.wls).  The force of the heavy
+bosons exchanges the two particles, so that it has the opposite sign in a state with odd orbital angular momentum;
+the contact terms do not act there.  With L for the orbital angular momentum the radial equation has the centrifugal
+term L(L+1)/rho^2, the central force v_C = -(2/rho)(1 -/+ gamma exp(-sigma rho)) (upper sign: L even, lower sign:
+L odd; gamma of spin zero or of spin one), and for spin one the tensor force +/- v_T Ten, where the tensor operator
+Ten has the value -4 in the state 3P0, +2 in 3P1 and in 3D2, and between the two parts (orbital angular momentum
+J-1 and J+1) of a coupled state with the total angular momentum J the matrix
+    {{-2(J-1)/(2J+1), 6 sqrt(J(J+1))/(2J+1)}, {6 sqrt(J(J+1))/(2J+1), -2(J+2)/(2J+1)}} .
+NAMES OF THE STATES, in the usual way of spectroscopy: first the number 2 x (spin) + 1, then a letter for the orbital
+angular momentum (S, P, D, F, G for 0, 1, 2, 3, 4), then the total angular momentum J; two names joined by a dash
+are two radial functions coupled by the tensor force: 1S0 (the pair of the project), 3S1-3D1, 1P1, 3P0, 3P1,
+3P2-3F2, 1D2, 3D2, 3D3-3G3.  In method B the general problem is
+    P = rho^2 {{v_C + t0 v_T + c0/rho^2, t1 v_T}, {t1 v_T, v_C + t2 v_T + c1/rho^2}} + 1/4
+with the centrifugal terms (c0, c1) and the matrix (t0, t1, t2) of the tensor operator (with its sign); for one
+radial function only the first row and column are kept.
+THE RADIUS OF THE HARD CORE BELOW WHICH THE FORCES OF SHORT RANGE ALONE BIND A STATE (zeugon switched off): the
+matrix A of method B, built out to a very large radius, has a negative eigenvalue if and only if a trial function
+with negative energy exists; the radius of the core at which this begins is found by bisection.  (A trial function
+with negative energy proves a bound state, so the radius found here cannot exceed the true one.)
+
 IN BOTH METHODS the eigenvalues are found by bisection: the number of eigenvalues below a trial value E is
 the number of negative pivots in the elimination of H - E O (Sylvester's law of inertia).  The lowest
 eigenvalue of a variational calculation lies above the true energy, so the binding energy found here is a
@@ -3625,6 +4686,19 @@ CHECKS
   V6  spin zero and spin one with the same hard core (1, 1.5, 2 and 3 times 1/k_max), spin one with and
       without the tensor force (method B): every value agrees with the Rust program to 2e-7, none exceeds it
       by more than 2e-9, and none falls when the grid is made finer
+  V7  method B with a centrifugal term on the hydrogen problem: eps = 1/4, 1/9, 1/16 for the orbital angular
+      momentum one, two, three (to 1e-8)
+  V8  the seven kinds of state with orbital angular momentum, with the same four hard cores: every value agrees
+      with the Rust program to 2e-7 of the larger of the value and 1, and none exceeds it by more than 2e-9
+      of that
+  V9  the state 3P0 for hard cores below its critical radius: agreement with the Rust program to 2e-7 of the
+      value; and the radius at which the states 3P0 and 3S1-3D1 are bound equally lies within one part in a
+      million of the radius of the Rust program (at 0.999999 times that radius 3P0 is bound more strongly than
+      3S1-3D1, at 1.000001 times less strongly; the binding energy of 3P0 changes so fast with the radius there
+      that the two energies themselves need not agree closely at one given radius)
+  V10 the radius of the hard core below which the forces of short range alone bind a state, for the five
+      kinds of state with an attraction of short range and g_I = 1 and 2: agreement with the Rust program to
+      1e-6 of the value
 
 The scale beta of the basis A is 5 for the ground states and 2.5 for the next state: a basis function then
 falls off faster than the wave function, which costs more functions at large distances but resolves the
@@ -3635,7 +4709,7 @@ far more functions than can be handled here, because the tensor force acts at di
 smaller than the size of the pair (with 64 functions the binding energy was still 0.005 too low for
 g_I = 0.5); this is the reason for method B, whose grid is uniform in the logarithm of the radius.
 
-USE:    python3 code/python/pair_bound.py      (standard library only; about one minute)
+USE:    python3 code/python/pair_bound.py      (standard library only; about two minutes)
 OUTPUT: reports/pair/bound_python.tsv  (quantity, value)
 """
 import math
@@ -3805,14 +4879,23 @@ GL6_X, GL6_W = gauss_legendre(6)
 BAND = 7        # each grid point has four unknowns (two functions, value and slope), coupled to those of its neighbours
 
 
-def banded_matrices(gamma: float, ten: float, sigma: float, core: float, rho_max: float, dx: float):
-    """The band matrices A and B of method B; a[i][k] is the element (i, i+k)."""
+SD_CEN = (0.0, 6.0)             # the coupled state 3S1-3D1: centrifugal terms of its two parts
+SD_TM = (0.0, ROOT8, -2.0)      # and the matrix of the tensor operator between them
+
+
+def banded_matrices(gamma: float, ten: float, sigma: float, core: float, rho_max: float, dx: float,
+                    cen: tuple[float, float] = SD_CEN, tm: tuple[float, float, float] = SD_TM,
+                    zeugon: float = 1.0, n_fn: int = 2):
+    """The band matrices A and B of method B; a[i][k] is the element (i, i+k).
+    cen: the centrifugal terms L(L+1) of the radial functions; tm = (t0, t1, t2): the matrix {{t0, t1}, {t1, t2}}
+    that multiplies v_T; zeugon: 1 with the attraction of the zeugon, 0 without; n_fn: number of radial functions."""
     n_el = int(round(math.log(rho_max / core) / dx))
     dx = math.log(rho_max / core) / n_el
+    fns = tuple(range(n_fn))
     # unknown number of (grid point, function, kind); kind 0: value, 1: slope; the values at the two ends are zero
     index: dict[tuple[int, int, int], int] = {}
     for node in range(n_el + 1):
-        for fn in (0, 1):
+        for fn in fns:
             for kind in (0, 1):
                 if kind == 0 and node in (0, n_el):
                     continue
@@ -3826,15 +4909,16 @@ def banded_matrices(gamma: float, ten: float, sigma: float, core: float, rho_max
             weight = 0.5 * wg * dx
             rho = core * math.exp((el + xi) * dx)
             e = math.exp(-sigma * rho)
-            v_c = -(2.0 / rho) * (1.0 - gamma * e)
+            v_c = -(2.0 / rho) * (zeugon - gamma * e)
             sr = sigma * rho
             v_t = -ten * (1.0 / rho) * (1.0 + 3.0 / sr + 3.0 / (sr * sr)) * e
             r2 = rho * rho
-            pot = ((r2 * v_c + 0.25, r2 * ROOT8 * v_t), (r2 * ROOT8 * v_t, r2 * (v_c - 2.0 * v_t) + 6.25))
+            pot = ((r2 * (v_c + tm[0] * v_t) + (cen[0] + 0.25), r2 * tm[1] * v_t),
+                   (r2 * tm[1] * v_t, r2 * (v_c + tm[2] * v_t) + (cen[1] + 0.25)))
             # the four cubic functions of one interval and their derivatives: value and slope at the left end, at the right end
             hv = (1 - 3 * xi ** 2 + 2 * xi ** 3, dx * (xi - 2 * xi ** 2 + xi ** 3), 3 * xi ** 2 - 2 * xi ** 3, dx * (-xi ** 2 + xi ** 3))
             hd = ((-6 * xi + 6 * xi ** 2) / dx, 1 - 4 * xi + 3 * xi ** 2, (6 * xi - 6 * xi ** 2) / dx, -2 * xi + 3 * xi ** 2)
-            local = [(index.get((el + s // 2, fn, s % 2), -1), s, fn) for fn in (0, 1) for s in range(4)]
+            local = [(index.get((el + s // 2, fn, s % 2), -1), s, fn) for fn in fns for s in range(4)]
             for i, si, fi in local:
                 if i < 0:
                     continue
@@ -3872,7 +4956,14 @@ def count_below_banded(a, b, energy: float) -> int:
 
 def eigenvalue_banded(a, b, level: int) -> float:
     lo, hi = -8.0, 0.0
-    for _ in range(46):
+    steps = 46
+    # a strongly bound state can lie below -8: widen the interval until at most `level` eigenvalues lie below lo
+    while count_below_banded(a, b, lo) > level:
+        lo *= 4.0
+        steps += 2
+        if lo < -1e12:
+            raise ArithmeticError("no lower limit of the eigenvalue found")
+    for _ in range(steps):
         mid = 0.5 * (lo + hi)
         if count_below_banded(a, b, mid) > level:
             hi = mid
@@ -3882,10 +4973,59 @@ def eigenvalue_banded(a, b, level: int) -> float:
 
 
 def binding_b(gamma: float, ten: float, sigma: float, core: float, level: int, dx: float) -> float:
-    """Binding energy number `level` by method B."""
+    """Binding energy number `level` of the coupled state 3S1-3D1 by method B (with ten = 0: of one state
+    without orbital angular momentum)."""
     rho_max = 45.0 if level == 0 else 90.0
     a, b = banded_matrices(gamma, ten, sigma, core, rho_max, dx)
     return -eigenvalue_banded(a, b, level)
+
+
+# the seven kinds of state with orbital angular momentum: name -> (number of radial functions, centrifugal terms,
+# matrix of the tensor operator with its sign, which gamma (0: spin zero, 1: spin one), sign of gamma, outer radius)
+ROOT6 = math.sqrt(6.0)
+ROOT12 = math.sqrt(12.0)
+KINDS = {
+    "1P1": (1, (2.0, 0.0), (0.0, 0.0, 0.0), 0, -1.0, 90.0),
+    "3P0": (1, (2.0, 0.0), (4.0, 0.0, 0.0), 1, -1.0, 90.0),
+    "3P1": (1, (2.0, 0.0), (-2.0, 0.0, 0.0), 1, -1.0, 90.0),
+    "3P2-3F2": (2, (2.0, 12.0), (0.4, -1.2 * ROOT6, 1.6), 1, -1.0, 90.0),
+    "1D2": (1, (6.0, 0.0), (0.0, 0.0, 0.0), 0, 1.0, 160.0),
+    "3D2": (1, (6.0, 0.0), (2.0, 0.0, 0.0), 1, 1.0, 160.0),
+    "3D3-3G3": (2, (6.0, 20.0), (-4.0 / 7.0, 6.0 * ROOT12 / 7.0, -10.0 / 7.0), 1, 1.0, 160.0),
+}
+
+
+def binding_kind(name: str, gammas: tuple[float, float], ten: float, sigma: float, core: float, dx: float) -> float:
+    """Binding energy of the lowest state of the kind `name` (gammas: gamma of spin zero and of spin one)."""
+    n_fn, cen, tm, which, sign, rho_max = KINDS[name]
+    a, b = banded_matrices(sign * gammas[which], ten, sigma, core, rho_max, dx, cen=cen, tm=tm, n_fn=n_fn)
+    return -eigenvalue_banded(a, b, 0)
+
+
+def critical_core(name: str, gammas: tuple[float, float], ten: float, sigma: float, dx: float, far: float,
+                  lo: float, hi: float) -> float:
+    """The radius of the hard core (units of r_B) below which the forces of short range alone bind a state of the
+    kind `name` (or 3S1-3D1): bisection between lo (bound) and hi (not bound) on the question whether the matrix A,
+    built out to the radius far/sigma without the zeugon, has a negative eigenvalue."""
+    if name == "3S1-3D1":
+        n_fn, cen, tm, gam = 2, SD_CEN, SD_TM, gammas[1]
+    else:
+        n_fn, cen, tm, which, sign, _ = KINDS[name]
+        gam = sign * gammas[which]
+
+    def bound(core: float) -> bool:
+        a, b = banded_matrices(gam, ten, sigma, core, far / sigma, dx, cen=cen, tm=tm, zeugon=0.0, n_fn=n_fn)
+        return count_below_banded(a, b, 0.0) > 0
+
+    if not bound(lo) or bound(hi):
+        return float("nan")
+    while hi / lo - 1.0 > 2e-8:
+        mid = math.sqrt(lo * hi)
+        if bound(mid):
+            lo = mid
+        else:
+            hi = mid
+    return math.sqrt(lo * hi)
 
 
 def read_table(path: Path) -> dict[str, float]:
@@ -4084,6 +5224,111 @@ def main() -> int:
     all_ok = all_ok and v6
     rows.append(("check V6: spin zero and spin one with the same hard core, largest difference of a binding energy from the Rust program", f"{w6_diff:.3e}"))
 
+    # ---- V7: method B with a centrifugal term, hydrogen ----
+    print()
+    v7 = 0.0
+    vals7 = []
+    for cen_l, exact, far in ((2.0, 0.25, 90.0), (6.0, 1.0 / 9.0, 160.0), (12.0, 1.0 / 16.0, 250.0)):
+        a, b = banded_matrices(0.0, 0.0, 1.0, 1.0e-3, far, fine, cen=(cen_l, 0.0), tm=(0.0, 0.0, 0.0), n_fn=1)
+        e_h = -eigenvalue_banded(a, b, 0)
+        vals7.append(e_h)
+        v7 = max(v7, abs(e_h - exact))
+    print(f"V7  {'verified' if v7 < 1e-8 else 'FAILS'}  method B with a centrifugal term, hydrogen: eps = {vals7[0]:.12f}, {vals7[1]:.12f}, {vals7[2]:.12f} (exact 1/4, 1/9, 1/16); largest error {v7:.2e}")
+    all_ok = all_ok and v7 < 1e-8
+    rows.append(("check V7: method B with a centrifugal term, hydrogen, largest error", f"{v7:.3e}"))
+
+    # ---- V8: the seven kinds of state with orbital angular momentum, same hard cores ----
+    print()
+    print("States with orbital angular momentum, lowest state of each kind, with the same hard cores (method B); E_b/E_Ry")
+    print(f"{'g_I':<5} {'core':<5} " + " ".join(f"{k:>16}" for k in KINDS))
+    gammas = (gamma, gamma1)
+    w8_diff, w8_above = 0.0, 0.0
+    for g in (0.5, 1.0, 1.5, 2.0, 3.0, 4.0):
+        sigma = sigma_g / g
+        rb = rb_g2 / (g * g)
+        for rc in (1.0, 1.5, 2.0, 3.0):
+            core = rc / rb
+            line = f"{g:<5g} {rc:<5g}"
+            for kname in KINDS:
+                val = binding_kind(kname, gammas, ten, sigma, core, fine)
+                line += f" {val:16.9f}"
+                key = f"g_I = {g:g}, hard core {rc:g}/k_max: state {kname}: E_b/E_Ry"
+                rows.append((key, f"{val:.12e}"))
+                if key in rust:
+                    scale = max(1.0, rust[key])
+                    w8_diff = max(w8_diff, abs(val - rust[key]) / scale)
+                    w8_above = max(w8_above, (val - rust[key]) / scale)
+                else:
+                    all_ok = False
+            print(line)
+    v8 = w8_diff < 2e-7 and w8_above < 2e-9
+    print(f"V8  {'verified' if v8 else 'FAILS'}  states with orbital angular momentum: largest difference from the Rust program {w8_diff:.2e}; largest excess over it {max(w8_above, 0.0):.2e} (both relative to the larger of the value and 1)")
+    all_ok = all_ok and v8
+    rows.append(("check V8: states with orbital angular momentum, largest relative difference of a binding energy from the Rust program", f"{w8_diff:.3e}"))
+
+    # ---- V9: the state 3P0 below its critical radius; the radius at which 3P0 and 3S1-3D1 are bound equally ----
+    print()
+    w9_diff = 0.0
+    for g in (1.0, 2.0):
+        sigma = sigma_g / g
+        rb = rb_g2 / (g * g)
+        for rc in (1.4, 1.3, 1.2, 1.1):
+            val = binding_kind("3P0", gammas, ten, sigma, rc / rb, fine)
+            key = f"g_I = {g:g}, hard core {rc:g}/k_max: state 3P0: E_b/E_Ry"
+            print(f"g_I = {g:<4g} core {rc:g}/k_max: state 3P0: E_b/E_Ry = {val:.6f}")
+            rows.append((key, f"{val:.12e}"))
+            if key in rust:
+                w9_diff = max(w9_diff, abs(val / rust[key] - 1.0))
+            else:
+                all_ok = False
+    w9_cross = True
+    for g in (0.5, 1.0, 1.5, 2.0, 3.0, 4.0):
+        sigma = sigma_g / g
+        rb = rb_g2 / (g * g)
+        key = f"g_I = {g:g}: radius of the hard core at which the states 3P0 and 3S1-3D1 are bound equally (units of 1/k_max)"
+        if key in rust:
+            diffs = []
+            for factor in (0.999999, 1.000001):
+                core = factor * rust[key] / rb
+                e_p = binding_kind("3P0", gammas, ten, sigma, core, fine)
+                e_s = binding_b(gamma1, ten, sigma, core, 0, fine)
+                diffs.append(e_p - e_s)
+                rows.append((f"g_I = {g:g}: at {factor:.6f} times the radius of the Rust program at which 3P0 and 3S1-3D1 are bound equally: E_b/E_Ry of 3P0 minus that of 3S1-3D1", f"{e_p - e_s:.6e}"))
+            print(f"g_I = {g:<4g} radius of equal binding of the Rust program {rust[key]:.6f}/k_max: E_b/E_Ry of 3P0 minus that of 3S1-3D1 is {diffs[0]:+.3e} at 0.999999 times that radius and {diffs[1]:+.3e} at 1.000001 times")
+            w9_cross = w9_cross and diffs[0] > 0.0 and diffs[1] < 0.0
+        else:
+            all_ok = False
+    v9 = w9_diff < 2e-7 and w9_cross
+    print(f"V9  {'verified' if v9 else 'FAILS'}  3P0 below its critical radius: largest relative difference from the Rust program {w9_diff:.2e}; the radius of equal binding lies within one part in a million of that of the Rust program: {'yes' if w9_cross else 'NO'}")
+    all_ok = all_ok and v9
+    rows.append(("check V9: state 3P0 below its critical radius, largest relative difference from the Rust program", f"{w9_diff:.3e}"))
+    rows.append(("check V9: the radius of equal binding of 3P0 and 3S1-3D1 lies within one part in a million of that of the Rust program (1 = yes)", f"{1 if w9_cross else 0}"))
+
+    # ---- V10: the radius of the hard core below which the forces of short range alone bind a state ----
+    print()
+    print("The radius of the hard core below which the forces of short range alone bind a state (units of 1/k_max), method B")
+    w10 = 0.0
+    far = 4.0e7
+    for g in (1.0, 2.0):
+        sigma = sigma_g / g
+        rb = rb_g2 / (g * g)
+        for kname in ("3P0", "3S1-3D1", "3P2-3F2", "3D2", "3D3-3G3"):
+            if kname == "3S1-3D1":
+                key = f"g_I = {g:g}: spin one: radius of the hard core below which the forces of short range alone bind the pair (units of 1/k_max)"
+            else:
+                key = f"g_I = {g:g}: state {kname}: radius of the hard core below which the forces of short range alone bind the pair (units of 1/k_max)"
+            val = critical_core(kname, gammas, ten, sigma, 0.06, far, 0.1 / rb, 3.0 / rb) * rb
+            rows.append((key, f"{val:.12e}"))
+            if key in rust:
+                w10 = max(w10, abs(val / rust[key] - 1.0))
+                print(f"g_I = {g:<4g} {kname:<8} {val:.7f}   Rust program {rust[key]:.7f}")
+            else:
+                all_ok = False
+    v10 = w10 < 1e-6
+    print(f"V10 {'verified' if v10 else 'FAILS'}  critical radii of the hard core: largest relative difference from the Rust program {w10:.2e}")
+    all_ok = all_ok and v10
+    rows.append(("check V10: critical radii of the hard core, largest relative difference from the Rust program", f"{w10:.3e}"))
+
     out = root / "reports" / "pair"
     out.mkdir(parents=True, exist_ok=True)
     with open(out / "bound_python.tsv", "w") as fh:
@@ -4109,11 +5354,11 @@ Execution record of the program `pair_bound_python`:
 program         pair_bound_python
 language        Python
 command         timeout -k 10 360 python3 code/python/pair_bound.py
-started (UTC)   2026-12-05T12:18:31Z
-run time        30 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T13:38:38Z
+run time        39 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
-output lines    106
-output sha256   0747a76c96cf735508caadeba5944da51e0cf7ebb6340ab1d6ab517b2cbdf7e6
+output lines    165
+output sha256   8f70b51c2fb12361c45467670375293e11feed6e992aa1acf519286199035933
 ```
 
 Complete output of this execution (standard output and error output):
@@ -4223,20 +5468,79 @@ g_I   core       spin zero    spin one, central     spin one, tensor   the same,
 4     3        0.593950295          0.633685588          0.642502154              0.642502154          0.197669442
 V6  verified  spin zero and spin one with the same hard core: largest difference from the Rust program 6.06e-09; largest excess over it 2.86e-10; no value falls on the finer grid (largest fall 0.0e+00)
 
+V7  verified  method B with a centrifugal term, hydrogen: eps = 0.249999999874, 0.111111111110, 0.062499999999 (exact 1/4, 1/9, 1/16); largest error 1.26e-10
+
+States with orbital angular momentum, lowest state of each kind, with the same hard cores (method B); E_b/E_Ry
+g_I   core               1P1              3P0              3P1          3P2-3F2              1D2              3D2          3D3-3G3
+0.5   1          0.250001677 240679.875906888      0.249999161      0.250000854      0.111111111      0.111111111      0.111111111
+0.5   1.5        0.250001677      0.250004256      0.249999161      0.250000850      0.111111111      0.111111111      0.111111111
+0.5   2          0.250001676      0.250003712      0.249999161      0.250000848      0.111111111      0.111111111      0.111111111
+0.5   3          0.250001673      0.250003618      0.249999160      0.250000842      0.111111111      0.111111111      0.111111111
+1     1          0.250024175  15152.230179692      0.249988010      0.250012942      0.111111108      0.111111112      0.111111109
+1     1.5        0.250024144      0.250093823      0.249988008      0.250012704      0.111111108      0.111111112      0.111111109
+1     2          0.250024085      0.250061243      0.249987999      0.250012555      0.111111108      0.111111112      0.111111109
+1     3          0.250023849      0.250056057      0.249987937      0.250012201      0.111111108      0.111111112      0.111111109
+1.5   1          0.250111008   3024.187625044      0.249945663      0.250063123      0.111111075      0.111111121      0.111111093
+1.5   1.5        0.250110609      0.250686521      0.249945633      0.250060398      0.111111075      0.111111121      0.111111093
+1.5   2          0.250109862      0.250320610      0.249945523      0.250058724      0.111111075      0.111111121      0.111111093
+1.5   3          0.250106967      0.250269602      0.249944769      0.250054810      0.111111075      0.111111121      0.111111093
+2     1          0.250320475    968.861114494      0.249846102      0.250194984      0.111110932      0.111111162      0.111111023
+2     1.5        0.250317960      0.253237729      0.249845919      0.250179734      0.111110932      0.111111162      0.111111023
+2     2          0.250313379      0.251040262      0.249845262      0.250170567      0.111110932      0.111111162      0.111111023
+2     3          0.250296320      0.250791393      0.249840845      0.250149505      0.111110932      0.111111162      0.111111023
+3     1          0.251381811    196.963450126      0.249373309      0.250974667      0.111109497      0.111111601      0.111110311
+3     1.5        0.251346764      0.303245823      0.249371014      0.250804676      0.111109497      0.111111600      0.111110311
+3     2          0.251287574      0.255357971      0.249363020      0.250708429      0.111109496      0.111111598      0.111110310
+3     3          0.251088829      0.253200353      0.249311969      0.250498059      0.111109491      0.111111587      0.111110305
+4     1          0.253810166     64.346497951      0.248404542      0.253127491      0.111103872      0.111113448      0.111107511
+4     1.5        0.253578174      0.550792979      0.248391110      0.252206226      0.111103870      0.111113434      0.111107508
+4     2          0.253224853      0.266005030      0.248346093      0.251728076      0.111103862      0.111113404      0.111107497
+4     3          0.252188519      0.257114099      0.248078118      0.250754316      0.111103788      0.111113240      0.111107410
+V8  verified  states with orbital angular momentum: largest difference from the Rust program 7.08e-09; largest excess over it 6.71e-12 (both relative to the larger of the value and 1)
+
+g_I = 1    core 1.4/k_max: state 3P0: E_b/E_Ry = 107.222771
+g_I = 1    core 1.3/k_max: state 3P0: E_b/E_Ry = 1065.227052
+g_I = 1    core 1.2/k_max: state 3P0: E_b/E_Ry = 3153.318100
+g_I = 1    core 1.1/k_max: state 3P0: E_b/E_Ry = 7264.253428
+g_I = 2    core 1.4/k_max: state 3P0: E_b/E_Ry = 12.559698
+g_I = 2    core 1.3/k_max: state 3P0: E_b/E_Ry = 75.688696
+g_I = 2    core 1.2/k_max: state 3P0: E_b/E_Ry = 209.693678
+g_I = 2    core 1.1/k_max: state 3P0: E_b/E_Ry = 470.781600
+g_I = 0.5  radius of equal binding of the Rust program 1.417084/k_max: E_b/E_Ry of 3P0 minus that of 3S1-3D1 is +7.285e-02 at 0.999999 times that radius and -7.270e-02 at 1.000001 times
+g_I = 1    radius of equal binding of the Rust program 1.423254/k_max: E_b/E_Ry of 3P0 minus that of 3S1-3D1 is +4.203e-03 at 0.999999 times that radius and -4.206e-03 at 1.000001 times
+g_I = 1.5  radius of equal binding of the Rust program 1.431213/k_max: E_b/E_Ry of 3P0 minus that of 3S1-3D1 is +7.849e-04 at 0.999999 times that radius and -7.858e-04 at 1.000001 times
+g_I = 2    radius of equal binding of the Rust program 1.440089/k_max: E_b/E_Ry of 3P0 minus that of 3S1-3D1 is +2.413e-04 at 0.999999 times that radius and -2.416e-04 at 1.000001 times
+g_I = 3    radius of equal binding of the Rust program 1.457984/k_max: E_b/E_Ry of 3P0 minus that of 3S1-3D1 is +4.815e-05 at 0.999999 times that radius and -4.821e-05 at 1.000001 times
+g_I = 4    radius of equal binding of the Rust program 1.472729/k_max: E_b/E_Ry of 3P0 minus that of 3S1-3D1 is +1.637e-05 at 0.999999 times that radius and -1.639e-05 at 1.000001 times
+V9  verified  3P0 below its critical radius: largest relative difference from the Rust program 4.39e-08; the radius of equal binding lies within one part in a million of that of the Rust program: yes
+
+The radius of the hard core below which the forces of short range alone bind a state (units of 1/k_max), method B
+g_I = 1    3P0      1.4082042   Rust program 1.4082041
+g_I = 1    3S1-3D1  0.9179601   Rust program 0.9179601
+g_I = 1    3P2-3F2  0.7416853   Rust program 0.7416853
+g_I = 1    3D2      0.3735792   Rust program 0.3735792
+g_I = 1    3D3-3G3  0.2494229   Rust program 0.2494229
+g_I = 2    3P0      1.3846795   Rust program 1.3846795
+g_I = 2    3S1-3D1  0.8742578   Rust program 0.8742578
+g_I = 2    3P2-3F2  0.7413709   Rust program 0.7413709
+g_I = 2    3D2      0.3720258   Rust program 0.3720258
+g_I = 2    3D3-3G3  0.2490163   Rust program 0.2490163
+V10 verified  critical radii of the hard core: largest relative difference from the Rust program 4.95e-09
+
 written reports/pair/bound_python.tsv
 ALL CHECKS VERIFIED
 ~~~~
 <!-- GQ:END -->
 
-### A.6 The exact checks U1 to U9, the solver IDA, and the figures: the Wolfram program `pair_bound.wls`
+### A.6 The exact checks U1 to U10, the solver IDA, and the figures: the Wolfram program `pair_bound.wls`
 
 <!-- GQ:FILE code/wolfram/pair_bound.wls -->
 File `code/wolfram/pair_bound.wls`:
 
 ```
-lines    347
-bytes    31613
-sha256   736ef887617e881768a106913035b52be353e2f512e1275fb0dcbab826dc0b73
+lines    502
+bytes    47073
+sha256   a35f342ecbde8143c1ff7d76c560e762dd369a6ecbc6156a196dd5b8d7941026
 ```
 
 ~~~~
@@ -4251,10 +5555,10 @@ If[$InstallationDirectory =!= "/Applications/Wolfram.app/Contents",
    pair_bound.wls  --  PROJECT gq: one member (+) and one member (-) of the dark
    spinor as a bound state of two slow particles held together by the zeugon,
    in the state of spin zero (the pair of the project) and in the state of spin one.
-     Part 1: exact checks U1 to U9 of the formulas;
+     Part 1: exact checks U1 to U10 of the formulas;
      Part 2: the binding energies by a third method (the solver IDA), compared
              with the Rust program pair_bound;
-     Part 3: the four figures.
+     Part 3: the five figures.
 
    SYMBOLS (registry of the MASTER provenance; names inside this program in brackets)
      m_star [m]      mass of the dark spinor after the first breaking
@@ -4281,6 +5585,16 @@ If[$InstallationDirectory =!= "/Applications/Wolfram.app/Contents",
        u'' = [ v_C + eps ] u + sqrt8 v_T w ,     w'' = [ 6/rho^2 + v_C - 2 v_T + eps ] w + sqrt8 v_T u ,
        v_C = -(2/rho)(1 - gamma exp(-sigma rho)),  v_T = -(4/3) sin^2 theta_star (1/rho)(1 + 3/(sigma rho) + 3/(sigma rho)^2) exp(-sigma rho).
 
+     States with orbital angular momentum (checks W11, W12 of check_pair_spin1.wls).  The force of the heavy bosons
+       exchanges the two particles, so that it has the opposite sign in a state with odd orbital angular momentum; the
+       contact terms do not act there.  With L for the orbital angular momentum:
+       u'' = [ L(L+1)/rho^2 + v_C + t v_T + eps ] u ,   v_C = -(2/rho)(1 -/+ gamma exp(-sigma rho))  (upper sign: L even),
+       where t is the value of the tensor operator in the state, with the opposite sign for odd L: for spin zero t = 0;
+       for spin one  -Ten = +4 in the state 3P0,  -Ten = -2 in 3P1,  +Ten = +2 in 3D2;  and two coupled equations with
+       the matrix  -{{-2/5, 6 sqrt6/5}, {6 sqrt6/5, -8/5}}  for 3P2-3F2  and  +{{-4/7, 6 sqrt12/7}, {6 sqrt12/7, -10/7}}
+       for 3D3-3G3.  Names of the states as in spectroscopy: 2 x (spin) + 1, a letter for the orbital angular momentum
+       (S, P, D, F, G for 0 to 4), the total angular momentum.
+
    CHECKS (exact or with 30 digits)
      U1  the change to the units of the pair gives the equation for one state
      U2  hydrogen (gamma = 0): u = rho exp(-rho) with eps = 1 and mean radius 3/2;
@@ -4305,10 +5619,15 @@ If[$InstallationDirectory =!= "/Applications/Wolfram.app/Contents",
      U9  spin one, the two radial equations: for a wave function  (u(r)/r) e + (w(r)/r) d  with a constant vector e
          and d = Ten.e/sqrt8:  Laplace[(u/r) e] = (u''/r) e,  Laplace[(w/r) d] = ((w'' - 6 w/r^2)/r) d,
          Ten.e = sqrt8 d,  Ten.d = sqrt8 e - 2 d;  these give the two coupled equations above
+     U10 a force that attracts like the inverse cube of the distance, with a centrifugal term and nothing else, at
+         zero energy:  u'' = [ L(L+1)/r^2 - b/r^3 ] u  is solved by  u = sqrt(r) J_(2L+1)(2 sqrt(b/r))  (J: the Bessel
+         function of the first kind), which falls like r^(-L) far outside, as a state of zero binding energy does;
+         it vanishes at a hard core of the radius r_c when 2 sqrt(b/r_c) is a zero of J_(2L+1), for the first time at
+         r_c = 4 b/j^2 with the first zero j.  The first zeros of J_3 and J_5 are compared with those of the Rust program.
    RUN (after the Rust program, whose tables it reads):
         code/scripts/wolfram_run.sh code/wolfram/pair_bound.wls   (from the top folder of the repository)
    OUTPUT: reports/pair/bound_checks_wolfram.tsv (id, what, verdict), reports/pair/bound_wolfram.tsv (quantity, value),
-           figures/fig_pair_potential, fig_pair_density, fig_pair_binding, fig_pair_spin (each .pdf and .png)
+           figures/fig_pair_potential, fig_pair_density, fig_pair_binding, fig_pair_spin, fig_pair_orbital (each .pdf and .png)
    =========================================================================== *)
 
 results = {};
@@ -4408,6 +5727,20 @@ Module[{xv = {x1, x2, x3}, ev = {e1, e2, e3}, r, ten, dvec, u, w, lapS, lapD, ze
   okB = zero[lapD - ((w''[r] - 6 w[r]/r^2)/r) dvec];
   okC = zero[ten . ev - Sqrt[8] dvec] && zero[ten . dvec - (Sqrt[8] ev - 2 dvec)];
   record["U9", "spin one, the radial equations: Laplace[(u/r) e] = (u''/r) e; Laplace[(w/r) d] = ((w'' - 6 w/r^2)/r) d for d = Ten.e/sqrt8; Ten.e = sqrt8 d and Ten.d = sqrt8 e - 2 d; hence -u''/m + V_C u + sqrt8 V_T w = E u and -(w'' - 6 w/r^2)/m + (V_C - 2 V_T) w + sqrt8 V_T u = E w",
+   ok[okA && okB && okC]]];
+
+(* ---- U10: the force that attracts like the inverse cube of the distance ---- *)
+Module[{u, okA, okB, okC, j3, j5, d3, d5},
+  u[ell_, r_] := Sqrt[r] BesselJ[2 ell + 1, 2 Sqrt[b/r]];
+  okA = AllTrue[{1, 2, 3}, FullSimplify[D[u[#, r], {r, 2}] - (# (# + 1)/r^2 - b/r^3) u[#, r], r > 0 && b > 0] === 0 &];
+  (* far outside: u r^L tends to a constant, b^(L+1/2)/(2L+1)! *)
+  okB = AllTrue[{1, 2, 3}, Simplify[Limit[u[#, r] r^#, r -> Infinity, Assumptions -> b > 0] - b^(# + 1/2)/(2 # + 1)!, b > 0] === 0 &];
+  j3 = N[BesselJZero[3, 1], 30]; j5 = N[BesselJZero[5, 1], 30];
+  d3 = Abs[j3 - rustB["check K8: first zero of the Bessel function of the order 3"]];
+  d5 = Abs[j5 - rustB["check K8: first zero of the Bessel function of the order 5"]];
+  okC = d3 < 10^-10 && d5 < 10^-10;
+  Print["U10: first zeros of J_3 and J_5: ", ToString[NumberForm[j3, 16]], ", ", ToString[NumberForm[j5, 16]], "; differences from the Rust program: ", ToString[N[d3], InputForm], ", ", ToString[N[d5], InputForm]];
+  record["U10", "a force -b/r^3 with the centrifugal term L(L+1)/r^2 at zero energy: u = sqrt(r) J_(2L+1)(2 sqrt(b/r)) solves u'' = (L(L+1)/r^2 - b/r^3) u for L = 1, 2, 3 and falls like r^(-L) far outside; it vanishes at a hard core of the radius 4 b/j^2, j the first zero of J_(2L+1); the first zeros of J_3 and J_5 agree with those of the Rust program to 10^-10",
    ok[okA && okB && okC]]];
 
 If[! DirectoryQ["reports/pair"], CreateDirectory["reports/pair"]];
@@ -4526,8 +5859,106 @@ Print["largest difference of a binding energy of the coupled problem from the Ru
 Print["largest difference of a binding energy of one state (all cases above that are not coupled) from the Rust program: ", ToString[worstOne, InputForm]];
 AppendTo[rows, {"spin one with the tensor force: largest difference of a binding energy from the Rust program", worst2}];
 AppendTo[rows, {"one state: largest difference of a binding energy from the Rust program", worstOne}];
-allok = worst <= 1. && AllTrue[results, #[[3]] === "verified" &];
-Print["ALL EXACT CHECKS VERIFIED AND AGREES WITH THE RUST PROGRAM (one state: to 2 x 10^-8; two coupled states: to 10^-6): ", allok];
+(* ---- states with orbital angular momentum ---- *)
+(* One state: centrifugal term cen = L(L+1), central strength gam and value tv of the tensor operator, both with
+   their sign (see the head of the file).  The radius at which the outward and the inward solution are fitted moves
+   with the trial value eps (not farther than 3/sqrt(eps) from the hard core), so that it stays in the small region
+   in which a strongly bound state lives.  The eigenvalue is the first change of sign of the mismatch on a list of
+   trial values that starts far above every binding energy found, so that the state found is the lowest one. *)
+vcen[rho_, gam_, sig_, zeu_] := -(2/rho) (zeu - gam Exp[-sig rho]);
+mismatchL[eps_?NumericQ, cen_, gam_, tv_, sig_, core_, rm_] := Module[{kap = Sqrt[eps], rhoM, r1, eqs, so, si, uo, vo, ui, vi, u, v, r},
+   rhoM = core + Min[rm, 3./kap]; r1 = rhoM + 22./kap;
+   eqs = {u'[r] == v[r], v'[r] == (cen/r^2 + vcen[r, gam, sig, 1] + tv vten[r, sig] + eps) u[r]};
+   so = idaSolve[Join[eqs, {u[core] == 0., v[core] == 1.}], {u, v}, r, core, rhoM];
+   si = idaSolve[Join[eqs, {u[r1] == 1., v[r1] == -(kap - 1./(kap r1))}], {u, v}, r, r1, rhoM];
+   {uo, vo} = {u[rhoM], v[rhoM]} /. so; {ui, vi} = {u[rhoM], v[rhoM]} /. si;
+   (uo vi - vo ui)/Sqrt[(uo^2 + vo^2) (ui^2 + vi^2)]];
+(* two coupled states: centrifugal terms cen = {c0, c1}, matrix tm = {t0, t1, t2} of the tensor operator with its sign *)
+mismatch2g[eps_?NumericQ, cen_, gam_, tm_, sig_, core_, rm_] := Module[{eqs, piece, follow, kap = Sqrt[eps], rhoM, r1, outs, ins, u, p, w, q, r},
+   rhoM = core + Min[rm, 3./kap]; r1 = rhoM + 22./kap;
+   eqs = {u'[r] == p[r], p'[r] == (cen[[1]]/r^2 + vcen[r, gam, sig, 1] + tm[[1]] vten[r, sig] + eps) u[r] + tm[[2]] vten[r, sig] w[r],
+          w'[r] == q[r], q'[r] == (cen[[2]]/r^2 + vcen[r, gam, sig, 1] + tm[[3]] vten[r, sig] + eps) w[r] + tm[[2]] vten[r, sig] u[r]};
+   piece[c_, ra_, rb_] := {u[rb], p[rb], w[rb], q[rb]} /. idaSolve[Join[eqs, {u[ra] == c[[1]], p[ra] == c[[2]], w[ra] == c[[3]], q[ra] == c[[4]]}], {u, p, w, q}, r, ra, rb];
+   follow[cols_, ra_, rb_, n_] := Fold[Function[{cc, j}, Orthogonalize[piece[#, ra (rb/ra)^((j - 1)/n), ra (rb/ra)^(j/n)] & /@ cc]], cols, Range[n]];
+   outs = follow[{{0., 1., 0., 0.}, {0., 0., 0., 1.}}, core, rhoM, 14];
+   ins = follow[{{1., -(kap - 1./(kap r1)), 0., 0.}, {0., 0., 1., -kap}}, r1, rhoM, 4];
+   det4[Transpose[Join[outs, ins]]]];
+firstRoot[fun_, grid_] := Module[{vals = fun /@ grid, pos, e},
+   pos = Flatten[Position[Sign[Most[vals]] Sign[Rest[vals]], -1]];
+   If[pos === {}, Print["STOP: no eigenvalue in the range scanned"]; Exit[1]];
+   e /. FindRoot[fun[e], {e, grid[[pos[[1]]]], grid[[pos[[1]] + 1]]}, Method -> "Brent", AccuracyGoal -> 9, PrecisionGoal -> 10]];
+(* the same by plain bisection, for a function that jumps from one sign to the other within a very small interval *)
+firstRootBisect[fun_, grid_] := Module[{vals = fun /@ grid, pos, a, b, sa, mid},
+   pos = Flatten[Position[Sign[Most[vals]] Sign[Rest[vals]], -1]];
+   If[pos === {}, Print["STOP: no change of sign in the range scanned"]; Exit[1]];
+   a = grid[[pos[[1]]]]; b = grid[[pos[[1]] + 1]]; sa = Sign[vals[[pos[[1]]]]];
+   Do[mid = (a + b)/2; If[Sign[fun[mid]] == sa, a = mid, b = mid], {44}];
+   (a + b)/2];
+gridP = Table[0.62 0.95^j, {j, 0, 22}];            (* from 0.62 down to 0.2 *)
+gridD = Table[0.2 0.95^j, {j, 0, 18}];             (* from 0.2 down to 0.08 *)
+gridHigh = Table[10.^6 0.6^j, {j, 0, 27}];         (* from 10^6 down to 1 *)
+root6 = Sqrt[6.]; root12 = Sqrt[12.];
+(* the lowest state of each kind: {name, function of (sig, core)} *)
+kinds = {
+   {"1P1", Function[{sig, core}, firstRoot[Function[e, mismatchL[e, 2, -gamma0, 0, sig, core, 4.]], Join[{100., 10., 1.5}, gridP]]]},
+   {"3P0", Function[{sig, core}, firstRoot[Function[e, mismatchL[e, 2, -gamma1, 4, sig, core, 4.]], Join[gridHigh, gridP]]]},
+   {"3P1", Function[{sig, core}, firstRoot[Function[e, mismatchL[e, 2, -gamma1, -2, sig, core, 4.]], Join[{100., 10., 1.5}, gridP]]]},
+   {"3P2-3F2", Function[{sig, core}, firstRoot[Function[e, mismatch2g[e, {2, 12}, -gamma1, {0.4, -1.2 root6, 1.6}, sig, core, 4.]], Join[{30., 3.}, gridP]]]},
+   {"1D2", Function[{sig, core}, firstRoot[Function[e, mismatchL[e, 6, gamma0, 0, sig, core, 9.]], Join[{100., 10., 1.5, 0.5}, gridD]]]},
+   {"3D2", Function[{sig, core}, firstRoot[Function[e, mismatchL[e, 6, gamma1, 2, sig, core, 9.]], Join[{100., 10., 1.5, 0.5}, gridD]]]},
+   {"3D3-3G3", Function[{sig, core}, firstRoot[Function[e, mismatch2g[e, {6, 20}, gamma1, {-4/7., 6 root12/7, -10/7.}, sig, core, 9.]], Join[{30., 3., 0.5}, gridD]]]}};
+Print[];
+Print["States with orbital angular momentum, lowest state of each kind, with the same hard cores (the kinds with orbital angular momentum two: for g_I = 1 and 2)"];
+worstL1 = 0.; worstL2 = 0.; worstL3 = 0.;
+(* which: 1 one radial function, 2 two coupled ones, 3 the state 3P0 below its critical radius *)
+compareRel[name_, value_, which_] := Module[{ref = rustB[name], diff},
+   diff = Abs[value - ref]/Max[1., Abs[ref]];
+   Switch[which, 1, worstL1 = Max[worstL1, diff], 2, worstL2 = Max[worstL2, diff], 3, worstL3 = Max[worstL3, diff]];
+   AppendTo[rows, {name, value}]; AppendTo[rows, {name <> ": difference from the Rust program, relative to the larger of the value and 1", diff}];
+   Print[StringPadRight[name, 62], StringPadRight[ToString[NumberForm[value, {16, 9}]], 22], " relative difference from the Rust program: ", ToString[diff, InputForm]]];
+Do[Module[{g = gg, rc = rr, sig, tag, core},
+   sig = sigmaG/g; tag = "g_I = " <> ToString[g] <> ", hard core " <> ToString[rc] <> "/k_max: ";
+   core = rustB[tag <> "radius of the core in units of r_B"];
+   Do[If[k <= 4 || g == 1 || g == 2,
+     compareRel[tag <> "state " <> kinds[[k, 1]] <> ": E_b/E_Ry", kinds[[k, 2]][sig, core], If[k == 4 || k == 7, 2, 1]]], {k, 7}]],
+  {gg, {0.5, 1, 1.5, 2, 3, 4}}, {rr, {1, 1.5, 2, 3}}];
+(* the state 3P0 for hard cores below its critical radius: there its binding energy changes very fast with the
+   radius of the core (by a factor of ten between 1.4/k_max and 1.3/k_max), and the three programs agree less closely *)
+Do[Module[{g = gg, rc = rr, sig, rb},
+   sig = sigmaG/g; rb = rustB["Bohr radius times g_I^2: 32 pi/m_star"]/g^2;
+   compareRel["g_I = " <> ToString[g] <> ", hard core " <> ToString[rc] <> "/k_max: state 3P0: E_b/E_Ry", kinds[[2, 2]][sig, rc/rb], 3]],
+  {gg, {1, 2}}, {rr, {1.4, 1.3, 1.2, 1.1}}];
+Print["largest relative difference from the Rust program: one state ", ToString[worstL1, InputForm], ", two coupled states ", ToString[worstL2, InputForm], ", the state 3P0 below its critical radius ", ToString[worstL3, InputForm]];
+AppendTo[rows, {"state 3P0 below its critical radius: largest relative difference of a binding energy from the Rust program", worstL3}];
+AppendTo[rows, {"states with orbital angular momentum, one radial function: largest relative difference of a binding energy from the Rust program", worstL1}];
+AppendTo[rows, {"states with orbital angular momentum, two coupled radial functions: largest relative difference of a binding energy from the Rust program", worstL2}];
+(* The radius of the hard core below which the forces of short range alone (zeugon switched off) bind a state with
+   one radial function.  At zero energy, beyond the range of the forces, u = A rho^(L+1) + B rho^(-L); the state of
+   zero binding energy has A = 0, that is rho u' + L u = 0.  The solution is followed from the hard core to the radius
+   60/sigma; the radius of the core is lowered from 3/k_max until this quantity changes its sign for the first time.
+   (Divided by its size, the quantity is +1 or -1 except in a very small interval around the radius sought, because
+   the growing part exceeds the decaying one by the factor (radius reached/radius of the core)^(2L+1); hence bisection.) *)
+growing[core_?NumericQ, ell_, gam_, tv_, sig_] := Module[{far = 60./sig, so, u, v, r},
+   so = idaSolve[{u'[r] == v[r], v'[r] == (ell (ell + 1)/r^2 + vcen[r, gam, sig, 0] + tv vten[r, sig]) u[r], u[core] == 0., v[core] == 1.}, {u, v}, r, core, far];
+   ((far v[far] + ell u[far])/Sqrt[u[far]^2 + (far v[far])^2]) /. so];
+Print[];
+Print["The radius of the hard core below which the forces of short range alone bind a state (units of 1/k_max)"];
+worstCrit = 0.;
+Do[Module[{g = gg, sig, rb, grid, val, name, ref},
+   sig = sigmaG/g; rb = rustB["Bohr radius times g_I^2: 32 pi/m_star"]/g^2;
+   grid = Table[3. 0.97^j, {j, 0, 80}]/rb;          (* from 3/k_max down to 0.26/k_max *)
+   Do[
+    val = rb firstRootBisect[Function[c, growing[c, st[[2]], st[[3]], st[[4]], sig]], grid];
+    name = "g_I = " <> ToString[g] <> ": state " <> st[[1]] <> ": radius of the hard core below which the forces of short range alone bind the pair (units of 1/k_max)";
+    ref = rustB[name]; worstCrit = Max[worstCrit, Abs[val/ref - 1.]];
+    AppendTo[rows, {name, val}];
+    Print["g_I = ", g, "   ", st[[1]], "   ", ToString[NumberForm[val, {10, 7}]], "   Rust program ", ToString[NumberForm[ref, {10, 7}]]],
+    {st, {{"3P0", 1, -gamma1, 4}, {"3D2", 2, gamma1, 2}}}]],
+  {gg, {0.5, 1, 1.5, 2, 3, 4}}];
+Print["largest relative difference of such a radius from the Rust program: ", ToString[worstCrit, InputForm]];
+AppendTo[rows, {"critical radii of the hard core (states 3P0 and 3D2): largest relative difference from the Rust program", worstCrit}];
+allok = worst <= 1. && worstL1 <= 2.*10^-8 && worstL2 <= 10.^-6 && worstL3 <= 2.*10^-7 && worstCrit <= 10.^-6 && AllTrue[results, #[[3]] === "verified" &];
+Print["ALL EXACT CHECKS VERIFIED AND AGREES WITH THE RUST PROGRAM (one state: to 2 x 10^-8; two coupled states: to 10^-6; the state 3P0 below its critical radius: to 2 x 10^-7; critical radii: to 10^-6): ", allok];
 Export["reports/pair/bound_wolfram.tsv", Join[{{"quantity", "value"}}, Map[{#[[1]], ToString[#[[2]], InputForm]} &, rows],
    {{"all exact checks verified and agreement with the Rust values (1 = yes)", If[allok, 1, 0]}}], "TSV"];
 
@@ -4585,7 +6016,35 @@ panel[g_, withLegend_] := Module[{d = Select[cs, Abs[#[[1]] - g] < 10^-9 &], rst
     If[withLegend, Graphics[Table[{bigStyles[[j]], Line[{{1.3, entries[[j, 2]]}, {1.75, entries[[j, 2]]}}], Text[big[entries[[j, 1]]], {1.85, entries[[j, 2]]}, {-1, 0}]}, {j, 3}]], Graphics[{}]]]];
 fig4 = GraphicsRow[{panel[1, True], panel[2, False]}, ImageSize -> 980, Spacings -> 10];
 Export["figures/fig_pair_spin.pdf", fig4]; Export["figures/fig_pair_spin.png", fig4, ImageResolution -> 200];
-Print["written figures/fig_pair_potential, fig_pair_density, fig_pair_binding, fig_pair_spin (.pdf and .png)"];
+(* figure 5: the lowest state of every kind as a function of the radius of the hard core, on a logarithmic scale *)
+os = numeric[Import["reports/pair/bound_orbital_scan_rust.tsv", "TSV"]];       (* g_I, core, 1S0, 3S1-3D1, 1P1, 3P0, 3P1, 3P2-3F2, 1D2, 3D2, 3D3-3G3 *)
+purple = RGBColor[0.8, 0.475, 0.655];
+orbStyles = {Directive[blue, AbsoluteThickness[2.6]], Directive[verm, AbsoluteThickness[2.6], Dashing[{0.03, 0.02}]],
+   Directive[green, AbsoluteThickness[2.6]], Directive[purple, AbsoluteThickness[2.6], Dashing[{0.045, 0.015, 0.008, 0.015}]],
+   Directive[GrayLevel[0.35], AbsoluteThickness[1.8]], Directive[GrayLevel[0.35], AbsoluteThickness[1.8], Dotted]};
+mOverRy[g_] := rustB["m_star"]/(rustB["Rydberg energy divided by g_I^4: m_star/(1024 pi^2)"] g^4);       (* the mass in units of the Rydberg energy *)
+term[a_, b_, c_] := Row[{Superscript["", a], Subscript[b, c]}];
+orbPanel[g_, withLegend_] := Module[{d = Select[os, Abs[#[[1]] - g] < 10^-9 &], limit, entries},
+   limit = 0.1 mOverRy[g];
+   (* the names of the states: number 2 x spin + 1, letter of the orbital angular momentum, total angular momentum *)
+   entries = {{term[1, "S", 0], 1}, {Row[{term[3, "S", 1], "\[Dash]", term[3, "D", 1]}], 2}, {term[3, "P", 0], 3},
+      {Row[{term[3, "P", 2], "\[Dash]", term[3, "F", 2]}], 4}, {Row[{term[1, "P", 1], " and ", term[3, "P", 1]}], 5},
+      {Row[{term[1, "D", 2], ", ", term[3, "D", 2], ", ", term[3, "D", 3], "\[Dash]", term[3, "G", 3]}], 6}};
+   Show[
+    ListLogPlot[{d[[All, {2, 3}]], d[[All, {2, 4}]], d[[All, {2, 6}]], d[[All, {2, 8}]], d[[All, {2, 5}]], d[[All, {2, 9}]]},
+     Joined -> True, PlotStyle -> orbStyles, PlotRange -> {{0.5, 4.05}, {0.05, 2. 10^6}},
+     FrameLabel -> {big[Row[{"radius of the core  (units 1/", Subscript[it["k"], "max"], ")"}]], big[Row[{"binding energy  ", eBs, " / ", eRys}]]},
+     PlotLabel -> big[Row[{gI, " = ", g}]],
+     Frame -> True, FrameStyle -> Directive[Black, AbsoluteThickness[1.1]], LabelStyle -> Directive[Black, 18, FontFamily -> "Helvetica"], ImageSize -> 480,
+     ImagePadding -> {{92, 14}, {76, 40}}, AspectRatio -> 0.95],
+    Graphics[{GrayLevel[0.4], AbsoluteThickness[1.4], Dashing[{0.012, 0.012}], Line[{{0.5, Log[limit]}, {4.05, Log[limit]}}],
+      Text[big[Row[{eBs, " = ", Subscript[it["m"], "\[FivePointedStar]"], " / 10"}]], {3.95, Log[limit]}, {1, 1.4}]}],
+    (* the legend is drawn by hand inside the second panel, where the space above the dashed line is free *)
+    If[withLegend, Graphics[Table[{orbStyles[[e[[2]]]], Line[{{1.9, Log[10.^(6.1 - 0.55 e[[2]])]}, {2.35, Log[10.^(6.1 - 0.55 e[[2]])]}}],
+        Text[big[e[[1]]], {2.45, Log[10.^(6.1 - 0.55 e[[2]])]}, {-1, 0}]}, {e, entries}]], Graphics[{}]]]];
+fig5 = GraphicsRow[{orbPanel[1, False], orbPanel[2, True]}, ImageSize -> 980, Spacings -> 10];
+Export["figures/fig_pair_orbital.pdf", fig5]; Export["figures/fig_pair_orbital.png", fig5, ImageResolution -> 200];
+Print["written figures/fig_pair_potential, fig_pair_density, fig_pair_binding, fig_pair_spin, fig_pair_orbital (.pdf and .png)"];
 If[! allok, Exit[1]];
 ~~~~
 <!-- GQ:END -->
@@ -4597,11 +6056,11 @@ Execution record of the program `pair_bound_wolfram`:
 program         pair_bound_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/pair_bound.wls
-started (UTC)   2026-12-05T12:19:01Z
-run time        27 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T13:39:17Z
+run time        58 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
-output lines    131
-output sha256   f800996ae9596c31fdf2277efe1b5f3d49e67dec1a4e41510423e4ff283c30f9
+output lines    279
+output sha256   78339e5c0881d16f2a175279edd02d06344ac682630a04624468a4d47cf17047
 ```
 
 Complete output of this execution (standard output and error output):
@@ -4617,6 +6076,8 @@ U6   verified  low density (pair field D small, xi > 0): the occupation 1 - xi/E
 U7   verified  the Fourier transform of -(alpha_Z/r)(1 - gamma exp(-m_Y r)) is -4 pi alpha_Z [1/p^2 - gamma/(p^2 + m_Y^2)]; with alpha_Z = g_I^2/(16 pi) and gamma = 2 (1 + sin^2 theta_star) it is the force -(g_I^2/4)/p^2 + (g_I^2/2)(1 + sin^2 theta_star)/(p^2 + m_Y^2) of check F7
 U8   verified  spin one: the central term of the heavy bosons is gamma_1 (alpha_Z/r) exp(-m_Y r) with gamma_1 = (4/3) sin^2 - 2 cos^2; the tensor term is V_T Ten with V_T = -(2/3) sin^2 (alpha_Z/r)(1 + 3/(m_Y r) + 3/(m_Y r)^2) exp(-m_Y r), in the units of the pair -(4/3) sin^2 (1/rho)(1 + 3/(sigma rho) + 3/(sigma rho)^2) exp(-sigma rho); V_T r^3 -> -[1/(2 f^2)]/(4 pi) at short distance; contact term g_I^2 sin^2/(6 m_Y^2) = 1/(6 f^2); gamma_0 - gamma_1 = 2 + (2/3) sin^2 + 2 cos^2
 U9   verified  spin one, the radial equations: Laplace[(u/r) e] = (u''/r) e; Laplace[(w/r) d] = ((w'' - 6 w/r^2)/r) d for d = Ten.e/sqrt8; Ten.e = sqrt8 d and Ten.d = sqrt8 e - 2 d; hence -u''/m + V_C u + sqrt8 V_T w = E u and -(w'' - 6 w/r^2)/m + (V_C - 2 V_T) w + sqrt8 V_T u = E w
+U10: first zeros of J_3 and J_5: 6.380161895923984, 8.771483815959954; differences from the Rust program: 1.687538997430238*^-14, 4.618527782440651*^-14
+U10  verified  a force -b/r^3 with the centrifugal term L(L+1)/r^2 at zero energy: u = sqrt(r) J_(2L+1)(2 sqrt(b/r)) solves u'' = (L(L+1)/r^2 - b/r^3) u for L = 1, 2, 3 and falls like r^(-L) far outside; it vanishes at a hard core of the radius 4 b/j^2, j the first zero of J_(2L+1); the first zeros of J_3 and J_5 agree with those of the Rust program to 10^-10
 
 PART 2. The binding energy with the solver IDA (in units of the Rydberg energy)
 hydrogen: 1.0000000002 (exact 1), 0.2500000000 (exact 1/4)
@@ -4734,9 +6195,155 @@ g_I = 4, hard core 3/k_max: spin one, central force only: E_b/E_Ry              
 g_I = 4, hard core 3/k_max: spin one with the tensor force: E_b/E_Ry              0.6425021538     difference from the Rust program: 2.2344237571303438*^-10
 largest difference of a binding energy of the coupled problem from the Rust program: 3.0458449096215645*^-9
 largest difference of a binding energy of one state (all cases above that are not coupled) from the Rust program: 1.7240519012418076*^-9
-ALL EXACT CHECKS VERIFIED AND AGREES WITH THE RUST PROGRAM (one state: to 2 x 10^-8; two coupled states: to 10^-6): True
+
+States with orbital angular momentum, lowest state of each kind, with the same hard cores (the kinds with orbital angular momentum two: for g_I = 1 and 2)
+g_I = 0.5, hard core 1/k_max: state 1P1: E_b/E_Ry             0.250001677            relative difference from the Rust program: 5.245875955850465*^-11
+g_I = 0.5, hard core 1/k_max: state 3P0: E_b/E_Ry             240679.876229307       relative difference from the Rust program: 8.725585111806622*^-10
+g_I = 0.5, hard core 1/k_max: state 3P1: E_b/E_Ry             0.249999161            relative difference from the Rust program: 6.110917327717402*^-12
+g_I = 0.5, hard core 1/k_max: state 3P2-3F2: E_b/E_Ry         0.250000854            relative difference from the Rust program: 2.1676271888537713*^-11
+g_I = 0.5, hard core 1.5/k_max: state 1P1: E_b/E_Ry           0.250001677            relative difference from the Rust program: 8.577699661671545*^-11
+g_I = 0.5, hard core 1.5/k_max: state 3P0: E_b/E_Ry           0.250004256            relative difference from the Rust program: 3.1648017539964712*^-12
+g_I = 0.5, hard core 1.5/k_max: state 3P1: E_b/E_Ry           0.249999161            relative difference from the Rust program: 5.7619298221567306*^-11
+g_I = 0.5, hard core 1.5/k_max: state 3P2-3F2: E_b/E_Ry       0.250000850            relative difference from the Rust program: 8.442468946157078*^-12
+g_I = 0.5, hard core 2/k_max: state 1P1: E_b/E_Ry             0.250001676            relative difference from the Rust program: 3.469075027240365*^-11
+g_I = 0.5, hard core 2/k_max: state 3P0: E_b/E_Ry             0.250003712            relative difference from the Rust program: 4.946293374885613*^-11
+g_I = 0.5, hard core 2/k_max: state 3P1: E_b/E_Ry             0.249999161            relative difference from the Rust program: 1.7731927037800688*^-11
+g_I = 0.5, hard core 2/k_max: state 3P2-3F2: E_b/E_Ry         0.250000848            relative difference from the Rust program: 7.916778343997066*^-12
+g_I = 0.5, hard core 3/k_max: state 1P1: E_b/E_Ry             0.250001673            relative difference from the Rust program: 3.5630665085051305*^-11
+g_I = 0.5, hard core 3/k_max: state 3P0: E_b/E_Ry             0.250003618            relative difference from the Rust program: 2.1827206708735503*^-11
+g_I = 0.5, hard core 3/k_max: state 3P1: E_b/E_Ry             0.249999160            relative difference from the Rust program: 1.7220244674653884*^-10
+g_I = 0.5, hard core 3/k_max: state 3P2-3F2: E_b/E_Ry         0.250000842            relative difference from the Rust program: 1.694211437808235*^-11
+g_I = 1, hard core 1/k_max: state 1P1: E_b/E_Ry               0.250024175            relative difference from the Rust program: 4.914924023324829*^-11
+g_I = 1, hard core 1/k_max: state 3P0: E_b/E_Ry               15152.230195998        relative difference from the Rust program: 5.839204615949462*^-10
+g_I = 1, hard core 1/k_max: state 3P1: E_b/E_Ry               0.249988010            relative difference from the Rust program: 1.557234896587545*^-11
+g_I = 1, hard core 1/k_max: state 3P2-3F2: E_b/E_Ry           0.250012942            relative difference from the Rust program: 2.704053647661908*^-11
+g_I = 1, hard core 1/k_max: state 1D2: E_b/E_Ry               0.111111108            relative difference from the Rust program: 5.588242368848029*^-11
+g_I = 1, hard core 1/k_max: state 3D2: E_b/E_Ry               0.111111112            relative difference from the Rust program: 5.4560272966241996*^-11
+g_I = 1, hard core 1/k_max: state 3D3-3G3: E_b/E_Ry           0.111111109            relative difference from the Rust program: 3.6618597043514*^-11
+g_I = 1, hard core 1.5/k_max: state 1P1: E_b/E_Ry             0.250024144            relative difference from the Rust program: 4.640005046852025*^-11
+g_I = 1, hard core 1.5/k_max: state 3P0: E_b/E_Ry             0.250093823            relative difference from the Rust program: 5.2550297446885*^-11
+g_I = 1, hard core 1.5/k_max: state 3P1: E_b/E_Ry             0.249988008            relative difference from the Rust program: 7.817171909785259*^-11
+g_I = 1, hard core 1.5/k_max: state 3P2-3F2: E_b/E_Ry         0.250012704            relative difference from the Rust program: 1.1623757512069233*^-11
+g_I = 1, hard core 1.5/k_max: state 1D2: E_b/E_Ry             0.111111108            relative difference from the Rust program: 4.106416595650586*^-11
+g_I = 1, hard core 1.5/k_max: state 3D2: E_b/E_Ry             0.111111112            relative difference from the Rust program: 5.2232315694844544*^-11
+g_I = 1, hard core 1.5/k_max: state 3D3-3G3: E_b/E_Ry         0.111111109            relative difference from the Rust program: 3.017215643996707*^-11
+g_I = 1, hard core 2/k_max: state 1P1: E_b/E_Ry               0.250024085            relative difference from the Rust program: 4.333866598926761*^-11
+g_I = 1, hard core 2/k_max: state 3P0: E_b/E_Ry               0.250061243            relative difference from the Rust program: 6.11702355435284*^-11
+g_I = 1, hard core 2/k_max: state 3P1: E_b/E_Ry               0.249987999            relative difference from the Rust program: 7.535880253151106*^-11
+g_I = 1, hard core 2/k_max: state 3P2-3F2: E_b/E_Ry           0.250012555            relative difference from the Rust program: 9.375611398354522*^-12
+g_I = 1, hard core 2/k_max: state 1D2: E_b/E_Ry               0.111111108            relative difference from the Rust program: 5.423533844250983*^-11
+g_I = 1, hard core 2/k_max: state 3D2: E_b/E_Ry               0.111111112            relative difference from the Rust program: 5.5678101018585835*^-11
+g_I = 1, hard core 2/k_max: state 3D3-3G3: E_b/E_Ry           0.111111109            relative difference from the Rust program: 2.961328404715857*^-11
+g_I = 1, hard core 3/k_max: state 1P1: E_b/E_Ry               0.250023849            relative difference from the Rust program: 6.024536425286442*^-11
+g_I = 1, hard core 3/k_max: state 3P0: E_b/E_Ry               0.250056057            relative difference from the Rust program: 5.5917492858270634*^-11
+g_I = 1, hard core 3/k_max: state 3P1: E_b/E_Ry               0.249987937            relative difference from the Rust program: 6.400913132864616*^-11
+g_I = 1, hard core 3/k_max: state 3P2-3F2: E_b/E_Ry           0.250012201            relative difference from the Rust program: 6.693012810643495*^-11
+g_I = 1, hard core 3/k_max: state 1D2: E_b/E_Ry               0.111111108            relative difference from the Rust program: 5.4008408856276446*^-11
+g_I = 1, hard core 3/k_max: state 3D2: E_b/E_Ry               0.111111112            relative difference from the Rust program: 5.500885857934179*^-11
+g_I = 1, hard core 3/k_max: state 3D3-3G3: E_b/E_Ry           0.111111109            relative difference from the Rust program: 3.2125760385248725*^-11
+g_I = 1.5, hard core 1/k_max: state 1P1: E_b/E_Ry             0.250111007            relative difference from the Rust program: 3.690420191659882*^-11
+g_I = 1.5, hard core 1/k_max: state 3P0: E_b/E_Ry             3024.187628181         relative difference from the Rust program: 5.840455306980333*^-10
+g_I = 1.5, hard core 1/k_max: state 3P1: E_b/E_Ry             0.249945663            relative difference from the Rust program: 7.519451727944215*^-11
+g_I = 1.5, hard core 1/k_max: state 3P2-3F2: E_b/E_Ry         0.250063123            relative difference from the Rust program: 2.148559108405834*^-12
+g_I = 1.5, hard core 1.5/k_max: state 1P1: E_b/E_Ry           0.250110609            relative difference from the Rust program: 6.7582328622251*^-11
+g_I = 1.5, hard core 1.5/k_max: state 3P0: E_b/E_Ry           0.250686521            relative difference from the Rust program: 2.3469448606761034*^-11
+g_I = 1.5, hard core 1.5/k_max: state 3P1: E_b/E_Ry           0.249945633            relative difference from the Rust program: 7.763148457406999*^-11
+g_I = 1.5, hard core 1.5/k_max: state 3P2-3F2: E_b/E_Ry       0.250060398            relative difference from the Rust program: 2.1430412999734472*^-11
+g_I = 1.5, hard core 2/k_max: state 1P1: E_b/E_Ry             0.250109862            relative difference from the Rust program: 6.194050827801334*^-11
+g_I = 1.5, hard core 2/k_max: state 3P0: E_b/E_Ry             0.250320610            relative difference from the Rust program: 5.4218907141745376*^-11
+g_I = 1.5, hard core 2/k_max: state 3P1: E_b/E_Ry             0.249945523            relative difference from the Rust program: 8.668932238720117*^-11
+g_I = 1.5, hard core 2/k_max: state 3P2-3F2: E_b/E_Ry         0.250058724            relative difference from the Rust program: 2.9945101953643416*^-11
+g_I = 1.5, hard core 3/k_max: state 1P1: E_b/E_Ry             0.250106967            relative difference from the Rust program: 1.441538000079845*^-10
+g_I = 1.5, hard core 3/k_max: state 3P0: E_b/E_Ry             0.250269602            relative difference from the Rust program: 6.918932093924468*^-11
+g_I = 1.5, hard core 3/k_max: state 3P1: E_b/E_Ry             0.249944769            relative difference from the Rust program: 3.137640147699017*^-11
+g_I = 1.5, hard core 3/k_max: state 3P2-3F2: E_b/E_Ry         0.250054810            relative difference from the Rust program: 5.10853581658921*^-11
+g_I = 2, hard core 1/k_max: state 1P1: E_b/E_Ry               0.250320475            relative difference from the Rust program: 9.389722332997508*^-11
+g_I = 2, hard core 1/k_max: state 3P0: E_b/E_Ry               968.861115403          relative difference from the Rust program: 4.428332266773143*^-10
+g_I = 2, hard core 1/k_max: state 3P1: E_b/E_Ry               0.249846102            relative difference from the Rust program: 4.5306758345020626*^-11
+g_I = 2, hard core 1/k_max: state 3P2-3F2: E_b/E_Ry           0.250194984            relative difference from the Rust program: 2.2436719149254714*^-11
+g_I = 2, hard core 1/k_max: state 1D2: E_b/E_Ry               0.111110932            relative difference from the Rust program: 5.6299673256710037*^-11
+g_I = 2, hard core 1/k_max: state 3D2: E_b/E_Ry               0.111111162            relative difference from the Rust program: 4.9495282872236146*^-11
+g_I = 2, hard core 1/k_max: state 3D3-3G3: E_b/E_Ry           0.111111023            relative difference from the Rust program: 3.822854532931075*^-11
+g_I = 2, hard core 1.5/k_max: state 1P1: E_b/E_Ry             0.250317960            relative difference from the Rust program: 9.467548967023731*^-11
+g_I = 2, hard core 1.5/k_max: state 3P0: E_b/E_Ry             0.253237729            relative difference from the Rust program: 2.3079260724756523*^-11
+g_I = 2, hard core 1.5/k_max: state 3P1: E_b/E_Ry             0.249845918            relative difference from the Rust program: 1.8448603755771842*^-11
+g_I = 2, hard core 1.5/k_max: state 3P2-3F2: E_b/E_Ry         0.250179734            relative difference from the Rust program: 2.1069923583638683*^-11
+g_I = 2, hard core 1.5/k_max: state 1D2: E_b/E_Ry             0.111110932            relative difference from the Rust program: 5.69110591985833*^-11
+g_I = 2, hard core 1.5/k_max: state 3D2: E_b/E_Ry             0.111111162            relative difference from the Rust program: 4.8954215681185076*^-11
+g_I = 2, hard core 1.5/k_max: state 3D3-3G3: E_b/E_Ry         0.111111023            relative difference from the Rust program: 4.162789557504709*^-11
+g_I = 2, hard core 2/k_max: state 1P1: E_b/E_Ry               0.250313380            relative difference from the Rust program: 3.56905061060786*^-11
+g_I = 2, hard core 2/k_max: state 3P0: E_b/E_Ry               0.251040262            relative difference from the Rust program: 4.1649961257661516*^-11
+g_I = 2, hard core 2/k_max: state 3P1: E_b/E_Ry               0.249845262            relative difference from the Rust program: 1.4245854496053312*^-11
+g_I = 2, hard core 2/k_max: state 3P2-3F2: E_b/E_Ry           0.250170567            relative difference from the Rust program: 5.358719024073366*^-11
+g_I = 2, hard core 2/k_max: state 1D2: E_b/E_Ry               0.111110932            relative difference from the Rust program: 5.304938432981743*^-11
+g_I = 2, hard core 2/k_max: state 3D2: E_b/E_Ry               0.111111162            relative difference from the Rust program: 5.055846019619281*^-11
+g_I = 2, hard core 2/k_max: state 3D3-3G3: E_b/E_Ry           0.111111023            relative difference from the Rust program: 4.67766381184731*^-11
+g_I = 2, hard core 3/k_max: state 1P1: E_b/E_Ry               0.250296320            relative difference from the Rust program: 9.303419146178271*^-11
+g_I = 2, hard core 3/k_max: state 3P0: E_b/E_Ry               0.250791393            relative difference from the Rust program: 1.1351131146142279*^-10
+g_I = 2, hard core 3/k_max: state 3P1: E_b/E_Ry               0.249840845            relative difference from the Rust program: 7.13270276175848*^-11
+g_I = 2, hard core 3/k_max: state 3P2-3F2: E_b/E_Ry           0.250149505            relative difference from the Rust program: 1.0048850640487217*^-10
+g_I = 2, hard core 3/k_max: state 1D2: E_b/E_Ry               0.111110932            relative difference from the Rust program: 4.935989117438311*^-11
+g_I = 2, hard core 3/k_max: state 3D2: E_b/E_Ry               0.111111162            relative difference from the Rust program: 4.773928474754996*^-11
+g_I = 2, hard core 3/k_max: state 3D3-3G3: E_b/E_Ry           0.111111023            relative difference from the Rust program: 4.488426297299952*^-11
+g_I = 3, hard core 1/k_max: state 1P1: E_b/E_Ry               0.251381811            relative difference from the Rust program: 1.4027001782324078*^-11
+g_I = 3, hard core 1/k_max: state 3P0: E_b/E_Ry               196.963450408          relative difference from the Rust program: 1.0011751281940055*^-9
+g_I = 3, hard core 1/k_max: state 3P1: E_b/E_Ry               0.249373309            relative difference from the Rust program: 3.828132255634387*^-12
+g_I = 3, hard core 1/k_max: state 3P2-3F2: E_b/E_Ry           0.250974667            relative difference from the Rust program: 4.4345471739148934*^-11
+g_I = 3, hard core 1.5/k_max: state 1P1: E_b/E_Ry             0.251346764            relative difference from the Rust program: 8.226086478657635*^-11
+g_I = 3, hard core 1.5/k_max: state 3P0: E_b/E_Ry             0.303245827            relative difference from the Rust program: 2.1562735486035933*^-9
+g_I = 3, hard core 1.5/k_max: state 3P1: E_b/E_Ry             0.249371014            relative difference from the Rust program: 5.841327421762799*^-12
+g_I = 3, hard core 1.5/k_max: state 3P2-3F2: E_b/E_Ry         0.250804676            relative difference from the Rust program: 5.748407305716796*^-11
+g_I = 3, hard core 2/k_max: state 1P1: E_b/E_Ry               0.251287574            relative difference from the Rust program: 1.0113437864944785*^-10
+g_I = 3, hard core 2/k_max: state 3P0: E_b/E_Ry               0.255357971            relative difference from the Rust program: 5.93774474033637*^-11
+g_I = 3, hard core 2/k_max: state 3P1: E_b/E_Ry               0.249363020            relative difference from the Rust program: 1.3356621364479793*^-11
+g_I = 3, hard core 2/k_max: state 3P2-3F2: E_b/E_Ry           0.250708429            relative difference from the Rust program: 3.864741859871401*^-11
+g_I = 3, hard core 3/k_max: state 1P1: E_b/E_Ry               0.251088829            relative difference from the Rust program: 6.773770433454729*^-11
+g_I = 3, hard core 3/k_max: state 3P0: E_b/E_Ry               0.253200353            relative difference from the Rust program: 4.4137249410880486*^-11
+g_I = 3, hard core 3/k_max: state 3P1: E_b/E_Ry               0.249311969            relative difference from the Rust program: 5.706746186717737*^-11
+g_I = 3, hard core 3/k_max: state 3P2-3F2: E_b/E_Ry           0.250498059            relative difference from the Rust program: 1.2059520049234607*^-11
+g_I = 4, hard core 1/k_max: state 1P1: E_b/E_Ry               0.253810166            relative difference from the Rust program: 6.408301667093497*^-11
+g_I = 4, hard core 1/k_max: state 3P0: E_b/E_Ry               64.346498024           relative difference from the Rust program: 7.226143601704305*^-10
+g_I = 4, hard core 1/k_max: state 3P1: E_b/E_Ry               0.248404542            relative difference from the Rust program: 2.0398405187194157*^-11
+g_I = 4, hard core 1/k_max: state 3P2-3F2: E_b/E_Ry           0.253127491            relative difference from the Rust program: 1.916627967446516*^-11
+g_I = 4, hard core 1.5/k_max: state 1P1: E_b/E_Ry             0.253578174            relative difference from the Rust program: 2.2794355292177215*^-10
+g_I = 4, hard core 1.5/k_max: state 3P0: E_b/E_Ry             0.550792993            relative difference from the Rust program: 6.616970971151659*^-9
+g_I = 4, hard core 1.5/k_max: state 3P1: E_b/E_Ry             0.248391110            relative difference from the Rust program: 5.466113672802919*^-11
+g_I = 4, hard core 1.5/k_max: state 3P2-3F2: E_b/E_Ry         0.252206226            relative difference from the Rust program: 8.472167412065801*^-12
+g_I = 4, hard core 2/k_max: state 1P1: E_b/E_Ry               0.253224853            relative difference from the Rust program: 1.0553274920610534*^-10
+g_I = 4, hard core 2/k_max: state 3P0: E_b/E_Ry               0.266005030            relative difference from the Rust program: 5.742539777031652*^-11
+g_I = 4, hard core 2/k_max: state 3P1: E_b/E_Ry               0.248346093            relative difference from the Rust program: 5.6994353681005805*^-11
+g_I = 4, hard core 2/k_max: state 3P2-3F2: E_b/E_Ry           0.251728076            relative difference from the Rust program: 3.2698510565865035*^-11
+g_I = 4, hard core 3/k_max: state 1P1: E_b/E_Ry               0.252188519            relative difference from the Rust program: 1.6521278789483063*^-10
+g_I = 4, hard core 3/k_max: state 3P0: E_b/E_Ry               0.257114099            relative difference from the Rust program: 1.590643727844565*^-10
+g_I = 4, hard core 3/k_max: state 3P1: E_b/E_Ry               0.248078118            relative difference from the Rust program: 6.207326319618289*^-11
+g_I = 4, hard core 3/k_max: state 3P2-3F2: E_b/E_Ry           0.250754316            relative difference from the Rust program: 9.166356562673172*^-11
+g_I = 1, hard core 1.4/k_max: state 3P0: E_b/E_Ry             107.222778891          relative difference from the Rust program: 3.41254171065305*^-8
+g_I = 1, hard core 1.3/k_max: state 3P0: E_b/E_Ry             1065.227072741         relative difference from the Rust program: 1.1987636100833271*^-8
+g_I = 1, hard core 1.2/k_max: state 3P0: E_b/E_Ry             3153.318129560         relative difference from the Rust program: 6.327117385411948*^-9
+g_I = 1, hard core 1.1/k_max: state 3P0: E_b/E_Ry             7264.253459986         relative difference from the Rust program: 3.0517716095691403*^-9
+g_I = 2, hard core 1.4/k_max: state 3P0: E_b/E_Ry             12.559698200           relative difference from the Rust program: 2.7071805043202843*^-8
+g_I = 2, hard core 1.3/k_max: state 3P0: E_b/E_Ry             75.688697546           relative difference from the Rust program: 8.081379447774691*^-9
+g_I = 2, hard core 1.2/k_max: state 3P0: E_b/E_Ry             209.693679837          relative difference from the Rust program: 4.31895666918881*^-9
+g_I = 2, hard core 1.1/k_max: state 3P0: E_b/E_Ry             470.781601369          relative difference from the Rust program: 2.543356423420247*^-9
+largest relative difference from the Rust program: one state 6.616970971151659*^-9, two coupled states 1.0048850640487217*^-10, the state 3P0 below its critical radius 3.41254171065305*^-8
+
+The radius of the hard core below which the forces of short range alone bind a state (units of 1/k_max)
+g_I = 0.5   3P0   1.4132557   Rust program 1.4132557
+g_I = 0.5   3D2   0.3739958   Rust program 0.3739958
+g_I = 1   3P0   1.4082041   Rust program 1.4082041
+g_I = 1   3D2   0.3735792   Rust program 0.3735792
+g_I = 1.5   3P0   1.3984895   Rust program 1.3984895
+g_I = 1.5   3D2   0.3729144   Rust program 0.3729144
+g_I = 2   3P0   1.3846795   Rust program 1.3846795
+g_I = 2   3D2   0.3720258   Rust program 0.3720258
+g_I = 3   3P0   1.3484279   Rust program 1.3484279
+g_I = 3   3D2   0.3696720   Rust program 0.3696720
+g_I = 4   3P0   1.3059915   Rust program 1.3059915
+g_I = 4   3D2   0.3666951   Rust program 0.3666951
+largest relative difference of such a radius from the Rust program: 6.737035374015932*^-10
+ALL EXACT CHECKS VERIFIED AND AGREES WITH THE RUST PROGRAM (one state: to 2 x 10^-8; two coupled states: to 10^-6; the state 3P0 below its critical radius: to 2 x 10^-7; critical radii: to 10^-6): True
 
 RegisterFormat::interr: An internal error occurred: ImageMetadataTools could not be installed.
-written figures/fig_pair_potential, fig_pair_density, fig_pair_binding, fig_pair_spin (.pdf and .png)
+written figures/fig_pair_potential, fig_pair_density, fig_pair_binding, fig_pair_spin, fig_pair_orbital (.pdf and .png)
 ~~~~
 <!-- GQ:END -->

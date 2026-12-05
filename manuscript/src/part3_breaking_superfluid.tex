@@ -329,7 +329,7 @@ that is, at low density. For fast particles, as in a dense gas, the potential an
 decide as well; Sec.~\ref{sec:zeugon} gives the numbers. And the pair of spin zero is not the only
 pair of a member $(+)$ and a member $(-)$.
 
-\subsection{Two slow dark spinors: the bound pairs of spin zero and of spin one}
+\subsection{Two slow dark spinors: the bound pairs of spin zero and of spin one, and the states with orbital angular momentum}
 \label{sec:boundpairs}
 
 A member $(+)$ and a member $(-)$ without orbital angular momentum have four states of their two
@@ -372,10 +372,8 @@ potential act alike and the heavy bosons repel less. By the variational principl
 is then lower as well, and the tensor force can only lower it further. \emph{For every gauge
 coupling and every mixing angle, among the states without orbital angular momentum, the lowest
 state of a slow member $(+)$ and a slow member $(-)$ is a pair of spin one.} States with orbital
-angular momentum were not computed. In them the force of the heavy bosons has the opposite sign,
-because it is an exchange force; in the state of spin one with orbital angular momentum one and
-total angular momentum zero the tensor operator has the value $-4$, so that the tensor force
-attracts there twice as strongly, and for a small core that state may lie lower still.
+angular momentum are treated at the end of this subsection; for a small core one of them lies lower
+still.
 
 \emph{Numbers.} The natural units are the Bohr radius and the Rydberg energy of the pair,
 \begin{equation}
@@ -427,6 +425,54 @@ themselves, in a state of the size of the core that a treatment for slow particl
 The binding energy of the pair of spin one is therefore an estimate. That it exceeds the binding
 energy of the pair of spin zero is not an estimate.
 
+\emph{States with orbital angular momentum.} We name the states as in spectroscopy:
+${}^{3}\mathrm{P}_{0}$ is the state with spin one (upper index: twice the spin plus one), orbital
+angular momentum one (the letters S, P, D, F, G stand for 0 to 4) and total angular momentum zero
+(lower index). The pair~\eqref{eq:pair} is ${}^{1}\mathrm{S}_{0}$, and the pair of spin one, with
+its admixture of orbital angular momentum two, is ${}^{3}\mathrm{S}_{1}$--${}^{3}\mathrm{D}_{1}$. Two
+facts fix the forces in these states. First, the force of the heavy bosons is an exchange force: it
+turns the member $(+)$ at one place into a member $(-)$. In a state that is odd under the exchange
+of the two places, as every state with odd orbital angular momentum is, it therefore has the
+opposite sign. (A program that uses the fermion operators themselves, with no sign put in by hand,
+confirms this up to corrections of second order in the speed of the particles; it also finds a
+correction of first order in the speed that connects even with odd states, which we do not
+include.) Second, on the three states of spin one the tensor operator is the matrix
+$2\delta_{ab}-6r_ar_b/r^2$ ($a$, $b$ number the three states and the components of $\vec{r}$): it is
+$-4$ where the spin vector points along $\vec{r}$ and $+2$ where it is perpendicular to $\vec{r}$
+(checks W11 and W12). In the state ${}^{3}\mathrm{P}_{0}$ the spin vector points along $\vec{r}$.
+Its tensor force is $-V_{\mathrm{ten}}\mathsf{Ten}=4V_{\mathrm{ten}}\to-\gqnum{TenShortFour}{f1}/(\kmax^2r^3)$,
+an attraction twice as strong as the one that acts in the pair of spin one; its central force of
+the heavy bosons attracts as well; and the contact terms do not act in it.
+
+We computed the lowest state of each of the nine kinds of state in which a part of the wave
+function has the orbital angular momentum zero, one or two, with the same hard cores
+(Fig.~\ref{fig:pairorbital}); three programs agree to $\gqnum{orbdev}{e1}$ of the binding
+energies. For $r_{\mathrm{c}}\ge\gqnum{coreMid}{n0}/\kmax$ the states with orbital angular momentum
+one and two are bound by about a quarter and a ninth of a Rydberg energy, as with the zeugon alone
+(for $\gI=1$ and $r_{\mathrm{c}}=2/\kmax$: $\gqnum{pbOneBPzero}{f4}$ for ${}^{3}\mathrm{P}_{0}$ and
+$\gqnum{pbOneBDtwo}{f4}$ for ${}^{3}\mathrm{D}_{2}$), and the pair of spin one is the lowest state.
+For a smaller core the state ${}^{3}\mathrm{P}_{0}$ takes its place. The two are bound equally at
+$r_{\mathrm{c}}=\gqnum{requalOne}{f2}/\kmax$ for $\gI=1$ (between $\gqnum{requalHalf}{f2}/\kmax$ and
+$\gqnum{requalFour}{f2}/\kmax$ for $\gI$ from $\gqnum{gIsmallest}{n0}$ to $4$). Below
+$r_{\mathrm{c}}=\gqnum{rcritPzero}{f2}/\kmax$ the forces of short range bind the state
+${}^{3}\mathrm{P}_{0}$ without the zeugon (a pure inverse-cube attraction of the same strength gives
+$\gqnum{rcritPzeroPure}{f2}/\kmax$ in closed form, check U10). Its binding energy then grows very
+fast: it is $\gqnum{pzeroOneMassLow}{f2}\,m_\star$ for $r_{\mathrm{c}}=\gqnum{coreLow}{n0}/\kmax$ and
+$\gqnum{pzeroOneMassCut}{f1}\,m_\star$ for $r_{\mathrm{c}}=1/\kmax$, where a treatment for slow
+particles has no meaning.
+
+\begin{figure}
+\includegraphics[width=\columnwidth]{figures/ms_pair_orbital.pdf}
+\caption{\label{fig:pairorbital}The binding energy of the lowest state of each of the nine kinds of
+state of a slow member $(+)$ and a slow member $(-)$ for $\gI=1$, in units of the Rydberg
+energy~\eqref{eq:bohr} and on a logarithmic scale, as a function of the radius of the hard core that
+stands for the cutoff. Above the dashed line the binding energy exceeds a tenth of the mass, and
+the treatment for slow particles fails. For a core larger than about $\gqnum{requalOne}{f1}/\kmax$ the order is that
+of the hydrogen atom, with the pair of spin one slightly below the pair of spin zero in energy. For
+smaller cores the tensor force of the heavy gauge bosons pulls down first the state
+${}^{3}\mathrm{P}_{0}$, then the pair of spin one, then the state ${}^{3}\mathrm{P}_{2}$--${}^{3}\mathrm{F}_{2}$.}
+\end{figure}
+
 \emph{Low density.} When the pairs do not overlap, $\nN r_{\mathrm{B}}^3\ll1$, the three methods of
 the following subsections lead to the equation of one pair. With a pairing coupling that depends on
 the momenta, the gap equation for a small pair field and $\muN<m_\star$ is the equation of
@@ -438,10 +484,18 @@ density is $\gqnum{benchrBone}{e1}$ times $1/r_{\mathrm{B}}^3$.
 \emph{What this means for the model.} The superfluid of this paper is a condensate of pairs of spin
 zero. The forces of the model do not select that pair: for slow particles they bind the pair of
 spin one more strongly, and at the density of the benchmark the potential favours pairs of like
-members (Sec.~\ref{sec:zeugon}). A condensate of pairs of spin one would break $\UN$, as the
-superfluid of this paper does, and leave the custodial symmetry unbroken, because the pair of spin
-one carries no charge of dark isospin; but its order parameter is a vector, and we have not worked
-it out. That the pair of spin zero condenses is an assumption of the pairing model that follows.
+members (Sec.~\ref{sec:zeugon}). Which state of two slow dark spinors is the lowest we cannot say:
+it is the pair of spin one if the hard core that stands for the cutoff is larger than about
+$\gqnum{requalOne}{f1}/\kmax$, and the state ${}^{3}\mathrm{P}_{0}$ if it is smaller, with a binding energy of the
+order of the mass. The model does not fix that radius. The question can be decided only by the
+two-body problem with the momentum cutoff itself and with the forces for particles of any speed,
+which we have not solved; if the model has a state bound by an energy of the order of the mass, that
+concerns the model as a whole and not only its regime of low density. A condensate of pairs of spin
+one would break $\UN$, as the superfluid of this paper does, and leave the custodial symmetry
+unbroken, because the pair of spin one carries no charge of dark isospin; but its order parameter
+is a vector, and we have not worked it out. Nor have we worked out a condensate of pairs in the
+state ${}^{3}\mathrm{P}_{0}$. That the pair of spin zero condenses is an assumption of the pairing
+model that follows.
 
 \subsection{The pairing model}
 
@@ -614,13 +668,16 @@ $\Gpair\kmax^2$ & HS & CJT & KS \\
 
 By exact computation: the algebra of the pairs and the values of the one-boson exchange in isospin
 space (checks P0 to P4); the forces between two slow dark spinors in all states of their spins
-(checks F1 to F8 and W1 to W10, with numerical programs that confirm them); the equations of the
-bound pair (checks U1 to U9). By an argument: that, without orbital angular momentum, the lowest
-pair of a member $(+)$ and a member $(-)$ has spin one. By three agreeing programs, each with its own numerical method: the numbers of
+(checks F1 to F8 and W1 to W10, with numerical programs that confirm them); the tensor operator in
+the states with orbital angular momentum (checks W11 and W12); the equations of the
+bound pair (checks U1 to U10). By an argument: that, without orbital angular momentum, the lowest
+pair of a member $(+)$ and a member $(-)$ has spin one; and, confirmed by a program, that the force
+of the heavy bosons has the opposite sign in the states with odd orbital angular momentum. By three agreeing programs, each with its own numerical method: the numbers of
 Tables~\ref{tab:pairspin}, \ref{tab:superfluid} and~\ref{tab:recursion}. Assumed: that the pair of
 spin zero is the pair that condenses; the reduced pairing interaction with a
 constant coupling and a sharp cutoff, at zero temperature; the lowest order of each of the three
 methods. Estimates: the binding energies of Table~\ref{tab:pairspin}, which depend on the hard core
 that stands for the cutoff; for the pair of spin one beyond its lower bound they depend on it
-strongly. Taken from the literature: Coulomb's law for one-boson exchange; the Kohn-Sham scheme for
+strongly; and which state is the lowest, the pair of spin one or the state
+${}^{3}\mathrm{P}_{0}$, depends on it as well. Taken from the literature: Coulomb's law for one-boson exchange; the Kohn-Sham scheme for
 superconductors.

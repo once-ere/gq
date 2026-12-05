@@ -1,5 +1,5 @@
 The letters of the mathematics of the document TASK_RECORD.md
-63 letters; 115 forms at the base level, 41 forms inside subscripts and superscripts.
+63 letters; 117 forms at the base level, 41 forms inside subscripts and superscripts.
 Each entry: the form, and in brackets how often it occurs.
 'base': the letter with what stands in front of it and behind it.
 'script': the letter stands inside the subscript or superscript shown.
@@ -63,21 +63,21 @@ italic L, base: L [2]   L_{\rm Lord} [2]   L^{-1} [1]
 italic M, base: M_{\rm LL} [10]
 italic m, base: m_\star [5]   m_{\rm ds} [2]
 italic R, base: R [2]   R^{\rm Lord}_{\mu\nu\rho\kappa} [1]
-italic r, base: \vec r [2]   r [2]   r_{\rm B} [2]   r^2 [1]   r_{\rm c} [1]
+italic r, base: \vec r [2]   r [2]   r_{\rm B} [2]   r^2 [1]   r^3 [1]   r_{\rm c} [1]
 italic S, base: S_{\rm Lord} [3]   S_{\rm Lord}^\dagger [1]
 italic T, base: T^3_{\rm I} [1]
 italic V, base: V_{\rm ds} [2]   V''_{\rm eff} [1]   V_{\rm c} [1]   V_{\rm ten} [1]
 mathbf e, base: \mathbf e_0 [1]   \mathbf e_j [1]
 mathbf g, base: \mathbf g [10]   \tilde{\mathbf g} [4]
 mathbf h, base: \mathbf h [1]   \tilde{\mathbf h} [1]
-mathsf d, base: \mathsf d [1]
+mathsf d, base: \mathsf d [2]
 mathsf E, base: \mathsf E_{\rm LL} [1]
-mathsf k, base: \mathsf k_{\max} [2]
+mathsf k, base: \mathsf k_{\max} [2]   \mathsf k_{\max}^2 [1]
 mathsf L, base: \mathsf L_{\rm LL} [2]
 mathsf p, base: \mathsf p [1]
 mathsf q, base: \mathsf q [1]
 mathsf S, base: \mathsf S_{\rm LL} [2]   \mathsf S [1]   \mathsf S^{-1} [1]
-mathsf u, base: \mathsf u [1]
+mathsf u, base: \mathsf u [2]
 mathcal B, base: \mathcal B_\mu [1]
 mathcal Y, base: \mathcal Y^3_\mu [1]   \mathcal Y^\iota_\mu [1]
 mathcal Z, base: \mathcal Z_\mu [1]

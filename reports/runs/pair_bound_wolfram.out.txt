@@ -8,6 +8,8 @@ U6   verified  low density (pair field D small, xi > 0): the occupation 1 - xi/E
 U7   verified  the Fourier transform of -(alpha_Z/r)(1 - gamma exp(-m_Y r)) is -4 pi alpha_Z [1/p^2 - gamma/(p^2 + m_Y^2)]; with alpha_Z = g_I^2/(16 pi) and gamma = 2 (1 + sin^2 theta_star) it is the force -(g_I^2/4)/p^2 + (g_I^2/2)(1 + sin^2 theta_star)/(p^2 + m_Y^2) of check F7
 U8   verified  spin one: the central term of the heavy bosons is gamma_1 (alpha_Z/r) exp(-m_Y r) with gamma_1 = (4/3) sin^2 - 2 cos^2; the tensor term is V_T Ten with V_T = -(2/3) sin^2 (alpha_Z/r)(1 + 3/(m_Y r) + 3/(m_Y r)^2) exp(-m_Y r), in the units of the pair -(4/3) sin^2 (1/rho)(1 + 3/(sigma rho) + 3/(sigma rho)^2) exp(-sigma rho); V_T r^3 -> -[1/(2 f^2)]/(4 pi) at short distance; contact term g_I^2 sin^2/(6 m_Y^2) = 1/(6 f^2); gamma_0 - gamma_1 = 2 + (2/3) sin^2 + 2 cos^2
 U9   verified  spin one, the radial equations: Laplace[(u/r) e] = (u''/r) e; Laplace[(w/r) d] = ((w'' - 6 w/r^2)/r) d for d = Ten.e/sqrt8; Ten.e = sqrt8 d and Ten.d = sqrt8 e - 2 d; hence -u''/m + V_C u + sqrt8 V_T w = E u and -(w'' - 6 w/r^2)/m + (V_C - 2 V_T) w + sqrt8 V_T u = E w
+U10: first zeros of J_3 and J_5: 6.380161895923984, 8.771483815959954; differences from the Rust program: 1.687538997430238*^-14, 4.618527782440651*^-14
+U10  verified  a force -b/r^3 with the centrifugal term L(L+1)/r^2 at zero energy: u = sqrt(r) J_(2L+1)(2 sqrt(b/r)) solves u'' = (L(L+1)/r^2 - b/r^3) u for L = 1, 2, 3 and falls like r^(-L) far outside; it vanishes at a hard core of the radius 4 b/j^2, j the first zero of J_(2L+1); the first zeros of J_3 and J_5 agree with those of the Rust program to 10^-10
 
 PART 2. The binding energy with the solver IDA (in units of the Rydberg energy)
 hydrogen: 1.0000000002 (exact 1), 0.2500000000 (exact 1/4)
@@ -125,7 +127,153 @@ g_I = 4, hard core 3/k_max: spin one, central force only: E_b/E_Ry              
 g_I = 4, hard core 3/k_max: spin one with the tensor force: E_b/E_Ry              0.6425021538     difference from the Rust program: 2.2344237571303438*^-10
 largest difference of a binding energy of the coupled problem from the Rust program: 3.0458449096215645*^-9
 largest difference of a binding energy of one state (all cases above that are not coupled) from the Rust program: 1.7240519012418076*^-9
-ALL EXACT CHECKS VERIFIED AND AGREES WITH THE RUST PROGRAM (one state: to 2 x 10^-8; two coupled states: to 10^-6): True
+
+States with orbital angular momentum, lowest state of each kind, with the same hard cores (the kinds with orbital angular momentum two: for g_I = 1 and 2)
+g_I = 0.5, hard core 1/k_max: state 1P1: E_b/E_Ry             0.250001677            relative difference from the Rust program: 5.245875955850465*^-11
+g_I = 0.5, hard core 1/k_max: state 3P0: E_b/E_Ry             240679.876229307       relative difference from the Rust program: 8.725585111806622*^-10
+g_I = 0.5, hard core 1/k_max: state 3P1: E_b/E_Ry             0.249999161            relative difference from the Rust program: 6.110917327717402*^-12
+g_I = 0.5, hard core 1/k_max: state 3P2-3F2: E_b/E_Ry         0.250000854            relative difference from the Rust program: 2.1676271888537713*^-11
+g_I = 0.5, hard core 1.5/k_max: state 1P1: E_b/E_Ry           0.250001677            relative difference from the Rust program: 8.577699661671545*^-11
+g_I = 0.5, hard core 1.5/k_max: state 3P0: E_b/E_Ry           0.250004256            relative difference from the Rust program: 3.1648017539964712*^-12
+g_I = 0.5, hard core 1.5/k_max: state 3P1: E_b/E_Ry           0.249999161            relative difference from the Rust program: 5.7619298221567306*^-11
+g_I = 0.5, hard core 1.5/k_max: state 3P2-3F2: E_b/E_Ry       0.250000850            relative difference from the Rust program: 8.442468946157078*^-12
+g_I = 0.5, hard core 2/k_max: state 1P1: E_b/E_Ry             0.250001676            relative difference from the Rust program: 3.469075027240365*^-11
+g_I = 0.5, hard core 2/k_max: state 3P0: E_b/E_Ry             0.250003712            relative difference from the Rust program: 4.946293374885613*^-11
+g_I = 0.5, hard core 2/k_max: state 3P1: E_b/E_Ry             0.249999161            relative difference from the Rust program: 1.7731927037800688*^-11
+g_I = 0.5, hard core 2/k_max: state 3P2-3F2: E_b/E_Ry         0.250000848            relative difference from the Rust program: 7.916778343997066*^-12
+g_I = 0.5, hard core 3/k_max: state 1P1: E_b/E_Ry             0.250001673            relative difference from the Rust program: 3.5630665085051305*^-11
+g_I = 0.5, hard core 3/k_max: state 3P0: E_b/E_Ry             0.250003618            relative difference from the Rust program: 2.1827206708735503*^-11
+g_I = 0.5, hard core 3/k_max: state 3P1: E_b/E_Ry             0.249999160            relative difference from the Rust program: 1.7220244674653884*^-10
+g_I = 0.5, hard core 3/k_max: state 3P2-3F2: E_b/E_Ry         0.250000842            relative difference from the Rust program: 1.694211437808235*^-11
+g_I = 1, hard core 1/k_max: state 1P1: E_b/E_Ry               0.250024175            relative difference from the Rust program: 4.914924023324829*^-11
+g_I = 1, hard core 1/k_max: state 3P0: E_b/E_Ry               15152.230195998        relative difference from the Rust program: 5.839204615949462*^-10
+g_I = 1, hard core 1/k_max: state 3P1: E_b/E_Ry               0.249988010            relative difference from the Rust program: 1.557234896587545*^-11
+g_I = 1, hard core 1/k_max: state 3P2-3F2: E_b/E_Ry           0.250012942            relative difference from the Rust program: 2.704053647661908*^-11
+g_I = 1, hard core 1/k_max: state 1D2: E_b/E_Ry               0.111111108            relative difference from the Rust program: 5.588242368848029*^-11
+g_I = 1, hard core 1/k_max: state 3D2: E_b/E_Ry               0.111111112            relative difference from the Rust program: 5.4560272966241996*^-11
+g_I = 1, hard core 1/k_max: state 3D3-3G3: E_b/E_Ry           0.111111109            relative difference from the Rust program: 3.6618597043514*^-11
+g_I = 1, hard core 1.5/k_max: state 1P1: E_b/E_Ry             0.250024144            relative difference from the Rust program: 4.640005046852025*^-11
+g_I = 1, hard core 1.5/k_max: state 3P0: E_b/E_Ry             0.250093823            relative difference from the Rust program: 5.2550297446885*^-11
+g_I = 1, hard core 1.5/k_max: state 3P1: E_b/E_Ry             0.249988008            relative difference from the Rust program: 7.817171909785259*^-11
+g_I = 1, hard core 1.5/k_max: state 3P2-3F2: E_b/E_Ry         0.250012704            relative difference from the Rust program: 1.1623757512069233*^-11
+g_I = 1, hard core 1.5/k_max: state 1D2: E_b/E_Ry             0.111111108            relative difference from the Rust program: 4.106416595650586*^-11
+g_I = 1, hard core 1.5/k_max: state 3D2: E_b/E_Ry             0.111111112            relative difference from the Rust program: 5.2232315694844544*^-11
+g_I = 1, hard core 1.5/k_max: state 3D3-3G3: E_b/E_Ry         0.111111109            relative difference from the Rust program: 3.017215643996707*^-11
+g_I = 1, hard core 2/k_max: state 1P1: E_b/E_Ry               0.250024085            relative difference from the Rust program: 4.333866598926761*^-11
+g_I = 1, hard core 2/k_max: state 3P0: E_b/E_Ry               0.250061243            relative difference from the Rust program: 6.11702355435284*^-11
+g_I = 1, hard core 2/k_max: state 3P1: E_b/E_Ry               0.249987999            relative difference from the Rust program: 7.535880253151106*^-11
+g_I = 1, hard core 2/k_max: state 3P2-3F2: E_b/E_Ry           0.250012555            relative difference from the Rust program: 9.375611398354522*^-12
+g_I = 1, hard core 2/k_max: state 1D2: E_b/E_Ry               0.111111108            relative difference from the Rust program: 5.423533844250983*^-11
+g_I = 1, hard core 2/k_max: state 3D2: E_b/E_Ry               0.111111112            relative difference from the Rust program: 5.5678101018585835*^-11
+g_I = 1, hard core 2/k_max: state 3D3-3G3: E_b/E_Ry           0.111111109            relative difference from the Rust program: 2.961328404715857*^-11
+g_I = 1, hard core 3/k_max: state 1P1: E_b/E_Ry               0.250023849            relative difference from the Rust program: 6.024536425286442*^-11
+g_I = 1, hard core 3/k_max: state 3P0: E_b/E_Ry               0.250056057            relative difference from the Rust program: 5.5917492858270634*^-11
+g_I = 1, hard core 3/k_max: state 3P1: E_b/E_Ry               0.249987937            relative difference from the Rust program: 6.400913132864616*^-11
+g_I = 1, hard core 3/k_max: state 3P2-3F2: E_b/E_Ry           0.250012201            relative difference from the Rust program: 6.693012810643495*^-11
+g_I = 1, hard core 3/k_max: state 1D2: E_b/E_Ry               0.111111108            relative difference from the Rust program: 5.4008408856276446*^-11
+g_I = 1, hard core 3/k_max: state 3D2: E_b/E_Ry               0.111111112            relative difference from the Rust program: 5.500885857934179*^-11
+g_I = 1, hard core 3/k_max: state 3D3-3G3: E_b/E_Ry           0.111111109            relative difference from the Rust program: 3.2125760385248725*^-11
+g_I = 1.5, hard core 1/k_max: state 1P1: E_b/E_Ry             0.250111007            relative difference from the Rust program: 3.690420191659882*^-11
+g_I = 1.5, hard core 1/k_max: state 3P0: E_b/E_Ry             3024.187628181         relative difference from the Rust program: 5.840455306980333*^-10
+g_I = 1.5, hard core 1/k_max: state 3P1: E_b/E_Ry             0.249945663            relative difference from the Rust program: 7.519451727944215*^-11
+g_I = 1.5, hard core 1/k_max: state 3P2-3F2: E_b/E_Ry         0.250063123            relative difference from the Rust program: 2.148559108405834*^-12
+g_I = 1.5, hard core 1.5/k_max: state 1P1: E_b/E_Ry           0.250110609            relative difference from the Rust program: 6.7582328622251*^-11
+g_I = 1.5, hard core 1.5/k_max: state 3P0: E_b/E_Ry           0.250686521            relative difference from the Rust program: 2.3469448606761034*^-11
+g_I = 1.5, hard core 1.5/k_max: state 3P1: E_b/E_Ry           0.249945633            relative difference from the Rust program: 7.763148457406999*^-11
+g_I = 1.5, hard core 1.5/k_max: state 3P2-3F2: E_b/E_Ry       0.250060398            relative difference from the Rust program: 2.1430412999734472*^-11
+g_I = 1.5, hard core 2/k_max: state 1P1: E_b/E_Ry             0.250109862            relative difference from the Rust program: 6.194050827801334*^-11
+g_I = 1.5, hard core 2/k_max: state 3P0: E_b/E_Ry             0.250320610            relative difference from the Rust program: 5.4218907141745376*^-11
+g_I = 1.5, hard core 2/k_max: state 3P1: E_b/E_Ry             0.249945523            relative difference from the Rust program: 8.668932238720117*^-11
+g_I = 1.5, hard core 2/k_max: state 3P2-3F2: E_b/E_Ry         0.250058724            relative difference from the Rust program: 2.9945101953643416*^-11
+g_I = 1.5, hard core 3/k_max: state 1P1: E_b/E_Ry             0.250106967            relative difference from the Rust program: 1.441538000079845*^-10
+g_I = 1.5, hard core 3/k_max: state 3P0: E_b/E_Ry             0.250269602            relative difference from the Rust program: 6.918932093924468*^-11
+g_I = 1.5, hard core 3/k_max: state 3P1: E_b/E_Ry             0.249944769            relative difference from the Rust program: 3.137640147699017*^-11
+g_I = 1.5, hard core 3/k_max: state 3P2-3F2: E_b/E_Ry         0.250054810            relative difference from the Rust program: 5.10853581658921*^-11
+g_I = 2, hard core 1/k_max: state 1P1: E_b/E_Ry               0.250320475            relative difference from the Rust program: 9.389722332997508*^-11
+g_I = 2, hard core 1/k_max: state 3P0: E_b/E_Ry               968.861115403          relative difference from the Rust program: 4.428332266773143*^-10
+g_I = 2, hard core 1/k_max: state 3P1: E_b/E_Ry               0.249846102            relative difference from the Rust program: 4.5306758345020626*^-11
+g_I = 2, hard core 1/k_max: state 3P2-3F2: E_b/E_Ry           0.250194984            relative difference from the Rust program: 2.2436719149254714*^-11
+g_I = 2, hard core 1/k_max: state 1D2: E_b/E_Ry               0.111110932            relative difference from the Rust program: 5.6299673256710037*^-11
+g_I = 2, hard core 1/k_max: state 3D2: E_b/E_Ry               0.111111162            relative difference from the Rust program: 4.9495282872236146*^-11
+g_I = 2, hard core 1/k_max: state 3D3-3G3: E_b/E_Ry           0.111111023            relative difference from the Rust program: 3.822854532931075*^-11
+g_I = 2, hard core 1.5/k_max: state 1P1: E_b/E_Ry             0.250317960            relative difference from the Rust program: 9.467548967023731*^-11
+g_I = 2, hard core 1.5/k_max: state 3P0: E_b/E_Ry             0.253237729            relative difference from the Rust program: 2.3079260724756523*^-11
+g_I = 2, hard core 1.5/k_max: state 3P1: E_b/E_Ry             0.249845918            relative difference from the Rust program: 1.8448603755771842*^-11
+g_I = 2, hard core 1.5/k_max: state 3P2-3F2: E_b/E_Ry         0.250179734            relative difference from the Rust program: 2.1069923583638683*^-11
+g_I = 2, hard core 1.5/k_max: state 1D2: E_b/E_Ry             0.111110932            relative difference from the Rust program: 5.69110591985833*^-11
+g_I = 2, hard core 1.5/k_max: state 3D2: E_b/E_Ry             0.111111162            relative difference from the Rust program: 4.8954215681185076*^-11
+g_I = 2, hard core 1.5/k_max: state 3D3-3G3: E_b/E_Ry         0.111111023            relative difference from the Rust program: 4.162789557504709*^-11
+g_I = 2, hard core 2/k_max: state 1P1: E_b/E_Ry               0.250313380            relative difference from the Rust program: 3.56905061060786*^-11
+g_I = 2, hard core 2/k_max: state 3P0: E_b/E_Ry               0.251040262            relative difference from the Rust program: 4.1649961257661516*^-11
+g_I = 2, hard core 2/k_max: state 3P1: E_b/E_Ry               0.249845262            relative difference from the Rust program: 1.4245854496053312*^-11
+g_I = 2, hard core 2/k_max: state 3P2-3F2: E_b/E_Ry           0.250170567            relative difference from the Rust program: 5.358719024073366*^-11
+g_I = 2, hard core 2/k_max: state 1D2: E_b/E_Ry               0.111110932            relative difference from the Rust program: 5.304938432981743*^-11
+g_I = 2, hard core 2/k_max: state 3D2: E_b/E_Ry               0.111111162            relative difference from the Rust program: 5.055846019619281*^-11
+g_I = 2, hard core 2/k_max: state 3D3-3G3: E_b/E_Ry           0.111111023            relative difference from the Rust program: 4.67766381184731*^-11
+g_I = 2, hard core 3/k_max: state 1P1: E_b/E_Ry               0.250296320            relative difference from the Rust program: 9.303419146178271*^-11
+g_I = 2, hard core 3/k_max: state 3P0: E_b/E_Ry               0.250791393            relative difference from the Rust program: 1.1351131146142279*^-10
+g_I = 2, hard core 3/k_max: state 3P1: E_b/E_Ry               0.249840845            relative difference from the Rust program: 7.13270276175848*^-11
+g_I = 2, hard core 3/k_max: state 3P2-3F2: E_b/E_Ry           0.250149505            relative difference from the Rust program: 1.0048850640487217*^-10
+g_I = 2, hard core 3/k_max: state 1D2: E_b/E_Ry               0.111110932            relative difference from the Rust program: 4.935989117438311*^-11
+g_I = 2, hard core 3/k_max: state 3D2: E_b/E_Ry               0.111111162            relative difference from the Rust program: 4.773928474754996*^-11
+g_I = 2, hard core 3/k_max: state 3D3-3G3: E_b/E_Ry           0.111111023            relative difference from the Rust program: 4.488426297299952*^-11
+g_I = 3, hard core 1/k_max: state 1P1: E_b/E_Ry               0.251381811            relative difference from the Rust program: 1.4027001782324078*^-11
+g_I = 3, hard core 1/k_max: state 3P0: E_b/E_Ry               196.963450408          relative difference from the Rust program: 1.0011751281940055*^-9
+g_I = 3, hard core 1/k_max: state 3P1: E_b/E_Ry               0.249373309            relative difference from the Rust program: 3.828132255634387*^-12
+g_I = 3, hard core 1/k_max: state 3P2-3F2: E_b/E_Ry           0.250974667            relative difference from the Rust program: 4.4345471739148934*^-11
+g_I = 3, hard core 1.5/k_max: state 1P1: E_b/E_Ry             0.251346764            relative difference from the Rust program: 8.226086478657635*^-11
+g_I = 3, hard core 1.5/k_max: state 3P0: E_b/E_Ry             0.303245827            relative difference from the Rust program: 2.1562735486035933*^-9
+g_I = 3, hard core 1.5/k_max: state 3P1: E_b/E_Ry             0.249371014            relative difference from the Rust program: 5.841327421762799*^-12
+g_I = 3, hard core 1.5/k_max: state 3P2-3F2: E_b/E_Ry         0.250804676            relative difference from the Rust program: 5.748407305716796*^-11
+g_I = 3, hard core 2/k_max: state 1P1: E_b/E_Ry               0.251287574            relative difference from the Rust program: 1.0113437864944785*^-10
+g_I = 3, hard core 2/k_max: state 3P0: E_b/E_Ry               0.255357971            relative difference from the Rust program: 5.93774474033637*^-11
+g_I = 3, hard core 2/k_max: state 3P1: E_b/E_Ry               0.249363020            relative difference from the Rust program: 1.3356621364479793*^-11
+g_I = 3, hard core 2/k_max: state 3P2-3F2: E_b/E_Ry           0.250708429            relative difference from the Rust program: 3.864741859871401*^-11
+g_I = 3, hard core 3/k_max: state 1P1: E_b/E_Ry               0.251088829            relative difference from the Rust program: 6.773770433454729*^-11
+g_I = 3, hard core 3/k_max: state 3P0: E_b/E_Ry               0.253200353            relative difference from the Rust program: 4.4137249410880486*^-11
+g_I = 3, hard core 3/k_max: state 3P1: E_b/E_Ry               0.249311969            relative difference from the Rust program: 5.706746186717737*^-11
+g_I = 3, hard core 3/k_max: state 3P2-3F2: E_b/E_Ry           0.250498059            relative difference from the Rust program: 1.2059520049234607*^-11
+g_I = 4, hard core 1/k_max: state 1P1: E_b/E_Ry               0.253810166            relative difference from the Rust program: 6.408301667093497*^-11
+g_I = 4, hard core 1/k_max: state 3P0: E_b/E_Ry               64.346498024           relative difference from the Rust program: 7.226143601704305*^-10
+g_I = 4, hard core 1/k_max: state 3P1: E_b/E_Ry               0.248404542            relative difference from the Rust program: 2.0398405187194157*^-11
+g_I = 4, hard core 1/k_max: state 3P2-3F2: E_b/E_Ry           0.253127491            relative difference from the Rust program: 1.916627967446516*^-11
+g_I = 4, hard core 1.5/k_max: state 1P1: E_b/E_Ry             0.253578174            relative difference from the Rust program: 2.2794355292177215*^-10
+g_I = 4, hard core 1.5/k_max: state 3P0: E_b/E_Ry             0.550792993            relative difference from the Rust program: 6.616970971151659*^-9
+g_I = 4, hard core 1.5/k_max: state 3P1: E_b/E_Ry             0.248391110            relative difference from the Rust program: 5.466113672802919*^-11
+g_I = 4, hard core 1.5/k_max: state 3P2-3F2: E_b/E_Ry         0.252206226            relative difference from the Rust program: 8.472167412065801*^-12
+g_I = 4, hard core 2/k_max: state 1P1: E_b/E_Ry               0.253224853            relative difference from the Rust program: 1.0553274920610534*^-10
+g_I = 4, hard core 2/k_max: state 3P0: E_b/E_Ry               0.266005030            relative difference from the Rust program: 5.742539777031652*^-11
+g_I = 4, hard core 2/k_max: state 3P1: E_b/E_Ry               0.248346093            relative difference from the Rust program: 5.6994353681005805*^-11
+g_I = 4, hard core 2/k_max: state 3P2-3F2: E_b/E_Ry           0.251728076            relative difference from the Rust program: 3.2698510565865035*^-11
+g_I = 4, hard core 3/k_max: state 1P1: E_b/E_Ry               0.252188519            relative difference from the Rust program: 1.6521278789483063*^-10
+g_I = 4, hard core 3/k_max: state 3P0: E_b/E_Ry               0.257114099            relative difference from the Rust program: 1.590643727844565*^-10
+g_I = 4, hard core 3/k_max: state 3P1: E_b/E_Ry               0.248078118            relative difference from the Rust program: 6.207326319618289*^-11
+g_I = 4, hard core 3/k_max: state 3P2-3F2: E_b/E_Ry           0.250754316            relative difference from the Rust program: 9.166356562673172*^-11
+g_I = 1, hard core 1.4/k_max: state 3P0: E_b/E_Ry             107.222778891          relative difference from the Rust program: 3.41254171065305*^-8
+g_I = 1, hard core 1.3/k_max: state 3P0: E_b/E_Ry             1065.227072741         relative difference from the Rust program: 1.1987636100833271*^-8
+g_I = 1, hard core 1.2/k_max: state 3P0: E_b/E_Ry             3153.318129560         relative difference from the Rust program: 6.327117385411948*^-9
+g_I = 1, hard core 1.1/k_max: state 3P0: E_b/E_Ry             7264.253459986         relative difference from the Rust program: 3.0517716095691403*^-9
+g_I = 2, hard core 1.4/k_max: state 3P0: E_b/E_Ry             12.559698200           relative difference from the Rust program: 2.7071805043202843*^-8
+g_I = 2, hard core 1.3/k_max: state 3P0: E_b/E_Ry             75.688697546           relative difference from the Rust program: 8.081379447774691*^-9
+g_I = 2, hard core 1.2/k_max: state 3P0: E_b/E_Ry             209.693679837          relative difference from the Rust program: 4.31895666918881*^-9
+g_I = 2, hard core 1.1/k_max: state 3P0: E_b/E_Ry             470.781601369          relative difference from the Rust program: 2.543356423420247*^-9
+largest relative difference from the Rust program: one state 6.616970971151659*^-9, two coupled states 1.0048850640487217*^-10, the state 3P0 below its critical radius 3.41254171065305*^-8
+
+The radius of the hard core below which the forces of short range alone bind a state (units of 1/k_max)
+g_I = 0.5   3P0   1.4132557   Rust program 1.4132557
+g_I = 0.5   3D2   0.3739958   Rust program 0.3739958
+g_I = 1   3P0   1.4082041   Rust program 1.4082041
+g_I = 1   3D2   0.3735792   Rust program 0.3735792
+g_I = 1.5   3P0   1.3984895   Rust program 1.3984895
+g_I = 1.5   3D2   0.3729144   Rust program 0.3729144
+g_I = 2   3P0   1.3846795   Rust program 1.3846795
+g_I = 2   3D2   0.3720258   Rust program 0.3720258
+g_I = 3   3P0   1.3484279   Rust program 1.3484279
+g_I = 3   3D2   0.3696720   Rust program 0.3696720
+g_I = 4   3P0   1.3059915   Rust program 1.3059915
+g_I = 4   3D2   0.3666951   Rust program 0.3666951
+largest relative difference of such a radius from the Rust program: 6.737035374015932*^-10
+ALL EXACT CHECKS VERIFIED AND AGREES WITH THE RUST PROGRAM (one state: to 2 x 10^-8; two coupled states: to 10^-6; the state 3P0 below its critical radius: to 2 x 10^-7; critical radii: to 10^-6): True
 
 RegisterFormat::interr: An internal error occurred: ImageMetadataTools could not be installed.
-written figures/fig_pair_potential, fig_pair_density, fig_pair_binding, fig_pair_spin (.pdf and .png)
+written figures/fig_pair_potential, fig_pair_density, fig_pair_binding, fig_pair_spin, fig_pair_orbital (.pdf and .png)

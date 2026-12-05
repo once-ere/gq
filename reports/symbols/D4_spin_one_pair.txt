@@ -1,5 +1,5 @@
 The letters of the mathematics of the document provenance/deviations/D4_spin_one_pair.md
-21 letters; 34 forms at the base level, 7 forms inside subscripts and superscripts.
+21 letters; 35 forms at the base level, 7 forms inside subscripts and superscripts.
 Each entry: the form, and in brackets how often it occurs.
 'base': the letter with what stands in front of it and behind it.
 'script': the letter stands inside the subscript or superscript shown.
@@ -17,15 +17,15 @@ italic E, base: E_{\rm Ry} [1]   E_{\rm b} [1]
 italic e, base: e^{-m_{\mathcal Y}r} [3]
 italic f, base: f^2 [5]   f [2]
 italic G, base: G_{\rm P} [5]
-italic g, base: g_{\rm I} [5]   g_{\rm I}^2 [2]   g_{\rm I}^4 [1]
-italic m, base: m_{\mathcal Y} [6]   m_\star [5]
+italic g, base: g_{\rm I} [7]   g_{\rm I}^2 [2]   g_{\rm I}^4 [1]
+italic m, base: m_\star [9]   m_{\mathcal Y} [7]
 italic m, script: e^{-m_{\mathcal Y}r} [3]
-italic r, base: r [12]   \vec r [6]   r_{\rm c} [2]   r^2 [1]   r^3 [1]   r_{\rm B} [1]
+italic r, base: r [12]   \vec r [6]   r^3 [2]   r_{\rm c} [2]   r^2 [1]   r_{\rm B} [1]
 italic r, script: e^{-m_{\mathcal Y}r} [3]
 italic V, base: V_{\rm ten} [4]   V_{\rm ds} [2]
-mathsf k, base: \mathsf k_{\max} [12]
+mathsf k, base: \mathsf k_{\max} [12]   \mathsf k_{\max}^2 [1]
 mathcal Y, base: \mathcal Y^1_\mu [1]   \mathcal Y^2_\mu [1]
-mathcal Y, script: m_{\mathcal Y} [9]
+mathcal Y, script: m_{\mathcal Y} [10]
 mathcal Z, base: \mathcal Z_\mu [1]
 mathcal Z, script: \alpha_{\mathcal Z} [7]
 word Ten, base: \mathsf{Ten} [4]

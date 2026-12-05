@@ -19,7 +19,7 @@
 \renewcommand{\arraystretch}{1.25}
 \title{Provenance of the cover letter for the manuscript "Toward Quantum Gravity"}
 \author{PROJECT gq (prepared for Patrick Lee Nash, Ph.D.)}
-\date{5 December 2026, version 4}
+\date{5 December 2026, version 5}
 \begin{document}
 \maketitle
 \tableofcontents
@@ -32,14 +32,14 @@ This is the provenance file of one document of PROJECT gq: the draft of the cove
 \section*{1. The document}
 \addcontentsline{toc}{section}{1. The document}
 {\small
-\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr 0.240\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.760\linewidth-2\tabcolsep\relax}}
+\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr 0.220\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.780\linewidth-2\tabcolsep\relax}}
 \toprule
 \textbf{item} & \textbf{value} \\
 \midrule\endhead
 {}title & Cover letter for the manuscript "Toward Quantum Gravity" \\
 {}what it is & a draft of a letter to the editors of Physical Review D, with a list of the sentences that only the author can confirm and a note on where its three numbers come from \\
 {}what it answers & the part of item [8] of the task of PROJECT gq that asks for a cover letter in Markdown, LaTeX and PDF \\
-{}version described here & version 4, of 5 December 2026 (version 4 changes the third of the five results again, and three numbers; version 3 had changed that result and two numbers; see Section 8 of this file) \\
+{}version described here & version 5, of 5 December 2026 (version 5 adds a clause to the third of the five results and changes three numbers; version 4 had changed that result and three numbers; version 3 had changed it and two numbers; see Section 8 of this file) \\
 {}who signs and sends the letter & the author of the manuscript, Patrick Lee Nash, Ph.D., after he has completed and changed it. The assistant sends nothing \\
 {}writer of the draft & the assistant of PROJECT gq, an artificial-\allowbreak{}intelligence model (Claude, made by Anthropic), working on the author's computer at his request \\
 {}how the three versions are made & the Markdown file is written by hand; the LaTeX file is made from it by the program \texttt{md2tex.py} of the project; the PDF file is made from the LaTeX file by pdfLaTeX, run by \texttt{latexmk} \\
@@ -48,10 +48,10 @@ This is the provenance file of one document of PROJECT gq: the draft of the cove
 The files of the document, as they were when this provenance was made (SHA-256 is a fingerprint of the content of a file):
 
 \begin{Verbatim}[fontsize=\small,frame=single,breaklines=true,breakanywhere=true]
-manuscript/cover_letter.md   (8525 bytes)
-    sha256 5c8e1dd887351ce567e9e13fb42521bd02dc8015679e77605436264f02ee9881
-manuscript/cover_letter.tex   (10206 bytes)
-    sha256 af4eb4f2bded2a2b1886bcf41f961ffcdf4b4f094c2744e7518a549f8423cf80
+manuscript/cover_letter.md   (8634 bytes)
+    sha256 ad90f74ed9515ff8263c5954f8333639fd66bb3226a11df47b46320a97d770a3
+manuscript/cover_letter.tex   (10312 bytes)
+    sha256 719c0c359da27714901169cfcf6cfc63e16fac679e6f0648a87e620cefb4ed23
 \end{Verbatim}
 The command that makes the \texttt{.tex} and the \texttt{.pdf} from the \texttt{.md} (given from the top folder of the repository):
 
@@ -87,8 +87,8 @@ None.
 \textbf{statement of the letter} & \textbf{evidence} \\
 \midrule\endhead
 {}the paragraph "What the paper does", with its five results & a summary of the manuscript, written by the assistant. Each of the five results is a section of the manuscript, and the provenance file of the manuscript gives the evidence for each. The letter adds no claim of its own \\
-{}161 checks & the count "exact checks named in the manuscript" of the table printed in Section 6.1 \\
-{}41 pages; 12 figures & the counts "pages of the PDF" and "figures" of the same table \\
+{}164 checks & the count "exact checks named in the manuscript" of the table printed in Section 6.1 \\
+{}43 pages; 13 figures & the counts "pages of the PDF" and "figures" of the same table \\
 {}"every number was computed by at least two programs written independently ..., wherever that was possible" & the manuscript states which results rest on one program only (the long run of one figure; the conversions to units of the laboratory). The words "wherever that was possible" carry that exception \\
 {}"The programs, the records of their executions and their complete outputs are public" & the repository of the project is public; its address answered without a login when the assistant tested it on 5 December 2026 \\
 {}the paragraph on the Supplemental Material: seven documents with the derivations, an eighth that lists every symbol, each with a record of how it was made & the seven documents of the project on the dark sector, the superfluid, its motion, dark matter and dark energy, Lord's paper, gravity, and the bound pairs of two slow dark spinors, each with its provenance file; and the MASTER provenance of the project, which carries its own record \\
@@ -107,19 +107,19 @@ File \texttt{reports/\allowbreak{}manuscript/\allowbreak{}build\_\allowbreak{}su
 \begin{Verbatim}[fontsize=\small,frame=single,breaklines=true,breakanywhere=true]
 lines    10
 bytes    850
-sha256   988ac40a498c79b8464e1ed242a45699b57cdea4eb03167bbd637b541849d6c1
+sha256   4033692bd5ee3b5930f3f9edf4ccaa8fddae776bddd5e2a2633484ae3ac44a65
 \end{Verbatim}
 \begin{GQListing}
-pages of the PDF                              41   (the line 'Output written on' of the LaTeX log)
+pages of the PDF                              43   (the line 'Output written on' of the LaTeX log)
 sections                                      13   (counted by tex2md.py)
 appendices                                     4   (counted by tex2md.py)
 displayed equations                          136   (counted by tex2md.py)
-figures                                       12   (counted by tex2md.py)
+figures                                       13   (counted by tex2md.py)
 tables                                        13   (counted by tex2md.py)
 references                                    52   (the entries \bibcite of the .aux file)
-labels compared with the numbers of LaTeX    121   (tex2md.py; all agree, or nothing is written)
-numbers put into the text by a program       641   (the rows of reports/manuscript/numbers_used.tsv)
-exact checks named in the manuscript         161   (the alias nckexact of numbers_used.tsv)
+labels compared with the numbers of LaTeX    122   (tex2md.py; all agree, or nothing is written)
+numbers put into the text by a program       658   (the rows of reports/manuscript/numbers_used.tsv)
+exact checks named in the manuscript         164   (the alias nckexact of numbers_used.tsv)
 \end{GQListing}
 \subsection*{6.2 The program that writes the counts}
 \addcontentsline{toc}{subsection}{6.2 The program that writes the counts}
@@ -1645,6 +1645,8 @@ One. Version 1 of the letter gave the number of exact checks as 134. On 5 Decemb
 Two. Versions 1 and 2 of the letter said, as the third result of the paper, that the massless gauge boson "attracts the two members of the doublet into pairs of spin zero, which condense into a superfluid". On 5 December 2026 the assistant found that a sentence of the manuscript about the forces in the pair channel had been written without a computation and was false (the potential of the dark spinor does act there), and that the forces of the model select the pair of the two unlike members for slow particles only. The manuscript was corrected; version 3 of the letter states the third result as the manuscript now does, and gives the new counts (143 exact checks, of which eight are new; 40 pages). The account of the fault is in the provenance file of the manuscript.
 
 Three. Version 3 of the letter said, as part of the third result, that the massless gauge boson "attracts the two members of the doublet and, for slow particles, selects their pair of spin zero". That sentence was false. It had been written after a comparison of the pairs of spin zero only; later on 5 December 2026 the assistant computed the forces in the pair of spin one of the same two members, and that pair is bound more strongly. The manuscript was corrected; version 4 of the letter states the third result as the manuscript now does, and gives the new counts (161 exact checks, of which eighteen are new; 41 pages; 12 figures; seven documents of Supplemental Material and the registry of symbols). The account of the fault is in the provenance file of the manuscript.
+
+Four (not a fault, an addition). Later on 5 December 2026 the states of two slow dark spinors with orbital angular momentum were computed. For a hard core below about 1.4 cutoff lengths one of them lies below the pair of spin one, so that the lowest state depends on how the model is cut off at short distance. The manuscript received a paragraph and a figure; version 5 of the letter adds the clause "which state of two slow dark spinors is the lowest depends on how the model is cut off at short distance" to the third result and gives the new counts (164 exact checks, of which three are new; 43 pages; 13 figures).
 
 \section*{9. How the document meets the rules of the project}
 \addcontentsline{toc}{section}{9. How the document meets the rules of the project}

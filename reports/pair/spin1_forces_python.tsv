@@ -479,7 +479,24 @@ case 3 <3|3> ys trace re	-5.869849863718e-01
 case 3 <3|3> ys trace im	-3.564225645280e-18
 case 3 <3|3> ys longitudinal re	1.053901059582e-01
 case 3 <3|3> ys longitudinal im	2.541002115058e-19
+check J4, momenta of 3.47e-05 times the mass: (a) <q|V|k> of the heavy bosons minus F(k+q), largest deviation relative to the largest element	1.762e-06
+check J4, momenta of 3.47e-05 times the mass: (a) the same with F(k-q) in the place of F(k+q) (it must be large)	6.075e-01
+check J4, momenta of 3.47e-05 times the mass: (b) heavy bosons between two even or two odd combinations, largest relative deviation	1.201e-09
+check J4, momenta of 3.47e-05 times the mass: (b) heavy bosons between an even and an odd combination, largest relative size	2.813e-06
+check J4, momenta of 3.47e-05 times the mass: (c) zeugon between even and odd combinations, largest relative deviation	1.117e-09
+check J4, momenta of 3.47e-03 times the mass: (a) <q|V|k> of the heavy bosons minus F(k+q), largest deviation relative to the largest element	1.775e-04
+check J4, momenta of 3.47e-03 times the mass: (a) the same with F(k-q) in the place of F(k+q) (it must be large)	6.075e-01
+check J4, momenta of 3.47e-03 times the mass: (b) heavy bosons between two even or two odd combinations, largest relative deviation	1.201e-05
+check J4, momenta of 3.47e-03 times the mass: (b) heavy bosons between an even and an odd combination, largest relative size	2.812e-04
+check J4, momenta of 3.47e-03 times the mass: (c) zeugon between even and odd combinations, largest relative deviation	1.117e-05
+check J4: ratio of the deviations (a) at the two speeds (100: first order in the speed)	1.007e+02
+check J4: ratio of the deviations (b), two even or two odd combinations, at the two speeds (10000: second order in the speed)	1.000e+04
+check J4: ratio of the sizes (b), even with odd, at the two speeds (100: first order)	1.000e+02
+check J4: ratio of the deviations (c), zeugon, at the two speeds (10000: second order)	1.000e+04
 check J1: largest deviation (the four pair states are orthonormal (at rest and for moving particles))	1.110e-15
 check J2: largest deviation (particles at rest: V_ds -s^2 and zeugon -1/4 in all four spin states; heavy bosons T = +c^2/2 (spin zero), -c^2/2 (spin one), S_ij as in check W5)	8.882e-16
 check J3: largest deviation (moving particles, benchmark, three pairs of momenta, 4x4 spin states, five quantities: difference from the Rust program)	3.197e-13
+check J4: largest deviation (slow particles, heavy bosons with the momentum they carry: <q|V|k> = F(k+q); between even combinations the force +F, between odd combinations the force -F (the opposite sign); the zeugon has the same sign in both (deviation at the lower speed))	2.813e-06
+check J5: largest deviation (moving particles, three pairs of momenta: largest element of the five quantities between the state of spin zero and a state of spin one)	5.948e-17
+check J4: orders in the speed as stated, and the formula with k - q fails (1 = yes)	1
 all checks pass (1 = yes)	1

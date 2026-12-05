@@ -217,7 +217,7 @@ mathsf	a	base	\mathsf a_2	4
 mathsf	a	base	\mathsf a^\mu	2
 mathsf	E	base	\mathsf E_{\rm LL}	10
 mathsf	k	base	\mathsf k_{\max}^2	22
-mathsf	k	base	\mathsf k_{\max}	14
+mathsf	k	base	\mathsf k_{\max}	16
 mathsf	k	base	\mathsf k_{\max}^4	1
 mathsf	k	script	\int_0^{\mathsf k_{\max}}	2
 mathsf	L	base	\mathsf L_{\rm LL}	5

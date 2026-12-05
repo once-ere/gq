@@ -9,7 +9,7 @@ If[$InstallationDirectory =!= "/Applications/Wolfram.app/Contents",
    pair_bound.wls  --  PROJECT gq: one member (+) and one member (-) of the dark
    spinor as a bound state of two slow particles held together by the zeugon,
    in the state of spin zero (the pair of the project) and in the state of spin one.
-     Part 1: exact checks U1 to U9 of the formulas;
+     Part 1: exact checks U1 to U10 of the formulas;
      Part 2: the binding energies by a third method (the solver IDA), compared
              with the Rust program pair_bound;
      Part 3: the five figures.
@@ -73,10 +73,15 @@ If[$InstallationDirectory =!= "/Applications/Wolfram.app/Contents",
      U9  spin one, the two radial equations: for a wave function  (u(r)/r) e + (w(r)/r) d  with a constant vector e
          and d = Ten.e/sqrt8:  Laplace[(u/r) e] = (u''/r) e,  Laplace[(w/r) d] = ((w'' - 6 w/r^2)/r) d,
          Ten.e = sqrt8 d,  Ten.d = sqrt8 e - 2 d;  these give the two coupled equations above
+     U10 a force that attracts like the inverse cube of the distance, with a centrifugal term and nothing else, at
+         zero energy:  u'' = [ L(L+1)/r^2 - b/r^3 ] u  is solved by  u = sqrt(r) J_(2L+1)(2 sqrt(b/r))  (J: the Bessel
+         function of the first kind), which falls like r^(-L) far outside, as a state of zero binding energy does;
+         it vanishes at a hard core of the radius r_c when 2 sqrt(b/r_c) is a zero of J_(2L+1), for the first time at
+         r_c = 4 b/j^2 with the first zero j.  The first zeros of J_3 and J_5 are compared with those of the Rust program.
    RUN (after the Rust program, whose tables it reads):
         code/scripts/wolfram_run.sh code/wolfram/pair_bound.wls   (from the top folder of the repository)
    OUTPUT: reports/pair/bound_checks_wolfram.tsv (id, what, verdict), reports/pair/bound_wolfram.tsv (quantity, value),
-           figures/fig_pair_potential, fig_pair_density, fig_pair_binding, fig_pair_spin (each .pdf and .png)
+           figures/fig_pair_potential, fig_pair_density, fig_pair_binding, fig_pair_spin, fig_pair_orbital (each .pdf and .png)
    =========================================================================== *)
 
 results = {};
@@ -176,6 +181,20 @@ Module[{xv = {x1, x2, x3}, ev = {e1, e2, e3}, r, ten, dvec, u, w, lapS, lapD, ze
   okB = zero[lapD - ((w''[r] - 6 w[r]/r^2)/r) dvec];
   okC = zero[ten . ev - Sqrt[8] dvec] && zero[ten . dvec - (Sqrt[8] ev - 2 dvec)];
   record["U9", "spin one, the radial equations: Laplace[(u/r) e] = (u''/r) e; Laplace[(w/r) d] = ((w'' - 6 w/r^2)/r) d for d = Ten.e/sqrt8; Ten.e = sqrt8 d and Ten.d = sqrt8 e - 2 d; hence -u''/m + V_C u + sqrt8 V_T w = E u and -(w'' - 6 w/r^2)/m + (V_C - 2 V_T) w + sqrt8 V_T u = E w",
+   ok[okA && okB && okC]]];
+
+(* ---- U10: the force that attracts like the inverse cube of the distance ---- *)
+Module[{u, okA, okB, okC, j3, j5, d3, d5},
+  u[ell_, r_] := Sqrt[r] BesselJ[2 ell + 1, 2 Sqrt[b/r]];
+  okA = AllTrue[{1, 2, 3}, FullSimplify[D[u[#, r], {r, 2}] - (# (# + 1)/r^2 - b/r^3) u[#, r], r > 0 && b > 0] === 0 &];
+  (* far outside: u r^L tends to a constant, b^(L+1/2)/(2L+1)! *)
+  okB = AllTrue[{1, 2, 3}, Simplify[Limit[u[#, r] r^#, r -> Infinity, Assumptions -> b > 0] - b^(# + 1/2)/(2 # + 1)!, b > 0] === 0 &];
+  j3 = N[BesselJZero[3, 1], 30]; j5 = N[BesselJZero[5, 1], 30];
+  d3 = Abs[j3 - rustB["check K8: first zero of the Bessel function of the order 3"]];
+  d5 = Abs[j5 - rustB["check K8: first zero of the Bessel function of the order 5"]];
+  okC = d3 < 10^-10 && d5 < 10^-10;
+  Print["U10: first zeros of J_3 and J_5: ", ToString[NumberForm[j3, 16]], ", ", ToString[NumberForm[j5, 16]], "; differences from the Rust program: ", ToString[N[d3], InputForm], ", ", ToString[N[d5], InputForm]];
+  record["U10", "a force -b/r^3 with the centrifugal term L(L+1)/r^2 at zero energy: u = sqrt(r) J_(2L+1)(2 sqrt(b/r)) solves u'' = (L(L+1)/r^2 - b/r^3) u for L = 1, 2, 3 and falls like r^(-L) far outside; it vanishes at a hard core of the radius 4 b/j^2, j the first zero of J_(2L+1); the first zeros of J_3 and J_5 agree with those of the Rust program to 10^-10",
    ok[okA && okB && okC]]];
 
 If[! DirectoryQ["reports/pair"], CreateDirectory["reports/pair"]];

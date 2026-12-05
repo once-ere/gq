@@ -36,7 +36,7 @@
 # last, in this order: manuscript_numbers reads the result tables of all other
 # programs and writes the registry of the numbers of the manuscript,
 # manuscript_figures reads the result tables and that registry and draws the
-# twelve figures, manuscript_make puts the numbers into the text, and
+# thirteen figures, manuscript_make puts the numbers into the text, and
 # manuscript_symbols lists every letter of that text and of the other documents
 # (for rule 8).
 # -----------------------------------------------------------------------------
