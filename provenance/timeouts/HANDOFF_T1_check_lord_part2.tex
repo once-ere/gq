@@ -23,9 +23,9 @@
 
 \section*{1. The stage}
 \addcontentsline{toc}{section}{1. The stage}
-\textbf{Stage:} item 7 (\url{ii}) of PROJECT gq, the program check of the equations of Section 4 of E. A. Lord, "General relativity from gauge invariance", Proc. Camb. Phil. Soc. 69, 423 (1971), that involve fields varying in space-time: (4.7a), (4.26) to (4.29) (their enabling identities), and (4.33) to (4.51).
+\textbf{Stage:} item [7](ii) of PROJECT gq, the program check of the equations of Section 4 of E. A. Lord, "General relativity from gauge invariance", Proc. Camb. Phil. Soc. 69, 423 (1971), that involve fields varying in space-time: (4.7a), (4.26) to (4.29) (their enabling identities), and (4.33) to (4.51).
 
-\textbf{State when the limit was reached.} The first part of the checks (\texttt{code/wolfram/check\_lord\_part1.wls}, 29 exact checks of Lord's Section 1 and of the first-derivative equations of Section 4) is complete; its table is \texttt{reports/lord/checks\_part1\_wolfram.tsv}. The second part (\texttt{code/wolfram/check\_lord\_part2.wls}) is written but its first run did not finish within 360 seconds (provenance note \texttt{T1\_check\_lord\_part2.md} in this folder).
+\textbf{State when the limit was reached.} The first part of the checks (\texttt{code/\allowbreak{}wolfram/\allowbreak{}check\_\allowbreak{}lord\_\allowbreak{}part1.wls}, 29 exact checks of Lord's Section 1 and of the first-derivative equations of Section 4) is complete; its table is \texttt{reports/\allowbreak{}lord/\allowbreak{}checks\_\allowbreak{}part1\_\allowbreak{}wolfram.tsv}. The second part (\texttt{code/\allowbreak{}wolfram/\allowbreak{}check\_\allowbreak{}lord\_\allowbreak{}part2.wls}) is written but its first run did not finish within 360 seconds (provenance note \texttt{T1\_\allowbreak{}check\_\allowbreak{}lord\_\allowbreak{}part2.md} in this folder).
 
 \section*{2. What to do}
 \addcontentsline{toc}{section}{2. What to do}
@@ -38,7 +38,7 @@
 timeout -k 10 360 wolframscript -file code/wolfram/check_lord_part2.wls
 \end{Verbatim}
 \begin{enumerate}
-\item Record every verdict in \texttt{reports/lord/checks\_part2\_wolfram.tsv} (columns: id, equation, what, verdict, detail).
+\item Record every verdict in \texttt{reports/\allowbreak{}lord/\allowbreak{}checks\_\allowbreak{}part2\_\allowbreak{}wolfram.tsv} (columns: id, equation, what, verdict, detail).
 \item Check the same equations independently with the Rust program of the Lord study, in floating point at random points, and compare the verdicts.
 \end{enumerate}
 \section*{3. What must not be done}

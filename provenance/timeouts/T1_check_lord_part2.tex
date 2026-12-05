@@ -23,16 +23,16 @@
 
 \section*{1. What happened}
 \addcontentsline{toc}{section}{1. What happened}
-Rule 0 of PROJECT gq says: if any agent or stage takes more than 360 seconds, stop it, write a provenance note that states the text of the command and why it is important, write a named handoff file for possibly continuing the stage, notify the author, and continue with the other stages. This note is that provenance note. The handoff file is \texttt{HANDOFF\_T1\_check\_lord\_part2.md} in the same folder.
+Rule 0 of PROJECT gq says: if any agent or stage takes more than 360 seconds, stop it, write a provenance note that states the text of the command and why it is important, write a named handoff file for possibly continuing the stage, notify the author, and continue with the other stages. This note is that provenance note. The handoff file is \texttt{HANDOFF\_\allowbreak{}T1\_\allowbreak{}check\_\allowbreak{}lord\_\allowbreak{}part2.md} in the same folder.
 
 \textbf{The command} (run from the top folder of the repository on the computer M5MAX, 4 December 2026):
 
 \begin{Verbatim}[fontsize=\small,frame=single]
 time timeout 360 wolframscript -file code/wolfram/check_lord_part2.wls 2>&1 | tail -25
 \end{Verbatim}
-\textbf{What it should have done.} The program \texttt{code/wolfram/check\_lord\_part2.wls} (Wolfram Language, run by WolframScript 1.14.0 with Mathematica 15.0.1) checks, in exact arithmetic, the equations of Section 4 of E. A. Lord, "General relativity from gauge invariance", Proc. Camb. Phil. Soc. 69, 423 (1971) that involve fields varying in space-time: the Jacobi identity (4.7a); the metric relations (4.34) to (4.36); the commutator coefficients (4.39); their transformation (4.40) and (4.41); the definition of the affine connection (4.37), (4.38) and its transformation law (4.42); the symmetric and skew parts (4.43), (4.44); the commutator of covariant derivatives on vectors and on spinors (4.45) to (4.48); and the Bianchi identities with torsion (4.49) to (4.51).
+\textbf{What it should have done.} The program \texttt{code/\allowbreak{}wolfram/\allowbreak{}check\_\allowbreak{}lord\_\allowbreak{}part2.wls} (Wolfram Language, run by WolframScript 1.14.0 with Mathematica 15.0.1) checks, in exact arithmetic, the equations of Section 4 of E. A. Lord, "General relativity from gauge invariance", Proc. Camb. Phil. Soc. 69, 423 (1971) that involve fields varying in space-time: the Jacobi identity (4.7a); the metric relations (4.34) to (4.36); the commutator coefficients (4.39); their transformation (4.40) and (4.41); the definition of the affine connection (4.37), (4.38) and its transformation law (4.42); the symmetric and skew parts (4.43), (4.44); the commutator of covariant derivatives on vectors and on spinors (4.45) to (4.48); and the Bianchi identities with torsion (4.49) to (4.51).
 
-\textbf{Why it is important.} Item 7 (\url{ii}) of the author's task requires that every equation of Lord's Section 4 be checked against Lord's own definitions by programs. The first program (\texttt{check\_lord\_part1.wls}, 29 checks, 2.4 seconds) covered the equations with first derivatives only; this second program covers the rest, and in particular the coefficient in (4.48), which fixes how the curvature of the spinor connection is related to the Riemann tensor.
+\textbf{Why it is important.} Item [7](ii) of the author's task requires that every equation of Lord's Section 4 be checked against Lord's own definitions by programs. The first program (\texttt{check\_\allowbreak{}lord\_\allowbreak{}part1.wls}, 29 checks, 2.4 seconds) covered the equations with first derivatives only; this second program covers the rest, and in particular the coefficient in (4.48), which fixes how the curvature of the spinor connection is related to the Riemann tensor.
 
 \textbf{What happened.} The program printed nothing within 360 seconds (its output was buffered by \texttt{tail}). The \texttt{timeout} command sent its stop signal at 360 seconds, but the Wolfram kernel started by WolframScript did not stop; it was found still running after 7 minutes and 3 seconds and was then stopped by hand (\texttt{kill -9} of the three processes: \texttt{timeout}, \texttt{wolframscript}, \texttt{WolframKernel}). No result of this run exists, and none is claimed.
 
@@ -46,6 +46,6 @@ The program represents fields by polynomials in the four coordinates and, in sev
 
 \section*{3. What is done next}
 \addcontentsline{toc}{section}{3. What is done next}
-The program is rewritten with the truncated Taylor arithmetic of Section 2 (same checks, same random seed, same verdict rules) and run again as a new run, with the command given in the handoff file; its result will be reported in the document of the Lord study and in \texttt{reports/lord/checks\_part2\_wolfram.tsv}. This note is not changed by that new run: it records only the run that exceeded the limit.
+The program is rewritten with the truncated Taylor arithmetic of Section 2 (same checks, same random seed, same verdict rules) and run again as a new run, with the command given in the handoff file; its result will be reported in the document of the Lord study and in \texttt{reports/\allowbreak{}lord/\allowbreak{}checks\_\allowbreak{}part2\_\allowbreak{}wolfram.tsv}. This note is not changed by that new run: it records only the run that exceeded the limit.
 
 \end{document}

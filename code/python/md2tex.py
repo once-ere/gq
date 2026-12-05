@@ -113,7 +113,9 @@ def inline(s: str, where: str) -> str:
         if p.startswith("$") and p.endswith("$") and len(p) >= 2:
             out.append(p)                                   # mathematics: unchanged
         elif p.startswith("`") and p.endswith("`"):
-            out.append(r"\texttt{" + escape_text(p[1:-1], where) + "}")
+            # code (file names, commands): allow a line break after "_" and "/"
+            code = escape_text(p[1:-1], where).replace(r"\_", r"\_\allowbreak{}").replace("/", r"/\allowbreak{}")
+            out.append(r"\texttt{" + code + "}")
         else:
             out.append(text_markup(p, where))
     return "".join(out)
@@ -125,6 +127,10 @@ def text_markup(p: str, where: str) -> str:
     out = []
     for q in parts:
         m = re.fullmatch(r"\[([^\]]+)\]\(([^)]+)\)", q)
+        # a link only if the target looks like an address (as "https://..." or "docs/x.pdf");
+        # text such as "item [7](iv)" is not a link
+        if m and not re.search(r"://|/|\.[A-Za-z]{2,4}$", m.group(2)):
+            m = None
         if m:
             out.append(text_markup(m.group(1), where) + r" (\url{" + m.group(2) + "})")
             continue
@@ -207,7 +213,9 @@ def table_to_latex(rows: list[str], where: str) -> str:
     lines.append(" & ".join(r"\textbf{" + cell(h) + "}" for h in header) + r" \\")
     lines.append(r"\midrule\endhead")
     for r in body:
-        lines.append(" & ".join(cell(c) for c in r) + r" \\")
+        # "{}" in front of every row: a row that began with "[" would otherwise be
+        # read by LaTeX as the optional argument of the "\\" that ends the row before
+        lines.append("{}" + " & ".join(cell(c) for c in r) + r" \\")
     lines.append(r"\bottomrule")
     lines.append(r"\end{longtable}}")
     return "\n".join(lines)
