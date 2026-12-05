@@ -7,7 +7,11 @@ Date: 5 December 2026, version 1
 Repository `https://github.com/once-ere/gq.git`, branch `main`, folder `/Users/nsh/Developer/github/gq` on the computer
 M5MAX. Done: the MASTER provenance of symbols (version 1); Lord's study with program checks and the dictionary (item [7]
 (i)-(iv)); the task record `TASK_RECORD.md` (read it first: it states the task, the decisions and what must be remembered
-about Lord's paper). Not done: items [1]-[6], [7](v)-(vi), [8].
+about Lord's paper); the dark-sector document `docs/S1_dark_sector.md` (items [1]-[3], first part) and the superfluid
+document `docs/S4_superfluid.md` (items [4], [5], first part), each with programs in Rust, Python and Wolfram that agree.
+Not done: the rest of item [5] (amplitude-mode kinetic term, gauge-boson masses of the second breaking, time evolution,
+derivation of the pairing coupling), items [3] and [6] (dark matter and dark energy), [7](v)-(vi), [8]. Steps 1 and 2 of
+Section 2 below are therefore done in their first part; continue with what is listed here as not done.
 
 ## 2. Next steps, in order
 

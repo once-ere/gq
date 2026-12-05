@@ -6,6 +6,7 @@
 \usepackage{amsmath,amssymb,amsfonts,mathrsfs,bm}
 \usepackage{longtable,booktabs,array}
 \usepackage{graphicx}
+\usepackage{caption}
 \usepackage{xcolor}
 \usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
 \usepackage{fancyvrb}
@@ -34,7 +35,7 @@ This is the task record of PROJECT gq: what the author asked for, what has been 
 \section*{3. Status (5 December 2026)}
 \addcontentsline{toc}{section}{3. Status (5 December 2026)}
 {\small
-\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr 0.222\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.326\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.452\linewidth-2\tabcolsep\relax}}
+\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr 0.183\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.309\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.508\linewidth-2\tabcolsep\relax}}
 \toprule
 \textbf{item} & \textbf{status} & \textbf{where} \\
 \midrule\endhead
@@ -43,8 +44,11 @@ This is the task record of PROJECT gq: what the author asked for, what has been 
 {}[7](ii) checks of Lord's Section 4 & done: 44 exact Wolfram checks, 17 Rust checks, all verdicts agree & \texttt{code/\allowbreak{}wolfram/\allowbreak{}check\_\allowbreak{}\allowbreak{}lord\_\allowbreak{}\allowbreak{}part1.wls}, \texttt{check\_\allowbreak{}\allowbreak{}lord\_\allowbreak{}\allowbreak{}part2.wls}, \texttt{code/\allowbreak{}rust/\allowbreak{}lord\_\allowbreak{}\allowbreak{}check}, \texttt{reports/\allowbreak{}lord/\allowbreak{}} \\
 {}[7](iii) remember & done: this file, \texttt{HANDOFF.md}, memory note & Section 5 \\
 {}[7](iv) dictionary & done, 8 exact checks & \texttt{code/\allowbreak{}wolfram/\allowbreak{}check\_\allowbreak{}\allowbreak{}lord\_\allowbreak{}\allowbreak{}dictionary.wls}; study, Section 8 \\
-{}[1]-\allowbreak{}[3] & design proposed in the registry (version 1); documents not yet written & \texttt{docs/\allowbreak{}MASTER\_\allowbreak{}\allowbreak{}provenance.md}, Section 2.5 \\
-{}[4], [5], [6], [7](v), [7](vi), [8] & not started &  \\
+{}[1]-\allowbreak{}[3], first part & done: dark spinor, group, potential, first breaking (three programs agree to 9 digits), zeugon and the pair it binds & \texttt{docs/\allowbreak{}S1\_\allowbreak{}\allowbreak{}dark\_\allowbreak{}\allowbreak{}sector.md}; \texttt{code/\allowbreak{}wolfram/\allowbreak{}check\_\allowbreak{}\allowbreak{}dark\_\allowbreak{}\allowbreak{}sector.wls}, \texttt{code/\allowbreak{}rust/\allowbreak{}dark\_\allowbreak{}\allowbreak{}breaking}, \texttt{code/\allowbreak{}python/\allowbreak{}dark\_\allowbreak{}\allowbreak{}breaking.py}, \texttt{code/\allowbreak{}wolfram/\allowbreak{}dark\_\allowbreak{}\allowbreak{}breaking.wls}; \texttt{reports/\allowbreak{}dark/\allowbreak{}} \\
+{}[4] and [5], first part & done: superfluid by HS, CJT and KS (three programs agree: gap $0.0943713$ in units of the cutoff), effective potentials, phase-mode Lagrangian & \texttt{docs/\allowbreak{}S4\_\allowbreak{}\allowbreak{}superfluid.md}; \texttt{code/\allowbreak{}rust/\allowbreak{}superfluid}, \texttt{code/\allowbreak{}python/\allowbreak{}superfluid.py}, \texttt{code/\allowbreak{}wolfram/\allowbreak{}superfluid.wls}; \texttt{reports/\allowbreak{}superfluid/\allowbreak{}} \\
+{}[5], rest & not done: kinetic term of the amplitude mode; gauge-\allowbreak{}boson masses of the second breaking; time evolution; derivation of the pairing coupling from zeugon exchange &  \\
+{}[3] and [6]: dark matter and dark energy & not started &  \\
+{}[7](v), [7](vi), [8] & not started &  \\
 \bottomrule
 \end{longtable}}
 \section*{4. Decisions made, and why}

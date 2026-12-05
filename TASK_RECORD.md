@@ -48,8 +48,11 @@ information; ask the author once, when the bibliography is written, whether his 
 | [7](ii) checks of Lord's Section 4 | done: 44 exact Wolfram checks, 17 Rust checks, all verdicts agree | `code/wolfram/check_lord_part1.wls`, `check_lord_part2.wls`, `code/rust/lord_check`, `reports/lord/` |
 | [7](iii) remember | done: this file, `HANDOFF.md`, memory note | Section 5 |
 | [7](iv) dictionary | done, 8 exact checks | `code/wolfram/check_lord_dictionary.wls`; study, Section 8 |
-| [1]-[3] | design proposed in the registry (version 1); documents not yet written | `docs/MASTER_provenance.md`, Section 2.5 |
-| [4], [5], [6], [7](v), [7](vi), [8] | not started | |
+| [1]-[3], first part | done: dark spinor, group, potential, first breaking (three programs agree to 9 digits), zeugon and the pair it binds | `docs/S1_dark_sector.md`; `code/wolfram/check_dark_sector.wls`, `code/rust/dark_breaking`, `code/python/dark_breaking.py`, `code/wolfram/dark_breaking.wls`; `reports/dark/` |
+| [4] and [5], first part | done: superfluid by HS, CJT and KS (three programs agree: gap $0.0943713$ in units of the cutoff), effective potentials, phase-mode Lagrangian | `docs/S4_superfluid.md`; `code/rust/superfluid`, `code/python/superfluid.py`, `code/wolfram/superfluid.wls`; `reports/superfluid/` |
+| [5], rest | not done: kinetic term of the amplitude mode; gauge-boson masses of the second breaking; time evolution; derivation of the pairing coupling from zeugon exchange | |
+| [3] and [6]: dark matter and dark energy | not started | |
+| [7](v), [7](vi), [8] | not started | |
 
 ## 4. Decisions made, and why
 
