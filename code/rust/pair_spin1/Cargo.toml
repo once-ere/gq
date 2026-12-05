@@ -1,0 +1,17 @@
+# PROJECT gq: the forces between a member (+) and a member (-) of the dark spinor
+# in all four spin states of the two particles (spin zero and spin one): the
+# potential V_ds, the zeugon, the heavy bosons of dark isospin, computed with
+# explicit spinors and two-particle states.
+# The program uses the Rust standard library only (no dependency).
+[package]
+name = "pair_spin1"
+version = "1.0.0"
+edition = "2021"
+
+[dependencies]
+
+[profile.release]
+opt-level = 3
+
+# its own workspace, so that cargo does not search the folders above the repository
+[workspace]

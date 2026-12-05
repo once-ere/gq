@@ -1,0 +1,33 @@
+quantity	value
+gamma = 2 (1 + sin^2 theta_star)	3.972749026693e+00
+sigma times g_I	1.604200927366e+01
+contact strength V_c = 1/(2 f^2) - G_P sin^2 theta_star	7.597038213571e+01
+scattering length of the contact terms, kinetic energy q^2/m_star: r_c	9.777239549701e-01
+check V1: hydrogen, largest error of the two lowest eigenvalues	0.000e+00
+g_I = 0.5: ground state: E_b/E_Ry	9.765542260507e-01
+g_I = 0.5: next state of the same kind: E_b/E_Ry	2.470445842295e-01
+g_I = 0.5: ground state with the hard core: E_b/E_Ry	9.741040716083e-01
+g_I = 0.5: ground state: mean radius in units of r_B	1.535995583469e+00
+g_I = 1: ground state: E_b/E_Ry	9.286248251336e-01
+g_I = 1: next state of the same kind: E_b/E_Ry	2.408438896403e-01
+g_I = 1: ground state with the hard core: E_b/E_Ry	9.227019317581e-01
+g_I = 1: ground state: mean radius in units of r_B	1.615125948057e+00
+g_I = 1.5: ground state: E_b/E_Ry	8.749753222785e-01
+g_I = 1.5: next state of the same kind: E_b/E_Ry	2.336329962584e-01
+g_I = 1.5: ground state with the hard core: E_b/E_Ry	8.664463218397e-01
+g_I = 1.5: ground state: mean radius in units of r_B	1.713804540888e+00
+g_I = 2: ground state: E_b/E_Ry	8.227870720723e-01
+g_I = 2: next state of the same kind: E_b/E_Ry	2.263208041051e-01
+g_I = 2: ground state with the hard core: E_b/E_Ry	8.125403555218e-01
+g_I = 2: ground state: mean radius in units of r_B	1.821957987630e+00
+g_I = 3: ground state: E_b/E_Ry	7.305873659145e-01
+g_I = 3: next state of the same kind: E_b/E_Ry	2.125967411910e-01
+g_I = 3: ground state with the hard core: E_b/E_Ry	7.185579901783e-01
+g_I = 3: ground state: mean radius in units of r_B	2.050309684834e+00
+g_I = 4: ground state: E_b/E_Ry	6.553054294794e-01
+g_I = 4: next state of the same kind: E_b/E_Ry	2.005138185893e-01
+g_I = 4: ground state with the hard core: E_b/E_Ry	6.425326165738e-01
+g_I = 4: ground state: mean radius in units of r_B	2.283922996676e+00
+check V2: largest change of a binding energy between the two largest bases	2.978e-09
+check V3: largest difference of a binding energy from the Rust program	2.368e-09
+all checks pass (1 = yes)	1

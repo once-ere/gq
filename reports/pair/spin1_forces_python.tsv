@@ -1,0 +1,485 @@
+quantity	value
+case 1 <0|0> vds re	-5.835684457149e-01
+case 1 <0|0> vds im	7.404837758529e-34
+case 1 <0|0> zrho re	-1.868381924010e-01
+case 1 <0|0> zrho im	4.654337571844e-35
+case 1 <0|0> yt re	1.304883729650e-01
+case 1 <0|0> yt im	9.850015019784e-35
+case 1 <0|0> ys trace re	-1.166841489844e+00
+case 1 <0|0> ys trace im	6.100557477759e-35
+case 1 <0|0> ys longitudinal re	-5.047422888767e-02
+case 1 <0|0> ys longitudinal im	4.330726346196e-35
+case 1 <0|1> vds re	2.559141867058e-17
+case 1 <0|1> vds im	-1.333563443540e-17
+case 1 <0|1> zrho re	-2.863447875108e-19
+case 1 <0|1> zrho im	-5.119773290678e-18
+case 1 <0|1> yt re	-1.148615302127e-19
+case 1 <0|1> yt im	1.511991701960e-20
+case 1 <0|1> ys trace re	-9.773328789556e-19
+case 1 <0|1> ys trace im	-3.110869667408e-17
+case 1 <0|1> ys longitudinal re	-2.187792070011e-19
+case 1 <0|1> ys longitudinal im	-1.353300605352e-18
+case 1 <0|2> vds re	2.436556310055e-18
+case 1 <0|2> vds im	-1.245965807119e-18
+case 1 <0|2> zrho re	3.574553732261e-19
+case 1 <0|2> zrho im	-5.492619463643e-18
+case 1 <0|2> yt re	-3.521403745387e-20
+case 1 <0|2> yt im	2.612470796102e-18
+case 1 <0|2> ys trace re	8.784973206046e-19
+case 1 <0|2> ys trace im	-2.299762344415e-17
+case 1 <0|2> ys longitudinal re	3.262791706829e-19
+case 1 <0|2> ys longitudinal im	-1.627164389923e-18
+case 1 <0|3> vds re	-1.002270957487e-18
+case 1 <0|3> vds im	-3.066550832711e-18
+case 1 <0|3> zrho re	2.353788426587e-20
+case 1 <0|3> zrho im	-1.211259032800e-18
+case 1 <0|3> yt re	-8.032889901525e-19
+case 1 <0|3> yt im	1.027759830375e-18
+case 1 <0|3> ys trace re	-9.896576234396e-18
+case 1 <0|3> ys trace im	-3.122514572579e-18
+case 1 <0|3> ys longitudinal re	-8.684122792864e-19
+case 1 <0|3> ys longitudinal im	-2.618025921799e-19
+case 1 <1|0> vds re	-5.511565449395e-18
+case 1 <1|0> vds im	-2.361060366490e-17
+case 1 <1|0> zrho re	-2.616248298521e-18
+case 1 <1|0> zrho im	-4.703331848787e-18
+case 1 <1|0> yt re	7.179756069163e-20
+case 1 <1|0> yt im	5.436975160427e-19
+case 1 <1|0> ys trace re	-1.056389332521e-17
+case 1 <1|0> ys trace im	-1.807944024540e-17
+case 1 <1|0> ys longitudinal re	-5.576312234614e-19
+case 1 <1|0> ys longitudinal im	-1.240612627390e-19
+case 1 <1|1> vds re	-9.747796920916e-01
+case 1 <1|1> vds im	-0.000000000000e+00
+case 1 <1|1> zrho re	-1.818358481776e-01
+case 1 <1|1> zrho im	0.000000000000e+00
+case 1 <1|1> yt re	9.927884177128e-02
+case 1 <1|1> yt im	0.000000000000e+00
+case 1 <1|1> ys trace re	-4.988620258803e-01
+case 1 <1|1> ys trace im	2.195509399283e-18
+case 1 <1|1> ys longitudinal re	2.166361096512e-02
+case 1 <1|1> ys longitudinal im	5.248216141188e-19
+case 1 <1|2> vds re	-1.345832957025e-01
+case 1 <1|2> vds im	-0.000000000000e+00
+case 1 <1|2> zrho re	2.700539259242e-02
+case 1 <1|2> zrho im	0.000000000000e+00
+case 1 <1|2> yt re	-7.637596492020e-03
+case 1 <1|2> yt im	0.000000000000e+00
+case 1 <1|2> ys trace re	7.419847539554e-02
+case 1 <1|2> ys trace im	-1.149254302835e-17
+case 1 <1|2> ys longitudinal re	-1.320653431457e-02
+case 1 <1|2> ys longitudinal im	-1.426810058991e-18
+case 1 <1|3> vds re	-1.407694777440e-01
+case 1 <1|3> vds im	-4.191156490917e-18
+case 1 <1|3> zrho re	-3.339076561185e-02
+case 1 <1|3> zrho im	-4.578986242356e-19
+case 1 <1|3> yt re	8.433619730247e-02
+case 1 <1|3> yt im	9.661542924832e-19
+case 1 <1|3> ys trace re	-2.075018873169e-01
+case 1 <1|3> ys trace im	-6.021765714410e-18
+case 1 <1|3> ys longitudinal re	4.363396834067e-02
+case 1 <1|3> ys longitudinal im	-2.823969437795e-19
+case 1 <2|0> vds re	4.144971950732e-18
+case 1 <2|0> vds im	5.511565449395e-18
+case 1 <2|0> zrho re	5.008385791434e-19
+case 1 <2|0> zrho im	-2.587922129410e-18
+case 1 <2|0> yt re	5.436975160427e-19
+case 1 <2|0> yt im	-3.541244512645e-18
+case 1 <2|0> ys trace re	1.002517990340e-18
+case 1 <2|0> ys trace im	5.359722897284e-18
+case 1 <2|0> ys longitudinal re	1.665049194871e-19
+case 1 <2|0> ys longitudinal im	-2.360047667980e-19
+case 1 <2|1> vds re	2.416566281031e-01
+case 1 <2|1> vds im	-0.000000000000e+00
+case 1 <2|1> zrho re	-2.514862726931e-02
+case 1 <2|1> zrho im	0.000000000000e+00
+case 1 <2|1> yt re	-8.349819422887e-02
+case 1 <2|1> yt im	-3.469446951954e-18
+case 1 <2|1> ys trace re	4.575103340893e-02
+case 1 <2|1> ys trace im	-1.604619215279e-17
+case 1 <2|1> ys longitudinal re	-1.176159656943e-02
+case 1 <2|1> ys longitudinal im	-1.045712995362e-18
+case 1 <2|2> vds re	-5.654140333492e-01
+case 1 <2|2> vds im	-1.387778780781e-17
+case 1 <2|2> zrho re	-1.847192955029e-01
+case 1 <2|2> zrho im	0.000000000000e+00
+case 1 <2|2> yt re	1.281872343546e-02
+case 1 <2|2> yt im	0.000000000000e+00
+case 1 <2|2> ys trace re	-3.157558197155e-01
+case 1 <2|2> ys trace im	9.215718466127e-19
+case 1 <2|2> ys longitudinal re	-4.829358254451e-02
+case 1 <2|2> ys longitudinal im	4.675621868844e-20
+case 1 <2|3> vds re	9.203511143208e-02
+case 1 <2|3> vds im	-2.536372656523e-18
+case 1 <2|3> zrho re	-1.244341412422e-02
+case 1 <2|3> zrho im	-1.516139980471e-18
+case 1 <2|3> yt re	9.945324212446e-02
+case 1 <2|3> yt im	-1.275847680102e-19
+case 1 <2|3> ys trace re	-1.175312882152e-01
+case 1 <2|3> ys trace im	6.632490172653e-19
+case 1 <2|3> ys longitudinal re	-8.777386453793e-03
+case 1 <2|3> ys longitudinal im	-3.193024060310e-19
+case 1 <3|0> vds re	3.344156463073e-19
+case 1 <3|0> vds im	-3.733808513832e-18
+case 1 <3|0> zrho re	-3.547691550305e-20
+case 1 <3|0> zrho im	1.302559611423e-18
+case 1 <3|0> yt re	4.442250087862e-19
+case 1 <3|0> yt im	9.600784651188e-19
+case 1 <3|0> ys trace re	-1.079667738137e-17
+case 1 <3|0> ys trace im	2.910921193230e-18
+case 1 <3|0> ys longitudinal re	-1.376991956575e-19
+case 1 <3|0> ys longitudinal im	8.888866646182e-19
+case 1 <3|1> vds re	-2.939104531680e-01
+case 1 <3|1> vds im	-1.046866847910e-17
+case 1 <3|1> zrho re	3.481064497657e-02
+case 1 <3|1> zrho im	-1.088418588227e-18
+case 1 <3|1> yt re	1.410597802826e-02
+case 1 <3|1> yt im	1.706651385434e-18
+case 1 <3|1> ys trace re	-8.688468658022e-04
+case 1 <3|1> ys trace im	-1.111677447104e-18
+case 1 <3|1> ys longitudinal re	4.404543776482e-02
+case 1 <3|1> ys longitudinal im	3.968998043578e-19
+case 1 <3|2> vds re	-5.467659067269e-02
+case 1 <3|2> vds im	7.102977363398e-18
+case 1 <3|2> zrho re	7.615824284142e-03
+case 1 <3|2> zrho im	2.712287247984e-18
+case 1 <3|2> yt re	1.296324146515e-01
+case 1 <3|2> yt im	-2.200349566113e-19
+case 1 <3|2> ys trace re	-1.075919839255e-01
+case 1 <3|2> ys trace im	-4.130813132373e-19
+case 1 <3|2> ys longitudinal re	-6.400399848399e-03
+case 1 <3|2> ys longitudinal im	1.245261824192e-19
+case 1 <3|3> vds re	-6.992497528851e-01
+case 1 <3|3> vds im	-2.155979469833e-18
+case 1 <3|3> zrho re	-1.834086376278e-01
+case 1 <3|3> zrho im	-1.539256625650e-19
+case 1 <3|3> yt re	-4.865586763782e-03
+case 1 <3|3> yt im	-6.000337642432e-19
+case 1 <3|3> ys trace re	-3.245246890052e-01
+case 1 <3|3> ys trace im	1.387774198888e-21
+case 1 <3|3> ys longitudinal re	-2.380508508052e-02
+case 1 <3|3> ys longitudinal im	2.635536117610e-19
+case 2 <0|0> vds re	-2.939902703391e-01
+case 2 <0|0> vds im	-0.000000000000e+00
+case 2 <0|0> zrho re	-1.917723934300e-01
+case 2 <0|0> zrho im	0.000000000000e+00
+case 2 <0|0> yt re	1.200944385506e-01
+case 2 <0|0> yt im	0.000000000000e+00
+case 2 <0|0> ys trace re	-1.139716684348e+00
+case 2 <0|0> ys trace im	0.000000000000e+00
+case 2 <0|0> ys longitudinal re	-8.430411145903e-02
+case 2 <0|0> ys longitudinal im	0.000000000000e+00
+case 2 <0|1> vds re	-0.000000000000e+00
+case 2 <0|1> vds im	-0.000000000000e+00
+case 2 <0|1> zrho re	0.000000000000e+00
+case 2 <0|1> zrho im	0.000000000000e+00
+case 2 <0|1> yt re	0.000000000000e+00
+case 2 <0|1> yt im	0.000000000000e+00
+case 2 <0|1> ys trace re	0.000000000000e+00
+case 2 <0|1> ys trace im	0.000000000000e+00
+case 2 <0|1> ys longitudinal re	0.000000000000e+00
+case 2 <0|1> ys longitudinal im	0.000000000000e+00
+case 2 <0|2> vds re	-0.000000000000e+00
+case 2 <0|2> vds im	-0.000000000000e+00
+case 2 <0|2> zrho re	0.000000000000e+00
+case 2 <0|2> zrho im	0.000000000000e+00
+case 2 <0|2> yt re	0.000000000000e+00
+case 2 <0|2> yt im	0.000000000000e+00
+case 2 <0|2> ys trace re	0.000000000000e+00
+case 2 <0|2> ys trace im	0.000000000000e+00
+case 2 <0|2> ys longitudinal re	0.000000000000e+00
+case 2 <0|2> ys longitudinal im	0.000000000000e+00
+case 2 <0|3> vds re	-0.000000000000e+00
+case 2 <0|3> vds im	-0.000000000000e+00
+case 2 <0|3> zrho re	0.000000000000e+00
+case 2 <0|3> zrho im	0.000000000000e+00
+case 2 <0|3> yt re	0.000000000000e+00
+case 2 <0|3> yt im	0.000000000000e+00
+case 2 <0|3> ys trace re	8.673617379884e-19
+case 2 <0|3> ys trace im	0.000000000000e+00
+case 2 <0|3> ys longitudinal re	1.387778780781e-19
+case 2 <0|3> ys longitudinal im	0.000000000000e+00
+case 2 <1|0> vds re	-0.000000000000e+00
+case 2 <1|0> vds im	-0.000000000000e+00
+case 2 <1|0> zrho re	0.000000000000e+00
+case 2 <1|0> zrho im	0.000000000000e+00
+case 2 <1|0> yt re	0.000000000000e+00
+case 2 <1|0> yt im	0.000000000000e+00
+case 2 <1|0> ys trace re	0.000000000000e+00
+case 2 <1|0> ys trace im	0.000000000000e+00
+case 2 <1|0> ys longitudinal re	0.000000000000e+00
+case 2 <1|0> ys longitudinal im	0.000000000000e+00
+case 2 <1|1> vds re	-7.209170675133e-01
+case 2 <1|1> vds im	-0.000000000000e+00
+case 2 <1|1> zrho re	-1.827189008149e-01
+case 2 <1|1> zrho im	0.000000000000e+00
+case 2 <1|1> yt re	-4.979267873211e-03
+case 2 <1|1> yt im	0.000000000000e+00
+case 2 <1|1> ys trace re	-3.604585337566e-01
+case 2 <1|1> ys trace im	0.000000000000e+00
+case 2 <1|1> ys longitudinal re	-1.387778780781e-17
+case 2 <1|1> ys longitudinal im	6.938893903907e-20
+case 2 <1|2> vds re	-5.782955627543e-02
+case 2 <1|2> vds im	-0.000000000000e+00
+case 2 <1|2> zrho re	0.000000000000e+00
+case 2 <1|2> zrho im	0.000000000000e+00
+case 2 <1|2> yt re	2.891477813772e-02
+case 2 <1|2> yt im	0.000000000000e+00
+case 2 <1|2> ys trace re	-2.891477813772e-02
+case 2 <1|2> ys trace im	0.000000000000e+00
+case 2 <1|2> ys longitudinal re	0.000000000000e+00
+case 2 <1|2> ys longitudinal im	-6.938893903907e-19
+case 2 <1|3> vds re	-2.329104262799e-01
+case 2 <1|3> vds im	-0.000000000000e+00
+case 2 <1|3> zrho re	-5.822760656997e-02
+case 2 <1|3> zrho im	0.000000000000e+00
+case 2 <1|3> yt re	1.164552131399e-01
+case 2 <1|3> yt im	0.000000000000e+00
+case 2 <1|3> ys trace re	-3.493656394198e-01
+case 2 <1|3> ys trace im	0.000000000000e+00
+case 2 <1|3> ys longitudinal re	8.430411145903e-02
+case 2 <1|3> ys longitudinal im	0.000000000000e+00
+case 2 <2|0> vds re	-0.000000000000e+00
+case 2 <2|0> vds im	-0.000000000000e+00
+case 2 <2|0> zrho re	0.000000000000e+00
+case 2 <2|0> zrho im	0.000000000000e+00
+case 2 <2|0> yt re	0.000000000000e+00
+case 2 <2|0> yt im	0.000000000000e+00
+case 2 <2|0> ys trace re	0.000000000000e+00
+case 2 <2|0> ys trace im	0.000000000000e+00
+case 2 <2|0> ys longitudinal re	0.000000000000e+00
+case 2 <2|0> ys longitudinal im	0.000000000000e+00
+case 2 <2|1> vds re	7.912366484462e-02
+case 2 <2|1> vds im	-0.000000000000e+00
+case 2 <2|1> zrho re	0.000000000000e+00
+case 2 <2|1> zrho im	0.000000000000e+00
+case 2 <2|1> yt re	-3.956183242231e-02
+case 2 <2|1> yt im	0.000000000000e+00
+case 2 <2|1> ys trace re	3.956183242231e-02
+case 2 <2|1> ys trace im	0.000000000000e+00
+case 2 <2|1> ys longitudinal re	0.000000000000e+00
+case 2 <2|1> ys longitudinal im	6.938893903907e-19
+case 2 <2|2> vds re	-2.876432345494e-01
+case 2 <2|2> vds im	-0.000000000000e+00
+case 2 <2|2> zrho re	-1.917723934300e-01
+case 2 <2|2> zrho im	0.000000000000e+00
+case 2 <2|2> yt re	1.096424698345e-01
+case 2 <2|2> yt im	0.000000000000e+00
+case 2 <2|2> ys trace re	-3.767320435546e-01
+case 2 <2|2> ys trace im	0.000000000000e+00
+case 2 <2|2> ys longitudinal re	-8.430411145903e-02
+case 2 <2|2> ys longitudinal im	6.938893903907e-20
+case 2 <2|3> vds re	5.782955627543e-02
+case 2 <2|3> vds im	-0.000000000000e+00
+case 2 <2|3> zrho re	0.000000000000e+00
+case 2 <2|3> zrho im	0.000000000000e+00
+case 2 <2|3> yt re	-2.891477813772e-02
+case 2 <2|3> yt im	0.000000000000e+00
+case 2 <2|3> ys trace re	2.891477813772e-02
+case 2 <2|3> ys trace im	0.000000000000e+00
+case 2 <2|3> ys longitudinal re	0.000000000000e+00
+case 2 <2|3> ys longitudinal im	0.000000000000e+00
+case 2 <3|0> vds re	-0.000000000000e+00
+case 2 <3|0> vds im	-0.000000000000e+00
+case 2 <3|0> zrho re	0.000000000000e+00
+case 2 <3|0> zrho im	0.000000000000e+00
+case 2 <3|0> yt re	0.000000000000e+00
+case 2 <3|0> yt im	0.000000000000e+00
+case 2 <3|0> ys trace re	8.673617379884e-19
+case 2 <3|0> ys trace im	0.000000000000e+00
+case 2 <3|0> ys longitudinal re	1.387778780781e-19
+case 2 <3|0> ys longitudinal im	0.000000000000e+00
+case 2 <3|1> vds re	-6.923842430501e-01
+case 2 <3|1> vds im	-0.000000000000e+00
+case 2 <3|1> zrho re	5.822760656997e-02
+case 2 <3|1> zrho im	0.000000000000e+00
+case 2 <3|1> yt re	1.132816952451e-01
+case 2 <3|1> yt im	0.000000000000e+00
+case 2 <3|1> ys trace re	-1.132816952451e-01
+case 2 <3|1> ys trace im	0.000000000000e+00
+case 2 <3|1> ys longitudinal re	8.430411145903e-02
+case 2 <3|1> ys longitudinal im	0.000000000000e+00
+case 2 <3|2> vds re	-7.912366484462e-02
+case 2 <3|2> vds im	-0.000000000000e+00
+case 2 <3|2> zrho re	0.000000000000e+00
+case 2 <3|2> zrho im	0.000000000000e+00
+case 2 <3|2> yt re	3.956183242231e-02
+case 2 <3|2> yt im	0.000000000000e+00
+case 2 <3|2> ys trace re	-3.956183242231e-02
+case 2 <3|2> ys trace im	0.000000000000e+00
+case 2 <3|2> ys longitudinal re	0.000000000000e+00
+case 2 <3|2> ys longitudinal im	0.000000000000e+00
+case 2 <3|3> vds re	-7.209170675133e-01
+case 2 <3|3> vds im	-0.000000000000e+00
+case 2 <3|3> zrho re	-1.827189008149e-01
+case 2 <3|3> zrho im	0.000000000000e+00
+case 2 <3|3> yt re	-4.979267873211e-03
+case 2 <3|3> yt im	0.000000000000e+00
+case 2 <3|3> ys trace re	-3.604585337566e-01
+case 2 <3|3> ys trace im	0.000000000000e+00
+case 2 <3|3> ys longitudinal re	0.000000000000e+00
+case 2 <3|3> ys longitudinal im	0.000000000000e+00
+case 3 <0|0> vds re	6.194078836017e-01
+case 3 <0|0> vds im	-1.664100823784e-34
+case 3 <0|0> zrho re	-1.882585222084e-01
+case 3 <0|0> zrho im	-3.202278618933e-34
+case 3 <0|0> yt re	1.249422747694e-01
+case 3 <0|0> yt im	1.410625975342e-36
+case 3 <0|0> ys trace re	-9.792412570701e-01
+case 3 <0|0> ys trace im	2.027726684778e-34
+case 3 <0|0> ys longitudinal re	-2.097719389997e-01
+case 3 <0|0> ys longitudinal im	3.295674393981e-35
+case 3 <0|1> vds re	3.739263963090e-17
+case 3 <0|1> vds im	-4.093263946591e-17
+case 3 <0|1> zrho re	4.639774215954e-18
+case 3 <0|1> zrho im	4.502879431268e-18
+case 3 <0|1> yt re	8.588418486529e-19
+case 3 <0|1> yt im	4.118670007234e-18
+case 3 <0|1> ys trace re	6.972803651473e-18
+case 3 <0|1> ys trace im	-8.264774800342e-19
+case 3 <0|1> ys longitudinal re	3.468080718420e-18
+case 3 <0|1> ys longitudinal im	8.381642047895e-18
+case 3 <0|2> vds re	-2.904079130552e-17
+case 3 <0|2> vds im	-7.230511742085e-18
+case 3 <0|2> zrho re	1.928459041785e-18
+case 3 <0|2> zrho im	8.593557137592e-18
+case 3 <0|2> yt re	9.873796151832e-20
+case 3 <0|2> yt im	-4.277929168692e-18
+case 3 <0|2> ys trace re	-4.676046598376e-18
+case 3 <0|2> ys trace im	1.577624319196e-17
+case 3 <0|2> ys longitudinal re	1.943629596876e-18
+case 3 <0|2> ys longitudinal im	8.153329552443e-18
+case 3 <0|3> vds re	2.952988093427e-17
+case 3 <0|3> vds im	5.162861911977e-17
+case 3 <0|3> zrho re	-1.709146045114e-18
+case 3 <0|3> zrho im	-3.083893416169e-18
+case 3 <0|3> yt re	-3.007479332693e-19
+case 3 <0|3> yt im	-3.019418021669e-18
+case 3 <0|3> ys trace re	-1.959289455569e-19
+case 3 <0|3> ys trace im	1.039188154424e-17
+case 3 <0|3> ys longitudinal re	2.443390358724e-18
+case 3 <0|3> ys longitudinal im	-5.865859979158e-18
+case 3 <1|0> vds re	-2.533484246231e-18
+case 3 <1|0> vds im	3.109648539964e-18
+case 3 <1|0> zrho re	9.381338113335e-19
+case 3 <1|0> zrho im	-2.941919713915e-18
+case 3 <1|0> yt re	-4.228783857639e-20
+case 3 <1|0> yt im	-1.752732934584e-18
+case 3 <1|0> ys trace re	-3.590833002640e-20
+case 3 <1|0> ys trace im	-1.604837495652e-18
+case 3 <1|0> ys longitudinal re	4.518589159422e-19
+case 3 <1|0> ys longitudinal im	-3.191073091811e-18
+case 3 <1|1> vds re	6.513424808220e-01
+case 3 <1|1> vds im	-0.000000000000e+00
+case 3 <1|1> zrho re	-1.604611701308e-01
+case 3 <1|1> zrho im	0.000000000000e+00
+case 3 <1|1> yt re	-9.537552941463e-02
+case 3 <1|1> yt im	2.602085213965e-18
+case 3 <1|1> ys trace re	2.823986051078e-02
+case 3 <1|1> ys trace im	7.762209928638e-18
+case 3 <1|1> ys longitudinal re	-1.681570202864e-01
+case 3 <1|1> ys longitudinal im	-2.775184867066e-18
+case 3 <1|2> vds re	7.326445729568e-02
+case 3 <1|2> vds im	-0.000000000000e+00
+case 3 <1|2> zrho re	5.702321547953e-02
+case 3 <1|2> zrho im	0.000000000000e+00
+case 3 <1|2> yt re	-7.771692389132e-02
+case 3 <1|2> yt im	-3.157738827364e-18
+case 3 <1|2> ys trace re	2.334494073674e-01
+case 3 <1|2> ys trace im	2.581756423231e-18
+case 3 <1|2> ys longitudinal re	-4.237971926894e-02
+case 3 <1|2> ys longitudinal im	2.183921988565e-18
+case 3 <1|3> vds re	5.847983919034e-02
+case 3 <1|3> vds im	1.309303801718e-17
+case 3 <1|3> zrho re	8.026105506863e-02
+case 3 <1|3> zrho im	-1.528931242383e-18
+case 3 <1|3> yt re	2.177521881178e-02
+case 3 <1|3> yt im	3.017282428593e-20
+case 3 <1|3> ys trace re	2.189901023127e-01
+case 3 <1|3> ys trace im	5.199637289507e-18
+case 3 <1|3> ys longitudinal re	-1.180315310193e-01
+case 3 <1|3> ys longitudinal im	5.827785236377e-18
+case 3 <2|0> vds re	3.109648539964e-18
+case 3 <2|0> vds im	-1.134430356158e-17
+case 3 <2|0> zrho re	5.275272380387e-19
+case 3 <2|0> zrho im	2.531313140620e-18
+case 3 <2|0> yt re	-1.800945860725e-20
+case 3 <2|0> yt im	-1.692435637400e-18
+case 3 <2|0> ys trace re	-2.472199233641e-18
+case 3 <2|0> ys trace im	1.304633439985e-17
+case 3 <2|0> ys longitudinal re	-1.395634294175e-18
+case 3 <2|0> ys longitudinal im	2.436455671559e-18
+case 3 <2|1> vds re	3.546275316390e-01
+case 3 <2|1> vds im	2.775557561563e-17
+case 3 <2|1> zrho re	-4.244568379872e-02
+case 3 <2|1> zrho im	0.000000000000e+00
+case 3 <2|1> yt re	-6.709965492744e-02
+case 3 <2|1> yt im	2.263272035063e-18
+case 3 <2|1> ys trace re	2.389433984704e-02
+case 3 <2|1> ys trace im	5.082197683526e-19
+case 3 <2|1> ys longitudinal re	-5.973637883212e-02
+case 3 <2|1> ys longitudinal im	-1.281323679971e-18
+case 3 <2|2> vds re	2.318017055886e-01
+case 3 <2|2> vds im	-1.387778780781e-17
+case 3 <2|2> zrho re	-1.785401677545e-01
+case 3 <2|2> zrho im	-3.469446951954e-18
+case 3 <2|2> yt re	9.508466011896e-02
+case 3 <2|2> yt im	-4.336808689942e-18
+case 3 <2|2> ys trace re	-2.939418554599e-01
+case 3 <2|2> ys trace im	7.721552347170e-18
+case 3 <2|2> ys longitudinal re	-1.465267272297e-01
+case 3 <2|2> ys longitudinal im	-3.793657282845e-18
+case 3 <2|3> vds re	-9.737110441820e-01
+case 3 <2|3> vds im	-7.634558284299e-18
+case 3 <2|3> zrho re	4.198861285082e-02
+case 3 <2|3> zrho im	-2.810791846373e-19
+case 3 <2|3> yt re	4.546554457203e-02
+case 3 <2|3> yt im	1.474510721991e-19
+case 3 <2|3> ys trace re	-1.755258982430e-01
+case 3 <2|3> ys trace im	-2.903608235867e-18
+case 3 <2|3> ys longitudinal re	1.377161923778e-01
+case 3 <2|3> ys longitudinal im	6.956770656345e-19
+case 3 <3|0> vds re	-3.122902567380e-17
+case 3 <3|0> vds im	2.138928178674e-18
+case 3 <3|0> zrho re	6.965071921339e-20
+case 3 <3|0> zrho im	-4.055797183533e-18
+case 3 <3|0> yt re	-1.637882892833e-19
+case 3 <3|0> yt im	2.447295663197e-18
+case 3 <3|0> ys trace re	-2.583945747989e-17
+case 3 <3|0> ys trace im	-1.485807790299e-17
+case 3 <3|0> ys longitudinal re	-5.490297996968e-18
+case 3 <3|0> ys longitudinal im	-1.780816443092e-18
+case 3 <3|1> vds re	5.267418872989e-01
+case 3 <3|1> vds im	8.580231885108e-18
+case 3 <3|1> zrho re	-8.883607370440e-02
+case 3 <3|1> zrho im	-6.050881374264e-19
+case 3 <3|1> yt re	4.485216518796e-02
+case 3 <3|1> yt im	-9.008812714300e-19
+case 3 <3|1> ys trace re	-1.422811016095e-01
+case 3 <3|1> ys trace im	4.887482283424e-18
+case 3 <3|1> ys longitudinal re	-1.102680731858e-01
+case 3 <3|1> ys longitudinal im	4.491963058187e-18
+case 3 <3|2> vds re	-6.551970821190e-01
+case 3 <3|2> vds im	-1.010185238240e-17
+case 3 <3|2> zrho re	-1.769272671613e-02
+case 3 <3|2> zrho im	5.902667552727e-20
+case 3 <3|2> yt re	-2.301215277814e-02
+case 3 <3|2> yt im	6.927731543175e-20
+case 3 <3|2> ys trace re	-2.264108800268e-01
+case 3 <3|2> ys trace im	7.142880199505e-18
+case 3 <3|2> ys longitudinal re	1.440074442302e-01
+case 3 <3|2> ys longitudinal im	-1.130665467744e-18
+case 3 <3|3> vds re	-9.271309777462e-01
+case 3 <3|3> vds im	-1.844360753453e-18
+case 3 <3|3> zrho re	-1.650345134032e-01
+case 3 <3|3> zrho im	-1.408862883973e-18
+case 3 <3|3> yt re	1.143210222445e-01
+case 3 <3|3> yt im	4.557002688646e-19
+case 3 <3|3> ys trace re	-5.869849863718e-01
+case 3 <3|3> ys trace im	-3.564225645280e-18
+case 3 <3|3> ys longitudinal re	1.053901059582e-01
+case 3 <3|3> ys longitudinal im	2.541002115058e-19
+check J1: largest deviation (the four pair states are orthonormal (at rest and for moving particles))	1.110e-15
+check J2: largest deviation (particles at rest: V_ds -s^2 and zeugon -1/4 in all four spin states; heavy bosons T = +c^2/2 (spin zero), -c^2/2 (spin one), S_ij as in check W5)	8.882e-16
+check J3: largest deviation (moving particles, benchmark, three pairs of momenta, 4x4 spin states, five quantities: difference from the Rust program)	3.197e-13
+all checks pass (1 = yes)	1
