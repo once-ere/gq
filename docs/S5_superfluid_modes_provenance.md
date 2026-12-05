@@ -36,9 +36,9 @@ changes its fingerprint each time it is made again, although its content stays t
 <!-- GQ:HASH docs/S5_superfluid_modes.md docs/S5_superfluid_modes.tex reports/modes/results_rust.tsv reports/modes/kernel_rust.tsv reports/modes/quench_rust.tsv reports/modes/quench_small_rust.tsv reports/modes/zeugon_rust.tsv reports/modes/results_python.tsv reports/modes/checks_wolfram.tsv reports/modes/results_wolfram.tsv reports/pair/checks_wolfram.tsv reports/pair/forces_rust.tsv reports/pair/forces_python.tsv reports/pair/spin1_checks_wolfram.tsv reports/pair/spin1_forces_rust.tsv reports/pair/spin1_forces_python.tsv -->
 ```
 docs/S5_superfluid_modes.md   (314259 bytes)
-    sha256 e22cd40f590a26c4be34cde9782cb2b6ef5dba9ce7ffc7019adfcb6428b2efc7
+    sha256 b60a233fa04f94eb6c2406a315eec09a10e5ccbf6a84f72413ce43a8d17b8342
 docs/S5_superfluid_modes.tex   (322312 bytes)
-    sha256 bd797538d98fd2fee397e606eb8b729556b070f0dde2af50eb39700abc2479ea
+    sha256 f0522b9e8cdd751ec2a9690d20a209a38cfad4eed36297a24cdf734b5bffa98d
 reports/modes/results_rust.tsv   (6135 bytes)
     sha256 d50e009d7c0ff17d0d58173cdb8354a5a405859d7c18c6e79a199fde8302db72
 reports/modes/kernel_rust.tsv   (4421 bytes)
@@ -1119,7 +1119,7 @@ Execution record of the program `modes_rust`:
 program         modes_rust
 language        Rust
 command         cd code/rust/modes && timeout -k 10 360 cargo run --release -q
-started (UTC)   2026-12-05T13:37:01Z
+started (UTC)   2026-12-05T13:48:42Z
 run time        10 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    82
@@ -1475,7 +1475,7 @@ Execution record of the program `modes_python`:
 program         modes_python
 language        Python
 command         timeout -k 10 360 python3 code/python/modes.py
-started (UTC)   2026-12-05T13:37:11Z
+started (UTC)   2026-12-05T13:48:52Z
 run time        2 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    38
@@ -1747,8 +1747,8 @@ Execution record of the program `modes_wolfram`:
 program         modes_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/modes.wls
-started (UTC)   2026-12-05T13:37:13Z
-run time        6 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T13:48:54Z
+run time        5 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    24
 output sha256   188223f3a69abb10b875d33fb64a6c27be453814f05bcab13a70fffab04a0697
@@ -1992,7 +1992,7 @@ Execution record of the program `torsion_wolfram`:
 program         torsion_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/check_torsion.wls
-started (UTC)   2026-12-05T13:35:55Z
+started (UTC)   2026-12-05T13:47:39Z
 run time        2 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    14
@@ -3107,8 +3107,8 @@ Execution record of the program `pair_forces_wolfram`:
 program         pair_forces_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/check_pair_forces.wls
-started (UTC)   2026-12-05T13:37:19Z
-run time        2 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T13:48:59Z
+run time        3 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    10
 output sha256   7ce1cc7e6b77487dba2ec567b887dca940dc5f9e548d68bb7213471206f397d2
@@ -3757,8 +3757,8 @@ Execution record of the program `pair_forces_rust`:
 program         pair_forces_rust
 language        Rust
 command         cd code/rust/pair_forces && timeout -k 10 360 cargo run --release -q
-started (UTC)   2026-12-05T13:37:21Z
-run time        1 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T13:49:02Z
+run time        0 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    51
 output sha256   a2d099324bc7560de53b1f4be6494aca15d147d86fdb93cb4a0a7fc3b95833df
@@ -4231,7 +4231,7 @@ Execution record of the program `pair_forces_python`:
 program         pair_forces_python
 language        Python
 command         timeout -k 10 360 python3 code/python/pair_forces.py
-started (UTC)   2026-12-05T13:37:22Z
+started (UTC)   2026-12-05T13:49:02Z
 run time        0 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    23
@@ -4693,8 +4693,8 @@ Execution record of the program `pair_spin1_wolfram`:
 program         pair_spin1_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/check_pair_spin1.wls
-started (UTC)   2026-12-05T13:37:22Z
-run time        58 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T13:49:03Z
+run time        57 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    15
 output sha256   1cb64110f5f1aa91b9d2287bc7a27c175389c0fe24bb24456627707a9565a5b9
@@ -5376,8 +5376,8 @@ Execution record of the program `pair_spin1_rust`:
 program         pair_spin1_rust
 language        Rust
 command         cd code/rust/pair_spin1 && timeout -k 10 360 cargo run --release -q
-started (UTC)   2026-12-05T13:37:22Z
-run time        0 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T13:49:02Z
+run time        1 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    41
 output sha256   ad8b14d1e603736b6b5f22f461e6c46835bdc314dc3ff301688dfa91e41d4371
@@ -5981,7 +5981,7 @@ Execution record of the program `pair_spin1_python`:
 program         pair_spin1_python
 language        Python
 command         timeout -k 10 360 python3 code/python/pair_spin1.py
-started (UTC)   2026-12-05T13:37:22Z
+started (UTC)   2026-12-05T13:49:03Z
 run time        0 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    30
@@ -6699,7 +6699,7 @@ Execution record of the program `manuscript_symbols_python`:
 program         manuscript_symbols_python
 language        Python
 command         timeout -k 10 360 python3 code/python/manuscript_symbols.py
-started (UTC)   2026-12-05T13:40:28Z
+started (UTC)   2026-12-05T13:52:06Z
 run time        1 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    32

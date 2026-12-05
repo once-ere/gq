@@ -335,14 +335,12 @@ pairs of spin zero (note D3, Section 4.8); the forces in the pair of spin one an
 slow particles (note D4, Section 4.9, document S9); the states with orbital angular momentum one and two (Section
 4.9, document S9 version 2). Next, in this order:
 
-0. *The references of document S9 in the manuscript.* The manuscript names S9 as Supplemental Material, and the
-   journal asks that every reference cited there be in the reference list of the article. The references of S9
-   (Schroedinger 1926; Numerov 1924; Johnson 1978; Ritz 1909; Rarita and Schwinger 1941; Landau and Lifshitz,
-   Quantum Mechanics; Leggett 1980; Nozieres and Schmitt-Rink 1985; Comte and Nozieres 1982; Balian and Werthamer
-   1963; Leggett 1975) are not yet in the list. Add them to `manuscript/toward_quantum_gravity.bib`, compare each
-   with a record on the internet as the other 52 were (Section 5.3 of the provenance file of the manuscript), cite
-   each where it belongs in Section VII of the manuscript, and correct the counts of references in the cover
-   letter, the submission information and the provenance files.
+0. *(Done on 5 December 2026.)* The eleven references of document S9 are in the reference list of the manuscript
+   (63 references), each compared with a record and cited in the subsection on the bound pairs. Names in the list
+   of references are written without accents (the converter to Markdown refuses accent commands there). If the
+   build of the manuscript ever stops after a change of the `.bib` file and then reports "nothing to do": run
+   BibTeX once by hand in `build/latex/toward_quantum_gravity` with the folder `manuscript` on its search path,
+   then run `code/scripts/build_manuscript.sh` again.
 1. *The two-body problem with the cutoff of the model.* In place of the hard core: the momenta of the particles
    limited to $\mathsf k_{\max}$, as everywhere in the model, and the forces for particles of any speed (for spin zero the closed
    forms F3 to F6 exist; for spin one the three programs `pair_spin1` give the matrix elements at any momenta, and

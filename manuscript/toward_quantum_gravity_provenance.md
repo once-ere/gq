@@ -1,6 +1,6 @@
 # Provenance of the manuscript "Toward Quantum Gravity"
 Author: PROJECT gq (prepared for Patrick Lee Nash, Ph.D.)
-Date: 5 December 2026, version 6
+Date: 5 December 2026, version 7
 
 ## 0. What this file is
 
@@ -46,7 +46,7 @@ File `reports/manuscript/build_summary.txt`:
 ```
 lines    10
 bytes    850
-sha256   4033692bd5ee3b5930f3f9edf4ccaa8fddae776bddd5e2a2633484ae3ac44a65
+sha256   1ca939c97d8d69cffc3c3e9c000f9a65e0e69a234ca077c366d99f0871022949
 ```
 
 ~~~~
@@ -56,7 +56,7 @@ appendices                                     4   (counted by tex2md.py)
 displayed equations                          136   (counted by tex2md.py)
 figures                                       13   (counted by tex2md.py)
 tables                                        13   (counted by tex2md.py)
-references                                    52   (the entries \bibcite of the .aux file)
+references                                    63   (the entries \bibcite of the .aux file)
 labels compared with the numbers of LaTeX    122   (tex2md.py; all agree, or nothing is written)
 numbers put into the text by a program       658   (the rows of reports/manuscript/numbers_used.tsv)
 exact checks named in the manuscript         164   (the alias nckexact of numbers_used.tsv)
@@ -70,26 +70,26 @@ made and so changes its fingerprint each time it is made again, although its con
 
 <!-- GQ:HASH manuscript/toward_quantum_gravity.tex manuscript/toward_quantum_gravity.md manuscript/toward_quantum_gravity.bib manuscript/src/part1_front_algebra.tex manuscript/src/part2_gravity_spinor.tex manuscript/src/part3_breaking_superfluid.tex manuscript/src/part4_dynamics_gravity.tex manuscript/src/part5_darksector_conclusions.tex manuscript/src/part6_appendices.tex manuscript/submission/toward_quantum_gravity.tex reports/manuscript/numbers_registry.tsv reports/manuscript/numbers_used.tsv reports/manuscript/symbols_used.tsv reports/manuscript/build_summary.tsv reports/manuscript/abstract.txt reports/manuscript/algebra_rust.tsv reports/manuscript/algebra_values_rust.tsv reports/manuscript/algebra_wolfram.tsv -->
 ```
-manuscript/toward_quantum_gravity.tex   (242964 bytes)
-    sha256 815c7dfbf43f34db0f06b2e1c560b6c0957f2dafca21948932d85f29c5100d51
-manuscript/toward_quantum_gravity.md   (247537 bytes)
-    sha256 516652a66cd5623bb8369d2ff507b86c6a3b7b7776ed67bb2e1d5089137d75a9
-manuscript/toward_quantum_gravity.bib   (16745 bytes)
-    sha256 c3851cb77621e2681f1d7bb8cc1ca2c00e1911b76e90aa7ae14fce2242296d6e
+manuscript/toward_quantum_gravity.tex   (243470 bytes)
+    sha256 7e5b2b8c525e1f2d4e28a9aa75e18db541064199abc848cca07f190458b4a687
+manuscript/toward_quantum_gravity.md   (249376 bytes)
+    sha256 516531f6416d8bea4934809d4cf1a915fc07893345d60fec9b478be613443246
+manuscript/toward_quantum_gravity.bib   (21191 bytes)
+    sha256 aa3436977c6c1f85e027c7cf7c3c6e7cd859e61a56e3492fd749c9b1d3b93737
 manuscript/src/part1_front_algebra.tex   (30095 bytes)
     sha256 d6684492eb2852c88d16a16efdb6c6888638fc21a72d330756ddc9f75d6c9795
 manuscript/src/part2_gravity_spinor.tex   (36964 bytes)
     sha256 3e0f34f3cbe268042a4918d4518db1566c5dddb68bc098c89d0343db2314dcf3
-manuscript/src/part3_breaking_superfluid.tex   (45152 bytes)
-    sha256 cacce5ddeb7000e74af6468ee0f02aa9f4519ad2b7c073a26b96b1926d188762
+manuscript/src/part3_breaking_superfluid.tex   (45658 bytes)
+    sha256 93863fb7bbf98e1473118f5b0c9b838a394daeedaf6924e2a6c935f9446c5dd2
 manuscript/src/part4_dynamics_gravity.tex   (41099 bytes)
     sha256 8e2f79e63d684cdc130ba1fe3a513414e98372b61883fc4025df08724f0fbf3f
 manuscript/src/part5_darksector_conclusions.tex   (38829 bytes)
     sha256 80eb8ecedc91c3bfe9033a9747527dcb1e3d93fadac2a5e6dd727797c41a0d19
 manuscript/src/part6_appendices.tex   (52767 bytes)
     sha256 a7d3a23545f56e587ea98d7d962c42459de3bbd34b532007f5af77c2e42f60e0
-manuscript/submission/toward_quantum_gravity.tex   (276304 bytes)
-    sha256 2425daf2910c46c70f1e63fd9b11f0645ea5b34e60c0e91ea59f71061cae2610
+manuscript/submission/toward_quantum_gravity.tex   (283010 bytes)
+    sha256 97246729ca3cf9ecb3751c61c98b05c56d2be5a2c51f9bd5537a88ec6bb7a211
 reports/manuscript/numbers_registry.tsv   (102180 bytes)
     sha256 3fd8a5232858399e7805e916d47768ff068ae8a304fc22805016bd8b4ecb85ef
 reports/manuscript/numbers_used.tsv   (114255 bytes)
@@ -97,7 +97,7 @@ reports/manuscript/numbers_used.tsv   (114255 bytes)
 reports/manuscript/symbols_used.tsv   (35870 bytes)
     sha256 648f76d9e01553972afeb02055f97a2063a91367ba4ff8ecb7a3ef01a57cabe0
 reports/manuscript/build_summary.tsv   (589 bytes)
-    sha256 c8a3aa41cc9c0a39382af020638f761c76b81d7503fe91dcd0294272d64d9d80
+    sha256 44b888c59dc6304c327d6282e326b82d114c5b78878696a9c9ee236018460125
 reports/manuscript/abstract.txt   (2716 bytes)
     sha256 f4ac9fea8e11cb9477f2205d743b68314a30b8fcfaf86b6235fd6adf7d84f614
 reports/manuscript/algebra_rust.tsv   (3827 bytes)
@@ -144,7 +144,7 @@ executed program; unique symbols; every file complete in itself; Markdown, LaTeX
 | the six earlier documents of the project (on the dark sector, the superfluid, its motion, dark matter and dark energy, Lord's paper, gravity) | the derivations, which the manuscript states again in its own words; no passage refers the reader to them except the one sentence on the Supplemental Material |
 | the author's file on the context M31 (a file of the author; it is not in the repository) | Section II of the manuscript: the matrix of a bi-quaternion, the rule of Cayley and Dickson in his convention, the automorphisms, the matrix of a spinor charge; the names M31, super-loop and Lorentz super-loop, which are his |
 | the paper of E. A. Lord of 1971 (a scan given by the author; it is under copyright and is not in the repository) | Section III of the manuscript. No passage was copied; the construction is stated in the words and symbols of the project, and the numbers of Lord's equations are quoted in square brackets |
-| the internet | (a) the comparison of the 52 references with records (Section 5.3); (b) two abstract pages of arXiv, read directly; (c) the list of subject headings PhySH, for the submission information; (d) summaries, given by a search tool, of pages of the journal on Supplemental Material, on data availability and on the use of AI tools. Nothing was downloaded |
+| the internet | (a) the comparison of the 63 references with records (Section 5.3); (b) two abstract pages of arXiv, read directly; (c) the list of subject headings PhySH, for the submission information; (d) summaries, given by a search tool, of pages of the journal on Supplemental Material, on data availability and on the use of AI tools. Nothing was downloaded |
 
 ## 4. Symbols used in this file
 
@@ -873,8 +873,9 @@ images.
 
 ### 5.3 The references
 
-The manuscript lists 52 references: 50 works of the literature, the sentence on the Supplemental Material, and the
-repository. The entries were first written from the assistant's memory. Then author, title, journal, volume, first
+The manuscript lists 63 references: 61 works of the literature, the sentence on the Supplemental Material, and the
+repository (52 until version 6 of this file; the last paragraph of this section says how the other eleven came
+in). The entries were first written from the assistant's memory. Then author, title, journal, volume, first
 page and year of each were compared with a record on the internet, in most cases through the summaries that a search
 tool gives of the pages it finds; two pages were read directly.
 
@@ -894,6 +895,31 @@ page.
 Nine of the references were added because the journal asks that every reference cited in the Supplemental Material
 be in the list of the article (as summarized by the search tool from the journal's page on Supplemental Material);
 each is also cited in the text where it belongs.
+
+**Eleven references added in version 7 of this file.** The document of the project on the bound pairs of two dark
+spinors was added to the suggested Supplemental Material on 5 December 2026, after the reference list had been made,
+and its own references were not put into the list of the manuscript then. The assistant saw this later on the same
+day, when it prepared the submission information again, and said so in that file. The eleven references are now in
+the list, and each is cited in the subsection on the bound pairs where it belongs. They were compared with records
+in the same way, through the summaries of a search tool; no page was opened.
+
+| reference | what the search showed |
+|:--|:--|
+| Rarita and Schwinger 1941 | a bibliographic record with authors, title, Phys. Rev. 59, pages 436 to 452 and the DOI; two citations in other articles |
+| Johnson 1978 | a record with author, title, J. Chem. Phys. 69, pages 4678 to 4688 |
+| Nozieres and Schmitt-Rink 1985 | the record of the DOI, with authors, title, J. Low Temp. Phys. 59, pages 195 to 211 (one later article cites it with the year 1984; the record of the publisher has 1985) |
+| Balian and Werthamer 1963 | a record with authors, title, Phys. Rev. 131, pages 1553 to 1564 and the DOI |
+| Leggett 1975 | the record of INSPIRE: Rev. Mod. Phys. 47, pages 331 to 414 |
+| Numerov 1924 | an encyclopaedia article and an article of arXiv that cite it: Mon. Not. R. Astron. Soc. 84, pages 592 to 601, with the DOI |
+| Ritz 1909 | the record of a digital mathematics library: J. Reine Angew. Math. 135, pages 1 to 61, and the DOI (one encyclopaedia gives the year 1908) |
+| Schroedinger 1926 | a source that gives Ann. Phys. 79, pages 361 to 376, and a footnote of 1926 that cites the same place; the words "Erste Mitteilung" of the title are from memory |
+| Leggett 1980 | a record of the chapter (title, publisher); an article that cites it with the pages 13 to 27; the record of the book: Modern Trends in the Theory of Condensed Matter, edited by A. Pekalski and J. A. Przystawa, Lecture Notes in Physics 115, Springer 1980 |
+| Landau and Lifshitz, Quantum Mechanics | the table of contents of the third edition, with Section 35, "Fall of a particle to the centre"; a library catalogue gives the year 1977 for the translation with another publisher's name. The publisher and place as cited (Pergamon Press, Oxford) are from memory |
+| Comte and Nozieres 1982 | **only a citation in a later article** (J. Phys. 43, 1069, 1982). The record of the publisher was found for the second part of the same work (Nozieres and Comte, same volume, pages 1083 to 1098). The title of the first part is written from memory and was not confirmed |
+
+Names and titles of these eleven entries are written without accents and umlauts (Schroedinger, Nozieres, Pekalski,
+Ueber, Loesung), as everywhere in the documents of the project; the program that makes the Markdown form of the
+manuscript does not accept accent commands in the list of references.
 
 ### 5.4 The letters of the manuscript
 
@@ -2413,8 +2439,8 @@ Execution record of the program `manuscript_numbers_python`:
 program         manuscript_numbers_python
 language        Python
 command         timeout -k 10 360 python3 code/python/manuscript_numbers.py
-started (UTC)   2026-12-05T13:40:21Z
-run time        1 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T13:52:00Z
+run time        0 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    767
 output sha256   3237a1003259c7fda12a1c373829bb1b1bd70962a2cfc0d984bbd960525e9450
@@ -3374,7 +3400,7 @@ Execution record of the program `manuscript_make_python`:
 program         manuscript_make_python
 language        Python
 command         timeout -k 10 360 python3 code/python/manuscript_make.py
-started (UTC)   2026-12-05T13:40:28Z
+started (UTC)   2026-12-05T13:52:06Z
 run time        0 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    3
@@ -4517,7 +4543,7 @@ Execution record of the program `manuscript_algebra_rust`:
 program         manuscript_algebra_rust
 language        Rust
 command         cd code/rust/algebra_check && timeout -k 10 360 cargo run --release -q
-started (UTC)   2026-12-05T13:40:16Z
+started (UTC)   2026-12-05T13:51:55Z
 run time        1 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    17
@@ -4830,7 +4856,7 @@ Execution record of the program `manuscript_algebra_wolfram`:
 program         manuscript_algebra_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/check_manuscript_algebra.wls
-started (UTC)   2026-12-05T13:40:17Z
+started (UTC)   2026-12-05T13:51:56Z
 run time        4 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    14
@@ -5112,7 +5138,7 @@ Execution record of the program `manuscript_figures_wolfram`:
 program         manuscript_figures_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/manuscript_figures.wls
-started (UTC)   2026-12-05T13:40:22Z
+started (UTC)   2026-12-05T13:52:00Z
 run time        6 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    16
@@ -5619,7 +5645,7 @@ Execution record of the program `manuscript_symbols_python`:
 program         manuscript_symbols_python
 language        Python
 command         timeout -k 10 360 python3 code/python/manuscript_symbols.py
-started (UTC)   2026-12-05T13:40:28Z
+started (UTC)   2026-12-05T13:52:06Z
 run time        1 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    32
@@ -6577,7 +6603,7 @@ File `reports/manuscript/build_manuscript.out.txt`:
 ```
 lines    36
 bytes    1746
-sha256   ed9b0a9df5cce560b75437d6c736f02ed5054be73d869d78f88c2b41903cd32e
+sha256   512d361c32b11dca271e00d9508abed25c4caf141fe043e7f64aa087148e0f0c
 ```
 
 ~~~~
@@ -6586,7 +6612,7 @@ manuscript_make: wrote manuscript/toward_quantum_gravity.tex from 6 source parts
 manuscript_make: 658 numbers put in (569 different aliases); no decimal number is typed by hand
 manuscript_make: table of the numbers: reports/manuscript/numbers_used.tsv
 build_manuscript: manuscript/toward_quantum_gravity.pdf (43 pages, 0 overfull-box warnings)
-tex2md: wrote manuscript/toward_quantum_gravity.md: 13 sections, 4 appendices, 136 displayed equations, 13 figures, 13 tables, 52 references; all 122 labels have the numbers that LaTeX gave them
+tex2md: wrote manuscript/toward_quantum_gravity.md: 13 sections, 4 appendices, 136 displayed equations, 13 figures, 13 tables, 63 references; all 122 labels have the numbers that LaTeX gave them
 manuscript_submission: wrote manuscript/submission/toward_quantum_gravity.tex (list of references put in) and 13 figures:
     fig01.pdf  <-  figures/ms_first_breaking.pdf
     fig02.pdf  <-  figures/ms_pair_spin.pdf
@@ -7012,8 +7038,8 @@ Execution record of the program `lord_part1_wolfram`:
 program         lord_part1_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/check_lord_part1.wls
-started (UTC)   2026-12-05T13:35:10Z
-run time        3 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T13:47:00Z
+run time        2 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    30
 output sha256   628b44bb9b1e0a35c50a957a543de8df39443bafc48cd2984b240217b59364cb
@@ -7333,8 +7359,8 @@ Execution record of the program `lord_part2_wolfram`:
 program         lord_part2_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/check_lord_part2.wls
-started (UTC)   2026-12-05T13:35:13Z
-run time        18 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T13:47:02Z
+run time        17 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    16
 output sha256   1ba56cdf4d4e9ef7a8b8fa31fa7ccd567d2a963e1515e43aa4f4eee5f6e71326
@@ -7493,8 +7519,8 @@ Execution record of the program `lord_dictionary_wolfram`:
 program         lord_dictionary_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/check_lord_dictionary.wls
-started (UTC)   2026-12-05T13:35:31Z
-run time        2 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T13:47:19Z
+run time        1 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    9
 output sha256   838ae6c5984818a45a9122c4d12e07d53caaeb7092476ede6b8df88c11a9c2ac
@@ -8574,7 +8600,7 @@ Execution record of the program `lord_check_rust`:
 program         lord_check_rust
 language        Rust
 command         cd code/rust/lord_check && timeout -k 10 360 cargo run --release -q
-started (UTC)   2026-12-05T13:35:33Z
+started (UTC)   2026-12-05T13:47:20Z
 run time        0 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    18
@@ -8796,7 +8822,7 @@ Execution record of the program `dark_algebra_wolfram`:
 program         dark_algebra_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/check_dark_sector.wls
-started (UTC)   2026-12-05T13:35:33Z
+started (UTC)   2026-12-05T13:47:20Z
 run time        2 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    12
@@ -9030,7 +9056,7 @@ Execution record of the program `dark_breaking_rust`:
 program         dark_breaking_rust
 language        Rust
 command         cd code/rust/dark_breaking && timeout -k 10 360 cargo run --release -q
-started (UTC)   2026-12-05T13:35:35Z
+started (UTC)   2026-12-05T13:47:22Z
 run time        0 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    15
@@ -9186,7 +9212,7 @@ Execution record of the program `dark_breaking_python`:
 program         dark_breaking_python
 language        Python
 command         timeout -k 10 360 python3 code/python/dark_breaking.py
-started (UTC)   2026-12-05T13:35:35Z
+started (UTC)   2026-12-05T13:47:22Z
 run time        0 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    11
@@ -9294,7 +9320,7 @@ Execution record of the program `dark_breaking_wolfram`:
 program         dark_breaking_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/dark_breaking.wls
-started (UTC)   2026-12-05T13:35:35Z
+started (UTC)   2026-12-05T13:47:22Z
 run time        7 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    13
@@ -9668,8 +9694,8 @@ Execution record of the program `superfluid_rust`:
 program         superfluid_rust
 language        Rust
 command         cd code/rust/superfluid && timeout -k 10 360 cargo run --release -q
-started (UTC)   2026-12-05T13:35:42Z
-run time        1 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T13:47:29Z
+run time        0 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    33
 output sha256   07b0ee95a1249d1c4acf167e05d5c5550eb97036e01ad16ed8a88a0d62df7d1a
@@ -9859,8 +9885,8 @@ Execution record of the program `superfluid_python`:
 program         superfluid_python
 language        Python
 command         timeout -k 10 360 python3 code/python/superfluid.py
-started (UTC)   2026-12-05T13:35:43Z
-run time        0 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T13:47:29Z
+run time        1 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    9
 output sha256   6da3fd8a029c1c3eefee23d9e006ac8253d838d3eb717cc9ac3477f346cbecfc
@@ -9966,8 +9992,8 @@ Execution record of the program `superfluid_wolfram`:
 program         superfluid_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/superfluid.wls
-started (UTC)   2026-12-05T13:35:43Z
-run time        5 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T13:47:30Z
+run time        4 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    11
 output sha256   c9134e1f7cb57cb7571cb96e91d43a65d8c7714c835d0ff19c684234abf42d29
@@ -10158,7 +10184,7 @@ Execution record of the program `eos_rust`:
 program         eos_rust
 language        Rust
 command         cd code/rust/eos && timeout -k 10 360 cargo run --release -q
-started (UTC)   2026-12-05T13:35:48Z
+started (UTC)   2026-12-05T13:47:34Z
 run time        0 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    13
@@ -10278,8 +10304,8 @@ Execution record of the program `gravity_flrw_wolfram`:
 program         gravity_flrw_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/check_gravity_flrw.wls
-started (UTC)   2026-12-05T13:35:48Z
-run time        2 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T13:47:34Z
+run time        1 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    6
 output sha256   c462aff1e5848f47cfb3f53aceda2c606ceb5a783d3d83ed3a3eec1aeabe1afc
@@ -10538,7 +10564,7 @@ Execution record of the program `gravity_coupling_wolfram`:
 program         gravity_coupling_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/check_gravity_coupling.wls
-started (UTC)   2026-12-05T13:35:50Z
+started (UTC)   2026-12-05T13:47:35Z
 run time        3 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    12
@@ -10748,8 +10774,8 @@ Execution record of the program `gravity_metrics_wolfram`:
 program         gravity_metrics_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/check_gravity_metrics.wls
-started (UTC)   2026-12-05T13:35:53Z
-run time        2 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T13:47:38Z
+run time        1 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    10
 output sha256   d31823aa3190bf8c6eae192ee8c9e7c7715061534ac391901ad97b20ca0a154a
@@ -10969,7 +10995,7 @@ Execution record of the program `torsion_wolfram`:
 program         torsion_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/check_torsion.wls
-started (UTC)   2026-12-05T13:35:55Z
+started (UTC)   2026-12-05T13:47:39Z
 run time        2 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    14
@@ -11650,7 +11676,7 @@ Execution record of the program `gravity_rust`:
 program         gravity_rust
 language        Rust
 command         cd code/rust/gravity && timeout -k 10 360 cargo run --release -q
-started (UTC)   2026-12-05T13:35:57Z
+started (UTC)   2026-12-05T13:47:41Z
 run time        3 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    85
@@ -12095,7 +12121,7 @@ Execution record of the program `gravity_python`:
 program         gravity_python
 language        Python
 command         timeout -k 10 360 python3 code/python/gravity.py
-started (UTC)   2026-12-05T13:36:00Z
+started (UTC)   2026-12-05T13:47:44Z
 run time        3 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    54
@@ -12356,8 +12382,8 @@ Execution record of the program `gravity_wolfram`:
 program         gravity_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/gravity.wls
-started (UTC)   2026-12-05T13:36:03Z
-run time        7 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T13:47:47Z
+run time        6 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    28
 output sha256   96d70f05b3e6bbe3dda259afde4b217366accdeb9b794e7af96942271a39485c
@@ -12602,7 +12628,7 @@ Execution record of the program `axial_wolfram`:
 program         axial_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/check_axial.wls
-started (UTC)   2026-12-05T13:36:10Z
+started (UTC)   2026-12-05T13:47:53Z
 run time        2 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    11
@@ -13167,8 +13193,8 @@ Execution record of the program `darkenergy_rust`:
 program         darkenergy_rust
 language        Rust
 command         cd code/rust/darkenergy && timeout -k 10 360 cargo run --release -q
-started (UTC)   2026-12-05T13:36:12Z
-run time        43 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T13:47:55Z
+run time        42 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    64
 output sha256   745d0d72cf998ab3a302296f92c69803e4c2665fad2f66a08be7312d88ea6da8
@@ -13607,8 +13633,8 @@ Execution record of the program `darkenergy_python`:
 program         darkenergy_python
 language        Python
 command         timeout -k 10 360 python3 code/python/darkenergy.py
-started (UTC)   2026-12-05T13:36:55Z
-run time        0 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T13:48:37Z
+run time        1 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    117
 output sha256   0ad186784e8c9ea37de16815157840d4ccd16bdd7591935775512a8036e55040
@@ -13901,8 +13927,8 @@ Execution record of the program `darkenergy_wolfram`:
 program         darkenergy_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/darkenergy.wls
-started (UTC)   2026-12-05T13:36:55Z
-run time        6 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T13:48:38Z
+run time        4 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    17
 output sha256   98ff510d69dd3c8634c1cfcc2e5bc19cde0fc1224149479c2398d1a6929dbab0
@@ -14527,7 +14553,7 @@ Execution record of the program `modes_rust`:
 program         modes_rust
 language        Rust
 command         cd code/rust/modes && timeout -k 10 360 cargo run --release -q
-started (UTC)   2026-12-05T13:37:01Z
+started (UTC)   2026-12-05T13:48:42Z
 run time        10 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    82
@@ -14885,7 +14911,7 @@ Execution record of the program `modes_python`:
 program         modes_python
 language        Python
 command         timeout -k 10 360 python3 code/python/modes.py
-started (UTC)   2026-12-05T13:37:11Z
+started (UTC)   2026-12-05T13:48:52Z
 run time        2 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    38
@@ -15159,8 +15185,8 @@ Execution record of the program `modes_wolfram`:
 program         modes_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/modes.wls
-started (UTC)   2026-12-05T13:37:13Z
-run time        6 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T13:48:54Z
+run time        5 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    24
 output sha256   188223f3a69abb10b875d33fb64a6c27be453814f05bcab13a70fffab04a0697
@@ -16341,8 +16367,8 @@ Execution record of the program `pair_forces_wolfram`:
 program         pair_forces_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/check_pair_forces.wls
-started (UTC)   2026-12-05T13:37:19Z
-run time        2 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T13:48:59Z
+run time        3 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    10
 output sha256   7ce1cc7e6b77487dba2ec567b887dca940dc5f9e548d68bb7213471206f397d2
@@ -16991,8 +17017,8 @@ Execution record of the program `pair_forces_rust`:
 program         pair_forces_rust
 language        Rust
 command         cd code/rust/pair_forces && timeout -k 10 360 cargo run --release -q
-started (UTC)   2026-12-05T13:37:21Z
-run time        1 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T13:49:02Z
+run time        0 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    51
 output sha256   a2d099324bc7560de53b1f4be6494aca15d147d86fdb93cb4a0a7fc3b95833df
@@ -17465,7 +17491,7 @@ Execution record of the program `pair_forces_python`:
 program         pair_forces_python
 language        Python
 command         timeout -k 10 360 python3 code/python/pair_forces.py
-started (UTC)   2026-12-05T13:37:22Z
+started (UTC)   2026-12-05T13:49:02Z
 run time        0 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    23
@@ -17934,8 +17960,8 @@ Execution record of the program `pair_spin1_wolfram`:
 program         pair_spin1_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/check_pair_spin1.wls
-started (UTC)   2026-12-05T13:37:22Z
-run time        58 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T13:49:03Z
+run time        57 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    15
 output sha256   1cb64110f5f1aa91b9d2287bc7a27c175389c0fe24bb24456627707a9565a5b9
@@ -18617,8 +18643,8 @@ Execution record of the program `pair_spin1_rust`:
 program         pair_spin1_rust
 language        Rust
 command         cd code/rust/pair_spin1 && timeout -k 10 360 cargo run --release -q
-started (UTC)   2026-12-05T13:37:22Z
-run time        0 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T13:49:02Z
+run time        1 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    41
 output sha256   ad8b14d1e603736b6b5f22f461e6c46835bdc314dc3ff301688dfa91e41d4371
@@ -19222,7 +19248,7 @@ Execution record of the program `pair_spin1_python`:
 program         pair_spin1_python
 language        Python
 command         timeout -k 10 360 python3 code/python/pair_spin1.py
-started (UTC)   2026-12-05T13:37:22Z
+started (UTC)   2026-12-05T13:49:03Z
 run time        0 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    30
@@ -20593,7 +20619,7 @@ Execution record of the program `pair_bound_rust`:
 program         pair_bound_rust
 language        Rust
 command         cd code/rust/pair_bound && timeout -k 10 360 cargo run --release -q
-started (UTC)   2026-12-05T13:38:20Z
+started (UTC)   2026-12-05T13:50:00Z
 run time        18 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    192
@@ -21554,7 +21580,7 @@ Execution record of the program `pair_bound_python`:
 program         pair_bound_python
 language        Python
 command         timeout -k 10 360 python3 code/python/pair_bound.py
-started (UTC)   2026-12-05T13:38:38Z
+started (UTC)   2026-12-05T13:50:19Z
 run time        39 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    165
@@ -22254,8 +22280,8 @@ Execution record of the program `pair_bound_wolfram`:
 program         pair_bound_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/pair_bound.wls
-started (UTC)   2026-12-05T13:39:17Z
-run time        58 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T13:50:58Z
+run time        57 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    279
 output sha256   78339e5c0881d16f2a175279edd02d06344ac682630a04624468a4d47cf17047
@@ -22621,6 +22647,7 @@ written figures/fig_pair_potential, fig_pair_density, fig_pair_binding, fig_pair
 | A sentence of version 7 of the MASTER provenance at first gave the number of letters of the final text as if it were that of the first survey | Corrected before the file was pushed |
 | While the cover letter was prepared: the policy of the journal on AI tools (in its form of June 2026) asks for a disclosure in the paper; the manuscript had none | The section "AI use disclosure" was added. It is the author's to accept or to change |
 | **The states with orbital angular momentum (version 6; no fault, an addition).** Version 5 said that they had not been computed and that one of them might lie lower for a small core. They were computed by three programs before a sentence about them was written | a paragraph and a figure in the subsection on the bound pairs; the abstract, the summary, the list of what is established in Section VII and the conclusions say that the lowest state depends on the forces at the cutoff; three exact checks more (W11, W12, U10: 164 in all). On the same occasion the registry of the numbers was made stricter: two of its entries had taken the largest value among all rows of a table whose names begin in a certain way, and the new rows of the programs would have entered them; each now names its rows one by one, and the two numbers of the manuscript that they feed did not change ($3.2\times10^{-13}$ and $6.1\times10^{-9}$) |
+| **The references of the document on the bound pairs were missing from the list (version 7).** That document was added to the suggested Supplemental Material on 5 December 2026; the journal asks that every reference cited in the Supplemental Material be in the list of the article, and the assistant had applied that to the first six documents but not to this one. It saw the gap a few hours later, while it prepared the submission information again, and wrote it into that file as an open point before it was closed | the eleven references were compared with records (Section 5.3), added to the bibliography and cited in the subsection on the bound pairs; the manuscript has 63 references. In the first build with them LaTeX stopped at a letter with an ogonek in the name of an editor, and the converter to Markdown stopped at an umlaut; the names are written without such letters. After the first failed build the build folder kept a state in which the list of references was not made again; BibTeX was run once by hand in the build folder (`bibtex toward_quantum_gravity`, with the folder of the manuscript on its search path), after which the build script ran through |
 
 ## 9. How the manuscript meets the rules of the project
 

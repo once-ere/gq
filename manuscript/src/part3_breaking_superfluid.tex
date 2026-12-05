@@ -364,7 +364,7 @@ without orbital angular momentum taken by itself, and it mixes in a state with o
 momentum two (check W8). At distances well below $1/m_{\mathcal{Y}}$ the tensor force grows like the
 inverse cube of the distance, $V_{\mathrm{ten}}\to-\gqnum{TenShort}{f2}/(\kmax^2r^3)$ whatever $\gI$
 is. It has the form of the force that the exchange of a pion produces between two nucleons, and the
-pair of spin one is the counterpart, in this model, of the deuteron.
+pair of spin one is the counterpart, in this model, of the deuteron~\cite{RaritaSchwinger1941}.
 
 \emph{The pair of spin one lies lower.} For every wave function without orbital angular momentum the
 energy is lower in the state of spin one than in the state of spin zero, because the zeugon and the
@@ -385,10 +385,15 @@ E_{\mathrm{Ry}}&=\frac{\gI^4m_\star}{1024\pi^2}=\gqnum{ERyd}{e3}\,\gI^4\,\kmax ,
 \end{equation}
 the size and the binding energy that the pair would have if the zeugon alone acted (we set $\gN=0$
 here). The forces of zero range, and the tensor force at short distance, belong to distances of
-about $1/\kmax$, where the model is cut off. We let a hard core of the radius $r_{\mathrm{c}}$ stand
-for the cutoff, in both spin states alike, and solve the wave equation of Schroedinger for the relative
+about $1/\kmax$, where the model is cut off (an attraction that grows like the inverse cube of
+the distance has no lowest state unless it is cut off~\cite{LandauLifshitzQM}). We let a hard core
+of the radius $r_{\mathrm{c}}$ stand
+for the cutoff, in both spin states alike, and solve the wave equation of
+Schroedinger~\cite{Schroedinger1926} for the relative
 motion (for spin one, two coupled equations for the parts with orbital angular momentum zero and
-two) by three programs with three methods, which agree to $\gqnum{bounddev}{e1}$.
+two) by three programs with three methods (the recurrence of
+Numerov~\cite{Numerov1924,Johnson1978}, the variational method of Ritz~\cite{Ritz1909}, and the
+solver IDA~\cite{SUNDIALS2005}), which agree to $\gqnum{bounddev}{e1}$.
 Table~\ref{tab:pairspin} and Fig.~\ref{fig:pairspin} give the binding energy $E_{\mathrm{b}}$.
 
 \begin{table}
@@ -474,7 +479,8 @@ ${}^{3}\mathrm{P}_{0}$, then the pair of spin one, then the state ${}^{3}\mathrm
 \end{figure}
 
 \emph{Low density.} When the pairs do not overlap, $\nN r_{\mathrm{B}}^3\ll1$, the three methods of
-the following subsections lead to the equation of one pair. With a pairing coupling that depends on
+the following subsections lead to the equation of one
+pair~\cite{Leggett1980,NozieresSchmittRink1985,ComteNozieres1982}. With a pairing coupling that depends on
 the momenta, the gap equation for a small pair field and $\muN<m_\star$ is the equation of
 Schroedinger of the pair with the energy $-2(m_\star-\muN)$ (check U6). Pairs appear at
 $\muN=m_\star-\tfrac12E_{\mathrm{b}}$, and the gap, the smallest energy of a quasi-particle, is
@@ -494,8 +500,9 @@ concerns the model as a whole and not only its regime of low density. A condensa
 one would break $\UN$, as the superfluid of this paper does, and leave the custodial symmetry
 unbroken, because the pair of spin one carries no charge of dark isospin; but its order parameter
 is a vector, and we have not worked it out. Nor have we worked out a condensate of pairs in the
-state ${}^{3}\mathrm{P}_{0}$. That the pair of spin zero condenses is an assumption of the pairing
-model that follows.
+state ${}^{3}\mathrm{P}_{0}$; the phase~B of superfluid helium three is a condensate of pairs of
+that kind~\cite{BalianWerthamer1963,Leggett1975}. That the pair of spin zero condenses is an
+assumption of the pairing model that follows.
 
 \subsection{The pairing model}
 

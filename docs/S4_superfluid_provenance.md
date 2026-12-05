@@ -32,9 +32,9 @@ although its content stays the same.
 <!-- GQ:HASH docs/S4_superfluid.md docs/S4_superfluid.tex reports/superfluid/results_rust.tsv reports/superfluid/recursion_rust.tsv reports/superfluid/potentials_rust.tsv reports/superfluid/results_python.tsv reports/superfluid/results_wolfram.tsv reports/pair/checks_wolfram.tsv reports/pair/forces_rust.tsv reports/pair/forces_python.tsv reports/pair/spin1_checks_wolfram.tsv reports/pair/spin1_forces_rust.tsv reports/pair/spin1_forces_python.tsv -->
 ```
 docs/S4_superfluid.md   (257063 bytes)
-    sha256 80042e2c4fe731cf42c7310a92e9c4e5557832b31db557974c90076e07d6d5e6
+    sha256 5d327e47a7a1bf91edf6489d9bd4fbfaba8c57512b7817c8c0ce19a9cd73f220
 docs/S4_superfluid.tex   (265327 bytes)
-    sha256 e13f05002a6ea41e53d1d8cc3ea7fe84cc22ed00d6155537ebceb7613db06df6
+    sha256 97a53ea8c5a29444bb54b680f0c57f3dcbf59bb263fcdeab02216e77703a0700
 reports/superfluid/results_rust.tsv   (1185 bytes)
     sha256 3b9752235ecd2b7a3763552c1e789d41645a7197e7a4b42357db533ba1b64b98
 reports/superfluid/recursion_rust.tsv   (382 bytes)
@@ -744,8 +744,8 @@ Execution record of the program `superfluid_rust`:
 program         superfluid_rust
 language        Rust
 command         cd code/rust/superfluid && timeout -k 10 360 cargo run --release -q
-started (UTC)   2026-12-05T13:35:42Z
-run time        1 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T13:47:29Z
+run time        0 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    33
 output sha256   07b0ee95a1249d1c4acf167e05d5c5550eb97036e01ad16ed8a88a0d62df7d1a
@@ -933,8 +933,8 @@ Execution record of the program `superfluid_python`:
 program         superfluid_python
 language        Python
 command         timeout -k 10 360 python3 code/python/superfluid.py
-started (UTC)   2026-12-05T13:35:43Z
-run time        0 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T13:47:29Z
+run time        1 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    9
 output sha256   6da3fd8a029c1c3eefee23d9e006ac8253d838d3eb717cc9ac3477f346cbecfc
@@ -1038,8 +1038,8 @@ Execution record of the program `superfluid_wolfram`:
 program         superfluid_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/superfluid.wls
-started (UTC)   2026-12-05T13:35:43Z
-run time        5 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T13:47:30Z
+run time        4 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    11
 output sha256   c9134e1f7cb57cb7571cb96e91d43a65d8c7714c835d0ff19c684234abf42d29
@@ -2157,8 +2157,8 @@ Execution record of the program `pair_forces_wolfram`:
 program         pair_forces_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/check_pair_forces.wls
-started (UTC)   2026-12-05T13:37:19Z
-run time        2 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T13:48:59Z
+run time        3 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    10
 output sha256   7ce1cc7e6b77487dba2ec567b887dca940dc5f9e548d68bb7213471206f397d2
@@ -2807,8 +2807,8 @@ Execution record of the program `pair_forces_rust`:
 program         pair_forces_rust
 language        Rust
 command         cd code/rust/pair_forces && timeout -k 10 360 cargo run --release -q
-started (UTC)   2026-12-05T13:37:21Z
-run time        1 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T13:49:02Z
+run time        0 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    51
 output sha256   a2d099324bc7560de53b1f4be6494aca15d147d86fdb93cb4a0a7fc3b95833df
@@ -3281,7 +3281,7 @@ Execution record of the program `pair_forces_python`:
 program         pair_forces_python
 language        Python
 command         timeout -k 10 360 python3 code/python/pair_forces.py
-started (UTC)   2026-12-05T13:37:22Z
+started (UTC)   2026-12-05T13:49:02Z
 run time        0 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    23
@@ -3743,8 +3743,8 @@ Execution record of the program `pair_spin1_wolfram`:
 program         pair_spin1_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/check_pair_spin1.wls
-started (UTC)   2026-12-05T13:37:22Z
-run time        58 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T13:49:03Z
+run time        57 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    15
 output sha256   1cb64110f5f1aa91b9d2287bc7a27c175389c0fe24bb24456627707a9565a5b9
@@ -4426,8 +4426,8 @@ Execution record of the program `pair_spin1_rust`:
 program         pair_spin1_rust
 language        Rust
 command         cd code/rust/pair_spin1 && timeout -k 10 360 cargo run --release -q
-started (UTC)   2026-12-05T13:37:22Z
-run time        0 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T13:49:02Z
+run time        1 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    41
 output sha256   ad8b14d1e603736b6b5f22f461e6c46835bdc314dc3ff301688dfa91e41d4371
@@ -5031,7 +5031,7 @@ Execution record of the program `pair_spin1_python`:
 program         pair_spin1_python
 language        Python
 command         timeout -k 10 360 python3 code/python/pair_spin1.py
-started (UTC)   2026-12-05T13:37:22Z
+started (UTC)   2026-12-05T13:49:03Z
 run time        0 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    30
@@ -5715,7 +5715,7 @@ Execution record of the program `manuscript_symbols_python`:
 program         manuscript_symbols_python
 language        Python
 command         timeout -k 10 360 python3 code/python/manuscript_symbols.py
-started (UTC)   2026-12-05T13:40:28Z
+started (UTC)   2026-12-05T13:52:06Z
 run time        1 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    32

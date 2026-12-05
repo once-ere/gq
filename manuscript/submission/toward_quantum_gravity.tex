@@ -1435,7 +1435,7 @@ without orbital angular momentum taken by itself, and it mixes in a state with o
 momentum two (check W8). At distances well below $1/m_{\mathcal{Y}}$ the tensor force grows like the
 inverse cube of the distance, $V_{\mathrm{ten}}\to-8.40/(\kmax^2r^3)$ whatever $\gI$
 is. It has the form of the force that the exchange of a pion produces between two nucleons, and the
-pair of spin one is the counterpart, in this model, of the deuteron.
+pair of spin one is the counterpart, in this model, of the deuteron~\cite{RaritaSchwinger1941}.
 
 \emph{The pair of spin one lies lower.} For every wave function without orbital angular momentum the
 energy is lower in the state of spin one than in the state of spin zero, because the zeugon and the
@@ -1456,10 +1456,15 @@ E_{\mathrm{Ry}}&=\frac{\gI^4m_\star}{1024\pi^2}=4.24\times10^{-5}\,\gI^4\,\kmax 
 \end{equation}
 the size and the binding energy that the pair would have if the zeugon alone acted (we set $\gN=0$
 here). The forces of zero range, and the tensor force at short distance, belong to distances of
-about $1/\kmax$, where the model is cut off. We let a hard core of the radius $r_{\mathrm{c}}$ stand
-for the cutoff, in both spin states alike, and solve the wave equation of Schroedinger for the relative
+about $1/\kmax$, where the model is cut off (an attraction that grows like the inverse cube of
+the distance has no lowest state unless it is cut off~\cite{LandauLifshitzQM}). We let a hard core
+of the radius $r_{\mathrm{c}}$ stand
+for the cutoff, in both spin states alike, and solve the wave equation of
+Schroedinger~\cite{Schroedinger1926} for the relative
 motion (for spin one, two coupled equations for the parts with orbital angular momentum zero and
-two) by three programs with three methods, which agree to $6\times10^{-9}$.
+two) by three programs with three methods (the recurrence of
+Numerov~\cite{Numerov1924,Johnson1978}, the variational method of Ritz~\cite{Ritz1909}, and the
+solver IDA~\cite{SUNDIALS2005}), which agree to $6\times10^{-9}$.
 Table~\ref{tab:pairspin} and Fig.~\ref{fig:pairspin} give the binding energy $E_{\mathrm{b}}$.
 
 \begin{table}
@@ -1550,7 +1555,8 @@ ${}^{3}\mathrm{P}_{0}$, then the pair of spin one, then the state ${}^{3}\mathrm
 \end{figure}
 
 \emph{Low density.} When the pairs do not overlap, $\nN r_{\mathrm{B}}^3\ll1$, the three methods of
-the following subsections lead to the equation of one pair. With a pairing coupling that depends on
+the following subsections lead to the equation of one
+pair~\cite{Leggett1980,NozieresSchmittRink1985,ComteNozieres1982}. With a pairing coupling that depends on
 the momenta, the gap equation for a small pair field and $\muN<m_\star$ is the equation of
 Schroedinger of the pair with the energy $-2(m_\star-\muN)$ (check U6). Pairs appear at
 $\muN=m_\star-\tfrac12E_{\mathrm{b}}$, and the gap, the smallest energy of a quasi-particle, is
@@ -1570,8 +1576,9 @@ concerns the model as a whole and not only its regime of low density. A condensa
 one would break $\UN$, as the superfluid of this paper does, and leave the custodial symmetry
 unbroken, because the pair of spin one carries no charge of dark isospin; but its order parameter
 is a vector, and we have not worked it out. Nor have we worked out a condensate of pairs in the
-state ${}^{3}\mathrm{P}_{0}$. That the pair of spin zero condenses is an assumption of the pairing
-model that follows.
+state ${}^{3}\mathrm{P}_{0}$; the phase~B of superfluid helium three is a condensate of pairs of
+that kind~\cite{BalianWerthamer1963,Leggett1975}. That the pair of spin zero condenses is an
+assumption of the pairing model that follows.
 
 \subsection{The pairing model}
 
@@ -3823,7 +3830,7 @@ touched by any check.
 %Control: page (0) single
 %Control: year (1) truncated
 %Control: production of eprint (0) enabled
-\begin{thebibliography}{52}%
+\begin{thebibliography}{63}%
 \makeatletter
 \providecommand \@ifxundefined [1]{%
  \@ifx{#1\undefined}
@@ -4013,6 +4020,123 @@ touched by any check.
   {https://doi.org/10.1103/RevModPhys.64.649} {\bibfield  {journal} {\bibinfo
   {journal} {Rev. Mod. Phys.}\ }\textbf {\bibinfo {volume} {64}},\ \bibinfo
   {pages} {649} (\bibinfo {year} {1992})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Rarita}\ and\ \citenamefont
+  {Schwinger}(1941)}]{RaritaSchwinger1941}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {W.}~\bibnamefont
+  {Rarita}}\ and\ \bibinfo {author} {\bibfnamefont {J.}~\bibnamefont
+  {Schwinger}},\ }\bibfield  {title} {\bibinfo {title} {On the neutron-proton
+  interaction},\ }\href {https://doi.org/10.1103/PhysRev.59.436} {\bibfield
+  {journal} {\bibinfo  {journal} {Phys. Rev.}\ }\textbf {\bibinfo {volume}
+  {59}},\ \bibinfo {pages} {436} (\bibinfo {year} {1941})}\BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Landau}\ and\ \citenamefont
+  {Lifshitz}(1977)}]{LandauLifshitzQM}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {L.~D.}\ \bibnamefont
+  {Landau}}\ and\ \bibinfo {author} {\bibfnamefont {E.~M.}\ \bibnamefont
+  {Lifshitz}},\ }\href@noop {} {\emph {\bibinfo {title} {Quantum Mechanics:
+  Non-Relativistic Theory}}},\ \bibinfo {edition} {3rd}\ ed.\ (\bibinfo
+  {publisher} {Pergamon Press},\ \bibinfo {address} {Oxford},\ \bibinfo {year}
+  {1977})\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Schroedinger}(1926)}]{Schroedinger1926}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {E.}~\bibnamefont
+  {Schroedinger}},\ }\bibfield  {title} {\bibinfo {title} {Quantisierung als
+  {E}igenwertproblem ({E}rste {M}itteilung)},\ }\href@noop {} {\bibfield
+  {journal} {\bibinfo  {journal} {Ann. Phys. (Leipzig)}\ }\textbf {\bibinfo
+  {volume} {79}},\ \bibinfo {pages} {361} (\bibinfo {year} {1926})}\BibitemShut
+  {NoStop}%
+\bibitem [{\citenamefont {Numerov}(1924)}]{Numerov1924}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {B.~V.}\ \bibnamefont
+  {Numerov}},\ }\bibfield  {title} {\bibinfo {title} {A method of extrapolation
+  of perturbations},\ }\href {https://doi.org/10.1093/mnras/84.8.592}
+  {\bibfield  {journal} {\bibinfo  {journal} {Mon. Not. R. Astron. Soc.}\
+  }\textbf {\bibinfo {volume} {84}},\ \bibinfo {pages} {592} (\bibinfo {year}
+  {1924})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Johnson}(1978)}]{Johnson1978}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {B.~R.}\ \bibnamefont
+  {Johnson}},\ }\bibfield  {title} {\bibinfo {title} {The renormalized
+  {N}umerov method applied to calculating bound states of the coupled-channel
+  {S}chroedinger equation},\ }\href@noop {} {\bibfield  {journal} {\bibinfo
+  {journal} {J. Chem. Phys.}\ }\textbf {\bibinfo {volume} {69}},\ \bibinfo
+  {pages} {4678} (\bibinfo {year} {1978})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Ritz}(1909)}]{Ritz1909}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {W.}~\bibnamefont
+  {Ritz}},\ }\bibfield  {title} {\bibinfo {title} {Ueber eine neue {M}ethode
+  zur {L}oesung gewisser {V}ariationsprobleme der mathematischen {P}hysik},\
+  }\href {https://doi.org/10.1515/crll.1909.135.1} {\bibfield  {journal}
+  {\bibinfo  {journal} {J. Reine Angew. Math.}\ }\textbf {\bibinfo {volume}
+  {135}},\ \bibinfo {pages} {1} (\bibinfo {year} {1909})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Hindmarsh}\ \emph {et~al.}(2005)\citenamefont
+  {Hindmarsh}, \citenamefont {Brown}, \citenamefont {Grant}, \citenamefont
+  {Lee}, \citenamefont {Serban}, \citenamefont {Shumaker},\ and\ \citenamefont
+  {Woodward}}]{SUNDIALS2005}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {A.~C.}\ \bibnamefont
+  {Hindmarsh}}, \bibinfo {author} {\bibfnamefont {P.~N.}\ \bibnamefont
+  {Brown}}, \bibinfo {author} {\bibfnamefont {K.~E.}\ \bibnamefont {Grant}},
+  \bibinfo {author} {\bibfnamefont {S.~L.}\ \bibnamefont {Lee}}, \bibinfo
+  {author} {\bibfnamefont {R.}~\bibnamefont {Serban}}, \bibinfo {author}
+  {\bibfnamefont {D.~E.}\ \bibnamefont {Shumaker}},\ and\ \bibinfo {author}
+  {\bibfnamefont {C.~S.}\ \bibnamefont {Woodward}},\ }\bibfield  {title}
+  {\bibinfo {title} {{SUNDIALS}: Suite of nonlinear and differential/algebraic
+  equation solvers},\ }\href {https://doi.org/10.1145/1089014.1089020}
+  {\bibfield  {journal} {\bibinfo  {journal} {ACM Trans. Math. Softw.}\
+  }\textbf {\bibinfo {volume} {31}},\ \bibinfo {pages} {363} (\bibinfo {year}
+  {2005})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Leggett}(1980)}]{Leggett1980}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {A.~J.}\ \bibnamefont
+  {Leggett}},\ }\bibfield  {title} {\bibinfo {title} {Diatomic molecules and
+  {C}ooper pairs},\ }in\ \href@noop {} {\emph {\bibinfo {booktitle} {Modern
+  Trends in the Theory of Condensed Matter}}},\ \bibinfo {series} {Lecture
+  Notes in Physics}, Vol.\ \bibinfo {volume} {115},\ \bibinfo {editor} {edited
+  by\ \bibinfo {editor} {\bibfnamefont {A.}~\bibnamefont {Pekalski}}\ and\
+  \bibinfo {editor} {\bibfnamefont {J.~A.}\ \bibnamefont {Przystawa}}}\
+  (\bibinfo  {publisher} {Springer},\ \bibinfo {address} {Berlin},\ \bibinfo
+  {year} {1980})\ pp.\ \bibinfo {pages} {13--27}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Nozieres}\ and\ \citenamefont
+  {Schmitt-Rink}(1985)}]{NozieresSchmittRink1985}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {P.}~\bibnamefont
+  {Nozieres}}\ and\ \bibinfo {author} {\bibfnamefont {S.}~\bibnamefont
+  {Schmitt-Rink}},\ }\bibfield  {title} {\bibinfo {title} {Bose condensation in
+  an attractive fermion gas: From weak to strong coupling superconductivity},\
+  }\href {https://doi.org/10.1007/BF00683774} {\bibfield  {journal} {\bibinfo
+  {journal} {J. Low Temp. Phys.}\ }\textbf {\bibinfo {volume} {59}},\ \bibinfo
+  {pages} {195} (\bibinfo {year} {1985})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Comte}\ and\ \citenamefont
+  {Nozieres}(1982)}]{ComteNozieres1982}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {C.}~\bibnamefont
+  {Comte}}\ and\ \bibinfo {author} {\bibfnamefont {P.}~\bibnamefont
+  {Nozieres}},\ }\bibfield  {title} {\bibinfo {title} {Exciton {B}ose
+  condensation: the ground state of an electron-hole gas. {I}. {M}ean field
+  description of a simplified model},\ }\href@noop {} {\bibfield  {journal}
+  {\bibinfo  {journal} {J. Phys. (Paris)}\ }\textbf {\bibinfo {volume} {43}},\
+  \bibinfo {pages} {1069} (\bibinfo {year} {1982})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Balian}\ and\ \citenamefont
+  {Werthamer}(1963)}]{BalianWerthamer1963}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {R.}~\bibnamefont
+  {Balian}}\ and\ \bibinfo {author} {\bibfnamefont {N.~R.}\ \bibnamefont
+  {Werthamer}},\ }\bibfield  {title} {\bibinfo {title} {Superconductivity with
+  pairs in a relative $p$ wave},\ }\href
+  {https://doi.org/10.1103/PhysRev.131.1553} {\bibfield  {journal} {\bibinfo
+  {journal} {Phys. Rev.}\ }\textbf {\bibinfo {volume} {131}},\ \bibinfo {pages}
+  {1553} (\bibinfo {year} {1963})}\BibitemShut {NoStop}%
+\bibitem [{\citenamefont {Leggett}(1975)}]{Leggett1975}%
+  \BibitemOpen
+  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {A.~J.}\ \bibnamefont
+  {Leggett}},\ }\bibfield  {title} {\bibinfo {title} {A theoretical description
+  of the new phases of liquid $^3${H}e},\ }\href
+  {https://doi.org/10.1103/RevModPhys.47.331} {\bibfield  {journal} {\bibinfo
+  {journal} {Rev. Mod. Phys.}\ }\textbf {\bibinfo {volume} {47}},\ \bibinfo
+  {pages} {331} (\bibinfo {year} {1975})}\BibitemShut {NoStop}%
 \bibitem [{\citenamefont {Bardeen}\ \emph {et~al.}(1957)\citenamefont
   {Bardeen}, \citenamefont {Cooper},\ and\ \citenamefont
   {Schrieffer}}]{BCS1957}%
@@ -4081,23 +4205,6 @@ touched by any check.
   {} {\bibfield  {journal} {\bibinfo  {journal} {Phys. Rev. B}\ }\textbf
   {\bibinfo {volume} {26}},\ \bibinfo {pages} {4883} (\bibinfo {year}
   {1982})}\BibitemShut {NoStop}%
-\bibitem [{\citenamefont {Hindmarsh}\ \emph {et~al.}(2005)\citenamefont
-  {Hindmarsh}, \citenamefont {Brown}, \citenamefont {Grant}, \citenamefont
-  {Lee}, \citenamefont {Serban}, \citenamefont {Shumaker},\ and\ \citenamefont
-  {Woodward}}]{SUNDIALS2005}%
-  \BibitemOpen
-  \bibfield  {author} {\bibinfo {author} {\bibfnamefont {A.~C.}\ \bibnamefont
-  {Hindmarsh}}, \bibinfo {author} {\bibfnamefont {P.~N.}\ \bibnamefont
-  {Brown}}, \bibinfo {author} {\bibfnamefont {K.~E.}\ \bibnamefont {Grant}},
-  \bibinfo {author} {\bibfnamefont {S.~L.}\ \bibnamefont {Lee}}, \bibinfo
-  {author} {\bibfnamefont {R.}~\bibnamefont {Serban}}, \bibinfo {author}
-  {\bibfnamefont {D.~E.}\ \bibnamefont {Shumaker}},\ and\ \bibinfo {author}
-  {\bibfnamefont {C.~S.}\ \bibnamefont {Woodward}},\ }\bibfield  {title}
-  {\bibinfo {title} {{SUNDIALS}: Suite of nonlinear and differential/algebraic
-  equation solvers},\ }\href {https://doi.org/10.1145/1089014.1089020}
-  {\bibfield  {journal} {\bibinfo  {journal} {ACM Trans. Math. Softw.}\
-  }\textbf {\bibinfo {volume} {31}},\ \bibinfo {pages} {363} (\bibinfo {year}
-  {2005})}\BibitemShut {NoStop}%
 \bibitem [{\citenamefont {Volkov}\ and\ \citenamefont
   {Kogan}(1974)}]{VolkovKogan1974}%
   \BibitemOpen

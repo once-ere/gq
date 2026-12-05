@@ -5,7 +5,7 @@ appendices	4	counted by tex2md.py
 displayed equations	136	counted by tex2md.py
 figures	13	counted by tex2md.py
 tables	13	counted by tex2md.py
-references	52	the entries \bibcite of the .aux file
+references	63	the entries \bibcite of the .aux file
 labels compared with the numbers of LaTeX	122	tex2md.py; all agree, or nothing is written
 numbers put into the text by a program	658	the rows of reports/manuscript/numbers_used.tsv
 exact checks named in the manuscript	164	the alias nckexact of numbers_used.tsv

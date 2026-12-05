@@ -1276,8 +1276,8 @@ Execution record of the program `pair_forces_wolfram`:
 program         pair_forces_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/check_pair_forces.wls
-started (UTC)   2026-12-05T13:37:19Z
-run time        2 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T13:48:59Z
+run time        3 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    10
 output sha256   7ce1cc7e6b77487dba2ec567b887dca940dc5f9e548d68bb7213471206f397d2
@@ -1724,8 +1724,8 @@ Execution record of the program `pair_spin1_wolfram`:
 program         pair_spin1_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/check_pair_spin1.wls
-started (UTC)   2026-12-05T13:37:22Z
-run time        58 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T13:49:03Z
+run time        57 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    15
 output sha256   1cb64110f5f1aa91b9d2287bc7a27c175389c0fe24bb24456627707a9565a5b9
@@ -2409,8 +2409,8 @@ Execution record of the program `pair_spin1_rust`:
 program         pair_spin1_rust
 language        Rust
 command         cd code/rust/pair_spin1 && timeout -k 10 360 cargo run --release -q
-started (UTC)   2026-12-05T13:37:22Z
-run time        0 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T13:49:02Z
+run time        1 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    41
 output sha256   ad8b14d1e603736b6b5f22f461e6c46835bdc314dc3ff301688dfa91e41d4371
@@ -3018,7 +3018,7 @@ Execution record of the program `pair_spin1_python`:
 program         pair_spin1_python
 language        Python
 command         timeout -k 10 360 python3 code/python/pair_spin1.py
-started (UTC)   2026-12-05T13:37:22Z
+started (UTC)   2026-12-05T13:49:03Z
 run time        0 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    30
@@ -4391,7 +4391,7 @@ Execution record of the program `pair_bound_rust`:
 program         pair_bound_rust
 language        Rust
 command         cd code/rust/pair_bound && timeout -k 10 360 cargo run --release -q
-started (UTC)   2026-12-05T13:38:20Z
+started (UTC)   2026-12-05T13:50:00Z
 run time        18 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    192
@@ -5354,7 +5354,7 @@ Execution record of the program `pair_bound_python`:
 program         pair_bound_python
 language        Python
 command         timeout -k 10 360 python3 code/python/pair_bound.py
-started (UTC)   2026-12-05T13:38:38Z
+started (UTC)   2026-12-05T13:50:19Z
 run time        39 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    165
@@ -6056,8 +6056,8 @@ Execution record of the program `pair_bound_wolfram`:
 program         pair_bound_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/pair_bound.wls
-started (UTC)   2026-12-05T13:39:17Z
-run time        58 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T13:50:58Z
+run time        57 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    279
 output sha256   78339e5c0881d16f2a175279edd02d06344ac682630a04624468a4d47cf17047

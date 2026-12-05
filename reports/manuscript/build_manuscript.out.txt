@@ -3,7 +3,7 @@ manuscript_make: wrote manuscript/toward_quantum_gravity.tex from 6 source parts
 manuscript_make: 658 numbers put in (569 different aliases); no decimal number is typed by hand
 manuscript_make: table of the numbers: reports/manuscript/numbers_used.tsv
 build_manuscript: manuscript/toward_quantum_gravity.pdf (43 pages, 0 overfull-box warnings)
-tex2md: wrote manuscript/toward_quantum_gravity.md: 13 sections, 4 appendices, 136 displayed equations, 13 figures, 13 tables, 52 references; all 122 labels have the numbers that LaTeX gave them
+tex2md: wrote manuscript/toward_quantum_gravity.md: 13 sections, 4 appendices, 136 displayed equations, 13 figures, 13 tables, 63 references; all 122 labels have the numbers that LaTeX gave them
 manuscript_submission: wrote manuscript/submission/toward_quantum_gravity.tex (list of references put in) and 13 figures:
     fig01.pdf  <-  figures/ms_first_breaking.pdf
     fig02.pdf  <-  figures/ms_pair_spin.pdf

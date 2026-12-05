@@ -31,9 +31,9 @@ each time it is made again, although its content stays the same.
 <!-- GQ:HASH docs/S7_Lord_gauge_theory.md docs/S7_Lord_gauge_theory.tex reports/lord/checks_part1_wolfram.tsv reports/lord/checks_part2_wolfram.tsv reports/lord/dictionary_wolfram.tsv reports/lord/checks_rust.tsv -->
 ```
 docs/S7_Lord_gauge_theory.md   (174565 bytes)
-    sha256 d9320f64a6f6bdb330d289139c274433fc3fe481a3639866aa9715459cc77a53
+    sha256 54f4681a57830e89325521dab9b273fed19ba3243d1db7d54046e15785c9dfc8
 docs/S7_Lord_gauge_theory.tex   (182128 bytes)
-    sha256 5397b97976ee357f2b8d7f34470644238e3b19d6aec2ef9146a30d74cd91ad13
+    sha256 3b69c62aae266ab8d75693d8c2de10f1c6738484d5de3a71866edda871cf59f0
 reports/lord/checks_part1_wolfram.tsv   (5703 bytes)
     sha256 e121fb0d0ca5fc4f2a27272a4602b4f8ee72f066570a9416a96568bf77545213
 reports/lord/checks_part2_wolfram.tsv   (3328 bytes)
@@ -785,8 +785,8 @@ Execution record of the program `lord_part1_wolfram`:
 program         lord_part1_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/check_lord_part1.wls
-started (UTC)   2026-12-05T13:35:10Z
-run time        3 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T13:47:00Z
+run time        2 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    30
 output sha256   628b44bb9b1e0a35c50a957a543de8df39443bafc48cd2984b240217b59364cb
@@ -1104,8 +1104,8 @@ Execution record of the program `lord_part2_wolfram`:
 program         lord_part2_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/check_lord_part2.wls
-started (UTC)   2026-12-05T13:35:13Z
-run time        18 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T13:47:02Z
+run time        17 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    16
 output sha256   1ba56cdf4d4e9ef7a8b8fa31fa7ccd567d2a963e1515e43aa4f4eee5f6e71326
@@ -1262,8 +1262,8 @@ Execution record of the program `lord_dictionary_wolfram`:
 program         lord_dictionary_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/check_lord_dictionary.wls
-started (UTC)   2026-12-05T13:35:31Z
-run time        2 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T13:47:19Z
+run time        1 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    9
 output sha256   838ae6c5984818a45a9122c4d12e07d53caaeb7092476ede6b8df88c11a9c2ac
@@ -2341,7 +2341,7 @@ Execution record of the program `lord_check_rust`:
 program         lord_check_rust
 language        Rust
 command         cd code/rust/lord_check && timeout -k 10 360 cargo run --release -q
-started (UTC)   2026-12-05T13:35:33Z
+started (UTC)   2026-12-05T13:47:20Z
 run time        0 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    18
@@ -4072,7 +4072,7 @@ Execution record of the program `manuscript_symbols_python`:
 program         manuscript_symbols_python
 language        Python
 command         timeout -k 10 360 python3 code/python/manuscript_symbols.py
-started (UTC)   2026-12-05T13:40:28Z
+started (UTC)   2026-12-05T13:52:06Z
 run time        1 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    32

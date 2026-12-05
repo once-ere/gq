@@ -1207,7 +1207,7 @@ of $\vec{r}$: it does nothing in a state without orbital angular momentum taken 
 with orbital angular momentum two (check W8). At distances well below $1/m_{\mathcal{Y}}$ the tensor force grows like
 the inverse cube of the distance, $V_{\mathrm{ten}}\to-8.40/(\mathsf{k}_{\max}^2r^3)$ whatever $g_{\mathrm{I}}$ is. It
 has the form of the force that the exchange of a pion produces between two nucleons, and the pair of spin one is the
-counterpart, in this model, of the deuteron.
+counterpart, in this model, of the deuteron [18].
 
 *The pair of spin one lies lower.* For every wave function without orbital angular momentum the energy is lower in the
 state of spin one than in the state of spin zero, because the zeugon and the potential act alike and the heavy bosons
@@ -1222,10 +1222,12 @@ $$\begin{aligned} r_{\mathrm{B}}&=\frac{32\pi}{g_{\mathrm{I}}^2m_\star}=\frac{23
 
 the size and the binding energy that the pair would have if the zeugon alone acted (we set $g_{\mathrm{N}}=0$ here).
 The forces of zero range, and the tensor force at short distance, belong to distances of about $1/\mathsf{k}_{\max}$,
-where the model is cut off. We let a hard core of the radius $r_{\mathrm{c}}$ stand for the cutoff, in both spin
-states alike, and solve the wave equation of Schroedinger for the relative motion (for spin one, two coupled equations
-for the parts with orbital angular momentum zero and two) by three programs with three methods, which agree to
-$6\times10^{-9}$. Table III and Fig. 2 give the binding energy $E_{\mathrm{b}}$.
+where the model is cut off (an attraction that grows like the inverse cube of the distance has no lowest state unless
+it is cut off [19]). We let a hard core of the radius $r_{\mathrm{c}}$ stand for the cutoff, in both spin states
+alike, and solve the wave equation of Schroedinger [20] for the relative motion (for spin one, two coupled equations
+for the parts with orbital angular momentum zero and two) by three programs with three methods (the recurrence of
+Numerov [21, 22], the variational method of Ritz [23], and the solver IDA [24]), which agree to $6\times10^{-9}$.
+Table III and Fig. 2 give the binding energy $E_{\mathrm{b}}$.
 
 **Table III.** The binding energy $E_{\mathrm{b}}/E_{\mathrm{Ry}}$ of a slow member $(+)$ and a slow member $(-)$ held
 together by the zeugon, in the state of spin zero and in the states of spin one, for a hard core of the radius
@@ -1299,11 +1301,12 @@ smaller cores the tensor force of the heavy gauge bosons pulls down first the st
 pair of spin one, then the state ${}^{3}\mathrm{P}_{2}$-${}^{3}\mathrm{F}_{2}$.
 
 *Low density.* When the pairs do not overlap, $n_{\mathrm{N}} r_{\mathrm{B}}^3\ll1$, the three methods of the
-following subsections lead to the equation of one pair. With a pairing coupling that depends on the momenta, the gap
-equation for a small pair field and $\mu_{\mathrm{N}}\lt m_\star$ is the equation of Schroedinger of the pair with the
-energy $-2(m_\star-\mu_{\mathrm{N}})$ (check U6). Pairs appear at $\mu_{\mathrm{N}}=m_\star-\tfrac12E_{\mathrm{b}}$,
-and the gap, the smallest energy of a quasi-particle, is $\tfrac12E_{\mathrm{b}}$. The benchmark of this paper is far
-from that regime: for $g_{\mathrm{I}}=1$ its density is $6\times10^{4}$ times $1/r_{\mathrm{B}}^3$.
+following subsections lead to the equation of one pair [25-27]. With a pairing coupling that depends on the momenta,
+the gap equation for a small pair field and $\mu_{\mathrm{N}}\lt m_\star$ is the equation of Schroedinger of the pair
+with the energy $-2(m_\star-\mu_{\mathrm{N}})$ (check U6). Pairs appear at
+$\mu_{\mathrm{N}}=m_\star-\tfrac12E_{\mathrm{b}}$, and the gap, the smallest energy of a quasi-particle, is
+$\tfrac12E_{\mathrm{b}}$. The benchmark of this paper is far from that regime: for $g_{\mathrm{I}}=1$ its density is
+$6\times10^{4}$ times $1/r_{\mathrm{B}}^3$.
 
 *What this means for the model.* The superfluid of this paper is a condensate of pairs of spin zero. The forces of the
 model do not select that pair: for slow particles they bind the pair of spin one more strongly, and at the density of
@@ -1316,7 +1319,8 @@ state bound by an energy of the order of the mass, that concerns the model as a 
 density. A condensate of pairs of spin one would break $\mathrm{U}(1)_{\mathrm{N}}$, as the superfluid of this paper
 does, and leave the custodial symmetry unbroken, because the pair of spin one carries no charge of dark isospin; but
 its order parameter is a vector, and we have not worked it out. Nor have we worked out a condensate of pairs in the
-state ${}^{3}\mathrm{P}_{0}$. That the pair of spin zero condenses is an assumption of the pairing model that follows.
+state ${}^{3}\mathrm{P}_{0}$; the phase B of superfluid helium three is a condensate of pairs of that kind [28, 29].
+That the pair of spin zero condenses is an assumption of the pairing model that follows.
 
 ### D. The pairing model
 
@@ -1330,7 +1334,7 @@ process, by which fermions that the Pauli principle keeps apart condense after f
 $\mathrm{U}(1)_{\mathrm{N}}$, is a global symmetry, and a *superconductor* if it is a gauge symmetry.
 
 We model the attraction in the channel (74) by the *reduced pairing interaction* of Bardeen, Cooper and Schrieffer
-[18]. With the operators $\hat c^{(\pm)}_{\vec{k},s}$ that remove a particle of the member $(\pm)$ with momentum
+[30]. With the operators $\hat c^{(\pm)}_{\vec{k},s}$ that remove a particle of the member $(\pm)$ with momentum
 $\vec{k}$ and spin component $s=\uparrow,\downarrow$,
 
 $$\begin{aligned} \hat H={}&\sum_{\vec{k},s,\pm}\xi^-_k\,\hat c^{(\pm)\dagger}_{\vec{k},s}\hat c^{(\pm)}_{\vec{k},s} +(\text{antiparticles, with }\xi^+_k)\\ &-\frac{G_{\mathrm{pair}}}{\mathrm{Vol}}\,\hat P^\dagger\hat P ,\\ \hat P={}&\sum_{\vec{k}}\Big(\hat c^{(-)}_{-\vec{k},\downarrow}\hat c^{(+)}_{\vec{k},\uparrow} -\hat c^{(-)}_{-\vec{k},\uparrow}\hat c^{(+)}_{\vec{k},\downarrow}\Big), \end{aligned} \tag{81}$$
@@ -1369,7 +1373,7 @@ Its stationary points obey $\Delta=0$ or the gap equation
 
 $$\frac{1}{G_{\mathrm{pair}}}=\int_k\Big[\frac{1}{E^-_k}+\frac{1}{E^+_k}\Big]. \tag{85}$$
 
-*(b) Cornwall, Jackiw and Tomboulis (CJT).* The effective action of Ref. [19] is a functional of the full propagator
+*(b) Cornwall, Jackiw and Tomboulis (CJT).* The effective action of Ref. [31] is a functional of the full propagator
 of the fermions, including its *anomalous* part $\langle\hat c\hat c\rangle$; it is stationary at the true propagator
 and is the sum of a one-loop part and of the two-particle-irreducible diagrams. With the latter at lowest order and a
 trial propagator whose anomalous part is that of a gap $\Delta$, the effective action per unit volume and time is
@@ -1382,7 +1386,7 @@ $\xi(1-\xi/E)$; the pair amplitude is $|\Delta|/(2E)$; two pairs per momentum gi
 the interaction energy is $-G_{\mathrm{pair}}\chi^2$.) Stationarity gives $|\Delta|=G_{\mathrm{pair}}\chi$, which is
 Eq. (85) again.
 
-*(c) Kohn and Sham (KS).* In the scheme of density-functional theory [20], extended to superconductors [21], the
+*(c) Kohn and Sham (KS).* In the scheme of density-functional theory [32], extended to superconductors [33], the
 interacting system at a given density $n_{\mathrm{N}}$ is replaced by non-interacting quasi-particles moving in a
 pairing potential $\Delta_{\mathrm{KS}}$, with a chemical potential $\mu_{\mathrm{KS}}$ adjusted so that their density
 is $n_{\mathrm{N}}$. The pairing potential is minus the derivative of the exchange-correlation energy with respect to
@@ -1487,7 +1491,7 @@ $\varphi_\Delta\to\varphi_\Delta+2\alpha_{\mathrm{g}}$, is a transformation of $
 phase that changes in time acts like a shift of the chemical potential,
 $\mu_{\mathrm{N}}\to\mu_{\mathrm{N}}-\tfrac12\partial_t\varphi_\Delta$. Lorentz invariance then fixes the Lagrangian
 of a slowly varying phase to be the pressure $P_{\mathrm{E}}$ of the superfluid evaluated at the invariant
-$[(\mu_{\mathrm{N}}-\tfrac12\partial_t\varphi_\Delta)^2-(\tfrac12\nabla\varphi_\Delta)^2]^{1/2}$ [22]. Expanding to
+$[(\mu_{\mathrm{N}}-\tfrac12\partial_t\varphi_\Delta)^2-(\tfrac12\nabla\varphi_\Delta)^2]^{1/2}$ [34]. Expanding to
 second order with $dP_{\mathrm{E}}/d\mu_{\mathrm{N}}=n_{\mathrm{N}}$, and with the amplitude at its equilibrium value
 for the given phase, gives
 
@@ -1508,7 +1512,7 @@ $n_{\mathrm{N}}/(8\mu_{\mathrm{N}})=1.47\times10^{-3}\,\mathsf{k}_{\max}^2$.
 $2(\epsilon_k-\mu_{\mathrm{N}})$ and dark fermion number $+2$, and a pair of antiparticles, with the energy
 $2(\epsilon_k+\mu_{\mathrm{N}})$ and dark fermion number $-2$. Let $\ell$ label a *pair state*: a momentum of the grid
 on which the momentum integral is evaluated, together with the kind of pair. A pair state is either empty or filled;
-such a two-state system is a spin one-half. Following Anderson [23] define for each $\ell$ a *pseudospin*
+such a two-state system is a spin one-half. Following Anderson [35] define for each $\ell$ a *pseudospin*
 $\vec{\mathsf{s}}_\ell=(\mathsf{s}_{\ell,1},\mathsf{s}_{\ell,2},\mathsf{s}_{\ell,3})$, a vector of length $\tfrac12$,
 by
 
@@ -1562,7 +1566,7 @@ nothing. This is the Goldstone mode.
 
 (ii) The amplitude channel alone has its zero *exactly at* $\omega_{\mathrm{osc}}=2\Delta_0$, because $\mathsf{J}$ is
 positive below that frequency. Twice the gap is the *pair-breaking threshold*, the smallest energy at which a
-disturbance can break a pair: the *amplitude mode* [24] of the superfluid, the oscillation of the size of its pair
+disturbance can break a pair: the *amplitude mode* [36] of the superfluid, the oscillation of the size of its pair
 field, sits at the edge of the continuum of broken pairs. It is not a sharp oscillation; $\mathsf{K}_{11}$ vanishes at
 the threshold like a square root (numerically $\mathsf{K}_{11}(\omega_{\mathrm{osc}})/\mathsf{K}_{11}(0)$ divided by
 $[1-\omega_{\mathrm{osc}}^2/(4\Delta_0^2)]^{1/2}$ is $1.42$, $1.49$, $1.52$ at $0.99$, $0.999$, $0.9999$ of the
@@ -1625,7 +1629,7 @@ and integrate with the second-order backward differentiation formula; the step i
 and by Newton's method for the pair field; every run is made with two step sizes and extrapolated, with an estimated
 error of $2\times10^{-8}\,\mathsf{k}_{\max}$ in $|\Delta(t)|$. A smaller system is integrated by three programs with
 three different methods (backward differentiation, the trapezoidal rule, and the solver IDA of the SUNDIALS library
-[25]); they agree to $7\times10^{-11}$.
+[24]); they agree to $7\times10^{-11}$.
 
 The result (Fig. 6): the pair field does not settle at the gap of the new coupling. It oscillates about the slightly
 smaller value $\Delta_\infty=0.093053\,\mathsf{k}_{\max}$ ($1.40$ per cent below the new gap); the frequency of the
@@ -1633,7 +1637,7 @@ oscillation is $1.00006$ times $2\Delta_\infty$ at late times; and the oscillati
 $t^{-0.4988}$, not exponentially. The frequency is the pair-breaking threshold, the place of the amplitude mode found
 above, and not the frequency of the local Lagrangian; the decay like $t^{-1/2}$ is the mark of the square-root
 singularity at the threshold: the pairs near the Fermi surface, each oscillating at its own frequency $2E_\ell$,
-slowly fall out of step. These features are known for superconductors after a sudden small change [26-28]; here they
+slowly fall out of step. These features are known for superconductors after a sudden small change [37-39]; here they
 are established for the present model by direct computation.
 
 ![Figure 6](../figures/ms_gap_oscillation.png)
@@ -1741,7 +1745,7 @@ paired superfluid, not a consequence of weak zeugon exchange.* The estimate keep
 the force, treats the dark spinors as slow (at the benchmark density their Fermi velocity is $0.70$), and replaces a
 force with a range by a contact coupling. The exchange of zeugons with magnetic polarization is not cut off by static
 screening, and in the analogous problem of dense quark matter this long-range part is known to raise the gap from the
-form $\exp(-\mathrm{const}/g_{\mathrm{I}}^2)$ to the form $\exp(-\mathrm{const}'/g_{\mathrm{I}})$ [29]; so the true
+form $\exp(-\mathrm{const}/g_{\mathrm{I}}^2)$ to the form $\exp(-\mathrm{const}'/g_{\mathrm{I}})$ [40]; so the true
 gap for a weak coupling is probably much larger than Table VI says, though still small. A computation with the full
 zeugon propagator in the gap equation has not been done.
 
@@ -1894,7 +1898,7 @@ For a static, spherically symmetric space-time,
 $$\begin{aligned} ds^2={}&e^{2\Phi_{\mathrm{gr}}(r)}dt^2-\frac{dr^2}{1-2G_{\mathrm{Newton}} m_{\mathrm{gr}}(r)/r}\\ &-r^2\,(\text{line element of the unit sphere}), \end{aligned} \tag{112}$$
 
 Einstein's equations for a perfect fluid at rest are the equations of *hydrostatic equilibrium* of Tolman, Oppenheimer
-and Volkoff [30-32] (check M6),
+and Volkoff [41-43] (check M6),
 
 $$\begin{aligned} m_{\mathrm{gr}}'&=4\pi r^2\rho_{\mathrm{E}},\qquad \Phi_{\mathrm{gr}}'=\frac{G_{\mathrm{Newton}}\,(m_{\mathrm{gr}}+4\pi r^3P_{\mathrm{E}})}{r\,(r-2G_{\mathrm{Newton}} m_{\mathrm{gr}})},\\ P_{\mathrm{E}}'&=-(\rho_{\mathrm{E}}+P_{\mathrm{E}})\,\Phi_{\mathrm{gr}}' \end{aligned} \tag{113}$$
 
@@ -1981,7 +1985,7 @@ $w=P_{\mathrm{E}}/\rho_{\mathrm{E}}$ is below $-\tfrac13$, and the observed one 
 constant* is an energy density of the vacuum that does not change; its equation of state is exactly $-1$. A candidate
 for dark matter must be cold, stable, able to clump into galaxies, nearly free of collisions, and present in the right
 amount; a candidate for dark energy must have $w$ close to $-1$ today and the right energy density. We use the values
-of the Planck analysis [33]: $H_0=67.4$ km s$^{-1}$ Mpc$^{-1}=1.438\times10^{-33}$ eV, a matter density
+of the Planck analysis [44]: $H_0=67.4$ km s$^{-1}$ Mpc$^{-1}=1.438\times10^{-33}$ eV, a matter density
 $\Omega_{\mathrm{mat}}=0.315$ of which $\Omega_{\mathrm{cdm}}=0.264$ is cold dark matter. Then
 $\rho_{\mathrm{crit}}=3.68\times10^{-11}$ eV$^4$, the density of the dark energy is $(2.24~\mathrm{meV})^4$ and that
 of the dark matter $(1.77~\mathrm{meV})^4$.
@@ -2016,12 +2020,12 @@ or not, tends to zero like $\mathsf{k}_{\mathrm{F}}^2/(5m_\star^2)$ (Table VIII)
 today it is utterly negligible: for $m_\star=1$ keV the Fermi velocity is $5\times10^{-8}$ and
 $w_{\mathrm{E}}=5\times10^{-16}$. Four conditions limit this candidate.
 
-*The phase-space bound.* Fermions cannot be packed more densely than the Pauli principle allows [34]. The smallest
+*The phase-space bound.* Fermions cannot be packed more densely than the Pauli principle allows [45]. The smallest
 galaxies that are dominated by dark matter hold about $10^{7}$ solar masses within about $300$ pc (round numbers
 chosen by us). A cold gas of the four fermion modes of mass $m$, held together by its own gravity, obeys
 $M_{\mathrm{ball}}R_{\mathrm{ball}}^3=C_{\mathrm{LE}}/(G_{\mathrm{Newton}}^3m^8)$ with $C_{\mathrm{LE}}=22.967$ (from
 the Lane-Emden function of index $\tfrac32$); it fits into such a galaxy only if $m_\star\ge300$ eV. This estimate
-agrees in order of magnitude with the published bound from observed galaxies, $0.13$ keV [35].
+agrees in order of magnitude with the published bound from observed galaxies, $0.13$ keV [46].
 
 *The gap at cosmic density.* In the pairing model the gap falls very fast when the density falls (Table VIII), and at
 the density of the dark matter today it is zero for every practical purpose. *At cosmic densities the dark matter of
@@ -2030,7 +2034,7 @@ the order $\mathsf{k}_{\max}^3$: in the early universe, if the dark sector was e
 of Sec. X.
 
 *Collisions.* The two members are oppositely charged under the massless zeugon. Dark matter with such a long-range
-force has been studied [36, 37]; the allowed strength $\alpha_{\mathcal{Z}}$ grows with the mass, so heavy dark
+force has been studied [47, 48]; the allowed strength $\alpha_{\mathcal{Z}}$ grows with the mass, so heavy dark
 spinors are safe and light ones need a small $g_{\mathrm{I}}$. We have not derived a bound of our own.
 
 *The charge of dark fermion number.* A gas with a net density of dark fermion number carries a net charge of the gauge
@@ -2047,19 +2051,19 @@ global symmetry.* The condensate of pairs is then a true superfluid.
 
 The amount of dark spinors in the universe is not fixed by the model. For dark matter heavier than about one hundredth
 of the Planck mass that interacts through gravity alone, production by gravity after inflation is reported to be
-excluded [38].
+excluded [49].
 
 *(b) Dark balls.* The balls of Sec. X are a candidate of the kind called compact objects. For $\mathsf{k}_{\max}=1$
 GeV the largest has $2.02$ solar masses and a radius of $32.5$ km; for $\mathsf{k}_{\max}=4.5\times10^{5}$ GeV,
 $1.0\times10^{-11}$ solar masses and $1.6\times10^{-7}$ m. Compact objects heavier than about $10^{-11}$ solar masses
-are excluded as the main part of the dark matter by gravitational microlensing, while lighter ones are not [39]; all
+are excluded as the main part of the dark matter by gravitational microlensing, while lighter ones are not [50]; all
 balls are lighter than that if $\mathsf{k}_{\max}\ge4.5\times10^{5}$ GeV, which requires
 $g_{\mathrm{N}}\lt 6\times10^{-14}$. A process that forms the balls in the early universe has not been studied.
 
 *(c) The zeugon* is massless: a gas of zeugons is radiation and can be neither dark matter nor dark energy. It is
 *dark radiation*. A gas of zeugons with the temperature $\xi_{\mathcal{Z}}$ times that of the photons adds
 $\Delta N_{\mathrm{eff}}=\tfrac87(\tfrac{11}{4})^{4/3}\xi_{\mathcal{Z}}^4=4.403\,\xi_{\mathcal{Z}}^4$ to the effective
-number of kinds of neutrinos. With the measured $2.99\pm0.17$ [33] against the standard $3.044$, two standard
+number of kinds of neutrinos. With the measured $2.99\pm0.17$ [44] against the standard $3.044$, two standard
 deviations allow $\xi_{\mathcal{Z}}\le0.505$: the dark sector must be colder than about half the temperature of the
 photons.
 
@@ -2138,7 +2142,7 @@ the potential is at $\vartheta_{\mathrm{A}}=0$.
 ### E. The axial mode as dark energy
 
 A field that sits away from the bottom of its potential has potential energy; if it moves slowly its pressure is
-nearly minus its energy density, and it acts like a cosmological constant that slowly changes [40]. For the
+nearly minus its energy density, and it acts like a cosmological constant that slowly changes [51]. For the
 homogeneous axial angle in a spatially flat universe that also contains matter,
 
 $$\begin{aligned} &\ddot\vartheta_{\mathrm{A}}+3H_{\mathrm{FL}}\dot\vartheta_{\mathrm{A}}-\frac{V_{\mathrm{A}0}}{2f_{\mathrm{A}}^2}\sin\vartheta_{\mathrm{A}}=0,\\ &3\bar{M}_{\mathrm{Pl}}^2H_{\mathrm{FL}}^2=\rho_{\mathrm{mat}}+\tfrac12f_{\mathrm{A}}^2\dot\vartheta_{\mathrm{A}}^2+V_{\mathrm{A}} , \end{aligned} \tag{125}$$
@@ -2159,7 +2163,7 @@ $\delta_{\mathrm{A}}$. Only fields on their first way down are accepted. Three p
 methods (backward differentiation, the trapezoidal rule, the solver IDA) and agree to $7\times10^{-8}$ in
 $w_{\mathrm{de}}$ today. Radiation is left out.
 
-Table X and Fig. 11 give the result. The axial mode behaves as dark energy of the *thawing* kind [41]:
+Table X and Fig. 11 give the result. The axial mode behaves as dark energy of the *thawing* kind [52]:
 $w_{\mathrm{de}}=-1$ in the past, rising today. Its mass must be a few times the present Hubble rate; for a cutoff at
 the Planck mass, $m_{\mathrm{A}}\approx6.1\,H_0$, that is $m_{\mathrm{ds}}\approx3.0\,H_0=4\times10^{-33}$ eV. The
 smaller the decay constant, that is, the lower the cutoff, the closer to the top of its potential the angle must have
@@ -2204,8 +2208,8 @@ held fixed by the expansion at early times (equation of state $-1$) and has begu
 the decay constant, the later and the faster.
 
 *Comparison with observations.* The surveys describe the dark energy by the straight line $w_0+w_a(1-a_{\mathrm{FL}})$
-[42, 43]. The combined analysis of the Dark Energy Survey with the baryon acoustic oscillations of the Dark Energy
-Spectroscopic Instrument [44] reports $w_0=-0.84^{+0.06}_{-0.07}$, $w_a=-0.53^{+0.33}_{-0.28}$, and, with the cosmic
+[53, 54]. The combined analysis of the Dark Energy Survey with the baryon acoustic oscillations of the Dark Energy
+Spectroscopic Instrument [55] reports $w_0=-0.84^{+0.06}_{-0.07}$, $w_a=-0.53^{+0.33}_{-0.28}$, and, with the cosmic
 microwave background added, $w_0=-0.82\pm0.05$, $w_a=-0.63^{+0.21}_{-0.18}$, a preference of $3.0$ standard deviations
 over a cosmological constant. Figure 12 shows both with the predictions. (i) The axial mode lies on the same side of
 the cosmological constant as the observations, $w_0\gt -1$ and $w_a\lt 0$. (ii) It predicts a relation between the two
@@ -2253,15 +2257,15 @@ energy makes gravitation itself, through torsion, strong enough to pair the dark
 
 If the mass of the axial mode is much larger than the Hubble rate today, the field fell from its starting value long
 ago and now oscillates about the bottom of its potential. An oscillating field of mass $m_{\mathrm{A}}$ behaves as
-cold matter [45-47]; for the radiation era the exact solution is a Bessel function whose energy density falls like
+cold matter [56-58]; for the radiation era the exact solution is a Bessel function whose energy density falls like
 $a_{\mathrm{FL}}^{-3}$ at late times (check A9). With a starting displacement $\theta_{\mathrm{i}}$ of the angle from
 the bottom, the density today in units of the critical density is
 
 $$\begin{aligned} \Omega_{\mathrm{A}}&=\frac{4\,\Gamma_{\mathrm{Euler}}(\tfrac54)^2}{3\pi}\,\Omega_{\mathrm{rad}}^{3/4}\Big(\frac{m_{\mathrm{A}}}{H_0}\Big)^{1/2}\Big(\frac{f_{\mathrm{A}}\theta_{\mathrm{i}}}{\bar{M}_{\mathrm{Pl}}}\Big)^2\\ &=3.28\times10^{-4}\,\Big(\frac{m_{\mathrm{A}}}{H_0}\Big)^{1/2}\Big(\frac{f_{\mathrm{A}}\theta_{\mathrm{i}}}{\bar{M}_{\mathrm{Pl}}}\Big)^2 , \end{aligned} \tag{127}$$
 
 where $\Gamma_{\mathrm{Euler}}$ is Euler's gamma function and $\Omega_{\mathrm{rad}}=9.21\times10^{-5}$ the present
-density of radiation. Dark matter of this kind [48] is limited from below in mass by the observed small structures;
-published lower limits are $2\times10^{-20}$ eV [49] and $3\times10^{-19}$ eV [50]. Setting
+density of radiation. Dark matter of this kind [59] is limited from below in mass by the observed small structures;
+published lower limits are $2\times10^{-20}$ eV [60] and $3\times10^{-19}$ eV [61]. Setting
 $\Omega_{\mathrm{A}}=\Omega_{\mathrm{cdm}}$, the first of these masses needs
 $f_{\mathrm{A}}\theta_{\mathrm{i}}=0.0147\,\bar{M}_{\mathrm{Pl}}$, that is, for $\theta_{\mathrm{i}}=1$, a cutoff of
 $0.085\,M_{\mathrm{Pl}}$; the second needs $0.0075\,\bar{M}_{\mathrm{Pl}}$ and $0.043\,M_{\mathrm{Pl}}$. Above these
@@ -2276,7 +2280,7 @@ No single choice of the parameters makes every identification at once (Table XI)
 *Picture P (cutoff at about the Planck mass).* Dark energy: the axial mode, at the four costs above. Dark radiation:
 zeugons. Dark matter: the particles of the model are then extremely heavy (the dark spinor has
 $m_\star\approx5\times10^{18}$ GeV), stable and perfectly cold, but their amount is not explained, and production by
-gravity alone is reported to be excluded [38]; the dark-matter half of this picture is not established.
+gravity alone is reported to be excluded [49]; the dark-matter half of this picture is not established.
 
 *Picture L (a low cutoff).* Dark matter: the cold gas of dark spinors, or dark balls, or the bosons $\mathcal{Y}^\pm$.
 Dark energy: not explained by a field of the model; a cosmological constant has to be put in by hand.
@@ -2314,7 +2318,7 @@ assumptions of the cited analyses hold for the particles of this model. Not done
 candidate; perturbations and the growth of structure; a fit to the data of the surveys; whether the axial symmetry
 survives the effects that perturbation theory does not see: the instantons of the gauge group
 $\mathrm{SU}(2)_{\mathrm{I}}$, which break such a symmetry by an amount that is exponentially small in
-$1/g_{\mathrm{I}}^2$ [51], and gravitation.
+$1/g_{\mathrm{I}}^2$ [62], and gravitation.
 
 ## XII. What is classical and what is quantum
 
@@ -2395,7 +2399,7 @@ precisely where that ground ends.
 
 ## Data availability
 
-The data that support the findings of this article are openly available in a public repository [52],
+The data that support the findings of this article are openly available in a public repository [63],
 
 <https://github.com/once-ere/gq>
 
@@ -3119,7 +3123,7 @@ two programs written independently, in different programming languages and with 
 that was possible. Table XIII lists the exact checks by their labels. An *exact* check is made in exact rational or
 symbolic arithmetic with a computer-algebra system; where the definitions leave quantities free they are drawn at
 random with a fixed seed or kept as symbols. Differential equations were integrated with the second-order backward
-differentiation formula, with the trapezoidal rule, and with the solver IDA of the SUNDIALS library [25]; no
+differentiation formula, with the trapezoidal rule, and with the solver IDA of the SUNDIALS library [24]; no
 Runge-Kutta method was used.
 
 **Table XIII.** The exact checks, by label. In all there are $164$ exact checks; $17$ of those of Ref. [1] and all
@@ -3200,96 +3204,125 @@ I, Phys. Rev. **122**, 345 (1961).
 
 [17] S. P. Klevansky, The Nambu-Jona-Lasinio model of quantum chromodynamics, Rev. Mod. Phys. **64**, 649 (1992).
 
-[18] J. Bardeen, L. N. Cooper, and J. R. Schrieffer, Theory of superconductivity, Phys. Rev. **108**, 1175 (1957).
+[18] W. Rarita and J. Schwinger, On the neutron-proton interaction, Phys. Rev. **59**, 436 (1941).
 
-[19] J. M. Cornwall, R. Jackiw, and E. Tomboulis, Effective action for composite operators, Phys. Rev. D **10**, 2428
-(1974).
+[19] L. D. Landau and E. M. Lifshitz, *Quantum Mechanics: Non-Relativistic Theory*, 3rd ed. (Pergamon Press, Oxford,
+1977).
 
-[20] W. Kohn and L. J. Sham, Self-consistent equations including exchange and correlation effects, Phys. Rev. **140**,
-A1133 (1965).
+[20] E. Schroedinger, Quantisierung als Eigenwertproblem (Erste Mitteilung), Ann. Phys. (Leipzig) **79**, 361 (1926).
 
-[21] L. N. Oliveira, E. K. U. Gross, and W. Kohn, Density-functional theory for superconductors, Phys. Rev. Lett.
-**60**, 2430 (1988).
+[21] B. V. Numerov, A method of extrapolation of perturbations, Mon. Not. R. Astron. Soc. **84**, 592 (1924).
 
-[22] D. T. Son, Low-energy quantum effective action for relativistic superfluids (2002), arXiv:hep-ph/0204199.
+[22] B. R. Johnson, The renormalized Numerov method applied to calculating bound states of the coupled-channel
+Schroedinger equation, J. Chem. Phys. **69**, 4678 (1978).
 
-[23] P. W. Anderson, Random-phase approximation in the theory of superconductivity, Phys. Rev. **112**, 1900 (1958).
+[23] W. Ritz, Ueber eine neue Methode zur Loesung gewisser Variationsprobleme der mathematischen Physik, J. Reine
+Angew. Math. **135**, 1 (1909).
 
-[24] P. B. Littlewood and C. M. Varma, Amplitude collective modes in superconductors and their coupling to
-charge-density waves, Phys. Rev. B **26**, 4883 (1982).
-
-[25] A. C. Hindmarsh, P. N. Brown, K. E. Grant, S. L. Lee, R. Serban, D. E. Shumaker, and C. S. Woodward, SUNDIALS:
+[24] A. C. Hindmarsh, P. N. Brown, K. E. Grant, S. L. Lee, R. Serban, D. E. Shumaker, and C. S. Woodward, SUNDIALS:
 Suite of nonlinear and differential/algebraic equation solvers, ACM Trans. Math. Softw. **31**, 363 (2005).
 
-[26] A. F. Volkov and Sh. M. Kogan, Collisionless relaxation of the energy gap in superconductors, Sov. Phys. JETP
+[25] A. J. Leggett, Diatomic molecules and Cooper pairs, in *Modern Trends in the Theory of Condensed Matter*
+(Springer, Berlin, 1980) pp. 13-27.
+
+[26] P. Nozieres and S. Schmitt-Rink, Bose condensation in an attractive fermion gas: From weak to strong coupling
+superconductivity, J. Low Temp. Phys. **59**, 195 (1985).
+
+[27] C. Comte and P. Nozieres, Exciton Bose condensation: the ground state of an electron-hole gas. I. Mean field
+description of a simplified model, J. Phys. (Paris) **43**, 1069 (1982).
+
+[28] R. Balian and N. R. Werthamer, Superconductivity with pairs in a relative $p$ wave, Phys. Rev. **131**, 1553
+(1963).
+
+[29] A. J. Leggett, A theoretical description of the new phases of liquid $^3$He, Rev. Mod. Phys. **47**, 331 (1975).
+
+[30] J. Bardeen, L. N. Cooper, and J. R. Schrieffer, Theory of superconductivity, Phys. Rev. **108**, 1175 (1957).
+
+[31] J. M. Cornwall, R. Jackiw, and E. Tomboulis, Effective action for composite operators, Phys. Rev. D **10**, 2428
+(1974).
+
+[32] W. Kohn and L. J. Sham, Self-consistent equations including exchange and correlation effects, Phys. Rev. **140**,
+A1133 (1965).
+
+[33] L. N. Oliveira, E. K. U. Gross, and W. Kohn, Density-functional theory for superconductors, Phys. Rev. Lett.
+**60**, 2430 (1988).
+
+[34] D. T. Son, Low-energy quantum effective action for relativistic superfluids (2002), arXiv:hep-ph/0204199.
+
+[35] P. W. Anderson, Random-phase approximation in the theory of superconductivity, Phys. Rev. **112**, 1900 (1958).
+
+[36] P. B. Littlewood and C. M. Varma, Amplitude collective modes in superconductors and their coupling to
+charge-density waves, Phys. Rev. B **26**, 4883 (1982).
+
+[37] A. F. Volkov and Sh. M. Kogan, Collisionless relaxation of the energy gap in superconductors, Sov. Phys. JETP
 **38**, 1018 (1974), [Zh. Eksp. Teor. Fiz. **65**, 2038 (1973)].
 
-[27] R. A. Barankov, L. S. Levitov, and B. Z. Spivak, Collective Rabi oscillations and solitons in a time-dependent
+[38] R. A. Barankov, L. S. Levitov, and B. Z. Spivak, Collective Rabi oscillations and solitons in a time-dependent
 BCS pairing problem, Phys. Rev. Lett. **93**, 160401 (2004).
 
-[28] E. A. Yuzbashyan, O. Tsyplyatyev, and B. L. Altshuler, Relaxation and persistent oscillations of the order
+[39] E. A. Yuzbashyan, O. Tsyplyatyev, and B. L. Altshuler, Relaxation and persistent oscillations of the order
 parameter in fermionic condensates, Phys. Rev. Lett. **96**, 097005 (2006).
 
-[29] D. T. Son, Superconductivity by long-range color magnetic interaction in high-density quark matter, Phys. Rev. D
+[40] D. T. Son, Superconductivity by long-range color magnetic interaction in high-density quark matter, Phys. Rev. D
 **59**, 094019 (1999).
 
-[30] R. C. Tolman, Static solutions of Einstein's field equations for spheres of fluid, Phys. Rev. **55**, 364 (1939).
+[41] R. C. Tolman, Static solutions of Einstein's field equations for spheres of fluid, Phys. Rev. **55**, 364 (1939).
 
-[31] J. R. Oppenheimer and G. M. Volkoff, On massive neutron cores, Phys. Rev. **55**, 374 (1939).
+[42] J. R. Oppenheimer and G. M. Volkoff, On massive neutron cores, Phys. Rev. **55**, 374 (1939).
 
-[32] C. W. Misner, K. S. Thorne, and J. A. Wheeler, *Gravitation* (W. H. Freeman, San Francisco, 1973).
+[43] C. W. Misner, K. S. Thorne, and J. A. Wheeler, *Gravitation* (W. H. Freeman, San Francisco, 1973).
 
-[33] N. Aghanim *et al.* (Planck Collaboration), Planck 2018 results. VI. Cosmological parameters, Astron. Astrophys.
+[44] N. Aghanim *et al.* (Planck Collaboration), Planck 2018 results. VI. Cosmological parameters, Astron. Astrophys.
 **641**, A6 (2020).
 
-[34] S. Tremaine and J. E. Gunn, Dynamical role of light neutral leptons in cosmology, Phys. Rev. Lett. **42**, 407
+[45] S. Tremaine and J. E. Gunn, Dynamical role of light neutral leptons in cosmology, Phys. Rev. Lett. **42**, 407
 (1979).
 
-[35] J. Alvey, N. Sabti, V. Tiki, D. Blas, K. Bondarenko, A. Boyarsky, M. Escudero, M. Fairbairn, M. Orkney, and J. I.
+[46] J. Alvey, N. Sabti, V. Tiki, D. Blas, K. Bondarenko, A. Boyarsky, M. Escudero, M. Fairbairn, M. Orkney, and J. I.
 Read, New constraints on the mass of fermionic dark matter from dwarf spheroidal galaxies, Mon. Not. R. Astron. Soc.
 **501**, 1188 (2021).
 
-[36] L. Ackerman, M. R. Buckley, S. M. Carroll, and M. Kamionkowski, Dark matter and dark radiation, Phys. Rev. D
+[47] L. Ackerman, M. R. Buckley, S. M. Carroll, and M. Kamionkowski, Dark matter and dark radiation, Phys. Rev. D
 **79**, 023519 (2009).
 
-[37] P. Agrawal, F.-Y. Cyr-Racine, L. Randall, and J. Scholtz, Make dark matter charged again, J. Cosmol. Astropart.
+[48] P. Agrawal, F.-Y. Cyr-Racine, L. Randall, and J. Scholtz, Make dark matter charged again, J. Cosmol. Astropart.
 Phys. **2017** (05), 022.
 
-[38] M. Garny, M. Sandora, and M. S. Sloth, Planckian interacting massive particles as dark matter, Phys. Rev. Lett.
+[49] M. Garny, M. Sandora, and M. S. Sloth, Planckian interacting massive particles as dark matter, Phys. Rev. Lett.
 **116**, 101302 (2016).
 
-[39] P. Montero-Camacho, X. Fang, G. Vasquez, M. Silva, and C. M. Hirata, Revisiting constraints on asteroid-mass
+[50] P. Montero-Camacho, X. Fang, G. Vasquez, M. Silva, and C. M. Hirata, Revisiting constraints on asteroid-mass
 primordial black holes as dark matter candidates, J. Cosmol. Astropart. Phys. **2019** (08), 031.
 
-[40] J. A. Frieman, C. T. Hill, A. Stebbins, and I. Waga, Cosmology with ultralight pseudo Nambu-Goldstone bosons,
+[51] J. A. Frieman, C. T. Hill, A. Stebbins, and I. Waga, Cosmology with ultralight pseudo Nambu-Goldstone bosons,
 Phys. Rev. Lett. **75**, 2077 (1995).
 
-[41] R. R. Caldwell and E. V. Linder, The limits of quintessence, Phys. Rev. Lett. **95**, 141301 (2005).
+[52] R. R. Caldwell and E. V. Linder, The limits of quintessence, Phys. Rev. Lett. **95**, 141301 (2005).
 
-[42] M. Chevallier and D. Polarski, Accelerating universes with scaling dark matter, Int. J. Mod. Phys. D **10**, 213
+[53] M. Chevallier and D. Polarski, Accelerating universes with scaling dark matter, Int. J. Mod. Phys. D **10**, 213
 (2001).
 
-[43] E. V. Linder, Exploring the expansion history of the universe, Phys. Rev. Lett. **90**, 091301 (2003).
+[54] E. V. Linder, Exploring the expansion history of the universe, Phys. Rev. Lett. **90**, 091301 (2003).
 
-[44] T. M. C. Abbott *et al.* (DES Collaboration), Constraints on dynamical dark energy from multiple probes in the
+[55] T. M. C. Abbott *et al.* (DES Collaboration), Constraints on dynamical dark energy from multiple probes in the
 full Dark Energy Survey (2026), arXiv:2605.27221.
 
-[45] J. Preskill, M. B. Wise, and F. Wilczek, Cosmology of the invisible axion, Phys. Lett. B **120**, 127 (1983).
+[56] J. Preskill, M. B. Wise, and F. Wilczek, Cosmology of the invisible axion, Phys. Lett. B **120**, 127 (1983).
 
-[46] L. F. Abbott and P. Sikivie, A cosmological bound on the invisible axion, Phys. Lett. B **120**, 133 (1983).
+[57] L. F. Abbott and P. Sikivie, A cosmological bound on the invisible axion, Phys. Lett. B **120**, 133 (1983).
 
-[47] M. Dine and W. Fischler, The not-so-harmless axion, Phys. Lett. B **120**, 137 (1983).
+[58] M. Dine and W. Fischler, The not-so-harmless axion, Phys. Lett. B **120**, 137 (1983).
 
-[48] L. Hui, J. P. Ostriker, S. Tremaine, and E. Witten, Ultralight scalars as cosmological dark matter, Phys. Rev. D
+[59] L. Hui, J. P. Ostriker, S. Tremaine, and E. Witten, Ultralight scalars as cosmological dark matter, Phys. Rev. D
 **95**, 043541 (2017).
 
-[49] K. K. Rogers and H. V. Peiris, Strong bound on canonical ultralight axion dark matter from the Lyman-alpha
+[60] K. K. Rogers and H. V. Peiris, Strong bound on canonical ultralight axion dark matter from the Lyman-alpha
 forest, Phys. Rev. Lett. **126**, 071302 (2021).
 
-[50] N. Dalal and A. Kravtsov, Excluding fuzzy dark matter with sizes and stellar kinematics of ultrafaint dwarf
+[61] N. Dalal and A. Kravtsov, Excluding fuzzy dark matter with sizes and stellar kinematics of ultrafaint dwarf
 galaxies, Phys. Rev. D **106**, 063517 (2022).
 
-[51] G. 't Hooft, Symmetry breaking through Bell-Jackiw anomalies, Phys. Rev. Lett. **37**, 8 (1976).
+[62] G. 't Hooft, Symmetry breaking through Bell-Jackiw anomalies, Phys. Rev. Lett. **37**, 8 (1976).
 
-[52] P. L. Nash, gq: programs, records of executions, outputs and documents of the article "Toward Quantum Gravity",
+[63] P. L. Nash, gq: programs, records of executions, outputs and documents of the article "Toward Quantum Gravity",
 <https://github.com/once-ere/gq> (2026).

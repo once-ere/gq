@@ -1,6 +1,6 @@
 # Cover letter for the manuscript "Toward Quantum Gravity"
 Author: PROJECT gq (prepared for Patrick Lee Nash, Ph.D.)
-Date: 5 December 2026, version 5
+Date: 5 December 2026, version 6
 
 ## 0. What this file is
 
@@ -110,7 +110,7 @@ memory. If the manuscript is changed, the letter is compared with these outputs 
 |:--|:--|
 | 164 checks | the sum of the numbers of rows of the fourteen tables that the programs of exact checks write, less one row of one of them, which is a comparison of numbers and not an exact check; the manuscript prints the same number in the caption of its table of checks, where a program puts it |
 | 43 pages | the line "manuscript/toward_quantum_gravity.pdf (43 pages, 0 overfull-box warnings)" printed by the script that builds the manuscript |
-| 13 figures | the line "... 13 figures, 13 tables, 52 references ..." printed by the program that makes the Markdown form of the manuscript |
+| 13 figures | the line "... 13 figures, 13 tables, 63 references ..." printed by the program that makes the Markdown form of the manuscript |
 
 The statements about the policy of the journal on AI tools (that substantive use must be disclosed in the paper with
 the name and the version of the tool, with how it was directed and how its output was verified, and that an AI tool

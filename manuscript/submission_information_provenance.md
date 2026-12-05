@@ -1,6 +1,6 @@
 # Provenance of the submission information for the manuscript "Toward Quantum Gravity"
 Author: PROJECT gq (prepared for Patrick Lee Nash, Ph.D.)
-Date: 5 December 2026, version 5
+Date: 5 December 2026, version 6
 
 ## 0. What this file is
 
@@ -19,7 +19,7 @@ mathematical symbol, which Section 4 defines.
 | title | Submission information for the manuscript "Toward Quantum Gravity" |
 | what it is | the title and the abstract in the form of a submission form; suggested subject headings; the list of the files to upload; the two statements that the journal asks for; what remains for the author to do |
 | what it answers | the part of item [8] of the task of PROJECT gq that asks for "a short file of submission information for the author (title, abstract, PhySH concepts that you suggest, the files to upload)" |
-| version described here | version 5, of 5 December 2026 (version 5 adds to the item on the pair that condenses what was found in the states with orbital angular momentum, names the document on the bound pairs with its new title, and records an open point about the references of that document; the abstract and the counts, which a program copies in, changed with the manuscript; version 4 rewrites the item on the pair that condenses in the list of what remains for the author, and adds one document to the suggested Supplemental Material; version 3 had added that item; the abstract and the counts, which a program copies in, changed with the manuscript each time; see Section 8 of this file) |
+| version described here | version 6, of 5 December 2026 (version 6 closes the open point of version 5: the eleven references of the document on the bound pairs are in the reference list of the manuscript, and the paragraph below the table of the Supplemental Material says so; the counts changed with the manuscript; version 5 adds to the item on the pair that condenses what was found in the states with orbital angular momentum, names the document on the bound pairs with its new title, and records an open point about the references of that document; the abstract and the counts, which a program copies in, changed with the manuscript; version 4 rewrites the item on the pair that condenses in the list of what remains for the author, and adds one document to the suggested Supplemental Material; version 3 had added that item; the abstract and the counts, which a program copies in, changed with the manuscript each time; see Section 8 of this file) |
 | writer | the assistant of PROJECT gq, an artificial-intelligence model (Claude, made by Anthropic), working on the author's computer at his request |
 | how the three versions are made | the Markdown file is written by hand, except three blocks that a program copies into it from files written by the programs of the manuscript; the LaTeX file is made from it by the program `md2tex.py`; the PDF file is made from the LaTeX file by pdfLaTeX, run by `latexmk` |
 
@@ -29,16 +29,16 @@ drawn again, because each figure file carries the time at which it was made.
 
 <!-- GQ:HASH manuscript/submission_information.md manuscript/submission_information.tex reports/manuscript/abstract.txt reports/manuscript/build_summary.tsv reports/manuscript/submission_files.tsv -->
 ```
-manuscript/submission_information.md   (19287 bytes)
-    sha256 646f4166fd714284d3846d4f05c7cfe78bd425ab388f4ee1a5326099032cf6b1
-manuscript/submission_information.tex   (22819 bytes)
-    sha256 88ee3735408d953b3a4ef49d43e2c04bb49158e1f861dee9f989d74df8941b42
+manuscript/submission_information.md   (19347 bytes)
+    sha256 71018a0bb64af66b4efdab03141a70af156546492e25f9d24ea8a5bdac494c38
+manuscript/submission_information.tex   (22879 bytes)
+    sha256 e46d3c5ea715d2671c05542e2b4061fb5a797a5a4c44c3754aa17be5f21fd530
 reports/manuscript/abstract.txt   (2716 bytes)
     sha256 f4ac9fea8e11cb9477f2205d743b68314a30b8fcfaf86b6235fd6adf7d84f614
 reports/manuscript/build_summary.tsv   (589 bytes)
-    sha256 c8a3aa41cc9c0a39382af020638f761c76b81d7503fe91dcd0294272d64d9d80
+    sha256 44b888c59dc6304c327d6282e326b82d114c5b78878696a9c9ee236018460125
 reports/manuscript/submission_files.tsv   (1832 bytes)
-    sha256 24a3b3f459cfe19d873c143e7d4b216aa08f004d59c1d45189aa51babc2728c7
+    sha256 9c9dcd4c9d0e4c048f2d8811c9b1b2db53fa84dd49c171a2393a787d58a184d7
 ```
 <!-- GQ:END -->
 
@@ -807,7 +807,7 @@ File `reports/manuscript/build_summary.txt`:
 ```
 lines    10
 bytes    850
-sha256   4033692bd5ee3b5930f3f9edf4ccaa8fddae776bddd5e2a2633484ae3ac44a65
+sha256   1ca939c97d8d69cffc3c3e9c000f9a65e0e69a234ca077c366d99f0871022949
 ```
 
 ~~~~
@@ -817,7 +817,7 @@ appendices                                     4   (counted by tex2md.py)
 displayed equations                          136   (counted by tex2md.py)
 figures                                       13   (counted by tex2md.py)
 tables                                        13   (counted by tex2md.py)
-references                                    52   (the entries \bibcite of the .aux file)
+references                                    63   (the entries \bibcite of the .aux file)
 labels compared with the numbers of LaTeX    122   (tex2md.py; all agree, or nothing is written)
 numbers put into the text by a program       658   (the rows of reports/manuscript/numbers_used.tsv)
 exact checks named in the manuscript         164   (the alias nckexact of numbers_used.tsv)
@@ -953,52 +953,52 @@ File `reports/manuscript/submission_files.txt`:
 ```
 lines    42
 bytes    2252
-sha256   abc28a452b8042f0aa6433d29b4cf2e4adb537392053bb40218b238e1a04311d
+sha256   404fce70265024b08e593cbcecc2429e6a694165247c7a9fc5e01021e56d7f0f
 ```
 
 ~~~~
 toward_quantum_gravity.tex
     made from: manuscript/toward_quantum_gravity.tex, with the list of references of manuscript/toward_quantum_gravity.bbl put in
-    276304 bytes, sha256 2425daf2910c46c70f1e63fd9b11f0645ea5b34e60c0e91ea59f71061cae2610
+    283010 bytes, sha256 97246729ca3cf9ecb3751c61c98b05c56d2be5a2c51f9bd5537a88ec6bb7a211
 fig01.pdf
     made from: figures/ms_first_breaking.pdf (Figure 1)
-    24701 bytes, sha256 e0258e74595d8278632b07fead658cd552783f0d17ab6581d3203b2a7dbd258a
+    24701 bytes, sha256 9b2fc669cf27891ffc24bebb9166ad020b9d24e2e0f720010bc053ddbe02c0bc
 fig02.pdf
     made from: figures/ms_pair_spin.pdf (Figure 2)
-    21612 bytes, sha256 1726d64af6c2f6abb6d3803c1176e3d64e4b75fee3f11f47afd8ca8536177612
+    21612 bytes, sha256 f0d8f428e2f5011d3e061c0212bee952d85b8b1cb080e04f8f2d16bf0a63ea38
 fig03.pdf
     made from: figures/ms_pair_orbital.pdf (Figure 3)
-    26860 bytes, sha256 72d9ef92b4d0448c6bd5b71670bd813bd50e4a7b051f973f42b8c074b1a23d36
+    26860 bytes, sha256 0b46a7bbd876e1311d7455ca6d3ba4f98563b26fff52862be6720c4c47d6096e
 fig04.pdf
     made from: figures/ms_superfluid_potentials.pdf (Figure 4)
-    30245 bytes, sha256 c7a9f5845a8bcc5aaeea923f9c44a10a8390324968bf470a828dc3188bda106c
+    30245 bytes, sha256 b5f8ffdd2c3f15ffdb749ef37259c1d3b6f91888ce5f5e7ea69e81705d78681d
 fig05.pdf
     made from: figures/ms_amplitude_kernel.pdf (Figure 5)
-    20791 bytes, sha256 1f087b5057bd766d37d501da2de1c41b7150b9b1c8edde0758aa212639855ae3
+    20791 bytes, sha256 db4ac4c9d00f3435012d54dcdf643c36aa82b67a3ce97fdac8ee657ac80948ec
 fig06.pdf
     made from: figures/ms_gap_oscillation.pdf (Figure 6)
-    41341 bytes, sha256 a4fc6b7243f889c6dc4db74b1ad2e92f34e47d4fb9f55759ea73becfee71af22
+    41341 bytes, sha256 3b438de36b8c6d64371b0e404564a9b2b40df7cda5a01794c510947e4da6604b
 fig07.pdf
     made from: figures/ms_zeugon_pairing.pdf (Figure 7)
-    22870 bytes, sha256 cf1736eecd2e16c5a7fd028f2c8cc7bec899a6eed7491df8d8f2aa072ccf1372
+    22870 bytes, sha256 1eff4178a5d3be75eb0538df45a7b84c6a7bdd350cccafc7fb2099b785abfb3a
 fig08.pdf
     made from: figures/ms_flrw_superfluid.pdf (Figure 8)
-    19732 bytes, sha256 d0d1a0712ddc2f9f6596f5be95e92a7492e1a78292a9bcb04a00a8830927888d
+    19732 bytes, sha256 034141f61adf4d942b600b33aaa009b92357e2da29c577ea805633cc890bc6e1
 fig09.pdf
     made from: figures/ms_mass_radius.pdf (Figure 9)
-    27742 bytes, sha256 50d06e79233ce50e2f1a8c2be728befffd533dffa4c06530fd1f922f57db3186
+    27742 bytes, sha256 7971de15e87c2e8cb002f5a3fb624b680ea65903eff6c6b6fd3d75ba9f03cf65
 fig10.pdf
     made from: figures/ms_ball_profile.pdf (Figure 10)
-    21249 bytes, sha256 4db6ce1939b89ea1b28ccab05f795073a85f85315dea455de7a275194a9fbcab
+    21249 bytes, sha256 35573dd8abe3c3ed96206b2aa11239120f59494edcb8c9eeaafbee07584fa829
 fig11.pdf
     made from: figures/ms_dark_energy_w.pdf (Figure 11)
-    25665 bytes, sha256 98c7ff3bad9a2d8924c4410a1b5f278dccbb2553f5c6550c0ac6f2ecfe0ebea8
+    25665 bytes, sha256 29813c2ca5731eba50e9a41fa0780f5a2622ed346e546d75c10c27651ebc5a30
 fig12.pdf
     made from: figures/ms_w0_wa.pdf (Figure 12)
-    27014 bytes, sha256 daddefb260db77bb78763823fe31bb5321b42cb017e3752bb8f9c5580cf51ad0
+    27014 bytes, sha256 9854e2bfe8b77ff7bc6777558f5cc070ab0eea2474b095c99be47ebb3b139d53
 fig13.pdf
     made from: figures/ms_axial_start.pdf (Figure 13)
-    24943 bytes, sha256 8022ddf6433cd814ca723e79217fd6148674013ab44af779206ea38b12c158ff
+    24943 bytes, sha256 3d346db20b790d189a8310b541983c43355bbd8cc4f6a26a975d0d833dc439b1
 ~~~~
 <!-- GQ:END -->
 
@@ -1128,7 +1128,7 @@ File `reports/manuscript/build_manuscript.out.txt`:
 ```
 lines    36
 bytes    1746
-sha256   ed9b0a9df5cce560b75437d6c736f02ed5054be73d869d78f88c2b41903cd32e
+sha256   512d361c32b11dca271e00d9508abed25c4caf141fe043e7f64aa087148e0f0c
 ```
 
 ~~~~
@@ -1137,7 +1137,7 @@ manuscript_make: wrote manuscript/toward_quantum_gravity.tex from 6 source parts
 manuscript_make: 658 numbers put in (569 different aliases); no decimal number is typed by hand
 manuscript_make: table of the numbers: reports/manuscript/numbers_used.tsv
 build_manuscript: manuscript/toward_quantum_gravity.pdf (43 pages, 0 overfull-box warnings)
-tex2md: wrote manuscript/toward_quantum_gravity.md: 13 sections, 4 appendices, 136 displayed equations, 13 figures, 13 tables, 52 references; all 122 labels have the numbers that LaTeX gave them
+tex2md: wrote manuscript/toward_quantum_gravity.md: 13 sections, 4 appendices, 136 displayed equations, 13 figures, 13 tables, 63 references; all 122 labels have the numbers that LaTeX gave them
 manuscript_submission: wrote manuscript/submission/toward_quantum_gravity.tex (list of references put in) and 13 figures:
     fig01.pdf  <-  figures/ms_first_breaking.pdf
     fig02.pdf  <-  figures/ms_pair_spin.pdf
@@ -2048,6 +2048,7 @@ timeout
 | Version 3 (5 December 2026): the manuscript was corrected after the assistant found a false sentence in it about the forces between two dark spinors (the account is in the provenance file of the manuscript). The abstract changed with it, and the counts (40 pages, 12 tables, 603 numbers, 143 exact checks) | The abstract and the counts of this document are copied in by a program, so they changed by themselves. One item was added by hand to the list of what remains for the author: the decision about the pair that condenses, which the correction leaves to him |
 | Version 4 (5 December 2026): that item of version 3 said that the pair of the paper "is what the forces of the model produce at low density". The sentence was false: it had been written after a comparison of the pairs of spin zero only, and a pair of spin one of the same two members is bound more strongly (the account is in the provenance file of the manuscript). The manuscript was corrected again; the abstract changed with it, and the counts (41 pages, 12 figures, 13 tables, 641 numbers, 161 exact checks) | The abstract and the counts are copied in by a program. The item was rewritten by hand; the document on the bound pairs, written on the same day, was added to the suggested Supplemental Material |
 | Version 5 (5 December 2026): the states of two slow dark spinors with orbital angular momentum were computed, and the manuscript received a paragraph and a figure on them; the abstract changed with it, and the counts (43 pages, 13 figures, 13 tables, 658 numbers, 164 exact checks). While this version was prepared the assistant saw that the eleven references of the document on the bound pairs, which version 4 had added to the suggested Supplemental Material, are not in the reference list of the manuscript, although the journal asks for that | The abstract and the counts are copied in by a program. By hand: the title of the document on the bound pairs in the table of the Supplemental Material; a paragraph "One point is open here" below that table, which says what is missing and that it is the next thing the assistant does; and four sentences added to the item on the pair that condenses in the list of what remains for the author |
+| Version 6 (5 December 2026): the eleven references of the document on the bound pairs were compared with records, added to the bibliography of the manuscript and cited in it (the account is in the provenance file of the manuscript); the manuscript has 63 references | The counts of this document are copied in by a program. By hand: the paragraph below the table of the Supplemental Material, which had named the open point, now says that it is closed, and names the one entry that the search confirmed only through a citation |
 
 ## 9. How the document meets the rules of the project
 

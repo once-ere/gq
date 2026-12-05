@@ -1,6 +1,6 @@
 # Provenance of the cover letter for the manuscript "Toward Quantum Gravity"
 Author: PROJECT gq (prepared for Patrick Lee Nash, Ph.D.)
-Date: 5 December 2026, version 5
+Date: 5 December 2026, version 6
 
 ## 0. What this file is
 
@@ -18,7 +18,7 @@ This file is complete in itself and uses no mathematical symbols.
 | title | Cover letter for the manuscript "Toward Quantum Gravity" |
 | what it is | a draft of a letter to the editors of Physical Review D, with a list of the sentences that only the author can confirm and a note on where its three numbers come from |
 | what it answers | the part of item [8] of the task of PROJECT gq that asks for a cover letter in Markdown, LaTeX and PDF |
-| version described here | version 5, of 5 December 2026 (version 5 adds a clause to the third of the five results and changes three numbers; version 4 had changed that result and three numbers; version 3 had changed it and two numbers; see Section 8 of this file) |
+| version described here | version 6, of 5 December 2026 (version 6 changes nothing in the letter itself: the line of the build that Section 3 of the letter file quotes now says 63 references, because eleven references were added to the manuscript; version 5 adds a clause to the third of the five results and changes three numbers; version 4 had changed that result and three numbers; version 3 had changed it and two numbers; see Section 8 of this file) |
 | who signs and sends the letter | the author of the manuscript, Patrick Lee Nash, Ph.D., after he has completed and changed it. The assistant sends nothing |
 | writer of the draft | the assistant of PROJECT gq, an artificial-intelligence model (Claude, made by Anthropic), working on the author's computer at his request |
 | how the three versions are made | the Markdown file is written by hand; the LaTeX file is made from it by the program `md2tex.py` of the project; the PDF file is made from the LaTeX file by pdfLaTeX, run by `latexmk` |
@@ -29,9 +29,9 @@ file):
 <!-- GQ:HASH manuscript/cover_letter.md manuscript/cover_letter.tex -->
 ```
 manuscript/cover_letter.md   (8634 bytes)
-    sha256 ad90f74ed9515ff8263c5954f8333639fd66bb3226a11df47b46320a97d770a3
+    sha256 71e140a94bf9db8a69423e30c126e8e410050e047d0d74842872d774bc43b7ab
 manuscript/cover_letter.tex   (10312 bytes)
-    sha256 719c0c359da27714901169cfcf6cfc63e16fac679e6f0648a87e620cefb4ed23
+    sha256 08e94d2e8031b13541d4523b07bbd0e923dd9a75e82e079359af4bc4f81bd22d
 ```
 <!-- GQ:END -->
 
@@ -87,7 +87,7 @@ File `reports/manuscript/build_summary.txt`:
 ```
 lines    10
 bytes    850
-sha256   4033692bd5ee3b5930f3f9edf4ccaa8fddae776bddd5e2a2633484ae3ac44a65
+sha256   1ca939c97d8d69cffc3c3e9c000f9a65e0e69a234ca077c366d99f0871022949
 ```
 
 ~~~~
@@ -97,7 +97,7 @@ appendices                                     4   (counted by tex2md.py)
 displayed equations                          136   (counted by tex2md.py)
 figures                                       13   (counted by tex2md.py)
 tables                                        13   (counted by tex2md.py)
-references                                    52   (the entries \bibcite of the .aux file)
+references                                    63   (the entries \bibcite of the .aux file)
 labels compared with the numbers of LaTeX    122   (tex2md.py; all agree, or nothing is written)
 numbers put into the text by a program       658   (the rows of reports/manuscript/numbers_used.tsv)
 exact checks named in the manuscript         164   (the alias nckexact of numbers_used.tsv)
