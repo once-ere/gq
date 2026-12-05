@@ -116,15 +116,16 @@ not quantized here; what is classical and what is quantum is stated for every re
   - 6. Dark matter and dark energy
 - Appendix C: Worked examples
   - 1. A Moufang loop
-  - 2. A unit bi-quaternion and its Lorentz transformation
-  - 3. The Lorentz super-loop: an element that is not in the group
-  - 4. The eight spinor charges, and how they turn
-  - 5. A Dirac spinor
-  - 6. An isodoublet, an isovector, an isospin triplet
-  - 7. An isodoublet of Dirac spinors: the dark spinor
-  - 8. The gauge group as a semidirect product
-  - 9. A tetrad, a spin connection and a curvature
-  - 10. One pair state, and the superfluid of the eight spinor charges
+  - 2. A super-loop: the octonions of norm one
+  - 3. A unit bi-quaternion and its Lorentz transformation
+  - 4. The Lorentz super-loop: an element that is not in the group
+  - 5. The eight spinor charges, and how they turn
+  - 6. A Dirac spinor
+  - 7. An isodoublet, an isovector, an isospin triplet
+  - 8. An isodoublet of Dirac spinors: the dark spinor
+  - 9. The gauge group as a semidirect product
+  - 10. A tetrad, a spin connection and a curvature
+  - 11. One pair state, and the superfluid of the eight spinor charges
 - Appendix D: The computer checks
 - References
 
@@ -2156,7 +2157,7 @@ gauge group, prescribed the three methods for the condensate, and set the rules 
 may be written that is not the output of a program, that every program is executed and its execution recorded, and
 that every error is recorded together with its correction. Within these rules the assistant proposed the compact gauge
 group, the two potentials and the benchmark values, carried out the derivations and wrote the programs. Its output was
-verified in three ways: every equation that a program can check was checked in exact or symbolic arithmetic ($134$
+verified in three ways: every equation that a program can check was checked in exact or symbolic arithmetic ($135$
 checks, Appendix D); every number was computed by at least two programs written independently, in different
 programming languages and with different numerical methods, wherever that was possible (the exceptions are named in
 the text); and every number of this article is put into the text by a program that reads it from the recorded output.
@@ -2489,7 +2490,11 @@ Units: $c=\hbar=1$. A roman subscript or superscript (LL, ds, I, N, A, Lord, ...
 - $\delta^3(\vec{x})$: the delta function in three dimensions. $\delta$ in front of a symbol: a small change of it.
 - $d$ in front of a variable: its differential; $d^3k$, $d^4x$: elements of volume. $ds^2$: the line element
   $g_{\mu\nu}dx^\mu dx^\nu$ of a space-time (one symbol).
-- $O(\cdot)$: terms of the order of the argument.
+- $O(\cdot)$: terms of the order of the argument. $e^{(\cdot)}$: the exponential function.
+- A dot over a symbol: its derivative with respect to the time $t$. A prime on a function of the radius $r$ (in Sec. X):
+  its derivative with respect to $r$; on other symbols a prime marks a second or a transformed object. An arrow over a
+  symbol: a vector with three components; $\vec{x}$, $\vec{y}$, $\vec{r}$: points of space and the vector between two of
+  them.
 - $\operatorname{sgn}(j,k,l)$: the sign of the permutation of $(1,2,3)$.
 - $\varepsilon_{\mathrm{LC}}^{IJKL}$: the totally antisymmetric symbol, $\varepsilon_{\mathrm{LC}}^{0123}=+1$.
 - $X^{\mathsf{T}}$, $X^*$, $X^\dagger$: transpose, complex conjugate, Hermitian conjugate.
@@ -2548,13 +2553,15 @@ Units: $c=\hbar=1$. A roman subscript or superscript (LL, ds, I, N, A, Lord, ...
 - $g_{\mathrm{I}}$, $g_{\mathrm{N}}$: the gauge couplings.
 - $\mathcal{Y}^\iota_\mu$, $\mathcal{Y}^\pm_\mu$, $\mathcal{Z}_\mu$, $\mathcal{B}_\mu$: the gauge fields of dark
   isospin; its two heavy bosons; the zeugon $\mathcal{Y}^3_\mu$; the gauge field of dark fermion number. With two
-  indices: their field strengths.
+  indices: their field strengths. $\mathcal{B}_0$, $\vec{\mathcal{B}}$: the time component and the three space
+  components of $\mathcal{B}_\mu$.
 - $\mathcal{A}_\mu$: the matrix of the compact gauge fields.
 - $\mathcal{D}_\mu$, $\mathcal{D}_I$: the covariant derivatives (45) and (48).
 - $\alpha_{\mathrm{g}}$: the parameter of a phase transformation.
 - $\mathcal{L}$ with a label: a Lagrangian ($\mathcal{L}_{\mathrm{dark}}$, $\mathcal{L}_\Psi$,
   $\mathcal{L}_{\mathrm{matter}}$, $\mathcal{L}_{\mathrm{torsion}}$, $\mathcal{L}^{(2)}$,
-  $\mathcal{L}_{\mathrm{phase}}$, $\mathcal{L}_{\mathrm{A}}$).
+  $\mathcal{L}_{\mathrm{phase}}$, $\mathcal{L}_{\mathrm{A}}$; $\mathcal{L}^{\mathrm{X}}_{\mathrm{kin}}$ and
+  $\mathcal{L}^{\mathrm{X}}_{\mathrm{pot}}$: the kinetic and the potential part of $\mathcal{L}^{\mathrm{X}}$).
 
 ### 4. Gravitation
 
@@ -2598,13 +2605,15 @@ Units: $c=\hbar=1$. A roman subscript or superscript (LL, ds, I, N, A, Lord, ...
 - $n^\iota$: a unit vector in isospin space. $M_\pm$: the two masses of Sec. XI.
 - $S_\iota$, $P_\iota$: the scalar and the pseudoscalar densities.
 - $\Upsilon^\iota$, $\Xi^\iota$; $\upsilon$, $\upsilon_\star$: the pseudoscalar and the scalar order parameter; the
-  magnitude and its vacuum value.
+  magnitude and its vacuum value. $\vec\Xi$, $\vec\Upsilon$: the same two as vectors of isospin space; $|\vec\Xi|^2$,
+  $|\vec\Upsilon|^2$: their squared lengths.
 - $m_\star$: the mass of the dark spinor after the first breaking.
 - $\mathsf{k}_{\max}$: the momentum cutoff.
 - $G_{\mathrm{crit}}$: the critical coupling.
 - $I_1(M)$, $I_2(M)$: the loop integrals of Sec. VI.
 - $\mathsf{C}$, $\mathsf{\Gamma}$, $\mathsf{Z}$, $m_{\mathrm{mode}}$: the matrices and constants of Sec. VI D.
-- $m_{\mathcal{Y}}$: the mass of the heavy gauge bosons.
+- $m_{\mathcal{Y}}$; $m_{\mathcal{Z}}$: the mass of the heavy gauge bosons; a mass of the zeugon, which the custodial
+  symmetry forbids.
 - $\hat{\mathcal{K}}$; $\mathsf{P}$: the pair operator; a pair matrix.
 - $\mu_{\mathrm{N}}$, $n_{\mathrm{N}}$, $\mathsf{k}_{\mathrm{F}}$: chemical potential, density of dark fermion number,
   Fermi momentum.
@@ -2613,7 +2622,8 @@ Units: $c=\hbar=1$. A roman subscript or superscript (LL, ds, I, N, A, Lord, ...
   operators (of a momentum, at a point); the Hamiltonian; the pair operators (zero total momentum, at a point); the
   volume.
 - $q_1$, $q_2$; $V_{(+)(-)}(r)$; $V_{\mathrm{c}}$: two charges; the potential energy of a member $(+)$ and a member
-  $(-)$; the strength of a contact potential.
+  $(-)$; the strength of a contact potential. $\vec\sigma_{(+)}$, $\vec\sigma_{(-)}$: the Pauli matrices that act on the
+  spin of the member $(+)$ and of the member $(-)$.
 - $G_{\mathrm{pair}}$; $\Delta$, $\Delta_0$, $\varphi_\Delta$; $\chi$: the pairing coupling; the pair field, its
   ground-state value, its phase; the anomalous density.
 - $V^{\mathrm{X}}_{\mathrm{eff}}$, $\mathcal{L}^{\mathrm{X}}$: effective potential and effective Lagrangian of the
@@ -2657,7 +2667,7 @@ Units: $c=\hbar=1$. A roman subscript or superscript (LL, ds, I, N, A, Lord, ...
 
 ## Appendix C: Worked examples
 
-Each example uses exact rational numbers and was verified by two independent programs (checks E1 to E12 of Appendix
+Each example uses exact rational numbers and was verified by two independent programs (checks E1 to E13 of Appendix
 D).
 
 ### 1. A Moufang loop
@@ -2676,11 +2686,37 @@ side is $\mathbf{e}_1(\mathbf{e}_2\mathbf{e}_5)=\mathbf{e}_1\mathbf{e}_7=\mathbf
 $(\mathbf{e}_3\mathbf{e}_1)\mathbf{e}_4=\mathbf{e}_2\mathbf{e}_4=\mathbf{e}_6$. The three identities hold for all
 $16^3$ triples of the sixteen elements (check E5).
 
-### 2. A unit bi-quaternion and its Lorentz transformation
+### 2. A super-loop: the octonions of norm one
+
+Take the octonions with real coefficients and norm one. They form a sphere of seven dimensions. (i) *They are a smooth
+Moufang loop.* The product of two of them is again one of them, because the norm of a product is the product of the
+norms; the inverse of $\mathbf{w}$ is its conjugate $\bar{\mathbf{w}}$; and the Moufang identities hold for all
+octonions. (ii) *They contain a Lie group:* the quaternions of norm one, whose matrices $M_{\mathrm{LL}}(\mathbf{g})$
+are the unitary $2\times2$ matrices of determinant one, the group $\mathrm{SU}(2)$ of rotations. (iii) *The four
+remaining directions at the identity, $\mathbf{e}_4$, $\mathbf{e}_5$, $\mathbf{e}_6$, $\mathbf{e}_7$, turn under that
+group as spin one-half.* For a quaternion $\mathbf{g}$ of norm one the map
+$\mathbf{a}+\mathbf{b}\,\mathbf{e}_4\mapsto\mathbf{g}\mathbf{a}\bar{\mathbf{g}}+(\mathbf{b}\bar{\mathbf{g}})\,\mathbf{e}_4$
+respects the product [it is the map (19) with $\mathbf{v}=\mathbf{e}_0$]. Take
+$\mathbf{g}=\tfrac35\mathbf{e}_0+\tfrac45\mathbf{e}_3$. On the quaternions it is the rotation about the third axis by
+the angle whose cosine is $-\tfrac{7}{25}$,
+
+$$\begin{aligned} \mathbf{g}\,\mathbf{e}_1\bar{\mathbf{g}}&=-\tfrac{7}{25}\mathbf{e}_1+\tfrac{24}{25}\mathbf{e}_2,\\ \mathbf{g}\,\mathbf{e}_2\bar{\mathbf{g}}&=-\tfrac{24}{25}\mathbf{e}_1-\tfrac{7}{25}\mathbf{e}_2,\qquad \mathbf{g}\,\mathbf{e}_3\bar{\mathbf{g}}=\mathbf{e}_3 , \end{aligned} \tag{C2}$$
+
+while the four other directions turn by half that angle, whose cosine is $\tfrac35$:
+
+$$\begin{aligned} \mathbf{e}_4&\mapsto\tfrac35\mathbf{e}_4-\tfrac45\mathbf{e}_7,&\quad \mathbf{e}_7&\mapsto\tfrac45\mathbf{e}_4+\tfrac35\mathbf{e}_7,\\ \mathbf{e}_5&\mapsto\tfrac35\mathbf{e}_5+\tfrac45\mathbf{e}_6,&\quad \mathbf{e}_6&\mapsto-\tfrac45\mathbf{e}_5+\tfrac35\mathbf{e}_6 . \end{aligned} \tag{C3}$$
+
+A full turn, $\mathbf{g}=-\mathbf{e}_0$, leaves every quaternion where it is and changes the sign of these four
+directions: that is what spin one-half means. The octonions of norm one are therefore a super-loop, with the group
+$\mathrm{SU}(2)$ (check E13). The Lorentz super-loop of the next examples is the same construction with complex
+coefficients: the group of rotations grows to the Lorentz group, and the four spinor directions become the eight
+spinor charges.
+
+### 3. A unit bi-quaternion and its Lorentz transformation
 
 Let
 
-$$\mathbf{g}=\tfrac54\,\mathbf{e}_0+\tfrac34\,i\,\mathbf{e}_3 . \tag{C2}$$
+$$\mathbf{g}=\tfrac54\,\mathbf{e}_0+\tfrac34\,i\,\mathbf{e}_3 . \tag{C4}$$
 
 Its norm is $(\tfrac54)^2+(\tfrac34 i)^2=\tfrac{25}{16}-\tfrac{9}{16}=1$: a unit bi-quaternion. Its matrix is
 $M_{\mathrm{LL}}(\mathbf{g})=\tfrac54\sigma_0+\tfrac34\sigma_3=\mathrm{diag}(2,\tfrac12)$, of determinant one, and
@@ -2689,13 +2725,13 @@ coordinates $x^\mu$ has the matrix
 $\bigl(\begin{smallmatrix}x^0+x^3&x^1-ix^2\\x^1+ix^2&x^0-x^3\end{smallmatrix}\bigr)$; the action (10) multiplies
 $x^0+x^3$ by $4$ and $x^0-x^3$ by $\tfrac14$ and leaves $x^1$, $x^2$ unchanged:
 
-$$x'^0=\tfrac{17}{8}x^0+\tfrac{15}{8}x^3,\qquad x'^3=\tfrac{15}{8}x^0+\tfrac{17}{8}x^3 . \tag{C3}$$
+$$x'^0=\tfrac{17}{8}x^0+\tfrac{15}{8}x^3,\qquad x'^3=\tfrac{15}{8}x^0+\tfrac{17}{8}x^3 . \tag{C5}$$
 
 This is a *boost* along the third axis with the velocity $\tfrac{15}{17}$. The point $(5,1,2,2)$, whose interval is
 $25-1-4-4=16$, is moved to $(\tfrac{115}{8},1,2,\tfrac{109}{8})$, whose interval is $(115^2-109^2)/64-5=21-5=16$: the
 interval is preserved.
 
-### 3. The Lorentz super-loop: an element that is not in the group
+### 4. The Lorentz super-loop: an element that is not in the group
 
 The bi-octonion $\mathbf{w}=\tfrac35\mathbf{e}_0+\tfrac45\mathbf{e}_4$ has the norm $\tfrac{9}{25}+\tfrac{16}{25}=1$,
 so it lies in $\mathbb{L}_{\mathrm{LL}}$; it is not a bi-quaternion. Its inverse is
@@ -2707,7 +2743,7 @@ because $\mathbf{e}_4\mathbf{e}_1=-\mathbf{e}_5$ and $\mathbf{e}_4\mathbf{e}_5=\
 $\mathbf{g}$ of the previous example, $\mathbf{g}\mathbf{w}=\tfrac35\mathbf{g}+(\tfrac45\mathbf{g})\mathbf{e}_4$ but
 $\mathbf{w}\mathbf{g}=\tfrac35\mathbf{g}+(\tfrac45\bar{\mathbf{g}})\mathbf{e}_4$: the two do not commute.
 
-### 4. The eight spinor charges, and how they turn
+### 5. The eight spinor charges, and how they turn
 
 The eight spinor charges are $\mathbf{e}_4$, $\mathbf{e}_5$, $\mathbf{e}_6$, $\mathbf{e}_7$, $i\mathbf{e}_4$,
 $i\mathbf{e}_5$, $i\mathbf{e}_6$, $i\mathbf{e}_7$. Take the first, $\mathbf{e}_4=\mathbf{b}\,\mathbf{e}_4$ with
@@ -2716,7 +2752,7 @@ $\psi'_{\mathrm{LL}}(\mathbf{e}_0)=\mathsf{E}_{\mathrm{LL}}^{-1}=\bigl(\begin{sm
 Under the boost $\mathbf{g}$ above, the automorphism (19) sends it to
 $(\mathbf{b}\bar{\mathbf{g}})\mathbf{e}_4=\tfrac54\mathbf{e}_4-\tfrac34 i\,\mathbf{e}_7$, with the matrix
 
-$$\begin{aligned} \psi'_{\mathrm{LL}}(\bar{\mathbf{g}})&=\begin{pmatrix}0&-2\\ \tfrac12&0\end{pmatrix} =\mathrm{diag}(2,\tfrac12)\begin{pmatrix}0&-1\\1&0\end{pmatrix}\\ &=M_{\mathrm{LL}}(\mathbf{g})\,\psi'_{\mathrm{LL}}(\mathbf{e}_0), \end{aligned} \tag{C4}$$
+$$\begin{aligned} \psi'_{\mathrm{LL}}(\bar{\mathbf{g}})&=\begin{pmatrix}0&-2\\ \tfrac12&0\end{pmatrix} =\mathrm{diag}(2,\tfrac12)\begin{pmatrix}0&-1\\1&0\end{pmatrix}\\ &=M_{\mathrm{LL}}(\mathbf{g})\,\psi'_{\mathrm{LL}}(\mathbf{e}_0), \end{aligned} \tag{C6}$$
 
 as Eq. (21) states: each column is multiplied by the matrix of the boost, as a right-handed spinor is. The rotation by
 $2\pi$, $\mathbf{g}=-\mathbf{e}_0$, sends every spinor charge to its negative and leaves every bi-quaternion fixed. An
@@ -2725,20 +2761,20 @@ whose matrix is $M_{\mathrm{LL}}(\mathbf{v})=\bigl(\begin{smallmatrix}3/5&-4/5\\
 the two columns:
 $\psi'_{\mathrm{LL}}(\mathbf{v})=\psi'_{\mathrm{LL}}(\mathbf{e}_0)M_{\mathrm{LL}}(\mathbf{v})^{\mathsf{T}}=\bigl(\begin{smallmatrix}4/5&-3/5\\3/5&4/5\end{smallmatrix}\bigr)$.
 
-### 5. A Dirac spinor
+### 6. A Dirac spinor
 
 A particle of mass $m$ at rest with its spin up along the third axis has the Dirac spinor
 $\psi_{\mathrm{rest}}=\tfrac{1}{\sqrt2}(1,0,1,0)^{\mathsf{T}}$ (equal left-handed and right-handed parts) and the wave
 function $\psi_{\mathrm{rest}}\,e^{-imt}$; it obeys $\gamma^0\psi_{\mathrm{rest}}=\psi_{\mathrm{rest}}$. Boosted by
 $\mathbf{g}$, $\mathsf{S}_{\mathrm{LL}}(\mathbf{g})=\mathrm{diag}(\tfrac12,2,2,\tfrac12)$ and
 
-$$\psi_{\mathrm{boost}}=\mathsf{S}_{\mathrm{LL}}(\mathbf{g})\,\psi_{\mathrm{rest}}=\tfrac{1}{\sqrt2}\big(\tfrac12,0,2,0\big)^{\mathsf{T}} : \tag{C5}$$
+$$\psi_{\mathrm{boost}}=\mathsf{S}_{\mathrm{LL}}(\mathbf{g})\,\psi_{\mathrm{rest}}=\tfrac{1}{\sqrt2}\big(\tfrac12,0,2,0\big)^{\mathsf{T}} : \tag{C7}$$
 
 the right-handed part has grown and the left-handed part has shrunk. The momentum is now
 $k'^\mu=m(\tfrac{17}{8},0,0,\tfrac{15}{8})$, and $\psi_{\mathrm{boost}}$ obeys the Dirac equation
 $\gamma^\mu k'_\mu\psi_{\mathrm{boost}}=m\,\psi_{\mathrm{boost}}$.
 
-### 6. An isodoublet, an isovector, an isospin triplet
+### 7. An isodoublet, an isovector, an isospin triplet
 
 *Isodoublet.* A column $(\psi^{(+)},\psi^{(-)})^{\mathsf{T}}$ of two members on which dark isospin acts by a unitary
 matrix $\mathsf{U}$. With $\mathsf{U}=M_{\mathrm{LL}}(\mathbf{v})$ of the example above, $(1,0)^{\mathsf{T}}$ becomes
@@ -2756,7 +2792,7 @@ $\sum_\iota\tfrac12\tau_\iota\otimes\tfrac12\tau_\iota$ has the value $+\tfrac14
 the singlet. The three gauge bosons $\mathcal{Y}^+_\mu,\mathcal{Z}_\mu,\mathcal{Y}^-_\mu$ are another triplet, with
 the zeugon charges $+g_{\mathrm{I}},0,-g_{\mathrm{I}}$.
 
-### 7. An isodoublet of Dirac spinors: the dark spinor
+### 8. An isodoublet of Dirac spinors: the dark spinor
 
 A dark spinor of the member $(+)$, at rest with spin up, has the wave function
 $\psi_{\mathrm{rest}}\otimes(1,0)^{\mathsf{T}}e^{-im_\star t}$, that is, the eight components
@@ -2766,28 +2802,28 @@ $\psi_{\mathrm{rest}}\otimes(\tfrac35,\tfrac45)^{\mathsf{T}}e^{-im_\star t}$, an
 $\mathsf{S}_{\mathrm{LL}}(\mathbf{g})\otimes1_2$ into $\psi_{\mathrm{boost}}\otimes(1,0)^{\mathsf{T}}$ times the
 corresponding plane wave: the two groups act on different indices and commute.
 
-### 8. The gauge group as a semidirect product
+### 9. The gauge group as a semidirect product
 
 Let $\mathbf{g}$ be the boost above, $M_{\mathrm{LL}}(\mathbf{g})=\mathrm{diag}(2,\tfrac12)$, and
 $\mathsf{a}=(1,0,0,0)$ a translation in time. Conjugating the translation by the boost gives again a translation,
 
-$$\begin{aligned} (\mathbf{g},0,1)(\mathbf{e}_0,\mathsf{a},\mathsf{U})(\mathbf{g},0,1)^{-1}&=(\mathbf{e}_0,\mathsf{L}_{\mathrm{LL}}(\mathbf{g})\mathsf{a},\mathsf{U}),\\ \mathsf{L}_{\mathrm{LL}}(\mathbf{g})\mathsf{a}&=(\tfrac{17}{8},0,0,\tfrac{15}{8}): \end{aligned} \tag{C6}$$
+$$\begin{aligned} (\mathbf{g},0,1)(\mathbf{e}_0,\mathsf{a},\mathsf{U})(\mathbf{g},0,1)^{-1}&=(\mathbf{e}_0,\mathsf{L}_{\mathrm{LL}}(\mathbf{g})\mathsf{a},\mathsf{U}),\\ \mathsf{L}_{\mathrm{LL}}(\mathbf{g})\mathsf{a}&=(\tfrac{17}{8},0,0,\tfrac{15}{8}): \end{aligned} \tag{C8}$$
 
 the subgroup $G_{\mathrm{XXX}}$ is normal. Conjugating the boost by the translation does not give a Lorentz
 transformation,
 
-$$\begin{aligned} (\mathbf{e}_0,\mathsf{a},1)(\mathbf{g},0,1)(\mathbf{e}_0,\mathsf{a},1)^{-1}&=(\mathbf{g},\mathsf{a}-\mathsf{L}_{\mathrm{LL}}(\mathbf{g})\mathsf{a},1),\\ \mathsf{a}-\mathsf{L}_{\mathrm{LL}}(\mathbf{g})\mathsf{a}&=(-\tfrac98,0,0,-\tfrac{15}{8}): \end{aligned} \tag{C7}$$
+$$\begin{aligned} (\mathbf{e}_0,\mathsf{a},1)(\mathbf{g},0,1)(\mathbf{e}_0,\mathsf{a},1)^{-1}&=(\mathbf{g},\mathsf{a}-\mathsf{L}_{\mathrm{LL}}(\mathbf{g})\mathsf{a},1),\\ \mathsf{a}-\mathsf{L}_{\mathrm{LL}}(\mathbf{g})\mathsf{a}&=(-\tfrac98,0,0,-\tfrac{15}{8}): \end{aligned} \tag{C9}$$
 
 the subgroup $\mathrm{SL}(2,\mathbb{C})$ is not normal.
 
-### 9. A tetrad, a spin connection and a curvature
+### 10. A tetrad, a spin connection and a curvature
 
 For the expanding universe of Sec. X the tetrad is $\mathfrak{e}^0{}_t=1$, $\mathfrak{e}^j{}_j=a_{\mathrm{FL}}(t)$.
 The non-zero components of the spin connection are $\omega^j{}_{0j}=\omega^0{}_{jj}=\dot a_{\mathrm{FL}}$ (the last
 index is the coordinate direction), the spinor connection is $\Omega_j=\tfrac12\dot a_{\mathrm{FL}}\gamma^0\gamma^j$,
 and the scalar curvature is $R=-6(\ddot a_{\mathrm{FL}}/a_{\mathrm{FL}}+H_{\mathrm{FL}}^2)$.
 
-### 10. One pair state, and the superfluid of the eight spinor charges
+### 11. One pair state, and the superfluid of the eight spinor charges
 
 *One pair state.* Take the pair state that consists of a member $(+)$ with momentum $\vec{k}$ and spin up and a member
 $(-)$ with momentum $-\vec{k}$ and spin down. It is either empty or filled. In the mean field its Hamiltonian is the
@@ -2818,12 +2854,12 @@ random with a fixed seed or kept as symbols. Differential equations were integra
 differentiation formula, with the trapezoidal rule, and with the solver IDA of the SUNDIALS library [25]; no
 Runge-Kutta method was used.
 
-**Table XI.** The exact checks, by label. In all there are $134$ exact checks; $17$ of those of Ref. [1] and all $12$
+**Table XI.** The exact checks, by label. In all there are $135$ exact checks; $17$ of those of Ref. [1] and all $13$
 of the family E were repeated by a second program in another language.
 
 | Labels | Number | What is checked |
 |---|---|---|
-| E1 to E12 | $12$ | quaternions, bi-quaternions and $\mathrm{SL}(2,\mathbb{C})$; M31 and its Lorentz group; octonions, the Moufang identities; the Lorentz super-loop, its tangent algebra and automorphisms; the spinor charges; Dirac spinors; isospin and the pair matrices; the two-level problem of a pair (Secs. II, VII, Appendix C) |
+| E1 to E13 | $13$ | quaternions, bi-quaternions and $\mathrm{SL}(2,\mathbb{C})$; M31 and its Lorentz group; octonions, the Moufang identities; a super-loop with the group of rotations; the Lorentz super-loop, its tangent algebra and automorphisms; the spinor charges; Dirac spinors; isospin and the pair matrices; the two-level problem of a pair (Secs. II, VII, Appendix C) |
 | S1-1 to S4-32 | $44$ | every equation of Sections 1 and 4 of Ref. [1] (Sec. III) |
 | D0 to D7 | $8$ | the identity of Lord's group with the unit bi-quaternions (Sec. III) |
 | P0 to P4, B1 to B4 with B3b, X1 | $11$ | the pair matrices; one-boson exchange in isospin space; the spectrum and pattern of the first breaking; the semidirect-product structure of the gauge group (Secs. IV, VI, VII) |

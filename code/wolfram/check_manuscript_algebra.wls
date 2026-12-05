@@ -7,9 +7,9 @@ If[$InstallationDirectory =!= "/Applications/Wolfram.app/Contents",
   Print["STOP: this is not the kernel of /Applications/Wolfram.app. Start the program with code/scripts/wolfram_run.sh"]; Exit[3]];
 (* ===========================================================================
    check_manuscript_algebra.wls -- PROJECT gq, item [8]: exact checks of the algebra of Section II and of
-   the worked examples of Appendix C of the manuscript "Toward Quantum Gravity" (checks E1 to E12).
+   the worked examples of Appendix C of the manuscript "Toward Quantum Gravity" (checks E1 to E13).
 
-   The same twelve checks are made, independently and also in exact arithmetic, by the Rust program
+   The same thirteen checks are made, independently and also in exact arithmetic, by the Rust program
    algebra_check.  Here the statements that are polynomial identities are verified with SYMBOLS (they then
    hold for all values), the others with exact rational numbers drawn at random with a fixed seed.
 
@@ -229,6 +229,28 @@ record["E12", "one pair state: the matrix [[0,-Delta],[-Delta,2 xi]] has the eig
     Simplify[occ - (1 - xi/ee)/2, {dl > 0, xi \[Element] Reals}] === 0 && Simplify[amp - dl/(2 ee), {dl > 0, xi \[Element] Reals}] === 0 &&
     Simplify[Tr[h] - 2 xi] === 0 && Simplify[Det[h] - (xi - ee) (xi + ee)] === 0 &&
     ex[3, 4, 5] && ex[-5, 12, 13] && ex[0, 7, 7]]];
+
+(* ---- E13 ---- *)
+(* a super-loop with a compact group (worked example "A super-loop" of Appendix C): the octonions of norm 1 with
+   real coefficients.  Its group is the group of the quaternions of norm 1; e4..e7 turn under it as spin one-half. *)
+record["E13", "a super-loop with a compact group: the octonions of norm 1 with real coefficients are closed under the product, the inverse is the conjugate, they contain the quaternions of norm 1 (matrices in SU(2)); the map a + b e4 -> g a bar(g) + (b bar(g)) e4 of such a quaternion keeps them and respects the product; e4..e7 turn as spin one-half (psi' multiplied by M(g); a full turn gives -1); example g = 3/5 e0 + 4/5 e3: e1 -> -7/25 e1 + 24/25 e2, e2 -> -24/25 e1 - 7/25 e2, e3 -> e3, e4 -> 3/5 e4 - 4/5 e7, e5 -> 3/5 e5 + 4/5 e6, e6 -> -4/5 e5 + 3/5 e6, e7 -> 4/5 e4 + 3/5 e7",
+  Module[{realQ, rr, unitRO, phiR, gr = {3/5, 0, 0, 4/5}, w = 3/5 oe[0] + 4/5 oe[4]},
+   realQ[x_] := AllTrue[Flatten[x], Im[#] === 0 &];
+   rr[] := RandomInteger[{-2, 2}]/RandomInteger[{2, 3}];
+   (* an octonion of norm 1 with real coefficients: the Cayley transform of a real imaginary octonion *)
+   unitRO[] := Module[{u = {{0, rr[], rr[], rr[]}, {rr[], rr[], rr[], rr[]}}, den}, den = oe[0] - u; omul[oe[0] + u, obar[den]/onorm[den]]];
+   phiR[g_][x_] := phi[g, qe[0]][x];
+   (And @@ Table[Module[{x = unitRO[], y = unitRO[], g1 = unitQ[], g2 = unitQ[], b = Table[RandomInteger[{-3, 3}]/RandomInteger[{1, 3}], 4]},
+        realQ[x] && onorm[x] === 1 && realQ[omul[x, y]] && onorm[omul[x, y]] === 1 &&
+         omul[x, obar[x]] === oe[0] && omul[x, omul[obar[x], y]] === y &&
+         realQ[g1] && qnorm[qmul[g1, g2]] === 1 && mLL[g1] . ConjugateTranspose[mLL[g1]] === IdentityMatrix[2] && Det[mLL[g1]] === 1 &&
+         realQ[phiR[g1][x]] && phiR[g1][omul[x, y]] === omul[phiR[g1][x], phiR[g1][y]] &&
+         psiPrime[qmul[b, qbar[g1]]] === mLL[g1] . psiPrime[b]], {4}]) &&
+    phiR[-qe[0]][w] === 3/5 oe[0] - 4/5 oe[4] && qnorm[gr] === 1 &&
+    phiR[gr][oe[1]] === -7/25 oe[1] + 24/25 oe[2] && phiR[gr][oe[2]] === -24/25 oe[1] - 7/25 oe[2] && phiR[gr][oe[3]] === oe[3] &&
+    phiR[gr][oe[4]] === 3/5 oe[4] - 4/5 oe[7] && phiR[gr][oe[5]] === 3/5 oe[5] + 4/5 oe[6] &&
+    phiR[gr][oe[6]] === -4/5 oe[5] + 3/5 oe[6] && phiR[gr][oe[7]] === 4/5 oe[4] + 3/5 oe[7] &&
+    mLL[gr] === {{3/5 - 4 I/5, 0}, {0, 3/5 + 4 I/5}}]];
 
 ok = AllTrue[results, #[[3]] === "verified" &];
 Print["ALL CHECKS VERIFIED: ", ok];

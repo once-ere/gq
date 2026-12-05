@@ -677,9 +677,9 @@ ncklordB         1.500000000000e+01  reports/lord/checks_part2_wolfram.tsv, numb
 nckdict          8.000000000000e+00  reports/lord/dictionary_wolfram.tsv, number of rows
 nckmodes         1.000000000000e+01  reports/modes/checks_wolfram.tsv, number of rows
 ncklordrust      1.700000000000e+01  reports/lord/checks_rust.tsv, number of rows
-nckalgebra       1.200000000000e+01  reports/manuscript/algebra_wolfram.tsv, number of rows
-nckalgebrarust   1.200000000000e+01  reports/manuscript/algebra_rust.tsv, number of rows
+nckalgebra       1.300000000000e+01  reports/manuscript/algebra_wolfram.tsv, number of rows
+nckalgebrarust   1.300000000000e+01  reports/manuscript/algebra_rust.tsv, number of rows
 nckgravity       3.900000000000e+01  arithmetic: nckcoupling+nckflrw+nckmetrics+ncktorsion   (the number of exact checks of the coupling to gravity)
 ncklord          4.400000000000e+01  arithmetic: ncklordA+ncklordB   (the number of exact checks of Lord's Sections 1 and 4)
-nckexact         1.340000000000e+02  arithmetic: nckdark+nckaxial+nckcoupling+nckflrw+nckmetrics+ncktorsion+ncklordA+ncklordB+nckdict+nckmodes+nckalgebra   (the number of all exact checks made with the Wolfram Language)
+nckexact         1.350000000000e+02  arithmetic: nckdark+nckaxial+nckcoupling+nckflrw+nckmetrics+ncktorsion+ncklordA+ncklordB+nckdict+nckmodes+nckalgebra   (the number of all exact checks made with the Wolfram Language)
 684 aliases; table: reports/manuscript/numbers_registry.tsv

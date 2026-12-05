@@ -1,6 +1,6 @@
 # Cover letter for the manuscript "Toward Quantum Gravity"
 Author: PROJECT gq (prepared for Patrick Lee Nash, Ph.D.)
-Date: 5 December 2026, version 1
+Date: 5 December 2026, version 2
 
 ## 0. What this file is
 
@@ -54,7 +54,7 @@ classical and what is quantum.
 field, and on candidates for dark matter and dark energy, which are subjects of the journal.
 
 **How the results were checked.** Every equation that a program can check was checked in exact or symbolic
-arithmetic (134 checks, listed in an appendix), and every number was computed by at least two programs written
+arithmetic (135 checks, listed in an appendix), and every number was computed by at least two programs written
 independently, in different programming languages and with different numerical methods, wherever that was possible.
 The programs, the records of their executions and their complete outputs are public; the Data Availability statement
 of the manuscript names the repository.
@@ -103,7 +103,7 @@ memory. If the manuscript is changed, the letter is compared with these outputs 
 
 | number in the letter | where it comes from |
 |:--|:--|
-| 134 checks | the sum of the numbers of rows of the eleven tables that the programs of exact checks write; the manuscript prints the same number in the caption of its table of checks, where a program puts it |
+| 135 checks | the sum of the numbers of rows of the eleven tables that the programs of exact checks write; the manuscript prints the same number in the caption of its table of checks, where a program puts it |
 | 38 pages | the line "manuscript/toward_quantum_gravity.pdf (38 pages, 0 overfull-box warnings)" printed by the script that builds the manuscript |
 | 11 figures | the line "... 11 figures, 11 tables, 52 references ..." printed by the program that makes the Markdown form of the manuscript |
 

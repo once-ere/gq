@@ -1,5 +1,5 @@
 //! algebra_check -- PROJECT gq, item [8]: exact checks of the algebra and of the worked
-//! examples of the manuscript "Toward Quantum Gravity" (checks E1 to E12).
+//! examples of the manuscript "Toward Quantum Gravity" (checks E1 to E13).
 //!
 //! WHAT IS CHECKED.  Every statement of Section II of the manuscript (quaternions,
 //! bi-quaternions, the space-time M31 and its Lorentz group, octonions, Moufang
@@ -478,6 +478,15 @@ impl Rng {
     }
     fn rational(&mut self) -> Q {
         Q::new(self.int(5), 1 + (self.next() % 3) as i128)
+    }
+    /// an octonion of norm 1 with real coefficients, by the Cayley transform of an imaginary
+    /// octonion u with real coefficients; the denominator e0 - u has the norm 1 + (sum of the
+    /// squares of the seven coefficients of u), which is never zero
+    fn unit_oct_real(&mut self) -> O {
+        let mut r = || C::new(Q::new(self.int(2), 2 + (self.next() % 2) as i128), Q::int(0));
+        let u = O { a: [ZERO, r(), r(), r()], b: [r(), r(), r(), r()] };
+        let den = o_sub(o_unit(0), u);
+        o_mul(o_add(o_unit(0), u), o_scale(o_norm(den).inv(), o_bar(den)))
     }
 }
 
@@ -991,6 +1000,47 @@ fn main() {
             ok &= amplitude == Q::new(delta, 2 * energy);
         }
         results.push(("E12", "one pair state: the matrix [[0,-Delta],[-Delta,2 xi]] has the eigenvalues xi -+ E, E^2 = xi^2 + Delta^2; in the lower state the occupation is (1/2)(1 - xi/E) and the pair amplitude Delta/(2E) (three rational examples, among them xi = 3, Delta = 4, E = 5)", ok));
+    }
+
+    // ---- E13: a super-loop with a compact group: the octonions of norm 1 with real coefficients ------
+    // (worked example "A super-loop" of Appendix C).  Its group is the group of the quaternions of norm 1,
+    // whose matrices are SU(2); the four directions e4..e7 turn under it as spin one-half.
+    {
+        let mut ok = true;
+        let is_real = |x: O| o_coeffs(x).iter().all(|c| c.im.is_zero());
+        // the automorphism of a quaternion gg of norm 1: a + b e4 -> gg a bar(gg) + (b bar(gg)) e4
+        let phi = |gg: H, x: O| O { a: h_mul(h_mul(gg, x.a), h_bar(gg)), b: h_mul(x.b, h_bar(gg)) };
+        for _ in 0..4 {
+            let (x, y) = (rng.unit_oct_real(), rng.unit_oct_real());
+            let (g1, g2) = (rng.unit_quat(), rng.unit_quat());
+            // (i) a loop: the product of two is real and of norm 1; the inverse is the conjugate; x w = y is solved by w = bar(x) y
+            ok &= is_real(x) && o_norm(x) == ONE && is_real(o_mul(x, y)) && o_norm(o_mul(x, y)) == ONE;
+            ok &= o_mul(x, o_bar(x)) == o_unit(0) && o_mul(x, o_mul(o_bar(x), y)) == y;
+            // (ii) the group inside: the quaternions of norm 1; their matrices are unitary with determinant 1
+            ok &= is_real(o_from_h(g1)) && h_norm(h_mul(g1, g2)) == ONE;
+            ok &= mmul(&m_ll(g1), &dagger(&m_ll(g1))) == ident(2) && det2(&m_ll(g1)) == ONE;
+            // (iii) the automorphism keeps the real octonions and respects the product
+            ok &= is_real(phi(g1, x)) && phi(g1, o_mul(x, y)) == o_mul(phi(g1, x), phi(g1, y));
+            // (iv) the four other directions turn as spin one-half: the matrix psi' of b is multiplied by M(g)
+            let b: H = [C::new(rng.rational(), Q::int(0)), C::new(rng.rational(), Q::int(0)), C::new(rng.rational(), Q::int(0)), C::new(rng.rational(), Q::int(0))];
+            ok &= psi_prime(h_mul(b, h_bar(g1))) == mmul(&m_ll(g1), &psi_prime(b));
+        }
+        // a full turn, g = -e0: every quaternion stays, the four other directions change their sign
+        let minus = h_scale(-ONE, h_unit(0));
+        let w = o_add(o_scale(cr(3, 5), e(0)), o_scale(cr(4, 5), e(4)));
+        ok &= phi(minus, w) == o_add(o_scale(cr(3, 5), e(0)), o_scale(cr(-4, 5), e(4)));
+        // the example of the manuscript: g = 3/5 e0 + 4/5 e3, a rotation about the third axis
+        let gr: H = [cr(3, 5), ZERO, ZERO, cr(4, 5)];
+        ok &= h_norm(gr) == ONE;
+        ok &= phi(gr, e(1)) == o_add(o_scale(cr(-7, 25), e(1)), o_scale(cr(24, 25), e(2)));
+        ok &= phi(gr, e(2)) == o_add(o_scale(cr(-24, 25), e(1)), o_scale(cr(-7, 25), e(2)));
+        ok &= phi(gr, e(3)) == e(3);
+        ok &= phi(gr, e(4)) == o_add(o_scale(cr(3, 5), e(4)), o_scale(cr(-4, 5), e(7)));
+        ok &= phi(gr, e(5)) == o_add(o_scale(cr(3, 5), e(5)), o_scale(cr(4, 5), e(6)));
+        ok &= phi(gr, e(6)) == o_add(o_scale(cr(-4, 5), e(5)), o_scale(cr(3, 5), e(6)));
+        ok &= phi(gr, e(7)) == o_add(o_scale(cr(4, 5), e(4)), o_scale(cr(3, 5), e(7)));
+        ok &= m_ll(gr) == vec![vec![C::new(q(3, 5), q(-4, 5)), ZERO], vec![ZERO, C::new(q(3, 5), q(4, 5))]];
+        results.push(("E13", "a super-loop with a compact group: the octonions of norm 1 with real coefficients are closed under the product, the inverse is the conjugate, they contain the quaternions of norm 1 (matrices in SU(2)); the map a + b e4 -> g a bar(g) + (b bar(g)) e4 of such a quaternion keeps them and respects the product; e4..e7 turn as spin one-half (psi' multiplied by M(g); a full turn gives -1); example g = 3/5 e0 + 4/5 e3: e1 -> -7/25 e1 + 24/25 e2, e2 -> -24/25 e1 - 7/25 e2, e3 -> e3, e4 -> 3/5 e4 - 4/5 e7, e5 -> 3/5 e5 + 4/5 e6, e6 -> -4/5 e5 + 3/5 e6, e7 -> 4/5 e4 + 3/5 e7", ok));
     }
 
     // ---- output ---------------------------------------------------------------------------------------

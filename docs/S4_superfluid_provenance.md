@@ -32,9 +32,9 @@ although its content stays the same.
 <!-- GQ:HASH docs/S4_superfluid.md docs/S4_superfluid.tex reports/superfluid/results_rust.tsv reports/superfluid/recursion_rust.tsv reports/superfluid/potentials_rust.tsv reports/superfluid/results_python.tsv reports/superfluid/results_wolfram.tsv -->
 ```
 docs/S4_superfluid.md   (60224 bytes)
-    sha256 55b07bb85d18bb7e40d7f48e8d714bed5d8c45310380a1297371228c65e99ca7
+    sha256 cf2ac7bdf5b46feb20df1e72c6e7fee69bdf876aafbe061f1e30b3b2b38a3699
 docs/S4_superfluid.tex   (65310 bytes)
-    sha256 58888f8f5cb6166a521c4742159cbc788d08c58479d17e974e18e5ad6138c817
+    sha256 474de1869d82ec4c92d51f6ea77e72f88d2ce892ca034f879ca3ad141fd0d454
 reports/superfluid/results_rust.tsv   (1185 bytes)
     sha256 3b9752235ecd2b7a3763552c1e789d41645a7197e7a4b42357db533ba1b64b98
 reports/superfluid/recursion_rust.tsv   (382 bytes)
@@ -694,7 +694,7 @@ Execution record of the program `superfluid_rust`:
 program         superfluid_rust
 language        Rust
 command         cd code/rust/superfluid && timeout -k 10 360 cargo run --release -q
-started (UTC)   2026-12-05T08:31:58Z
+started (UTC)   2026-12-05T09:03:47Z
 run time        1 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    33
@@ -883,7 +883,7 @@ Execution record of the program `superfluid_python`:
 program         superfluid_python
 language        Python
 command         timeout -k 10 360 python3 code/python/superfluid.py
-started (UTC)   2026-12-05T08:31:59Z
+started (UTC)   2026-12-05T09:03:48Z
 run time        0 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    9
@@ -988,7 +988,7 @@ Execution record of the program `superfluid_wolfram`:
 program         superfluid_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/superfluid.wls
-started (UTC)   2026-12-05T08:31:59Z
+started (UTC)   2026-12-05T09:03:48Z
 run time        4 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    11
@@ -2451,18 +2451,18 @@ Execution record of the program `manuscript_symbols_python`:
 program         manuscript_symbols_python
 language        Python
 command         timeout -k 10 360 python3 code/python/manuscript_symbols.py
-started (UTC)   2026-12-05T08:33:39Z
+started (UTC)   2026-12-05T09:05:33Z
 run time        0 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    28
-output sha256   5ffda4a15747d3f13eea9eb90907720082bfa6b933bfac52f26ebaa16bec42fc
+output sha256   aba196d4a9cf5cc35d2f5e7807379b01d0dd770f64483af1436813e32412b30c
 ```
 
 Complete output of this execution (standard output and error output):
 
 ~~~~
 manuscript_symbols: version 2: every letter, also next to another letter and inside subscripts and superscripts
-manuscript_symbols: manuscript/toward_quantum_gravity.tex                 137 letters   651 base forms   396 script forms
+manuscript_symbols: manuscript/toward_quantum_gravity.tex                 137 letters   655 base forms   396 script forms
 manuscript_symbols: docs/S1_dark_sector.md                                 65 letters   170 base forms    73 script forms
 manuscript_symbols: docs/S4_superfluid.md                                  43 letters   106 base forms    35 script forms
 manuscript_symbols: docs/S5_superfluid_modes.md                            50 letters   111 base forms    25 script forms

@@ -369,7 +369,11 @@ $\delta^3(\vec{x})$: the delta function in three dimensions. $\delta$ in front o
 change of it.\\
 $d$ in front of a variable: its differential; $d^3k$, $d^4x$: elements of volume. $ds^2$: the line
 element $g_{\mu\nu}dx^\mu dx^\nu$ of a space-time (one symbol).\\
-$O(\cdot)$: terms of the order of the argument.\\
+$O(\cdot)$: terms of the order of the argument. $e^{(\cdot)}$: the exponential function.\\
+A dot over a symbol: its derivative with respect to the time $t$. A prime on a function of the radius $r$
+(in Sec.~\ref{sec:gravitating}): its derivative with respect to $r$; on other symbols a prime marks a second
+or a transformed object. An arrow over a symbol: a vector with three components; $\vec{x}$, $\vec{y}$,
+$\vec{r}$: points of space and the vector between two of them.\\
 $\sgn(j,k,l)$: the sign of the permutation of $(1,2,3)$.\\
 $\varepsilon_{\mathrm{LC}}^{IJKL}$: the totally antisymmetric symbol, $\varepsilon_{\mathrm{LC}}^{0123}=+1$.\\
 $X^{\mathsf{T}}$, $X^*$, $X^\dagger$: transpose, complex conjugate, Hermitian conjugate.\\
@@ -429,13 +433,15 @@ $T^\iota_{\mathrm{I}}$; $N_{\mathrm{f}}$: generators of dark isospin; dark fermi
 $\gI$, $\gN$: the gauge couplings.\\
 $\mathcal{Y}^\iota_\mu$, $\mathcal{Y}^\pm_\mu$, $\mathcal{Z}_\mu$, $\mathcal{B}_\mu$: the gauge fields of
 dark isospin; its two heavy bosons; the zeugon $\mathcal{Y}^3_\mu$; the gauge field of dark fermion
-number. With two indices: their field strengths.\\
+number. With two indices: their field strengths. $\mathcal{B}_0$, $\vec{\mathcal{B}}$: the time
+component and the three space components of $\mathcal{B}_\mu$.\\
 $\mathcal{A}_\mu$: the matrix of the compact gauge fields.\\
 $\mathcal{D}_\mu$, $\mathcal{D}_I$: the covariant derivatives~\eqref{eq:Dmu} and~\eqref{eq:DI}.\\
 $\alpha_{\mathrm{g}}$: the parameter of a phase transformation.\\
 $\mathcal{L}$ with a label: a Lagrangian ($\mathcal{L}_{\mathrm{dark}}$, $\mathcal{L}_\Psi$,
 $\mathcal{L}_{\mathrm{matter}}$, $\mathcal{L}_{\mathrm{torsion}}$, $\mathcal{L}^{(2)}$,
-$\mathcal{L}_{\mathrm{phase}}$, $\mathcal{L}_{\mathrm{A}}$).
+$\mathcal{L}_{\mathrm{phase}}$, $\mathcal{L}_{\mathrm{A}}$; $\mathcal{L}^{\mathrm{X}}_{\mathrm{kin}}$ and
+$\mathcal{L}^{\mathrm{X}}_{\mathrm{pot}}$: the kinetic and the potential part of $\mathcal{L}^{\mathrm{X}}$).
 
 \subsection{Gravitation}
 
@@ -484,14 +490,16 @@ $\delta\phi$: the fluctuation of one component of an order parameter.\\
 $n^\iota$: a unit vector in isospin space. $M_\pm$: the two masses of Sec.~\ref{sec:dark}.\\
 $S_\iota$, $P_\iota$: the scalar and the pseudoscalar densities.\\
 $\Upsilon^\iota$, $\Xi^\iota$; $\upsilon$, $\upsilon_\star$: the pseudoscalar and the scalar order
-parameter; the magnitude and its vacuum value.\\
+parameter; the magnitude and its vacuum value. $\vec\Xi$, $\vec\Upsilon$: the same two as vectors of
+isospin space; $|\vec\Xi|^2$, $|\vec\Upsilon|^2$: their squared lengths.\\
 $m_\star$: the mass of the dark spinor after the first breaking.\\
 $\kmax$: the momentum cutoff.\\
 $G_{\mathrm{crit}}$: the critical coupling.\\
 $I_1(M)$, $I_2(M)$: the loop integrals of Sec.~\ref{sec:breaking}.\\
 $\mathsf{C}$, $\mathsf{\Gamma}$, $\mathsf{Z}$, $m_{\mathrm{mode}}$: the matrices and constants of
 Sec.~\ref{sec:modes1}.\\
-$m_{\mathcal{Y}}$: the mass of the heavy gauge bosons.\\
+$m_{\mathcal{Y}}$; $m_{\mathcal{Z}}$: the mass of the heavy gauge bosons; a mass of the zeugon, which
+the custodial symmetry forbids.\\
 $\hat{\mathcal{K}}$; $\mathsf{P}$: the pair operator; a pair matrix.\\
 $\muN$, $\nN$, $\kF$: chemical potential, density of dark fermion number, Fermi momentum.\\
 $\epsilon_k$, $\xi^\mp_k$, $E^\mp_k$; $\int_k$: the energies of Sec.~\ref{sec:superfluid}; the momentum
@@ -500,7 +508,8 @@ $\hat c^{(\pm)}_{\vec{k},s}$, $\hat\psi^{(\pm)}_s$; $\hat H$; $\hat P$, $\hat S$
 operators (of a momentum, at a point); the Hamiltonian; the pair operators (zero total momentum, at a
 point); the volume.\\
 $q_1$, $q_2$; $V_{(+)(-)}(r)$; $V_{\mathrm{c}}$: two charges; the potential energy of a member $(+)$
-and a member $(-)$; the strength of a contact potential.\\
+and a member $(-)$; the strength of a contact potential. $\vec\sigma_{(+)}$, $\vec\sigma_{(-)}$: the
+Pauli matrices that act on the spin of the member $(+)$ and of the member $(-)$.\\
 $\Gpair$; $\Delta$, $\Delta_0$, $\varphi_\Delta$; $\chi$: the pairing coupling; the pair field, its
 ground-state value, its phase; the anomalous density.\\
 $V^{\mathrm{X}}_{\mathrm{eff}}$, $\mathcal{L}^{\mathrm{X}}$: effective potential and effective Lagrangian of
@@ -548,7 +557,7 @@ $C_{\mathrm{LE}}$: the constant of the phase-space bound.
 % =============================================================================
 
 Each example uses exact rational numbers and was verified by two independent programs (checks E1 to
-E12 of Appendix~\ref{app:checks}).
+E13 of Appendix~\ref{app:checks}).
 
 \subsection{A Moufang loop}
 
@@ -567,6 +576,42 @@ $\mathbf{e}_1(\mathbf{e}_2(\mathbf{e}_1\mathbf{e}_4))=((\mathbf{e}_1\mathbf{e}_2
 the left side is $\mathbf{e}_1(\mathbf{e}_2\mathbf{e}_5)=\mathbf{e}_1\mathbf{e}_7=\mathbf{e}_6$, and the
 right side is $(\mathbf{e}_3\mathbf{e}_1)\mathbf{e}_4=\mathbf{e}_2\mathbf{e}_4=\mathbf{e}_6$. The three
 identities hold for all $16^3$ triples of the sixteen elements (check E5).
+
+\subsection{A super-loop: the octonions of norm one}
+
+Take the octonions with real coefficients and norm one. They form a sphere of seven dimensions.
+(i) \emph{They are a smooth Moufang loop.} The product of two of them is again one of them, because
+the norm of a product is the product of the norms; the inverse of $\mathbf{w}$ is its conjugate
+$\bar{\mathbf{w}}$; and the Moufang identities hold for all octonions. (ii) \emph{They contain a Lie
+group:} the quaternions of norm one, whose matrices $\MLL(\mathbf{g})$ are the unitary $2\times2$
+matrices of determinant one, the group $\mathrm{SU}(2)$ of rotations. (iii) \emph{The four remaining
+directions at the identity, $\mathbf{e}_4$, $\mathbf{e}_5$, $\mathbf{e}_6$, $\mathbf{e}_7$, turn
+under that group as spin one-half.} For a quaternion $\mathbf{g}$ of norm one the map
+$\mathbf{a}+\mathbf{b}\,\mathbf{e}_4\mapsto\mathbf{g}\mathbf{a}\bar{\mathbf{g}}+(\mathbf{b}\bar{\mathbf{g}})\,\mathbf{e}_4$
+respects the product [it is the map~\eqref{eq:auto} with $\mathbf{v}=\mathbf{e}_0$]. Take
+$\mathbf{g}=\tfrac35\mathbf{e}_0+\tfrac45\mathbf{e}_3$. On the quaternions it is the rotation about
+the third axis by the angle whose cosine is $-\tfrac{7}{25}$,
+\begin{equation}
+\begin{aligned}
+\mathbf{g}\,\mathbf{e}_1\bar{\mathbf{g}}&=-\tfrac{7}{25}\mathbf{e}_1+\tfrac{24}{25}\mathbf{e}_2,\\
+\mathbf{g}\,\mathbf{e}_2\bar{\mathbf{g}}&=-\tfrac{24}{25}\mathbf{e}_1-\tfrac{7}{25}\mathbf{e}_2,\qquad
+\mathbf{g}\,\mathbf{e}_3\bar{\mathbf{g}}=\mathbf{e}_3 ,
+\end{aligned}
+\end{equation}
+while the four other directions turn by half that angle, whose cosine is $\tfrac35$:
+\begin{equation}
+\begin{aligned}
+\mathbf{e}_4&\mapsto\tfrac35\mathbf{e}_4-\tfrac45\mathbf{e}_7,&\quad
+\mathbf{e}_7&\mapsto\tfrac45\mathbf{e}_4+\tfrac35\mathbf{e}_7,\\
+\mathbf{e}_5&\mapsto\tfrac35\mathbf{e}_5+\tfrac45\mathbf{e}_6,&\quad
+\mathbf{e}_6&\mapsto-\tfrac45\mathbf{e}_5+\tfrac35\mathbf{e}_6 .
+\end{aligned}
+\end{equation}
+A full turn, $\mathbf{g}=-\mathbf{e}_0$, leaves every quaternion where it is and changes the sign of
+these four directions: that is what spin one-half means. The octonions of norm one are therefore a
+super-loop, with the group $\mathrm{SU}(2)$ (check E13). The Lorentz super-loop of the next examples is
+the same construction with complex coefficients: the group of rotations grows to the Lorentz group,
+and the four spinor directions become the eight spinor charges.
 
 \subsection{A unit bi-quaternion and its Lorentz transformation}
 
@@ -741,7 +786,7 @@ of the family E were repeated by a second program in another language.}
 \begin{tabular}{p{0.21\textwidth}p{0.07\textwidth}p{0.65\textwidth}}
 Labels & Number & What is checked \\
 \hline
-E1 to E12 & $\gqnum{nckalgebra}{i0}$ & quaternions, bi-quaternions and $\SLtwoC$; M31 and its Lorentz group; octonions, the Moufang identities; the Lorentz super-loop, its tangent algebra and automorphisms; the spinor charges; Dirac spinors; isospin and the pair matrices; the two-level problem of a pair (Secs.~\ref{sec:algebra}, \ref{sec:superfluid}, Appendix~\ref{app:examples}) \\
+E1 to E13 & $\gqnum{nckalgebra}{i0}$ & quaternions, bi-quaternions and $\SLtwoC$; M31 and its Lorentz group; octonions, the Moufang identities; a super-loop with the group of rotations; the Lorentz super-loop, its tangent algebra and automorphisms; the spinor charges; Dirac spinors; isospin and the pair matrices; the two-level problem of a pair (Secs.~\ref{sec:algebra}, \ref{sec:superfluid}, Appendix~\ref{app:examples}) \\
 S1-1 to S4-32 & $\gqnum{ncklord}{i0}$ & every equation of Sections~1 and~4 of Ref.~\cite{Lord1971} (Sec.~\ref{sec:lord}) \\
 D0 to D7 & $\gqnum{nckdict}{i0}$ & the identity of Lord's group with the unit bi-quaternions (Sec.~\ref{sec:lord}) \\
 P0 to P4, B1 to B4 with B3b, X1 & $\gqnum{nckdark}{i0}$ & the pair matrices; one-boson exchange in isospin space; the spectrum and pattern of the first breaking; the semidirect-product structure of the gauge group (Secs.~\ref{sec:group}, \ref{sec:breaking}, \ref{sec:superfluid}) \\

@@ -48,9 +48,9 @@ The files of the document and the tables written by its programs, as they were w
 
 \begin{Verbatim}[fontsize=\small,frame=single,breaklines=true,breakanywhere=true]
 docs/S1_dark_sector.md   (83180 bytes)
-    sha256 776812640d3148590aa23561d1da6593e2b402fe38d86647e77178c52f480ea0
+    sha256 61e2f803ee1180a70caff0911eba8f0889414cf35e3ec5b5c1e287375a524d13
 docs/S1_dark_sector.tex   (89309 bytes)
-    sha256 f248a38958dee79ee8215e5b6e742d9751ac7f90c3511f47fbccf75811a2014c
+    sha256 2467cc9cd750f5060c4b9fca2991173208b6bc8e8c4bec46efbd2a4f1ea46f9b
 reports/dark/algebra_wolfram.tsv   (1560 bytes)
     sha256 9aff9f7a6419a4e293e53292240d7d8d0737796919dc11ab63e295460d26fbb8
 reports/dark/first_breaking_rust.tsv   (647 bytes)
@@ -548,8 +548,8 @@ Execution record of the program \texttt{dark\_\allowbreak{}algebra\_\allowbreak{
 program         dark_algebra_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/check_dark_sector.wls
-started (UTC)   2026-12-05T08:31:50Z
-run time        1 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T09:03:38Z
+run time        2 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    12
 output sha256   d9ae752f075183f70c0afa18deeb85db844d1d205da0bee22fea5c868ab6c0dc
@@ -768,7 +768,7 @@ Execution record of the program \texttt{dark\_\allowbreak{}breaking\_\allowbreak
 program         dark_breaking_rust
 language        Rust
 command         cd code/rust/dark_breaking && timeout -k 10 360 cargo run --release -q
-started (UTC)   2026-12-05T08:31:51Z
+started (UTC)   2026-12-05T09:03:40Z
 run time        0 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    15
@@ -914,7 +914,7 @@ Execution record of the program \texttt{dark\_\allowbreak{}breaking\_\allowbreak
 program         dark_breaking_python
 language        Python
 command         timeout -k 10 360 python3 code/python/dark_breaking.py
-started (UTC)   2026-12-05T08:31:51Z
+started (UTC)   2026-12-05T09:03:40Z
 run time        0 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    11
@@ -1012,7 +1012,7 @@ Execution record of the program \texttt{dark\_\allowbreak{}breaking\_\allowbreak
 program         dark_breaking_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/dark_breaking.wls
-started (UTC)   2026-12-05T08:31:51Z
+started (UTC)   2026-12-05T09:03:40Z
 run time        7 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    13
@@ -2474,17 +2474,17 @@ Execution record of the program \texttt{manuscript\_\allowbreak{}symbols\_\allow
 program         manuscript_symbols_python
 language        Python
 command         timeout -k 10 360 python3 code/python/manuscript_symbols.py
-started (UTC)   2026-12-05T08:33:39Z
+started (UTC)   2026-12-05T09:05:33Z
 run time        0 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    28
-output sha256   5ffda4a15747d3f13eea9eb90907720082bfa6b933bfac52f26ebaa16bec42fc
+output sha256   aba196d4a9cf5cc35d2f5e7807379b01d0dd770f64483af1436813e32412b30c
 \end{Verbatim}
 Complete output of this execution (standard output and error output):
 
 \begin{GQListing}
 manuscript_symbols: version 2: every letter, also next to another letter and inside subscripts and superscripts
-manuscript_symbols: manuscript/toward_quantum_gravity.tex                 137 letters   651 base forms   396 script forms
+manuscript_symbols: manuscript/toward_quantum_gravity.tex                 137 letters   655 base forms   396 script forms
 manuscript_symbols: docs/S1_dark_sector.md                                 65 letters   170 base forms    73 script forms
 manuscript_symbols: docs/S4_superfluid.md                                  43 letters   106 base forms    35 script forms
 manuscript_symbols: docs/S5_superfluid_modes.md                            50 letters   111 base forms    25 script forms

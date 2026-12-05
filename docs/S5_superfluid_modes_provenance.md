@@ -36,9 +36,9 @@ changes its fingerprint each time it is made again, although its content stays t
 <!-- GQ:HASH docs/S5_superfluid_modes.md docs/S5_superfluid_modes.tex reports/modes/results_rust.tsv reports/modes/kernel_rust.tsv reports/modes/quench_rust.tsv reports/modes/quench_small_rust.tsv reports/modes/zeugon_rust.tsv reports/modes/results_python.tsv reports/modes/checks_wolfram.tsv reports/modes/results_wolfram.tsv -->
 ```
 docs/S5_superfluid_modes.md   (122961 bytes)
-    sha256 f20e8d927b0d68e63957aad0b2172963bada6c49d145978d271cb5504b0d60ca
+    sha256 aa0e1570cafab5ddf2ff5d08c01aac76f3df1ae1ae18b702a581032eb2ed7802
 docs/S5_superfluid_modes.tex   (128431 bytes)
-    sha256 62a00541029c50474992d5130a1321742635d416d99e19d41d3d55f476f6bacb
+    sha256 85315a4cba0596d5c7ac6c83a13ef366a4b0036860fa8ea5d16ab597a9bdbb42
 reports/modes/results_rust.tsv   (6135 bytes)
     sha256 d50e009d7c0ff17d0d58173cdb8354a5a405859d7c18c6e79a199fde8302db72
 reports/modes/kernel_rust.tsv   (4421 bytes)
@@ -1071,7 +1071,7 @@ Execution record of the program `modes_rust`:
 program         modes_rust
 language        Rust
 command         cd code/rust/modes && timeout -k 10 360 cargo run --release -q
-started (UTC)   2026-12-05T08:33:11Z
+started (UTC)   2026-12-05T09:05:04Z
 run time        10 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    82
@@ -1427,7 +1427,7 @@ Execution record of the program `modes_python`:
 program         modes_python
 language        Python
 command         timeout -k 10 360 python3 code/python/modes.py
-started (UTC)   2026-12-05T08:33:21Z
+started (UTC)   2026-12-05T09:05:14Z
 run time        2 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    38
@@ -1699,8 +1699,8 @@ Execution record of the program `modes_wolfram`:
 program         modes_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/modes.wls
-started (UTC)   2026-12-05T08:33:23Z
-run time        5 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T09:05:16Z
+run time        6 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    24
 output sha256   188223f3a69abb10b875d33fb64a6c27be453814f05bcab13a70fffab04a0697
@@ -1944,8 +1944,8 @@ Execution record of the program `torsion_wolfram`:
 program         torsion_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/check_torsion.wls
-started (UTC)   2026-12-05T08:32:09Z
-run time        1 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T09:04:00Z
+run time        2 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    14
 output sha256   4f5cd05bc42a46b8b32e5035b16c6b17bf204b8d364579d6cc27dba22435c07b
@@ -3440,18 +3440,18 @@ Execution record of the program `manuscript_symbols_python`:
 program         manuscript_symbols_python
 language        Python
 command         timeout -k 10 360 python3 code/python/manuscript_symbols.py
-started (UTC)   2026-12-05T08:33:39Z
+started (UTC)   2026-12-05T09:05:33Z
 run time        0 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    28
-output sha256   5ffda4a15747d3f13eea9eb90907720082bfa6b933bfac52f26ebaa16bec42fc
+output sha256   aba196d4a9cf5cc35d2f5e7807379b01d0dd770f64483af1436813e32412b30c
 ```
 
 Complete output of this execution (standard output and error output):
 
 ~~~~
 manuscript_symbols: version 2: every letter, also next to another letter and inside subscripts and superscripts
-manuscript_symbols: manuscript/toward_quantum_gravity.tex                 137 letters   651 base forms   396 script forms
+manuscript_symbols: manuscript/toward_quantum_gravity.tex                 137 letters   655 base forms   396 script forms
 manuscript_symbols: docs/S1_dark_sector.md                                 65 letters   170 base forms    73 script forms
 manuscript_symbols: docs/S4_superfluid.md                                  43 letters   106 base forms    35 script forms
 manuscript_symbols: docs/S5_superfluid_modes.md                            50 letters   111 base forms    25 script forms

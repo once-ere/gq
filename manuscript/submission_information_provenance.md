@@ -30,15 +30,15 @@ drawn again, because each figure file carries the time at which it was made.
 <!-- GQ:HASH manuscript/submission_information.md manuscript/submission_information.tex reports/manuscript/abstract.txt reports/manuscript/build_summary.tsv reports/manuscript/submission_files.tsv -->
 ```
 manuscript/submission_information.md   (15215 bytes)
-    sha256 bcab839d0b4d739a0b43c012705f5d71dbb74b09bb8da076810aa1ccef092933
+    sha256 5c53d184b09d69a6ccbf9a29cd8de405fdfda49ce614eaa105330e66f3cfd921
 manuscript/submission_information.tex   (18699 bytes)
-    sha256 e92a4d2994ed69a8d983fbd51469127e03fc79881ab816a1aaf012427601ab35
+    sha256 49de8a48a43431df451dc6dd918bbddd8fbbfdbf6c8fd966b8d13f0259a75cb3
 reports/manuscript/abstract.txt   (2246 bytes)
     sha256 dedf8927c9f9e1688ffc839f26dc7b75fd8c97b4edff4754c314777afdbca6f4
 reports/manuscript/build_summary.tsv   (589 bytes)
-    sha256 51be99403b43f1cc6dc03b3ae93ddb602a545c46bbeef7f57f6e945b84d11285
+    sha256 0b46d2f1c9ccbd99865a009adae80f869a3a9d4acc04d4469a9ce3ed3a5ed814
 reports/manuscript/submission_files.tsv   (1593 bytes)
-    sha256 7da43ca4b275675581a95fc3b6d9a37aaec88c31b29ce7c9d7ae062e60ebd1c4
+    sha256 60b27bec24d559ab33bdd540c17ee54503dac9819541987b78fa86d448f2002a
 ```
 <!-- GQ:END -->
 
@@ -803,20 +803,20 @@ File `reports/manuscript/build_summary.txt`:
 ```
 lines    10
 bytes    850
-sha256   e8a3448479b6a6e67c28ac1363d651e745b128fbfb091718d1d1769f57f71c26
+sha256   d950d91bcdaf85556f5848a1de07e0fa3decdf355b867cae14e3e0194c343b45
 ```
 
 ~~~~
 pages of the PDF                              38   (the line 'Output written on' of the LaTeX log)
 sections                                      13   (counted by tex2md.py)
 appendices                                     4   (counted by tex2md.py)
-displayed equations                          129   (counted by tex2md.py)
+displayed equations                          131   (counted by tex2md.py)
 figures                                       11   (counted by tex2md.py)
 tables                                        11   (counted by tex2md.py)
 references                                    52   (the entries \bibcite of the .aux file)
 labels compared with the numbers of LaTeX    112   (tex2md.py; all agree, or nothing is written)
 numbers put into the text by a program       584   (the rows of reports/manuscript/numbers_used.tsv)
-exact checks named in the manuscript         134   (the alias nckexact of numbers_used.tsv)
+exact checks named in the manuscript         135   (the alias nckexact of numbers_used.tsv)
 ~~~~
 <!-- GQ:END -->
 
@@ -949,46 +949,46 @@ File `reports/manuscript/submission_files.txt`:
 ```
 lines    36
 bytes    1947
-sha256   870d940f515db1b3c804c3375c064a955df60aeea4d4e075573ee8917911f180
+sha256   a2dbb16f3e734e24b1d07065d3ff381f405f6990d89a0b48c14bc023661aa1b0
 ```
 
 ~~~~
 toward_quantum_gravity.tex
     made from: manuscript/toward_quantum_gravity.tex, with the list of references of manuscript/toward_quantum_gravity.bbl put in
-    245956 bytes, sha256 96dcb664988c36e7f110b82576951f727de06212195e95c6e514498a567f4d5d
+    249427 bytes, sha256 e1f31886cc0a1b1c37c0bfbda3d69aeb027b3756b9d3a4b2a5a5cee64feda542
 fig01.pdf
     made from: figures/ms_first_breaking.pdf (Figure 1)
-    24701 bytes, sha256 9f72d8a823bd7e2de1e0395f118af6a3837457a7275c7fd6380373c4f1c6d1ee
+    24701 bytes, sha256 d732c546e4c18c078c82f1c1cd7aa06107dc0eac08c95550d27d8d67aab4415f
 fig02.pdf
     made from: figures/ms_superfluid_potentials.pdf (Figure 2)
-    30245 bytes, sha256 5970d2868e7263819dd72a9e7f78dc38f8776f7da46d237b5699e6cb1a8c64b7
+    30245 bytes, sha256 f0ca70282f3b09dd7904db13ea9014e714884a29039c042824ee5cca7d2bd138
 fig03.pdf
     made from: figures/ms_amplitude_kernel.pdf (Figure 3)
-    20791 bytes, sha256 d1e0010f183b1fa7d9f1f3fdf93326cceac380d2281dda744e2bd3ccd7e6bf01
+    20791 bytes, sha256 0a1f0ded206eb1edc7d02e364d9ebfc308bdcd2dc877974560848b6343b75e56
 fig04.pdf
     made from: figures/ms_gap_oscillation.pdf (Figure 4)
-    41341 bytes, sha256 8025cda657fd693a3663cb29787a03f51228713ebe4ab571f78de479f25ec33b
+    41341 bytes, sha256 7300d0bcfdec57efb6b2bf5953a6b7644fc7161fd33ffad7b405f3427bdaa677
 fig05.pdf
     made from: figures/ms_zeugon_pairing.pdf (Figure 5)
-    22870 bytes, sha256 56c48695fefdb8b660669a4f44fb79b7829c3b6ccd1ee98665339234a62af32a
+    22870 bytes, sha256 08d23261fc71dda237e3a201719fd0a1d4e9dd502fd95d634be7dc89ea3d6464
 fig06.pdf
     made from: figures/ms_flrw_superfluid.pdf (Figure 6)
-    19732 bytes, sha256 cc93b6a55d53f59004c053805fa050548a423a4419b724f113b023d95f4ff829
+    19732 bytes, sha256 874347a5411e89ab98f864e85d69696fbbf0b6e2a1091fff0b952961734a5ae4
 fig07.pdf
     made from: figures/ms_mass_radius.pdf (Figure 7)
-    27742 bytes, sha256 872272c2194f947928a9465625d3fb48d0946909d931c4574eaa3c7f647de1cb
+    27742 bytes, sha256 80d30ac6ad346cf38cbcdd4dac0926181f96de455ba11c0214ab36bd62111f85
 fig08.pdf
     made from: figures/ms_ball_profile.pdf (Figure 8)
-    21249 bytes, sha256 cf600b9a7f0e90f786448d46eb44371ee56304e804fc63a3d97f120ca6fb9a7e
+    21249 bytes, sha256 6001aa4cc7ed0f2af3c7b2eb146c48023517a4dea50e335085c891f75c177055
 fig09.pdf
     made from: figures/ms_dark_energy_w.pdf (Figure 9)
-    25665 bytes, sha256 9993fbc126b0a58ec770c90db36a225c6b12bf73dcda9c5d3baf59e3fc31c43c
+    25665 bytes, sha256 ebe8d33c29aabf76fba587fc04ea325ec07cd954ed3fb7cee209edc1caf92f02
 fig10.pdf
     made from: figures/ms_w0_wa.pdf (Figure 10)
-    27014 bytes, sha256 95d96ec5053067ecb95d7dd638cd1e433e4a706a9947194e00312a0138b2a340
+    27014 bytes, sha256 6fa5ce2b0b9f6517c5e08b34d82cab5d96fdc77311dc32cdd272bf35d6cc3ccf
 fig11.pdf
     made from: figures/ms_axial_start.pdf (Figure 11)
-    24943 bytes, sha256 8d6b56fc831c3029f6c8a4b89654a522217a8be1b04f6adb774a8c6bd2d08dba
+    24943 bytes, sha256 fbcdb07adfbdedbdf704f946e2e450ff18b622c266152e02f39a4cb0cd94c9df
 ~~~~
 <!-- GQ:END -->
 
@@ -1118,7 +1118,7 @@ File `reports/manuscript/build_manuscript.out.txt`:
 ```
 lines    32
 bytes    1627
-sha256   d0f541eeaae3c28cbc0ac2f77357b9ff3c08ca16f6365f61b28417dd5dfb2b4f
+sha256   b87e4c7b33f6185f17b09e206c65418b68992bf90d2d98abdb3178d634de7cbc
 ```
 
 ~~~~
@@ -1127,7 +1127,7 @@ manuscript_make: wrote manuscript/toward_quantum_gravity.tex from 6 source parts
 manuscript_make: 584 numbers put in (506 different aliases); no decimal number is typed by hand
 manuscript_make: table of the numbers: reports/manuscript/numbers_used.tsv
 build_manuscript: manuscript/toward_quantum_gravity.pdf (38 pages, 0 overfull-box warnings)
-tex2md: wrote manuscript/toward_quantum_gravity.md: 13 sections, 4 appendices, 129 displayed equations, 11 figures, 11 tables, 52 references; all 112 labels have the numbers that LaTeX gave them
+tex2md: wrote manuscript/toward_quantum_gravity.md: 13 sections, 4 appendices, 131 displayed equations, 11 figures, 11 tables, 52 references; all 112 labels have the numbers that LaTeX gave them
 manuscript_submission: wrote manuscript/submission/toward_quantum_gravity.tex (list of references put in) and 11 figures:
     fig01.pdf  <-  figures/ms_first_breaking.pdf
     fig02.pdf  <-  figures/ms_superfluid_potentials.pdf

@@ -48,9 +48,9 @@ The files of the document and the tables written by its programs, as they were w
 
 \begin{Verbatim}[fontsize=\small,frame=single,breaklines=true,breakanywhere=true]
 docs/S7_Lord_gauge_theory.md   (174565 bytes)
-    sha256 50ade7584709637d5146b9a0131845ebf8828a0d4de2fd54f34479661a4bc065
+    sha256 7cffcf97a0d4b8b99c1b1b34056dbe77ea7738198b05127d01881c16af1279b6
 docs/S7_Lord_gauge_theory.tex   (182128 bytes)
-    sha256 d18b8014ab012ef20fa229b4600a4889465d081d980f72fd924a5e1f9d8e7dbb
+    sha256 6a82d0059f8da77121748763f8eca03c417aebac62f9a460b08fc1f5b20e804e
 reports/lord/checks_part1_wolfram.tsv   (5703 bytes)
     sha256 e121fb0d0ca5fc4f2a27272a4602b4f8ee72f066570a9416a96568bf77545213
 reports/lord/checks_part2_wolfram.tsv   (3328 bytes)
@@ -759,8 +759,8 @@ Execution record of the program \texttt{lord\_\allowbreak{}part1\_\allowbreak{}w
 program         lord_part1_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/check_lord_part1.wls
-started (UTC)   2026-12-05T08:31:29Z
-run time        2 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T09:03:15Z
+run time        3 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    30
 output sha256   628b44bb9b1e0a35c50a957a543de8df39443bafc48cd2984b240217b59364cb
@@ -1070,7 +1070,7 @@ Execution record of the program \texttt{lord\_\allowbreak{}part2\_\allowbreak{}w
 program         lord_part2_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/check_lord_part2.wls
-started (UTC)   2026-12-05T08:31:31Z
+started (UTC)   2026-12-05T09:03:18Z
 run time        17 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    16
@@ -1220,7 +1220,7 @@ Execution record of the program \texttt{lord\_\allowbreak{}dictionary\_\allowbre
 program         lord_dictionary_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/check_lord_dictionary.wls
-started (UTC)   2026-12-05T08:31:48Z
+started (UTC)   2026-12-05T09:03:35Z
 run time        2 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    9
@@ -2287,8 +2287,8 @@ Execution record of the program \texttt{lord\_\allowbreak{}check\_\allowbreak{}r
 program         lord_check_rust
 language        Rust
 command         cd code/rust/lord_check && timeout -k 10 360 cargo run --release -q
-started (UTC)   2026-12-05T08:31:50Z
-run time        0 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T09:03:37Z
+run time        1 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    18
 output sha256   f2e53e90c059026d3989b95165b8cce7f1938460d600d9ef09dcb9157f5f3a4f
@@ -3966,17 +3966,17 @@ Execution record of the program \texttt{manuscript\_\allowbreak{}symbols\_\allow
 program         manuscript_symbols_python
 language        Python
 command         timeout -k 10 360 python3 code/python/manuscript_symbols.py
-started (UTC)   2026-12-05T08:33:39Z
+started (UTC)   2026-12-05T09:05:33Z
 run time        0 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    28
-output sha256   5ffda4a15747d3f13eea9eb90907720082bfa6b933bfac52f26ebaa16bec42fc
+output sha256   aba196d4a9cf5cc35d2f5e7807379b01d0dd770f64483af1436813e32412b30c
 \end{Verbatim}
 Complete output of this execution (standard output and error output):
 
 \begin{GQListing}
 manuscript_symbols: version 2: every letter, also next to another letter and inside subscripts and superscripts
-manuscript_symbols: manuscript/toward_quantum_gravity.tex                 137 letters   651 base forms   396 script forms
+manuscript_symbols: manuscript/toward_quantum_gravity.tex                 137 letters   655 base forms   396 script forms
 manuscript_symbols: docs/S1_dark_sector.md                                 65 letters   170 base forms    73 script forms
 manuscript_symbols: docs/S4_superfluid.md                                  43 letters   106 base forms    35 script forms
 manuscript_symbols: docs/S5_superfluid_modes.md                            50 letters   111 base forms    25 script forms

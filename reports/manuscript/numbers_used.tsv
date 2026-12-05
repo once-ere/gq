@@ -552,7 +552,7 @@ number	source part	alias	format	text in the manuscript	value	where it comes from
 551	part5_darksector_conclusions.tex	dNeffcoef	f2	4.40	4.403204662458e+00	"reports/darkenergy/results_python.tsv, row ""III. zeugon gas: Delta N_eff / xi^4"""
 552	part5_darksector_conclusions.tex	Mmax	f2	1.24	1.240691109804e+00	"reports/gravity/results_rust.tsv, row ""maximum mass, paired: M_max"""
 553	part5_darksector_conclusions.tex	pairingeffect	ap0	16	-1.622068318520e-01	"reports/gravity/results_rust.tsv, row ""effect of the pairing on the maximum mass: M_max(paired)/M_max(unpaired) - 1"""
-554	part5_darksector_conclusions.tex	nckexact	i0	134	1.340000000000e+02	arithmetic: nckdark+nckaxial+nckcoupling+nckflrw+nckmetrics+ncktorsion+ncklordA+ncklordB+nckdict+nckmodes+nckalgebra   (the number of all exact checks made with the Wolfram Language)
+554	part5_darksector_conclusions.tex	nckexact	i0	135	1.350000000000e+02	arithmetic: nckdark+nckaxial+nckcoupling+nckflrw+nckmetrics+ncktorsion+ncklordA+ncklordB+nckdict+nckmodes+nckalgebra   (the number of all exact checks made with the Wolfram Language)
 555	part6_appendices.tex	MPlGeV	e5	1.2209\times10^{19}	1.220890000000e+19	not computed by a program: the Planck mass in GeV; typed into the programs from the assistant's knowledge of the literature
 556	part6_appendices.tex	mds	f2	0.05	5.000000000000e-02	"reports/dark/first_breaking_rust.tsv, row ""m_ds"""
 557	part6_appendices.tex	GP	i0	30	3.000000000000e+01	"reports/dark/first_breaking_rust.tsv, row ""G_P (broken benchmark)"""
@@ -564,10 +564,10 @@ number	source part	alias	format	text in the manuscript	value	where it comes from
 563	part6_appendices.tex	occzero	f3	0.938	9.381497158037e-01	arithmetic: 0.5*(1-(mstar-muN)/math.sqrt((mstar-muN)**2+gapHS**2))   (the occupation of the pair state of zero momentum, (1/2)(1 - xi/E))
 564	part6_appendices.tex	gapHS	f4	0.0944	9.437133982700e-02	"reports/superfluid/results_rust.tsv, row ""Delta_0 (HS, gap equation)"""
 565	part6_appendices.tex	VHS	ae3	1.15\times10^{-4}	-1.153706112500e-04	"reports/superfluid/results_rust.tsv, row ""ground state: V_HS(Delta_0) (condensation energy density)"""
-566	part6_appendices.tex	nckexact	i0	134	1.340000000000e+02	arithmetic: nckdark+nckaxial+nckcoupling+nckflrw+nckmetrics+ncktorsion+ncklordA+ncklordB+nckdict+nckmodes+nckalgebra   (the number of all exact checks made with the Wolfram Language)
+566	part6_appendices.tex	nckexact	i0	135	1.350000000000e+02	arithmetic: nckdark+nckaxial+nckcoupling+nckflrw+nckmetrics+ncktorsion+ncklordA+ncklordB+nckdict+nckmodes+nckalgebra   (the number of all exact checks made with the Wolfram Language)
 567	part6_appendices.tex	ncklordrust	i0	17	1.700000000000e+01	reports/lord/checks_rust.tsv, number of rows
-568	part6_appendices.tex	nckalgebrarust	i0	12	1.200000000000e+01	reports/manuscript/algebra_rust.tsv, number of rows
-569	part6_appendices.tex	nckalgebra	i0	12	1.200000000000e+01	reports/manuscript/algebra_wolfram.tsv, number of rows
+568	part6_appendices.tex	nckalgebrarust	i0	13	1.300000000000e+01	reports/manuscript/algebra_rust.tsv, number of rows
+569	part6_appendices.tex	nckalgebra	i0	13	1.300000000000e+01	reports/manuscript/algebra_wolfram.tsv, number of rows
 570	part6_appendices.tex	ncklord	i0	44	4.400000000000e+01	arithmetic: ncklordA+ncklordB   (the number of exact checks of Lord's Sections 1 and 4)
 571	part6_appendices.tex	nckdict	i0	8	8.000000000000e+00	reports/lord/dictionary_wolfram.tsv, number of rows
 572	part6_appendices.tex	nckdark	i0	11	1.100000000000e+01	reports/dark/algebra_wolfram.tsv, number of rows
