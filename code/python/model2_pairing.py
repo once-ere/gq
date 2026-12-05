@@ -54,7 +54,8 @@ CHECKS (verdict "verified" or "FAILS")
   Q3  at T_c of 1S0 of (+)(-) no other channel has a largest eigenvalue of at least 1, in all 8 sets
   Q4  the gap at k_F and mu at T = 0 of 1S0 of (+)(-) agree with reports/model2/pairing_n12_gap_rust.tsv
       (relative 1e-8)
-RUN (from the gq folder):  timeout -k 10 360 python3 code/python/model2_pairing.py
+VERSION 2 OF THE POTENTIAL (argument 2): G_x = 0 and G_1 = G as in model2_bound.py; tables in reports/model2v2/.
+RUN (from the gq folder):  timeout -k 10 360 python3 code/python/model2_pairing.py [2]
 OUTPUT: reports/model2/pairing_python.tsv.  Python 3 standard library only.
 """
 import math
@@ -76,7 +77,7 @@ def sub_integral(q):
 def kernel_gas(q, k, m, masses, md, diag):
     N = mb.numerators(q, k, m, mb.XN)
     C = {e: {key: mb.coeffs(vals) for key, vals in N[e].items()} for e in N}
-    pk = {"contact": {}, "vt": {}, "vs": {}, "n1s": {}, "lims": {}, "heavy": [[{}, {}] for _ in masses]}
+    pk = {"contact": {}, "contact_l": {}, "vt": {}, "vs": {}, "n1s": {}, "lims": {}, "heavy": [[{}, {}] for _ in masses]}
     Qt = mb.qints(q * q + k * k + md * md, 2 * q * k) if md > 0 else None
     Q0 = None if diag else mb.qints(q * q + k * k, 2 * q * k)
     QM = [mb.qints(q * q + k * k + M * M, 2 * q * k) for M in masses]
@@ -84,6 +85,7 @@ def kernel_gas(q, k, m, masses, md, diag):
         cv, cz, cr, ca, cb, cg = C["v"][key], C["zc"][key], C["zr"][key], C["a"][key], C["b"][key], C["gp"][key]
         ctr = [cz[j] - cr[j] for j in range(NX)]
         pk["contact"][key] = sum(cv[j] * mb.mom(j) for j in range(NX))
+        pk["contact_l"][key] = sum(C["vl"][key][j] * mb.mom(j) for j in range(NX))
         pk["vt"][key] = sum(cr[j] * Qt[j] for j in range(NX)) if Qt else 0.0
         if diag:
             pk["n1s"][key] = sum(ctr)
@@ -121,7 +123,7 @@ def gas_grid(m, kf, nside, masses, md):
             pk[(i, j)] = kernel_gas(ks[i], ks[j], m, masses, md, i == j)
     return {"n": n, "ks": ks, "wk": wk, "sl": sl, "pk": pk}
 
-def hmatrix(gr, b, like, G, ga2, ig, form, gv2):
+def hmatrix(gr, b, like, G, ga2, ig, form, gv2, gl=0.0):
     name, j, chs = mb.BLOCKS[b]
     nch = len(chs)
     n = gr["n"]
@@ -129,7 +131,7 @@ def hmatrix(gr, b, like, G, ga2, ig, form, gv2):
     H = [[0.0] * size for _ in range(size)]
     pref0 = 1 / (2 * PI) ** 3
     sgn = -1.0 if like else 1.0
-    gg = 0.0 if like else G
+    gg = gl if like else G
     for i in range(n):
         for jj in range(i, n):
             p = gr["pk"][(i, jj)]
@@ -137,7 +139,8 @@ def hmatrix(gr, b, like, G, ga2, ig, form, gv2):
             for a, cb in enumerate(chs):
                 for bb, ck in enumerate(chs):
                     key = (j, cb, ck)
-                    u = pref * (gg * p["contact"][key] + sgn * ga2 * p["heavy"][ig][form][key] + sgn * gv2 * p["vt"][key])
+                    ct = p["contact_l"][key] if like else p["contact"][key]
+                    u = pref * (gg * ct + sgn * ga2 * p["heavy"][ig][form][key] + sgn * gv2 * p["vt"][key])
                     if jj != i:
                         u += pref * sgn * gv2 * p["vs"][key]
                     else:
@@ -298,9 +301,13 @@ def read_rows(path):
     with open(path) as fh:
         return [line.split("\t") for line in fh.read().splitlines()[1:]]
 
+VERSION = int(sys.argv[1]) if len(sys.argv) > 1 else 1  # version of the potential: 1 (G_x = G, G_1 = 0) or 2 (G_x = 0, G_1 = G)
+OUT = "reports/model2" if VERSION == 1 else "reports/model2v2"
+
 def main():
-    rust = read_rows(os.path.join(ROOT, "reports/model2/pairing_n12_rust.tsv"))
-    rustgap = read_rows(os.path.join(ROOT, "reports/model2/pairing_n12_gap_rust.tsv"))
+    print("version %d of the potential" % VERSION)
+    rust = read_rows(os.path.join(ROOT, OUT, "pairing_n12_rust.tsv"))
+    rustgap = read_rows(os.path.join(ROOT, OUT, "pairing_n12_gap_rust.tsv"))
     m, kf = 0.3, 0.1
     epsf = math.sqrt(kf * kf + m * m)
     G = 1 / (4 * mb.i_closed(m))
@@ -326,7 +333,8 @@ def main():
                     for b in range(len(mb.BLOCKS)):
                         if like and mb.ls_of(b) % 2 == 1:
                             continue
-                        H, nch = hmatrix(gr, b, like, G, ga * ga, ig, form, gv * gv)
+                        gx, gl = (G, 0.0) if VERSION == 1 else (0.0, G)
+                        H, nch = hmatrix(gr, b, like, gx, ga * ga, ig, form, gv * gv, gl)
                         l3 = lambda_max(mmat(H, nch, xis, 1e-3))
                         l5 = lambda_max(mmat(H, nch, xis, 1e-5))
                         tc = critical_temperature(H, nch, xis)
@@ -359,7 +367,7 @@ def main():
                         q3 = False
                         print("Q3 fails for", name)
                 # Q4: the gap at T = 0
-                H, _ = hmatrix(gr, 0, False, G, ga * ga, ig, form, gv * gv)
+                H, _ = hmatrix(gr, 0, False, gx, ga * ga, ig, form, gv * gv, gl)
                 shape = leading_shape(gr, H, xis, tc1s0, kf)
                 dl, mu, res = gap_zero(gr, H, m, kf, [1.76 * tc1s0 * v for v in shape])
                 dkf = gap_at_kf(gr, dl, kf)
@@ -384,7 +392,7 @@ def main():
         rows.append(("check " + cid, ("verified" if ok else "FAILS") + " -- " + what))
     print("ALL CHECKS VERIFIED" if allok else "SOME CHECKS FAIL")
     print("time %.1f s" % (time.time() - T0))
-    with open(os.path.join(ROOT, "reports/model2/pairing_python.tsv"), "w") as fh:
+    with open(os.path.join(ROOT, OUT, "pairing_python.tsv"), "w") as fh:
         fh.write("quantity\tvalue\n")
         for a, b in rows:
             fh.write("%s\t%s\n" % (a, b))

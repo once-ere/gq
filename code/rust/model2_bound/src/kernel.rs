@@ -246,6 +246,7 @@ fn vertices(d: &Dirac) -> Vert {
 /// All factors for one pair of momenta, as 4x4 matrices over the spin states (bra n' at q, ket n at k).
 struct Fac {
     vds: [[Cx; 4]; 4],
+    vl: [[Cx; 4]; 4], // -2 [<beta>_1 <beta>_2 + <beta i gammaCh>_1 <beta i gammaCh>_2]: the contact within one member
     yt: [[Cx; 4]; 4],
     ys: [[[[Cx; 3]; 3]; 4]; 4],
     yp: [[Cx; 4]; 4], // c <beta i gammaCh>_1 <beta i gammaCh>_2 (the Goldstone boson of form B)
@@ -311,13 +312,14 @@ fn factors(d: &Dirac, v: &Vert, st: &[M2; 4], k: [f64; 3], q: [f64; 3], m: f64, 
     let (o1, o2) = (t1(&v.one), t2(&v.one));
     let al1 = [t1(&v.al[0]), t1(&v.al[1]), t1(&v.al[2])];
     let al2 = [t2(&v.al[0]), t2(&v.al[1]), t2(&v.al[2])];
-    let mut out = Fac { vds: [[ZERO; 4]; 4], yt: [[ZERO; 4]; 4], ys: [[[[ZERO; 3]; 3]; 4]; 4], yp: [[ZERO; 4]; 4], zr: [[ZERO; 4]; 4], zj: [[[[ZERO; 3]; 3]; 4]; 4] };
+    let mut out = Fac { vds: [[ZERO; 4]; 4], vl: [[ZERO; 4]; 4], yt: [[ZERO; 4]; 4], ys: [[[[ZERO; 3]; 3]; 4]; 4], yp: [[ZERO; 4]; 4], zr: [[ZERO; 4]; 4], zj: [[[[ZERO; 3]; 3]; 4]; 4] };
     for nb in 0..4 {
         for na in 0..4 {
             let (aq, ak) = (&st[nb], &st[na]);
             if with_v2 {
                 out.vds[nb][na] = (term(aq, ak, &s1, &s2) - term(aq, ak, &p1, &p2)) * (-2.0);
             }
+            out.vl[nb][na] = (term(aq, ak, &s1, &s2) + term(aq, ak, &p1, &p2)) * (-2.0);
             out.yt[nb][na] = term(aq, ak, &at1, &at2) * cc;
             out.yp[nb][na] = term(aq, ak, &p1, &p2) * cc;
             out.zr[nb][na] = term(aq, ak, &o1, &o2) * cc;
@@ -516,8 +518,9 @@ struct Tools {
 }
 /// numerators of the 36 channel pairs at one x: [cp][quantity]: 0: a = T - S_ii, 1: b = p_i p_j S_ij,
 /// 2: v = vds, 3: zc = zr - zj_ii, 4: gp = c <beta i gammaCh>_1 <beta i gammaCh>_2, 5: zr (the time component of the
-/// vector boson alone, needed when it is screened in a medium);  p = k - q (direct) or k + q (exchange)
-const NQ: usize = 6;
+/// vector boson alone, needed when it is screened in a medium), 6: vl (the contact within one member, version 2 of
+/// the potential);  p = k - q (direct) or k + q (exchange)
+const NQ: usize = 7;
 fn contract(t: &Tools, q: f64, k: f64, x: f64, fac: &Fac, exch: bool) -> ([[f64; NQ]; NCP], f64) {
     let kv = [0.0, 0.0, k];
     let sinx = (1.0 - x * x).max(0.0).sqrt();
@@ -544,6 +547,7 @@ fn contract(t: &Tools, q: f64, k: f64, x: f64, fac: &Fac, exch: bool) -> ([[f64;
             mat[3][nb][na] = fac.zr[nb][na] - tr_z;
             mat[4][nb][na] = fac.yp[nb][na];
             mat[5][nb][na] = fac.zr[nb][na];
+            mat[6][nb][na] = fac.vl[nb][na];
         }
     }
     let mut out = [[0.0; NQ]; NCP];
@@ -621,7 +625,8 @@ fn ang(t: &Tools, nv: &dyn Fn(f64) -> f64, dd: f64, bb: f64) -> f64 {
 /// kernel pieces of one pair of grid momenta (q = k_i bra, k = k_j ket), for every channel pair
 #[derive(Clone)]
 struct PK {
-    contact: [f64; NCP],    // Int dx N_v                  (times G)
+    contact: [f64; NCP],    // Int dx N_v                  (times G, the cross coupling of (+) and (-))
+    contact_l: [f64; NCP],  // Int dx N_vl                 (times G_1, the coupling within one member; like pairs)
     vecr: [f64; NCP],       // Int dx N_zc/(q^2+k^2-2qkx)  (times g_V^2), only for q != k
     n1: [f64; NCP],         // N_zc at x = 1, only for q = k
     lim: [f64; NCP],        // (1/2) Int dx (N_zc(x) - N_zc(1))/(1 - x), only for q = k
@@ -630,13 +635,14 @@ struct PK {
 }
 fn pair_kernel(t: &Tools, m: f64, q: f64, k: f64, rest: Option<&Fac>, masses: &[f64], diag: bool) -> (PK, f64) {
     let (n, imag) = numerators(t, m, q, k, rest, -0.25, true, false);
-    let mut pk = PK { contact: [0.0; NCP], vecr: [0.0; NCP], n1: [0.0; NCP], lim: [0.0; NCP], heavy: vec![[[0.0; NCP]; 2]; masses.len()] };
+    let mut pk = PK { contact: [0.0; NCP], contact_l: [0.0; NCP], vecr: [0.0; NCP], n1: [0.0; NCP], lim: [0.0; NCP], heavy: vec![[[0.0; NCP]; 2]; masses.len()] };
     for cp in 0..NCP {
         let mut c = 0.0;
         for s in 0..MX {
             c += t.fw[s] * n[cp][2][s];
         }
         pk.contact[cp] = c;
+        pk.contact_l[cp] = (0..MX).map(|s| t.fw[s] * n[cp][6][s]).sum::<f64>();
         let nz = n[cp][3];
         if diag {
             let n1 = interpolate(1.0, &t.cx, &t.bw, &nz);
@@ -706,7 +712,7 @@ fn make_grid(t: &Tools, m: f64, n: usize, p0: f64, rest: Option<&Fac>, masses: &
 /// The matrix of block b.  like = false: (+)(-) with G, g_A^2, g_V^2; like = true: the boson forces with the
 /// opposite sign and no V2'.  form: 0 = A (unitary gauge), 1 = B (Feynman-'t Hooft gauge with the Goldstone boson).
 /// nonrel: kinetic energy 2m + k^2/m instead of 2 eps_k.
-fn matrix(gr: &Grid, b: usize, like: bool, g: f64, ga2: f64, ig: usize, form: usize, gv2: f64, m: f64, nonrel: bool) -> (Vec<f64>, usize) {
+fn matrix(gr: &Grid, b: usize, like: bool, g: f64, gl: f64, ga2: f64, ig: usize, form: usize, gv2: f64, m: f64, nonrel: bool) -> (Vec<f64>, usize) {
     let j = SB_J[b];
     let chs = SB_CH[b];
     let nch = chs.len();
@@ -714,7 +720,8 @@ fn matrix(gr: &Grid, b: usize, like: bool, g: f64, ga2: f64, ig: usize, form: us
     let mut h = vec![0.0; size * size];
     let pref0 = 1.0 / (2.0 * PI).powi(3);
     let sgn = if like { -1.0 } else { 1.0 };
-    let gg = if like { 0.0 } else { g };
+    // the contact: G (cross coupling) between (+) and (-); G_1 (coupling within one member) between like members
+    let gg = if like { gl } else { g };
     for i in 0..gr.n {
         for jj in i..gr.n {
             let p = &gr.pk[pidx(gr.n, i, jj)];
@@ -722,7 +729,8 @@ fn matrix(gr: &Grid, b: usize, like: bool, g: f64, ga2: f64, ig: usize, form: us
             for (a, &cb) in chs.iter().enumerate() {
                 for (bb, &ck) in chs.iter().enumerate() {
                     let cp = OFF[j] + cb * NCH[j] + ck;
-                    let mut u = pref * (gg * p.contact[cp] + sgn * ga2 * p.heavy[ig][form][cp]);
+                    let ct = if like { p.contact_l[cp] } else { p.contact[cp] };
+                    let mut u = pref * (gg * ct + sgn * ga2 * p.heavy[ig][form][cp]);
                     if jj != i {
                         u += pref * sgn * gv2 * p.vecr[cp];
                     } else {

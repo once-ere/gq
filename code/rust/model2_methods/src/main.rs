@@ -81,7 +81,13 @@
 //!     timeout -k 10 360 ./target/release/model2_methods m1
 //!     for i in 1 2 3 4 5; do timeout -k 10 360 ./target/release/model2_methods set $i; done
 //!     timeout -k 10 360 ./target/release/model2_methods combine
-//! OUTPUT: reports/model2/methods_set<i>_rust.tsv and methods_m1_rust.tsv (per step), and from "combine":
+//! VERSION 2 OF THE POTENTIAL (environment variable MODEL2_VERSION=2; outputs in reports/model2v2/):
+//!   V2 = -G_1 [S_+^2 + P_+^2 + S_-^2 + P_-^2] - 2 G_x [S_+ S_- - P_+ P_-], G_x = 0 for the forces, G_1 = G; the mass
+//!   equation is unchanged (G = G_1 + G_x); the pairing of (+)(-) has no contact; in CJT (and in the exchange energy
+//!   of KS) the contact within one member adds to the exchange self-energy the transition potential
+//!   -2 G_1 (1/2) sum_{s,s'} (|<beta>|^2 + |<beta i gammaCh>|^2) (only the dark spinors of the gas; the sea of
+//!   negative energies is not part of this treatment).
+//! OUTPUT (version 1): reports/model2/methods_set<i>_rust.tsv and methods_m1_rust.tsv (per step), and from "combine":
 //!   reports/model2/methods_rust.tsv (all rows and the checks), methods_potential_rust.tsv (V(lambda)).
 //!   Rust standard library only.
 #![allow(dead_code)]
@@ -100,11 +106,11 @@ struct FockGrid {
     n1: Vec<f64>,       // diagonal: coefficient of the singular part
     lim: Vec<f64>,      // diagonal: finite limit of the subtracted integrand
 }
-/// numerators of the Fock kernel at the Chebyshev nodes: [at, as, al, gp, vt, vs], each with the factor (1/2) (spin
-/// average) (1/4) (charges); k along the third axis, k' in the plane of the first and third axes; rest: spinors of
+/// numerators of the Fock kernel at the Chebyshev nodes: [at, as, al, gp, vt, vs, sb], each with the factor (1/2) (spin
+/// average) (1/4) (charges); sb = |<beta>|^2 (for the contact within one member, version 2); k along the third axis, k' in the plane of the first and third axes; rest: spinors of
 /// particles at rest (test M1)
-fn fock_numerators(t: &Tools, m: f64, k: f64, kp: f64, rest: bool) -> [[f64; MX]; 6] {
-    let mut out = [[0.0; MX]; 6];
+fn fock_numerators(t: &Tools, m: f64, k: f64, kp: f64, rest: bool) -> [[f64; MX]; 7] {
+    let mut out = [[0.0; MX]; 7];
     let d = &t.d;
     let v = &t.v;
     let kv = if rest { [0.0; 3] } else { [0.0, 0.0, k] };
@@ -116,7 +122,7 @@ fn fock_numerators(t: &Tools, m: f64, k: f64, kp: f64, rest: bool) -> [[f64; MX]
         let kpv = if rest { [0.0; 3] } else { kpv_true };
         let up = [spinor(d, kpv, 0, m), spinor(d, kpv, 1, m)];
         let p = [-kpv_true[0], 0.0, k - kpv_true[2]];
-        let mut acc = [0.0; 6];
+        let mut acc = [0.0; 7];
         for a in 0..2 {
             for b in 0..2 {
                 let tg = sandwich(&uk[a], &v.at, &up[b]);
@@ -131,15 +137,16 @@ fn fock_numerators(t: &Tools, m: f64, k: f64, kp: f64, rest: bool) -> [[f64; MX]
                 acc[3] += tp.abs().powi(2);
                 acc[4] += t1.abs().powi(2);
                 acc[5] += tal.iter().map(|z| z.abs().powi(2)).sum::<f64>();
+                acc[6] += sandwich(&uk[a], &v.s, &up[b]).abs().powi(2);
             }
         }
-        for e in 0..6 {
+        for e in 0..7 {
             out[e][s] = acc[e] / 8.0;
         }
     }
     out
 }
-fn fock_grid(t: &Tools, m: f64, ks: &[f64], ga: f64, ma: f64, gv: f64, md: f64) -> FockGrid {
+fn fock_grid(t: &Tools, m: f64, ks: &[f64], ga: f64, ma: f64, gv: f64, md: f64, g1: f64) -> FockGrid {
     let n = ks.len();
     let mut fg = FockGrid { n, reg: vec![[0.0; 2]; n * n], vs: vec![0.0; n * n], n1: vec![0.0; n], lim: vec![0.0; n] };
     let tp = 2.0 * PI;
@@ -160,6 +167,13 @@ fn fock_grid(t: &Tools, m: f64, ks: &[f64], ga: f64, ma: f64, gv: f64, md: f64) 
                 let it = ang(t, &|x: f64| interpolate(x, &t.cx, &t.bw, &nm[4]), k * k + kp * kp + md * md, b);
                 ra += gv * gv * it;
                 rb += gv * gv * it;
+            }
+            if g1 != 0.0 {
+                // the contact within one member, version 2: transition potential -2 G_1 (1/2) sum_{s,s'}
+                // (|<beta>|^2 + |<beta i gammaCh>|^2) = -8 G_1 (sb + gp) (sb, gp carry the factor 1/8)
+                let ic: f64 = (0..MX).map(|s| t.fw[s] * (nm[6][s] + nm[3][s])).sum();
+                ra += -8.0 * g1 * ic;
+                rb += -8.0 * g1 * ic;
             }
             fg.reg[i * n + j] = [tp * ra, tp * rb];
             fg.reg[j * n + i] = [tp * ra, tp * rb];
@@ -216,6 +230,8 @@ fn pair_energy(gr: &GasGrid, h: &[f64], kappa: &[f64]) -> f64 {
 /// the parameters of one parameter set
 #[derive(Clone, Copy)]
 struct Par {
+    gx: f64, // cross coupling of (+) and (-) (version 1: G; version 2: 0)
+    g1: f64, // coupling within one member (version 1: 0; version 2: G)
     mstar: f64,
     g: f64,
     ga: f64,
@@ -249,8 +265,8 @@ fn at_mass(t: &Tools, p: &Par, method: usize, kf: f64, m: f64, pairing: bool, st
     let ma = p.ga * m * j_closed(m).sqrt();
     let gr = gas_grid(t, m, kf, p.nside, &[ma], md);
     let n = gr.n;
-    let (h, _) = hmatrix(&gr, 0, false, p.g, p.ga * p.ga, 0, p.form, p.gv * p.gv);
-    let fg = if method >= 1 { Some(fock_grid(t, m, &gr.ks, p.ga, ma, p.gv, md)) } else { None };
+    let (h, _) = hmatrix(&gr, 0, false, p.gx, p.g1, p.ga * p.ga, 0, p.form, p.gv * p.gv);
+    let fg = if method >= 1 { Some(fock_grid(t, m, &gr.ks, p.ga, ma, p.gv, md, p.g1)) } else { None };
     let epsb: Vec<f64> = gr.ks.iter().map(|k| (k * k + m * m).sqrt()).collect();
     let occn: Vec<f64> = gr.ks.iter().map(|&k| if k < kf { 1.0 } else { 0.0 }).collect();
     let mut sig = match start {
@@ -467,6 +483,16 @@ const METHOD_NAME: [&str; 3] = ["HS", "CJT", "KS"];
 const FORM_NAME: [&str; 2] = ["A", "B"];
 const SETS: [(f64, f64, f64, f64, usize); 5] = [(0.3, 0.1, 2.0, 1.0, 1), (0.3, 0.1, 2.0, 1.0, 0), (0.3, 0.1, 0.5, 1.0, 1), (0.3, 0.05, 2.0, 1.0, 1), (0.5, 0.2, 2.0, 1.0, 1)];
 
+fn version() -> usize {
+    std::env::var("MODEL2_VERSION").ok().and_then(|v| v.parse().ok()).unwrap_or(1)
+}
+fn outdir() -> &'static str {
+    if version() == 2 {
+        "../../../reports/model2v2"
+    } else {
+        "../../../reports/model2"
+    }
+}
 fn tools() -> Tools {
     let d = dirac();
     let v = vertices(&d);
@@ -479,7 +505,7 @@ fn write_rows(path: &str, rows: &[(String, String)]) {
     for (a, b) in rows {
         out += &format!("{}\t{}\n", a, b);
     }
-    fs::create_dir_all("../../../reports/model2").expect("folder");
+    fs::create_dir_all(outdir()).expect("folder");
     fs::write(path, out).expect("write");
 }
 fn run_m1() {
@@ -495,14 +521,16 @@ fn run_m1() {
     }
     let ok = m1 < 1e-10;
     println!("M1 {} largest relative deviation {:.2e}", if ok { "verified" } else { "FAILS" }, m1);
-    write_rows("../../../reports/model2/methods_m1_rust.tsv", &[("check M1".into(), format!("{} -- Fock kernel of the screened time component of the vector boson for particles at rest against (pi g_V^2/(4kk')) ln(((k+k')^2+m_D^2)/((k-k')^2+m_D^2)): largest relative deviation {:.2e}", if ok { "verified" } else { "FAILS" }, m1))]);
+    write_rows(&format!("{}/methods_m1_rust.tsv", outdir()), &[("check M1".into(), format!("{} -- Fock kernel of the screened time component of the vector boson for particles at rest against (pi g_V^2/(4kk')) ln(((k+k')^2+m_D^2)/((k-k')^2+m_D^2)): largest relative deviation {:.2e}", if ok { "verified" } else { "FAILS" }, m1))]);
 }
 fn run_set(iset: usize) {
     let clock = Instant::now();
     let t = tools();
     let (mstar, kf, ga, gv, form) = SETS[iset - 1];
     let g = 1.0 / (4.0 * i_closed(mstar));
-    let p = Par { mstar, g, ga, gv, form, nside: 20 };
+    let (gx, g1) = if version() == 2 { (0.0, g) } else { (g, 0.0) };
+    println!("version {} of the potential: G_x = {}, G_1 = {}", version(), gx, g1);
+    let p = Par { gx, g1, mstar, g, ga, gv, form, nside: 20 };
     println!("set {}: m_star = {}, k_F = {}, g_A = {}, g_V = {}, form {}", iset, mstar, kf, ga, gv, FORM_NAME[form]);
     let mut rows: Vec<(String, String)> = Vec::new();
     let mut m2: f64 = 0.0;
@@ -619,15 +647,15 @@ fn run_set(iset: usize) {
         println!("{} {}", r.0, r.1);
     }
     println!("time {:.1} s", clock.elapsed().as_secs_f64());
-    write_rows(&format!("../../../reports/model2/methods_set{}_rust.tsv", iset), &rows);
+    write_rows(&format!("{}/methods_set{}_rust.tsv", outdir(), iset), &rows);
 }
 fn run_combine() {
     let mut rows: Vec<(String, String)> = Vec::new();
     let mut pot = String::from("set\tmethod\tlambda\tV(lambda) = Omega(lambda Delta) - Omega(0) per volume\n");
     let mut all_ok = true;
-    let mut files = vec!["../../../reports/model2/methods_m1_rust.tsv".to_string()];
+    let mut files = vec![format!("{}/methods_m1_rust.tsv", outdir())];
     for i in 1..=SETS.len() {
-        files.push(format!("../../../reports/model2/methods_set{}_rust.tsv", i));
+        files.push(format!("{}/methods_set{}_rust.tsv", outdir(), i));
     }
     for f in &files {
         let text = fs::read_to_string(f).unwrap_or_else(|_| panic!("missing {}; run the steps first", f));
@@ -649,8 +677,8 @@ fn run_combine() {
     }
     rows.push(("all checks of all steps".into(), if all_ok { "ALL CHECKS VERIFIED".into() } else { "SOME CHECKS FAIL".into() }));
     println!("{}", if all_ok { "ALL CHECKS VERIFIED" } else { "SOME CHECKS FAIL" });
-    write_rows("../../../reports/model2/methods_rust.tsv", &rows);
-    fs::write("../../../reports/model2/methods_potential_rust.tsv", pot).expect("write");
+    write_rows(&format!("{}/methods_rust.tsv", outdir()), &rows);
+    fs::write(format!("{}/methods_potential_rust.tsv", outdir()), pot).expect("write");
 }
 fn main() {
     let args: Vec<String> = std::env::args().collect();

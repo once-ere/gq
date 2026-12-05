@@ -8,6 +8,7 @@
 /// kernel pieces in the gas for one pair of grid momenta (q = k_i, k = k_j, i <= j) and every channel pair
 struct PKm {
     contact: [f64; NCP],
+    contact_l: [f64; NCP],
     heavy: Vec<[[f64; NCP]; 2]>, // for every M_A: forms A and B (times g_A^2)
     vt: [f64; NCP],              // Int dx N_zr/(q^2+k^2+m_D^2-2qkx)            (times g_V^2)
     vs: [f64; NCP],              // Int dx (N_zc - N_zr)/(q^2+k^2-2qkx), q != k   (times g_V^2)
@@ -16,13 +17,14 @@ struct PKm {
 }
 fn kernel_gas(t: &Tools, m: f64, q: f64, k: f64, masses: &[f64], md: f64, diag: bool) -> PKm {
     let (n, _) = numerators(t, m, q, k, None, -0.25, true, false);
-    let mut pk = PKm { contact: [0.0; NCP], heavy: vec![[[0.0; NCP]; 2]; masses.len()], vt: [0.0; NCP], vs: [0.0; NCP], n1s: [0.0; NCP], lims: [0.0; NCP] };
+    let mut pk = PKm { contact: [0.0; NCP], contact_l: [0.0; NCP], heavy: vec![[[0.0; NCP]; 2]; masses.len()], vt: [0.0; NCP], vs: [0.0; NCP], n1s: [0.0; NCP], lims: [0.0; NCP] };
     for cp in 0..NCP {
         let mut c = 0.0;
         for s in 0..MX {
             c += t.fw[s] * n[cp][2][s];
         }
         pk.contact[cp] = c;
+        pk.contact_l[cp] = (0..MX).map(|s| t.fw[s] * n[cp][6][s]).sum::<f64>();
         let nzr = n[cp][5];
         let mut ntr = [0.0; MX];
         for s in 0..MX {
@@ -92,7 +94,7 @@ fn gas_grid(t: &Tools, m: f64, kf: f64, nside: usize, masses: &[f64], md: f64) -
     GasGrid { n, ks, wk, sl, pk }
 }
 /// the potential matrix H of block b (no kinetic term), chi-form, with the subtraction terms on the diagonal
-fn hmatrix(gr: &GasGrid, b: usize, like: bool, g: f64, ga2: f64, ig: usize, form: usize, gv2: f64) -> (Vec<f64>, usize) {
+fn hmatrix(gr: &GasGrid, b: usize, like: bool, g: f64, gl: f64, ga2: f64, ig: usize, form: usize, gv2: f64) -> (Vec<f64>, usize) {
     let j = SB_J[b];
     let chs = SB_CH[b];
     let nch = chs.len();
@@ -100,7 +102,7 @@ fn hmatrix(gr: &GasGrid, b: usize, like: bool, g: f64, ga2: f64, ig: usize, form
     let mut h = vec![0.0; size * size];
     let pref0 = 1.0 / (2.0 * PI).powi(3);
     let sgn = if like { -1.0 } else { 1.0 };
-    let gg = if like { 0.0 } else { g };
+    let gg = if like { gl } else { g };
     for i in 0..gr.n {
         for jj in i..gr.n {
             let p = &gr.pk[pidx(gr.n, i, jj)];
@@ -108,7 +110,8 @@ fn hmatrix(gr: &GasGrid, b: usize, like: bool, g: f64, ga2: f64, ig: usize, form
             for (a, &cb) in chs.iter().enumerate() {
                 for (bb, &ck) in chs.iter().enumerate() {
                     let cp = OFF[j] + cb * NCH[j] + ck;
-                    let mut u = pref * (gg * p.contact[cp] + sgn * ga2 * p.heavy[ig][form][cp] + sgn * gv2 * p.vt[cp]);
+                    let ct = if like { p.contact_l[cp] } else { p.contact[cp] };
+                    let mut u = pref * (gg * ct + sgn * ga2 * p.heavy[ig][form][cp] + sgn * gv2 * p.vt[cp]);
                     if jj != i {
                         u += pref * sgn * gv2 * p.vs[cp];
                     } else {

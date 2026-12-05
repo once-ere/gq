@@ -66,7 +66,11 @@ CHECKS (verdict "verified" or "FAILS"):
       The printed values are E - 2 m_star, differences of numbers of size about 0.6 to 1, whose rounding errors in
       two different eigenvalue algorithms are of order 1e-14; the test now allows 1e-12 absolute.)
   P4  the numerators are polynomials of degree at most 9 in x: the fit reproduces a directly computed value at x = 0.37
-RUN (from the gq folder):  timeout -k 10 360 python3 code/python/model2_bound.py
+VERSION 2 OF THE POTENTIAL (argument 2): V2 = -G_1 [S_+^2 + P_+^2 + S_-^2 + P_-^2] - 2 G_x [S_+ S_- - P_+ P_-] with
+  G_x = 0 for the forces and G_1 = G: no contact between (+) and (-); between like members the contact
+  -2 G_1 [<beta>_1 <beta>_2 + <beta i gammaCh>_1 <beta i gammaCh>_2]; the tables are read from and written to
+  reports/model2v2/ instead of reports/model2/.
+RUN (from the gq folder):  timeout -k 10 360 python3 code/python/model2_bound.py [2]
 OUTPUT: reports/model2/bound_python.tsv.  Python 3 standard library only.
 """
 import math
@@ -302,7 +306,8 @@ def qints(D, b):
     return q
 
 # ------------------------------------------------------------------ kernels
-QUANT = ("a", "b", "v", "zc", "gp", "zr")  # zr: the time component of the vector boson alone (used by model2_pairing.py)
+QUANT = ("a", "b", "v", "zc", "gp", "zr", "vl")  # zr: time component of the vector boson alone (model2_pairing.py);
+# vl: the contact within one member, -2 [<beta>_1 <beta>_2 + <beta i gammaCh>_1 <beta i gammaCh>_2] (version 2)
 def numerators(q, k, m, nodes):
     """N[e][(j,cb,ck)] = values at the given nodes of x; e in QUANT (the charge product c = -1/4 is included in
     a, b, zc, gp, zr; vds needs none)"""
@@ -322,6 +327,7 @@ def numerators(q, k, m, nodes):
             "zc": [[c * (F["Z"][a][b] - sum(F["A%d%d" % (i, i)][a][b] for i in range(3))) for b in range(4)] for a in range(4)],
             "gp": [[c * F["P"][a][b] for b in range(4)] for a in range(4)],
             "zr": [[c * F["Z"][a][b] for b in range(4)] for a in range(4)],
+            "vl": [[-2 * (F["S"][a][b] + F["P"][a][b]) for b in range(4)] for a in range(4)],
         }
         for j in range(3):
             norm = 8 * PI * PI / (2 * j + 1)
@@ -347,12 +353,13 @@ def numerators(q, k, m, nodes):
 def pair_kernel(q, k, m, masses, diag):
     N = numerators(q, k, m, XN)
     C = {e: {key: coeffs(vals) for key, vals in N[e].items()} for e in N}
-    pk = {"contact": {}, "vecr": {}, "n1": {}, "lim": {}, "heavy": [[{}, {}] for _ in masses]}
+    pk = {"contact": {}, "contact_l": {}, "vecr": {}, "n1": {}, "lim": {}, "heavy": [[{}, {}] for _ in masses]}
     Q0 = None if diag else qints(q * q + k * k, 2 * q * k)
     QM = [qints(q * q + k * k + M * M, 2 * q * k) for M in masses]
     for key in C["a"]:
         cv, cz, ca, cb, cg = C["v"][key], C["zc"][key], C["a"][key], C["b"][key], C["gp"][key]
         pk["contact"][key] = sum(cv[j] * mom(j) for j in range(NX))
+        pk["contact_l"][key] = sum(C["vl"][key][j] * mom(j) for j in range(NX))
         if diag:
             pk["n1"][key] = sum(cz)
             pk["lim"][key] = 0.5 * sum(cz[j] * (-sum(mom(i) for i in range(j))) for j in range(NX))
@@ -381,7 +388,7 @@ def make_grid(m, n, p0, masses):
             pk[(i, j)] = pair_kernel(ks[i], ks[j], m, masses, i == j)
     return {"n": n, "ks": ks, "wk": wk, "sl": sl, "pk": pk}
 
-def matrix(gr, b, like, G, ga2, ig, form, gv2, m):
+def matrix(gr, b, like, G, ga2, ig, form, gv2, m, gl=0.0):
     name, j, chs = BLOCKS[b]
     nch = len(chs)
     n = gr["n"]
@@ -389,7 +396,7 @@ def matrix(gr, b, like, G, ga2, ig, form, gv2, m):
     H = [[0.0] * size for _ in range(size)]
     pref0 = 1 / (2 * PI) ** 3
     sgn = -1.0 if like else 1.0
-    gg = 0.0 if like else G
+    gg = gl if like else G  # cross coupling G_x between (+) and (-); G_1 (gl) between like members
     for i in range(n):
         for jj in range(i, n):
             p = gr["pk"][(i, jj)]
@@ -397,7 +404,8 @@ def matrix(gr, b, like, G, ga2, ig, form, gv2, m):
             for a, cb in enumerate(chs):
                 for bb, ck in enumerate(chs):
                     key = (j, cb, ck)
-                    u = pref * (gg * p["contact"][key] + sgn * ga2 * p["heavy"][ig][form][key])
+                    ct = p["contact_l"][key] if like else p["contact"][key]
+                    u = pref * (gg * ct + sgn * ga2 * p["heavy"][ig][form][key])
                     if jj != i:
                         u += pref * sgn * gv2 * p["vecr"][key]
                     else:
@@ -457,11 +465,15 @@ def read_tsv(path):
             rows[parts[0]] = parts[1]
     return rows
 
+VERSION = int(sys.argv[1]) if len(sys.argv) > 1 else 1  # version of the potential: 1 (G_x = G, G_1 = 0) or 2 (G_x = 0, G_1 = G)
+OUT = "reports/model2" if VERSION == 1 else "reports/model2v2"
+
 def main():
     checks = []
     out_rows = []
     # P1
-    rust = read_tsv(os.path.join(ROOT, "reports/model2/bound_rust.tsv"))
+    print("version %d of the potential" % VERSION)
+    rust = read_tsv(os.path.join(ROOT, OUT, "bound_rust.tsv"))
     p1 = 0.0
     p1s = 0.0
     for m in (0.1, 0.2, 0.3, 0.5):
@@ -504,7 +516,7 @@ def main():
     print("P1, P2, P4 done (%.1f s)" % (time.time() - T0), flush=True)
     # P3: the eigenvalues with 24 momenta
     rust24 = []
-    with open(os.path.join(ROOT, "reports/model2/bound_n24_rust.tsv")) as fh:
+    with open(os.path.join(ROOT, OUT, "bound_n24_rust.tsv")) as fh:
         for line in fh.read().splitlines()[1:]:
             rust24.append(line.split("\t"))
     m = 0.3
@@ -525,7 +537,8 @@ def main():
                     for b in range(len(BLOCKS)):
                         if like and ls_of(b) % 2 == 1:
                             continue
-                        H = matrix(gr, b, like, G, ga * ga, ig, form, gv * gv, m)
+                        gx, gl = (G, 0.0) if VERSION == 1 else (0.0, G)
+                        H = matrix(gr, b, like, gx, ga * ga, ig, form, gv * gv, m, gl)
                         ev = jacobi_eigenvalues(H)
                         e0, e1 = ev[0] - 2 * m, ev[1] - 2 * m
                         pname = "like" if like else "(+)(-)"
@@ -550,7 +563,7 @@ def main():
         out_rows.append(("check " + cid, ("verified" if ok else "FAILS") + " -- " + what))
     print("ALL CHECKS VERIFIED" if allok else "SOME CHECKS FAIL")
     print("time %.1f s" % (time.time() - T0))
-    with open(os.path.join(ROOT, "reports/model2/bound_python.tsv"), "w") as fh:
+    with open(os.path.join(ROOT, OUT, "bound_python.tsv"), "w") as fh:
         fh.write("quantity\tvalue\n")
         for a, b in out_rows:
             fh.write("%s\t%s\n" % (a, b))

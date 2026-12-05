@@ -109,9 +109,12 @@
 //!   C1  the functions of the direction are orthonormal
 //!   C2  interpolation in x reproduces directly computed numerators
 //!   C3  the kernel is real and symmetric: U_cc'(q,k) = U_c'c(k,q), imaginary parts zero
-//!   C4  the kernels of slow particles (factors at rest) of 1S0 and 3S1 agree with their closed forms (divided by 4 pi)
-//!           1S0: -2 G - 1/(4 f^2) - (g_A^2/2) A(M_A) - (g_V^2/4) A(0)
-//!           3S1: -2 G + 1/(12 f^2) + (g_A^2/6) A(M_A) - (g_V^2/4) A(0)
+//!   C4  the kernels of slow particles (factors at rest) agree with their closed forms (divided by 4 pi)
+//!           1S0 of (+)(-): -2 G_x - 1/(4 f^2) - (g_A^2/2) A(M_A) - (g_V^2/4) A(0)
+//!           3S1 of (+)(-): -2 G_x + 1/(12 f^2) + (g_A^2/6) A(M_A) - (g_V^2/4) A(0)
+//!           1S0 of like members: -2 G_1 + 1/(4 f^2) + (g_A^2/2) A(M_A) + (g_V^2/4) A(0)
+//!       (G_x the cross coupling of (+) and (-), G_1 the coupling within one member: version 1 G_x = G, G_1 = 0;
+//!       version 2 G_x = 0, G_1 = G)
 //!       with A(M) = ln((D + 2qk)/(D - 2qk))/(4 q k), D = q^2 + k^2 + M^2
 //!   C5  no kernel element connects channels of different parity or of different spin
 //!   C6  like pairs: the exchange kernel is (-1)^(L+S+1) times the direct kernel in every block
@@ -126,8 +129,14 @@
 //!   C12 on the mass shell (|q| = |k|) the numerator p_i p_j S_ij of form A equals 4 m_star^2 times the Goldstone
 //!       numerator c <beta i gammaCh>_1 <beta i gammaCh>_2 of form B, in every channel pair
 //!
-//! BUILD AND RUN (from the folder code/rust/model2_bound):  timeout -k 10 360 cargo run --release
-//! OUTPUT: reports/model2/bound_rust.tsv (quantity, value), reports/model2/bound_table_rust.tsv (the lowest
+//! VERSION 2 OF THE POTENTIAL (the argument 2):  V2 = -G_1 [S_+^2 + P_+^2 + S_-^2 + P_-^2] - 2 G_x [S_+ S_- - P_+ P_-]
+//!   with a negligible G_x (set to 0 for the forces) and G_1 = G = 1/(4 I(m_star)).  The term with G_1 is invariant
+//!   also under the axial rotation of both members by the same angle (psi_pm -> exp(i beta gammaCh) psi_pm), which
+//!   G_x breaks; the forces between (+) and (-) then come from the bosons alone, and like members feel the contact
+//!   -2 G_1 [<beta>_1 <beta>_2 + <beta i gammaCh>_1 <beta i gammaCh>_2] (its exchange relation is part of check C6).
+//! BUILD AND RUN (from the folder code/rust/model2_bound):  timeout -k 10 360 cargo run --release [-- 2]
+//! OUTPUT (version 1; version 2 writes the same files into reports/model2v2/):
+//!   reports/model2/bound_rust.tsv (quantity, value), reports/model2/bound_table_rust.tsv (the lowest
 //!   eigenvalue of every block for every parameter set and both forms) and reports/model2/bound_n24_rust.tsv (the two
 //!   lowest eigenvalues of every block with N = 24 momenta for m_star = 0.3, g_A = 0.5 and 2, g_V = 0 and 1, both
 //!   forms, for the comparison with the Python program code/python/model2_bound.py).  Rust standard library only.
@@ -143,6 +152,17 @@ include!("kernel.rs");
 // ------------------------------------------------------------------------------------------------
 const FORM_NAME: [&str; 2] = ["A", "B"];
 fn main() {
+    // VERSION OF THE POTENTIAL (command-line argument; none = 1):
+    //   1:  V2' = -2 G [S_+ S_- - P_+ P_-]                      (cross coupling G_x = G, coupling within a member G_1 = 0)
+    //   2:  V2 = -G_1 [S_+^2 + P_+^2 + S_-^2 + P_-^2] - 2 G_x [S_+ S_- - P_+ P_-], with G_x negligible for the forces
+    //       (G_x = 0 here; G_1 = G); both members get the mass from 1 = 4 (G_1 + G_x) I(m), so G = G_1 + G_x is fixed by
+    //       m_star as before.  The contact within one member acts between like members:
+    //       -2 G_1 [<beta>_1 <beta>_2 + <beta i gammaCh>_1 <beta i gammaCh>_2] (check C4 tests it at rest).
+    let version: usize = std::env::args().nth(1).and_then(|a| a.parse().ok()).unwrap_or(1);
+    assert!(version == 1 || version == 2, "version must be 1 or 2");
+    let (fx, f1) = if version == 1 { (1.0, 0.0) } else { (0.0, 1.0) }; // G_x = fx G, G_1 = f1 G
+    let outdir = if version == 1 { "../../../reports/model2" } else { "../../../reports/model2v2" };
+    println!("VERSION {} OF THE POTENTIAL", version);
     let clock = Instant::now();
     let mut rows: Vec<(String, String)> = Vec::new();
     let mut checks: Vec<(String, String, bool)> = Vec::new();
@@ -331,15 +351,19 @@ fn main() {
                 let dd = q * q + k * k + mass * mass;
                 ((dd + 2.0 * q * k) / (dd - 2.0 * q * k)).ln() / (4.0 * q * k)
             };
-            let u1s0 = (g * pk.contact[0] + ga * ga * pk.heavy[0][0][0] + gv * gv * pk.vecr[0]) / (4.0 * PI);
-            let w1s0 = -2.0 * g - 0.25 / (f * f) - 0.5 * ga * ga * a(mm) - 0.25 * gv * gv * a(0.0);
+            let (gx, gl) = (fx * g, f1 * g);
+            let u1s0 = (gx * pk.contact[0] + ga * ga * pk.heavy[0][0][0] + gv * gv * pk.vecr[0]) / (4.0 * PI);
+            let w1s0 = -2.0 * gx - 0.25 / (f * f) - 0.5 * ga * ga * a(mm) - 0.25 * gv * gv * a(0.0);
             let cp = OFF[1] + NCH[1] + 1; // (3S1, 3S1)
-            let u3s1 = (g * pk.contact[cp] + ga * ga * pk.heavy[0][0][cp] + gv * gv * pk.vecr[cp]) / (4.0 * PI);
-            let w3s1 = -2.0 * g + 1.0 / (12.0 * f * f) + ga * ga * a(mm) / 6.0 - 0.25 * gv * gv * a(0.0);
-            c4 = c4.max((u1s0 - w1s0).abs() / w1s0.abs()).max((u3s1 - w3s1).abs() / w3s1.abs());
+            let u3s1 = (gx * pk.contact[cp] + ga * ga * pk.heavy[0][0][cp] + gv * gv * pk.vecr[cp]) / (4.0 * PI);
+            let w3s1 = -2.0 * gx + 1.0 / (12.0 * f * f) + ga * ga * a(mm) / 6.0 - 0.25 * gv * gv * a(0.0);
+            // like pair 1S0: the boson forces with the opposite sign and the contact within one member
+            let l1s0 = (gl * pk.contact_l[0] - ga * ga * pk.heavy[0][0][0] - gv * gv * pk.vecr[0]) / (4.0 * PI);
+            let wl1s0 = -2.0 * gl + 0.25 / (f * f) + 0.5 * ga * ga * a(mm) + 0.25 * gv * gv * a(0.0);
+            c4 = c4.max((u1s0 - w1s0).abs() / w1s0.abs()).max((u3s1 - w3s1).abs() / w3s1.abs()).max((l1s0 - wl1s0).abs() / wl1s0.abs());
         }
     }
-    checks.push(("C4".into(), format!("slow-particle kernels of 1S0 and 3S1 (form A) against their closed forms: largest relative deviation {:.2e}", c4), c4 < 1e-10));
+    checks.push(("C4".into(), format!("slow-particle kernels of 1S0 and 3S1 of (+)(-) and of 1S0 of like pairs (form A) against their closed forms: largest relative deviation {:.2e}", c4), c4 < 1e-10));
 
     // C6: like pairs, exchange kernel = (-1)^(L+S+1) times the direct kernel
     let mut c6: f64 = 0.0;
@@ -368,12 +392,18 @@ fn main() {
                             let exc_v = ang(&t, &|x: f64| interpolate(-x, &t.cx, &t.bw, &ea) - w2 * interpolate(-x, &t.cx, &t.bw, &eb), dd + mass * mass, 2.0 * q * k);
                             c6 = c6.max((exc_v - sign * dir_v).abs() / (1e-3 + dir_v.abs()));
                         }
+                        // the contact within one member (version 2): no denominator, Fejer's quadrature
+                        let dl = nd[cp][6];
+                        let el = ne[cp][6];
+                        let dir_c: f64 = (0..MX).map(|s| t.fw[s] * dl[s]).sum();
+                        let exc_c: f64 = (0..MX).map(|s| t.fw[s] * interpolate(-t.cx[s], &t.cx, &t.bw, &el)).sum();
+                        c6 = c6.max((exc_c - sign * dir_c).abs() / (1e-3 + dir_c.abs()));
                     }
                 }
             }
         }
     }
-    checks.push(("C6".into(), format!("like pairs: exchange kernel = (-1)^(L+S+1) x direct kernel in every block, for the axial boson of both forms and the vector boson (3 pairs of momenta): largest relative deviation {:.2e}", c6), c6 < 1e-10));
+    checks.push(("C6".into(), format!("like pairs: exchange kernel = (-1)^(L+S+1) x direct kernel in every block, for the axial boson of both forms, the vector boson and the contact within one member (3 pairs of momenta): largest relative deviation {:.2e}", c6), c6 < 1e-10));
 
     // C9: the subtraction integral
     let mut c9: f64 = 0.0;
@@ -428,7 +458,7 @@ fn main() {
         let gr = make_grid(&t, m, 96, pb, Some(&restf), &[1.0]);
         let mut line = String::new();
         for (b, want_n) in [(0usize, 1.0f64), (2, 2.0), (5, 3.0)] {
-            let (h, size) = matrix(&gr, b, false, 0.0, 0.0, 0, 0, gv * gv, m, true);
+            let (h, size) = matrix(&gr, b, false, 0.0, 0.0, 0.0, 0, 0, gv * gv, m, true);
             let ev = eigenvalues(&h, size);
             let e0 = ev[0] - 2.0 * m;
             let want = -ery / (want_n * want_n);
@@ -485,9 +515,9 @@ fn main() {
                             if like && sb_ls(b) % 2 == 1 {
                                 continue;
                             }
-                            let (h, size) = matrix(&g96, b, like, g, ga * ga, ig, form, gv * gv, m, false);
+                            let (h, size) = matrix(&g96, b, like, fx * g, f1 * g, ga * ga, ig, form, gv * gv, m, false);
                             let ev = eigenvalues(&h, size);
-                            let (h64, s64) = matrix(&g64, b, like, g, ga * ga, ig, form, gv * gv, m, false);
+                            let (h64, s64) = matrix(&g64, b, like, fx * g, f1 * g, ga * ga, ig, form, gv * gv, m, false);
                             let ev64 = eigenvalues(&h64, s64);
                             let e0 = ev[0] - 2.0 * m;
                             let e064 = ev64[0] - 2.0 * m;
@@ -583,7 +613,7 @@ fn main() {
                             if like && sb_ls(b) % 2 == 1 {
                                 continue;
                             }
-                            let (h, size) = matrix(&g24, b, like, g, ga * ga, ig, form, gv * gv, m, false);
+                            let (h, size) = matrix(&g24, b, like, fx * g, f1 * g, ga * ga, ig, form, gv * gv, m, false);
                             let ev = eigenvalues(&h, size);
                             n24 += &format!("{}\t{}\t{}\t{}\t{}\t{}\t{:.15e}\t{:.15e}\n", FORM_NAME[form], m, ga, gv, if like { "like" } else { "(+)(-)" }, SB_NAME[b], ev[0] - 2.0 * m, ev[1] - 2.0 * m);
                         }
@@ -601,7 +631,7 @@ fn main() {
         let gr = make_grid(&t, m, 48, 0.05, None, &masses);
         for form in 0..2 {
             for b in 0..NSB {
-                let (h, size) = matrix(&gr, b, false, g, 1.0, 0, form, 0.0, m, false);
+                let (h, size) = matrix(&gr, b, false, fx * g, f1 * g, 1.0, 0, form, 0.0, m, false);
                 let ev = eigenvalues(&h, size);
                 let eb = lowest_by_bisection(&h, size);
                 c8 = c8.max((eb - ev[0]).abs());
@@ -641,8 +671,8 @@ fn main() {
     for (a, b) in &rows {
         out += &format!("{}\t{}\n", a, b);
     }
-    fs::create_dir_all("../../../reports/model2").expect("folder");
-    fs::write("../../../reports/model2/bound_rust.tsv", out).expect("write");
-    fs::write("../../../reports/model2/bound_table_rust.tsv", table).expect("write");
-    fs::write("../../../reports/model2/bound_n24_rust.tsv", n24).expect("write");
+    fs::create_dir_all(outdir).expect("folder");
+    fs::write(format!("{}/bound_rust.tsv", outdir), out).expect("write");
+    fs::write(format!("{}/bound_table_rust.tsv", outdir), table).expect("write");
+    fs::write(format!("{}/bound_n24_rust.tsv", outdir), n24).expect("write");
 }

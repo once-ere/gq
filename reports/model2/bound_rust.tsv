@@ -662,8 +662,8 @@ check C1	verified -- the functions of the direction are orthonormal: largest dev
 check C2	verified -- numerators interpolated from 12 points in x against direct values (3 pairs of momenta, 4 values of x): largest relative deviation 6.59e-16
 check C3	verified -- U_cc'(q,k) = U_c'c(k,q) for every piece of the kernel, both forms (largest relative deviation 2.47e-14); imaginary parts at most 4.89e-16
 check C5	verified -- no element connects channels of different parity or spin (both forms): largest such element 3.60e-15
-check C4	verified -- slow-particle kernels of 1S0 and 3S1 (form A) against their closed forms: largest relative deviation 4.57e-15
-check C6	verified -- like pairs: exchange kernel = (-1)^(L+S+1) x direct kernel in every block, for the axial boson of both forms and the vector boson (3 pairs of momenta): largest relative deviation 1.09e-14
+check C4	verified -- slow-particle kernels of 1S0 and 3S1 of (+)(-) and of 1S0 of like pairs (form A) against their closed forms: largest relative deviation 4.57e-15
+check C6	verified -- like pairs: exchange kernel = (-1)^(L+S+1) x direct kernel in every block, for the axial boson of both forms, the vector boson and the contact within one member (3 pairs of momenta): largest relative deviation 1.78e-12
 check C9	verified -- Int_0^1 (k/q) L(q,k) dk by quadrature against 1 + ((1-q^2)/(2q)) ln((1+q)/(1-q)) (5 values of q): largest relative deviation 3.87e-11
 check C12	verified -- on the mass shell (|q| = |k|, 2 masses, 3 momenta, 12 angles) p_i p_j S_ij = 4 m_star^2 c <beta i gammaCh>_1 <beta i gammaCh>_2 in every channel pair: largest deviation relative to the largest |p_i p_j S_ij| 4.71e-15
 check C7	verified -- hydrogen test with the subtraction of the singularity: largest relative deviation 5.63e-4

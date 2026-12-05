@@ -77,7 +77,10 @@
 //!   K4  the solution at T = 0 satisfies the gap equation (relative residual below 1e-8) and the density equation
 //!   K5  the mass in the gas: I_F(m) by quadrature against its closed form, and m(k_F)/m_star - 1 printed
 //! BUILD AND RUN (from code/rust/model2_pairing):  timeout -k 10 360 cargo run --release
-//! OUTPUT: reports/model2/pairing_rust.tsv, reports/model2/pairing_tc_rust.tsv; for the comparison with the Python
+//! VERSION 2 OF THE POTENTIAL (argument 2; outputs in reports/model2v2/): V2 = -G_1 [S_+^2 + P_+^2 + S_-^2 + P_-^2]
+//!   - 2 G_x [S_+ S_- - P_+ P_-] with G_x = 0 for the forces and G_1 = G: no contact between (+) and (-), the contact
+//!   -2 G_1 [<beta>_1 <beta>_2 + <beta i gammaCh>_1 <beta i gammaCh>_2] between like members.
+//! OUTPUT (version 1): reports/model2/pairing_rust.tsv, reports/model2/pairing_tc_rust.tsv; for the comparison with the Python
 //!   program code/python/model2_pairing.py (12 points per side, m_star = 0.3, k_F = 0.1, g_A = 0.5 and 2, g_V = 0
 //!   and 1, both forms): reports/model2/pairing_n12_rust.tsv (largest eigenvalue of M at T = 1e-3 and 1e-5 and T_c of
 //!   all 13 channels) and reports/model2/pairing_n12_gap_rust.tsv (the gap at k_F and mu at T = 0 of 1S0 of (+)(-)).
@@ -93,6 +96,13 @@ include!("gas.rs");
 
 const FORM_NAME: [&str; 2] = ["A", "B"];
 fn main() {
+    // version of the potential (argument; none = 1), as in the program model2_bound:
+    //   1: cross coupling G_x = G, coupling within one member G_1 = 0;  2: G_x = 0, G_1 = G
+    let version: usize = std::env::args().nth(1).and_then(|a| a.parse().ok()).unwrap_or(1);
+    assert!(version == 1 || version == 2, "version must be 1 or 2");
+    let (fx, f1) = if version == 1 { (1.0, 0.0) } else { (0.0, 1.0) };
+    let outdir = if version == 1 { "../../../reports/model2" } else { "../../../reports/model2v2" };
+    println!("VERSION {} OF THE POTENTIAL", version);
     let clock = Instant::now();
     let mut rows: Vec<(String, String)> = Vec::new();
     let mut checks: Vec<(String, String, bool)> = Vec::new();
@@ -174,7 +184,7 @@ fn main() {
                                 if like && sb_ls(b) % 2 == 1 {
                                     continue;
                                 }
-                                let (h, size) = hmatrix(&gr, b, like, g, ga * ga, ig, form, gv * gv);
+                                let (h, size) = hmatrix(&gr, b, like, fx * g, f1 * g, ga * ga, ig, form, gv * gv);
                                 let nch = SB_CH[b].len();
                                 let (tc, flag, asym, mono) = critical_temperature(&h, size, nch, &xis);
                                 k1_asym = k1_asym.max(asym);
@@ -187,7 +197,7 @@ fn main() {
                                 tcs.push((tc, format!("{} {}", pname, SB_NAME[b])));
                                 if let Some(g48) = &gr48 {
                                     let xis48: Vec<f64> = g48.ks.iter().map(|k| (k * k + m * m).sqrt() - epsf).collect();
-                                    let (h48, s48) = hmatrix(g48, b, like, g, ga * ga, ig, form, gv * gv);
+                                    let (h48, s48) = hmatrix(g48, b, like, fx * g, f1 * g, ga * ga, ig, form, gv * gv);
                                     let (tc48, _, _, _) = critical_temperature(&h48, s48, nch, &xis48);
                                     if !like && b == 0 {
                                         conv.push((format!("T_c form {} m_star {} k_F {} g_A {} g_V {} (+)(-) 1S0", FORM_NAME[form], m, kf, ga, gv), tc, tc48));
@@ -222,7 +232,7 @@ fn main() {
                         rows.push((format!("{}: T_c of 1S0 of (+)(-)", tag), format!("{:.12e}", tc1s0)));
                         rows.push((format!("{}: highest T_c of all other channels", tag), format!("{:.12e}", tcs.iter().find(|x| x.1 != "(+)(-) 1S0").unwrap().0)));
                         if tc1s0 > 0.0 {
-                            let (h, _) = hmatrix(&gr, 0, false, g, ga * ga, ig, form, gv * gv);
+                            let (h, _) = hmatrix(&gr, 0, false, fx * g, f1 * g, ga * ga, ig, form, gv * gv);
                             let shape = leading_shape(&gr, &h, &xis, tc1s0, kf);
                             let start: Vec<f64> = shape.iter().map(|x| 1.76 * tc1s0 * x).collect();
                             let epsv: Vec<f64> = gr.ks.iter().map(|k| (k * k + m * m).sqrt()).collect();
@@ -248,7 +258,7 @@ fn main() {
                             summary.push(format!("{}{}: {}; T=0: Delta(k_F) = {:.4e} ({:.4e} eps_F), mu - m_star = {:.4e}, min E = {:.4e}, Delta/T_c = {:.4}, condensation energy {:.4e}", if valid { "" } else { "[outside validity] " }, tag, outcome, df, df / epsf, mu - m, emin, ratio, econd));
                             rows.push((format!("{}: mu - m_star at T = 0", tag), format!("{:.12e}", mu - m)));
                             if let Some(g48) = &gr48 {
-                                let (h48, _) = hmatrix(g48, 0, false, g, ga * ga, ig, form, gv * gv);
+                                let (h48, _) = hmatrix(g48, 0, false, fx * g, f1 * g, ga * ga, ig, form, gv * gv);
                                 let xis48: Vec<f64> = g48.ks.iter().map(|k| (k * k + m * m).sqrt() - epsf).collect();
                                 let shape48 = leading_shape(g48, &h48, &xis48, tc1s0, kf);
                                 let start48: Vec<f64> = shape48.iter().map(|x| 1.76 * tc1s0 * x).collect();
@@ -288,7 +298,7 @@ fn main() {
                             if like && sb_ls(b) % 2 == 1 {
                                 continue;
                             }
-                            let (h, size) = hmatrix(&gr, b, like, g, ga * ga, ig, form, gv * gv);
+                            let (h, size) = hmatrix(&gr, b, like, fx * g, f1 * g, ga * ga, ig, form, gv * gv);
                             let nch = SB_CH[b].len();
                             let (l3, _) = lambda_t(&h, size, nch, &xis, 1e-3);
                             let (l5, _) = lambda_t(&h, size, nch, &xis, 1e-5);
@@ -329,7 +339,7 @@ fn main() {
         let g = 1.0 / (4.0 * i_closed(m));
         let gr = gas_grid(&t, m, kf, 48, &[0.5 * f], 0.0);
         let xis: Vec<f64> = gr.ks.iter().map(|k| (k * k + m * m).sqrt() - epsf).collect();
-        let (h, size) = hmatrix(&gr, 0, false, g, 0.25, 0, 1, 0.0);
+        let (h, size) = hmatrix(&gr, 0, false, fx * g, f1 * g, 0.25, 0, 1, 0.0);
         for &sc in &[0.62, 0.58, 0.55, 0.52, 0.5] {
             let hs: Vec<f64> = h.iter().map(|x| sc * x).collect();
             let (tc, flag, _, _) = critical_temperature(&hs, size, 1, &xis);
@@ -380,9 +390,9 @@ fn main() {
     for (a, b) in &rows {
         out += &format!("{}\t{}\n", a, b);
     }
-    fs::create_dir_all("../../../reports/model2").expect("folder");
-    fs::write("../../../reports/model2/pairing_rust.tsv", out).expect("write");
-    fs::write("../../../reports/model2/pairing_tc_rust.tsv", table).expect("write");
-    fs::write("../../../reports/model2/pairing_n12_rust.tsv", n12).expect("write");
-    fs::write("../../../reports/model2/pairing_n12_gap_rust.tsv", n12gap).expect("write");
+    fs::create_dir_all(outdir).expect("folder");
+    fs::write(format!("{}/pairing_rust.tsv", outdir), out).expect("write");
+    fs::write(format!("{}/pairing_tc_rust.tsv", outdir), table).expect("write");
+    fs::write(format!("{}/pairing_n12_rust.tsv", outdir), n12).expect("write");
+    fs::write(format!("{}/pairing_n12_gap_rust.tsv", outdir), n12gap).expect("write");
 }

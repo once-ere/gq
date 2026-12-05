@@ -1,0 +1,5 @@
+"id"	"what"	"verdict"
+"MV1"	"U(1)_5 (generator gammaCh(x)1): (S+,P+) and (S-,P-) turn by 2b in the same sense; S+^2+P+^2+S-^2+P-^2 invariant; S+S- - P+P- -> Cos[4b](S+S- - P+P-) + Sin[4b](S+P- + P+S-), for b = Pi/8 equal to S+P- + P+S-; the mass term not invariant"	"verified"
+"MV2"	"(Psibar Psi)^2 + (Psibar tau3 Psi)^2 + (Psibar i gCh Psi)^2 + (Psibar i gCh tau3 Psi)^2 = 2 (S+^2 + S-^2 + P+^2 + P-^2)"	"verified"
+"MV3"	"on the vacuum manifold: V2 = -2 G_1 v^2 - 2 G_x v^2 Cos[th+ + th-]; U(1)_A: (th+, th-) -> (th+ + a, th- - a) leaves it; U(1)_5: both + 2b changes th+ + th- by 4b"	"verified"
+"MV4"	"contact at rest: (+)(+) spin 0: -4 G_1 (direct part -2 G_1); (+)(+) spin 1 (L = 0): 0; (+)(-): the term with G_1 gives 0 in all spin states, the term with G_x gives -2 G_x delta (and 0 for (+)(+))"	"verified"
