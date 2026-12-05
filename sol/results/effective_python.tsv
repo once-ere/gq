@@ -1,0 +1,6 @@
+id	verdict	detail
+SR-E1	verified	Projected pair pole inverse slope agrees with the weight Z=10.2816225925, with a positive canonical residue
+SR-E2	verified	Projected quartic coefficient=188.088702769, normalized coefficient=1.77925991577; matches subtracted static functional at small amplitude
+SR-E3	verified	Relative-cutoff Galilean dispersion tested against the free two-particle kinematics; pair gradient coefficient is 1/4 in scaled units
+SR-E4	verified	At three dilute canonical densities the paired-fluid rest-plus-quartic EOS gives w from 8.8962996e-21 to 8.8962996e-17
+SR-E5	verified	With the benchmark mass/cutoff and sub-Planck fermion mass, an aligned two-doublet relative phase obeys f/M_reduced <= 8.8970318e-05

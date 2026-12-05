@@ -1,0 +1,6 @@
+kernel	/Applications/Wolfram.app/Contents
+id	verdict	detail
+SR-A1	verified	Eliminating the shared gauge phase for two doublets gives the relative angular coefficient bounded by one quarter of the squared Higgs norm
+SR-A2	verified	A flat matter-plus-frozen-radial scalar benchmark accelerates at unit scale factor and the IDA solution is stable under tolerance refinement
+SR-A3	verified	The canonical scalar benchmark respects w >= -1 throughout the sampled interval
+benchmark	1	-0.9972400439616187	0.7039965809480191	-1.1061607440002954
