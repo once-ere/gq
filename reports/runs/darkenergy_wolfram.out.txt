@@ -1,0 +1,17 @@
+I. m_ds = 0: upsilon_star                                     0.42834528063961813      relative difference from the Rust program: 1.7205703084499646*^-8
+I. decay constant f_A                                         0.06882274365366044      relative difference from the Rust program: 5.152214876957828*^-9
+I. m_ds = 0.005: barrier V(alpha=0) - V(alpha=pi/2)           2.368032103812652*^-7    relative difference from the Rust program: 9.015121982258734*^-12
+II. F = 0.1: w_0                                              -0.8200000550669674      relative difference from the Rust program: 6.71548383568421*^-8
+II. F = 0.1: h^2 today                                        1.0000000107092044       relative difference from the Rust program: 1.0709204412151507*^-8
+II. F = 0.2: w_0                                              -0.8200000042892279      relative difference from the Rust program: 5.230765820485317*^-9
+II. F = 0.2: h^2 today                                        1.000000001330469        relative difference from the Rust program: 1.330469068250295*^-9
+II. F = 0.34: w_0                                             -0.8200000009961553      relative difference from the Rust program: 1.2148235750686354*^-9
+II. F = 0.34: h^2 today                                       0.9999999980860383       relative difference from the Rust program: 1.913961655830576*^-9
+II. F = 0.5: w_0                                              -0.8200000005004201      relative difference from the Rust program: 6.102685023989807*^-10
+II. F = 0.5: h^2 today                                        0.9999999980367875       relative difference from the Rust program: 1.9632124814705776*^-9
+II. F = 1.: w_0                                               -0.8199999988210126      relative difference from the Rust program: 1.437789554081803*^-9
+II. F = 1.: h^2 today                                         0.9999999959476786       relative difference from the Rust program: 4.052321367353784*^-9
+AGREES WITH THE RUST PROGRAM: True
+
+RegisterFormat::interr: An internal error occurred: ImageMetadataTools could not be installed.
+written figures/fig_axial_potential, fig_dark_energy_w, fig_w0_wa (.pdf and .png)

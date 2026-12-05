@@ -1,0 +1,9 @@
+A1  verified  axial transformation: kinetic term invariant; (S, P) turn by 2 alpha, so S^2 + P^2 is invariant; the mass term is not invariant
+A2  verified  det(kslash - Mop) = ((k^2)^2 - 2 a k^2 + a^2 - b2)^2, a = m^2 + Sigma^2 + Upsilon^2, b2 = 4 |m Sigma - Sigma x Upsilon|^2 (12 random rational cases, exact)
+A2s verified  the same identity with symbols (order parameters in the plane of the isospin axes 1 and 3)
+A3  verified  parallel order parameters: b2 = 4 m^2 upsilon^2 cos(alpha)^2 (masses^2 = m^2 + upsilon^2 +- 2 m upsilon |cos alpha|); perpendicular, equal lengths, m = 0: b2 = upsilon^4 (masses^2 = 2 upsilon^2 and 0)
+A4  verified  Sum over +- of ln(k^2 + upsilon^2 + m^2 +- 2 m upsilon c) = 2 ln(k^2 + upsilon^2) + 2 m^2/(k^2 + upsilon^2) - 4 m^2 upsilon^2 c^2/(k^2 + upsilon^2)^2 + O(m^4)
+A5  verified  I2 = Int d^4k/(2 pi)^4 (k^2 + M^2)^-2 with cutoff kmax = (1/(16 pi^2)) (ln(1 + kmax^2/M^2) - kmax^2/(kmax^2 + M^2))
+A6  verified  axial minus vector trace = -8 M^2 eta^{mu nu} for one Dirac fermion; -16 M^2 eta^{mu nu} for the dark spinor with generator gammaCh (x) 1_2; -4 M^2 eta^{mu nu} with gammaCh (x) tau_3/2
+A7  verified  with F^2 = 16 M^2 I2 and f_A = F/2: V0 = 8 I2 m^2 M^2 = 2 f_A^2 m^2, and the mass of the axial mode is Sqrt[V0/(2 f_A^2)] = m
+written reports/darkenergy/axial_wolfram.tsv

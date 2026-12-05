@@ -21,9 +21,10 @@
 # and the files they are run from, as found at the time of the run.
 #
 # USE (from any folder):   code/scripts/run_all.sh
-# The order matters in two places: superfluid_wolfram reads the table written
-# by superfluid_rust, and gravity_python and gravity_wolfram read the results
-# written by gravity_rust.
+# The order matters in three places: superfluid_wolfram reads the table written
+# by superfluid_rust; gravity_python and gravity_wolfram read the results
+# written by gravity_rust; darkenergy_python and darkenergy_wolfram read the
+# results written by darkenergy_rust (and darkenergy_python those of gravity_rust).
 # -----------------------------------------------------------------------------
 set -uo pipefail
 root="$(cd "$(dirname "$0")/../.." && pwd)"; cd "$root"
@@ -61,7 +62,7 @@ run() {
   return 0
 }
 # compile the Rust programs (not timed as runs)
-for c in lord_check dark_breaking superfluid eos gravity; do
+for c in lord_check dark_breaking superfluid eos gravity darkenergy; do
   (cd "code/rust/$c" && timeout -k 10 360 cargo build --release -q) || { echo "build failed: $c"; fail=1; }
 done
 W="code/scripts/wolfram_run.sh"
@@ -84,5 +85,9 @@ run torsion_wolfram         Wolfram "$W code/wolfram/check_torsion.wls"
 run gravity_rust            Rust    "cd code/rust/gravity && timeout -k 10 360 cargo run --release -q"
 run gravity_python          Python  "timeout -k 10 360 python3 code/python/gravity.py"
 run gravity_wolfram         Wolfram "$W code/wolfram/gravity.wls"
+run axial_wolfram           Wolfram "$W code/wolfram/check_axial.wls"
+run darkenergy_rust         Rust    "cd code/rust/darkenergy && timeout -k 10 360 cargo run --release -q"
+run darkenergy_python       Python  "timeout -k 10 360 python3 code/python/darkenergy.py"
+run darkenergy_wolfram      Wolfram "$W code/wolfram/darkenergy.wls"
 echo "table: $tsv"
 exit $fail

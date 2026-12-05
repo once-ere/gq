@@ -1,0 +1,52 @@
+I.1 m_ds = 0: minimum upsilon_star of V (parallel order parameters)                                 0.4283452880
+I.1 m_ds = 0: V(upsilon_star) - V(0)                                                                -6.045606e-4
+I.1 m_ds = 0: largest change of V along the flat direction (five angles)                            4.336809e-19
+I.2 m_ds = 0: V(non-parallel, angle 30 degrees between Sigma and Upsilon) - V(parallel)              1.108322e-4
+I.2 m_ds = 0: V(non-parallel, angle 60 degrees between Sigma and Upsilon) - V(parallel)              3.488894e-4
+I.2 m_ds = 0: V(non-parallel, angle 90 degrees between Sigma and Upsilon) - V(parallel)              4.806974e-4
+I.4 decay constant f_A = 2 upsilon_star sqrt(I2)                                                    0.0688227440
+I.4 I2 at M = upsilon_star                                                                          0.0064538072
+I.3 m_ds = 0.05: barrier V(alpha=0) - V(alpha=pi/2), exact                                           2.342624e-5
+I.3 m_ds = 0.05: leading formula 8 I2 m_ds^2 upsilon_star^2 = 2 f_A^2 m_ds^2                         2.368285e-5
+I.3 m_ds = 0.05: exact/formula - 1                                                                 -0.0108354102
+I.3 m_ds = 0.05: upsilon at the bottom (alpha = pi/2)                                               0.4254170750
+I.3 m_ds = 0.05: upsilon at the top (alpha = 0)                                                     0.4235800690
+I.3 m_ds = 0.05: largest deviation of the shape from cos^2(alpha)                                    7.097050e-4
+I.4 m_ds = 0.05: mass of the axial mode m_A / m_ds                                                  0.9930982356
+I.3 m_ds = 0.005: barrier V(alpha=0) - V(alpha=pi/2), exact                                          2.368032e-7
+I.3 m_ds = 0.005: leading formula 8 I2 m_ds^2 upsilon_star^2 = 2 f_A^2 m_ds^2                        2.368285e-7
+I.3 m_ds = 0.005: exact/formula - 1                                                                 -1.068041e-4
+I.3 m_ds = 0.005: upsilon at the bottom (alpha = pi/2)                                              0.4283160924
+I.3 m_ds = 0.005: upsilon at the top (alpha = 0)                                                    0.4282986049
+I.3 m_ds = 0.005: largest deviation of the shape from cos^2(alpha)                                   7.364017e-6
+I.4 m_ds = 0.005: mass of the axial mode m_A / m_ds                                                 0.9998652082
+I.3 m_ds = 0.0005: barrier V(alpha=0) - V(alpha=pi/2), exact                                         2.368283e-9
+I.3 m_ds = 0.0005: leading formula 8 I2 m_ds^2 upsilon_star^2 = 2 f_A^2 m_ds^2                       2.368285e-9
+I.3 m_ds = 0.0005: exact/formula - 1                                                                -1.067791e-6
+I.3 m_ds = 0.0005: upsilon at the bottom (alpha = pi/2)                                             0.4283450045
+I.3 m_ds = 0.0005: upsilon at the top (alpha = 0)                                                   0.4283448080
+I.3 m_ds = 0.0005: largest deviation of the shape from cos^2(alpha)                                  7.144363e-8
+I.4 m_ds = 0.0005: mass of the axial mode m_A / m_ds                                                0.9999342102
+II.0 check: delta = 0 (field at rest at the top): v0 found (expected 1 - Omega_mat = 0.685)         0.6850000000
+II.0 check: ratio of successive differences of theta(today) for N, 2N, 4N steps (4 for second order)    3.9950415960
+II. F = 0.1   w_0 target -0.95 : delta = 5.290748e-4  v0 = 0.691099  w_0 = -0.950000  fit: w0 = -0.9839, wa = -0.0381  theta today = 0.36874  m_A/H0 = 10.1816
+II. F = 0.1   w_0 target -0.9  : delta = 7.321405e-4  v0 = 0.697287  w_0 = -0.900000  fit: w0 = -0.9677, wa = -0.0765  theta today = 0.52263  m_A/H0 = 10.2271
+II. F = 0.1   w_0 target -0.82 : delta = 9.485006e-4  v0 = 0.707377  w_0 = -0.820000  fit: w0 = -0.9416, wa = -0.1383  theta today = 0.70377  m_A/H0 = 10.3008
+II. F = 0.1   w_0 target -0.7  : delta = 1.161284e-3  v0 = 0.722984  w_0 = -0.700000  fit: w0 = -0.9020, wa = -0.2321  theta today = 0.91391  m_A/H0 = 10.4138
+II. F = 0.2   w_0 target -0.95 : delta = 3.644431e-2  v0 = 0.699792  w_0 = -0.950000  fit: w0 = -0.9712, wa = -0.0626  theta today = 0.43044  m_A/H0 = 5.1227
+II. F = 0.2   w_0 target -0.9  : delta = 5.025082e-2  v0 = 0.714798  w_0 = -0.900000  fit: w0 = -0.9424, wa = -0.1251  theta today = 0.60800  m_A/H0 = 5.1773
+II. F = 0.2   w_0 target -0.82 : delta = 6.475338e-2  v0 = 0.739280  w_0 = -0.820000  fit: w0 = -0.8963, wa = -0.2252  theta today = 0.81431  m_A/H0 = 5.2653
+II. F = 0.2   w_0 target -0.7  : delta = 7.871955e-2  v0 = 0.777166  w_0 = -0.700000  fit: w0 = -0.8274, wa = -0.3755  theta today = 1.04906  m_A/H0 = 5.3985
+II. F = 0.34  w_0 target -0.95 : delta = 1.866271e-1  v0 = 0.718151  w_0 = -0.950000  fit: w0 = -0.9613, wa = -0.0740  theta today = 0.53556  m_A/H0 = 3.0526
+II. F = 0.34  w_0 target -0.9  : delta = 2.556829e-1  v0 = 0.751714  w_0 = -0.900000  fit: w0 = -0.9228, wa = -0.1479  theta today = 0.75046  m_A/H0 = 3.1232
+II. F = 0.34  w_0 target -0.82 : delta = 3.264661e-1  v0 = 0.806326  w_0 = -0.820000  fit: w0 = -0.8617, wa = -0.2656  theta today = 0.99304  m_A/H0 = 3.2346
+II. F = 0.34  w_0 target -0.7  : delta = 3.923402e-1  v0 = 0.890556  w_0 = -0.700000  fit: w0 = -0.7710, wa = -0.4415  theta today = 1.25812  m_A/H0 = 3.3994
+II. F = 0.5   w_0 target -0.95 : delta = 3.926299e-1  v0 = 0.749633  w_0 = -0.950000  fit: w0 = -0.9564, wa = -0.0762  theta today = 0.67313  m_A/H0 = 2.1208
+II. F = 0.5   w_0 target -0.9  : delta = 5.321790e-1  v0 = 0.814885  w_0 = -0.900000  fit: w0 = -0.9132, wa = -0.1522  theta today = 0.93084  m_A/H0 = 2.2112
+II. F = 0.5   w_0 target -0.82 : delta = 6.698854e-1  v0 = 0.920712  w_0 = -0.820000  fit: w0 = -0.8447, wa = -0.2731  theta today = 1.20889  m_A/H0 = 2.3504
+II. F = 0.5   w_0 target -0.7  : delta = 7.920694e-1  v0 = 1.083184  w_0 = -0.700000  fit: w0 = -0.7435, wa = -0.4532  theta today = 1.49566  m_A/H0 = 2.5493
+II. F = 1     w_0 target -0.95 : delta = 9.497424e-1  v0 = 0.924128  w_0 = -0.950000  fit: w0 = -0.9523, wa = -0.0759  theta today = 1.10916  m_A/H0 = 1.1774
+II. F = 1     w_0 target -0.9  : delta = 1.225767e0  v0 = 1.164650  w_0 = -0.900000  fit: w0 = -0.9051, wa = -0.1514  theta today = 1.45302  m_A/H0 = 1.3217
+II. F = 1     w_0 target -0.82 : delta = 1.460591e0  v0 = 1.552943  w_0 = -0.820000  fit: w0 = -0.8304, wa = -0.2712  theta today = 1.76930  m_A/H0 = 1.5262
+II. F = 1     w_0 target -0.7  : delta = 1.639869e0  v0 = 2.145223  w_0 = -0.700000  fit: w0 = -0.7205, wa = -0.4491  theta today = 2.04560  m_A/H0 = 1.7938
+ALL CHECKS PASS: true

@@ -1,0 +1,71 @@
+I. m_ds = 0: upsilon_star                                                                                              0.42834529
+I. m_ds = 0: upsilon_star: relative difference from the Rust program                                                   9.814372e-14
+I. decay constant f_A                                                                                                  0.06882274
+I. decay constant f_A: relative difference from the Rust program                                                       3.563816e-14
+I. m_ds = 0.005: barrier V(alpha=0) - V(alpha=pi/2)                                                                    2.368032e-07
+I. m_ds = 0.005: barrier V(alpha=0) - V(alpha=pi/2): relative difference from the Rust program                         1.450917e-11
+I. m_ds = 0.005: m_A/m_ds                                                                                              0.99986521
+I. m_ds = 0.005: m_A/m_ds: relative difference from the Rust program                                                   2.289593e-09
+II. F = 0.1: w_0 for the delta and v0 of the Rust program                                                              -0.82000007
+II. F = 0.1: w_0 for the delta and v0 of the Rust program: relative difference from the Rust program                   8.075308e-08
+II. F = 0.1: h^2 today                                                                                                 1.00000001
+II. F = 0.1: h^2 today: relative difference from the Rust program                                                      1.212324e-08
+II. F = 0.2: w_0 for the delta and v0 of the Rust program                                                              -0.82000000
+II. F = 0.2: w_0 for the delta and v0 of the Rust program: relative difference from the Rust program                   5.883268e-09
+II. F = 0.2: h^2 today                                                                                                 1.00000000
+II. F = 0.2: h^2 today: relative difference from the Rust program                                                      1.515105e-09
+II. F = 0.34: w_0 for the delta and v0 of the Rust program                                                             -0.82000000
+II. F = 0.34: w_0 for the delta and v0 of the Rust program: relative difference from the Rust program                  1.560645e-09
+II. F = 0.34: h^2 today                                                                                                1.00000000
+II. F = 0.34: h^2 today: relative difference from the Rust program                                                     1.747257e-09
+II. F = 0.5: w_0 for the delta and v0 of the Rust program                                                              -0.82000000
+II. F = 0.5: w_0 for the delta and v0 of the Rust program: relative difference from the Rust program                   7.478822e-10
+II. F = 0.5: h^2 today                                                                                                 1.00000000
+II. F = 0.5: h^2 today: relative difference from the Rust program                                                      1.902735e-09
+II. F = 1.0: w_0 for the delta and v0 of the Rust program                                                              -0.82000000
+II. F = 1.0: w_0 for the delta and v0 of the Rust program: relative difference from the Rust program                   1.432928e-09
+II. F = 1.0: h^2 today                                                                                                 1.00000000
+II. F = 1.0: h^2 today: relative difference from the Rust program                                                      4.008887e-09
+III. Hubble rate H_0 in eV                                                                                             1.437723e-33
+III. reduced Planck mass in eV                                                                                         2.435323e+27
+III. critical density 3 H_0^2 Mbar^2 in eV^4                                                                           3.677771e-11
+III. dark energy density (1 - Omega_mat) rho_crit: fourth root in meV                                                  2.24036521
+III. F = 0.1: cutoff k_max / M_Pl  (k_max = F Mbar / 0.068823)                                                         0.28983317
+III. F = 0.1: mass parameter m_ds = m_A in eV (w_0 = -0.82)                                                            1.480970e-32
+III. F = 0.1: height of the potential V_A0, fourth root in meV                                                         2.25844197
+III. F = 0.1: ratio m_ds / k_max                                                                                       4.185252e-60
+III. F = 0.2: cutoff k_max / M_Pl  (k_max = F Mbar / 0.068823)                                                         0.57966634
+III. F = 0.2: mass parameter m_ds = m_A in eV (w_0 = -0.82)                                                            7.569988e-33
+III. F = 0.2: height of the potential V_A0, fourth root in meV                                                         2.28348627
+III. F = 0.2: ratio m_ds / k_max                                                                                       1.069647e-60
+III. F = 0.34: cutoff k_max / M_Pl  (k_max = F Mbar / 0.068823)                                                        0.98543278
+III. F = 0.34: mass parameter m_ds = m_A in eV (w_0 = -0.82)                                                           4.650474e-33
+III. F = 0.34: height of the potential V_A0, fourth root in meV                                                        2.33358630
+III. F = 0.34: ratio m_ds / k_max                                                                                      3.865393e-61
+III. F = 0.5: cutoff k_max / M_Pl  (k_max = F Mbar / 0.068823)                                                         1.44916585
+III. F = 0.5: mass parameter m_ds = m_A in eV (w_0 = -0.82)                                                            3.379190e-33
+III. F = 0.5: height of the potential V_A0, fourth root in meV                                                         2.41227658
+III. F = 0.5: ratio m_ds / k_max                                                                                       1.909933e-61
+III. F = 1.0: cutoff k_max / M_Pl  (k_max = F Mbar / 0.068823)                                                         2.89833169
+III. F = 1.0: mass parameter m_ds = m_A in eV (w_0 = -0.82)                                                            2.194313e-33
+III. F = 1.0: height of the potential V_A0, fourth root in meV                                                         2.74906539
+III. F = 1.0: ratio m_ds / k_max                                                                                       6.201174e-62
+III. constant C of M R^3 = C/(G^3 m^8) for four fermion modes                                                          22.96723820
+III. dwarf galaxy (10^7 solar masses within 300 pc): mass of the dark spinor for which the degenerate gas has this size, in eV 300.25094411
+III. zeugon gas: Delta N_eff / xi^4                                                                                    4.40320466
+III. largest Delta N_eff allowed at two standard deviations (N_eff = 2.99 +- 0.17, standard value 3.044)               0.28600000
+III. largest temperature ratio xi of the zeugon gas                                                                    0.50483481
+III. cold dark matter density today: fourth root in meV                                                                1.76547487
+III. m_star = 0.3 keV: Fermi velocity k_F/m_star of the dark matter at its mean density today                          2.608860e-07
+III. m_star = 0.3 keV: w_E = k_F^2/(5 m_star^2) today                                                                  1.361230e-14
+III. m_star = 1 keV: Fermi velocity k_F/m_star of the dark matter at its mean density today                            5.239370e-08
+III. m_star = 1 keV: w_E = k_F^2/(5 m_star^2) today                                                                    5.490199e-16
+III. m_star = 1 GeV: Fermi velocity k_F/m_star of the dark matter at its mean density today                            5.239370e-16
+III. m_star = 1 GeV: w_E = k_F^2/(5 m_star^2) today                                                                    5.490199e-32
+III. m_star = 0.43 M_Pl: Fermi velocity k_F/m_star of the dark matter at its mean density today                        5.771899e-41
+III. m_star = 0.43 M_Pl: w_E = k_F^2/(5 m_star^2) today                                                                6.662964e-82
+III. k_max = 1 GeV: largest mass of a dark ball in solar masses                                                        2.02421356
+III. k_max = 1.4e5 GeV: largest mass of a dark ball in solar masses                                                    1.032762e-10
+III. k_max = 4.5e8 GeV: largest mass of a dark ball in solar masses                                                    9.996116e-18
+III. k_max = M_Pl: largest mass of a dark ball in solar masses                                                         1.358011e-38
+AGREES WITH THE RUST PROGRAM: True

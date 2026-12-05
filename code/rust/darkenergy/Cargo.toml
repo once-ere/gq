@@ -1,0 +1,11 @@
+[package]
+name = "darkenergy"
+version = "1.0.0"
+edition = "2021"
+description = "PROJECT gq, items [3],[6]: the axial mode of the second potential of the dark spinor as dark energy (standard library only)"
+publish = false
+
+[dependencies]
+
+# its own workspace, so that cargo does not search the folders above the repository
+[workspace]
