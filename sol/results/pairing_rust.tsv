@@ -3,3 +3,5 @@ SR-R1	verified	Vacuum l=0 singlet threshold=1.228522647262, triplet=0.8721683033
 SR-R2	verified	Positive vacuum kernel root bounds for all l>=1, like l=0, and both opposite l=0 without neutral exchange: 0.025617283951, 0.100000000000, 0.002469135802
 SR-R3	verified	Without the contact, opposite triplet threshold=1.938800281821; at T=0.8 Tc the roots are 1.032622232658 and 0.732178100331, Tc=0.018930892432
 SR-R4	verified	Midpoint refinement 192 to 384 nodes, maximal change in binding or Tc=0.000000012359
+SR-R5	verified	Three quasifree stationarity routes agree; gap at cutoff=0.015685466799, sampled two-quasiparticle threshold=0.032997786541, grand potential=-0.000009839205
+SR-R6	verified	Pole weight=10.281623405815, canonical quartic=1.779259488595, dilute paired EOS w=8.896297443e-17

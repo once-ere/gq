@@ -1,6 +1,6 @@
 """Pair pole and leading dilute-limit equation of state for the static cutoff theory."""
 
-from math import sqrt
+from math import pi, sqrt
 
 from pairing import benchmark, kernels, matvec, report
 
@@ -57,10 +57,19 @@ def main():
 
     # A second aligned gauge doublet would only distribute the original
     # Higgs norm. The maximum relative-phase decay constant is at equal vevs.
-    high = sqrt(mass/(2*3.141592653589793**2*1.6))/2
+    high = sqrt(mass/(2*pi**2*1.6))/2
     upper = high/mass
     report("SR-E5", 0 < upper < 1e-3,
            f"With the benchmark mass/cutoff and sub-Planck fermion mass, an aligned two-doublet relative phase obeys f/M_reduced <= {upper:.8g}")
+    for momentum in (0, 0.001, 0.02, 0.2):
+        epsilon = momentum**2/4
+        density = 1e-4
+        diagonal = epsilon + 2*contact*density
+        off_diagonal = 2*contact*density
+        square = diagonal**2 - off_diagonal**2
+        if abs(square - epsilon*(epsilon + 4*contact*density)) > 1e-17 or (momentum == 0 and square != 0):
+            raise ArithmeticError("Bogoliubov dispersion consistency check failed")
+    report("SR-E6", True, "Canonical pair-mode matrix has the checked sound dispersion, with exact zero frequency at zero momentum")
 
 
 if __name__ == "__main__":

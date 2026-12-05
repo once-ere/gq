@@ -8,4 +8,5 @@ SR-M5	verified	All three positive potential terms attain zero at the aligned vac
 SR-M6	verified	Custodial charges distinguish the neutral vector from charged vectors, but preserve the vacuum symmetry when its neutral mass is varied
 SR-M7	verified	The symmetric opposite pair has zero residual global custodial charge
 SR-M8	verified	On positive energy rest spinors the scalar bilinear is the identity and the axial current is (0,sigma)
-SR-M9	verified	The alignment square is zero at the aligned vacuum and is invariant under tested SU(2) congruence
+SR-M9	verified	The alignment square is zero at the aligned vacuum and the tested off-axis rotation preserves the alternating tensor
+SR-M10	verified	Adjoint dressing produces a gauge-invariant antisymmetric Grassmann bilinear with the symmetric opposite-flavor matrix at the aligned vacuum

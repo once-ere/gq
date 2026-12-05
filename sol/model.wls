@@ -80,5 +80,12 @@ eps = I tau[[2]];
 rot = (3 unit - 4 I tau[[1]])/5;
 check["SR-M9", Transpose[rot].eps.rot == eps &&
  hVac.eps.aVac.hVac == 0 && ConjugateTranspose[rot].rot == unit,
- "The alignment square is zero at the aligned vacuum and is invariant under tested SU(2) congruence"];
+ "The alignment square is zero at the aligned vacuum and the tested off-axis rotation preserves the alternating tensor"];
+symbolicU = {{uu, uv}, {uw, (1 + uv uw)/uu}};
+phi = {{pp, pr}, {ps, -pp}};
+pairInternal = eps.phi;
+check["SR-M10", Simplify[Transpose[symbolicU].eps.(symbolicU.phi.Inverse[symbolicU]).symbolicU == pairInternal,
+ uu != 0] && Transpose[pairInternal] == pairInternal &&
+ (eps.aVac == -vA tau[[1]]/2),
+ "Adjoint dressing produces a gauge-invariant antisymmetric Grassmann bilinear with the symmetric opposite-flavor matrix at the aligned vacuum"];
 Exit[0];
