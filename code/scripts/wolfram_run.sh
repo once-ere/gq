@@ -7,12 +7,16 @@
 # and with the time limit of the same rule: the stop signal after 360 seconds
 # and the kill signal 10 seconds later (a kernel can ignore the stop signal).
 #
-# WHY THIS SCRIPT EXISTS.  On the project computer the command "wolframscript"
-# is the one of /Applications/WolframScript.app, but by default it starts the
-# kernel of a second Wolfram installation in the home folder.  The option
-# -local with the path of the kernel selects the kernel of /Applications/Wolfram.app.
-# Every Wolfram program of the project also checks $InstallationDirectory and
-# stops if it is not "/Applications/Wolfram.app/Contents".
+# WHY THIS SCRIPT EXISTS.  The program wolframscript, called without the name
+# of a kernel, chooses a kernel by itself (its help text: "the most recent
+# version of the Wolfram Language found on the local system").  On the project
+# computer that choice does not fall on /Applications/Wolfram.app but on another
+# copy, which the owner of the computer has declared off limits: it must never
+# be started, read or listed.  So the bare command "wolframscript" must NEVER be
+# used in this project.  This script names both applications by their full
+# paths: the option -local with the path of the kernel selects the kernel of
+# /Applications/Wolfram.app.  Every Wolfram program of the project also checks
+# $InstallationDirectory and stops if it is not "/Applications/Wolfram.app/Contents".
 #
 # USE (from any folder):   code/scripts/wolfram_run.sh code/wolfram/NAME.wls
 # -----------------------------------------------------------------------------

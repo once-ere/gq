@@ -15,6 +15,11 @@ notify the author, and continue with the other stages. This note is that provena
 time timeout 360 wolframscript -file code/wolfram/check_lord_part2.wls 2>&1 | tail -25
 ```
 
+**Warning added on 5 December 2026: this command is printed as the record of what was run; it must never be run
+again.** The bare command `wolframscript`, without the name of a kernel, chooses a kernel by itself, and on the computer
+of the project it started a copy of the Wolfram application that is not licensed and that the owner of the computer has
+declared off limits. Wolfram programs of the project are started only with `code/scripts/wolfram_run.sh`.
+
 **What it should have done.** The program `code/wolfram/check_lord_part2.wls` (Wolfram Language, run by WolframScript
 1.14.0 with Mathematica 15.0.1) checks, in exact arithmetic, the equations of Section 4 of E. A. Lord, "General
 relativity from gauge invariance", Proc. Camb. Phil. Soc. 69, 423 (1971) that involve fields varying in space-time:

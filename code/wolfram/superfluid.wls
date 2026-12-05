@@ -1,9 +1,10 @@
-#!/usr/bin/env wolframscript
 (* ::Package:: *)
-(* Rule 0 of PROJECT gq: this program must run on the kernel of /Applications/Wolfram.app, started by the
-   wolframscript of /Applications/WolframScript.app.  Run it with: code/scripts/wolfram_run.sh <this file> *)
+(* Rule 0 of PROJECT gq: this program may run only on the kernel of /Applications/Wolfram.app, started by the
+   wolframscript of /Applications/WolframScript.app.  Start it ONLY with: code/scripts/wolfram_run.sh <this file>
+   Never start it with the bare command "wolframscript": without the name of a kernel that command chooses a
+   kernel by itself.  (This file has no "#!" first line, so that it cannot be started as a command.) *)
 If[$InstallationDirectory =!= "/Applications/Wolfram.app/Contents",
-  Print["STOP: wrong Wolfram kernel (", $InstallationDirectory, "). Use code/scripts/wolfram_run.sh"]; Exit[3]];
+  Print["STOP: this is not the kernel of /Applications/Wolfram.app. Start the program with code/scripts/wolfram_run.sh"]; Exit[3]];
 (* ===========================================================================
    superfluid.wls -- PROJECT gq, items [4],[5]: third, independent computation
    of the spin-zero superfluid of pairs of dark spinors, and the figure of the

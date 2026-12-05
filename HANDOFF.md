@@ -43,7 +43,7 @@ superfluid as source, a static example, torsion) is not written yet.
 
 ```
 code/scripts/build_doc.sh docs/NAME.md          # .md -> .tex -> .pdf (latexmk, 360 s limit)
-timeout -k 10 360 wolframscript -file code/wolfram/FILE.wls
+code/scripts/wolfram_run.sh code/wolfram/FILE.wls   # the ONLY way to start a Wolfram program (never the bare command wolframscript)
 cd code/rust/CRATE && cargo run --release        # each crate has its own [workspace] section
 python3 code/python/audit_symbols.py             # symbol audit (needs build/ extracts)
 git add ... && git commit && git push origin main
@@ -61,11 +61,21 @@ git add ... && git commit && git push origin main
 
 ## 5. Working plan of 5 December 2026, and results derived by hand that no program has verified yet
 
-**5.1 Compliance with the hard rules (found on re-reading them).** (a) Rule 0: until 5 December the Wolfram programs ran
-with the program `wolframscript` of `/Applications/WolframScript.app` (correct) but on the kernel of a second installation
-in the home folder (not `/Applications/Wolfram.app`). From now on every Wolfram program is run by
-`code/scripts/wolfram_run.sh`, which names both applications of `/Applications`, and every program checks its kernel. All
-programs are to be run again and the deviation recorded in a provenance note. (b) Rules 1 and 3: every document needs
+**5.0 THE FIRST THING TO KNOW (instruction of the owner of the computer, 5 December 2026).** The computer holds another
+copy of the Wolfram application, in the Documents folder of the home folder. It is not licensed and it is off limits:
+it must NEVER be started, read, listed or probed, for any reason. The plain command `wolframscript` starts exactly that
+copy, because without the name of a kernel it chooses one by itself. Therefore: (i) never type the bare command
+`wolframscript`; start every Wolfram program with `code/scripts/wolfram_run.sh`, which names
+`/Applications/WolframScript.app` and `/Applications/Wolfram.app` by their full paths; (ii) run
+`code/scripts/check_wolfram_lock.sh` after any change of a script (`run_all.sh` does it first and runs nothing if it
+fails); (iii) never write a "#!" first line into a Wolfram program; (iv) stay inside the folder of the project: no
+listing, reading or searching of any other folder of the computer without the owner's explicit permission.
+
+**5.1 Compliance with the hard rules (found on re-reading them).** (a) Rule 0: until 5 December 01:08 UTC the Wolfram
+programs ran with the program `wolframscript` of `/Applications/WolframScript.app` (correct) but on the kernel of that
+other copy (not `/Applications/Wolfram.app`). Every Wolfram program is now run by `code/scripts/wolfram_run.sh` and checks
+its kernel; all programs were run again on the licensed kernel with identical results; the deviation and the complete
+list of what the assistant did are recorded in a provenance note of their own. (b) Rules 1 and 3: every document needs
 its own provenance file (.md, .tex, .pdf) beside it; these are to be generated from the execution records (a script that
 runs every program and stores command, time, exit code, output) and must contain the complete source code and output.
 (c) Rules 4 and 10: sentences that send the reader to another document are to be removed from every document, and the

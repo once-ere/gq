@@ -36,10 +36,10 @@
 \begin{enumerate}
 \item Replace every polynomial field by its Taylor polynomial of total degree at most 3 at $x=0$, and truncate every product and every matrix inverse at degree 3 (a function that drops the monomials of total degree 4 or more, applied after each product; the inverse of a matrix $h=h_0+\delta h$ with constant $h_0$ by $h_0^{-1}\sum_{n=0}^{3}(-\delta h\,h_0^{-1})^n$, truncated). The values at $x=0$ of all derivatives of order at most 3 are then exact and unchanged.
 \item Keep the random seed (\texttt{SeedRandom[19710423]}), the list of checks (S4-18 to S4-32) and the verdict rules.
-\item Run the program with a limit that also ends a kernel that ignores the stop signal:
+\item Run the program with a limit that also ends a kernel that ignores the stop signal. (Corrected on 5 December 2026: the first version of this file gave here the bare command \texttt{wolframscript}. That command must never be used: without the name of a kernel it chooses a kernel by itself, and on the computer of the project it chooses a copy of the Wolfram application that is not licensed and is off limits. The script below names the two applications of \texttt{/\allowbreak{}Applications} and applies the limit of 360 seconds with a kill signal 10 seconds later.)
 \end{enumerate}
 \begin{Verbatim}[fontsize=\small,frame=single,breaklines=true,breakanywhere=true]
-timeout -k 10 360 wolframscript -file code/wolfram/check_lord_part2.wls
+code/scripts/wolfram_run.sh code/wolfram/check_lord_part2.wls
 \end{Verbatim}
 \begin{enumerate}
 \item Record every verdict in \texttt{reports/\allowbreak{}lord/\allowbreak{}checks\_\allowbreak{}part2\_\allowbreak{}wolfram.tsv} (columns: id, equation, what, verdict, detail).

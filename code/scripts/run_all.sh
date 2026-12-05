@@ -7,7 +7,10 @@
 # For each program the script records, in the table reports/runs/RUNS.tsv,
 #   name, language, command, started_utc, seconds, exit_code, sha256_stdout
 # and keeps the complete standard output (and error output) of the run in
-# reports/runs/<name>.out.txt.  Each program is limited to 360 seconds (rule 0:
+# reports/runs/<name>.out.txt.  Before anything is started, the script
+# check_wolfram_lock.sh makes sure that no program of the repository can start a
+# Wolfram kernel other than the one of /Applications/Wolfram.app; if that check
+# fails, nothing is run.  Each program is limited to 360 seconds (rule 0:
 # stop signal at 360 s, kill signal 10 s later).  Wolfram programs are run by
 # code/scripts/wolfram_run.sh, i.e. with /Applications/WolframScript.app and
 # /Applications/Wolfram.app.  Rust programs are compiled first (the compile
@@ -27,6 +30,8 @@ mkdir -p reports/runs
 tsv=reports/runs/RUNS.tsv
 printf 'name\tlanguage\tcommand\tstarted_utc\tseconds\texit_code\tsha256_stdout\n' > "$tsv"
 fail=0
+# ---- before anything is started: only the two Wolfram applications of /Applications may be used ----
+code/scripts/check_wolfram_lock.sh || { echo "run_all: stopped, nothing was run"; exit 1; }
 # ---- the tools and their versions --------------------------------------------
 tools=reports/runs/TOOLS.tsv
 WSBIN="/Applications/WolframScript.app/Contents/MacOS/wolframscript"

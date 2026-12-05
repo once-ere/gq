@@ -21,10 +21,14 @@ run did not finish within 360 seconds (provenance note `T1_check_lord_part2.md` 
    $h_0^{-1}\sum_{n=0}^{3}(-\delta h\,h_0^{-1})^n$, truncated). The values at $x=0$ of all derivatives of order at most 3 are
    then exact and unchanged.
 2. Keep the random seed (`SeedRandom[19710423]`), the list of checks (S4-18 to S4-32) and the verdict rules.
-3. Run the program with a limit that also ends a kernel that ignores the stop signal:
+3. Run the program with a limit that also ends a kernel that ignores the stop signal. (Corrected on 5 December 2026:
+   the first version of this file gave here the bare command `wolframscript`. That command must never be used: without
+   the name of a kernel it chooses a kernel by itself, and on the computer of the project it chooses a copy of the
+   Wolfram application that is not licensed and is off limits. The script below names the two applications of
+   `/Applications` and applies the limit of 360 seconds with a kill signal 10 seconds later.)
 
 ```
-timeout -k 10 360 wolframscript -file code/wolfram/check_lord_part2.wls
+code/scripts/wolfram_run.sh code/wolfram/check_lord_part2.wls
 ```
 
 4. Record every verdict in `reports/lord/checks_part2_wolfram.tsv` (columns: id, equation, what, verdict, detail).
