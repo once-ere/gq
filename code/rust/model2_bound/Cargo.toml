@@ -1,0 +1,11 @@
+[package]
+name = "model2_bound"
+version = "0.1.0"
+edition = "2021"
+
+[workspace]
+
+[dependencies]
+
+[profile.release]
+opt-level = 3

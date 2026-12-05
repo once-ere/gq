@@ -1,0 +1,673 @@
+quantity	value
+m_star = 0.1: G	1.012261581655e1
+m_star = 0.1: G/G_c	1.025635416089e0
+m_star = 0.1: f	3.185633000422e-2
+m_star = 0.1: 1/(4 f^2)	2.463477076798e2
+m_star = 0.1: minimum of E(m) by the scan	9.975000000000e-2
+m_star = 0.2: G	1.064330487777e1
+m_star = 0.2: G/G_c	1.078392248082e0
+m_star = 0.2: f	5.195101445013e-2
+m_star = 0.2: 1/(4 f^2)	9.263005965410e1
+m_star = 0.2: minimum of E(m) by the scan	2.002500000000e-1
+m_star = 0.3: G	1.132705721024e1
+m_star = 0.3: G/G_c	1.147670843726e0
+m_star = 0.3: f	6.619633373836e-2
+m_star = 0.3: 1/(4 f^2)	5.705216571098e1
+m_star = 0.3: minimum of E(m) by the scan	3.000000000000e-1
+m_star = 0.5: G	1.303563194637e1
+m_star = 0.5: G/G_c	1.320785658332e0
+m_star = 0.5: f	8.340146388043e-2
+m_star = 0.5: 1/(4 f^2)	3.594120731753e1
+m_star = 0.5: minimum of E(m) by the scan	5.002500000000e-1
+G_c	9.869604401089e0
+hydrogen test: E_Ry	2.968394052022e-5
+form A, m_star = 0.1, g_A = 0.25, g_V = 0: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-2.092731239652e-2
+form A, m_star = 0.1, g_A = 0.25, g_V = 0: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	5.587318580025e-9
+form A, m_star = 0.1, g_A = 0.25, g_V = 0: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form A, m_star = 0.1, g_A = 0.25, g_V = 0: 1S0 of (+)(-), root mean square momentum of the bound state	3.015216728043e-1
+form A, m_star = 0.1, g_A = 0.5, g_V = 0: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-2.233060178358e-2
+form A, m_star = 0.1, g_A = 0.5, g_V = 0: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	5.587338119950e-9
+form A, m_star = 0.1, g_A = 0.5, g_V = 0: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form A, m_star = 0.1, g_A = 0.5, g_V = 0: 1S0 of (+)(-), root mean square momentum of the bound state	3.050034928483e-1
+form A, m_star = 0.1, g_A = 1, g_V = 0: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-2.777480562185e-2
+form A, m_star = 0.1, g_A = 1, g_V = 0: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	5.587371149085e-9
+form A, m_star = 0.1, g_A = 1, g_V = 0: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form A, m_star = 0.1, g_A = 1, g_V = 0: 1S0 of (+)(-), root mean square momentum of the bound state	3.176753966126e-1
+form A, m_star = 0.1, g_A = 2, g_V = 0: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-4.967115315868e-2
+form A, m_star = 0.1, g_A = 2, g_V = 0: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	5.587420998099e-9
+form A, m_star = 0.1, g_A = 2, g_V = 0: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form A, m_star = 0.1, g_A = 2, g_V = 0: 1S0 of (+)(-), root mean square momentum of the bound state	3.561765930095e-1
+form A, m_star = 0.1, g_A = 4, g_V = 0: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-1.441460216770e-1
+form A, m_star = 0.1, g_A = 4, g_V = 0: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	5.587481533009e-9
+form A, m_star = 0.1, g_A = 4, g_V = 0: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form A, m_star = 0.1, g_A = 4, g_V = 0: 1S0 of (+)(-), root mean square momentum of the bound state	4.399068737536e-1
+form B, m_star = 0.1, g_A = 0.25, g_V = 0: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	5.586222234788e-9
+form B, m_star = 0.1, g_A = 0.25, g_V = 0: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	5.587737411661e-9
+form B, m_star = 0.1, g_A = 0.25, g_V = 0: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	1
+form B, m_star = 0.1, g_A = 0.5, g_V = 0: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	5.586163670523e-9
+form B, m_star = 0.1, g_A = 0.5, g_V = 0: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	5.587737300639e-9
+form B, m_star = 0.1, g_A = 0.5, g_V = 0: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	1
+form B, m_star = 0.1, g_A = 1, g_V = 0: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	5.586031526228e-9
+form B, m_star = 0.1, g_A = 1, g_V = 0: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	5.587737300639e-9
+form B, m_star = 0.1, g_A = 1, g_V = 0: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	1
+form B, m_star = 0.1, g_A = 2, g_V = 0: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	5.585663959140e-9
+form B, m_star = 0.1, g_A = 2, g_V = 0: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	5.587737328394e-9
+form B, m_star = 0.1, g_A = 2, g_V = 0: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	1
+form B, m_star = 0.1, g_A = 4, g_V = 0: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	5.582908468860e-9
+form B, m_star = 0.1, g_A = 4, g_V = 0: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	5.587737467172e-9
+form B, m_star = 0.1, g_A = 4, g_V = 0: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	1
+form A, m_star = 0.1, g_A = 0.25, g_V = 0.5: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-2.297084727430e-2
+form A, m_star = 0.1, g_A = 0.25, g_V = 0.5: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	-6.198627025278e-7
+form A, m_star = 0.1, g_A = 0.25, g_V = 0.5: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form A, m_star = 0.1, g_A = 0.25, g_V = 0.5: 1S0 of (+)(-), root mean square momentum of the bound state	3.068205615383e-1
+form A, m_star = 0.1, g_A = 0.5, g_V = 0.5: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-2.441064666215e-2
+form A, m_star = 0.1, g_A = 0.5, g_V = 0.5: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	-6.197622655635e-7
+form A, m_star = 0.1, g_A = 0.5, g_V = 0.5: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form A, m_star = 0.1, g_A = 0.5, g_V = 0.5: 1S0 of (+)(-), root mean square momentum of the bound state	3.101397204045e-1
+form A, m_star = 0.1, g_A = 1, g_V = 0.5: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-2.998521418601e-2
+form A, m_star = 0.1, g_A = 1, g_V = 0.5: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	-6.196427244365e-7
+form A, m_star = 0.1, g_A = 1, g_V = 0.5: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form A, m_star = 0.1, g_A = 1, g_V = 0.5: 1S0 of (+)(-), root mean square momentum of the bound state	3.222673821712e-1
+form A, m_star = 0.1, g_A = 2, g_V = 0.5: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-5.227924388054e-2
+form A, m_star = 0.1, g_A = 2, g_V = 0.5: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	-6.194870015019e-7
+form A, m_star = 0.1, g_A = 2, g_V = 0.5: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form A, m_star = 0.1, g_A = 2, g_V = 0.5: 1S0 of (+)(-), root mean square momentum of the bound state	3.594957647642e-1
+form A, m_star = 0.1, g_A = 4, g_V = 0.5: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-1.475886410864e-1
+form A, m_star = 0.1, g_A = 4, g_V = 0.5: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	-6.193066271754e-7
+form A, m_star = 0.1, g_A = 4, g_V = 0.5: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form A, m_star = 0.1, g_A = 4, g_V = 0.5: 1S0 of (+)(-), root mean square momentum of the bound state	4.415291516000e-1
+form B, m_star = 0.1, g_A = 0.25, g_V = 0.5: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-6.226908606244e-7
+form B, m_star = 0.1, g_A = 0.25, g_V = 0.5: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	-6.177170218946e-7
+form B, m_star = 0.1, g_A = 0.25, g_V = 0.5: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form B, m_star = 0.1, g_A = 0.25, g_V = 0.5: 1S0 of (+)(-), root mean square momentum of the bound state	2.515720050807e-4
+form B, m_star = 0.1, g_A = 0.5, g_V = 0.5: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-6.230082546244e-7
+form B, m_star = 0.1, g_A = 0.5, g_V = 0.5: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	-6.176655501233e-7
+form B, m_star = 0.1, g_A = 0.5, g_V = 0.5: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form B, m_star = 0.1, g_A = 0.5, g_V = 0.5: 1S0 of (+)(-), root mean square momentum of the bound state	2.518747007564e-4
+form B, m_star = 0.1, g_A = 1, g_V = 0.5: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-6.234897849955e-7
+form B, m_star = 0.1, g_A = 1, g_V = 0.5: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	-6.176349834075e-7
+form B, m_star = 0.1, g_A = 1, g_V = 0.5: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form B, m_star = 0.1, g_A = 1, g_V = 0.5: 1S0 of (+)(-), root mean square momentum of the bound state	2.524253048705e-4
+form B, m_star = 0.1, g_A = 2, g_V = 0.5: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-6.246692724199e-7
+form B, m_star = 0.1, g_A = 2, g_V = 0.5: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	-6.176267279279e-7
+form B, m_star = 0.1, g_A = 2, g_V = 0.5: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form B, m_star = 0.1, g_A = 2, g_V = 0.5: 1S0 of (+)(-), root mean square momentum of the bound state	2.542163797520e-4
+form B, m_star = 0.1, g_A = 4, g_V = 0.5: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-6.339840752101e-7
+form B, m_star = 0.1, g_A = 4, g_V = 0.5: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	-6.176538111524e-7
+form B, m_star = 0.1, g_A = 4, g_V = 0.5: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form B, m_star = 0.1, g_A = 4, g_V = 0.5: 1S0 of (+)(-), root mean square momentum of the bound state	2.904541764930e-4
+form A, m_star = 0.1, g_A = 0.25, g_V = 1: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-2.942047719053e-2
+form A, m_star = 0.1, g_A = 0.25, g_V = 1: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	-9.995661604589e-6
+form A, m_star = 0.1, g_A = 0.25, g_V = 1: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form A, m_star = 0.1, g_A = 0.25, g_V = 1: 1S0 of (+)(-), root mean square momentum of the bound state	3.213773963327e-1
+form A, m_star = 0.1, g_A = 0.5, g_V = 1: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-3.095815794593e-2
+form A, m_star = 0.1, g_A = 0.5, g_V = 1: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	-9.983969323890e-6
+form A, m_star = 0.1, g_A = 0.5, g_V = 1: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form A, m_star = 0.1, g_A = 0.5, g_V = 1: 1S0 of (+)(-), root mean square momentum of the bound state	3.242837520347e-1
+form A, m_star = 0.1, g_A = 1, g_V = 1: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-3.689381733839e-2
+form A, m_star = 0.1, g_A = 1, g_V = 1: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	-9.972519324331e-6
+form A, m_star = 0.1, g_A = 1, g_V = 1: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form A, m_star = 0.1, g_A = 1, g_V = 1: 1S0 of (+)(-), root mean square momentum of the bound state	3.350334656059e-1
+form A, m_star = 0.1, g_A = 2, g_V = 1: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-6.030649176847e-2
+form A, m_star = 0.1, g_A = 2, g_V = 1: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	-9.960158864619e-6
+form A, m_star = 0.1, g_A = 2, g_V = 1: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form A, m_star = 0.1, g_A = 2, g_V = 1: 1S0 of (+)(-), root mean square momentum of the bound state	3.689107856679e-1
+form A, m_star = 0.1, g_A = 4, g_V = 1: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-1.580096810328e-1
+form A, m_star = 0.1, g_A = 4, g_V = 1: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	-9.947267255922e-6
+form A, m_star = 0.1, g_A = 4, g_V = 1: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form A, m_star = 0.1, g_A = 4, g_V = 1: 1S0 of (+)(-), root mean square momentum of the bound state	4.462428827727e-1
+form B, m_star = 0.1, g_A = 0.25, g_V = 1: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-1.013335414396e-5
+form B, m_star = 0.1, g_A = 0.25, g_V = 1: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	-9.856147839271e-6
+form B, m_star = 0.1, g_A = 0.25, g_V = 1: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form B, m_star = 0.1, g_A = 0.25, g_V = 1: 1S0 of (+)(-), root mean square momentum of the bound state	1.036450722344e-3
+form B, m_star = 0.1, g_A = 0.5, g_V = 1: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-1.017184994767e-5
+form B, m_star = 0.1, g_A = 0.5, g_V = 1: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	-9.848154430808e-6
+form B, m_star = 0.1, g_A = 0.5, g_V = 1: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form B, m_star = 0.1, g_A = 0.5, g_V = 1: 1S0 of (+)(-), root mean square momentum of the bound state	1.044589961361e-3
+form B, m_star = 0.1, g_A = 1, g_V = 1: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-1.021936404169e-5
+form B, m_star = 0.1, g_A = 1, g_V = 1: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	-9.843009129179e-6
+form B, m_star = 0.1, g_A = 1, g_V = 1: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form B, m_star = 0.1, g_A = 1, g_V = 1: 1S0 of (+)(-), root mean square momentum of the bound state	1.057254882887e-3
+form B, m_star = 0.1, g_A = 2, g_V = 1: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-1.031881258268e-5
+form B, m_star = 0.1, g_A = 2, g_V = 1: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	-9.840639375452e-6
+form B, m_star = 0.1, g_A = 2, g_V = 1: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form B, m_star = 0.1, g_A = 2, g_V = 1: 1S0 of (+)(-), root mean square momentum of the bound state	1.094580692181e-3
+form B, m_star = 0.1, g_A = 4, g_V = 1: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-1.128273529460e-5
+form B, m_star = 0.1, g_A = 4, g_V = 1: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	-9.841359431939e-6
+form B, m_star = 0.1, g_A = 4, g_V = 1: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form B, m_star = 0.1, g_A = 4, g_V = 1: 1S0 of (+)(-), root mean square momentum of the bound state	1.975735438729e-3
+form A, m_star = 0.1, g_A = 0.25, g_V = 2: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-5.913018095637e-2
+form A, m_star = 0.1, g_A = 0.25, g_V = 2: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	-1.670105614500e-4
+form A, m_star = 0.1, g_A = 0.25, g_V = 2: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form A, m_star = 0.1, g_A = 0.25, g_V = 2: 1S0 of (+)(-), root mean square momentum of the bound state	3.660266698711e-1
+form A, m_star = 0.1, g_A = 0.5, g_V = 2: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-6.096758027130e-2
+form A, m_star = 0.1, g_A = 0.5, g_V = 2: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	-1.660635294003e-4
+form A, m_star = 0.1, g_A = 0.5, g_V = 2: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form A, m_star = 0.1, g_A = 0.5, g_V = 2: 1S0 of (+)(-), root mean square momentum of the bound state	3.679749681335e-1
+form A, m_star = 0.1, g_A = 1, g_V = 2: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-6.802587103800e-2
+form A, m_star = 0.1, g_A = 1, g_V = 2: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	-1.648867306577e-4
+form A, m_star = 0.1, g_A = 1, g_V = 2: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form A, m_star = 0.1, g_A = 1, g_V = 2: 1S0 of (+)(-), root mean square momentum of the bound state	3.753763856758e-1
+form A, m_star = 0.1, g_A = 2, g_V = 2: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-9.505569993876e-2
+form A, m_star = 0.1, g_A = 2, g_V = 2: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	-1.636408832383e-4
+form A, m_star = 0.1, g_A = 2, g_V = 2: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form A, m_star = 0.1, g_A = 2, g_V = 2: 1S0 of (+)(-), root mean square momentum of the bound state	4.002709690897e-1
+form A, m_star = 0.1, g_A = 4, g_V = 2: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-2.009635063693e-1
+form A, m_star = 0.1, g_A = 4, g_V = 2: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	-1.624942231113e-4
+form A, m_star = 0.1, g_A = 4, g_V = 2: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form A, m_star = 0.1, g_A = 4, g_V = 2: 1S0 of (+)(-), root mean square momentum of the bound state	4.631112799842e-1
+form B, m_star = 0.1, g_A = 0.25, g_V = 2: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-1.724596679963e-4
+form B, m_star = 0.1, g_A = 0.25, g_V = 2: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	-1.573546440621e-4
+form B, m_star = 0.1, g_A = 0.25, g_V = 2: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form B, m_star = 0.1, g_A = 0.25, g_V = 2: 1S0 of (+)(-), root mean square momentum of the bound state	4.712657096118e-3
+form B, m_star = 0.1, g_A = 0.5, g_V = 2: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-1.758022875683e-4
+form B, m_star = 0.1, g_A = 0.5, g_V = 2: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	-1.567047055024e-4
+form B, m_star = 0.1, g_A = 0.5, g_V = 2: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form B, m_star = 0.1, g_A = 0.5, g_V = 2: 1S0 of (+)(-), root mean square momentum of the bound state	4.865588692869e-3
+form B, m_star = 0.1, g_A = 1, g_V = 2: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-1.814075506064e-4
+form B, m_star = 0.1, g_A = 1, g_V = 2: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	-1.560649666954e-4
+form B, m_star = 0.1, g_A = 1, g_V = 2: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form B, m_star = 0.1, g_A = 1, g_V = 2: 1S0 of (+)(-), root mean square momentum of the bound state	5.211728697997e-3
+form B, m_star = 0.1, g_A = 2, g_V = 2: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-1.950465597478e-4
+form B, m_star = 0.1, g_A = 2, g_V = 2: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	-1.556226456231e-4
+form B, m_star = 0.1, g_A = 2, g_V = 2: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form B, m_star = 0.1, g_A = 2, g_V = 2: 1S0 of (+)(-), root mean square momentum of the bound state	6.449293537508e-3
+form B, m_star = 0.1, g_A = 4, g_V = 2: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-8.604561229291e-4
+form B, m_star = 0.1, g_A = 4, g_V = 2: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	-1.554678938670e-4
+form B, m_star = 0.1, g_A = 4, g_V = 2: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form B, m_star = 0.1, g_A = 4, g_V = 2: 1S0 of (+)(-), root mean square momentum of the bound state	6.562840427178e-2
+form A, m_star = 0.2, g_A = 0.25, g_V = 0: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	2.780535468538e-9
+form A, m_star = 0.2, g_A = 0.25, g_V = 0: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	2.793823894454e-9
+form A, m_star = 0.2, g_A = 0.25, g_V = 0: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	1
+form A, m_star = 0.2, g_A = 0.5, g_V = 0: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	2.765717155295e-9
+form A, m_star = 0.2, g_A = 0.5, g_V = 0: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	2.793829279035e-9
+form A, m_star = 0.2, g_A = 0.5, g_V = 0: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	1
+form A, m_star = 0.2, g_A = 1, g_V = 0: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-3.063777163099e-4
+form A, m_star = 0.2, g_A = 1, g_V = 0: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	2.793840603310e-9
+form A, m_star = 0.2, g_A = 1, g_V = 0: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form A, m_star = 0.2, g_A = 1, g_V = 0: 1S0 of (+)(-), root mean square momentum of the bound state	1.025750367804e-1
+form A, m_star = 0.2, g_A = 2, g_V = 0: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-7.563573270060e-3
+form A, m_star = 0.2, g_A = 2, g_V = 0: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	2.793856368477e-9
+form A, m_star = 0.2, g_A = 2, g_V = 0: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form A, m_star = 0.2, g_A = 2, g_V = 0: 1S0 of (+)(-), root mean square momentum of the bound state	2.276530179585e-1
+form A, m_star = 0.2, g_A = 4, g_V = 0: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-6.386783163010e-2
+form A, m_star = 0.2, g_A = 4, g_V = 0: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	2.793868580930e-9
+form A, m_star = 0.2, g_A = 4, g_V = 0: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form A, m_star = 0.2, g_A = 4, g_V = 0: 1S0 of (+)(-), root mean square momentum of the bound state	3.811230251600e-1
+form B, m_star = 0.2, g_A = 0.25, g_V = 0: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	2.793110243093e-9
+form B, m_star = 0.2, g_A = 0.25, g_V = 0: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	2.793868636441e-9
+form B, m_star = 0.2, g_A = 0.25, g_V = 0: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	1
+form B, m_star = 0.2, g_A = 0.5, g_V = 0: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	2.793060727146e-9
+form B, m_star = 0.2, g_A = 0.5, g_V = 0: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	2.793868525419e-9
+form B, m_star = 0.2, g_A = 0.5, g_V = 0: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	1
+form B, m_star = 0.2, g_A = 1, g_V = 0: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	2.792931885764e-9
+form B, m_star = 0.2, g_A = 1, g_V = 0: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	2.793868469908e-9
+form B, m_star = 0.2, g_A = 1, g_V = 0: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	1
+form B, m_star = 0.2, g_A = 2, g_V = 0: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	2.792429620868e-9
+form B, m_star = 0.2, g_A = 2, g_V = 0: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	2.793868247863e-9
+form B, m_star = 0.2, g_A = 2, g_V = 0: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	1
+form B, m_star = 0.2, g_A = 4, g_V = 0: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-2.370489797428e-3
+form B, m_star = 0.2, g_A = 4, g_V = 0: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	2.793868469908e-9
+form B, m_star = 0.2, g_A = 4, g_V = 0: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form B, m_star = 0.2, g_A = 4, g_V = 0: 1S0 of (+)(-), root mean square momentum of the bound state	1.682448773788e-1
+form A, m_star = 0.2, g_A = 0.25, g_V = 0.5: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-3.534423014762e-6
+form A, m_star = 0.2, g_A = 0.25, g_V = 0.5: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	-1.238438635087e-6
+form A, m_star = 0.2, g_A = 0.25, g_V = 0.5: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form A, m_star = 0.2, g_A = 0.25, g_V = 0.5: 1S0 of (+)(-), root mean square momentum of the bound state	1.333185262449e-2
+form A, m_star = 0.2, g_A = 0.5, g_V = 0.5: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-3.030638083262e-5
+form A, m_star = 0.2, g_A = 0.5, g_V = 0.5: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	-1.238139949622e-6
+form A, m_star = 0.2, g_A = 0.5, g_V = 0.5: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form A, m_star = 0.2, g_A = 0.5, g_V = 0.5: 1S0 of (+)(-), root mean square momentum of the bound state	4.703908798468e-2
+form A, m_star = 0.2, g_A = 1, g_V = 0.5: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-7.585976382264e-4
+form A, m_star = 0.2, g_A = 1, g_V = 0.5: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	-1.237815539401e-6
+form A, m_star = 0.2, g_A = 1, g_V = 0.5: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form A, m_star = 0.2, g_A = 1, g_V = 0.5: 1S0 of (+)(-), root mean square momentum of the bound state	1.252154965147e-1
+form A, m_star = 0.2, g_A = 2, g_V = 0.5: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-8.937090655051e-3
+form A, m_star = 0.2, g_A = 2, g_V = 0.5: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	-1.237415400979e-6
+form A, m_star = 0.2, g_A = 2, g_V = 0.5: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form A, m_star = 0.2, g_A = 2, g_V = 0.5: 1S0 of (+)(-), root mean square momentum of the bound state	2.358120733562e-1
+form A, m_star = 0.2, g_A = 4, g_V = 0.5: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-6.666162856996e-2
+form A, m_star = 0.2, g_A = 4, g_V = 0.5: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	-1.236944766059e-6
+form A, m_star = 0.2, g_A = 4, g_V = 0.5: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form A, m_star = 0.2, g_A = 4, g_V = 0.5: 1S0 of (+)(-), root mean square momentum of the bound state	3.841056618665e-1
+form B, m_star = 0.2, g_A = 0.25, g_V = 0.5: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-1.254019038999e-6
+form B, m_star = 0.2, g_A = 0.25, g_V = 0.5: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	-1.235437912583e-6
+form B, m_star = 0.2, g_A = 0.25, g_V = 0.5: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form B, m_star = 0.2, g_A = 0.25, g_V = 0.5: 1S0 of (+)(-), root mean square momentum of the bound state	5.128004447042e-4
+form B, m_star = 0.2, g_A = 0.5, g_V = 0.5: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-1.255799116362e-6
+form B, m_star = 0.2, g_A = 0.5, g_V = 0.5: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	-1.235229146468e-6
+form B, m_star = 0.2, g_A = 0.5, g_V = 0.5: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form B, m_star = 0.2, g_A = 0.5, g_V = 0.5: 1S0 of (+)(-), root mean square momentum of the bound state	5.150611192906e-4
+form B, m_star = 0.2, g_A = 1, g_V = 0.5: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-1.259431697154e-6
+form B, m_star = 0.2, g_A = 1, g_V = 0.5: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	-1.235072860983e-6
+form B, m_star = 0.2, g_A = 1, g_V = 0.5: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form B, m_star = 0.2, g_A = 1, g_V = 0.5: 1S0 of (+)(-), root mean square momentum of the bound state	5.209586128297e-4
+form B, m_star = 0.2, g_A = 2, g_V = 0.5: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-1.273303073368e-6
+form B, m_star = 0.2, g_A = 2, g_V = 0.5: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	-1.234965543773e-6
+form B, m_star = 0.2, g_A = 2, g_V = 0.5: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form B, m_star = 0.2, g_A = 2, g_V = 0.5: 1S0 of (+)(-), root mean square momentum of the bound state	5.540546596178e-4
+form B, m_star = 0.2, g_A = 4, g_V = 0.5: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-3.336424378477e-3
+form B, m_star = 0.2, g_A = 4, g_V = 0.5: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	-1.234947718531e-6
+form B, m_star = 0.2, g_A = 4, g_V = 0.5: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form B, m_star = 0.2, g_A = 4, g_V = 0.5: 1S0 of (+)(-), root mean square momentum of the bound state	1.810915546479e-1
+form A, m_star = 0.2, g_A = 0.25, g_V = 1: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-6.929913324383e-4
+form A, m_star = 0.2, g_A = 0.25, g_V = 1: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	-1.992257549693e-5
+form A, m_star = 0.2, g_A = 0.25, g_V = 1: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form A, m_star = 0.2, g_A = 0.25, g_V = 1: 1S0 of (+)(-), root mean square momentum of the bound state	1.137867248828e-1
+form A, m_star = 0.2, g_A = 0.5, g_V = 1: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-1.063195498598e-3
+form A, m_star = 0.2, g_A = 0.5, g_V = 1: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	-1.988753475102e-5
+form A, m_star = 0.2, g_A = 0.5, g_V = 1: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form A, m_star = 0.2, g_A = 0.5, g_V = 1: 1S0 of (+)(-), root mean square momentum of the bound state	1.292627540732e-1
+form A, m_star = 0.2, g_A = 1, g_V = 1: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-2.857044205234e-3
+form A, m_star = 0.2, g_A = 1, g_V = 1: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	-1.985495021350e-5
+form A, m_star = 0.2, g_A = 1, g_V = 1: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form A, m_star = 0.2, g_A = 1, g_V = 1: 1S0 of (+)(-), root mean square momentum of the bound state	1.711609318753e-1
+form A, m_star = 0.2, g_A = 2, g_V = 1: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-1.347645449448e-2
+form A, m_star = 0.2, g_A = 2, g_V = 1: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	-1.982228177905e-5
+form A, m_star = 0.2, g_A = 2, g_V = 1: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form A, m_star = 0.2, g_A = 2, g_V = 1: 1S0 of (+)(-), root mean square momentum of the bound state	2.576746008199e-1
+form A, m_star = 0.2, g_A = 4, g_V = 1: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-7.521013358463e-2
+form A, m_star = 0.2, g_A = 4, g_V = 1: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	-1.978863227770e-5
+form A, m_star = 0.2, g_A = 4, g_V = 1: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form A, m_star = 0.2, g_A = 4, g_V = 1: 1S0 of (+)(-), root mean square momentum of the bound state	3.926504063575e-1
+form B, m_star = 0.2, g_A = 0.25, g_V = 1: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-2.082984125440e-5
+form B, m_star = 0.2, g_A = 0.25, g_V = 1: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	-1.973050579107e-5
+form B, m_star = 0.2, g_A = 0.25, g_V = 1: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form B, m_star = 0.2, g_A = 0.25, g_V = 1: 1S0 of (+)(-), root mean square momentum of the bound state	2.243536152045e-3
+form B, m_star = 0.2, g_A = 0.5, g_V = 1: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-2.102214704303e-5
+form B, m_star = 0.2, g_A = 0.5, g_V = 1: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	-1.970218985337e-5
+form B, m_star = 0.2, g_A = 0.5, g_V = 1: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form B, m_star = 0.2, g_A = 0.5, g_V = 1: 1S0 of (+)(-), root mean square momentum of the bound state	2.297150414931e-3
+form B, m_star = 0.2, g_A = 1, g_V = 1: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-2.137242628897e-5
+form B, m_star = 0.2, g_A = 1, g_V = 1: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	-1.968133397839e-5
+form B, m_star = 0.2, g_A = 1, g_V = 1: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form B, m_star = 0.2, g_A = 1, g_V = 1: 1S0 of (+)(-), root mean square momentum of the bound state	2.430647036061e-3
+form B, m_star = 0.2, g_A = 2, g_V = 1: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-2.278706322617e-5
+form B, m_star = 0.2, g_A = 2, g_V = 1: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	-1.966806063830e-5
+form B, m_star = 0.2, g_A = 2, g_V = 1: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form B, m_star = 0.2, g_A = 2, g_V = 1: 1S0 of (+)(-), root mean square momentum of the bound state	3.220179894871e-3
+form B, m_star = 0.2, g_A = 4, g_V = 1: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-6.836695568927e-3
+form B, m_star = 0.2, g_A = 4, g_V = 1: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	-1.966346060545e-5
+form B, m_star = 0.2, g_A = 4, g_V = 1: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form B, m_star = 0.2, g_A = 4, g_V = 1: 1S0 of (+)(-), root mean square momentum of the bound state	2.129125681694e-1
+form A, m_star = 0.2, g_A = 0.25, g_V = 2: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-1.331389445304e-2
+form A, m_star = 0.2, g_A = 0.25, g_V = 2: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	-3.293151921628e-4
+form A, m_star = 0.2, g_A = 0.25, g_V = 2: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form A, m_star = 0.2, g_A = 0.25, g_V = 2: 1S0 of (+)(-), root mean square momentum of the bound state	2.493839558132e-1
+form A, m_star = 0.2, g_A = 0.5, g_V = 2: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-1.449969223776e-2
+form A, m_star = 0.2, g_A = 0.5, g_V = 2: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	-3.269013787416e-4
+form A, m_star = 0.2, g_A = 0.5, g_V = 2: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form A, m_star = 0.2, g_A = 0.5, g_V = 2: 1S0 of (+)(-), root mean square momentum of the bound state	2.544411869083e-1
+form A, m_star = 0.2, g_A = 1, g_V = 2: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-1.898084202536e-2
+form A, m_star = 0.2, g_A = 1, g_V = 2: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	-3.238261797034e-4
+form A, m_star = 0.2, g_A = 1, g_V = 2: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form A, m_star = 0.2, g_A = 1, g_V = 2: 1S0 of (+)(-), root mean square momentum of the bound state	2.720804561760e-1
+form A, m_star = 0.2, g_A = 2, g_V = 2: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-3.675311743168e-2
+form A, m_star = 0.2, g_A = 2, g_V = 2: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	-3.206469887116e-4
+form A, m_star = 0.2, g_A = 2, g_V = 2: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form A, m_star = 0.2, g_A = 2, g_V = 2: 1S0 of (+)(-), root mean square momentum of the bound state	3.219795811326e-1
+form A, m_star = 0.2, g_A = 4, g_V = 2: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-1.116108963585e-1
+form A, m_star = 0.2, g_A = 4, g_V = 2: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	-3.177497455487e-4
+form A, m_star = 0.2, g_A = 4, g_V = 2: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form A, m_star = 0.2, g_A = 4, g_V = 2: 1S0 of (+)(-), root mean square momentum of the bound state	4.219114341459e-1
+form B, m_star = 0.2, g_A = 0.25, g_V = 2: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-3.998066519119e-4
+form B, m_star = 0.2, g_A = 0.25, g_V = 2: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	-3.169260508751e-4
+form B, m_star = 0.2, g_A = 0.25, g_V = 2: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form B, m_star = 0.2, g_A = 0.25, g_V = 2: 1S0 of (+)(-), root mean square momentum of the bound state	1.432199315982e-2
+form B, m_star = 0.2, g_A = 0.5, g_V = 2: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-4.187253087250e-4
+form B, m_star = 0.2, g_A = 0.5, g_V = 2: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	-3.149803140030e-4
+form B, m_star = 0.2, g_A = 0.5, g_V = 2: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form B, m_star = 0.2, g_A = 0.5, g_V = 2: 1S0 of (+)(-), root mean square momentum of the bound state	1.551937682996e-2
+form B, m_star = 0.2, g_A = 1, g_V = 2: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-4.721466246771e-4
+form B, m_star = 0.2, g_A = 1, g_V = 2: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	-3.128024382670e-4
+form B, m_star = 0.2, g_A = 1, g_V = 2: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form B, m_star = 0.2, g_A = 1, g_V = 2: 1S0 of (+)(-), root mean square momentum of the bound state	1.972748484836e-2
+form B, m_star = 0.2, g_A = 2, g_V = 2: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-8.744028977464e-4
+form B, m_star = 0.2, g_A = 2, g_V = 2: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	-3.110382192462e-4
+form B, m_star = 0.2, g_A = 2, g_V = 2: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form B, m_star = 0.2, g_A = 2, g_V = 2: 1S0 of (+)(-), root mean square momentum of the bound state	4.979565703956e-2
+form B, m_star = 0.2, g_A = 4, g_V = 2: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-2.766500285790e-2
+form B, m_star = 0.2, g_A = 4, g_V = 2: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	-3.100842228556e-4
+form B, m_star = 0.2, g_A = 4, g_V = 2: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form B, m_star = 0.2, g_A = 4, g_V = 2: 1S0 of (+)(-), root mean square momentum of the bound state	2.970394702244e-1
+form A, m_star = 0.3, g_A = 0.25, g_V = 0: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-4.818729060062e-3
+form A, m_star = 0.3, g_A = 0.25, g_V = 0: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	1.862538012709e-9
+form A, m_star = 0.3, g_A = 0.25, g_V = 0: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form A, m_star = 0.3, g_A = 0.25, g_V = 0: 1S0 of (+)(-), root mean square momentum of the bound state	2.296449931626e-1
+form A, m_star = 0.3, g_A = 0.5, g_V = 0: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-5.873030230001e-3
+form A, m_star = 0.3, g_A = 0.5, g_V = 0: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	1.862543230757e-9
+form A, m_star = 0.3, g_A = 0.5, g_V = 0: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form A, m_star = 0.3, g_A = 0.5, g_V = 0: 1S0 of (+)(-), root mean square momentum of the bound state	2.385026778839e-1
+form A, m_star = 0.3, g_A = 1, g_V = 0: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-9.943571451529e-3
+form A, m_star = 0.3, g_A = 1, g_V = 0: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	1.862552223564e-9
+form A, m_star = 0.3, g_A = 1, g_V = 0: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form A, m_star = 0.3, g_A = 1, g_V = 0: 1S0 of (+)(-), root mean square momentum of the bound state	2.657120000539e-1
+form A, m_star = 0.3, g_A = 2, g_V = 0: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-2.673886167731e-2
+form A, m_star = 0.3, g_A = 2, g_V = 0: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	1.862564769084e-9
+form A, m_star = 0.3, g_A = 2, g_V = 0: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form A, m_star = 0.3, g_A = 2, g_V = 0: 1S0 of (+)(-), root mean square momentum of the bound state	3.291116678355e-1
+form A, m_star = 0.3, g_A = 4, g_V = 0: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-9.583886849783e-2
+form A, m_star = 0.3, g_A = 4, g_V = 0: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	1.862578535849e-9
+form A, m_star = 0.3, g_A = 4, g_V = 0: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form A, m_star = 0.3, g_A = 4, g_V = 0: 1S0 of (+)(-), root mean square momentum of the bound state	4.343025502447e-1
+form B, m_star = 0.3, g_A = 0.25, g_V = 0: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	1.861682141779e-9
+form B, m_star = 0.3, g_A = 0.25, g_V = 0: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	1.862578646872e-9
+form B, m_star = 0.3, g_A = 0.25, g_V = 0: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	1
+form B, m_star = 0.3, g_A = 0.5, g_V = 0: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	1.861557574756e-9
+form B, m_star = 0.3, g_A = 0.5, g_V = 0: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	1.862578757894e-9
+form B, m_star = 0.3, g_A = 0.5, g_V = 0: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	1
+form B, m_star = 0.3, g_A = 1, g_V = 0: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	1.861089615751e-9
+form B, m_star = 0.3, g_A = 1, g_V = 0: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	1.862578424827e-9
+form B, m_star = 0.3, g_A = 1, g_V = 0: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	1
+form B, m_star = 0.3, g_A = 2, g_V = 0: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-1.097123303218e-5
+form B, m_star = 0.3, g_A = 2, g_V = 0: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	1.862578091760e-9
+form B, m_star = 0.3, g_A = 2, g_V = 0: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form B, m_star = 0.3, g_A = 2, g_V = 0: 1S0 of (+)(-), root mean square momentum of the bound state	4.492244349123e-2
+form B, m_star = 0.3, g_A = 4, g_V = 0: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-4.168338954296e-2
+form B, m_star = 0.3, g_A = 4, g_V = 0: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	1.862578535849e-9
+form B, m_star = 0.3, g_A = 4, g_V = 0: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form B, m_star = 0.3, g_A = 4, g_V = 0: 1S0 of (+)(-), root mean square momentum of the bound state	3.670777723337e-1
+form A, m_star = 0.3, g_A = 0.25, g_V = 0.5: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-6.124144033607e-3
+form A, m_star = 0.3, g_A = 0.25, g_V = 0.5: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	-1.859568247720e-6
+form A, m_star = 0.3, g_A = 0.25, g_V = 0.5: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form A, m_star = 0.3, g_A = 0.25, g_V = 0.5: 1S0 of (+)(-), root mean square momentum of the bound state	2.405404035030e-1
+form A, m_star = 0.3, g_A = 0.5, g_V = 0.5: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-7.250712172750e-3
+form A, m_star = 0.3, g_A = 0.5, g_V = 0.5: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	-1.858803610921e-6
+form A, m_star = 0.3, g_A = 0.5, g_V = 0.5: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form A, m_star = 0.3, g_A = 0.5, g_V = 0.5: 1S0 of (+)(-), root mean square momentum of the bound state	2.485036690725e-1
+form A, m_star = 0.3, g_A = 1, g_V = 0.5: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-1.154964823355e-2
+form A, m_star = 0.3, g_A = 1, g_V = 0.5: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	-1.857932108718e-6
+form A, m_star = 0.3, g_A = 1, g_V = 0.5: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form A, m_star = 0.3, g_A = 1, g_V = 0.5: 1S0 of (+)(-), root mean square momentum of the bound state	2.736057502421e-1
+form A, m_star = 0.3, g_A = 2, g_V = 0.5: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-2.889822647686e-2
+form A, m_star = 0.3, g_A = 2, g_V = 0.5: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	-1.856825105895e-6
+form A, m_star = 0.3, g_A = 2, g_V = 0.5: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form A, m_star = 0.3, g_A = 2, g_V = 0.5: 1S0 of (+)(-), root mean square momentum of the bound state	3.339914974911e-1
+form A, m_star = 0.3, g_A = 4, g_V = 0.5: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-9.890346485649e-2
+form A, m_star = 0.3, g_A = 4, g_V = 0.5: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	-1.855521686966e-6
+form A, m_star = 0.3, g_A = 4, g_V = 0.5: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form A, m_star = 0.3, g_A = 4, g_V = 0.5: 1S0 of (+)(-), root mean square momentum of the bound state	4.365500172738e-1
+form B, m_star = 0.3, g_A = 0.25, g_V = 0.5: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-1.931066918148e-6
+form B, m_star = 0.3, g_A = 0.25, g_V = 0.5: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	-1.854524562472e-6
+form B, m_star = 0.3, g_A = 0.25, g_V = 0.5: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form B, m_star = 0.3, g_A = 0.25, g_V = 0.5: 1S0 of (+)(-), root mean square momentum of the bound state	8.809821062119e-4
+form B, m_star = 0.3, g_A = 0.5, g_V = 0.5: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-1.945310340146e-6
+form B, m_star = 0.3, g_A = 0.5, g_V = 0.5: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	-1.853948757069e-6
+form B, m_star = 0.3, g_A = 0.5, g_V = 0.5: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form B, m_star = 0.3, g_A = 0.5, g_V = 0.5: 1S0 of (+)(-), root mean square momentum of the bound state	9.193088047259e-4
+form B, m_star = 0.3, g_A = 1, g_V = 0.5: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-2.000431321147e-6
+form B, m_star = 0.3, g_A = 1, g_V = 0.5: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	-1.853431267462e-6
+form B, m_star = 0.3, g_A = 1, g_V = 0.5: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form B, m_star = 0.3, g_A = 1, g_V = 0.5: 1S0 of (+)(-), root mean square momentum of the bound state	1.116183609007e-3
+form B, m_star = 0.3, g_A = 2, g_V = 0.5: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-2.420233933044e-4
+form B, m_star = 0.3, g_A = 2, g_V = 0.5: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	-1.852939475411e-6
+form B, m_star = 0.3, g_A = 2, g_V = 0.5: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form B, m_star = 0.3, g_A = 2, g_V = 0.5: 1S0 of (+)(-), root mean square momentum of the bound state	9.071017928517e-2
+form B, m_star = 0.3, g_A = 4, g_V = 0.5: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-4.423775728107e-2
+form B, m_star = 0.3, g_A = 4, g_V = 0.5: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	-1.852567236504e-6
+form B, m_star = 0.3, g_A = 4, g_V = 0.5: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form B, m_star = 0.3, g_A = 4, g_V = 0.5: 1S0 of (+)(-), root mean square momentum of the bound state	3.710735514549e-1
+form A, m_star = 0.3, g_A = 0.25, g_V = 1: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-1.054560350379e-2
+form A, m_star = 0.3, g_A = 0.25, g_V = 1: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	-3.004158848263e-5
+form A, m_star = 0.3, g_A = 0.25, g_V = 1: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form A, m_star = 0.3, g_A = 0.25, g_V = 1: 1S0 of (+)(-), root mean square momentum of the bound state	2.680167619303e-1
+form A, m_star = 0.3, g_A = 0.5, g_V = 1: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-1.185664355848e-2
+form A, m_star = 0.3, g_A = 0.5, g_V = 1: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	-2.995788366156e-5
+form A, m_star = 0.3, g_A = 0.5, g_V = 1: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form A, m_star = 0.3, g_A = 0.5, g_V = 1: 1S0 of (+)(-), root mean square momentum of the bound state	2.741899065139e-1
+form A, m_star = 0.3, g_A = 1, g_V = 1: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-1.675830839482e-2
+form A, m_star = 0.3, g_A = 1, g_V = 1: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	-2.987413972244e-5
+form A, m_star = 0.3, g_A = 1, g_V = 1: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form A, m_star = 0.3, g_A = 1, g_V = 1: 1S0 of (+)(-), root mean square momentum of the bound state	2.946853864161e-1
+form A, m_star = 0.3, g_A = 2, g_V = 1: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-3.562986800292e-2
+form A, m_star = 0.3, g_A = 2, g_V = 1: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	-2.978574503321e-5
+form A, m_star = 0.3, g_A = 2, g_V = 1: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form A, m_star = 0.3, g_A = 2, g_V = 1: 1S0 of (+)(-), root mean square momentum of the bound state	3.476437805396e-1
+form A, m_star = 0.3, g_A = 4, g_V = 1: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-1.082087596705e-1
+form A, m_star = 0.3, g_A = 4, g_V = 1: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	-2.969337810121e-5
+form A, m_star = 0.3, g_A = 4, g_V = 1: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form A, m_star = 0.3, g_A = 4, g_V = 1: 1S0 of (+)(-), root mean square momentum of the bound state	4.430400078935e-1
+form B, m_star = 0.3, g_A = 0.25, g_V = 1: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-3.601567821365e-5
+form B, m_star = 0.3, g_A = 0.25, g_V = 1: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	-2.971481186309e-5
+form B, m_star = 0.3, g_A = 0.25, g_V = 1: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form B, m_star = 0.3, g_A = 0.25, g_V = 1: 1S0 of (+)(-), root mean square momentum of the bound state	5.995038850300e-3
+form B, m_star = 0.3, g_A = 0.5, g_V = 1: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-3.797904830039e-5
+form B, m_star = 0.3, g_A = 0.5, g_V = 1: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	-2.964562440388e-5
+form B, m_star = 0.3, g_A = 0.5, g_V = 1: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form B, m_star = 0.3, g_A = 0.5, g_V = 1: 1S0 of (+)(-), root mean square momentum of the bound state	7.034625890922e-3
+form B, m_star = 0.3, g_A = 1, g_V = 1: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-4.857103439537e-5
+form B, m_star = 0.3, g_A = 1, g_V = 1: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	-2.958727684810e-5
+form B, m_star = 0.3, g_A = 1, g_V = 1: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form B, m_star = 0.3, g_A = 1, g_V = 1: 1S0 of (+)(-), root mean square momentum of the bound state	1.323669945066e-2
+form B, m_star = 0.3, g_A = 2, g_V = 1: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-1.884925103142e-3
+form B, m_star = 0.3, g_A = 2, g_V = 1: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	-2.954046235837e-5
+form B, m_star = 0.3, g_A = 2, g_V = 1: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form B, m_star = 0.3, g_A = 2, g_V = 1: 1S0 of (+)(-), root mean square momentum of the bound state	1.514537986624e-1
+form B, m_star = 0.3, g_A = 4, g_V = 1: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-5.210656276731e-2
+form B, m_star = 0.3, g_A = 4, g_V = 1: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	-2.950851144357e-5
+form B, m_star = 0.3, g_A = 4, g_V = 1: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form B, m_star = 0.3, g_A = 4, g_V = 1: 1S0 of (+)(-), root mean square momentum of the bound state	3.823655654125e-1
+form A, m_star = 0.3, g_A = 0.25, g_V = 2: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-3.385847907148e-2
+form A, m_star = 0.3, g_A = 0.25, g_V = 2: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	-5.061699468095e-4
+form A, m_star = 0.3, g_A = 0.25, g_V = 2: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form A, m_star = 0.3, g_A = 0.25, g_V = 2: 1S0 of (+)(-), root mean square momentum of the bound state	3.407315692073e-1
+form A, m_star = 0.3, g_A = 0.5, g_V = 2: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-3.565477588377e-2
+form A, m_star = 0.3, g_A = 0.5, g_V = 2: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	-5.010078799785e-4
+form A, m_star = 0.3, g_A = 0.5, g_V = 2: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form A, m_star = 0.3, g_A = 0.5, g_V = 2: 1S0 of (+)(-), root mean square momentum of the bound state	3.440431786139e-1
+form A, m_star = 0.3, g_A = 1, g_V = 2: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-4.224127946413e-2
+form A, m_star = 0.3, g_A = 1, g_V = 2: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	-4.937094041105e-4
+form A, m_star = 0.3, g_A = 1, g_V = 2: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form A, m_star = 0.3, g_A = 1, g_V = 2: 1S0 of (+)(-), root mean square momentum of the bound state	3.559855307708e-1
+form A, m_star = 0.3, g_A = 2, g_V = 2: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-6.577257725299e-2
+form A, m_star = 0.3, g_A = 2, g_V = 2: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	-4.855244373014e-4
+form A, m_star = 0.3, g_A = 2, g_V = 2: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form A, m_star = 0.3, g_A = 2, g_V = 2: 1S0 of (+)(-), root mean square momentum of the bound state	3.915203670244e-1
+form A, m_star = 0.3, g_A = 4, g_V = 2: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-1.469236086407e-1
+form A, m_star = 0.3, g_A = 4, g_V = 2: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	-4.777845126569e-4
+form A, m_star = 0.3, g_A = 4, g_V = 2: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form A, m_star = 0.3, g_A = 4, g_V = 2: 1S0 of (+)(-), root mean square momentum of the bound state	4.657985602035e-1
+form B, m_star = 0.3, g_A = 0.25, g_V = 2: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-2.183692262377e-3
+form B, m_star = 0.3, g_A = 0.25, g_V = 2: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	-4.847001069899e-4
+form B, m_star = 0.3, g_A = 0.25, g_V = 2: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form B, m_star = 0.3, g_A = 0.25, g_V = 2: 1S0 of (+)(-), root mean square momentum of the bound state	1.159491588336e-1
+form B, m_star = 0.3, g_A = 0.5, g_V = 2: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-2.651421204287e-3
+form B, m_star = 0.3, g_A = 0.5, g_V = 2: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	-4.805116891836e-4
+form B, m_star = 0.3, g_A = 0.5, g_V = 2: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form B, m_star = 0.3, g_A = 0.5, g_V = 2: 1S0 of (+)(-), root mean square momentum of the bound state	1.284181954476e-1
+form B, m_star = 0.3, g_A = 1, g_V = 2: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-4.738258959964e-3
+form B, m_star = 0.3, g_A = 1, g_V = 2: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	-4.751781092867e-4
+form B, m_star = 0.3, g_A = 1, g_V = 2: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form B, m_star = 0.3, g_A = 1, g_V = 2: 1S0 of (+)(-), root mean square momentum of the bound state	1.692785867563e-1
+form B, m_star = 0.3, g_A = 2, g_V = 2: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-1.704930936849e-2
+form B, m_star = 0.3, g_A = 2, g_V = 2: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	-4.701284973910e-4
+form B, m_star = 0.3, g_A = 2, g_V = 2: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form B, m_star = 0.3, g_A = 2, g_V = 2: 1S0 of (+)(-), root mean square momentum of the bound state	2.701277468355e-1
+form B, m_star = 0.3, g_A = 4, g_V = 2: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-8.621113169392e-2
+form B, m_star = 0.3, g_A = 4, g_V = 2: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	-4.665394552584e-4
+form B, m_star = 0.3, g_A = 4, g_V = 2: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form B, m_star = 0.3, g_A = 4, g_V = 2: 1S0 of (+)(-), root mean square momentum of the bound state	4.195606402975e-1
+form A, m_star = 0.5, g_A = 0.25, g_V = 0: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-9.048654917104e-2
+form A, m_star = 0.5, g_A = 0.25, g_V = 0: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	1.117450798560e-9
+form A, m_star = 0.5, g_A = 0.25, g_V = 0: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form A, m_star = 0.5, g_A = 0.25, g_V = 0: 1S0 of (+)(-), root mean square momentum of the bound state	4.793891613078e-1
+form A, m_star = 0.5, g_A = 0.5, g_V = 0: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-9.307805705452e-2
+form A, m_star = 0.5, g_A = 0.5, g_V = 0: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	1.117459902389e-9
+form A, m_star = 0.5, g_A = 0.5, g_V = 0: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form A, m_star = 0.5, g_A = 0.5, g_V = 0: 1S0 of (+)(-), root mean square momentum of the bound state	4.808920463038e-1
+form A, m_star = 0.5, g_A = 1, g_V = 0: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-1.024334965006e-1
+form A, m_star = 0.5, g_A = 1, g_V = 0: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	1.117473225065e-9
+form A, m_star = 0.5, g_A = 1, g_V = 0: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form A, m_star = 0.5, g_A = 1, g_V = 0: 1S0 of (+)(-), root mean square momentum of the bound state	4.865048476834e-1
+form A, m_star = 0.5, g_A = 2, g_V = 0: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-1.336262558668e-1
+form A, m_star = 0.5, g_A = 2, g_V = 0: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	1.117495429526e-9
+form A, m_star = 0.5, g_A = 2, g_V = 0: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form A, m_star = 0.5, g_A = 2, g_V = 0: 1S0 of (+)(-), root mean square momentum of the bound state	5.043897048530e-1
+form A, m_star = 0.5, g_A = 4, g_V = 0: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-2.246606185644e-1
+form A, m_star = 0.5, g_A = 4, g_V = 0: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	1.117522963057e-9
+form A, m_star = 0.5, g_A = 4, g_V = 0: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form A, m_star = 0.5, g_A = 4, g_V = 0: 1S0 of (+)(-), root mean square momentum of the bound state	5.450826093705e-1
+form B, m_star = 0.5, g_A = 0.25, g_V = 0: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-4.776719088140e-2
+form B, m_star = 0.5, g_A = 0.25, g_V = 0: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	1.117502090864e-9
+form B, m_star = 0.5, g_A = 0.25, g_V = 0: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form B, m_star = 0.5, g_A = 0.25, g_V = 0: 1S0 of (+)(-), root mean square momentum of the bound state	4.343354793285e-1
+form B, m_star = 0.5, g_A = 0.5, g_V = 0: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-5.035465605297e-2
+form B, m_star = 0.5, g_A = 0.5, g_V = 0: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	1.117505865622e-9
+form B, m_star = 0.5, g_A = 0.5, g_V = 0: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form B, m_star = 0.5, g_A = 0.5, g_V = 0: 1S0 of (+)(-), root mean square momentum of the bound state	4.372538396460e-1
+form B, m_star = 0.5, g_A = 1, g_V = 0: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-5.971611436361e-2
+form B, m_star = 0.5, g_A = 1, g_V = 0: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	1.117513637183e-9
+form B, m_star = 0.5, g_A = 1, g_V = 0: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form B, m_star = 0.5, g_A = 1, g_V = 0: 1S0 of (+)(-), root mean square momentum of the bound state	4.475893791050e-1
+form B, m_star = 0.5, g_A = 2, g_V = 0: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-9.141948579322e-2
+form B, m_star = 0.5, g_A = 2, g_V = 0: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	1.117528070083e-9
+form B, m_star = 0.5, g_A = 2, g_V = 0: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form B, m_star = 0.5, g_A = 2, g_V = 0: 1S0 of (+)(-), root mean square momentum of the bound state	4.769215092774e-1
+form B, m_star = 0.5, g_A = 4, g_V = 0: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-1.864834849491e-1
+form B, m_star = 0.5, g_A = 4, g_V = 0: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	1.117543391160e-9
+form B, m_star = 0.5, g_A = 4, g_V = 0: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form B, m_star = 0.5, g_A = 4, g_V = 0: 1S0 of (+)(-), root mean square momentum of the bound state	5.330054256844e-1
+form A, m_star = 0.5, g_A = 0.25, g_V = 0.5: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-9.349170594446e-2
+form A, m_star = 0.5, g_A = 0.25, g_V = 0.5: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	-3.130582304389e-6
+form A, m_star = 0.5, g_A = 0.25, g_V = 0.5: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form A, m_star = 0.5, g_A = 0.25, g_V = 0.5: 1S0 of (+)(-), root mean square momentum of the bound state	4.814700977394e-1
+form A, m_star = 0.5, g_A = 0.5, g_V = 0.5: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-9.609384880135e-2
+form A, m_star = 0.5, g_A = 0.5, g_V = 0.5: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	-3.126181986723e-6
+form A, m_star = 0.5, g_A = 0.5, g_V = 0.5: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form A, m_star = 0.5, g_A = 0.5, g_V = 0.5: 1S0 of (+)(-), root mean square momentum of the bound state	4.829358373086e-1
+form A, m_star = 0.5, g_A = 1, g_V = 0.5: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-1.054889002653e-1
+form A, m_star = 0.5, g_A = 1, g_V = 0.5: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	-3.120088134190e-6
+form A, m_star = 0.5, g_A = 1, g_V = 0.5: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form A, m_star = 0.5, g_A = 1, g_V = 0.5: 1S0 of (+)(-), root mean square momentum of the bound state	4.884181433684e-1
+form A, m_star = 0.5, g_A = 2, g_V = 0.5: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-1.368031221173e-1
+form A, m_star = 0.5, g_A = 2, g_V = 0.5: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	-3.111589546911e-6
+form A, m_star = 0.5, g_A = 2, g_V = 0.5: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form A, m_star = 0.5, g_A = 2, g_V = 0.5: 1S0 of (+)(-), root mean square momentum of the bound state	5.059475805784e-1
+form A, m_star = 0.5, g_A = 4, g_V = 0.5: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-2.280869748897e-1
+form A, m_star = 0.5, g_A = 4, g_V = 0.5: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	-3.101805197581e-6
+form A, m_star = 0.5, g_A = 4, g_V = 0.5: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form A, m_star = 0.5, g_A = 4, g_V = 0.5: 1S0 of (+)(-), root mean square momentum of the bound state	5.460507750189e-1
+form B, m_star = 0.5, g_A = 0.25, g_V = 0.5: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-5.048534135825e-2
+form B, m_star = 0.5, g_A = 0.25, g_V = 0.5: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	-3.112618575996e-6
+form B, m_star = 0.5, g_A = 0.25, g_V = 0.5: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form B, m_star = 0.5, g_A = 0.25, g_V = 0.5: 1S0 of (+)(-), root mean square momentum of the bound state	4.377552474706e-1
+form B, m_star = 0.5, g_A = 0.5, g_V = 0.5: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-5.309441062122e-2
+form B, m_star = 0.5, g_A = 0.5, g_V = 0.5: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	-3.109311090821e-6
+form B, m_star = 0.5, g_A = 0.5, g_V = 0.5: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form B, m_star = 0.5, g_A = 0.5, g_V = 0.5: 1S0 of (+)(-), root mean square momentum of the bound state	4.405640111954e-1
+form B, m_star = 0.5, g_A = 1, g_V = 0.5: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-6.253199040546e-2
+form B, m_star = 0.5, g_A = 1, g_V = 0.5: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	-3.105251546898e-6
+form B, m_star = 0.5, g_A = 1, g_V = 0.5: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form B, m_star = 0.5, g_A = 1, g_V = 0.5: 1S0 of (+)(-), root mean square momentum of the bound state	4.505467203364e-1
+form B, m_star = 0.5, g_A = 2, g_V = 0.5: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-9.444221920194e-2
+form B, m_star = 0.5, g_A = 2, g_V = 0.5: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	-3.100066044537e-6
+form B, m_star = 0.5, g_A = 2, g_V = 0.5: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form B, m_star = 0.5, g_A = 2, g_V = 0.5: 1S0 of (+)(-), root mean square momentum of the bound state	4.790837981862e-1
+form B, m_star = 0.5, g_A = 4, g_V = 0.5: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-1.898589159336e-1
+form B, m_star = 0.5, g_A = 4, g_V = 0.5: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	-3.094518979729e-6
+form B, m_star = 0.5, g_A = 4, g_V = 0.5: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form B, m_star = 0.5, g_A = 4, g_V = 0.5: 1S0 of (+)(-), root mean square momentum of the bound state	5.341650337392e-1
+form A, m_star = 0.5, g_A = 0.25, g_V = 1: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-1.025926049650e-1
+form A, m_star = 0.5, g_A = 0.25, g_V = 1: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	-5.246623558131e-5
+form A, m_star = 0.5, g_A = 0.25, g_V = 1: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form A, m_star = 0.5, g_A = 0.25, g_V = 1: 1S0 of (+)(-), root mean square momentum of the bound state	4.874523411119e-1
+form A, m_star = 0.5, g_A = 0.5, g_V = 1: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-1.052252375385e-1
+form A, m_star = 0.5, g_A = 0.5, g_V = 1: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	-5.204200101971e-5
+form A, m_star = 0.5, g_A = 0.5, g_V = 1: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form A, m_star = 0.5, g_A = 0.5, g_V = 1: 1S0 of (+)(-), root mean square momentum of the bound state	4.888159511459e-1
+form A, m_star = 0.5, g_A = 1, g_V = 1: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-1.147328560308e-1
+form A, m_star = 0.5, g_A = 1, g_V = 1: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	-5.149555600648e-5
+form A, m_star = 0.5, g_A = 1, g_V = 1: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form A, m_star = 0.5, g_A = 1, g_V = 1: 1S0 of (+)(-), root mean square momentum of the bound state	4.939364981332e-1
+form A, m_star = 0.5, g_A = 2, g_V = 1: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-1.463944713398e-1
+form A, m_star = 0.5, g_A = 2, g_V = 1: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	-5.082011663382e-5
+form A, m_star = 0.5, g_A = 2, g_V = 1: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form A, m_star = 0.5, g_A = 2, g_V = 1: 1S0 of (+)(-), root mean square momentum of the bound state	5.104685711344e-1
+form A, m_star = 0.5, g_A = 4, g_V = 1: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-2.383997230214e-1
+form A, m_star = 0.5, g_A = 4, g_V = 1: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	-5.011227280360e-5
+form A, m_star = 0.5, g_A = 4, g_V = 1: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form A, m_star = 0.5, g_A = 4, g_V = 1: 1S0 of (+)(-), root mean square momentum of the bound state	5.488862331286e-1
+form B, m_star = 0.5, g_A = 0.25, g_V = 1: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-5.878651593053e-2
+form B, m_star = 0.5, g_A = 0.25, g_V = 1: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	-5.115981685588e-5
+form B, m_star = 0.5, g_A = 0.25, g_V = 1: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form B, m_star = 0.5, g_A = 0.25, g_V = 1: 1S0 of (+)(-), root mean square momentum of the bound state	4.473622709327e-1
+form B, m_star = 0.5, g_A = 0.5, g_V = 1: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-6.145585278280e-2
+form B, m_star = 0.5, g_A = 0.5, g_V = 1: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	-5.083378192550e-5
+form B, m_star = 0.5, g_A = 0.5, g_V = 1: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form B, m_star = 0.5, g_A = 0.5, g_V = 1: 1S0 of (+)(-), root mean square momentum of the bound state	4.498847448684e-1
+form B, m_star = 0.5, g_A = 1, g_V = 1: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-7.110489053840e-2
+form B, m_star = 0.5, g_A = 1, g_V = 1: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	-5.046018246491e-5
+form B, m_star = 0.5, g_A = 1, g_V = 1: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form B, m_star = 0.5, g_A = 1, g_V = 1: 1S0 of (+)(-), root mean square momentum of the bound state	4.589299041188e-1
+form B, m_star = 0.5, g_A = 2, g_V = 1: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-1.035975880521e-1
+form B, m_star = 0.5, g_A = 2, g_V = 1: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	-5.004399987074e-5
+form B, m_star = 0.5, g_A = 2, g_V = 1: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form B, m_star = 0.5, g_A = 2, g_V = 1: 1S0 of (+)(-), root mean square momentum of the bound state	4.852973939772e-1
+form B, m_star = 0.5, g_A = 4, g_V = 1: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-2.000260558757e-1
+form B, m_star = 0.5, g_A = 4, g_V = 1: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	-4.964046053935e-5
+form B, m_star = 0.5, g_A = 4, g_V = 1: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form B, m_star = 0.5, g_A = 4, g_V = 1: 1S0 of (+)(-), root mean square momentum of the bound state	5.375493616979e-1
+form A, m_star = 0.5, g_A = 0.25, g_V = 2: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-1.401298511177e-1
+form A, m_star = 0.5, g_A = 0.25, g_V = 2: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	-1.042266434917e-3
+form A, m_star = 0.5, g_A = 0.25, g_V = 2: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form A, m_star = 0.5, g_A = 0.25, g_V = 2: 1S0 of (+)(-), root mean square momentum of the bound state	5.081587129237e-1
+form A, m_star = 0.5, g_A = 0.5, g_V = 2: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-1.428625274223e-1
+form A, m_star = 0.5, g_A = 0.5, g_V = 2: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	-1.017632357729e-3
+form A, m_star = 0.5, g_A = 0.5, g_V = 2: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form A, m_star = 0.5, g_A = 0.5, g_V = 2: 1S0 of (+)(-), root mean square momentum of the bound state	5.092126882388e-1
+form A, m_star = 0.5, g_A = 1, g_V = 2: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-1.527431828521e-1
+form A, m_star = 0.5, g_A = 1, g_V = 2: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	-9.709001300614e-4
+form A, m_star = 0.5, g_A = 1, g_V = 2: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form A, m_star = 0.5, g_A = 1, g_V = 2: 1S0 of (+)(-), root mean square momentum of the bound state	5.132205124936e-1
+form A, m_star = 0.5, g_A = 2, g_V = 2: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-1.855807514351e-1
+form A, m_star = 0.5, g_A = 2, g_V = 2: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	-9.059841347825e-4
+form A, m_star = 0.5, g_A = 2, g_V = 2: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form A, m_star = 0.5, g_A = 2, g_V = 2: 1S0 of (+)(-), root mean square momentum of the bound state	5.265714862688e-1
+form A, m_star = 0.5, g_A = 4, g_V = 2: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-2.801169918795e-1
+form A, m_star = 0.5, g_A = 4, g_V = 2: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	-8.429203901685e-4
+form A, m_star = 0.5, g_A = 4, g_V = 2: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form A, m_star = 0.5, g_A = 4, g_V = 2: 1S0 of (+)(-), root mean square momentum of the bound state	5.592927059907e-1
+form B, m_star = 0.5, g_A = 0.25, g_V = 2: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-9.383710050123e-2
+form B, m_star = 0.5, g_A = 0.25, g_V = 2: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	-9.352428334795e-4
+form B, m_star = 0.5, g_A = 0.25, g_V = 2: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form B, m_star = 0.5, g_A = 0.25, g_V = 2: 1S0 of (+)(-), root mean square momentum of the bound state	4.785311328398e-1
+form B, m_star = 0.5, g_A = 0.5, g_V = 2: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-9.668985489875e-2
+form B, m_star = 0.5, g_A = 0.5, g_V = 2: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	-9.175431285406e-4
+form B, m_star = 0.5, g_A = 0.5, g_V = 2: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form B, m_star = 0.5, g_A = 0.5, g_V = 2: 1S0 of (+)(-), root mean square momentum of the bound state	4.802953888869e-1
+form B, m_star = 0.5, g_A = 1, g_V = 2: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-1.069945876904e-1
+form B, m_star = 0.5, g_A = 1, g_V = 2: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	-8.868440435404e-4
+form B, m_star = 0.5, g_A = 1, g_V = 2: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form B, m_star = 0.5, g_A = 1, g_V = 2: 1S0 of (+)(-), root mean square momentum of the bound state	4.867757091019e-1
+form B, m_star = 0.5, g_A = 2, g_V = 2: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-1.413666876252e-1
+form B, m_star = 0.5, g_A = 2, g_V = 2: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	-8.475398826739e-4
+form B, m_star = 0.5, g_A = 2, g_V = 2: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form B, m_star = 0.5, g_A = 2, g_V = 2: 1S0 of (+)(-), root mean square momentum of the bound state	5.067615908305e-1
+form B, m_star = 0.5, g_A = 4, g_V = 2: 1S0 of (+)(-), lowest eigenvalue minus 2 m_star	-2.412541953822e-1
+form B, m_star = 0.5, g_A = 4, g_V = 2: lowest eigenvalue minus 2 m_star of all other blocks of both pairs	-8.112430231226e-4
+form B, m_star = 0.5, g_A = 4, g_V = 2: outcome (0 = 1S0 of (+)(-) bound and lowest, 1 = nothing bound, 2 = another block lowest)	0
+form B, m_star = 0.5, g_A = 4, g_V = 2: 1S0 of (+)(-), root mean square momentum of the bound state	5.498266516291e-1
+form A: parameter sets with 1S0 of (+)(-) bound and lowest	78
+form A: parameter sets with no bound state	2
+form A: parameter sets with another block lowest	0
+form A: parameter sets with a bound like pair	0
+form B: parameter sets with 1S0 of (+)(-) bound and lowest	68
+form B: parameter sets with no bound state	12
+form B: parameter sets with another block lowest	0
+form B: parameter sets with a bound like pair	0
+check B1	verified -- I(m), J(m) by quadrature against the closed forms, and G_c = pi^2: largest relative deviation 1.75e-15
+check B2	verified -- the minimum of E(m) along m_+ = m_- lies at the m_star of the gap equation (scan step 7.5e-4), for every m_star
+check B3	verified -- sum |u^dagger gammaCh v|^2 = 2 m^2/eps^2 and sum |u^dagger v|^2 = 0 from explicit spinors (4 masses, 3 momenta): largest deviation 3.89e-16
+check C1	verified -- the functions of the direction are orthonormal: largest deviation 1.09e-14
+check C2	verified -- numerators interpolated from 12 points in x against direct values (3 pairs of momenta, 4 values of x): largest relative deviation 6.59e-16
+check C3	verified -- U_cc'(q,k) = U_c'c(k,q) for every piece of the kernel, both forms (largest relative deviation 2.47e-14); imaginary parts at most 4.89e-16
+check C5	verified -- no element connects channels of different parity or spin (both forms): largest such element 3.60e-15
+check C4	verified -- slow-particle kernels of 1S0 and 3S1 (form A) against their closed forms: largest relative deviation 4.57e-15
+check C6	verified -- like pairs: exchange kernel = (-1)^(L+S+1) x direct kernel in every block, for the axial boson of both forms and the vector boson (3 pairs of momenta): largest relative deviation 1.09e-14
+check C9	verified -- Int_0^1 (k/q) L(q,k) dk by quadrature against 1 + ((1-q^2)/(2q)) ln((1+q)/(1-q)) (5 values of q): largest relative deviation 3.87e-11
+check C12	verified -- on the mass shell (|q| = |k|, 2 masses, 3 momenta, 12 angles) p_i p_j S_ij = 4 m_star^2 c <beta i gammaCh>_1 <beta i gammaCh>_2 in every channel pair: largest deviation relative to the largest |p_i p_j S_ij| 4.71e-15
+check C7	verified -- hydrogen test with the subtraction of the singularity: largest relative deviation 5.63e-4
+check C8	verified -- lowest eigenvalue by the QL algorithm against bisection (hydrogen matrix and eight blocks of both forms with g_A = 1): largest difference 3.34e-14
+check C10	verified -- wherever a block has an eigenvalue below the threshold, N = 96 and N = 128 agree to a relative 1e-3 or an absolute 1e-9 (both forms, all parameter sets)
+check C11	verified -- largest part of the norm of a state counted as bound at the smallest grid momentum: 7.28e-6 (form B m_star 0.3 g_A 2 g_V 0 (+)(-) 1S0)
+check C3b	verified -- imaginary parts of all numerators on all grids at most 9.78e-16

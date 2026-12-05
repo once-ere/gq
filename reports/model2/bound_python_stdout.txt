@@ -1,0 +1,10 @@
+P1, P2, P4 done (0.0 s)
+grid for g_V = 0.0 done (4.5 s)
+grid for g_V = 1.0 done (9.4 s)
+P1   verified  G and f against the Rust table: largest relative deviation 4.54e-13; Simpson's I(m), J(m) against the closed forms: 1.03e-14
+P2   verified  sum |u^dagger gammaCh v|^2 = 2 m^2/eps^2, sum |u^dagger v|^2 = 0 (3 masses, 2 momenta): largest deviation 3.89e-16
+P4   verified  numerators fitted through 10 points against the direct value at x = 0.37 (2 pairs of momenta): largest relative deviation 5.59e-15
+P3   verified  the two lowest eigenvalues of 104 blocks (N = 24) against the Rust program: largest |difference|/(1e-12 + 1e-9 |value|) = 1.05e-02 (form A g_A 0.5 g_V 0.0 (+)(-) 3S1-3D1: 4.504438021469e-07 against 4.504437915998e-07)
+ALL CHECKS VERIFIED
+time 9.8 s
+exit 0
