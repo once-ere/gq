@@ -1,0 +1,55 @@
+PROJECT gq: record of a separate reviewer (hard rule E5), taken from the record of the session by
+code/python/audit_extract.py; the brief and the report are unchanged.
+
+reviewer (name given by the application): a74d4a099a1b320d0
+short description given at the start:      Facts read: instructions provenance
+started:                                   2026-12-05T16:43:03 UTC
+report arrived:                            2026-12-05T16:45:31 UTC
+seconds from the start to the report:      148
+
+============================== THE BRIEF ==============================
+
+You are a separate reviewer for PROJECT gq. First read the file /Users/nsh/Developer/github/gq/code/audit/brief_facts.txt and follow it exactly, above all its strict limits (work only inside /Users/nsh/Developer/github/gq, read-only commands, never wolframscript).
+TEXT = /Users/nsh/Developer/github/gq/reports/audit/round3/HANDOFF_GPT_6_2_Sol_INSTRUCTIONS_provenance.part1.txt (the provenance file of the instructions; long listings are left out of this copy and marked). You may read the instructions themselves, build/claims/HANDOFF_GPT_6_2_Sol_INSTRUCTIONS.md, to compare.
+SECTIONS = all. Also report every statement of the text that is not supported by what it prints or by the repository, and every place where the text refers the reader to another file for a definition, a symbol or an equation.
+REPORT = /Users/nsh/Developer/github/gq/reports/audit/round3/HANDOFF_GPT_6_2_Sol_INSTRUCTIONS_provenance.report.txt
+Known, and not to be reported: Sections 6 and 7 say that the reading and the run after the commit were under way; the files of this build are not yet committed.
+You have 360 seconds from now; a timer will stop you without warning. Write to REPORT early and often, as the brief says.
+
+============================== THE REPORT =============================
+
+done
+
+The report is at /Users/nsh/Developer/github/gq/reports/audit/round3/HANDOFF_GPT_6_2_Sol_INSTRUCTIONS_provenance.report.txt and ends with "END OF REPORT".
+
+Problems found:
+1. Section 5 says three tests fail at build time. The printed build output (reports/handoff/check_turnover_build.out.txt) shows four failures: T6, T7, T9 and T11. The text's two reasons (no reviewer reading yet, not yet committed) explain only T9 and T11.
+   - T6 failed because the instructions had no .tex and no .pdf.
+   - T7 failed because the build gate failed for HANDOFF_GPT_6_2_Sol_INSTRUCTIONS.md and for HANDOFF_GPT_6_2_Sol_provenance.md.
+   - The gate passes now (`claims_gate.py` exits 0 on the instructions), and the rendered file is dated one minute after that output. So Section 8's "the gate passes" holds for the final build, but the count of three is wrong.
+2. Section 5 says the test script "changes nothing in the folder ... uses no network". That is false: line 145 of `code/scripts/check_turnover.sh` (test T11) runs `git fetch -q origin main` against https://github.com/once-ere/gq.git. This uses the network and writes inside .git. The script's own head comment makes the same false claim.
+3. Section 1 names the handoff as "the file `HANDOFF_GPT_6_2_Sol`". No file has exactly that name; only the .md, .tex and .pdf exist. This is minor.
+
+Checked and correct:
+- Every named file and script exists.
+- The line counts, byte sizes and sha256 printed for all four records match.
+- The orders file holds five messages, and the last is at 15:33:33 UTC in the project chat.
+- The first message contains only ASCII. Its Step 2 has ten points, matching the ten table rows in Section 4 of the instructions.
+- Twelve tests are listed at the script's head.
+- The script is printed word for word in Section 8 of the instructions (the sha256 of lines 294–447 equals the script's).
+- The fingerprints in Section 8 match the current files.
+- The fill program cannot read a name with a space (it splits the name on whitespace, line 141).
+- `build_doc.sh` fills the blocks, runs the gate, converts to LaTeX and compiles under a 360-second limit.
+- Sections 0–8 and 1.1–1.6 of the instructions exist.
+
+Places where the text sends the reader to another file:
+- The rules A1–A5, B1–B3, C1–C6, C5, E1–E6 and E5 are not stated in the text.
+- Several sections of the handoff: 2.7, 3.4, 4, 4.1/4.3/4.10, 11, 13 (and question 1 of Section 13).
+- The task items [1]–[8] and the owner's messages 3, 4, 12 and 13.
+- Sections 1.4 and 8 of the instructions.
+- No symbol or equation is sent to another file.
+
+Not checked:
+- The git history: no commit is named, and the files are not yet committed.
+- That every page of the PDF was looked at as an image.
+- The 27-line tool record and the other records left out of my copy, beyond their sizes and hashes.

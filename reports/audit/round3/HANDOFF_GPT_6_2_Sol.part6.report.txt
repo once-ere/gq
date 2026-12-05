@@ -1,0 +1,65 @@
+REPORT OF THE SEPARATE REVIEWER (rule E5), part 6 of 7 of HANDOFF_GPT_6_2_Sol.md
+Files read: the TEXT file and the LEDGER file (23 claims), nothing else.
+
+=== SECTION 8 (8.1 to 8.4) ===
+8.1, 8.2, 8.3 items 1, 6, 7, 8 and 8.4: statements about how the work, the programs and the documents were made; outside the audit. No finding.
+
+F1. Section 8.3 item 5: "the number that they call the mass of the heavy bosons (the second row of claim HG-14) ... at one loop". Category (e).
+    The second row of HG-14 is `m_Y / g_I` (0.0683523), a ratio, not a mass; and HG-14 (text and evidence) says nothing about a one-loop approximation. The short form says more than, and something other than, the claim.
+F2. Section 8.3 item 5: "the pairing strength of the zeugon (claim HG-28) from a static exchange that is screened in the gas of unpaired dark spinors". Category (e).
+    HG-28 states only numbers printed by the Rust and Python programs; neither its text nor its evidence says that the strength comes from a static exchange screened in a gas of unpaired dark spinors. The method attributed to it is not in the claim.
+F3. Section 8.3 item 2 (marked NOT COMPUTED): "might limit the part of the force of the heavy bosons that grows with the square of the transferred momentum". Category (d), also (a).
+    Under the NOT COMPUTED mark the sentence presupposes, as a fact, that the heavy-boson force has a part that grows with the square of the transferred momentum, and that "the treatment for slow particles suggests" stronger binding. Neither is tagged or covered by any ledger entry.
+F4. Section 8.3 item 4: "[HG-41: check J4; in Python]" - the claim itself is covered by J4 (largest deviation 2.81e-06; +F between even, -F between odd combinations). No finding on coverage. Note only: one language; it is a positive statement, so (c) does not apply.
+    The sentence "The computations of the repository include no such part." is a statement about the programs (outside the audit); not counted.
+Section 8: no finding in categories (b), (c), (f).
+
+=== SECTION 9 (incidents) ===
+The table and "What the incidents have in common" are about how the work was done; outside the audit, except the short forms of claims, which I compared with the LEDGER:
+  - incident 5, "the checked form is claim HG-19": consistent with HG-19 (+3/16 kappa_E J_ax J_ax; checks T4, T5). No finding.
+  - incident 6, "the computed number is the first one of claim HG-27": consistent (0.0155133). No finding.
+  - incident 9, "the coupling of claim HG-30 contradicts it" (it = the potential is without influence on the two particles of a pair): HG-30 gives a matrix element of the potential between pair states, and F3 says "not zero". Consistent. No finding.
+F5. Section 9, incident 10: "by claim HG-37 the pair of spin one is bound more strongly". Category (e).
+    HG-37 is restricted: "for every gauge coupling and every radius of the hard core of its tables", "with the central force alone", a two-body result of the Rust program with a hard core. The short form drops all these limits and, placed against "the forces select the pair of the project at low density", applies a two-body vacuum result to a statement about low density, which HG-37 does not contain.
+F6. Section 9, incident 13: "the two-body comparisons with the forces of the model (claims HG-37 and HG-39) went against the pair of spin zero". Category (e), minor.
+    HG-37 and HG-39 are comparisons with a hard core added (radii in units of 1/k_max), not with "the forces of the model" alone; HG-39 gives single points (g_I = 0.5 crossing radius 1.417; g_I = 1, core 1/k_max). The summary "went against the pair of spin zero" is broader than these rows.
+Section 9: no finding in categories (a), (b), (c), (d), (f).
+
+=== SECTION 10 (Lord's paper) ===
+F7. Section 10 item 2: "$\gamma^\mu_{\rm Lord}=\gamma^\mu_{\rm LL}$" [HG-50]. Category (c).
+    An identity ("the same") between Lord's Dirac matrices and those of the project; the entry names one check in one language only (D5, Wolfram).
+F8. Section 10 item 3: "is the turning of the canonical frame of M31 by $\tilde{\mathbf g}$" [HG-51]. Category (b).
+    D3 says "the turning of the canonical frame by g~"; nothing in the entry refers to M31. Further, the identities of HG-51 ("= S_LL(g)", "equals Lord's (S_Lord^dagger)^-1") are "the same" statements checked in Wolfram only (D2, D3, D7): category (c).
+F9. Section 10 item 3: "$\Gamma^{\rm Lord}_\mu=-\Omega_\mu$" [HG-52]. Category (c).
+    An identity (Lord's connection plus the project's connection vanishes) with one check in one language (C0, Wolfram).
+F10. Section 10 item 4: "the printed term has the opposite sign and the derivation $d_a$ in the place of the transformed one" [HG-53]. Category (c).
+    The negative part "with the corrected sign but the old d_a the law fails" is tested only by S4-6 (Wolfram, variant "corrected sign, old d_a -> False"); R4 (Rust) tests printed/old, printed/new and corrected/new, not corrected sign with the old d_a. One language for that negative.
+F11. Section 10 item 4: "The covariance (4.30), (4.31) under a change of representation fails with the printed term" [HG-62]. Categories (b), (c).
+    R5 (Rust) tests (4.31) only; the failure of (4.30) as printed rests on S4-15 (Wolfram) alone.
+F12. Section 10 item 4: "Equation (4.16) fails as printed" [HG-55]. Category (c).
+    A negative statement (the printed law does not hold) with one check in one language (S4-9, Wolfram). No Rust or Python check is named.
+F13. Section 10 item 4: "The extra term of (4.21) to (4.23) fails as printed" [HG-57]. Categories (b), (c).
+    R11 (Rust) tests (4.23) only; for (4.21) and (4.22) the failure rests on S4-13 (Wolfram) alone.
+F14. Section 10 item 4: "Equation (4.51) fails as printed and holds with the opposite sign of its right side" [HG-60]. Category (b).
+    The "says" of S4-30 gives one formula, "exact at x = 0", and does not state which sign is printed nor that the printed form fails; only the verdict string of the evidence line says so. The Wolfram part therefore does not show the comparison; only R14 (Rust) does. "exact at x = 0" is a check at one point.
+F15. Section 10 item 4, all "as printed" parts: e.g. "Equation (4.38) is printed with the free index $\mu$ on its left side and $\rho$ on its right side" [HG-58], "where $1/g$ and `S d_a S^-1` are printed" [HG-54], "printed are $g$ and $\tfrac12$" [HG-56], "(4.48) is printed with $\tfrac12$" [HG-59], "The text at (4.2) allows any linearly independent set" [HG-61]. Category (b).
+    These are statements about what the paper prints. The entries give only program checks, which encode a printed form but cannot test what the paper prints; none cites the paper with a page. For HG-58 the whole claim is of this kind, with one Wolfram check (S4-23).
+F16. Section 10, DEFINITIONS block: "$S$ (a $2\times2$ matrix of determinant 1, a change of representation ...)". Category (d), minor.
+    Presented as a definition of a symbol, it asserts a property of Lord's S in his paper, with no citation and no tag.
+Item 5 ("The result of the project on torsion is claim HG-19 of Section 7.5"): consistent short form. No finding.
+Section 10: no finding in categories (a), (e), (f).
+
+=== SUMMARY BY CATEGORY ===
+(a) F3 (presupposition under a NOT COMPUTED mark, 8.3 item 2). No other finding.
+(b) F8 (HG-51, M31), F11 (HG-62, (4.30)), F13 (HG-57, (4.21),(4.22)), F14 (HG-60, S4-30), F15 ("as printed" parts of HG-54, HG-56, HG-58, HG-59, HG-61).
+(c) F7 (HG-50), F8 (HG-51), F9 (HG-52), F10 (HG-53), F11 (HG-62), F12 (HG-55), F13 (HG-57).
+(d) F3 (8.3 item 2), F16 (definition of Lord's S).
+(e) F1 (HG-14), F2 (HG-28), F5 (HG-37), F6 (HG-37, HG-39; minor).
+(f) No finding: I found no place where the text contradicts itself.
+
+Claims examined and found fully covered (no finding): HG-41, HG-49 (cited, pages 433 and 434).
+Covered except for the general "as printed" point F15: HG-54, HG-56, HG-59, HG-61.
+Claims with findings: HG-50, HG-51, HG-52, HG-53, HG-55, HG-57, HG-58, HG-60, HG-62.
+Claims named only in short form (their own sections are in other parts; I compared only the short forms): HG-19, HG-23, HG-27, HG-30 consistent; HG-14, HG-28, HG-37, HG-39 with findings F1, F2, F5, F6.
+Claims for which I had no time: none (all 23 rows of the LEDGER examined).
+END OF REPORT

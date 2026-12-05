@@ -1,0 +1,64 @@
+REPORT of the separate reviewer (rule E5), part 7 of 7 of HANDOFF_GPT_6_2_Sol.md
+Read: TEXT (Sections 11 to 16) and LEDGER (10 claims: HG-14, HG-16, HG-17, HG-18, HG-24, HG-29, HG-30, HG-31, HG-43, HG-39). Nothing else.
+
+--- Section 11 ---
+11.1-11.3: statements about the order, the tools and how things were made; outside the audit. No finding.
+11.4 "The strength 12 of the reduced pairing interaction (claims HG-17 and HG-18)": (e) checked; HG-17 has the row G_pair = 12, HG-18 has the row 12 of G_pair. Short form does not say more. No finding.
+Section 11: no finding in (a), (b), (c), (d), (e), (f).
+
+--- Section 12 ---
+F1. 12.2, "A dark spinor with a second label would also have more components than the eight of which the author's context and item [8] of the task speak." Category (d) (and (a)).
+    The paragraph is marked "NOT COMPUTED, a question", but this sentence is not a question: it asserts a mathematical result (more than eight components) with no tag.
+F2. 12.5 "... a zeugon that has a mass from the Higgs mechanism. Not examined." and 12.6 "... Not examined." Category (a), weak.
+    The marker used is "Not examined", not the words NOT COMPUTED that the rules require for a statement with no check.
+F3. 12.1, items 1, 2 and 6, e.g. "the lowest state of two dark spinors is the pair of spin zero", "The symmetry breaks to a product that contains SL(2,C) ...". Category (a), weak.
+    Written in the indicative as statements of physics, with no tag and no NOT COMPUTED. The frame ("the tests that a new model has to pass") makes them requirements; strictly, the sentences themselves carry no marker.
+F4. 12 intro, "Where it names a claim of Section 7, that claim stands there with its checks." Category (f), weak.
+    Section 12.3 names "assumption HG-43", whose ledger status is ASSUMED with no checks and no commit; the sentence says every named claim stands with its checks.
+12.2 "the factor that claim HG-16 gives for an isosinglet": (e) checked against HG-16 (-3/4 in an isosinglet, check P3); consistent. No finding.
+12.3 "the currents of the two heavy bosons contain the matrices tau_1 and tau_2 (claim HG-29)": (e) checked; both currents of HG-29 contain tau_1 and tau_2. No finding for (e). See the entry on HG-29 below for (b).
+12.3 "(the comparisons of claim HG-39 were made with a hard core in the place of the cutoff, assumption HG-43)": (e) checked; HG-39 is computed with hard cores, HG-43 is the assumption. No finding.
+12.4 "For the first potential of the model of 5 December the couplings in two channels are in claims HG-30 and HG-31": (e) checked; HG-30 and HG-31 give the couplings of the pair of the project and of a pair of two like members, for V_ds (first form). No finding.
+
+--- Sections 13 and 14 ---
+Questions to the owner, commands, the manuscript, the letters, the quirks of the computer: statements about the repository and the programs; outside the audit. No statement of physics found. No finding in (a) to (f).
+
+--- Section 15 (definitions) ---
+F5. Row of upsilon, upsilon_star, m_star: "mass of the dark spinor after the first breaking", together with the row of theta_star: "with m_star = sqrt(m_ds^2 + upsilon_star^2) by definition"; also "the dark spinor in the basis of the masses after the first breaking". Category (d).
+    Presented as definitions, the two rows together assert a result: that after the first breaking the dark spinor has one common mass, equal to sqrt(m_ds^2 + upsilon_star^2). That is the content of claim HG-29 (checks B3, F1), but the table carries no tag. m_star is defined twice, once as a formula and once as a physical mass.
+F6. Row of r_c: "radius of a hard core that stands for the cutoff". Category (d), weak.
+    Stated as a fact in a definition; it is the assumption HG-43 ("can stand for the momentum cutoff") and is not marked as an assumption here.
+Row of f, f_A, m_Y "(claims HG-14 and HG-24)": (e) checked; the row only says what the documents of the stopped model call these numbers; HG-14 gives f(m_star) and m_Y / g_I, HG-24 gives f_A. Does not say more. No finding.
+Other rows: definitions or conventions; no finding.
+
+--- Section 16 ---
+How the file was made: outside the audit. Note only (not a finding in my categories): the sentence "every statement of physics is a claim with an entry in the ledger, or it is marked NOT COMPUTED, or it was left out" does not hold for F1 and F2 above.
+
+--- The claims named in part 7, against their ledger entries ---
+F7. HG-17, "with the rows mu_N = 0.6 and G_pair = 12 of its table ... the Python program and the Wolfram program print the same gap in their tables". Category (b).
+    The rows mu_N and G_pair are cited only from results_rust.tsv. No evidence shows that the Python and Wolfram tables were made with mu_N = 0.6 and G_pair = 12, so "the same gap" for the same interaction is not covered for those two programs.
+F8. HG-31, "At the benchmark, the rows G_P = 30 and mu_N (benchmark) = 0.6 of its table, the Rust program and the Python program print ...". Category (b).
+    The rows G_P and mu_N are cited only from forces_rust.tsv. Nothing shows that the Python table holds the same benchmark.
+F9. HG-29, "the currents of the heavy bosons are ...". Category (b).
+    Check F1 tests the currents "of Y^1, Y^2". No cited check shows that Y^1 and Y^2 are the heavy bosons, that is, that they and not the zeugon receive the mass. The rest (mass m_star, the two currents, the vector-axial mixture) is covered by F1, B3 and B3b, all in Wolfram.
+F10. HG-39, "the binding energy of 3P0 minus that of the pair of spin one". Category (b), weak.
+    The cited rows say "minus that of 3S1-3D1". By the notation of Section 15, 3P0 is itself a state of total spin one, so "the pair of spin one" does not name exactly what the rows test.
+F11. HG-18, "the column all_three_above_1e-4 holds 0 in the rows of the values 0.5 and 2 of G_pair". Category (c).
+    The zero says that at these strengths not all three gaps exceed 1e-4, which is a negative statement about pairing. The evidence names one language only (Rust, recursion_rust.tsv).
+F12. HG-31, "The Rust program prints the same value 3.8633 in the row `the same from explicit states, ...`". Category (c), weak.
+    That the computation from explicit states gives the same coupling as the formula is shown in one language only (Rust, forces_rust.tsv).
+HG-43: status ASSUMED, stated as an assumption, and named in part 7 as "assumption HG-43". Allowed by E2. No finding.
+A reading by hand of the numbers of HG-30 and HG-31 (not a program check) found no contradiction between them. No finding in (f).
+
+--- Summary by category ---
+(a): F1, F2, F3 (F2 and F3 weak).
+(b): F7, F8, F9, F10 (F10 weak).
+(c): F11, F12 (F12 weak).
+(d): F1, F5, F6 (F6 weak).
+(e): no finding. All short forms in round brackets (HG-14, HG-16, HG-17, HG-18, HG-24, HG-29, HG-30, HG-31, HG-39, HG-43) were checked and say no more than their claims.
+(f): F4 (weak).
+
+Claims examined and found fully covered: HG-14, HG-16, HG-24, HG-30, HG-43 (as an assumption).
+Claims examined with gaps: HG-17 (F7), HG-18 (F11), HG-29 (F9), HG-31 (F8, F12), HG-39 (F10).
+Claims for which there was no time: none.
+END OF REPORT

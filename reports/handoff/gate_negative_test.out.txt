@@ -1,19 +1,19 @@
 TEST OF THE BUILD GATE on the handoff: one deliberate fault at a time; each must stop the build.
 1. a number of a claim changed in its last digit: exit code 1; failures: 4
-    FAILS  G3 claim HG-13 (HANDOFF_GPT_6_2_Sol.md:1586): the text of the claim is not the text of the ledger row (sha cfe52a44dc60d21a against 3af204bac64008e8)
+    FAILS  G3 claim HG-13 (HANDOFF_GPT_6_2_Sol.md:1591): the text of the claim is not the text of the ledger row (sha cfe52a44dc60d21a against 3af204bac64008e8)
     FAILS  G5 claim HG-13: the number 20.0395 of the ledger row is not in the text of the claim
 2. one word of a claim changed after its ledger row was written: exit code 1; failures: 1
-    FAILS  G3 claim HG-16 (HANDOFF_GPT_6_2_Sol.md:1619): the text of the claim is not the text of the ledger row (sha 331162dafcd39eca against c29d8171a1fe0203)
+    FAILS  G3 claim HG-16 (HANDOFF_GPT_6_2_Sol.md:1624): the text of the claim is not the text of the ledger row (sha 331162dafcd39eca against c29d8171a1fe0203)
 3. a sentence with a formula and a number added outside every mark: exit code 1; failures: 1
-    FAILS  G7 HANDOFF_GPT_6_2_Sol.md:1787: a formula outside every span: $x=0.5$
+    FAILS  G7 HANDOFF_GPT_6_2_Sol.md:1795: a formula outside every span: $x=0.5$
 4. a ledger row cites a check that does not exist: exit code 1; failures: 1
     FAILS  G4 claim HG-11: the check B9 is not recorded as 'verified' in reports/dark/algebra_wolfram.tsv at c67f7e5
 5. the ledger row of a claim removed: exit code 1; failures: 1
-    FAILS  G1 HANDOFF_GPT_6_2_Sol.md:1619: the claim HG-16 has no row in the ledger
+    FAILS  G1 HANDOFF_GPT_6_2_Sol.md:1624: the claim HG-16 has no row in the ledger
 6. a text in code font of a claim that stands nowhere in its evidence: exit code 1; failures: 2
-    FAILS  G3 claim HG-44 (HANDOFF_GPT_6_2_Sol.md:1685): the text of the claim is not the text of the ledger row (sha a413c421b9afbbea against d63849e5505ee065)
-    FAILS  G9 claim HG-44 (HANDOFF_GPT_6_2_Sol.md:1685): the quoted text `G_pairing` stands nowhere in the evidence of the claim
+    FAILS  G3 claim HG-44 (HANDOFF_GPT_6_2_Sol.md:1690): the text of the claim is not the text of the ledger row (sha a413c421b9afbbea against d63849e5505ee065)
+    FAILS  G9 claim HG-44 (HANDOFF_GPT_6_2_Sol.md:1690): the quoted text `G_pairing` stands nowhere in the evidence of the claim
 7. a claim with a negation whose row has evidence in one language only: exit code 1; failures: 1
-    FAILS  G6 claim HG-11 (HANDOFF_GPT_6_2_Sol.md:1579): a negative statement needs evidence in two languages (found: ['Wolfram'])
+    FAILS  G6 claim HG-11 (HANDOFF_GPT_6_2_Sol.md:1584): a negative statement needs evidence in two languages (found: ['Wolfram'])
 after the test, with the files restored: claims_gate: the gate passes for HANDOFF_GPT_6_2_Sol.md
 ALL FAULTS STOPPED THE GATE: True

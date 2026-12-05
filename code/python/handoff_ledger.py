@@ -148,12 +148,12 @@ E = {
  "HG-54": ("COMPUTED", [chk("S4-16", L1, FAILS), chk("R7", LR, FAILS)]),
  "HG-55": ("COMPUTED", [chk("S4-9", L1, FAILS)]),
  "HG-56": ("COMPUTED", [chk("S4-11", L1, FAILS), chk("R9", LR, FAILS)]),
- "HG-57": ("COMPUTED", [chk("S4-13", L1, FAILS), chk("R11", LR, FAILS)]),
+ "HG-57": ("COMPUTED", [chk("R11", LR, FAILS), chk("S4-13", L1, FAILS)]),
  "HG-58": ("COMPUTED", [chk("S4-23", L2, FAILS)]),
  "HG-59": ("COMPUTED", [chk("S4-31", L2, FAILS), chk("R17", LR, FAILS)]),
  "HG-60": ("COMPUTED", [chk("S4-30", L2, "FAILS as printed; holds after correction (sign)"), chk("R14", LR, FAILS)]),
  "HG-61": ("COMPUTED", [chk("S4-2", L1, "FAILS as stated; holds after restriction"), chk("R1", LR, "FAILS as stated; holds after restriction")]),
- "HG-62": ("COMPUTED", [chk("S4-15", L1, FAILS), chk("R5", LR, FAILS)]),
+ "HG-62": ("COMPUTED", [chk("R5", LR, FAILS), chk("S4-15", L1, FAILS)]),
 }
 doc = sys.argv[1]
 ledger = "claims/LEDGER.tsv"

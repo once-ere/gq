@@ -1,0 +1,41 @@
+REPORT of a separate reviewer (brief code/audit/brief_facts.txt) on TEXT reports/audit/round3/T3_reviewers.part1.txt, SECTIONS = all.
+Started 2026-12-05. Findings are appended in the order of the text.
+
+CHECKED AND FOUND CORRECT (part 1)
+- Sec. 2/5: sizes and SHA-256 of all nine files printed (T3_extract.out.txt 2/268/6b26f7..; T3_brief_reviewer_1.txt 22/2449/474b87..; T3_brief_reviewer_2.txt 23/3746/2a94c6..; HANDOFF_GPT_6_2_Sol.audit_2.summary.txt 10/1051/ab7660..; code/python/audit_extract.py 118/6503/0be66d..; code/python/audit_parts.py 136/7856/199a02..; code/audit/brief_E5.txt 62/5077/c60ac1..; code/audit/brief_facts.txt 43/3554/a518ea..) agree with  wc -l, wc -c, shasum -a 256.
+- Sec. 2 table: start/end times and seconds (15:17:25 -> 15:33:18 = 953 s; 15:27:25 -> 15:40:34 = 789 s) agree with the heads of reports/audit/NEW_HARD_RULES_provenance.audit_1.txt and reports/audit/HANDOFF_GPT_6_2_Sol.audit_1_stopped.txt (sed -n 1,14p) and with reports/audit/T3_extract.out.txt (cat), which is printed unchanged.
+- The two briefs T3_brief_reviewer_1/2.txt are byte-identical to the brief sections of these two records (cmp).
+- "report of 93 lines": the record file has 129 lines = 8 head + 3 + 22 brief + 3 + 93 report lines, as audit_extract.py builds it (sed -n 1,118p code/python/audit_extract.py).
+- Sec. 3.2 "Neither brief names a time" and Sec. 2 "with no limit of time": neither brief contains a time (cat of both briefs).
+- Sec. 5: audit_extract.py takes RECORD AGENT OUT (+ optional 4th file for the brief), imports only json, sys, datetime; its head says "Python 3.10 or later, standard library only" and that the record lies outside the repository.
+- provenance/timeouts/HANDOFF_T3_reviewers.md exists in the same folder as provenance/timeouts/T3_reviewers.md (ls -la provenance/timeouts/).
+- claims/LEDGER.tsv exists (wc).
+
+FINDINGS (part 1)
+F1. Sec. 5: "How to run the two programs, from the top folder of the repository (Python 3.10 or later, standard library only; ..." -- for audit_parts.py this is incomplete: the head of code/python/audit_parts.py (sed -n 1,30p) says "Python 3.10 or later, standard library only; the program git must be installed (claims_gate.py uses it)", and the program runs code/python/claims_gate.py as a subprocess (lines with subprocess.run([... "code/python/claims_gate.py" ...])). The note omits git and claims_gate.py.
+F2. Sec. 1: "This note is complete in itself: it prints the commands, the programs and the records that it speaks of." -- audit_parts.py, which the note prints and speaks of, depends on code/python/claims_gate.py (it makes the printed text and the ledger rows: "--render" and "--rows"), and claims_gate.py is not among the files the note prints or hashes (GQ:FILE / GQ:HASH lists in the TEXT). The reader is thus referred to another file for what the "printed text" and the "rows of the ledger" are.
+F3. Sec. 5 usage line "python3 code/python/audit_parts.py DOCUMENT.md reports/audit/DOCUMENT.parts.txt reports/audit": the note does not say what the second argument is; the program (sed -n 26-30p, and the SPEC paragraph of its head) defines it as SPEC, a file of "PART " and "INVENTORY " lines. The definition lives only in the program's head (printed in the full document, left out of this copy), not in the note's text.
+F4. Sec. 3.3: "every script of the repository starts its program under the command `timeout`, which stops it after 360 seconds." -- ls code/scripts/ shows 9 scripts; grep -n timeout code/scripts/*.sh finds a timeout call only in build_doc.sh, build_rules_file.sh, build_manuscript.sh, run_all.sh and wolfram_run.sh; none in build_all.sh, check_turnover.sh, rules_fingerprints.sh, and in check_wolfram_lock.sh only inside a grep pattern. (Also: the calls are "timeout -k 10 360", i.e. a kill 10 s after the 360 s signal.) See F5 for programs inside run_all.sh.
+F6. Sec. 4.5: "(the lines count the short answer by which a reviewer says that it is done; ...)" -- the printed record reports/audit/HANDOFF_GPT_6_2_Sol.audit_2.summary.txt (cat) gives answers of 1, 26, 18, 1, 1, 3, 34, 20, 17 and 32 lines; seven of the ten answers are 3 to 34 lines long, which does not fit "the short answer by which a reviewer says that it is done" (the standing brief code/audit/brief_facts.txt line 14 asks for the one word "done").
+CHECKED AND FOUND CORRECT (part 2)
+- Sec. 4.5: ten reviewers, parts 1-7 and A, B, C, each with a report, all within 85-208 seconds (less than 345 and 360): cat reports/audit/HANDOFF_GPT_6_2_Sol.audit_2.summary.txt.
+- TEXT head "Written by code/python/audit_parts.py. Long records and the rows of inventory tables are left out; each such place is marked." matches the head strings and shorten() of code/python/audit_parts.py (records longer than six lines are left out).
+F5. Sec. 3.3 (continued): programs started by scripts without `timeout` -- grep -n "python3" code/scripts/build_doc.sh code/scripts/check_turnover.sh | grep -v timeout: build_doc.sh lines 46, 48, 49 start python3 fill_blocks.py, claims_gate.py, md2tex.py without timeout; check_turnover.sh lines 117 and 138 start python3 claims_gate.py and python3 - without timeout. (The Wolfram runs of run_all.sh go through wolfram_run.sh, which uses timeout: correct.)
+F7. Sec. 2 table: "the rows of the ledger for its 43 claims (528 lines)" -- the present claims/LEDGER.tsv has 49 lines: a head row and 48 rows whose claim begins with HG- (cut -f1 claims/LEDGER.tsv | grep -c "^HG-" gives 48). The count 43 may refer to version 3 of the handoff, but this is not stated, and the files of that time are not committed; the 528 lines (file reports/audit/HANDOFF_GPT_6_2_Sol.ledger.txt, named only in the left-out brief) could not be checked under the limits of my brief.
+CHECKED AND FOUND CORRECT (part 3)
+- Sec. 2: "the printed text (287 lines)" of NEW_HARD_RULES_provenance.md: wc -l build/claims/NEW_HARD_RULES_provenance.md gives 287 (the file named in brief 1).
+- Sec. 4.4 "a standing brief that names the limit": code/audit/brief_E5.txt line 8 and code/audit/brief_facts.txt line 7 name the 360 seconds; brief_facts.txt lines 8-14 demand writing to the REPORT file step by step.
+- Sec. 2 "HANDOFF_GPT_6_2_Sol.md, version 3" / "(2065 lines)": the present HANDOFF_GPT_6_2_Sol.md says "version 4" (grep -n version, line 3) and build/claims/HANDOFF_GPT_6_2_Sol.md has 2248 lines; version 3 and its 2065-line printed text (reports/audit/HANDOFF_GPT_6_2_Sol.text_for_audit_1.md.txt, named only in the left-out brief) are not in a commit, so 2065 could not be checked.
+
+REFERENCES TO ANOTHER FILE FOR A DEFINITION
+- Sec. 1/2: "NEW_HARD_RULES_provenance.md" and "HANDOFF_GPT_6_2_Sol.md" are named without a folder; three copies of the latter exist (ls: HANDOFF_GPT_6_2_Sol.md, build/claims/..., download/...).
+- Sec. 4.1: "Its findings are settled in version 2 of the document that it read" -- refers the reader to that document; not shown in the note.
+- Sec. 5: what "the printed text" and "the rows of the ledger" are is defined by code/python/claims_gate.py (see F2), not by the note.
+
+COULD NOT CHECK (reason)
+- All times taken from the record of the session or the thread (15:33:33, 15:41:02, "read its two files within the first half minute", the owner's clock): the record lies outside the repository.
+- The timer of 345 seconds and the stopping of reviewers: nothing in code/ (grep -rn 345 code/scripts code/python code/audit finds only physics constants).
+- Whether the ten reviewers of Sec. 4.5 wrote their reports "to the end": their report files are not named by the TEXT.
+- The 18-line GQ:HASH record and the other left-out records: not in this copy.
+- No commits are named in the TEXT; nothing to check in git history.
+END OF REPORT

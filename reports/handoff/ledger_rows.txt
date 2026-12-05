@@ -226,7 +226,7 @@ says     number 1.4809: row 'maximum mass, unpaired: M_max' of results_rust.tsv
 claim    HG-21
 status   COMPUTED
 commit   c67f7e5
-text     The programs print two differences of energy densities with the sign minus: for the first potential the row `V(upsilon_star) - V(0)` of the first breaking, $-5.834\times10^{-4}$, and for the superfluid of the reduced interaction the row `V_HS(Delta_0)`, $-1.154\times10^{-4}$.
+text     The programs print two energy densities with the sign minus: for the first potential the row `V(upsilon_star) - V(0)` of the first breaking, $-5.834\times10^{-4}$, and for the superfluid of the reduced interaction the row `ground state: V_HS(Delta_0) (condensation energy density)`, $-1.154\times10^{-4}$.
 evidence num|-5.834\times10^{-4}|sci3|reports/dark/first_breaking_rust.tsv|V(upsilon_star) - V(0)|
 evidence num|-5.834\times10^{-4}|sci3|reports/dark/first_breaking_python.tsv|V(upsilon_star) - V(0)|
 evidence num|-1.154\times10^{-4}|sci3|reports/superfluid/results_rust.tsv|ground state: V_HS(Delta_0) (condensation energy density)|
@@ -524,7 +524,7 @@ says     D5 (dictionary_wolfram.tsv, Wolfram): Lord's gamma^mu = gq gamma^mu_LL;
 claim    HG-51
 status   COMPUTED
 commit   c67f7e5
-text     ${\rm diag}(S_{\rm Lord},(S_{\rm Lord}^\dagger)^{-1})=\mathsf S_{\rm LL}(\mathbf g)$ for $S_{\rm Lord}=M_{\rm LL}(\tilde{\mathbf g})$; Lord's change of the Pauli matrices, $\sigma^\mu\to S_{\rm Lord}\sigma^\mu S_{\rm Lord}^\dagger$, is the turning of the canonical frame of M31 by $\tilde{\mathbf g}$; and on the spinor charges $\mathbf g$ acts by the matrix $M_{\rm LL}(\mathbf g)$, which is the right-handed block of $\mathsf S_{\rm LL}(\mathbf g)$ and equals Lord's $(S_{\rm Lord}^\dagger)^{-1}$.
+text     ${\rm diag}(S_{\rm Lord},(S_{\rm Lord}^\dagger)^{-1})=\mathsf S_{\rm LL}(\mathbf g)$ for $S_{\rm Lord}=M_{\rm LL}(\tilde{\mathbf g})$; Lord's change of the Pauli matrices, $\sigma^\mu\to S_{\rm Lord}\sigma^\mu S_{\rm Lord}^\dagger$, is the turning of the canonical frame by $\tilde{\mathbf g}$; and on the spinor charges $\mathbf g$ acts by the matrix $M_{\rm LL}(\mathbf g)$, which is the right-handed block of $\mathsf S_{\rm LL}(\mathbf g)$ and equals Lord's $(S_{\rm Lord}^\dagger)^{-1}$.
 evidence chk|D2|reports/lord/dictionary_wolfram.tsv
 evidence chk|D3|reports/lord/dictionary_wolfram.tsv
 evidence chk|D7|reports/lord/dictionary_wolfram.tsv
@@ -554,11 +554,11 @@ says     R4 (checks_rust.tsv, Rust): (4.14); printed (old d_a) 9.11e1; printed (
 claim    HG-62
 status   COMPUTED
 commit   c67f7e5
-text     The covariance (4.30), (4.31) under a change of representation fails with the printed term `+ S d_a S^-1` and holds with `+ (d_a S) S^-1`.
-evidence chk|S4-15|reports/lord/checks_part1_wolfram.tsv|FAILS as printed; holds after correction
+text     The covariance (4.31) under a change of representation fails with the printed term `+ S d_a S^-1` and holds with `+ (d_a S) S^-1`.
 evidence chk|R5|reports/lord/checks_rust.tsv|FAILS as printed; holds after correction
-says     S4-15 (checks_part1_wolfram.tsv, Wolfram): (4.30),(4.31); gauge (change-of-representation) covariance: D'_a psi' = S D_a psi; variants: printed: + S d_a S^-1 -> False; corrected: + (d_a S) S^-1 -> True
+evidence chk|S4-15|reports/lord/checks_part1_wolfram.tsv|FAILS as printed; holds after correction
 says     R5 (checks_rust.tsv, Rust): (4.31); printed +S d_a S^-1 7.37e0; corrected +(d_a S)S^-1 1.07e-14
+says     S4-15 (checks_part1_wolfram.tsv, Wolfram): (4.30),(4.31); gauge (change-of-representation) covariance: D'_a psi' = S D_a psi; variants: printed: + S d_a S^-1 -> False; corrected: + (d_a S) S^-1 -> True
 
 ----------------------------------------------------------------------------------------------------
 claim    HG-54
@@ -574,7 +574,7 @@ says     R7 (checks_rust.tsv, Rust): (4.32); fitted coefficient of tr[gamma_bc (
 claim    HG-55
 status   COMPUTED
 commit   c67f7e5
-text     Equation (4.16) fails as printed; the Wolfram check gives `a_abc -> (L^-1)_a^e (L^-1)_b^f (L^-1)_c^h a_efh - (1/(4g)) (L^-1)_a^e tr[gamma_bc (d_e L) L^-1]`, where two inverse factors, the coefficient $-1/g$ and the term `L d_a L^-1` are printed.
+text     For equation (4.16) the Wolfram check gives the form `a_abc -> (L^-1)_a^e (L^-1)_b^f (L^-1)_c^h a_efh - (1/(4g)) (L^-1)_a^e tr[gamma_bc (d_e L) L^-1]`, where two inverse factors, the coefficient $-1/g$ and the term `L d_a L^-1` are printed.
 evidence chk|S4-9|reports/lord/checks_part1_wolfram.tsv|FAILS as printed; holds after correction
 says     S4-9 (checks_part1_wolfram.tsv, Wolfram): (4.16); transformation law of a_{abc} under the Lorentz rotation (4.12); printed: two factors Lambda^-1 for three indices (c on the left, g on the right), coefficient -1/g, term L d_a L^-1. Correct: a_abc -> (L^-1)_a^e (L^-1)_b^f (L^-1)_c^h a_efh - (1/(4g)) (L^-1)_a^e tr[gamma_bc (d_e L) L^-1]
 
@@ -592,11 +592,11 @@ says     R9 (checks_rust.tsv, Rust): (4.20); printed g a + (1/2)tr 2.71e0; corre
 claim    HG-57
 status   COMPUTED
 commit   c67f7e5
-text     The extra term of (4.21) to (4.23) fails as printed and holds as $(\Lambda^{-1})_a{}^f\,{\rm tr}[\gamma_b{}^e(d_fL)L^{-1}]$.
-evidence chk|S4-13|reports/lord/checks_part1_wolfram.tsv|FAILS as printed; holds after correction
+text     The extra term of (4.23) fails as printed and holds as $(\Lambda^{-1})_a{}^f\,{\rm tr}[\gamma_b{}^e(d_fL)L^{-1}]$.
 evidence chk|R11|reports/lord/checks_rust.tsv|FAILS as printed; holds after correction
-says     S4-13 (checks_part1_wolfram.tsv, Wolfram): (4.21)-(4.23); the extra (non-tensor) term of (1/2) tr[(d_a gamma_b) gamma^e] under the Lorentz rotation; exact extra term: (Lambda^-1)_a^f tr[gamma_b^e (d_f L) L^-1]; printed +(1/2) tr[gamma_b^e L d_a L^-1] = -(1/2) tr[gamma_b^e (d_a L) L^-1] has the factor -1/2 and the old d_a
+evidence chk|S4-13|reports/lord/checks_part1_wolfram.tsv|FAILS as printed; holds after correction
 says     R11 (checks_rust.tsv, Rust): (4.23); printed +(1/2)tr[gamma_b^e L d_a L^-1] 8.69e1; corrected (L^-1)_a^f tr[gamma_b^e (d_f L)L^-1] 9.58e-14
+says     S4-13 (checks_part1_wolfram.tsv, Wolfram): (4.21)-(4.23); the extra (non-tensor) term of (1/2) tr[(d_a gamma_b) gamma^e] under the Lorentz rotation; exact extra term: (Lambda^-1)_a^f tr[gamma_b^e (d_f L) L^-1]; printed +(1/2) tr[gamma_b^e L d_a L^-1] = -(1/2) tr[gamma_b^e (d_a L) L^-1] has the factor -1/2 and the old d_a
 
 ----------------------------------------------------------------------------------------------------
 claim    HG-58

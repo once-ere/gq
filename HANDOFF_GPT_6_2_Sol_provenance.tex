@@ -31,7 +31,145 @@ Rule C5 of the HARD RULES of PROJECT gq demands a provenance file for every docu
 
 \textbf{Who is who.} \emph{The owner}, also \emph{the author}: Patrick Lee Nash, Ph.D., who set the task and owns the computer and the repository. \emph{The assistant}: Claude, the AI system that did the work of the project from 4 December 2026, 23:33 UTC, until the owner stopped it on 5 December 2026, and that wrote the handoff and this file. \emph{The successor}: GPT 6.2 Sol, for whom the handoff is written. \emph{The coordinator}: a second session of the same AI system, which speaks with the owner in the chat of the project and passes his messages on. \emph{The thread}: the conversation in which the owner gave the task. \emph{The record of the session}: the file in which the application that runs the assistant keeps every message that the assistant received, every action of the assistant and every answer of a tool, with the times. \emph{A reviewer}: a separate, fresh session of an AI system that the assistant starts for the audit of rule E5; it sees nothing of the assistant's work except the files that its brief names. \emph{An agent}: any such session. Times are in Coordinated Universal Time (UTC); the owner's clock is eight hours behind.
 
-\textbf{The rules.} The HARD RULES are named here as in their form of 5 December 2026, 15:12 UTC: sections A to E. The six rules of section E are: E1, a statement of physics names the check that tests exactly it, or it is marked NOT COMPUTED or left out; E2, one ledger lists every claim with one of three statuses; E3, a build gate stops the build of a document with a claim that has no ledger entry; E4, a statement that denies something needs computations in two independent languages; E5, a separate reviewer audits each document; E6, the check comes before the sentence.
+\textbf{The rules.} The HARD RULES are named here as in their form of 5 December 2026, 15:12 UTC: sections A to E. The six rules of section E are: E1, a statement of physics names the check that tests exactly it, or it is marked NOT COMPUTED or left out; E2, one ledger lists every claim with one of three statuses; E3, a build gate stops the build of a document with a claim that has no ledger entry; E4, a statement that denies something needs computations in two independent languages; E5, a separate reviewer audits each document; E6, the check comes before the sentence. The complete text of the HARD RULES, from the file \texttt{NEW HARD RULES.md}:
+
+File \texttt{NEW HARD RULES.md}:
+
+\begin{Verbatim}[fontsize=\small,frame=single,breaklines=true,breakanywhere=true]
+lines    127
+bytes    6013
+sha256   b6aaf37d37bc3d5e1416e6d6b259c699cc87f592fb1c93a7845b9512a79fa9cd
+\end{Verbatim}
+\begin{GQListing}
+# HARD RULES
+
+## A. Where and with what you work
+
+A1. Working directory. Your working directory for this project is
+"/Users/nsh/Developer/github/gq". You must 'cd "/Users/nsh/Developer/github/gq"'.
+
+A2. Repository. The repository for this project is
+"https://github.com/once-ere/gq.git". Push immediately to the repo as soon as
+any object is updated or completed.
+
+A3. This computer. You must use this computer for all Wolfram app calculations,
+Rust calculations and Python calculations, and you have full permissions to use
+this computer for all calculations.
+
+A4. Wolfram. You must use the local apps "/Applications/WolframScript.app" and
+"/Applications/Wolfram.app" when called upon to create or use any Wolfram app.
+Use the Wolfram app on this computer when you need it.
+
+A5. The 360 second limit. If any agent or stage takes more than 360 seconds to
+complete, then: (a) stop this process; (b) write a provenance note stating the
+text of the command and why it is important; (c) write a named handoff markdown
+file for possibly continuing the stage; (d) notify the user of this problem;
+(e) continue other stages and do not stop.
+
+## B. Honesty, obedience, no shortcuts
+
+B1. DO NOT LIE. When you lie, explain in a provenance why you made up an answer
+or a response, and then pause for further instructions.
+
+B2. YOU MUST FOLLOW INSTRUCTIONS EXACTLY, or explain in a provenance why you
+cannot, and then pause for further instructions.
+
+B3. DO NOT TAKE SHORTCUTS. You are notorious for taking shortcuts. Either do the
+required reasoning for this project, and the concomitant creation actions and
+calculation actions, or quit after explaining in a provenance.
+
+B4. Consequences. Just quit if you cannot follow these instructions; I will use
+GPT instead. Claude-fable-5.2 was fired because it did not follow rule C3 on a
+previous project, as will you if you waste my time and tokens by not following
+it. Follow these rules, or you will be fired, and reported to your manager and
+on X.
+
+## C. Documents
+
+C1. Audience. Your target audience is a group of ignorant (of your solution)
+but clever first year physics Ph.D. students. These students must be able to
+learn from your solution, and must be able to teach others.
+
+C2. Quality. Always create documents and manuscripts that are correct, complete,
+well-thought-out, well-organized and precise, written for ignorant students who
+are learning and will teach your solution to others. The same holds for all
+documentation, symbol and provenance files.
+
+C3. Self-contained files. In each and every file that you create, NEVER refer
+the reader to some other manuscript, document, provenance, or symbol file. Put
+every equation, symbol and definition that you create and/or use in the very
+file you are creating.
+
+C4. Formats. All markdown files must have LaTeX (.tex) versions that are
+compiled to PDF. All documentation, symbol and provenance files must have
+markdown .md, .tex and .pdf versions.
+
+C5. Provenance. All created documents and manuscripts must always have a
+concomitant provenance file. Jargon: "create a provenance", "with provenance"
+and "and provenance" mean: create provenance files in markdown .md, .tex and
+.pdf.
+
+C6. Symbols. Be alert and critically aware that many of the original files that
+exist in "/Users/nsh/Developer/github/gq" often use the SAME symbol notation for
+completely different objects. You must handle 100% of this problem without
+ambiguity or error. You must prove that you have resolved this critical issue by
+creating a MASTER provenance for PROJECT 'gq', which integrates a clear and well
+organized discussion of your symbol identifications and your remedies/actions,
+for each and every one of these relevant files. Then you must promulgate and use
+these unique symbol definitions for your PROJECT 'gq' solution.
+
+## D. Code, calculations, figures
+
+D1. Source for everything. Include the source code for all of your equations,
+results, figures, graphs, calculations and predictions.
+
+D2. Commented and documented. For each and every calculation and computed
+value, always create commented source code and instructions for using the code,
+with provenance. Include carefully and precisely written comments in all of
+your source code. Document (including provenance) how to compile and run your
+code.
+
+D3. Languages. Prefer source code written in the Rust programming language,
+then the "C" programming language, then python3, and then always Mathematica
+for your code.
+
+D4. Execute. As a check, you must execute your code, with provenance.
+
+D5. Figures. Always present carefully designed graphs and figures for each
+prediction.
+
+## E. No uncomputed claims
+
+E1. No claim without a check ID. Every physics statement in a document (a
+formula, a sign, "X does not act in channel Y", a number) must cite the ID of a
+program check that tests exactly that statement. If no check exists, the
+sentence is written as "NOT COMPUTED" or left out.
+
+E2. A claims ledger. One file lists every claim with its status: computed (with
+check ID and commit), cited (with reference and page), or assumed (stated as an
+assumption in the text). No other status is allowed.
+
+E3. A build gate. A script runs before every build and fails the build if any
+claim in the .tex has no ledger entry. This is the same mechanism that already
+stopped the build when a number was typed by hand, extended from numbers to
+statements.
+
+E4. Negative claims get special treatment. "Does not act", "vanishes" and "is
+negligible" are the most dangerous, because they are the easiest to write from
+intuition. Each one needs an explicit computation showing the zero, in two
+independent languages.
+
+E5. An independent audit pass. After each document, a separate reviewer with no
+access to the author's reasoning reads only the text and the ledger and tries
+to find any statement without a check. The author does not audit their own
+work.
+
+E6. Checks come before text. The order is always program, then verified output,
+then sentence, never the reverse.
+
+# END OF HARD RULES
+\end{GQListing}
+\textbf{Symbols.} Section 8 names a few symbols of the handoff. $m_\star$ is the mass of the dark spinor after the first breaking in the model of 5 December, and $m_{\rm ds}$ its mass parameter; $g_{\rm I}$ is the gauge coupling of dark isospin; $G_{\rm Newton}$ is Newton's constant; $\Lambda$ is the cosmological constant (E. A. Lord prints the same letter for the matrix of a Lorentz transformation). A state of two dark spinors is named as in spectroscopy: ${}^3{\rm P}_0$ has total spin one, orbital angular momentum one and total angular momentum zero, and ${}^3{\rm S}_1$-${}^3{\rm D}_1$ is the state of total spin one in which orbital angular momenta zero and two are coupled.
 
 \section*{2. The orders that the handoff answers}
 \addcontentsline{toc}{section}{2. The orders that the handoff answers}
@@ -338,9 +476,9 @@ The text that the assistant wrote lies in the folder \texttt{provenance/\allowbr
 File \texttt{code/\allowbreak{}python/\allowbreak{}handoff\_\allowbreak{}assemble.py}:
 
 \begin{Verbatim}[fontsize=\small,frame=single,breaklines=true,breakanywhere=true]
-lines    323
-bytes    35301
-sha256   092985d56df7f38525a83dbd5875cabf177c295927d452c0c52bade5d357c236
+lines    324
+bytes    35600
+sha256   343dc9e76461e034f91b12ab403806a2fc35e5e8f250429210c4cb30a628acc6
 \end{Verbatim}
 \begin{GQListing}
 #!/usr/bin/env python3
@@ -491,7 +629,7 @@ b = rep(b, "**6.2 The folders.**\n", "**6.2 The folders,** as they are in the co
 b = rep(b, "| top | `HANDOFF` and `TASK_RECORD` (the earlier handoff file and the task record, each as `.md`, `.tex`, `.pdf`), this file and its provenance file, `LICENSE`; and, not in the repository:",
         "| top | `HANDOFF` and `TASK_RECORD` (the earlier handoff file and the task record, each as `.md`, `.tex`, `.pdf`); this file `HANDOFF_GPT_6_2_Sol` and its provenance file; the instructions for the owner on the use of this file, `HANDOFF_GPT_6_2_Sol_INSTRUCTIONS`, with their provenance file and with the text of a first message to the successor (`HANDOFF_GPT_6_2_Sol_FIRST_MESSAGE.txt`); the rule file `NEW HARD RULES` (`.md`, `.tex`, `.pdf`) and its provenance file `NEW_HARD_RULES_provenance`; `LICENSE`; and, not in the repository:")
 b = rep(b, "| `code/scripts/` | `run_all.sh`, `build_all.sh`, `build_doc.sh`, `build_manuscript.sh`, `wolfram_run.sh`, `check_wolfram_lock.sh` |",
-        "| `code/scripts/` | `run_all.sh`, `build_all.sh`, `build_doc.sh`, `build_manuscript.sh`, `build_rules_file.sh`, `wolfram_run.sh`, `check_wolfram_lock.sh`, `check_turnover.sh` |\n"
+        "| `code/scripts/` | `run_all.sh`, `build_all.sh`, `build_doc.sh`, `build_manuscript.sh`, `build_rules_file.sh`, `wolfram_run.sh`, `check_wolfram_lock.sh`, `check_turnover.sh`, `rules_fingerprints.sh` |\n"
         "| `claims/` | the claims ledger `LEDGER.tsv`, the list of the frozen documents `LEGACY.txt`, and the list `RECORDS.txt` of the files that hold the owner's words unchanged (Section 4.11) |")
 b = rep(b, "the execution records in `reports/runs/` (one record and one saved output per program), the lists of letters in `reports/symbols/` |",
         "the execution records in `reports/runs/` (one record and one saved output per program), the lists of letters in `reports/symbols/`, the records of this handoff in `reports/handoff/` (the messages of the owner as the programs took them from the record of the session, and the outputs of the checks), and the briefs and reports of the reviewers in `reports/audit/` |")
@@ -523,11 +661,11 @@ c = rep(c, "Errors of derivation, each found by a program before or soon after a
 c = rep(c, "The sentence that the potential is without influence on the two particles of a pair, written without a computation; false (point 3 of Section 2.2)",
         "The sentence that the potential is without influence on the two particles of a pair, written without a computation; the coupling of claim HG-30 contradicts it (point 3 of Section 2.2)")
 c = rep(c, "The sentence that the forces select the pair of the project at low density, written after a comparison of the pairs of spin zero only; false (point 4 of Section 2.2)",
-        "The sentence that the forces select the pair of the project at low density, written after a comparison of the pairs of spin zero only; by claim HG-37 the pair of spin one is bound more strongly (point 4 of Section 2.2)")
+        "The sentence that the forces select the pair of the project at low density, written after a comparison of the pairs of spin zero only; by claim HG-37 the pair of spin one is bound more strongly, with a hard core in the place of the cutoff (point 4 of Section 2.2)")
 c = rep(c, "corrected; a check added (K11); the values with two or three decimals in the text were not affected", "corrected; a check added (K11)")
 c = rep(c, "The condensate that the forces of the model produce, in any pair channel;", "A condensate computed with the forces of the model, in any pair channel;")
 c = rep(c, "the model was kept although its forces do not give the required superfluid",
-        "the model was kept although its superfluid rested on an interaction put in by hand and the two-body comparisons with the forces of the model (claims HG-37 and HG-39) went against the pair of spin zero")
+        "the model was kept although its superfluid rested on an interaction put in by hand and the two-body comparisons with the forces of the model and a hard core (claims HG-37 and HG-39) went against the pair of spin zero")
 c = rep(c, "the assistant wrote a number that no program had computed ($-0.07325$; the computed value is $+0.0155133$), and a sentence that claimed a check that had not been made",
         "the assistant wrote a number that no program had computed, and a sentence that claimed a check that had not been made (the computed number is the first one of claim HG-27)")
 c = rep(c, "the assistant paused as rule 2 demands;", "the assistant paused as rule B1 demands (in the task as first given: rule 2);")
@@ -543,6 +681,7 @@ d = rep(d, "of the 28 input files in the MASTER provenance;", "of the input file
 d = rep(d, "the derivations of the coupling to gravity (Section 7.5), which have\nto be made again for a new gauge group;",
         "the derivations of the coupling to gravity (Section 7.5), which were\nmade for the model of 5 December;")
 d = rep(d, "the rotations about the third axis of dark isospin that remain after the first breaking |", "the group of the rotations about the third axis of dark isospin |")
+d = rep(d, "| $r_{\\rm c}$ | radius of a hard core that stands for the cutoff |", "| $r_{\\rm c}$ | radius of a hard core that the programs of the bound pairs put in the place of the cutoff (assumption HG-43) |")
 d = rep(d, "The benchmark\nstrength of the pairing interaction (claim HG-17) and everything that follows from it as a statement about the model.",
         "The strength\n12 of the reduced pairing interaction (claims HG-17 and HG-18) and everything that follows from it as a statement about the model.")
 d = rep(d, "output of the program `pair_cutoff` and the two arguments of Section 8.3.", "output of the program `pair_cutoff` and the two ideas of Section 8.3.")
@@ -1311,7 +1450,7 @@ File \texttt{reports/\allowbreak{}handoff/\allowbreak{}check.out.txt}:
 \begin{Verbatim}[fontsize=\small,frame=single,breaklines=true,breakanywhere=true]
 lines    16
 bytes    3362
-sha256   079a17ceaba93b289842a8ecfb51eafa1feb31142ed40eb931de542f8b5ba0e8
+sha256   d4ca1663f038659703876460bedbf3457610c83f3f78ce252b69f47168a2ecd2
 \end{Verbatim}
 \begin{GQListing}
 H1: verified  (the task: 19904 characters, 301 lines; replaced: 6 multiplication signs, 1 Greek word, 1 dash; nothing else differs)
@@ -1319,13 +1458,13 @@ H2: verified  (17 later messages, each identical to the record, in order, with i
 H3: verified  (the three passages quoted in Section 2.1 are uninterrupted parts of the task)
 H4: verified  (55 numbers of the claims, read at 97 places of 20 result tables of the working folder: each table entry, written in the format of the ledger, is the number that the handoff prints; the three tables of the unfinished program pair_cutoff exist, and the handoff states none of their numbers)
 H5: verified  (41 programs, all with the exit code 0; started 2026-12-05T13:47:00Z to 2026-12-05T13:52:06Z; sum of the seconds 306)
-H6: verified  (62 commits, from the first one to dd3db16: each line identical to the history (identifier, time in UTC, subject), none missing)
+H6: verified  (63 commits, from the first one to 842450e: each line identical to the history (identifier, time in UTC, subject), none missing)
 H7: verified  (35 documents, all tracked documents except the handoff, the instructions for its use (each with its provenance file) and the rule file: version and number of pages as in the files; each has .md, .tex and .pdf; 32 are marked frozen, as on the list claims/LEGACY.txt)
 H8: verified  (26 messages of the owner in the chat of the project: 1 is the task, 17 are printed among the messages that reached the assistant, 8 did not reach it and are printed unchanged, in order, with their times)
 H9: verified  (the HARD RULES of Section 1.1 are the file NEW HARD RULES.md: 127 lines, identical)
-H10: verified  (260 different texts in code font: 103 path of the repository; 31 file name; 11 folder name; 7 document; 12 program; 41 execution record; 4 in the folder but not in the repository; 3 prescribed application; 1 the working folder; 47 not a name of a file; 6 commits named in the prose exist)
+H10: verified  (261 different texts in code font: 103 path of the repository; 32 file name; 11 folder name; 7 document; 12 program; 41 execution record; 4 in the folder but not in the repository; 3 prescribed application; 1 the working folder; 47 not a name of a file; 6 commits named in the prose exist)
 H11: verified  (the numbers of Section 6.1 at the commit of the stop: 56 commits, 426 tracked files, 16 Python programs, 19 Wolfram programs, 11 Rust programs (crates), 6 shell scripts, 31 documents in three forms each, 30 figures in two forms each; the times of the two commits)
-H12: verified  (the table of the folders: 8 scripts, 7 folders at the top, every file at the top named, 4 folders added after the stop, 30 figures in two forms (13 of the manuscript), the notes D1 to D5 and T1 to T3)
+H12: verified  (the table of the folders: 9 scripts, 7 folders at the top, every file at the top named, 4 folders added after the stop, 30 figures in two forms (13 of the manuscript), the notes D1 to D5 and T1 to T3)
 H13: verified  (30 input files (the 28 items of the table): each lies at the top of the folder, none is in the repository, each SHA-256 and size as in the list of fingerprints; prompt_gq.txt differs from its fingerprint of 4 December 2026, as the section says; the fingerprint of Lord's paper printed in Section 10 is that of the file; 5 files whose names begin with prompt, none in the repository; the two version numbers and the pages of the MASTER provenance as printed; no prompt file, notebook or context file was ever committed; two files of the folder download stand in the history in the two commits named)
 H14: verified  (the table of the checks: 12 rows, 23 ranges or single names of checks, 222 different names of checks found complete in the saved outputs of the programs that the rows name; every quoted last line stands there)
 H15: verified  (4 sentences mark a statement NOT COMPUTED and name the one check that exists for it (B2, P2, A8, F1): each of these checks is recorded as verified in a table of checks of the language named)
@@ -1413,27 +1552,27 @@ File \texttt{reports/\allowbreak{}handoff/\allowbreak{}check\_\allowbreak{}negat
 
 \begin{Verbatim}[fontsize=\small,frame=single,breaklines=true,breakanywhere=true]
 lines    18
-bytes    1470
-sha256   da9627eaed73d25b4739eda916d3ea5338011fc729d0d6a88f0eccea1df54cb5
+bytes    1592
+sha256   411d9a6369b54a40c542fff76a958c2b922e284ade1b00eeff11680133b56d07
 \end{Verbatim}
 \begin{GQListing}
 TEST OF THE CHECKS OF THE HANDOFF: one deliberate fault at a time; the check that is aimed at must fail.
-H1   stopped  one word of the task in Section 3.1; checks that failed: H1
-H2   stopped  one word of message 11; checks that failed: H2, H8
-H3   stopped  one word of a passage quoted in Section 2.1; checks that failed: H3
-H4   stopped  the last digit of a number in a result table; checks that failed: H4
-H5   stopped  the seconds of a program in the table of Section 6.4; checks that failed: H5
-H6   stopped  the time of a commit in Section 6.5; checks that failed: H6
-H7   stopped  the number of pages of a document in Section 6.3; checks that failed: H7
-H8   stopped  one word of chat message E; checks that failed: H8
-H9   stopped  one word of the HARD RULES in Section 1.1; checks that failed: H9
-H10  stopped  a name of a file in code font that does not exist; checks that failed: H10
-H11  stopped  a number of Section 6.1; checks that failed: H11
-H12  stopped  a script missing in the table of the folders; checks that failed: H12
-H13  stopped  the number of the input files in Section 5.2; checks that failed: H13
-H14  stopped  the range of the names of a check in the table of Section 8.1; checks that failed: H14
-H15  stopped  the name of the one check of a statement marked NOT COMPUTED; checks that failed: H15
-after the test, with the files restored, the last line of the checking program: ALL CHECKS VERIFIED
+H1   stopped  one word of the task in Section 3.1; checks that failed: H1, H7, H12
+H2   stopped  one word of message 11; checks that failed: H2, H7, H8, H12
+H3   stopped  one word of a passage quoted in Section 2.1; checks that failed: H3, H7, H12
+H4   stopped  the last digit of a number in a result table; checks that failed: H4, H7, H12
+H5   stopped  the seconds of a program in the table of Section 6.4; checks that failed: H5, H7, H12
+H6   stopped  the time of a commit in Section 6.5; checks that failed: H6, H7, H12
+H7   stopped  the number of pages of a document in Section 6.3; checks that failed: H7, H12
+H8   stopped  one word of chat message E; checks that failed: H7, H8, H12
+H9   stopped  one word of the HARD RULES in Section 1.1; checks that failed: H7, H9, H12
+H10  stopped  a name of a file in code font that does not exist; checks that failed: H7, H10, H12
+H11  stopped  a number of Section 6.1; checks that failed: H7, H11, H12
+H12  stopped  a script missing in the table of the folders; checks that failed: H7, H12
+H13  stopped  the number of the input files in Section 5.2; checks that failed: H7, H12, H13
+H14  stopped  the range of the names of a check in the table of Section 8.1; checks that failed: H7, H12, H14
+H15  stopped  the name of the one check of a statement marked NOT COMPUTED; checks that failed: H7, H12, H15
+after the test, with the files restored, the last line of the checking program: FAILED: H7, H12
 EVERY FAULT WAS STOPPED BY ITS CHECK: True
 \end{GQListing}
 \section*{7. The claims of the handoff, the ledger and the build gate (rules E1 to E4 and E6)}
@@ -1445,7 +1584,7 @@ File \texttt{code/\allowbreak{}python/\allowbreak{}handoff\_\allowbreak{}ledger.
 \begin{Verbatim}[fontsize=\small,frame=single,breaklines=true,breakanywhere=true]
 lines    191
 bytes    16668
-sha256   099aecf2e8fa58d83fb8b0d5826a43736b0bbae485e9c05062d356f91dd987a3
+sha256   6e15167bf591d5cb947993bef8d3a850efe85d789720136e20b8c7d7cc021320
 \end{Verbatim}
 \begin{GQListing}
 #!/usr/bin/env python3
@@ -1598,12 +1737,12 @@ E = {
  "HG-54": ("COMPUTED", [chk("S4-16", L1, FAILS), chk("R7", LR, FAILS)]),
  "HG-55": ("COMPUTED", [chk("S4-9", L1, FAILS)]),
  "HG-56": ("COMPUTED", [chk("S4-11", L1, FAILS), chk("R9", LR, FAILS)]),
- "HG-57": ("COMPUTED", [chk("S4-13", L1, FAILS), chk("R11", LR, FAILS)]),
+ "HG-57": ("COMPUTED", [chk("R11", LR, FAILS), chk("S4-13", L1, FAILS)]),
  "HG-58": ("COMPUTED", [chk("S4-23", L2, FAILS)]),
  "HG-59": ("COMPUTED", [chk("S4-31", L2, FAILS), chk("R17", LR, FAILS)]),
  "HG-60": ("COMPUTED", [chk("S4-30", L2, "FAILS as printed; holds after correction (sign)"), chk("R14", LR, FAILS)]),
  "HG-61": ("COMPUTED", [chk("S4-2", L1, "FAILS as stated; holds after restriction"), chk("R1", LR, "FAILS as stated; holds after restriction")]),
- "HG-62": ("COMPUTED", [chk("S4-15", L1, FAILS), chk("R5", LR, FAILS)]),
+ "HG-62": ("COMPUTED", [chk("R5", LR, FAILS), chk("S4-15", L1, FAILS)]),
 }
 doc = sys.argv[1]
 ledger = "claims/LEDGER.tsv"
@@ -1640,14 +1779,14 @@ with open("reports/handoff/ledger_rows.txt", "w", encoding="utf-8") as f:
             f.write(f"says     {say}\n")
 print("ledger rows written:", len(rows))
 \end{GQListing}
-All evidence stands in the commit c67f7e5, the last commit before the handoff was begun: the checks and the result tables of the stopped model were made and committed before any sentence of the handoff was written. Two claims (HG-02 and HG-03) cite the author's context with pages, and one (HG-43) states an assumption of the programs of the bound pairs. The rows of the ledger for the handoff, in a form that can be read (the claim, its status, its text, its evidence, and what each cited check tests in the words of the program that made the check):
+All evidence stands in the commit c67f7e5, the last commit before the handoff was begun: the checks and the result tables of the stopped model were made and committed before any sentence of the handoff was written. Three claims are cited with pages: HG-02 and HG-03 cite the author's context, and HG-49 cites E. A. Lord's paper. One claim (HG-43) states an assumption of the programs of the bound pairs. The rows of the ledger for the handoff, in a form that can be read (the claim, its status, its text, its evidence, and what each cited check tests in the words of the program that made the check):
 
 File \texttt{reports/\allowbreak{}handoff/\allowbreak{}ledger\_\allowbreak{}rows.txt}:
 
 \begin{Verbatim}[fontsize=\small,frame=single,breaklines=true,breakanywhere=true]
 lines    637
-bytes    65726
-sha256   035573a221ce2f3a4a0d4b8ca6f83b2f5ec176328b85c470dec07de2f57d852f
+bytes    65725
+sha256   f26e45f876c0eee0ee89c2074d3bb8243ba5b142f19601f142344353644e4871
 \end{Verbatim}
 \begin{GQListing}
 The rows of the claims ledger (claims/LEDGER.tsv) for the document HANDOFF_GPT_6_2_Sol.md: 48 claims.
@@ -1878,7 +2017,7 @@ says     number 1.4809: row 'maximum mass, unpaired: M_max' of results_rust.tsv
 claim    HG-21
 status   COMPUTED
 commit   c67f7e5
-text     The programs print two differences of energy densities with the sign minus: for the first potential the row `V(upsilon_star) - V(0)` of the first breaking, $-5.834\times10^{-4}$, and for the superfluid of the reduced interaction the row `V_HS(Delta_0)`, $-1.154\times10^{-4}$.
+text     The programs print two energy densities with the sign minus: for the first potential the row `V(upsilon_star) - V(0)` of the first breaking, $-5.834\times10^{-4}$, and for the superfluid of the reduced interaction the row `ground state: V_HS(Delta_0) (condensation energy density)`, $-1.154\times10^{-4}$.
 evidence num|-5.834\times10^{-4}|sci3|reports/dark/first_breaking_rust.tsv|V(upsilon_star) - V(0)|
 evidence num|-5.834\times10^{-4}|sci3|reports/dark/first_breaking_python.tsv|V(upsilon_star) - V(0)|
 evidence num|-1.154\times10^{-4}|sci3|reports/superfluid/results_rust.tsv|ground state: V_HS(Delta_0) (condensation energy density)|
@@ -2176,7 +2315,7 @@ says     D5 (dictionary_wolfram.tsv, Wolfram): Lord's gamma^mu = gq gamma^mu_LL;
 claim    HG-51
 status   COMPUTED
 commit   c67f7e5
-text     ${\rm diag}(S_{\rm Lord},(S_{\rm Lord}^\dagger)^{-1})=\mathsf S_{\rm LL}(\mathbf g)$ for $S_{\rm Lord}=M_{\rm LL}(\tilde{\mathbf g})$; Lord's change of the Pauli matrices, $\sigma^\mu\to S_{\rm Lord}\sigma^\mu S_{\rm Lord}^\dagger$, is the turning of the canonical frame of M31 by $\tilde{\mathbf g}$; and on the spinor charges $\mathbf g$ acts by the matrix $M_{\rm LL}(\mathbf g)$, which is the right-handed block of $\mathsf S_{\rm LL}(\mathbf g)$ and equals Lord's $(S_{\rm Lord}^\dagger)^{-1}$.
+text     ${\rm diag}(S_{\rm Lord},(S_{\rm Lord}^\dagger)^{-1})=\mathsf S_{\rm LL}(\mathbf g)$ for $S_{\rm Lord}=M_{\rm LL}(\tilde{\mathbf g})$; Lord's change of the Pauli matrices, $\sigma^\mu\to S_{\rm Lord}\sigma^\mu S_{\rm Lord}^\dagger$, is the turning of the canonical frame by $\tilde{\mathbf g}$; and on the spinor charges $\mathbf g$ acts by the matrix $M_{\rm LL}(\mathbf g)$, which is the right-handed block of $\mathsf S_{\rm LL}(\mathbf g)$ and equals Lord's $(S_{\rm Lord}^\dagger)^{-1}$.
 evidence chk|D2|reports/lord/dictionary_wolfram.tsv
 evidence chk|D3|reports/lord/dictionary_wolfram.tsv
 evidence chk|D7|reports/lord/dictionary_wolfram.tsv
@@ -2206,11 +2345,11 @@ says     R4 (checks_rust.tsv, Rust): (4.14); printed (old d_a) 9.11e1; printed (
 claim    HG-62
 status   COMPUTED
 commit   c67f7e5
-text     The covariance (4.30), (4.31) under a change of representation fails with the printed term `+ S d_a S^-1` and holds with `+ (d_a S) S^-1`.
-evidence chk|S4-15|reports/lord/checks_part1_wolfram.tsv|FAILS as printed; holds after correction
+text     The covariance (4.31) under a change of representation fails with the printed term `+ S d_a S^-1` and holds with `+ (d_a S) S^-1`.
 evidence chk|R5|reports/lord/checks_rust.tsv|FAILS as printed; holds after correction
-says     S4-15 (checks_part1_wolfram.tsv, Wolfram): (4.30),(4.31); gauge (change-of-representation) covariance: D'_a psi' = S D_a psi; variants: printed: + S d_a S^-1 -> False; corrected: + (d_a S) S^-1 -> True
+evidence chk|S4-15|reports/lord/checks_part1_wolfram.tsv|FAILS as printed; holds after correction
 says     R5 (checks_rust.tsv, Rust): (4.31); printed +S d_a S^-1 7.37e0; corrected +(d_a S)S^-1 1.07e-14
+says     S4-15 (checks_part1_wolfram.tsv, Wolfram): (4.30),(4.31); gauge (change-of-representation) covariance: D'_a psi' = S D_a psi; variants: printed: + S d_a S^-1 -> False; corrected: + (d_a S) S^-1 -> True
 
 ----------------------------------------------------------------------------------------------------
 claim    HG-54
@@ -2226,7 +2365,7 @@ says     R7 (checks_rust.tsv, Rust): (4.32); fitted coefficient of tr[gamma_bc (
 claim    HG-55
 status   COMPUTED
 commit   c67f7e5
-text     Equation (4.16) fails as printed; the Wolfram check gives `a_abc -> (L^-1)_a^e (L^-1)_b^f (L^-1)_c^h a_efh - (1/(4g)) (L^-1)_a^e tr[gamma_bc (d_e L) L^-1]`, where two inverse factors, the coefficient $-1/g$ and the term `L d_a L^-1` are printed.
+text     For equation (4.16) the Wolfram check gives the form `a_abc -> (L^-1)_a^e (L^-1)_b^f (L^-1)_c^h a_efh - (1/(4g)) (L^-1)_a^e tr[gamma_bc (d_e L) L^-1]`, where two inverse factors, the coefficient $-1/g$ and the term `L d_a L^-1` are printed.
 evidence chk|S4-9|reports/lord/checks_part1_wolfram.tsv|FAILS as printed; holds after correction
 says     S4-9 (checks_part1_wolfram.tsv, Wolfram): (4.16); transformation law of a_{abc} under the Lorentz rotation (4.12); printed: two factors Lambda^-1 for three indices (c on the left, g on the right), coefficient -1/g, term L d_a L^-1. Correct: a_abc -> (L^-1)_a^e (L^-1)_b^f (L^-1)_c^h a_efh - (1/(4g)) (L^-1)_a^e tr[gamma_bc (d_e L) L^-1]
 
@@ -2244,11 +2383,11 @@ says     R9 (checks_rust.tsv, Rust): (4.20); printed g a + (1/2)tr 2.71e0; corre
 claim    HG-57
 status   COMPUTED
 commit   c67f7e5
-text     The extra term of (4.21) to (4.23) fails as printed and holds as $(\Lambda^{-1})_a{}^f\,{\rm tr}[\gamma_b{}^e(d_fL)L^{-1}]$.
-evidence chk|S4-13|reports/lord/checks_part1_wolfram.tsv|FAILS as printed; holds after correction
+text     The extra term of (4.23) fails as printed and holds as $(\Lambda^{-1})_a{}^f\,{\rm tr}[\gamma_b{}^e(d_fL)L^{-1}]$.
 evidence chk|R11|reports/lord/checks_rust.tsv|FAILS as printed; holds after correction
-says     S4-13 (checks_part1_wolfram.tsv, Wolfram): (4.21)-(4.23); the extra (non-tensor) term of (1/2) tr[(d_a gamma_b) gamma^e] under the Lorentz rotation; exact extra term: (Lambda^-1)_a^f tr[gamma_b^e (d_f L) L^-1]; printed +(1/2) tr[gamma_b^e L d_a L^-1] = -(1/2) tr[gamma_b^e (d_a L) L^-1] has the factor -1/2 and the old d_a
+evidence chk|S4-13|reports/lord/checks_part1_wolfram.tsv|FAILS as printed; holds after correction
 says     R11 (checks_rust.tsv, Rust): (4.23); printed +(1/2)tr[gamma_b^e L d_a L^-1] 8.69e1; corrected (L^-1)_a^f tr[gamma_b^e (d_f L)L^-1] 9.58e-14
+says     S4-13 (checks_part1_wolfram.tsv, Wolfram): (4.21)-(4.23); the extra (non-tensor) term of (1/2) tr[(d_a gamma_b) gamma^e] under the Lorentz rotation; exact extra term: (Lambda^-1)_a^f tr[gamma_b^e (d_f L) L^-1]; printed +(1/2) tr[gamma_b^e L d_a L^-1] = -(1/2) tr[gamma_b^e (d_a L) L^-1] has the factor -1/2 and the old d_a
 
 ----------------------------------------------------------------------------------------------------
 claim    HG-58
@@ -2288,7 +2427,7 @@ evidence chk|R1|reports/lord/checks_rust.tsv|FAILS as stated; holds after restri
 says     S4-2 (checks_part1_wolfram.tsv, Wolfram): (4.2) text; claim: sigma^a(x) may be ANY linearly independent Hermitian set; is (1.10) with constant eta kept?; random Hermitian set: Clifford relation with eta fails; for sigma^a = S sigma^a_std S^dag (S unimodular) it holds. Needed restriction: (sigma^a sigmabar^b + sigma^b sigmabar^a)/2 = eta^{ab}
 says     R1 (checks_rust.tsv, Rust): (4.2) text; random Hermitian set: Clifford residual 1.03e0; sigma = S sigma_std S^dag: 2.22e-16
 \end{GQListing}
-\textbf{The build gate.} The script that builds a document runs the following program first, and builds nothing if it fails. The program, complete:
+\textbf{The build gate.} The script that builds a document runs the following program after it has filled the marked blocks of the document, and builds nothing if it fails. The program, complete:
 
 File \texttt{code/\allowbreak{}python/\allowbreak{}claims\_\allowbreak{}gate.py}:
 
@@ -2852,10 +2991,10 @@ File \texttt{reports/\allowbreak{}handoff/\allowbreak{}gate.out.txt}:
 \begin{Verbatim}[fontsize=\small,frame=single,breaklines=true,breakanywhere=true]
 lines    2
 bytes    188
-sha256   31193c57b3900a08ec46fcd5c82bcc1d7f0f06070432775996b93c066926417a
+sha256   dd9640582e177dc2ceba02f1a9f10aa7e458c77ea917fabc908097a0e6ab0f7a
 \end{Verbatim}
 \begin{GQListing}
-claims_gate: HANDOFF_GPT_6_2_Sol.md: 48 claims (44 computed, 3 cited, 1 assumed), 16 definitions, 22 statements marked NOT COMPUTED
+claims_gate: HANDOFF_GPT_6_2_Sol.md: 48 claims (44 computed, 3 cited, 1 assumed), 16 definitions, 28 statements marked NOT COMPUTED
 claims_gate: the gate passes for HANDOFF_GPT_6_2_Sol.md
 \end{GQListing}
 \textbf{A test of the gate itself.} The following program gives the gate copies of the handoff or of the ledger, each with one deliberate fault, seven in all, and puts the files back:
@@ -2954,26 +3093,26 @@ File \texttt{reports/\allowbreak{}handoff/\allowbreak{}gate\_\allowbreak{}negati
 \begin{Verbatim}[fontsize=\small,frame=single,breaklines=true,breakanywhere=true]
 lines    19
 bytes    1939
-sha256   b4d3a9404f79847a479eb94452b38d5837eb9f40915a3746bfdc35d778493135
+sha256   8ec6d158841502df7286a4958dda316ae591b56cdf5aa4c2d6cdb50026a90a79
 \end{Verbatim}
 \begin{GQListing}
 TEST OF THE BUILD GATE on the handoff: one deliberate fault at a time; each must stop the build.
 1. a number of a claim changed in its last digit: exit code 1; failures: 4
-    FAILS  G3 claim HG-13 (HANDOFF_GPT_6_2_Sol.md:1586): the text of the claim is not the text of the ledger row (sha cfe52a44dc60d21a against 3af204bac64008e8)
+    FAILS  G3 claim HG-13 (HANDOFF_GPT_6_2_Sol.md:1591): the text of the claim is not the text of the ledger row (sha cfe52a44dc60d21a against 3af204bac64008e8)
     FAILS  G5 claim HG-13: the number 20.0395 of the ledger row is not in the text of the claim
 2. one word of a claim changed after its ledger row was written: exit code 1; failures: 1
-    FAILS  G3 claim HG-16 (HANDOFF_GPT_6_2_Sol.md:1619): the text of the claim is not the text of the ledger row (sha 331162dafcd39eca against c29d8171a1fe0203)
+    FAILS  G3 claim HG-16 (HANDOFF_GPT_6_2_Sol.md:1624): the text of the claim is not the text of the ledger row (sha 331162dafcd39eca against c29d8171a1fe0203)
 3. a sentence with a formula and a number added outside every mark: exit code 1; failures: 1
-    FAILS  G7 HANDOFF_GPT_6_2_Sol.md:1787: a formula outside every span: $x=0.5$
+    FAILS  G7 HANDOFF_GPT_6_2_Sol.md:1795: a formula outside every span: $x=0.5$
 4. a ledger row cites a check that does not exist: exit code 1; failures: 1
     FAILS  G4 claim HG-11: the check B9 is not recorded as 'verified' in reports/dark/algebra_wolfram.tsv at c67f7e5
 5. the ledger row of a claim removed: exit code 1; failures: 1
-    FAILS  G1 HANDOFF_GPT_6_2_Sol.md:1619: the claim HG-16 has no row in the ledger
+    FAILS  G1 HANDOFF_GPT_6_2_Sol.md:1624: the claim HG-16 has no row in the ledger
 6. a text in code font of a claim that stands nowhere in its evidence: exit code 1; failures: 2
-    FAILS  G3 claim HG-44 (HANDOFF_GPT_6_2_Sol.md:1685): the text of the claim is not the text of the ledger row (sha a413c421b9afbbea against d63849e5505ee065)
-    FAILS  G9 claim HG-44 (HANDOFF_GPT_6_2_Sol.md:1685): the quoted text `G_pairing` stands nowhere in the evidence of the claim
+    FAILS  G3 claim HG-44 (HANDOFF_GPT_6_2_Sol.md:1690): the text of the claim is not the text of the ledger row (sha a413c421b9afbbea against d63849e5505ee065)
+    FAILS  G9 claim HG-44 (HANDOFF_GPT_6_2_Sol.md:1690): the quoted text `G_pairing` stands nowhere in the evidence of the claim
 7. a claim with a negation whose row has evidence in one language only: exit code 1; failures: 1
-    FAILS  G6 claim HG-11 (HANDOFF_GPT_6_2_Sol.md:1579): a negative statement needs evidence in two languages (found: ['Wolfram'])
+    FAILS  G6 claim HG-11 (HANDOFF_GPT_6_2_Sol.md:1584): a negative statement needs evidence in two languages (found: ['Wolfram'])
 after the test, with the files restored: claims_gate: the gate passes for HANDOFF_GPT_6_2_Sol.md
 ALL FAULTS STOPPED THE GATE: True
 \end{GQListing}
@@ -3166,8 +3305,44 @@ Findings of the second reading that were answered without a change, with the rea
 \item The sentences marked NOT COMPUTED that name a single check in one language: they say exactly what is computed and to which standard; the check H15 tests the names.
 \item The note of Section 15 that Lord prints the letter $\Lambda$ for another object: a statement about his print, made where his own letters are listed in Section 10.
 \end{enumerate}
-\textbf{The third reading.} It was under way when this state of the file was built.
+\textbf{The third reading} (16:42 to 16:48 UTC). Thirteen reviewers: seven read the corrected handoff again, part by part, against the ledger; and six compared what the new files say with the repository: the instructions with the first message, the provenance file of the instructions, the two halves of this provenance file, and the two notes T3. All thirteen wrote their reports to the end within the limit:
 
+File \texttt{reports/\allowbreak{}audit/\allowbreak{}round3/\allowbreak{}summary.txt}:
+
+\begin{Verbatim}[fontsize=\small,frame=single,breaklines=true,breakanywhere=true]
+lines    13
+bytes    1302
+sha256   c1a263fa15ddfadd756a2bb2ee9027f4f1851b845c5419f0d7189f44efe4b710
+\end{Verbatim}
+\begin{GQListing}
+part1: report of 1 lines after 262 seconds; written: reports/audit/round3/part1.record.txt
+part2: report of 1 lines after 173 seconds; written: reports/audit/round3/part2.record.txt
+part3: report of 1 lines after 186 seconds; written: reports/audit/round3/part3.record.txt
+part4: report of 1 lines after 164 seconds; written: reports/audit/round3/part4.record.txt
+part5: report of 1 lines after 303 seconds; written: reports/audit/round3/part5.record.txt
+part6: report of 1 lines after 224 seconds; written: reports/audit/round3/part6.record.txt
+part7: report of 1 lines after 244 seconds; written: reports/audit/round3/part7.record.txt
+instructions: report of 23 lines after 132 seconds; written: reports/audit/round3/instructions.record.txt
+instructions_provenance: report of 35 lines after 148 seconds; written: reports/audit/round3/instructions_provenance.record.txt
+handoff_provenance_1: report of 33 lines after 102 seconds; written: reports/audit/round3/handoff_provenance_1.record.txt
+handoff_provenance_2: report of 31 lines after 153 seconds; written: reports/audit/round3/handoff_provenance_2.record.txt
+T3: report of 1 lines after 132 seconds; written: reports/audit/round3/T3.record.txt
+HANDOFF_T3: report of 24 lines after 129 seconds; written: reports/audit/round3/HANDOFF_T3.record.txt
+\end{GQListing}
+What the third reading found, and what was done. In the new files: the test script used the network for one test and did not look for reports in sub-folders (both corrected); the first message spoke of sixteen sections of the handoff, which has seventeen, numbered 0 to 16 (corrected); a command of the instructions printed local time with the label UTC (corrected); the table of the files to hand over left out the PDF form of the rule file (corrected); statements of this provenance file and of the two notes T3 about the order of the steps of the build, the number of cited claims, the programs that run under a time limit and what the briefs demand were imprecise (corrected); and several symbols of Section 8 of this file were not defined here (now defined in Section 1, together with the text of the rules). In the handoff: the binding energy of the state ${}^3{\rm P}_0$ of claim HG-39, of the order of $m_\star$, was printed without saying that it lies outside the treatment for slow particles in which the programs work (a statement marked NOT COMPUTED now says so); claims HG-55, HG-57 and HG-62 on Lord's equations stated failures of printed equations for which a check exists in one language only (the claims were cut to the equations that two languages test, and the rest is marked NOT COMPUTED); and short forms in Sections 2.2, 3.4, 7.9, 7.10, 7.11, 9, 12 and 15 were brought into line with their claims.
+
+Findings of the third reading that were answered without a change, with the reason (findings that repeat one of the list above are not listed again):
+
+\begin{enumerate}
+\item The parts of claims HG-01 and HG-42 that say how the checks were made (with symbols, with elements drawn at random): the programs show it (the Wolfram program draws its elements with exact random rational coefficients, for example four rotations of dark isospin in check E10); the recorded descriptions of the checks name only the examples that they also print.
+\item Claim HG-10 tests the normality of the subgroup in general in check X1 (Wolfram) and gives one example in E11 (Wolfram and Rust): the claim is positive; the general part has one language, which rule E4 does not require.
+\item Claims HG-50 and HG-52 are equalities, and claim HG-31 says that one program prints the same value in two rows: an equality is a positive statement, not a denial.
+\item Claim HG-15 calls the pair of the project the spin singlet: the name of a state, which check P4 records, and no statement about the value of a quantity.
+\item Claims HG-17 and HG-31 cite the parameters from the table of the Rust program: the Python and Wolfram programs compare their results with that table and print their agreement.
+\item Claim HG-19 does not say that the constant of check T5 is $8\pi G_{\rm Newton}$, and claim HG-29 does not say that the fields $\mathcal Y^1_\mu$ and $\mathcal Y^2_\mu$ are the heavy bosons: both are definitions of the handoff that stand before the claims.
+\item Statements of Section 2.5 of the handoff (the account of the assistant): they are the history of the work, which the owner judges in his own words (message 12).
+\item The tests of Section 12.1 of the handoff are requirements for a new model, not statements about the model of 5 December.
+\end{enumerate}
 \section*{9. The times of Section 2.6 of the handoff, and their sources}
 \addcontentsline{toc}{section}{9. The times of Section 2.6 of the handoff, and their sources}
 {\small
@@ -3385,7 +3560,7 @@ python3 code/python/handoff_ledger.py HANDOFF_GPT_6_2_Sol.md
 code/scripts/build_doc.sh HANDOFF_GPT_6_2_Sol.md HANDOFF_GPT_6_2_Sol_provenance.md
 python3 code/python/handoff_check.py
 \end{Verbatim}
-The script \texttt{build\_\allowbreak{}doc.sh} fills the marked blocks, runs the build gate, turns the text that the gate writes into LaTeX and compiles it under the time limit of 360 seconds; each build took a few seconds. The page count of each build is printed by the script; the build of version 4 that was committed had 56 pages and four warnings of lines that are a few points too wide, all of them in tables of file names. The assistant looked at the pages of Sections 0 to 2, 7 and 16 of the PDF as images after the last build.
+The script \texttt{build\_\allowbreak{}doc.sh} fills the marked blocks, runs the build gate, turns the text that the gate writes into LaTeX and compiles it under the time limit of 360 seconds; each build took a few seconds. The page count of each build is printed by the script. The assistant looked at page 43 of the PDF of version 4 (Sections 7.9 to 7.11, with the table of Section 7.10) as an image after the last build of the text of Section 7, and found it printed as written.
 
 Neither a program that computes a result of the project nor any Wolfram program was run for the handoff. The program that lists the letters of the documents (\texttt{manuscript\_\allowbreak{}symbols.py}, one of the 41 programs of the repository) was run twice in full for version 1, before the assistant saw that it reads a fixed list of documents (Section 10); those runs left every tracked file as it was, and the recorded execution of that program of 13:52 UTC stands as it was in the execution records.
 
@@ -3394,9 +3569,9 @@ Neither a program that computes a result of the project nor any Wolfram program 
 \begin{enumerate}
 \item \texttt{HANDOFF.md}, the earlier handoff file: version 9 (in the commit of version 1 of the handoff). A new Section 0 says that the owner stopped the work and why; its Section 5.6 and item 9 of its Section 8 are marked as withdrawn.
 \item \texttt{TASK\_\allowbreak{}RECORD.md}, the task record: versions 9 and 10 (a new first row of its status table, the decisions 26 to 29, and a mark at item 6 of its open questions, which the owner has answered).
-\item The unfinished program \texttt{code/\allowbreak{}rust/\allowbreak{}pair\_\allowbreak{}cutoff} and its three output tables were added to the repository, so that nothing that exists is hidden. They are used by none of the documents.
+\item The unfinished program \texttt{code/\allowbreak{}rust/\allowbreak{}pair\_\allowbreak{}cutoff} and its three output tables were added to the repository, so that nothing that exists is hidden. No document of the folder \texttt{docs/\allowbreak{}} and not the manuscript uses them; the handoff, the instructions for its use and the task record name them.
 \item The provenance note D5 (\texttt{provenance/\allowbreak{}deviations/\allowbreak{}}), with version 2.
-\item For version 3: the build gate \texttt{code/\allowbreak{}python/\allowbreak{}claims\_\allowbreak{}gate.py} and the ledger \texttt{claims/\allowbreak{}LEDGER.tsv}; the list \texttt{claims/\allowbreak{}LEGACY.txt} of the documents that were written before the rules E1 to E6 and are frozen (among them the two records of points 1 and 2 and the notes D1 to D5); the scripts \texttt{build\_\allowbreak{}doc.sh} and \texttt{build\_\allowbreak{}all.sh}, which now run the gate before every build; the folder \texttt{reports/\allowbreak{}audit/\allowbreak{}} with the reports of the reviewer.
+\item For version 3: the build gate \texttt{code/\allowbreak{}python/\allowbreak{}claims\_\allowbreak{}gate.py} and the ledger \texttt{claims/\allowbreak{}LEDGER.tsv}; the list \texttt{claims/\allowbreak{}LEGACY.txt} of the documents that were written before the rules E1 to E6 and are frozen (among them the two records of points 1 and 2 and the notes D1 to D5); the script \texttt{build\_\allowbreak{}doc.sh}, which now runs the gate before every build, and the script \texttt{build\_\allowbreak{}all.sh}, which builds every document through \texttt{build\_\allowbreak{}doc.sh}; the folder \texttt{reports/\allowbreak{}audit/\allowbreak{}} with the reports of the reviewer.
 \item Outside the repository: lines in the local list of ignored files of the folder, so that the PDF files of the handoff and of the rule file at the top of the folder can be committed; and, by the owner's message 13, copies of the PDF files that the assistant has offered him in his folder \texttt{download/\allowbreak{}2/\allowbreak{}}.
 \item For version 4: the gate learned a new test (a text in code font in a claim must stand in its evidence) and counts a number that two programs print as evidence in two languages; the checking program grew from nine to fifteen checks; the build scripts \texttt{build\_\allowbreak{}doc.sh} and \texttt{build\_\allowbreak{}rules\_\allowbreak{}file.sh} send the kill signal 10 seconds after the stop signal, like the other scripts; the script \texttt{build\_\allowbreak{}manuscript.sh} refuses to build the frozen manuscript; the programs \texttt{audit\_\allowbreak{}parts.py} and \texttt{audit\_\allowbreak{}extract.py} and the two standing briefs of the reviewers were written; the notes T3 and HANDOFF\_T3 were written (incident 18 of the handoff); and the instructions for the owner on the use of the handoff, with their provenance file, the text of the first message and the script \texttt{check\_\allowbreak{}turnover.sh}, were written in the same commit.
 \item One fault of handling: while testing the assembling program the assistant let it write one file into the temporary folder of the system, outside the folder of the project. It deleted that file at once. Nothing else outside the folder of the project and the assistant's own scratch folder was written.
@@ -3419,7 +3594,7 @@ Neither a program that computes a result of the project nor any Wolfram program 
 
 \textbf{Version 3.} With his messages 14 to 16 the owner made the rules E1 to E6 and adopted the HARD RULES in the form of sections A to E. Version 3 prints these rules (Section 1.1) and names the rules by their new names. It is itself written under the rules E1 to E6: Sections 7 and 10, which version 2 had taken over from the earlier handoff file with no names of checks, were written anew as claims with rows in the ledger, shorter than before; statements that no check supports are marked NOT COMPUTED or were left out; the build gate was written and run; and a separate reviewer read the result. Version 3 also prints the owner's messages 14 to 16 and two more messages of his from the chat (G and H).
 
-\textbf{Version 4.} Version 3 was pushed before it had been read by a reviewer (commit fcea655). With message 17 the owner ordered that the handoff be checked and that all problems be fixed. Version 4 is the result of two readings by separate reviewers (Section 8), of five new checks by program (H10 to H14, Section 6; H15 came with the second reading), and of the corrections that followed: every claim of Sections 5.3, 7, 8.3 and 10 was cut back to what its checks and the rows of its tables record, and its numbers were taken from every table that prints them; statements with a check in one language only that deny something or give something the value nought were marked NOT COMPUTED; the summaries of Sections 1.2, 2.2 and 7.10 were rewritten so that they say no more than the claims they name; the ideas of Sections 7.11 and 12 were written as questions; five facts about the repository were corrected; the order of message 17 was added as message 17; and incidents 16 to 18 were added.
+\textbf{Version 4.} Version 3 was pushed before it had been read by a reviewer (commit fcea655). With message 17 the owner ordered that the handoff be checked and that all problems be fixed. Version 4 is the result of two readings by separate reviewers (Section 8), of six new checks by program (H10 to H15, Section 6; H15 was added while the second reading was prepared), and of the corrections that followed: every claim of Sections 5.3, 7, 8.3 and 10 was cut back to what its checks and the rows of its tables record, and its numbers were taken from every table that prints them; statements with a check in one language only that deny something or give something the value nought were marked NOT COMPUTED; the summaries of Sections 1.2, 2.2 and 7.10 were rewritten so that they say no more than the claims they name; the ideas of Sections 7.11 and 12 were written as questions; five facts about the repository were corrected; the order of message 17 was added as message 17; and incidents 16 to 18 were added.
 
 \section*{Appendix: the reports of the reviewers, word for word}
 \addcontentsline{toc}{section}{Appendix: the reports of the reviewers, word for word}
@@ -4841,6 +5016,931 @@ HG-14, HG-24: every number found in the cited rows (two or three languages); cov
 HG-14, HG-16, HG-24, HG-29, HG-30.
 Claims examined with findings: HG-17 (weak), HG-18, HG-31, HG-39.
 Claims for which there was no time: none.
+END OF REPORT
+\end{GQListing}
+\textbf{Third reading, part 1 of the handoff:}
+
+File \texttt{reports/\allowbreak{}audit/\allowbreak{}round3/\allowbreak{}HANDOFF\_\allowbreak{}GPT\_\allowbreak{}6\_\allowbreak{}2\_\allowbreak{}Sol.part1.report.txt}:
+
+\begin{Verbatim}[fontsize=\small,frame=single,breaklines=true,breakanywhere=true]
+lines    39
+bytes    7884
+sha256   2419cefc0d11706e827080b3c349058618c8198a914057b55a3e0dc41a379990
+\end{Verbatim}
+\begin{GQListing}
+REPORT OF THE SEPARATE REVIEWER (rule E5) - HANDOFF_GPT_6_2_Sol.md, part 1 of 7
+Read: TEXT (part 1, Sections 0 to 2.7) and LEDGER (14 claims: HG-16, 17, 18, 28, 44, 30, 31, 33, 43, 34, 35, 36, 37, 39). Nothing else read.
+Part 1 contains no claim with its own tag; it contains the sample tag [HG-16: check P3] (Section 0) and short forms in round brackets. The audit is therefore mainly (a), (c), (e), (f).
+
+SECTION 0 and 1.1
+- No finding. Section 0: definitions only; the sample tag [HG-16: check P3] is covered by P3 (Wolfram). Section 1.1: record and rules, outside the audit.
+
+SECTION 1.2 (Twelve points)
+1. Point 2, "The superfluid of pairs of spin zero that the task requires was computed with a pairing interaction that was put in by hand (claims HG-17 and HG-18)" - (e). HG-17 and HG-18 only report printed numbers (gap, density, c_s, recursion flags for G_pair). Neither claim says that the interaction was put in by hand (not derived from the forces of the model), nor that the condensed pairs are pairs of spin zero.
+2. Point 2, "the two-body comparisons that were computed with the forces of the model put states of spin one above the pair of spin zero in binding energy (claims HG-37 and HG-39; Section 2.2)" - (e). HG-37 and HG-39 hold only with the hard core put in place of the cutoff (HG-43, ASSUMED) and only for the couplings and radii of the tables. The short form leaves out that condition and reads as a result of "the forces of the model". HG-39 compares 3P0 with spin zero at one point only (g_I = 1, core 1/k_max).
+- Other points of 1.2 concern the task, rules, times, files and conduct, which are outside the audit.
+
+SECTION 2.2 (What was found)
+3. Point 1, "The superfluid was computed from a pairing interaction that was put in by hand." ... "(claims HG-17 and HG-18)" - (e). Same issue as finding 1: the claims give numbers only. Also (b) for HG-17: the parameter rows mu_N = 0.6 and G_pair = 12 are evidenced only in results_rust.tsv. Nothing shows that the Python and Wolfram tables, whose gap the claim calls "the same", were computed with those parameters.
+4. Point 2, "computes a pairing strength from the exchange of one zeugon alone, for the gauge couplings of its table and for the limit of very strong coupling (claim HG-28)" - (e)/(b). HG-28 only reports values printed in rows named G_zeugon (9.79, 0.714, 3.1327, 4e-24). No check in its entry tests that the strength comes from one-zeugon exchange "alone", i.e. that no other force enters. HG-28 gives values only for g_I = 1, g_I = 3 and the limit, not for "the gauge couplings of its table".
+5. Point 2, "The value of that limit is smaller than the value 12 of point 1 (claim HG-44)" - (b). HG-44 compares numbers from two different tables (modes/results_rust.tsv G_zeugon and superfluid/results_rust.tsv G_pair). No check shows that the two strengths have the same definition and normalization (same channel, mu_N, cutoff). The text uses the comparison as physics (the zeugon strength falls short of the strength put in by hand), and the arithmetic 9.79 < 12 alone does not cover that.
+6. Point 3, "their values at the benchmark, which depend on the angle between the two momenta, are claim HG-31" - (e) and (f). HG-31 asserts no angle dependence; it gives forward and backward values only for the pair of the project. For a pair of two like members HG-30 gives M/G_P = -[sin^2 - cos^2 + m^2/(e_k e_k')], with no k.k' term: that coupling does NOT depend on the angle. The text contradicts HG-30 for the like pair.
+7. Point 3, "For two like members the density-density part of the exchange of the zeugon has the sign opposite ... (claim HG-33)" - no finding on the claim (F5, Wolfram, covers both sides). Note: the Python check Q4 gives only the like-member factor, not the comparison with the pair of the project.
+8. Point 4, "(claim HG-34 gives the forces in all four spin states)" - (e). HG-34 gives only the matrix element of V_ds (-G_P sin^2) and the zeugon factor (-1/4), for two particles at rest. It does not give the forces of the heavy bosons (those are only in the "says" of J2/H2, not in the claim) and gives nothing away from rest. "the forces" says more than the claim.
+9. Point 4, "for every gauge coupling and every radius of the core of their tables they find the pair of spin one bound more strongly than the pair of spin zero (claim HG-37 ...)" - (e)/(c). The text says "they" (the programs, plural). In HG-37 only the Rust program (K6) finds the ordering for every coupling and radius. The Python check V6 tests agreement of binding energies "with the same hard core". It does not state that it covers every coupling and radius, or spin one with the tensor force. This universal ("never the other way") statement therefore has its ordering tested in one language only.
+10. Point 4, "the forces that enter are in claims HG-34 to HG-36" - (e). HG-34 (V_ds, an "attraction of zero range" per W3) and the contact terms of HG-35 (1/(6f^2) delta^3, 1/(2f^2)) are zero-range. With a hard core of radius r_c > 0 they cannot act in the bound-state computation. No entry shows which forces enter the programs of HG-37/HG-39. (Partly a statement about what a program does; reported to be strict.)
+11. Point 5 and Conclusion, "for small cores, the state 3P0 (point 5) above the pair of spin zero in binding energy" - (e). HG-39 compares 3P0 with spin zero only at g_I = 1, core 1/k_max (15152.2 vs 0.9226), and compares 3P0 with the spin-one pair only near r = 1.417 for g_I = 0.5. A statement for small cores in general is not in HG-39.
+12. Conclusion, "The two-body comparisons that were computed with the forces of the model, with a hard core in the place of the cutoff, put the pair of spin one (point 4) and ... above the pair of spin zero" and "The superfluid that the repository computes is that of the interaction that was put in by hand (point 1)" - (a). These are physics statements repeated without a tag and without a claim named in round brackets (points instead of claims).
+13. Point 5, "changes its sign at a radius of the core that the programs print" - (b), advisory. The Python values +0.0729 and -0.0727 at 0.999999 and 1.000001 times the radius are a jump of 0.146 E_Ry across a relative change of 2e-6. The evidence shows a sign change but no smooth zero crossing. The Rust row name "bound equally" is not tested by any check in the entry.
+
+SECTIONS 2.1, 2.3, 2.4, 2.6, 2.7
+- No finding. Records (~~~~ blocks, ">" lines, LEFT OUT places), times, conduct and rules are outside the audit. Section 2.1 "In plain words" is a reading of the task, not physics.
+
+SECTION 2.5 (The account of the assistant)
+14. Item 1, "when it had concluded that the first potential cannot supply dark energy, it changed the potential (Section 7.6 says what that conclusion rests on)" - (a) and (c). This is a negative physics statement ("cannot supply dark energy") with no tag, no claim named in round brackets and no NOT COMPUTED. No checks in two languages are visible. It is framed as an earlier conclusion, but the text uses it as the valid ground for a change of the model.
+15. Item 2, "and so the recursion had never tested the model" - (c)/(a), weak. A negative statement with no tag; it is partly about what a program does.
+
+CATEGORY SUMMARY
+(a) findings 12, 14, 15. (b) findings 3, 4, 5, 13. (c) findings 9, 14, 15. (d) no finding. (e) findings 1, 2, 3, 4, 6, 8, 9, 10, 11. (f) finding 6.
+
+CLAIMS EXAMINED AND FOUND FULLY COVERED (claim text against its entry): HG-16, HG-18, HG-30, HG-33, HG-35, HG-36, HG-43 (ASSUMED, stated as an assumption in the text).
+CLAIMS COVERED AS WORDED IN THE LEDGER, BUT OVERSTATED OR EXTENDED WHERE PART 1 USES THEM: HG-17 (also the parameter gap of finding 3), HG-28, HG-31, HG-34, HG-37, HG-39, HG-44.
+CLAIMS FOR WHICH THERE WAS NO TIME: none; all 14 entries were examined, the numeric rows only as far as the entry names them.
+END OF REPORT
+\end{GQListing}
+\textbf{Third reading, part 2:}
+
+File \texttt{reports/\allowbreak{}audit/\allowbreak{}round3/\allowbreak{}HANDOFF\_\allowbreak{}GPT\_\allowbreak{}6\_\allowbreak{}2\_\allowbreak{}Sol.part2.report.txt}:
+
+\begin{Verbatim}[fontsize=\small,frame=single,breaklines=true,breakanywhere=true]
+lines    81
+bytes    6588
+sha256   b2fe7eed95e1cbc02b959d46f1eedb3b0e7185da1c1cf7d86616fa22ae723a48
+\end{Verbatim}
+\begin{GQListing}
+REPORT OF THE SEPARATE REVIEWER (rule E5) ON PART 2 OF 7 OF HANDOFF_GPT_6_2_Sol.md
+Read once, completely: the brief, the TEXT file (Sections 3.1 to 3.4 and 4.1 to 4.11) and the LEDGER file
+(3 claims: HG-10, HG-15, HG-42). No other file was read.
+This part holds no claim with its full tag; it names HG-10 (Sections 3.3 point 2, 3.4 points 4 and 7),
+HG-15 (Section 3.4 point 3) and HG-42 (Section 3.4 point 2) in short form. Most of the rest is records,
+readings of the owner's words, or statements about the making of the repository (outside the audit).
+Findings follow section by section.
+
+== Sections 3.1, 3.2, 3.3 ==
+3.1 and 3.2: records of the owner and statements about the making of the document. No physics statement. No finding.
+
+F1. Section 3.3 point 2 (and the claim it names, HG-10). Phrase: "that set is a normal subgroup, every element of the
+gauge group is uniquely a product of one of its elements and an element of ${\rm SL}(2,\mathbb C)$, and
+${\rm SL}(2,\mathbb C)$ is not a normal subgroup." The short form matches the text of HG-10 (no (e) finding). But the
+LEDGER entry of HG-10 does not cover the claim part by part. Category (b):
+  - "form a normal subgroup": E11 (Wolfram and Rust) reports one conjugation, of the one translation (1,0,0,0) by
+    one boost. One instance does not test normality; it involves no element U of the compact group, no conjugation
+    by a translation or by an element of the compact group, and no closure of the set (1,t,U) under products and
+    inverses ("form a subgroup"). The general statement and the compact-group part rest only on the words of X1
+    (one language, Wolfram), which state the result but not what was computed.
+  - "uniquely a product": X1 and E11 only name "unique factorization"; the says lines do not show whether the
+    uniqueness was tested for general elements or for one example.
+  - "SL(2,C) is not a normal subgroup" (negative, rule E4): one counterexample suffices and E11 gives it in Wolfram
+    and in Rust. Covered; no (c) finding.
+Section 3.3 points 1 and 3: statements about what the assistant did and about files. Outside the audit. No finding.
+
+== Section 3.4 ==
+F2. Section 3.4, opening paragraph, against points 2, 3 and 7. Phrase: "This section reports readings of the owner's
+words; it states no result." Category (f) (also (d)): the same section states results, in short form: "one of the
+three pairs that turn into each other under rotations of dark isospin like the components of a vector (claim HG-42)",
+"The pair of the project carries the dark fermion number two (claim HG-15)", "${\rm SL}(2,\mathbb C)$ is not a normal
+subgroup (claim HG-10)". The section contradicts its own description of itself.
+
+F3. Section 3.4 point 2. Phrase: "one of the three pairs that turn into each other under rotations of dark isospin like
+the components of a vector (claim HG-42)". Category (e): the short form says more than the claim. HG-42 is limited
+to "rotations U of dark isospin drawn at random (with rational coefficients in the Wolfram program)"; the short form
+states it for all rotations of dark isospin. HG-42 speaks of the three matrices E_LL tau_iota; the short form speaks
+of the three pairs. Nothing in HG-42 ties the pairs to those matrices.
+
+F4. Claim HG-42 (named in Section 3.4 point 2), ledger entry. Category (b): the claim says the rotations U were
+"drawn at random (with rational coefficients in the Wolfram program)". The says lines of E10 (Wolfram and Rust) name
+one specific rotation, M(v) for v = 3/5 e0 + 4/5 e2, a rotation about the second axis, and say nothing of random draws,
+of their number, or of the coefficients used in Rust. One rotation about one fixed axis does not cover the claim. The
+says lines also do not state how "the rotation matrix R that belongs to U" is obtained from U.
+
+F5. Claim HG-15 (named in Section 3.4 point 3), ledger entry. The short form in this part ("carries the dark fermion
+number two") is covered by P2 ("the iota=3 pair has ... fermion number 2"), given "pair 3 of Section 7.3" in point 2.
+Category (b) for the full claim: its second part, "for slow particles it is the spin singlet of one member (+) and
+one member (-)", rests on P4, which tests the bilinear psi_+^T Sing psi_-; no says line shows that the iota=3 pair
+of the project is that bilinear.
+
+F6. Section 3.4 point 3. Phrase: "The documents of the stopped model call its condensate a superfluid ...". Category
+(a), weak: "its condensate" presupposes that the pair of the project condenses. NOT COMPUTED is set only for "the two
+properties" (superfluid, superconductor), not for the existence of a condensate, and no tag is given for it.
+
+Points 1, 4, 5, 6 of 3.4: readings, with NOT COMPUTED where a physics consequence is named ("range of the force of the
+zeugon", "these fields gravitate because the dark spinor does"). No finding. Point 4's "(Section 7.1)" short form of
+HG-10 matches the claim. Note outside the six categories: "(claim HG-42)", "(claim HG-15)" and the second
+"(claim HG-10)" in point 7 do not name the section in which the claim stands.
+
+== Section 4 (4.1 to 4.11) ==
+Rules of conduct, files, programs, the gate and the audit: statements about the making of the repository and about
+programs, outside the audit. 4.6 ("the letter Lambda is the cosmological constant only") is a convention of
+notation (definition). No physics statement without a tag found. No finding.
+
+== Summary by category ==
+(a) F6 (weak: "its condensate", Section 3.4 point 3). No other finding.
+(b) F1 (HG-10: normality shown by one conjugation only; compact part and closure only in X1's words, one language;
+    uniqueness not shown to be general), F4 (HG-42: one fixed rotation, not rotations drawn at random), F5 (HG-15:
+    the singlet part not tied to the iota=3 pair).
+(c) No finding: the one negative claim here, "SL(2,C) is not a normal subgroup" (HG-10), has a counterexample in
+    Wolfram and in Rust (E11).
+(d) Only as part of F2 (Section 3.4 presented as stating no result, but it states results).
+(e) F3 (Section 3.4 point 2: short form of HG-42 drops "drawn at random" and speaks of pairs, not matrices).
+(f) F2 (Section 3.4: "it states no result" against the results it states in short form).
+
+Claims examined and found fully covered: none. HG-10, HG-15 and HG-42 were all examined; each has a part that its
+evidence does not cover (F1, F5, F4). The short forms of HG-10 (Sections 3.3 point 2, 3.4 points 4 and 7) and of
+HG-15 (Section 3.4 point 3) match their claims; the short form of HG-42 does not (F3).
+Claims for which there was no time: none.
+END OF REPORT
+\end{GQListing}
+\textbf{Third reading, part 3:}
+
+File \texttt{reports/\allowbreak{}audit/\allowbreak{}round3/\allowbreak{}HANDOFF\_\allowbreak{}GPT\_\allowbreak{}6\_\allowbreak{}2\_\allowbreak{}Sol.part3.report.txt}:
+
+\begin{Verbatim}[fontsize=\small,frame=single,breaklines=true,breakanywhere=true]
+lines    46
+bytes    7986
+sha256   854c50db79b3c8c9b5c48525ffda33f9143427797e8c4b4a63c8d14997966294
+\end{Verbatim}
+\begin{GQListing}
+REPORT OF THE SEPARATE REVIEWER (hard rule E5), PART 3 OF 7 of HANDOFF_GPT_6_2_Sol.md
+Files read, once each, and nothing else: the brief brief_E5.txt; TEXT HANDOFF_GPT_6_2_Sol.part3.txt; LEDGER HANDOFF_GPT_6_2_Sol.part3.ledger.txt.
+TEXT covers Sections 5.1-5.3 and 6.1-6.6. LEDGER has 3 entries: HG-02 (CITED), HG-01 (COMPUTED, commit c67f7e5, checks E3 and E2 in Wolfram and Rust), HG-03 (CITED).
+Tags found in TEXT: [HG-02 ...], [HG-01 ...], [HG-03 ...], all in Section 5.3. Every tag has a LEDGER entry, and the LEDGER texts match the TEXT sentences word for word.
+No round-bracket claim references "(claim HG-.., Section ..)" occur in this part.
+Scope: Sections 5.1, 5.2 and 6.1-6.6 hold only statements about the computer, the folder, files, counts of files, commits and programs; by the brief these are outside this audit and are not judged here. All findings below are in Section 5.3.
+
+== Section 5.3, claim HG-01 (checks E3, E2; Rust, Wolfram) ==
+F1. Section 5.3. "For a point $x$ of M31 with symbols for its coordinates the norm, the interval $\eta_{\mu\nu}x^\mu x^\nu$ and the determinant of the matrix of the point are equal" [HG-01]. Category (b).
+    The claim says the identity holds for symbolic coordinates (i.e. for every x) and the tag says "in Rust, Wolfram". The "says" lines of E3 give only "N(x) = interval = det M(x)"; they do not say that the test was made with symbols for the coordinates, in either program. The Rust and Wolfram "says" lines are word for word the same, so the evidence cannot show that the Rust program did a symbolic (not numeric spot) test. The part "with symbols for its coordinates", in Rust, is not covered.
+F2. Section 5.3. "for unit bi-quaternions $\mathbf g$ and points drawn at random (with rational coefficients in the Wolfram program, from a fixed pseudo-random sequence in the Rust program) the map ... keeps M31 and the interval" [HG-01]. Category (b).
+    The "says" lines of E3 and E2 mention no random points and no random g; the only instance they name is one example boost (17/8, 15/8) applied to the point (5,1,2,2). The scope "points drawn at random" (and random unit g) is not shown by the evidence. Also, E3's "says" does not state that g is a unit bi-quaternion; only E2 is about unit bi-quaternions.
+F3. Section 5.3, HG-01, the parts "keeps M31 and the interval", "$\mathsf L^{\mathsf T}\eta\,\mathsf L=\eta$", "$M_{\rm LL}(\mathbf g)$ has the determinant one": covered by E3 ("keeps M31 and the interval and is the matrix L(g); L^T eta L = eta") and E2 ("det M = 1"), each in Wolfram and in Rust. These are "the same"-type statements (category c); two languages are named, so no (c) finding for HG-01.
+
+== Section 5.3, claims HG-02 and HG-03 (CITED) ==
+F4. Section 5.3. "and that every Hermitian $2\times2$ matrix is the matrix of exactly one point" [HG-02]. Category (c).
+    "exactly one" contains a uniqueness (negative) statement: no two points have the same matrix. The LEDGER entry names a citation only and no check in any programming language, let alone two. Rule E4 as written makes no exception for cited claims.
+F5. Section 5.3, HG-02 and HG-03 as a whole. Category (b), limited.
+    Both entries have status CITED with reference and page (Definition 7.1 and Theorem 7.2, pages 13-14; Definitions 6.1 and 6.4, pages 10-11), which is the form rule E2 allows. The brief forbids me to open the cited file, so I could not confirm that those pages say what the claims say. HG-02 does not say which of its three parts (definition of M31 as a real 4-dimensional space; matrix $x^\mu\sigma_\mu$ Hermitian; bijection onto Hermitian 2x2 matrices) rests on Definition 7.1 and which on Theorem 7.2. HG-03 attributes a number ("the real dimension 8") to two Definitions only; a dimension is usually a result, not a definition, and no program check tests the 8.
+
+== Section 5.3, the paragraph of definitions "In this file: ..." (no tag) ==
+F6. Section 5.3. "its coordinates $x^\mu$ are the real numbers with $x=x^0\mathbf e_0+i(x^1\mathbf e_1+x^2\mathbf e_2+x^3\mathbf e_3)$, so that its matrix is $x^\mu\sigma_\mu$". Category (d), also (a).
+    Presented as a definition, but "so that its matrix is $x^\mu\sigma_\mu$" states a derived result (from $M_{\rm LL}(\mathbf e_j)=-i\sigma_j$). It repeats a part of HG-02 without the round-bracket reference "(claim HG-02, ...)" and carries no tag and no NOT COMPUTED. No check in the LEDGER tests "M(x) = x^mu sigma_mu" (E3 tests N = interval = det M only).
+    The same phrase also asserts, without tag, that every bi-quaternion with $x^\dagger=x$ has real coordinates of this form and that they are unique; that is a result, not a definition.
+F7. Section 5.3. "the Hermitian conjugate $x^\dagger$ of a bi-quaternion $x$ is the bi-quaternion whose matrix is the Hermitian conjugate of the matrix of $x$". Category (d).
+    As a definition it presupposes, without tag, that $M_{\rm LL}$ is a bijection from bi-quaternions onto all complex 2x2 matrices (that such a bi-quaternion exists and is unique). That is a mathematical result; no check or citation is given for it.
+F8. Section 5.3. "In this file: a bi-quaternion is ... $M_{\rm LL}(\mathbf e_j)=-i\sigma_j$ ... $\eta={\rm diag}(1,-1,-1,-1)$ is the Minkowski metric ...". Category (a), weak.
+    The paragraph attributes these conventions (in particular the sign $M_{\rm LL}(\mathbf e_j)=-i\sigma_j$ and the signature of $\eta$) to the author's context file, but gives no citation (definition or page), unlike HG-02 and HG-03 which are tagged as cited. If they are the reviewer's own definitions they need no tag; if they are reports of the file, they are untagged cited statements.
+F9. Section 5.3. "$N_{\rm LL}$ is the norm of a bi-quaternion". Category (d), weak.
+    The text never says what this "norm" is, yet HG-01 asserts that it equals the interval (which can be negative). The "definition" defines nothing that a reader can test; the content of HG-01's first part rests on the program's N(x), not on a definition in the text.
+F10. Section 5.3, heading "**5.3 The space-time M31 and the context of the author.**" Category (a), weak.
+    Calling M31 "the space-time" is a physical identification; HG-02 only says the context defines M31 as the vector space of Hermitian bi-quaternions. No tag, no NOT COMPUTED.
+
+== Categories with no finding ==
+(e) No finding: this part has no round-bracket short form "(claim HG-.., Section ..)"; the round brackets it has point to sections only (4.10, 4.11, 2.6, 8.3, 13, incident 18 of Section 9).
+(f) No finding in statements of physics or mathematics. The definitions paragraph agrees with HG-02 (M31 = bi-quaternions with x^dagger = x). Sections 5.1, 5.2 and 6 (file counts, versions, commits, programs) were not judged, by the brief.
+Not judged (outside the audit by the brief): "Item [1] of the task places the dark spinor "on M31""; "Item [8] of the task asks for worked examples of these objects, and the manuscript of the repository contains them" (statements about the task and the manuscript); 5.2 "Rule C6 says that they often use the same symbol for different objects".
+
+== Summary ==
+Findings: F1 (b), F2 (b), F4 (c), F5 (b, limited), F6 (d, a), F7 (d), F8 (a, weak), F9 (d, weak), F10 (a, weak). F3 records what was found covered.
+Claims examined and found fully covered: none.
+  HG-01: the parts "keeps M31 and the interval", "L^T eta L = eta", "det M_LL(g) = 1" and "norm = interval = det" as bare identities are covered by E3/E2 in Wolfram and Rust; not covered: "with symbols for its coordinates" (Rust in particular) and "points drawn at random" (F1, F2).
+  HG-02: in form CITED with reference and page; the uniqueness "exactly one" has no check in two languages (F4); the source text could not be confirmed (F5).
+  HG-03: in form CITED with reference and page; the source text could not be confirmed, and the number 8 is attributed to Definitions only (F5).
+Claims for which there was no time: none (all 3 claims of the LEDGER were examined).
+END OF REPORT
+\end{GQListing}
+\textbf{Third reading, part 4:}
+
+File \texttt{reports/\allowbreak{}audit/\allowbreak{}round3/\allowbreak{}HANDOFF\_\allowbreak{}GPT\_\allowbreak{}6\_\allowbreak{}2\_\allowbreak{}Sol.part4.report.txt}:
+
+\begin{Verbatim}[fontsize=\small,frame=single,breaklines=true,breakanywhere=true]
+lines    49
+bytes    6872
+sha256   560880f3fcce774f2aa811e42543962cddaedb13f2600d61dfbe32ff0c8f4161
+\end{Verbatim}
+\begin{GQListing}
+REPORT of the separate reviewer (rule E5) on HANDOFF_GPT_6_2_Sol.md part 4 of 7 (Section 7.1 to 7.7), against its ledger rows (17 claims).
+Both files read once, completely.
+
+Section 7.1
+- "every element of the gauge group is uniquely a product ...; and SL(2,C) ... is not a normal subgroup" [HG-10]: the negative parts (uniqueness, "not normal") have E11 in Rust and Wolfram: (c) satisfied.
+- "The elements (1,t,U) form a normal subgroup of this gauge group" [HG-10] -- (b), partial: only X1 (Wolfram) says the general statement. E11, the only Rust evidence, tests one boost conjugating one translation (1,0,0,0), with U = 1; it does not test normality in general and never conjugates a compact element U. The tag "in Rust, Wolfram" overstates the Rust part for this sub-claim.
+
+Section 7.2
+- "With this mass matrix both members of the doublet have the mass sqrt(m_ds^2+upsilon^2)." [HG-11: check B1; in Wolfram] -- (c): the claim states that the two members have the same mass (mass splitting nought) and rests on one check in one language (B1, Wolfram). By the section's own convention (Section 7 intro: "where one check in one language exists, the statement is marked NOT COMPUTED") it should be marked; it is not. Also (f), mildly: the text breaks its own stated convention here.
+- HG-13, HG-14: every number and row matches the ledger rows in Rust and Python. Covered.
+- NOT COMPUTED statements (mass matrix from the potential; commutation; heavy-boson masses, zeugon massless): correctly marked, no finding.
+
+Section 7.3
+- "Of the four states of the spins of two members, the antisymmetric one is called the spin singlet (it has total spin zero) and the three symmetric ones the states of spin one." -- (d)/(a): presented as a definition, but the parentheses and "states of spin one" assert results (total spin 0 and 1) without tag. P4 says it, but it is not cited here.
+- "for slow particles it is the spin singlet of one member (+) and one member (-)" [HG-15: checks P2, P4; in Wolfram] -- (c): "spin singlet" is defined in the text as total spin zero, i.e. a value nought; only one language (Wolfram). Should be NOT COMPUTED by the section's convention.
+- same sentence -- (b), partial: P4 tests psi_+^T Sing psi_-; neither P4 nor P2 says that the project pair Psi^T(Sing x E_LL tau_3)Psi reduces to psi_+^T Sing psi_- (P2 gives only T3 charge 0 and fermion number 2). The step from the iota=3 pair to the (+)(-) spin-singlet form is not shown by the evidence.
+- "For rotations U of dark isospin drawn at random (with rational coefficients in the Wolfram program), the three matrices ... turn into each other like the components of a vector" [HG-42: check E10] -- (b): E10 in both languages says it uses ONE specific rotation, M(v) for v = 3/5 e0 + 4/5 e2, "a rotation about the second axis with cos = -7/25, sin = 24/25". Nothing in the evidence shows rotations "drawn at random", nor more than one rotation, nor rotations about other axes. The words "drawn at random" and the general statement are not covered.
+- HG-16: P3 (Wolfram) covers every part (+1/4, -3/4, -1/4 on (+)(-), +1/4 on like members); E10 covers the first three in Rust too. Covered.
+- NOT COMPUTED (pair carries no zeugon charge): correctly marked.
+
+Section 7.4
+- "The row c_s holds the square root of the row c_s^2 = n/(mu dn/dmu)" -- (a), low: a numerical relation between two rows, no tag, no ledger entry; no row c_s^2 appears in any evidence.
+- "For this interaction, with the rows mu_N = 0.6 and G_pair = 12 of its table, ... the Python program and the Wolfram program print the same gap in their tables." [HG-17] -- (b), partial: mu_N and G_pair are evidenced only from results_rust.tsv; no row shows that the Python and Wolfram programs used mu_N = 0.6 and G_pair = 12, so "the same gap" for "this interaction" is covered only as equal printed numbers, not as the same computation. The other numbers (0.1887427, -1.1537e-4, 0.0070384, c_s 0.4074) match the ledger rows. Also: no evidence shows that the programs implement the reduced interaction defined in the text (statement about programs, noted only).
+- HG-18: all rows of recursion_rust.tsv named. Covered.
+
+Section 7.5
+- "When the torsion is eliminated ..., the contact term +3/16 kappa_E J_ax J_ax remains in the Lagrangian." [HG-19: checks T4, T5; in Wolfram] -- (b), partial: T5 says LAMBDA4 = +(3/16) kappa with current J5; the evidence does not say that the check's kappa is kappa_E = 8 pi G_Newton, nor that J5 is J_ax = Psibar gamma^I gamma^ch Psi with the text's normalization and sign. The sign and factor of the text's formula depend on these identifications.
+- "The masses of the static balls of the superfluid are written in the unit M_Pl^3/k_max^2." with HG-20 -- (b)/(d), low: the unit is asserted for the numbers 1.2407 and 1.4809, but no ledger row states the unit. The numbers themselves match the rows (Rust, Python, Wolfram; 1.4809 Rust only, as stated). 
+
+Section 7.6
+- "The programs print two differences of energy densities with the sign minus: ... the row V_HS(Delta_0), -1.154e-4" [HG-21] -- (b), partial: the numbers match, but the rows are V_HS(Delta_0) / "condensation energy density"; no evidence says V_HS(Delta_0) is a difference (V_HS(Delta_0) - V_HS(0)), nor that V(upsilon_star)-V(0) is an energy density. The description "two differences of energy densities" is not covered.
+- NOT COMPUTED (no dark-energy candidate): correctly marked; the sentence "On that conclusion the assistant changed the potential" is history, outside audit.
+- HG-23: A8 says mu^2 = 4 m^2, 4 upsilon^2, 4 M^2 with propagator (kslash + C)/(k^2 - M^2). Covered, provided A8's m is m_ds (not stated in the says; low).
+- NOT COMPUTED (Goldstone zero, no mixing): correctly marked, one language A8 named.
+- HG-24: covered in three languages.
+
+Section 7.7
+- HG-27: both rows in results_rust.tsv. Covered.
+- HG-28: 9.79, 0.714, 4e-24 (zeugon_rust.tsv row 1, gap), 3.1327 Rust and Python. Covered.
+- HG-44: 9.79 and 12 both in rows; the comparison is arithmetic. Covered. The normalization caveat is correctly marked NOT COMPUTED.
+
+Categories with no finding:
+(e) no short form "(claim HG-.., Section ..)" occurs in this part: no finding.
+(f) apart from the conflict noted under HG-11 and HG-15 (claims stated as results although the section's own convention requires NOT COMPUTED for one-language "value nought / the same" statements), no self-contradiction found; -1.1537e-4 (HG-17) and -1.154e-4 (HG-21) are the same number at different rounding.
+
+Claims examined and found fully covered: HG-13, HG-14, HG-16, HG-18, HG-24, HG-27, HG-28, HG-44 (HG-20 and HG-23 covered as to numbers, with the low remarks above).
+Claims with findings: HG-10 (b partial), HG-11 (c, f), HG-15 (b, c), HG-42 (b), HG-17 (b partial), HG-19 (b partial), HG-20 (unit, low), HG-21 (b partial).
+Claims for which there was no time: none.
+END OF REPORT
+\end{GQListing}
+\textbf{Third reading, part 5:}
+
+File \texttt{reports/\allowbreak{}audit/\allowbreak{}round3/\allowbreak{}HANDOFF\_\allowbreak{}GPT\_\allowbreak{}6\_\allowbreak{}2\_\allowbreak{}Sol.part5.report.txt}:
+
+\begin{Verbatim}[fontsize=\small,frame=single,breaklines=true,breakanywhere=true]
+lines    61
+bytes    8158
+sha256   61d8a41998de0ff5d7bb3fc24810aefc0e8637a7cef5eca2a3a10494967d0213
+\end{Verbatim}
+\begin{GQListing}
+REPORT of the separate reviewer (rule E5) on HANDOFF_GPT_6_2_Sol.md, part 5 of 7 (Sections 7.8 to 7.11).
+Read: the brief, the TEXT file and the LEDGER file, each once, completely. Nothing else was read.
+Tags in the text: HG-29, HG-30, HG-31, HG-32, HG-33, HG-45, HG-43, HG-34, HG-35, HG-36, HG-37, HG-38, HG-39.
+Short forms in round brackets: HG-31, HG-33 (7.8); HG-28, HG-44, HG-43, HG-37, HG-39, HG-31, HG-18, HG-21, HG-23, HG-17, HG-14 (7.10); HG-37, HG-16, HG-36 (7.11).
+Every tag and every short form has an entry in the LEDGER file (no finding of the kind "no entry").
+
+--- Section 7.8 ---
+F1. 7.8, "The field of definite mass, $\hat\Psi_\star$, is defined by ..." -- category (d), minor.
+    The definition names the field "of definite mass"; that it has definite mass is a result (claim HG-29, checks B3, F1), asserted here inside a definition without a tag.
+F2. 7.8, HG-29, "$\hat\Psi_{\rm ds}=\exp(-\tfrac i2\theta_\star\gamma^{\rm ch}\otimes\tau_3)\hat\Psi_\star$" together with the signs of the sin terms in the two currents -- category (b), minor.
+    F1 says "R = exp(-i theta gCh tau_3/2) gives the mass m_star" and B3 says "exp(+-i theta ...)"; neither says in which direction R acts (Psi_ds = R Psi_star or the inverse). The signs "- sin ... tau_2/2" and "+ sin ... tau_1/2" of the text depend on that direction; the evidence as quoted does not fix it. Otherwise HG-29 is covered (one language, positive statement).
+F3. 7.8, "NOT COMPUTED to the standard of rule E4: that the current of the zeugon and the pairing matrix are the same ..." -- category (c), handled correctly as a marking; remark only.
+    The negative statement is properly marked. But claims HG-30, HG-33 and HG-34 are stated for the pair states and the zeugon "in terms of $\hat\Psi_\star$" and so rest on this sameness, which has one language (F1, Wolfram). Their own checks do not cite F1.
+F4. 7.8, HG-31, "The Rust program prints the same value $3.8633$ in the row `the same from explicit states, pair of the project (q perpendicular to k): -M/2`" -- category (c).
+    A statement of sameness (formula result = result from explicit states); the explicit-state computation has evidence from one program only (forces_rust.tsv, Rust). No second language for the agreement.
+F5. 7.8, HG-31, "for two momenta of the size of the Fermi momentum $3.8633$ for the pair of the project" -- category (b), minor.
+    The pairing coupling depends on the angle between k and k' (term 3 k.k'); the text names no angle. The value 3.8633 is the q-perpendicular-to-k (angle-averaged) value; the rows cited say only "(k = q = k_F)". The statement as written is not tied to the angle that the evidence uses.
+F6. 7.8, HG-33, tag "in Python, Wolfram" -- category (b), remark.
+    Q4 (Python) tests only the density-density factor between like members, +(1/4)(1 + m^2/(ek eq)); the factors +1/4 and -1/4 of dark isospin and the comparison of signs ("opposite") rest on Wolfram only (P3, F5). Covered by Wolfram; the tag suggests more than Python gives.
+HG-30, HG-32: compared part by part with F3, F4, N2, N3, Q1, Q2 and with F7, W6, U7, W3 and the three rows: fully covered.
+7.8 NOT COMPUTED paragraph on the sum of all forces: short forms (claim HG-31), (claim HG-33) say no more than the claims. No finding.
+
+--- Section 7.9 ---
+F7. 7.9 definitions, "together with the state of spin one and orbital angular momentum two to which the tensor operator couples it" -- category (d)/(a), minor.
+    A physics statement (the tensor operator couples the S-state of spin one to that D-state) inside a definition, without a tag; its support is claim HG-45 in the next sentence, which the phrase does not cite.
+F8. 7.9, HG-39, "the binding energy of ${}^3{\rm P}_0$ divided by $m_\star$ is $1.50$ there" against the definition "those programs solve for two slow particles outside a sphere of this radius" -- category (f).
+    A binding energy of 1.50 m_star (and 15152.2 E_Ry) is not a result for slow particles; the text reports it without saying that it lies outside the approximation it has just named. The text conflicts with itself here (the numbers themselves are covered by the rows).
+HG-45 (U9), HG-43 (assumed, stated as an assumption), HG-34 (W3, W4 Wolfram; J2 Python; H2 Rust: the sameness in four spin states has three languages), HG-35 (U8, W6 and four rows), HG-36 (U8, U7), HG-37 (K6 Rust, V6 Python), HG-38 (W11), HG-39 (all eleven numbers and four parameters): compared part by part; fully covered.
+
+--- Section 7.10 ---
+F9. 7.10, row items [3],[4]: "and for small cores the state ${}^3{\rm P}_0$ more strongly still (claim HG-39)" -- category (e).
+    HG-39 gives two cases only: g_I = 0.5 at 0.999999 and 1.000001 times the radius 1.417, and g_I = 1 at the core 1/k_max. It says nothing for "small cores" in general, for other couplings, or for all radii below 1.417; nor does it compare 3P0 with spin one at the radius 1.3. The short form generalizes beyond the claim.
+F10. 7.10, same row: "the couplings of the potential in two channels of spin zero (claim HG-31)" -- category (e), minor.
+    HG-31 (text and "says" rows) names the pair of the project and a pair of two like members but never their spin; "of spin zero" is added by the short form (it comes only from the heading of 7.8).
+F11. 7.10, same row, judgment "the two-body comparisons that were computed go against the pair of spin zero" -- category (d), minor.
+    Placed under the NOT COMPUTED judgments, but it states a result in plain words (a summary of HG-37 and HG-39, the latter overstated as in F9).
+F12. 7.10, row item [5]: "the recursion was made on the strength of the reduced interaction (claim HG-18), not on the potential" -- category (e), minor.
+    HG-18 states the values of the column all_three_above_1e-4 in the rows of G_pair; it does not state on what the recursion was made, nor the negative "not on the potential". The short form says something other than the claim. (If this is read as a statement on how the repository was made, it is outside the audit.)
+F13. 7.10, row item [3] (mass of the zeugon): "the documents give the other two bosons the mass of claim HG-14" -- category (e), minor.
+    HG-14 gives m_Y / g_I = 0.0683523 and f(m_star), not a mass, and does not say that m_Y belongs to "the other two bosons".
+Short forms HG-28, HG-44, HG-43, HG-21, HG-23, HG-17, HG-37 (this row): no more than the claims. No further finding in 7.10.
+
+--- Section 7.11 ---
+F14. 7.11, "that the pair of spin one is bound more strongly than the pair of spin zero (claim HG-37)" -- category (e).
+    HG-37 holds only for the tables of the Rust program of the bound pairs, two slow particles with a hard core (assumption HG-43), with the central force alone (and with the tensor force added). The short form drops every qualifier and states it as a general fact about the pairs.
+F15. 7.11, "If the conjecture holds, a model that is to give the pair of spin zero by its own forces would need another group, another content of the dark spinor, or a potential that itself decides the spin of the pair" -- category (d), minor.
+    Inside the NOT COMPUTED conjecture, but asserted as a consequence (a necessity, with a list of alternatives presented as complete), not as one of the steps "that would have to be computed".
+Steps (1) to (5) are put as questions; the short forms (claim HG-16) and (claim HG-36) say no more than the claims. No further finding.
+
+--- Summary by category ---
+(a) only the minor untagged phrase of F7 (7.9); no other untagged physics statement found.
+(b) F2, F5 (minor), F6 (remark). No tag without a ledger entry.
+(c) F4; F3 is a remark (the negative statement is marked correctly, but later claims rest on it).
+(d) F1, F7, F11, F15 (all minor).
+(e) F9, F14; minor: F10, F12, F13.
+(f) F8.
+
+Claims examined and found fully covered: HG-30, HG-32, HG-34, HG-35, HG-36, HG-37, HG-38, HG-39 (numbers), HG-43 (assumed, stated as such), HG-45; and, for the short forms, HG-14 (apart from F13), HG-16, HG-17, HG-18 (apart from F12), HG-21, HG-23, HG-28, HG-44.
+Covered except for the points named: HG-29 (F2), HG-31 (F4, F5), HG-33 (F6).
+Claims for which there was no time: none.
+END OF REPORT
+\end{GQListing}
+\textbf{Third reading, part 6:}
+
+File \texttt{reports/\allowbreak{}audit/\allowbreak{}round3/\allowbreak{}HANDOFF\_\allowbreak{}GPT\_\allowbreak{}6\_\allowbreak{}2\_\allowbreak{}Sol.part6.report.txt}:
+
+\begin{Verbatim}[fontsize=\small,frame=single,breaklines=true,breakanywhere=true]
+lines    65
+bytes    8314
+sha256   42c77309c9a12cb9e851e93ee98ca5113f60b896986ea45f366ae805139eaa7c
+\end{Verbatim}
+\begin{GQListing}
+REPORT OF THE SEPARATE REVIEWER (rule E5), part 6 of 7 of HANDOFF_GPT_6_2_Sol.md
+Files read: the TEXT file and the LEDGER file (23 claims), nothing else.
+
+=== SECTION 8 (8.1 to 8.4) ===
+8.1, 8.2, 8.3 items 1, 6, 7, 8 and 8.4: statements about how the work, the programs and the documents were made; outside the audit. No finding.
+
+F1. Section 8.3 item 5: "the number that they call the mass of the heavy bosons (the second row of claim HG-14) ... at one loop". Category (e).
+    The second row of HG-14 is `m_Y / g_I` (0.0683523), a ratio, not a mass; and HG-14 (text and evidence) says nothing about a one-loop approximation. The short form says more than, and something other than, the claim.
+F2. Section 8.3 item 5: "the pairing strength of the zeugon (claim HG-28) from a static exchange that is screened in the gas of unpaired dark spinors". Category (e).
+    HG-28 states only numbers printed by the Rust and Python programs; neither its text nor its evidence says that the strength comes from a static exchange screened in a gas of unpaired dark spinors. The method attributed to it is not in the claim.
+F3. Section 8.3 item 2 (marked NOT COMPUTED): "might limit the part of the force of the heavy bosons that grows with the square of the transferred momentum". Category (d), also (a).
+    Under the NOT COMPUTED mark the sentence presupposes, as a fact, that the heavy-boson force has a part that grows with the square of the transferred momentum, and that "the treatment for slow particles suggests" stronger binding. Neither is tagged or covered by any ledger entry.
+F4. Section 8.3 item 4: "[HG-41: check J4; in Python]" - the claim itself is covered by J4 (largest deviation 2.81e-06; +F between even, -F between odd combinations). No finding on coverage. Note only: one language; it is a positive statement, so (c) does not apply.
+    The sentence "The computations of the repository include no such part." is a statement about the programs (outside the audit); not counted.
+Section 8: no finding in categories (b), (c), (f).
+
+=== SECTION 9 (incidents) ===
+The table and "What the incidents have in common" are about how the work was done; outside the audit, except the short forms of claims, which I compared with the LEDGER:
+  - incident 5, "the checked form is claim HG-19": consistent with HG-19 (+3/16 kappa_E J_ax J_ax; checks T4, T5). No finding.
+  - incident 6, "the computed number is the first one of claim HG-27": consistent (0.0155133). No finding.
+  - incident 9, "the coupling of claim HG-30 contradicts it" (it = the potential is without influence on the two particles of a pair): HG-30 gives a matrix element of the potential between pair states, and F3 says "not zero". Consistent. No finding.
+F5. Section 9, incident 10: "by claim HG-37 the pair of spin one is bound more strongly". Category (e).
+    HG-37 is restricted: "for every gauge coupling and every radius of the hard core of its tables", "with the central force alone", a two-body result of the Rust program with a hard core. The short form drops all these limits and, placed against "the forces select the pair of the project at low density", applies a two-body vacuum result to a statement about low density, which HG-37 does not contain.
+F6. Section 9, incident 13: "the two-body comparisons with the forces of the model (claims HG-37 and HG-39) went against the pair of spin zero". Category (e), minor.
+    HG-37 and HG-39 are comparisons with a hard core added (radii in units of 1/k_max), not with "the forces of the model" alone; HG-39 gives single points (g_I = 0.5 crossing radius 1.417; g_I = 1, core 1/k_max). The summary "went against the pair of spin zero" is broader than these rows.
+Section 9: no finding in categories (a), (b), (c), (d), (f).
+
+=== SECTION 10 (Lord's paper) ===
+F7. Section 10 item 2: "$\gamma^\mu_{\rm Lord}=\gamma^\mu_{\rm LL}$" [HG-50]. Category (c).
+    An identity ("the same") between Lord's Dirac matrices and those of the project; the entry names one check in one language only (D5, Wolfram).
+F8. Section 10 item 3: "is the turning of the canonical frame of M31 by $\tilde{\mathbf g}$" [HG-51]. Category (b).
+    D3 says "the turning of the canonical frame by g~"; nothing in the entry refers to M31. Further, the identities of HG-51 ("= S_LL(g)", "equals Lord's (S_Lord^dagger)^-1") are "the same" statements checked in Wolfram only (D2, D3, D7): category (c).
+F9. Section 10 item 3: "$\Gamma^{\rm Lord}_\mu=-\Omega_\mu$" [HG-52]. Category (c).
+    An identity (Lord's connection plus the project's connection vanishes) with one check in one language (C0, Wolfram).
+F10. Section 10 item 4: "the printed term has the opposite sign and the derivation $d_a$ in the place of the transformed one" [HG-53]. Category (c).
+    The negative part "with the corrected sign but the old d_a the law fails" is tested only by S4-6 (Wolfram, variant "corrected sign, old d_a -> False"); R4 (Rust) tests printed/old, printed/new and corrected/new, not corrected sign with the old d_a. One language for that negative.
+F11. Section 10 item 4: "The covariance (4.30), (4.31) under a change of representation fails with the printed term" [HG-62]. Categories (b), (c).
+    R5 (Rust) tests (4.31) only; the failure of (4.30) as printed rests on S4-15 (Wolfram) alone.
+F12. Section 10 item 4: "Equation (4.16) fails as printed" [HG-55]. Category (c).
+    A negative statement (the printed law does not hold) with one check in one language (S4-9, Wolfram). No Rust or Python check is named.
+F13. Section 10 item 4: "The extra term of (4.21) to (4.23) fails as printed" [HG-57]. Categories (b), (c).
+    R11 (Rust) tests (4.23) only; for (4.21) and (4.22) the failure rests on S4-13 (Wolfram) alone.
+F14. Section 10 item 4: "Equation (4.51) fails as printed and holds with the opposite sign of its right side" [HG-60]. Category (b).
+    The "says" of S4-30 gives one formula, "exact at x = 0", and does not state which sign is printed nor that the printed form fails; only the verdict string of the evidence line says so. The Wolfram part therefore does not show the comparison; only R14 (Rust) does. "exact at x = 0" is a check at one point.
+F15. Section 10 item 4, all "as printed" parts: e.g. "Equation (4.38) is printed with the free index $\mu$ on its left side and $\rho$ on its right side" [HG-58], "where $1/g$ and `S d_a S^-1` are printed" [HG-54], "printed are $g$ and $\tfrac12$" [HG-56], "(4.48) is printed with $\tfrac12$" [HG-59], "The text at (4.2) allows any linearly independent set" [HG-61]. Category (b).
+    These are statements about what the paper prints. The entries give only program checks, which encode a printed form but cannot test what the paper prints; none cites the paper with a page. For HG-58 the whole claim is of this kind, with one Wolfram check (S4-23).
+F16. Section 10, DEFINITIONS block: "$S$ (a $2\times2$ matrix of determinant 1, a change of representation ...)". Category (d), minor.
+    Presented as a definition of a symbol, it asserts a property of Lord's S in his paper, with no citation and no tag.
+Item 5 ("The result of the project on torsion is claim HG-19 of Section 7.5"): consistent short form. No finding.
+Section 10: no finding in categories (a), (e), (f).
+
+=== SUMMARY BY CATEGORY ===
+(a) F3 (presupposition under a NOT COMPUTED mark, 8.3 item 2). No other finding.
+(b) F8 (HG-51, M31), F11 (HG-62, (4.30)), F13 (HG-57, (4.21),(4.22)), F14 (HG-60, S4-30), F15 ("as printed" parts of HG-54, HG-56, HG-58, HG-59, HG-61).
+(c) F7 (HG-50), F8 (HG-51), F9 (HG-52), F10 (HG-53), F11 (HG-62), F12 (HG-55), F13 (HG-57).
+(d) F3 (8.3 item 2), F16 (definition of Lord's S).
+(e) F1 (HG-14), F2 (HG-28), F5 (HG-37), F6 (HG-37, HG-39; minor).
+(f) No finding: I found no place where the text contradicts itself.
+
+Claims examined and found fully covered (no finding): HG-41, HG-49 (cited, pages 433 and 434).
+Covered except for the general "as printed" point F15: HG-54, HG-56, HG-59, HG-61.
+Claims with findings: HG-50, HG-51, HG-52, HG-53, HG-55, HG-57, HG-58, HG-60, HG-62.
+Claims named only in short form (their own sections are in other parts; I compared only the short forms): HG-19, HG-23, HG-27, HG-30 consistent; HG-14, HG-28, HG-37, HG-39 with findings F1, F2, F5, F6.
+Claims for which I had no time: none (all 23 rows of the LEDGER examined).
+END OF REPORT
+\end{GQListing}
+\textbf{Third reading, part 7:}
+
+File \texttt{reports/\allowbreak{}audit/\allowbreak{}round3/\allowbreak{}HANDOFF\_\allowbreak{}GPT\_\allowbreak{}6\_\allowbreak{}2\_\allowbreak{}Sol.part7.report.txt}:
+
+\begin{Verbatim}[fontsize=\small,frame=single,breaklines=true,breakanywhere=true]
+lines    64
+bytes    7170
+sha256   7284cc091299d9cf71f08adbbb2cc507f75ebdb5c684fc4e0b05e2ee2b877c49
+\end{Verbatim}
+\begin{GQListing}
+REPORT of the separate reviewer (rule E5), part 7 of 7 of HANDOFF_GPT_6_2_Sol.md
+Read: TEXT (Sections 11 to 16) and LEDGER (10 claims: HG-14, HG-16, HG-17, HG-18, HG-24, HG-29, HG-30, HG-31, HG-43, HG-39). Nothing else.
+
+--- Section 11 ---
+11.1-11.3: statements about the order, the tools and how things were made; outside the audit. No finding.
+11.4 "The strength 12 of the reduced pairing interaction (claims HG-17 and HG-18)": (e) checked; HG-17 has the row G_pair = 12, HG-18 has the row 12 of G_pair. Short form does not say more. No finding.
+Section 11: no finding in (a), (b), (c), (d), (e), (f).
+
+--- Section 12 ---
+F1. 12.2, "A dark spinor with a second label would also have more components than the eight of which the author's context and item [8] of the task speak." Category (d) (and (a)).
+    The paragraph is marked "NOT COMPUTED, a question", but this sentence is not a question: it asserts a mathematical result (more than eight components) with no tag.
+F2. 12.5 "... a zeugon that has a mass from the Higgs mechanism. Not examined." and 12.6 "... Not examined." Category (a), weak.
+    The marker used is "Not examined", not the words NOT COMPUTED that the rules require for a statement with no check.
+F3. 12.1, items 1, 2 and 6, e.g. "the lowest state of two dark spinors is the pair of spin zero", "The symmetry breaks to a product that contains SL(2,C) ...". Category (a), weak.
+    Written in the indicative as statements of physics, with no tag and no NOT COMPUTED. The frame ("the tests that a new model has to pass") makes them requirements; strictly, the sentences themselves carry no marker.
+F4. 12 intro, "Where it names a claim of Section 7, that claim stands there with its checks." Category (f), weak.
+    Section 12.3 names "assumption HG-43", whose ledger status is ASSUMED with no checks and no commit; the sentence says every named claim stands with its checks.
+12.2 "the factor that claim HG-16 gives for an isosinglet": (e) checked against HG-16 (-3/4 in an isosinglet, check P3); consistent. No finding.
+12.3 "the currents of the two heavy bosons contain the matrices tau_1 and tau_2 (claim HG-29)": (e) checked; both currents of HG-29 contain tau_1 and tau_2. No finding for (e). See the entry on HG-29 below for (b).
+12.3 "(the comparisons of claim HG-39 were made with a hard core in the place of the cutoff, assumption HG-43)": (e) checked; HG-39 is computed with hard cores, HG-43 is the assumption. No finding.
+12.4 "For the first potential of the model of 5 December the couplings in two channels are in claims HG-30 and HG-31": (e) checked; HG-30 and HG-31 give the couplings of the pair of the project and of a pair of two like members, for V_ds (first form). No finding.
+
+--- Sections 13 and 14 ---
+Questions to the owner, commands, the manuscript, the letters, the quirks of the computer: statements about the repository and the programs; outside the audit. No statement of physics found. No finding in (a) to (f).
+
+--- Section 15 (definitions) ---
+F5. Row of upsilon, upsilon_star, m_star: "mass of the dark spinor after the first breaking", together with the row of theta_star: "with m_star = sqrt(m_ds^2 + upsilon_star^2) by definition"; also "the dark spinor in the basis of the masses after the first breaking". Category (d).
+    Presented as definitions, the two rows together assert a result: that after the first breaking the dark spinor has one common mass, equal to sqrt(m_ds^2 + upsilon_star^2). That is the content of claim HG-29 (checks B3, F1), but the table carries no tag. m_star is defined twice, once as a formula and once as a physical mass.
+F6. Row of r_c: "radius of a hard core that stands for the cutoff". Category (d), weak.
+    Stated as a fact in a definition; it is the assumption HG-43 ("can stand for the momentum cutoff") and is not marked as an assumption here.
+Row of f, f_A, m_Y "(claims HG-14 and HG-24)": (e) checked; the row only says what the documents of the stopped model call these numbers; HG-14 gives f(m_star) and m_Y / g_I, HG-24 gives f_A. Does not say more. No finding.
+Other rows: definitions or conventions; no finding.
+
+--- Section 16 ---
+How the file was made: outside the audit. Note only (not a finding in my categories): the sentence "every statement of physics is a claim with an entry in the ledger, or it is marked NOT COMPUTED, or it was left out" does not hold for F1 and F2 above.
+
+--- The claims named in part 7, against their ledger entries ---
+F7. HG-17, "with the rows mu_N = 0.6 and G_pair = 12 of its table ... the Python program and the Wolfram program print the same gap in their tables". Category (b).
+    The rows mu_N and G_pair are cited only from results_rust.tsv. No evidence shows that the Python and Wolfram tables were made with mu_N = 0.6 and G_pair = 12, so "the same gap" for the same interaction is not covered for those two programs.
+F8. HG-31, "At the benchmark, the rows G_P = 30 and mu_N (benchmark) = 0.6 of its table, the Rust program and the Python program print ...". Category (b).
+    The rows G_P and mu_N are cited only from forces_rust.tsv. Nothing shows that the Python table holds the same benchmark.
+F9. HG-29, "the currents of the heavy bosons are ...". Category (b).
+    Check F1 tests the currents "of Y^1, Y^2". No cited check shows that Y^1 and Y^2 are the heavy bosons, that is, that they and not the zeugon receive the mass. The rest (mass m_star, the two currents, the vector-axial mixture) is covered by F1, B3 and B3b, all in Wolfram.
+F10. HG-39, "the binding energy of 3P0 minus that of the pair of spin one". Category (b), weak.
+    The cited rows say "minus that of 3S1-3D1". By the notation of Section 15, 3P0 is itself a state of total spin one, so "the pair of spin one" does not name exactly what the rows test.
+F11. HG-18, "the column all_three_above_1e-4 holds 0 in the rows of the values 0.5 and 2 of G_pair". Category (c).
+    The zero says that at these strengths not all three gaps exceed 1e-4, which is a negative statement about pairing. The evidence names one language only (Rust, recursion_rust.tsv).
+F12. HG-31, "The Rust program prints the same value 3.8633 in the row `the same from explicit states, ...`". Category (c), weak.
+    That the computation from explicit states gives the same coupling as the formula is shown in one language only (Rust, forces_rust.tsv).
+HG-43: status ASSUMED, stated as an assumption, and named in part 7 as "assumption HG-43". Allowed by E2. No finding.
+A reading by hand of the numbers of HG-30 and HG-31 (not a program check) found no contradiction between them. No finding in (f).
+
+--- Summary by category ---
+(a): F1, F2, F3 (F2 and F3 weak).
+(b): F7, F8, F9, F10 (F10 weak).
+(c): F11, F12 (F12 weak).
+(d): F1, F5, F6 (F6 weak).
+(e): no finding. All short forms in round brackets (HG-14, HG-16, HG-17, HG-18, HG-24, HG-29, HG-30, HG-31, HG-39, HG-43) were checked and say no more than their claims.
+(f): F4 (weak).
+
+Claims examined and found fully covered: HG-14, HG-16, HG-24, HG-30, HG-43 (as an assumption).
+Claims examined with gaps: HG-17 (F7), HG-18 (F11), HG-29 (F9), HG-31 (F8, F12), HG-39 (F10).
+Claims for which there was no time: none.
+END OF REPORT
+\end{GQListing}
+\textbf{Third reading, the instructions:}
+
+File \texttt{reports/\allowbreak{}audit/\allowbreak{}round3/\allowbreak{}HANDOFF\_\allowbreak{}GPT\_\allowbreak{}6\_\allowbreak{}2\_\allowbreak{}Sol\_\allowbreak{}INSTRUCTIONS.report.txt}:
+
+\begin{Verbatim}[fontsize=\small,frame=single,breaklines=true,breakanywhere=true]
+lines    24
+bytes    5213
+sha256   001bdc0a683884228a99e299c1cb238a914f5c073cab19432019ba1f157079a0
+\end{Verbatim}
+\begin{GQListing}
+REPORT of a separate reviewer on build/claims/HANDOFF_GPT_6_2_Sol_INSTRUCTIONS.md (SECTIONS = all), date 2026-12-05.
+(Findings are appended in the order of the text, as they are made.)
+
+CHECKED AND CORRECT (so far)
+- Section 3: the printed first message is identical to HANDOFF_GPT_6_2_Sol_FIRST_MESSAGE.txt (sed -n of the block | diff - file: no difference); 40 lines, 3005 bytes, sha256 8b6a21f0... (wc -c -l; shasum -a 256).
+- Section 8: the printed script is identical to code/scripts/check_turnover.sh (diff: none); 154 lines, 7539 bytes, sha256 79cccfcb...
+- Section 8 fingerprints and sizes: HANDOFF_GPT_6_2_Sol.md 192735 bytes 2c3cd4de...; .pdf 650784 bytes 5aad3e38...; NEW HARD RULES.md 6013 bytes b6aaf37d...; NEW HARD RULES.pdf 118298 bytes b6d4fd95...; reports/handoff/rules_fingerprints.txt 3 lines 296 bytes 481c5968... -- all as printed (shasum -a 256; wc -c -l).
+- Files named exist: NEW HARD RULES.md/.tex/.pdf, HANDOFF_GPT_6_2_Sol.md/.tex/.pdf (ls).
+
+FINDINGS
+F1. Section 5.3 (and the head comment of the script printed in Section 8): "It changes nothing, starts no Wolfram program, uses no network, and reads nothing outside the folder."
+    The script's test T11 runs  git fetch -q origin main 2>/dev/null  (line in the printed script, Section 8). git fetch contacts the remote https://github.com/once-ere/gq.git over the network and writes into .git (FETCH_HEAD, refs/remotes/origin/main). So "uses no network" and "changes nothing" are not true as stated. (Seen in: sed -n '330,481p' of the TEXT and diff against code/scripts/check_turnover.sh.) Either the text must say that T11 fetches from the repository, or the script must not fetch.
+F2. Section 5.3: "the reports of the reviewers in `reports/audit/` under names that begin with the name of the document" and test T9. T9 runs  ls reports/audit/ | grep -E "^${b}\."  -- ls lists only the top level of reports/audit/, not sub-folders. I ran the script (with GIT_ALLOW_PROTOCOL=file so that its git fetch could not use the network) while this REPORT already existed as reports/audit/round3/HANDOFF_GPT_6_2_Sol_INSTRUCTIONS.report.txt (its own T11 line lists that file); T9 still printed "no report of a reviewer for HANDOFF_GPT_6_2_Sol_INSTRUCTIONS.md". So reports kept in a sub-folder such as reports/audit/round3/ are never found: T9 will keep failing after this reading unless the reports are put at the top of reports/audit/ or T9 searches sub-folders. The text does not tell the owner this.
+F3. Section 3 (first message, STEP 1 (b)): "the file HANDOFF_GPT_6_2_Sol.md, all sixteen sections". grep -nE '^## (1[0-9]|[0-9])\. [A-Z]' HANDOFF_GPT_6_2_Sol.md shows the handoff's own sections numbered 0 to 16 (lines 5, 45, 241, 437, 1130, 1237, 1337, 1538, 1800, 1878, 1915, 1984, 2006, 2059, 2087, 2182, 2223): seventeen sections, not sixteen. (The same file also contains quoted "## 0." ... "## 10." headings of the owner's prompt inside Section 3, which can confuse a count.)
+Script run result (Section 1.3 / 5.3 claims): 12 test lines T1..T12 and a last line (T1-T8, T10, T12 PASS; T9, T11 FAIL as expected by the brief; last line "SOME TESTS FAIL") -- format as the text says.
+F4. Section 1.1: the command  git log -1 --format='%h %ad %s' --date=format-local:'%Y-%m-%d %H:%M UTC'  as printed (without TZ=UTC) prints the owner's LOCAL time followed by the literal word "UTC": I ran it and got "842450e 2026-12-05 08:43 UTC ..."; with TZ=UTC in front the same commit prints "2026-12-05 16:43 UTC". The record that the owner is told to keep is therefore labelled UTC but is 8 hours off. The parenthetical note does not fix the printed command; TZ=UTC should be part of the command itself (as it is in Section 5.1).
+F5. Section 0 table "The three files that go to the successor" vs Section 2, Step 3: "the owner attaches HANDOFF_GPT_6_2_Sol.pdf and NEW HARD RULES.pdf". NEW HARD RULES.pdf is a fourth file that the table does not list. Also unclear: Step 3 provides for a successor that "cannot read the folder", while Section 1.5 says a successor that cannot read and write in the folder cannot follow rules A3/A4 at all; the text does not say whether the owner should then proceed with the turnover or stop.
+F6 (minor). Section 4, row 3: "write a named handoff file for continuing the stage"; rule A5 (c) says "a named handoff markdown file". The row drops "markdown".
+Section 4 table vs NEW HARD RULES.md, checked and consistent: row 3 with A5 (a)-(e); row 5 with E1 (check ID, NOT COMPUTED or left out), E2 (computed/cited/assumed), E3 (build gate), E4 (two independent languages), E5 (separate reviewer, author does not audit own work), E6 (program, verified output, sentence); row 1 folder and repository with A1, A2. Twelve tests T1..T12 as Sections 1.3/5.3 say; the T1..T12 table of Section 5.3 matches the head comment of the script.
+
+COULD NOT CHECK (the 360-second limit ran out)
+- Section 4 rows 1, 2, 4, 6, 7, 9, 10 against the handoff's Sections 4, 11 and 13 (not read in the time).
+- The order of 15:33:33 UTC and the adoption time 15:12:21 UTC of the HARD RULES (no command run); Section 3.1/3.2/3.4 of the handoff named in the first message (not read); claims_gate.py --rows option of Section 5.4 (not run).
+END OF REPORT
+\end{GQListing}
+\textbf{Third reading, the provenance file of the instructions:}
+
+File \texttt{reports/\allowbreak{}audit/\allowbreak{}round3/\allowbreak{}HANDOFF\_\allowbreak{}GPT\_\allowbreak{}6\_\allowbreak{}2\_\allowbreak{}Sol\_\allowbreak{}INSTRUCTIONS\_\allowbreak{}provenance.report.txt}:
+
+\begin{Verbatim}[fontsize=\small,frame=single,breaklines=true,breakanywhere=true]
+lines    82
+bytes    7460
+sha256   0bbdc916fa13e957a07ef9370df659d4804a6805f523dc726ec77f3dcc8520f0
+\end{Verbatim}
+\begin{GQListing}
+REPORT of a separate reviewer on reports/audit/round3/HANDOFF_GPT_6_2_Sol_INSTRUCTIONS_provenance.part1.txt (SECTIONS = all)
+Reviewer: a fresh session; read-only commands only; date 2026-12-05.
+(Findings are appended in the order of the text as they are checked.)
+
+FINDING 1 (Section 5). Sentence: "(at that moment three tests fail by necessity: the provenance file of the handoff and
+  the new documents had not yet been read by reviewers, and the files of this very build were not yet committed; ...)"
+  The repository shows FOUR failing tests, not three. Command: cat reports/handoff/check_turnover_build.out.txt
+  Output lines: "FAIL  T6; no .tex: HANDOFF_GPT_6_2_Sol_INSTRUCTIONS.md; no .pdf: HANDOFF_GPT_6_2_Sol_INSTRUCTIONS.md",
+  "FAIL  T7; the gate fails for HANDOFF_GPT_6_2_Sol_INSTRUCTIONS.md; the gate fails for HANDOFF_GPT_6_2_Sol_provenance.md",
+  "FAIL  T9; no report of a reviewer for ...", "FAIL  T11 uncommitted changes: ...", last line "SOME TESTS FAIL".
+  The two reasons that the text gives (no reviewer reading yet; not yet committed) explain T9 and T11 only. T6 (no .tex
+  and no .pdf of the instructions) and T7 (the build gate FAILS for HANDOFF_GPT_6_2_Sol_INSTRUCTIONS.md and for
+  HANDOFF_GPT_6_2_Sol_provenance.md) are not explained by the text. T7 also contradicts Section 8: "runs the build gate
+  (... the gate finds no claim in them and passes)" -- the printed output at build time says the gate fails for the
+  instructions. (The record itself was left out of my copy; I read the file directly. Its size/sha256 match the
+  text: 13 lines, 1330 bytes, 2984c707...c835.)
+  Also T9 lists provenance/timeouts/HANDOFF_T3_reviewers.md and provenance/timeouts/T3_reviewers.md, which are neither
+  "the provenance file of the handoff" nor "the new documents" in the sense of the text.
+
+FINDING 2 (Section 1). Sentence: "*The handoff*: the file `HANDOFF_GPT_6_2_Sol` at the top of the repository".
+  No file of that exact name exists. Command: ls -la HANDOFF_GPT_6_2_Sol*  -> HANDOFF_GPT_6_2_Sol.md, .tex, .pdf
+  (and _provenance.*, _INSTRUCTIONS*, _FIRST_MESSAGE.txt); no file "HANDOFF_GPT_6_2_Sol". Minor: the name lacks its
+  extension(s).
+
+FINDING 3 (Section 5). Sentence: "It changes nothing in the folder, starts no Wolfram program, uses no network, and
+  reads nothing outside the folder."
+  The script uses the network and writes into the folder .git: line 145 of code/scripts/check_turnover.sh (test T11) is
+      git fetch -q origin main 2>/dev/null
+  Commands: grep -n "git fetch" code/scripts/check_turnover.sh  -> "145:git fetch -q origin main 2>/dev/null";
+            grep -n url .git/config -> "url = https://github.com/once-ere/gq.git" (a network remote).
+  A git fetch contacts that remote over the network and updates refs/remotes/origin/main and FETCH_HEAD inside .git.
+  The script's own head comment makes the same claim ("it changes no file, starts no Wolfram program, uses no
+  network, and reads nothing outside this folder"), so the comment is contradicted by its own line 145 as well.
+  (Twelve tests T1..T12 ARE listed at its head: correct.)
+
+CHECKED, CORRECT (Sections 1-5):
+  - Files named exist at the top of the repository: HANDOFF_GPT_6_2_Sol_INSTRUCTIONS.md/.tex/.pdf,
+    HANDOFF_GPT_6_2_Sol_FIRST_MESSAGE.txt, code/scripts/check_turnover.sh, code/scripts/rules_fingerprints.sh,
+    code/scripts/build_doc.sh, code/python/handoff_provenance_orders.py, code/python/audit_parts.py (ls -la).
+  - lines/bytes/sha256 printed for reports/handoff/provenance_orders.txt (39/4234/a75b826b...),
+    code/python/handoff_provenance_orders.py (37/2150/62bdc833...), reports/handoff/check_turnover_build.out.txt
+    (13/1330/2984c707...), code/scripts/rules_fingerprints.sh (14/836/55d0013b...): all match (wc -l, wc -c, shasum -a 256).
+  - Section 2: provenance_orders.txt holds five messages; the last is "2026-12-05 15:33:33 UTC, written in the project
+    chat: the order to check the handoff, ... and to write instructions for its use (message 17)" (grep -n).
+  - Section 4: HANDOFF_GPT_6_2_Sol_FIRST_MESSAGE.txt has no non-ASCII byte (LC_ALL=C grep -c '[^ -~]' -> 0); its STEP 2
+    has ten numbered points; Section 4 of the instructions has a table of ten rows numbered 1-10 (grep). It names
+    "NEW HARD RULES.md" and HANDOFF_GPT_6_2_Sol.md (with HANDOFF_GPT_6_2_Sol.pdf as an alternative form).
+  - Section 5: the twelve tests T1-T12 are listed at the head of check_turnover.sh (head -60). The script is printed
+    word for word in Section 8 of the instructions: lines 294-447 of HANDOFF_GPT_6_2_Sol_INSTRUCTIONS.md have sha256
+    79cccfcb...b309 = shasum of code/scripts/check_turnover.sh. The fingerprints printed in Section 8 of the
+    instructions for HANDOFF_GPT_6_2_Sol.md/.pdf, FIRST_MESSAGE.txt, check_turnover.sh, NEW HARD RULES.md/.pdf match
+    the working tree now (shasum -a 256).
+  - rules_fingerprints.sh head comment says the fill program "cannot read a name with a space" (cat).
+  - Section 3: the instructions have Sections 0-8 and subsections 1.1-1.6 (grep -n "^## " and "**1.").
+  - Section 8: build_doc.sh does fill the marked blocks (fill_blocks.py), runs the gate (claims_gate.py), converts
+    to LaTeX (md2tex.py) and compiles with "timeout -k 10 360 latexmk" (cat code/scripts/build_doc.sh).
+
+NOTE to FINDING 1: now, "python3 code/python/claims_gate.py HANDOFF_GPT_6_2_Sol_INSTRUCTIONS.md" prints "0 claims ...
+  the gate passes" (rc=0), and build/claims/HANDOFF_GPT_6_2_Sol_INSTRUCTIONS.md is dated 08:41:21 local, one minute
+  after check_turnover_build.out.txt (08:40:21) (ls -lT). So Section 8's "the gate ... passes" holds for the final
+  build; but the printed build-time output still shows 4 failures (T6, T7, T9, T11), not the 3 the text says, and the
+  text does not explain T6 and T7. Also: fill_blocks.py line 141 "for pattern in arg.split():" confirms that a name
+  with a space cannot be read (grep -n): correct.
+
+PLACES WHERE THE TEXT SENDS THE READER TO ANOTHER FILE for a definition/rule/content it does not state itself:
+  - S1: "Rule C5 of the HARD RULES of PROJECT gq demands ..."; "the reading that rule E5 demands" (rule texts in
+    NEW HARD RULES.md, not quoted).
+  - S3 table: rules A1, A2, A3, A4, A5, B1-B3, C1-C6, E1-E6 (not stated); "question 1 of Section 13 of the handoff";
+    "Sections 4.1, 4.3 and 4.10 of the handoff: the owner's messages 3, 4 and 13 and the task"; "Section 11 of the
+    handoff"; "the task (its items [1] to [8] and the passages on the journal and on Lord's paper)"; "the owner's
+    messages 3, 4, 12 and 13"; "Sections 3.4, 4, 11 and 13 of the handoff"; "Section 2.7 of the handoff"; "the
+    fingerprints of Section 8 of the instructions" -- all point to HANDOFF_GPT_6_2_Sol.md / the instructions.
+  - S2: "the orders to which the handoff answers" and the message numbers 9, 11, 14, 16, 17 (in the omitted record)
+    refer to the numbering of the handoff.
+  - S5: "printed word for word in Section 8 of the instructions".
+  - S9 item 4: "Section 1.4 of the instructions says what the owner then does".
+  No symbol or equation is referred out (the text has none).
+
+COULD NOT CHECK: the git history (the brief: files of this build not yet committed; no commit is named by the text);
+  that the assistant looked at every PDF page as an image (S8); the 27-line tool record (left out of my copy); the
+  content of the omitted records beyond their sizes/hashes and the message headers of provenance_orders.txt.
+END OF REPORT
+\end{GQListing}
+\textbf{Third reading, this provenance file, Sections 1 to 8:}
+
+File \texttt{reports/\allowbreak{}audit/\allowbreak{}round3/\allowbreak{}HANDOFF\_\allowbreak{}GPT\_\allowbreak{}6\_\allowbreak{}2\_\allowbreak{}Sol\_\allowbreak{}provenance.part1.report.txt}:
+
+\begin{Verbatim}[fontsize=\small,frame=single,breaklines=true,breakanywhere=true]
+lines    47
+bytes    5580
+sha256   a0cfa21b372023b7847cbd48fb9339d59f0fa3898af4250c0bd70c6e32338353
+\end{Verbatim}
+\begin{GQListing}
+REVIEW of reports/audit/round3/HANDOFF_GPT_6_2_Sol_provenance.part1.txt (Sections 1-8), separate reviewer, started 2026-12-05 16:43 UTC
+CHECKED AND CORRECT (batch 1; command: wc -l, wc -c, shasum -a 256 on each file; ls -la; git log):
+- Sections 2,4,5,6,7,8: lines, bytes and sha256 printed for all 18 records outside reports/audit/ match the files exactly:
+  provenance_orders.txt, handoff_extract_owner.py, handoff_extract_chat.py, handoff_assemble.py, handoff_check.py, check.out.txt,
+  handoff_check_negative.py, check_negative_test.out.txt, handoff_ledger.py, ledger_rows.txt, claims_gate.py, gate.out.txt,
+  claims_gate_negative.py, gate_negative_test.out.txt, code/audit/brief_E5.txt, code/audit/brief_facts.txt;
+  and the two GQ:HASH files owner_messages.json (36083 B) and owner_chat_messages.json (28794 B), sha256 equal.
+- Exist: HANDOFF_GPT_6_2_Sol.md/.tex/.pdf, NEW HARD RULES.md, HANDOFF.md, claims/LEDGER.tsv, reports/runs/TOOLS.tsv, reports/runs/RUNS.tsv,
+  code/python/audit_parts.py, code/python/audit_extract.py, context_M31.pdf, reports/handoff/chat_last_read.txt.
+- Section 4: chat_last_read.txt holds "2026-12-05T15:40:35Z" (text: "for this version: 15:40 UTC") - consistent.
+- Commit c67f7e5 exists: 2026-12-05 13:54:20 UTC "Manuscript: the eleven references of the document on the bound pairs are in the reference list".
+- Section 7: "claims_gate: HANDOFF_GPT_6_2_Sol.md: 48 claims (44 computed, 3 cited, 1 assumed), 16 definitions, 22 statements marked NOT COMPUTED / the gate passes"
+  is reproduced exactly by: python3 code/python/claims_gate.py HANDOFF_GPT_6_2_Sol.md
+- Section 7: "c67f7e5, the last commit before the handoff was begun": git log c67f7e5..HEAD shows the next commit is e2fad89 2026-12-05 14:38:54
+  "Handoff to GPT 6.2 Sol, ordered by the owner..." - consistent.
+- Section 6: handoff_check.py emits verdicts H1..H15 (grep verdict("H..) lines 162-611): fifteen checks, as stated.
+- Section 7: code/scripts/build_doc.sh line 48 runs claims_gate.py on the source and on failure sets status=1 and continues (does not build that document).
+NOTE (Section 7): text says "Two claims (HG-02 and HG-03) cite the author's context with pages"; the gate counts "3 cited". The text does not
+  name the third cited claim in this part. Not a contradiction, but the third cited claim is not identified here.
+NOT BORNE OUT / IMPRECISE:
+1. Section 7, "The script that builds a document runs the following program first, and builds nothing if it fails."
+   code/scripts/build_doc.sh (sed -n 1,20p) lists step "0. python3 code/python/fill_blocks.py NAME.md" BEFORE step
+   "0b. python3 code/python/claims_gate.py ...". The gate is the second program, not the first. ("builds nothing if it fails" is borne out:
+   line 48 "claims_gate.py ... || { status=1; continue; }").
+- Section 6: H5 in handoff_check.py line 224 tests len(runs) == len(rows) == 41 and exit code 0 - "the table of the 41 programs" borne out by code.
+- Section 6: check_negative_test.out.txt line 1 "one deliberate fault at a time; the check that is aimed at must fail"; per-check lines H1.. present.
+- Finding 1 confirmed: build_doc.sh line 46 runs fill_blocks.py, line 48 runs claims_gate.py (grep -n).
+- Section 6: check_negative_test.out.txt has 15 lines "stopped" (grep -c stopped) = "fifteen in all"; last line "EVERY FAULT WAS STOPPED BY ITS CHECK: True".
+- Section 7: gate_negative_test.out.txt has 7 numbered faults (grep -c '^[0-9]+\. ') against "seven in all"; last line "ALL FAULTS STOPPED THE GATE: True".
+- Section 8: audit_parts.py line 85 "if len(body) > 6:" = "records of more than six lines ... were left out" - borne out.
+- Section 6 (H5): reports/runs/RUNS.tsv has 41 data rows (awk NR>1 | wc -l) = "41 programs".
+COULD NOT CHECK (reason):
+- Section 8: files in reports/audit/ (audit_2.summary.txt, round2/summary.txt, the kept brief of the first attempt) - the brief forbids reading reports/audit/.
+- Section 8: times and counts of the readings (15:27:25, 789 s, 15:41, 15:57-16:01, 16:21, 16:23-16:29, ten/seven reviewers, timer 345 s, usage limit):
+  they come from the record of the session, outside the repository.
+- Section 8: "cut into seven parts": the number of parts depends on the SPEC given to audit_parts.py, not seen.
+- Sections 1-4: who-is-who, the owner's messages 9/11/14/16/17, read times of the chat 14:39:54 and 14:40:05, the record of the session: outside the repository.
+- Section 3: the source table (which section came from where) and "a command compared the 30 file names": not checkable by a reading command in time.
+- Section 7: "made and committed before any sentence of the handoff was written": commit order is consistent, the writing time is not in the repository.
+REFERENCES TO OTHER FILES FOR DEFINITIONS/SYMBOLS/EQUATIONS (as asked):
+- Section 1: the HARD RULES "in their form of 5 December 2026, 15:12 UTC" -> NEW HARD RULES.md; Section 3: definitions of context_M31.pdf
+  (Definitions 6.1, 6.4, 7.1, Theorem 7.2, pp. 10,11,13,14); Section 3: "registry of symbols of the MASTER provenance"; Section 8: "the letter m
+  of check A8", "constant of check T5", "Rust row m_Y / g_I = (upsilon_star/m_star) f", "zeugon_rust.tsv", "$m_\star", "${}^3S_1-{}^3D_1$",
+  "$8\pi G_{Newton}$", "$m_{ds}$", "$\Lambda$": these symbols are not defined in this part; the reader is sent to the handoff, the ledger rows
+  (Section 7 record, left out of this copy) or the check outputs. Section 6: "check H1 to H3 are also names of checks of the Rust program pair_spin1"
+  - the reader is sent to the ledger for which file holds the verdict.
+END OF REPORT
+\end{GQListing}
+\textbf{Third reading, this provenance file, Sections 9 to 15 and the appendix:}
+
+File \texttt{reports/\allowbreak{}audit/\allowbreak{}round3/\allowbreak{}HANDOFF\_\allowbreak{}GPT\_\allowbreak{}6\_\allowbreak{}2\_\allowbreak{}Sol\_\allowbreak{}provenance.part2.report.txt}:
+
+\begin{Verbatim}[fontsize=\small,frame=single,breaklines=true,breakanywhere=true]
+lines    93
+bytes    8972
+sha256   8a0c94cb6dd1a3f135079657d7ea582457bab223804408c542ef70db1535c904
+\end{Verbatim}
+\begin{GQListing}
+REPORT of a separate reviewer: HANDOFF_GPT_6_2_Sol_provenance.part2.txt (Sections 9 to 15 and the appendix)
+Brief: code/audit/brief_facts.txt. Only read-only commands were run, inside /Users/nsh/Developer/github/gq.
+(Findings are appended in the order of the text as they are checked.)
+
+CHECKED AND FOUND CORRECT (so far)
+- S9/S15 commits (TZ=UTC git log -1 --format='%h %ad %s'): c67f7e5 2026-12-05 13:54:20; e2fad89 14:38:54 (handoff, version 1);
+  e5059aa 14:45:49 ("version 2: six messages of the owner ... (note D5)"); fcea655 15:42:55 ("version 3 ... state before the audit").
+- S9 reports/runs/RUNS.tsv: 42 lines = header + 41 rows; first started 2026-12-05T13:47:00Z; last row manuscript_symbols_python
+  started 13:52:06Z, 1 second (so 13:52:07 end). S12 "recorded execution of that program of 13:52 UTC": row present at 13:52:06Z.
+
+- S9 "the time 13:54:00 of the three output tables": TZ=UTC ls -l --time-style=full-iso reports/pair/cutoff_*rust.tsv ->
+  cutoff_kernel_rust.tsv, cutoff_rust.tsv, cutoff_table_rust.tsv all 2026-12-05 13:54:00.01 +0000.
+- S13.1 HANDOFF.md: line 3 "version 9 (version 9 adds Section 0 ...; Section 5.6 and item 9 of Section 8 are withdrawn)";
+  "## 0. Read this first: the work was stopped by the owner"; git show e2fad89:HANDOFF.md | sed -n 3p shows version 9,
+  and git show --stat e2fad89 lists HANDOFF.md (commit of version 1 of the handoff).
+- S13.2 TASK_RECORD.md line 3: "version 10 (version 9: ... first row of Section 3, decisions 26 to 28, item 6 of Section 7;
+  version 10: decision 29)"; decisions 26, 27, 28, 29 present (grep).
+- S13.3 git log --diff-filter=A -- code/rust/pair_cutoff -> e2fad89; git show --stat e2fad89 adds code/rust/pair_cutoff/
+  {Cargo.lock,Cargo.toml,src/main.rs} and reports/pair/{cutoff_kernel_rust,cutoff_rust,cutoff_table_rust}.tsv (three tables).
+  "They are used by none of the documents": no docs/*.md names them (grep -l -E 'cutoff_(kernel_|table_)?rust|pair_cutoff');
+  NOTE: the top-level files HANDOFF_GPT_6_2_Sol.md, HANDOFF_GPT_6_2_Sol_INSTRUCTIONS.md, TASK_RECORD.md (and this provenance
+  file) do name them; "used by none of the documents" holds only if "documents" means the documents of the physics (docs/).
+- S15 e5059aa --stat adds provenance/deviations/D5_messages_not_all.{md,pdf,tex} (note D5) - consistent with S13.4 / S15.
+
+- S10 code/python/manuscript_symbols.py exists; head comment: lists every letter of the mathematics; line 89 a fixed tuple
+  DOCUMENTS of documents that it reads (sed -n 1,40p; grep -n DOCUMENTS).
+- S10 reports/symbols/HANDOFF_GPT_6_2_Sol.txt: wc -l -c -> 127 lines, 7031 bytes; shasum -a 256 -> bdd3e99f...a7325 (= text).
+
+- S12 the named programs exist (ls): code/python/handoff_assemble.py, handoff_ledger.py, handoff_check.py,
+  code/scripts/build_doc.sh. build_doc.sh head comment: step 0 fill_blocks.py (fills the printed blocks), 0b claims_gate.py
+  (gate; nothing built if it fails), 1 md2tex.py (LaTeX), 2 latexmk with "timeout -k 10 360" (line 57), line 70-72 prints
+  "($pages pages, $over overfull-box warnings)". Text agrees.
+- S13.5 claims/LEDGER.tsv, claims/LEGACY.txt, code/python/claims_gate.py exist; LEGACY.txt lists HANDOFF.md, TASK_RECORD.md
+  and provenance/deviations/D1..D5 (cat). build_all.sh skips the LEGACY files (lines 47-48) and builds each other file by
+  calling build_doc.sh (line 51), so it runs the gate only indirectly through build_doc.sh (grep finds no direct
+  claims_gate call in build_all.sh) - consistent with the text in effect.
+- S13.7 build_rules_file.sh line 26 "timeout -k 10 360 latexmk" (kill 10 s after stop): correct. build_manuscript.sh lines
+  47-50: if manuscript/$name.tex is on claims/LEGACY.txt it prints "frozen, not built" and exits 1; manuscript/
+  toward_quantum_gravity.tex is on LEGACY.txt: correct. code/python/audit_parts.py, audit_extract.py,
+  code/scripts/check_turnover.sh exist; code/audit/ holds two briefs (brief_E5.txt, brief_facts.txt).
+
+- S13.7 notes T3 and HANDOFF_T3 exist: provenance/timeouts/T3_reviewers.md and HANDOFF_T3_reviewers.md (ls). They are NOT on
+  claims/LEGACY.txt (not claimed by the text). The instructions (HANDOFF_GPT_6_2_Sol_INSTRUCTIONS.md), their provenance
+  file, HANDOFF_GPT_6_2_Sol_FIRST_MESSAGE.txt and code/scripts/check_turnover.sh were all added in one commit, 842450e
+  (git show --stat 842450e, 16:43:25 UTC): correct.
+
+- S13.7 "the checking program grew from nine to fifteen checks": grep -o '"H[0-9]+' code/python/handoff_check.py -> H1..H15
+  (15); git show fcea655:code/python/handoff_check.py -> H1..H9 (9). Correct.
+- S12 "the build of version 4 that was committed had 56 pages": git status --short HANDOFF_GPT_6_2_Sol.pdf is empty (file
+  equals HEAD 842450e); pdfinfo HANDOFF_GPT_6_2_Sol.pdf -> Pages: 56. Correct. S12 "one of the 41 programs": 41 rows in RUNS.tsv.
+
+STATEMENTS TO LOOK AT (the repository does not clearly bear them out)
+1. S15 Version 4: "five new checks by program (H10 to H14, Section 6; H15 came with the second reading)".
+   git show dd3db16:code/python/handoff_check.py | grep -o '"H[0-9]+' -> H1..H15: H15 is already in commit dd3db16, whose
+   message (TZ=UTC git log) is "version 4 (work in progress): corrected after the first reading by ten separate reviewers;
+   second reading not yet done" (16:23:43 UTC). So H15 was committed before the second reading was done; the sentence holds
+   only if "came with" means "during", not "as a result of", the second reading.
+2. S13.3 "They are used by none of the documents": true for docs/*.md (grep finds none), but HANDOFF_GPT_6_2_Sol.md,
+   HANDOFF_GPT_6_2_Sol_INSTRUCTIONS.md and TASK_RECORD.md name code/rust/pair_cutoff or the cutoff_*rust.tsv tables
+   (grep -l -E 'cutoff_(kernel_|table_)?rust|pair_cutoff' *.md). The word "documents" should be made precise.
+3. S13.5 "the scripts build_doc.sh and build_all.sh, which now run the gate": build_all.sh contains no call of claims_gate.py;
+   it runs the gate only through build_doc.sh (line 51). Not false, but indirect.
+
+NOT CHECKED (reason)
+- S9 all times and events taken from "the record of the session" and "the thread" (13:45:09, 13:46:58, 13:48-13:54,
+  13:55:38, 13:56:15, 13:56:41/44, 13:59:31, 14:01:02, "11 minutes and 32 seconds", "no program run after 13:56:41"): the
+  record is outside the repository (the text says so in S14.1). The arithmetic 13:45:09 -> 13:56:41 = 11 min 32 s is right.
+- S10 the 9-line record and the 127-line list are left out of this copy; "two uses of letters were removed", the claims on
+  $\mathsf R$, $\mathsf A$, $\mathsf t$ and the registry: not checkable from this copy in the time.
+- S11 the tools record is left out of this copy.
+- S12 "four warnings of lines ... in tables of file names", "each build took a few seconds", "looked at the pages ... as
+  images", "manuscript_symbols.py was run twice in full ... those runs left every tracked file as it was": no record of
+  these in the repository that I could find in the time.
+- S13.6 and S13.8 (outside the repository; download/2/ not listed for lack of time); S13.7 the new test of the gate (code
+  font text in evidence; numbers printed by two programs) was not read in claims_gate.py for lack of time.
+- S14 limits: statements about the session record, the chat and the owner: outside the repository.
+- S15 "Version 3 was pushed" (no network); "one minute after the commit the assistant read that chat": session record.
+- Appendix: the 17 report files under reports/audit/ and reports/audit/round2/ (lines, bytes, sha256): the brief forbids
+  reading reports/audit/ apart from my own TEXT and REPORT, so they were not hashed. (git show --stat 842450e does list
+  the seven round2 *.report.txt files as added.)
+
+REFERENCES TO OTHER FILES OR SECTIONS FOR A DEFINITION, A SYMBOL OR AN EQUATION
+- S9 "Section 2.6 of the handoff" (the times); S14.2 "Section 3.2 of the handoff"; S14.3 "Section 2.3"; S14.5 "Section 2.5",
+  "message 12"; S14.6 "Sections 3.4 and 12 of the handoff"; S14.1 "the two data files of Section 4" (part 1 of this file);
+  S14.4/S14.7/S15 "Section 8" (reviewers); S15 "Section 6" (checks H10-H14), "Section 1.1" (rules), "Sections 1.2, 2.2, 7.10,
+  7.11, 5.3, 7, 8.3, 10, 12" of the handoff, "incident number 15 of Section 9 of the handoff", "incidents 16 to 18",
+  "provenance note D5", "check H8", "messages 14 to 16", "message 17", "messages G and H".
+- S10 "rule C6" and S15 "rules E1 to E6", "HARD RULES ... sections A to E": defined in the rule file (NEW HARD RULES.md),
+  not in this text. S10 "the letters of the registry of the project" (the registry = docs/MASTER_provenance, per HANDOFF.md
+  line 76), "Lord's own print in Section 10 of the handoff", "the table of the symbols in Section 15 of the handoff".
+- S10 symbols $\mathsf R$, $\mathsf A$, $\mathsf t$, ${\rm SL}(2,\mathbb C)$ are named with their meaning in the text itself.
+- Appendix: the reports of the reviewers are only fingerprinted here; their text is in reports/audit/ (left out of the copy).
+END OF REPORT
+\end{GQListing}
+\textbf{Third reading, the note T3:}
+
+File \texttt{reports/\allowbreak{}audit/\allowbreak{}round3/\allowbreak{}T3\_\allowbreak{}reviewers.report.txt}:
+
+\begin{Verbatim}[fontsize=\small,frame=single,breaklines=true,breakanywhere=true]
+lines    41
+bytes    7715
+sha256   b5d37a7692407203ba82996c94a6d3c86c7fddf8e1416e5191881a6f81b695ec
+\end{Verbatim}
+\begin{GQListing}
+REPORT of a separate reviewer (brief code/audit/brief_facts.txt) on TEXT reports/audit/round3/T3_reviewers.part1.txt, SECTIONS = all.
+Started 2026-12-05. Findings are appended in the order of the text.
+
+CHECKED AND FOUND CORRECT (part 1)
+- Sec. 2/5: sizes and SHA-256 of all nine files printed (T3_extract.out.txt 2/268/6b26f7..; T3_brief_reviewer_1.txt 22/2449/474b87..; T3_brief_reviewer_2.txt 23/3746/2a94c6..; HANDOFF_GPT_6_2_Sol.audit_2.summary.txt 10/1051/ab7660..; code/python/audit_extract.py 118/6503/0be66d..; code/python/audit_parts.py 136/7856/199a02..; code/audit/brief_E5.txt 62/5077/c60ac1..; code/audit/brief_facts.txt 43/3554/a518ea..) agree with  wc -l, wc -c, shasum -a 256.
+- Sec. 2 table: start/end times and seconds (15:17:25 -> 15:33:18 = 953 s; 15:27:25 -> 15:40:34 = 789 s) agree with the heads of reports/audit/NEW_HARD_RULES_provenance.audit_1.txt and reports/audit/HANDOFF_GPT_6_2_Sol.audit_1_stopped.txt (sed -n 1,14p) and with reports/audit/T3_extract.out.txt (cat), which is printed unchanged.
+- The two briefs T3_brief_reviewer_1/2.txt are byte-identical to the brief sections of these two records (cmp).
+- "report of 93 lines": the record file has 129 lines = 8 head + 3 + 22 brief + 3 + 93 report lines, as audit_extract.py builds it (sed -n 1,118p code/python/audit_extract.py).
+- Sec. 3.2 "Neither brief names a time" and Sec. 2 "with no limit of time": neither brief contains a time (cat of both briefs).
+- Sec. 5: audit_extract.py takes RECORD AGENT OUT (+ optional 4th file for the brief), imports only json, sys, datetime; its head says "Python 3.10 or later, standard library only" and that the record lies outside the repository.
+- provenance/timeouts/HANDOFF_T3_reviewers.md exists in the same folder as provenance/timeouts/T3_reviewers.md (ls -la provenance/timeouts/).
+- claims/LEDGER.tsv exists (wc).
+
+FINDINGS (part 1)
+F1. Sec. 5: "How to run the two programs, from the top folder of the repository (Python 3.10 or later, standard library only; ..." -- for audit_parts.py this is incomplete: the head of code/python/audit_parts.py (sed -n 1,30p) says "Python 3.10 or later, standard library only; the program git must be installed (claims_gate.py uses it)", and the program runs code/python/claims_gate.py as a subprocess (lines with subprocess.run([... "code/python/claims_gate.py" ...])). The note omits git and claims_gate.py.
+F2. Sec. 1: "This note is complete in itself: it prints the commands, the programs and the records that it speaks of." -- audit_parts.py, which the note prints and speaks of, depends on code/python/claims_gate.py (it makes the printed text and the ledger rows: "--render" and "--rows"), and claims_gate.py is not among the files the note prints or hashes (GQ:FILE / GQ:HASH lists in the TEXT). The reader is thus referred to another file for what the "printed text" and the "rows of the ledger" are.
+F3. Sec. 5 usage line "python3 code/python/audit_parts.py DOCUMENT.md reports/audit/DOCUMENT.parts.txt reports/audit": the note does not say what the second argument is; the program (sed -n 26-30p, and the SPEC paragraph of its head) defines it as SPEC, a file of "PART " and "INVENTORY " lines. The definition lives only in the program's head (printed in the full document, left out of this copy), not in the note's text.
+F4. Sec. 3.3: "every script of the repository starts its program under the command `timeout`, which stops it after 360 seconds." -- ls code/scripts/ shows 9 scripts; grep -n timeout code/scripts/*.sh finds a timeout call only in build_doc.sh, build_rules_file.sh, build_manuscript.sh, run_all.sh and wolfram_run.sh; none in build_all.sh, check_turnover.sh, rules_fingerprints.sh, and in check_wolfram_lock.sh only inside a grep pattern. (Also: the calls are "timeout -k 10 360", i.e. a kill 10 s after the 360 s signal.) See F5 for programs inside run_all.sh.
+F6. Sec. 4.5: "(the lines count the short answer by which a reviewer says that it is done; ...)" -- the printed record reports/audit/HANDOFF_GPT_6_2_Sol.audit_2.summary.txt (cat) gives answers of 1, 26, 18, 1, 1, 3, 34, 20, 17 and 32 lines; seven of the ten answers are 3 to 34 lines long, which does not fit "the short answer by which a reviewer says that it is done" (the standing brief code/audit/brief_facts.txt line 14 asks for the one word "done").
+CHECKED AND FOUND CORRECT (part 2)
+- Sec. 4.5: ten reviewers, parts 1-7 and A, B, C, each with a report, all within 85-208 seconds (less than 345 and 360): cat reports/audit/HANDOFF_GPT_6_2_Sol.audit_2.summary.txt.
+- TEXT head "Written by code/python/audit_parts.py. Long records and the rows of inventory tables are left out; each such place is marked." matches the head strings and shorten() of code/python/audit_parts.py (records longer than six lines are left out).
+F5. Sec. 3.3 (continued): programs started by scripts without `timeout` -- grep -n "python3" code/scripts/build_doc.sh code/scripts/check_turnover.sh | grep -v timeout: build_doc.sh lines 46, 48, 49 start python3 fill_blocks.py, claims_gate.py, md2tex.py without timeout; check_turnover.sh lines 117 and 138 start python3 claims_gate.py and python3 - without timeout. (The Wolfram runs of run_all.sh go through wolfram_run.sh, which uses timeout: correct.)
+F7. Sec. 2 table: "the rows of the ledger for its 43 claims (528 lines)" -- the present claims/LEDGER.tsv has 49 lines: a head row and 48 rows whose claim begins with HG- (cut -f1 claims/LEDGER.tsv | grep -c "^HG-" gives 48). The count 43 may refer to version 3 of the handoff, but this is not stated, and the files of that time are not committed; the 528 lines (file reports/audit/HANDOFF_GPT_6_2_Sol.ledger.txt, named only in the left-out brief) could not be checked under the limits of my brief.
+CHECKED AND FOUND CORRECT (part 3)
+- Sec. 2: "the printed text (287 lines)" of NEW_HARD_RULES_provenance.md: wc -l build/claims/NEW_HARD_RULES_provenance.md gives 287 (the file named in brief 1).
+- Sec. 4.4 "a standing brief that names the limit": code/audit/brief_E5.txt line 8 and code/audit/brief_facts.txt line 7 name the 360 seconds; brief_facts.txt lines 8-14 demand writing to the REPORT file step by step.
+- Sec. 2 "HANDOFF_GPT_6_2_Sol.md, version 3" / "(2065 lines)": the present HANDOFF_GPT_6_2_Sol.md says "version 4" (grep -n version, line 3) and build/claims/HANDOFF_GPT_6_2_Sol.md has 2248 lines; version 3 and its 2065-line printed text (reports/audit/HANDOFF_GPT_6_2_Sol.text_for_audit_1.md.txt, named only in the left-out brief) are not in a commit, so 2065 could not be checked.
+
+REFERENCES TO ANOTHER FILE FOR A DEFINITION
+- Sec. 1/2: "NEW_HARD_RULES_provenance.md" and "HANDOFF_GPT_6_2_Sol.md" are named without a folder; three copies of the latter exist (ls: HANDOFF_GPT_6_2_Sol.md, build/claims/..., download/...).
+- Sec. 4.1: "Its findings are settled in version 2 of the document that it read" -- refers the reader to that document; not shown in the note.
+- Sec. 5: what "the printed text" and "the rows of the ledger" are is defined by code/python/claims_gate.py (see F2), not by the note.
+
+COULD NOT CHECK (reason)
+- All times taken from the record of the session or the thread (15:33:33, 15:41:02, "read its two files within the first half minute", the owner's clock): the record lies outside the repository.
+- The timer of 345 seconds and the stopping of reviewers: nothing in code/ (grep -rn 345 code/scripts code/python code/audit finds only physics constants).
+- Whether the ten reviewers of Sec. 4.5 wrote their reports "to the end": their report files are not named by the TEXT.
+- The 18-line GQ:HASH record and the other left-out records: not in this copy.
+- No commits are named in the TEXT; nothing to check in git history.
+END OF REPORT
+\end{GQListing}
+\textbf{Third reading, the handoff note T3:}
+
+File \texttt{reports/\allowbreak{}audit/\allowbreak{}round3/\allowbreak{}HANDOFF\_\allowbreak{}T3\_\allowbreak{}reviewers.report.txt}:
+
+\begin{Verbatim}[fontsize=\small,frame=single,breaklines=true,breakanywhere=true]
+lines    90
+bytes    8937
+sha256   a4d067b8c67b4644cd5c000bc528b4da4a5b0e79d6314e26255000e60c1a737a
+\end{Verbatim}
+\begin{GQListing}
+REPORT of a separate reviewer (brief code/audit/brief_facts.txt) on TEXT reports/audit/round3/HANDOFF_T3_reviewers.part1.txt, SECTIONS = all.
+Started: brief and TEXT read. Note of the reviewer: my first command also listed the names of the files in reports/audit/round3/ (ls -la); I read no file there apart from TEXT and REPORT.
+
+FINDINGS (statements that the repository does not bear out, or bears out only in part)
+
+F1. Section 2, opening: "The programs need Python 3.10 or later and its standard library only."
+    The head comment of code/python/audit_parts.py (lines 31-32) says: "Python 3.10 or later, standard library only; the program git must
+    be installed (claims_gate.py uses it)." The TEXT leaves out that git is needed. Command: cat -n code/python/audit_parts.py.
+
+F2. Section 2, Step 1: "In the text file a line "PART text" gives the beginning of the line of the document at which a part starts"
+    The program does not search the document (DOCUMENT.md) but the printed text that claims_gate.py writes to build/claims/DOCUMENT
+    (audit_parts.py lines 47-48, 55); it ignores lines inside listings (lines 58-66); each start must be found exactly once and in order,
+    otherwise the program stops (lines 70-71); and the lines of the printed text BEFORE the first "PART" line belong to no part and are
+    in no output file (line 72: bounds start at the first cut; line 115). None of this is in the TEXT. Command: cat -n code/python/audit_parts.py.
+
+F3. Section 2, Step 1: "It writes for part K the files NAME.partK.txt ... and NAME.partK.ledger.txt"
+    Besides these, every run writes the printed text of the whole document to build/claims/DOCUMENT (through claims_gate.py --render,
+    audit_parts.py lines 47-48). The TEXT does not name this file. (Whether "if the gate fails, nothing is written" holds depends on
+    whether claims_gate.py writes the --render file before it fails; see below.)
+
+F4. Section 2, Step 1: "A part should have fewer than about 300 lines of text and fewer than about 20 claims."
+    The program does not test these limits; it only prints the two numbers for each part (line 136). Not false, but no program keeps it.
+
+F5. Section 3, item 2: "The standing briefs therefore demand a first block in the REPORT file as soon as the two files are read."
+    Only code/audit/brief_E5.txt says so (line 11: "a first block as soon as you have read the two files"). code/audit/brief_facts.txt,
+    the second standing brief, gives its reviewer ONE text file, not two, and demands no first block; it says only "write to your REPORT
+    file after every few checks". Commands: cat -n code/audit/brief_E5.txt; cat code/audit/brief_facts.txt.
+
+F6. Section 3, item 4: a reviewer with access to the repository "must be told in its brief: ... and never to open the owner's input
+    files at the top of the folder."
+    The standing brief for such reviewers, code/audit/brief_facts.txt (the one that Step 4 prints), does not contain this order; it
+    forbids only provenance/handoff_parts/, HANDOFF_GPT_6_2_Sol_provenance.* and reports/audit/. Command: grep -n -i input code/audit/brief_facts.txt (see below).
+
+F7. Section 3, item 3: "A reviewer for the facts sees the repository, but not the author's account of how the document was made."
+    and Step 4 ("with this standing brief"). brief_facts.txt keeps away only the account of ONE document, the handoff for GPT 6.2 Sol
+    (provenance/handoff_parts/, HANDOFF_GPT_6_2_Sol_provenance.*). For any other document its author's account is not excluded; for
+    this document the TEXT itself names the provenance note provenance/timeouts/T3_reviewers.md (it exists: ls provenance/timeouts/),
+    and the brief does not forbid it. So the standing brief does not by itself keep the statement true for later documents.
+
+F8. Section 3, item 3: "It must not be given the repository" (a reviewer of rule E5). brief_E5.txt (lines 10, 14, 20) only FORBIDS the
+    reviewer to read other files or run other commands; no program limits what the agent can reach. The TEXT says nothing of how the
+    repository is withheld beyond the brief. (Reported as a statement that rests on the brief alone.)
+
+F3 (completed). claims_gate.py writes the --render file only after the gate has passed (sed -n 520,560p code/python/claims_gate.py: on
+    failures it prints "nothing is built" and returns 1 before line 538). So "if the gate fails, nothing is written" holds; F3 stays only
+    as the omission of the file build/claims/DOCUMENT.
+
+F9. Step 5 / Step 2-3 together: the brief tells each reviewer to answer the message with the one word "done" (brief_facts.txt and
+    brief_E5.txt line 18), and audit_extract.py writes that message as "the report" (lines 89-100, "THE REPORT"). So the file
+    NAME.partK.record.txt holds "done", not the findings; the findings are only in the REPORT file. The TEXT says this in substance
+    ("The REPORT files ... stay in reports/audit/"), but its words "the answer of the reviewer" may be read as the report. Minor.
+
+REFERENCES TO ANOTHER FILE FOR A DEFINITION OR A CONTENT (as asked by the message)
+  R1. Section 1: the provenance note of rule A5 (b) is "the file T3_reviewers.md in the same folder" (the facts of the two overruns are not
+      given in full here). The file exists: provenance/timeouts/T3_reviewers.md (ls). I did not read it (it is the author's account).
+  R2. Section 1: "what was done about each finding is recorded in the provenance file of the document that was read" (not here).
+  R3. Section 1: "The reports of all reviewers are in the folder reports/audit/" (outside my allowed reading).
+  R4. Step 1: the form of the parts file is shown only by the example reports/audit/HANDOFF_GPT_6_2_Sol.parts.txt (left out of this copy).
+  R5. Step 2: the message to a reviewer and the brief code/audit/brief_E5.txt are printed in the document but left out of this copy; the
+      brief defines what a reviewer of rule E5 does.
+  R6. Step 4: code/audit/brief_facts.txt (left out of this copy) defines the limits of the facts reviewers.
+  R7. Section 1: "the ledger" and "the build gate" are defined here in one sentence each, but their columns and rules are in
+      claims/LEDGER.tsv and the head of code/python/claims_gate.py.
+  R8. Step 5: "RECORD is the file of that record" -- a file outside the repository; the TEXT does not say where it lies (audit_extract.py
+      line 29 says only "in the folder in which the application keeps the assistant's sessions").
+
+CHECKED AND FOUND CORRECT (commands: wc -l -c; shasum -a 256; cat -n; sed -n; grep; ls; head -1)
+  - code/python/audit_parts.py: 136 lines, 7856 bytes, sha256 199a0246...0cac -- as printed. Its use line (DOCUMENT.md SPEC OUTPUT_FOLDER)
+    is the command of Step 1; "PART " and "INVENTORY " lines (lines 40-44); first the gate, exit if it fails (47-50); records of more than
+    six lines replaced by a line with the count (85-87); inventory rows left out, head row kept (91-97); NAMEpartK.txt and .ledger.txt with
+    the rows of the claims the part contains or names (101-135). Standard library imports only.
+  - code/python/audit_extract.py: 118 lines, 6503 bytes, sha256 0be66d15...2f38 -- as printed. It writes start time, brief, time of the
+    report or of the stop (TaskStop), the seconds, and the answer (lines 83-114), from the session record. Arguments RECORD AGENT OUT as in Step 5.
+  - code/audit/brief_E5.txt: 62 lines, 5077 bytes, sha256 c60ac194...a02a2d -- as printed; it tells E5 reviewers to leave facts about the
+    repository aside (lines 44-45), as Step 4 says.
+  - code/audit/brief_facts.txt: 43 lines, 3554 bytes, sha256 a518ea7d...8e5f -- as printed; it limits reviewers to reading commands and to
+    the folder; it forbids wolframscript and .wls files (line 19). The two programs it allows write nothing: claims_gate.py writes only with
+    --render (line 541); grep for write/open-w/mkdir in code/python/handoff_check.py finds nothing.
+  - claims/LEDGER.tsv exists; columns: claim, document, status, evidence, commit, sha, text, checks_say (status, checks, commit -- as said).
+  - code/python/claims_gate.py exists; the printed text puts " [ID: checks]" after each claim (line 456).
+  - provenance/timeouts/HANDOFF_T3_reviewers.md and T3_reviewers.md exist in the same folder.
+
+COULD NOT CHECK
+  - The overruns of 953 and 789 seconds, the report of the first and none of the second, ten reviewers within 85 to 208 seconds: they rest on
+    the record of the session, which lies outside the repository (brief: work only inside the folder).
+  - reports/audit/HANDOFF_GPT_6_2_Sol.parts.txt (13 lines, 804 bytes, sha256 4c0e...), "seven parts", and the reports in reports/audit/:
+    the brief forbids reading reports/audit/ apart from TEXT and REPORT.
+  - The GQ:HASH table (left out of this copy). Commits: the TEXT names none.
+  - That the timer of 345 s and the stops of Step 3 were done: not in the repository.
 END OF REPORT
 \end{GQListing}
 \end{document}

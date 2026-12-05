@@ -68,8 +68,8 @@ of $\tau_3$ defines the pair operator $\iota$; the checks call it "the iota pair
 pair 3. The checks write E for $\mathsf E_{\rm LL}$. The dark fermion number is the charge of ${\rm U}(1)_{\rm N}$; it
 counts the dark spinors, and the checks call it the fermion number. Three objects that turn into each other under a
 rotation of dark isospin like the components of a vector are called an isovector; an object that such a rotation
-leaves as it is, an isosinglet. Of the four states of the spins of two members, the antisymmetric one is called the
-spin singlet (it has total spin zero) and the three symmetric ones the states of spin one.[[/d]]
+leaves as it is, an isosinglet. The spin singlet is the state of total spin zero of the spins of two members, and a
+state of spin one is a state of total spin one.[[/d]]
 [[c:HG-15]]The pair of the project carries the dark fermion number two; and for slow particles it is the spin
 singlet of one member $(+)$ and one member $(-)$.[[/c]]
 [[c:HG-42]]For rotations $U$ of dark isospin drawn at random (with rational coefficients in the Wolfram program), the
@@ -91,8 +91,8 @@ $G_{\rm pair}$ is a strength that was put in by hand. Further $\epsilon_k=\sqrt{
 $\xi^\mp_k=\epsilon_k\mp\mu_{\rm N}$ with the chemical potential $\mu_{\rm N}$ of dark fermion number, and
 $E^\mp_k=\sqrt{(\xi^\mp_k)^2+\Delta^2}$ with the pair field $\Delta$, whose value in the ground state is $\Delta_0$.
 The three methods of item [4] of the task are named HS (Hubbard-Stratonovich), CJT (Cornwall-Jackiw-Tomboulis)
-and KS (Kohn-Sham) in the tables. The row `c_s` holds the square root of the row `c_s^2 = n/(mu dn/dmu)`; the
-documents of the stopped model call it the speed of the phase mode.[[/d]]
+and KS (Kohn-Sham) in the tables. The documents of the stopped model call the number in the row `c_s` the speed of
+the phase mode.[[/d]]
 [[c:HG-17]]For this interaction, with the rows `mu_N` $=0.6$ and `G_pair` $=12$ of its table, the Rust program of
 the superfluid prints the gap $\Delta_0=0.0943713$ in each of the rows `Delta_0 (HS, gap equation)`,
 `Delta_0 (CJT, minimum of the variational energy)` and
@@ -115,9 +115,9 @@ $+\tfrac{3}{16}\kappa_{\rm E}\,\mathcal J^I_{\rm ax}\mathcal J_{{\rm ax}\,I}$ re
 program prints in the row `maximum mass, unpaired: M_max` the value $1.4809$.[[/c]]
 
 **7.6 Dark matter and dark energy (what was found).**
-[[c:HG-21]]The programs print two differences of energy densities with the sign minus: for the first potential
+[[c:HG-21]]The programs print two energy densities with the sign minus: for the first potential
 the row `V(upsilon_star) - V(0)` of the first breaking, $-5.834\times10^{-4}$, and for the superfluid of the reduced
-interaction the row `V_HS(Delta_0)`, $-1.154\times10^{-4}$.[[/c]] [[n]]NOT COMPUTED by a check with a name: the conclusion that the
+interaction the row `ground state: V_HS(Delta_0) (condensation energy density)`, $-1.154\times10^{-4}$.[[/c]] [[n]]NOT COMPUTED by a check with a name: the conclusion that the
 assistant drew from these two numbers in the document on dark matter and dark energy, that the first potential
 gives no candidate for dark energy.[[/n]] On that conclusion the assistant changed the potential.
 [[d]]The second potential is
@@ -152,7 +152,7 @@ normalization, so that the comparison means what the documents of the stopped mo
 COMPUTED by a check with a name.[[/n]]
 
 **7.8 The forces between two dark spinors of spin zero (provenance note D3).**
-[[d]]The field of definite mass, $\hat\Psi_\star$, is defined by
+[[d]]The field $\hat\Psi_\star$ is defined by
 $\hat\Psi_{\rm ds}=\exp(-\tfrac i2\theta_\star\gamma^{\rm ch}\otimes\tau_3)\hat\Psi_\star$ with the mixing angle
 $\theta_\star$, which is defined by $\cos\theta_\star=m_{\rm ds}/m_\star$ and $\sin\theta_\star=\upsilon_\star/m_\star$.
 $\vec k$ and $\vec k'$ are the relative momenta of two pair states, $\vec p$ is a transferred momentum and $p$ its
@@ -201,7 +201,8 @@ documents call the Rydberg energy of the pair. $r_{\rm c}$ is the radius of a ha
 two slow particles outside a sphere of this radius, on which the wave function is nought. States are named as in
 spectroscopy: ${}^3{\rm P}_0$ has total spin one, orbital angular momentum one and total angular momentum zero;
 the programs call the pair of spin one without orbital angular momentum, together with the state of spin one
-and orbital angular momentum two to which the tensor operator couples it, the state ${}^3{\rm S}_1$-${}^3{\rm D}_1$.[[/d]]
+and orbital angular momentum two to which the tensor operator couples it (claim HG-45), the state
+${}^3{\rm S}_1$-${}^3{\rm D}_1$.[[/d]]
 [[c:HG-45]]On the state of spin one without orbital angular momentum the tensor operator gives $\sqrt8$ times a
 state of spin one with orbital angular momentum two, and on that state $\sqrt8$ times the first minus twice the
 second.[[/c]]
@@ -232,7 +233,9 @@ one, in units of $E_{\rm Ry}$, at $0.999999$ and at $1.000001$ times that radius
 $g_{\rm I}=1$ and the hard core of the radius $1/\mathsf k_{\max}$ the Rust program prints the binding energies, in
 units of $E_{\rm Ry}$: $0.9226$ for spin zero, $1.3356$ for spin one with the tensor force, and $15152.2$ for the
 state ${}^3{\rm P}_0$; the binding energy of ${}^3{\rm P}_0$ divided by $m_\star$ is $1.50$ there, and $0.105$ for the
-radius 1.3 in the same unit.[[/c]]
+radius 1.3 in the same unit.[[/c]] [[n]]NOT COMPUTED: a binding energy of the order of $m_\star$ lies outside the
+treatment for slow particles in which these programs work; how the state ${}^3{\rm P}_0$ behaves with the forces for
+particles of any speed was not computed.[[/n]]
 
 **7.10 The requirements of the task, and what was computed.** The last column gives the judgment of the assistant.
 [[n]]These judgments are NOT COMPUTED: a check tests none of them; each rests on the claims that its row
@@ -241,14 +244,15 @@ names.[[/n]] The owner's ruling is in Section 2.4.
 | requirement of the task | what the repository holds | judgment of the assistant |
 |:--|:--|:--|
 | item [3]: the zeugon must mediate the pairing | the pairing strength of the exchange of one zeugon alone, for the gauge couplings of a table and for very strong coupling (claim HG-28), and the comparison of the last with the strength 12 that was put in by hand (claim HG-44); a gap equation with all the forces of the model was not set up (Section 8.4) | not shown |
-| items [3], [4]: the pairs that condense have spin zero | two slow particles, with a hard core in the place of the cutoff (assumption HG-43): the pair of spin one bound more strongly than the pair of spin zero (claim HG-37), and for small cores the state ${}^3{\rm P}_0$ more strongly still (claim HG-39); the couplings of the potential in two channels of spin zero (claim HG-31) | not shown; the two-body comparisons that were computed go against the pair of spin zero |
+| items [3], [4]: the pairs that condense have spin zero | two slow particles, with a hard core in the place of the cutoff (assumption HG-43): the pair of spin one bound more strongly than the pair of spin zero (claim HG-37), and for the cores that claim HG-39 names the state ${}^3{\rm P}_0$ more strongly still; the couplings of the potential in two channels (claim HG-31) | not shown; the two-body comparisons that were computed go against the pair of spin zero |
 | item [5]: change the potential until all three methods admit the superfluid of pairs of spin zero | the recursion was made on the strength of the reduced interaction (claim HG-18), not on the potential | not done as prescribed |
-| items [3], [6]: a viable identification of dark matter and dark energy with the new fields, or else a new model | first potential and superfluid: the two differences of energy densities of claim HG-21; second potential: the modes of claim HG-23, examined in the document on dark matter and dark energy; the superfluid of these documents is that of the reduced interaction (claims HG-17 and HG-18) | without a basis as long as the superfluid rests on an interaction put in by hand |
-| item [3]: the custodial ${\rm U}(1)$ protects the mass of the zeugon, which appears by a Higgs mechanism | the model takes the zeugon to be the gauge field of the rotations about the third axis (Section 7.2); the documents give the other two bosons the mass of claim HG-14; whether the task means this is open (Section 3.4, point 1) | open |
+| items [3], [6]: a viable identification of dark matter and dark energy with the new fields, or else a new model | first potential and superfluid: the two energy densities with the sign minus of claim HG-21; second potential: the modes of claim HG-23, examined in the document on dark matter and dark energy; the superfluid of these documents is that of the reduced interaction (claims HG-17 and HG-18) | without a basis as long as the superfluid rests on an interaction put in by hand |
+| item [3]: the custodial ${\rm U}(1)$ protects the mass of the zeugon, which appears by a Higgs mechanism | the model takes the zeugon to be the gauge field of the rotations about the third axis (Section 7.2); the documents give the other two bosons a mass whose ratio to the gauge coupling is claim HG-14; whether the task means this is open (Section 3.4, point 1) | open |
 | item [8]: the manuscript | it describes this model and calls the pair of the project an assumption | must not be submitted |
 
 **7.11 A conjecture of the assistant on the cause.** [[n]]NOT COMPUTED, and offered only as a conjecture for the
-successor to test: that the pair of spin one is bound more strongly than the pair of spin zero (claim HG-37) because
+successor to test: that the pair of spin one is bound more strongly than the pair of spin zero (claim HG-37, with a
+hard core in the place of the cutoff) because
 the gauge group ${\rm SU}(2)$ acts on one doublet. The steps of the conjecture, each of which would have to be
 computed: (1) whether, for two identical fermions without orbital angular momentum, total spin zero goes with the
 three symmetric states of dark isospin, an isovector, and total spin one with the antisymmetric state, an
@@ -256,6 +260,6 @@ isosinglet; (2) whether the factors of claim HG-16 then mean that the gauge forc
 the pair of spin zero and attracts the pair of spin one; (3) whether the heavy bosons supply, at the mixing angle
 nought, the difference between the zeugon alone and that whole force; (4) whether the sign of the expression of
 claim HG-36 carries this over to every mixing angle; (5) whether a change of the numbers of the potential would then
-leave the order of the two pairs in place. If the conjecture holds, a model that is to give the pair of spin zero by
-its own forces would need another group, another content of the dark spinor, or a potential that itself decides
-the spin of the pair (Section 12).[[/n]]
+leave the order of the two pairs in place; and (6) whether a model that is to give the pair of spin zero by its own
+forces would then need another group, another content of the dark spinor, or a potential that itself decides the
+spin of the pair (Section 12).[[/n]]

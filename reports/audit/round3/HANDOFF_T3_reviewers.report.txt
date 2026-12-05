@@ -1,0 +1,90 @@
+REPORT of a separate reviewer (brief code/audit/brief_facts.txt) on TEXT reports/audit/round3/HANDOFF_T3_reviewers.part1.txt, SECTIONS = all.
+Started: brief and TEXT read. Note of the reviewer: my first command also listed the names of the files in reports/audit/round3/ (ls -la); I read no file there apart from TEXT and REPORT.
+
+FINDINGS (statements that the repository does not bear out, or bears out only in part)
+
+F1. Section 2, opening: "The programs need Python 3.10 or later and its standard library only."
+    The head comment of code/python/audit_parts.py (lines 31-32) says: "Python 3.10 or later, standard library only; the program git must
+    be installed (claims_gate.py uses it)." The TEXT leaves out that git is needed. Command: cat -n code/python/audit_parts.py.
+
+F2. Section 2, Step 1: "In the text file a line "PART text" gives the beginning of the line of the document at which a part starts"
+    The program does not search the document (DOCUMENT.md) but the printed text that claims_gate.py writes to build/claims/DOCUMENT
+    (audit_parts.py lines 47-48, 55); it ignores lines inside listings (lines 58-66); each start must be found exactly once and in order,
+    otherwise the program stops (lines 70-71); and the lines of the printed text BEFORE the first "PART" line belong to no part and are
+    in no output file (line 72: bounds start at the first cut; line 115). None of this is in the TEXT. Command: cat -n code/python/audit_parts.py.
+
+F3. Section 2, Step 1: "It writes for part K the files NAME.partK.txt ... and NAME.partK.ledger.txt"
+    Besides these, every run writes the printed text of the whole document to build/claims/DOCUMENT (through claims_gate.py --render,
+    audit_parts.py lines 47-48). The TEXT does not name this file. (Whether "if the gate fails, nothing is written" holds depends on
+    whether claims_gate.py writes the --render file before it fails; see below.)
+
+F4. Section 2, Step 1: "A part should have fewer than about 300 lines of text and fewer than about 20 claims."
+    The program does not test these limits; it only prints the two numbers for each part (line 136). Not false, but no program keeps it.
+
+F5. Section 3, item 2: "The standing briefs therefore demand a first block in the REPORT file as soon as the two files are read."
+    Only code/audit/brief_E5.txt says so (line 11: "a first block as soon as you have read the two files"). code/audit/brief_facts.txt,
+    the second standing brief, gives its reviewer ONE text file, not two, and demands no first block; it says only "write to your REPORT
+    file after every few checks". Commands: cat -n code/audit/brief_E5.txt; cat code/audit/brief_facts.txt.
+
+F6. Section 3, item 4: a reviewer with access to the repository "must be told in its brief: ... and never to open the owner's input
+    files at the top of the folder."
+    The standing brief for such reviewers, code/audit/brief_facts.txt (the one that Step 4 prints), does not contain this order; it
+    forbids only provenance/handoff_parts/, HANDOFF_GPT_6_2_Sol_provenance.* and reports/audit/. Command: grep -n -i input code/audit/brief_facts.txt (see below).
+
+F7. Section 3, item 3: "A reviewer for the facts sees the repository, but not the author's account of how the document was made."
+    and Step 4 ("with this standing brief"). brief_facts.txt keeps away only the account of ONE document, the handoff for GPT 6.2 Sol
+    (provenance/handoff_parts/, HANDOFF_GPT_6_2_Sol_provenance.*). For any other document its author's account is not excluded; for
+    this document the TEXT itself names the provenance note provenance/timeouts/T3_reviewers.md (it exists: ls provenance/timeouts/),
+    and the brief does not forbid it. So the standing brief does not by itself keep the statement true for later documents.
+
+F8. Section 3, item 3: "It must not be given the repository" (a reviewer of rule E5). brief_E5.txt (lines 10, 14, 20) only FORBIDS the
+    reviewer to read other files or run other commands; no program limits what the agent can reach. The TEXT says nothing of how the
+    repository is withheld beyond the brief. (Reported as a statement that rests on the brief alone.)
+
+F3 (completed). claims_gate.py writes the --render file only after the gate has passed (sed -n 520,560p code/python/claims_gate.py: on
+    failures it prints "nothing is built" and returns 1 before line 538). So "if the gate fails, nothing is written" holds; F3 stays only
+    as the omission of the file build/claims/DOCUMENT.
+
+F9. Step 5 / Step 2-3 together: the brief tells each reviewer to answer the message with the one word "done" (brief_facts.txt and
+    brief_E5.txt line 18), and audit_extract.py writes that message as "the report" (lines 89-100, "THE REPORT"). So the file
+    NAME.partK.record.txt holds "done", not the findings; the findings are only in the REPORT file. The TEXT says this in substance
+    ("The REPORT files ... stay in reports/audit/"), but its words "the answer of the reviewer" may be read as the report. Minor.
+
+REFERENCES TO ANOTHER FILE FOR A DEFINITION OR A CONTENT (as asked by the message)
+  R1. Section 1: the provenance note of rule A5 (b) is "the file T3_reviewers.md in the same folder" (the facts of the two overruns are not
+      given in full here). The file exists: provenance/timeouts/T3_reviewers.md (ls). I did not read it (it is the author's account).
+  R2. Section 1: "what was done about each finding is recorded in the provenance file of the document that was read" (not here).
+  R3. Section 1: "The reports of all reviewers are in the folder reports/audit/" (outside my allowed reading).
+  R4. Step 1: the form of the parts file is shown only by the example reports/audit/HANDOFF_GPT_6_2_Sol.parts.txt (left out of this copy).
+  R5. Step 2: the message to a reviewer and the brief code/audit/brief_E5.txt are printed in the document but left out of this copy; the
+      brief defines what a reviewer of rule E5 does.
+  R6. Step 4: code/audit/brief_facts.txt (left out of this copy) defines the limits of the facts reviewers.
+  R7. Section 1: "the ledger" and "the build gate" are defined here in one sentence each, but their columns and rules are in
+      claims/LEDGER.tsv and the head of code/python/claims_gate.py.
+  R8. Step 5: "RECORD is the file of that record" -- a file outside the repository; the TEXT does not say where it lies (audit_extract.py
+      line 29 says only "in the folder in which the application keeps the assistant's sessions").
+
+CHECKED AND FOUND CORRECT (commands: wc -l -c; shasum -a 256; cat -n; sed -n; grep; ls; head -1)
+  - code/python/audit_parts.py: 136 lines, 7856 bytes, sha256 199a0246...0cac -- as printed. Its use line (DOCUMENT.md SPEC OUTPUT_FOLDER)
+    is the command of Step 1; "PART " and "INVENTORY " lines (lines 40-44); first the gate, exit if it fails (47-50); records of more than
+    six lines replaced by a line with the count (85-87); inventory rows left out, head row kept (91-97); NAMEpartK.txt and .ledger.txt with
+    the rows of the claims the part contains or names (101-135). Standard library imports only.
+  - code/python/audit_extract.py: 118 lines, 6503 bytes, sha256 0be66d15...2f38 -- as printed. It writes start time, brief, time of the
+    report or of the stop (TaskStop), the seconds, and the answer (lines 83-114), from the session record. Arguments RECORD AGENT OUT as in Step 5.
+  - code/audit/brief_E5.txt: 62 lines, 5077 bytes, sha256 c60ac194...a02a2d -- as printed; it tells E5 reviewers to leave facts about the
+    repository aside (lines 44-45), as Step 4 says.
+  - code/audit/brief_facts.txt: 43 lines, 3554 bytes, sha256 a518ea7d...8e5f -- as printed; it limits reviewers to reading commands and to
+    the folder; it forbids wolframscript and .wls files (line 19). The two programs it allows write nothing: claims_gate.py writes only with
+    --render (line 541); grep for write/open-w/mkdir in code/python/handoff_check.py finds nothing.
+  - claims/LEDGER.tsv exists; columns: claim, document, status, evidence, commit, sha, text, checks_say (status, checks, commit -- as said).
+  - code/python/claims_gate.py exists; the printed text puts " [ID: checks]" after each claim (line 456).
+  - provenance/timeouts/HANDOFF_T3_reviewers.md and T3_reviewers.md exist in the same folder.
+
+COULD NOT CHECK
+  - The overruns of 953 and 789 seconds, the report of the first and none of the second, ten reviewers within 85 to 208 seconds: they rest on
+    the record of the session, which lies outside the repository (brief: work only inside the folder).
+  - reports/audit/HANDOFF_GPT_6_2_Sol.parts.txt (13 lines, 804 bytes, sha256 4c0e...), "seven parts", and the reports in reports/audit/:
+    the brief forbids reading reports/audit/ apart from TEXT and REPORT.
+  - The GQ:HASH table (left out of this copy). Commits: the TEXT names none.
+  - That the timer of 345 s and the stops of Step 3 were done: not in the repository.
+END OF REPORT

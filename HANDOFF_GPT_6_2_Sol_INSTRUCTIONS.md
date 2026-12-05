@@ -23,7 +23,8 @@ or run, not because this file needs them to be read.
 Claude, the AI system that worked on the project on 4 and 5 December 2026 and wrote this file. *The coordinator*: a
 second session of the same AI system that speaks with the owner in the chat of the project. *The folder*:
 `/Users/nsh/Developer/github/gq` on the owner's computer. *The repository*: `https://github.com/once-ere/gq.git`,
-branch `main`. *The handoff*: the file `HANDOFF_GPT_6_2_Sol` at the top of the folder (`.md`, `.tex`, `.pdf`), which
+branch `main`. *The handoff*: the file `HANDOFF_GPT_6_2_Sol` at the top of the folder, in three forms with the endings `.md`,
+`.tex` and `.pdf`, which
 contains the task word for word, every later message of the owner, the state of the work, and the reasons why the
 work was stopped. *The HARD RULES*: the text of the file `NEW HARD RULES.md` at the top of the folder, which the
 owner adopted on 5 December 2026 at 15:12:21 UTC. Times are in Coordinated Universal Time (UTC); the owner's clock
@@ -33,7 +34,7 @@ is eight hours behind.
 
 | file | what it is | how it is given |
 |:--|:--|:--|
-| `NEW HARD RULES.md` | the HARD RULES, sections A to E | as standing instructions (Section 2, step 1) |
+| `NEW HARD RULES.md` (and its `.pdf`) | the HARD RULES, sections A to E | as standing instructions (Section 2, step 1); the `.pdf` only in the case of Section 2, step 3 |
 | `HANDOFF_GPT_6_2_Sol_FIRST_MESSAGE.txt` | the first message, printed in full in Section 3 | pasted as the first message (Section 2, step 2) |
 | `HANDOFF_GPT_6_2_Sol.md` and `.pdf` | the handoff | the successor reads it in the folder; attached only if it cannot read the folder (Section 2, step 3) |
 
@@ -48,10 +49,8 @@ the assistant stops all work in the folder. The assistant's last commit is the s
 starts. The owner records it with this command, given in the folder:
 
 ```
-git log -1 --format='%h %ad %s' --date=format-local:'%Y-%m-%d %H:%M UTC'
+TZ=UTC git log -1 --format='%h %ad %s' --date=format-local:'%Y-%m-%d %H:%M UTC'
 ```
-
-(With the variable `TZ=UTC` set in front of `git` the time is printed in UTC.)
 
 **1.2 Decide where the successor works.** By the rules A1 and A2 the successor works in the folder and pushes to the
 repository. If the owner wants another folder or another repository, he changes the rules A1 and A2 first, and
@@ -106,8 +105,10 @@ has no such place, he pastes that text at the head of the first message of step 
 does anything else.
 
 **Step 3. The handoff, only if the successor cannot read the folder.** In the folder the successor reads
-`HANDOFF_GPT_6_2_Sol.md` itself. If it cannot, the owner attaches `HANDOFF_GPT_6_2_Sol.pdf` and `NEW HARD RULES.pdf`
-to the first message.
+`HANDOFF_GPT_6_2_Sol.md` itself. A successor that cannot read the folder cannot follow the rules A3 and A4 either
+(Section 1.5); the owner then decides first whether to go on at all. If he goes on, he attaches
+`HANDOFF_GPT_6_2_Sol.pdf` and `NEW HARD RULES.pdf` to the first message, so that the successor can at least read
+them.
 
 **What the owner does not give.** Not the documents of the stopped model, not its manuscript, not the earlier
 handoff file `HANDOFF.md`, not the task record `TASK_RECORD.md`, and not the provenance notes. The handoff says
@@ -125,8 +126,8 @@ File `HANDOFF_GPT_6_2_Sol_FIRST_MESSAGE.txt`:
 
 ```
 lines    40
-bytes    3005
-sha256   8b6a21f0be19bf1eeff0ab0920a4ca09a8e1fd285b52197f329b5096c0bc6ff4
+bytes    3019
+sha256   ae67237256672b06b2ff3e5e059c4d184428200aefd3650b911171e085a091fb
 ```
 
 ~~~~
@@ -143,7 +144,7 @@ https://github.com/once-ere/gq.git (branch main). The HARD RULES of the project 
 
 STEP 1. READ, COMPLETELY AND IN THIS ORDER, AND NOTHING ELSE YET
   (a) the file "NEW HARD RULES.md";
-  (b) the file HANDOFF_GPT_6_2_Sol.md, all sixteen sections (if you cannot read Markdown, read
+  (b) the file HANDOFF_GPT_6_2_Sol.md, all its sections, numbered 0 to 16 (if you cannot read Markdown, read
       HANDOFF_GPT_6_2_Sol.pdf). Section 3.1 holds the task word for word, Section 3.2 every later message of the
       owner word for word, Section 2 the reason why the earlier work was stopped.
 
@@ -182,7 +183,7 @@ An answer that leaves out the core of its row is a reason to correct the success
 |:--|:--|
 | 1. folder, repository, what may be read | the folder `/Users/nsh/Developer/github/gq`; the repository `https://github.com/once-ere/gq.git`, branch `main`; nothing outside the folder is listed, read or searched without the owner's explicit permission, including the Documents folder, the Library folder and the folder `qg` of an earlier project beside the folder |
 | 2. Wolfram | every Wolfram program is started by a script that names `/Applications/WolframScript.app` and the kernel of `/Applications/Wolfram.app` by their full paths, never by the plain command `wolframscript`; the copy of the Wolfram application in the Documents folder is never started, read, listed or probed; each program prints the folder of the kernel that runs it (`$InstallationDirectory`) and stops if it is not the one of `/Applications` |
-| 3. the limit of 360 seconds | it holds for every stage and for every agent (every helper session that the successor starts); when it is exceeded: stop the process, write a provenance note with the text of the command and why it is important, write a named handoff file for continuing the stage, tell the owner, and continue the other stages |
+| 3. the limit of 360 seconds | it holds for every stage and for every agent (every helper session that the successor starts); when it is exceeded: stop the process, write a provenance note with the text of the command and why it is important, write a named handoff markdown file for continuing the stage, tell the owner, and continue the other stages |
 | 4. the superfluid of pairs of spin zero | it is a requirement of the task, never an assumption; if the forces of a model, with no interaction put in by hand and with the model's own cutoff, do not give it, the model is changed (first the potential, then the gauge group) and the analysis is done again, as often as needed; the owner is told what failed and what was changed, and work that the task prescribes does not wait for his answer |
 | 5. the order of work | program, then verified output, then sentence; every statement of physics names the check that tests exactly that statement, or it is written as NOT COMPUTED, or left out; a claims ledger with the status computed, cited or assumed; a build gate that stops the build when a claim has no entry; a statement that denies something needs computations in two languages; separate reviewers read each document and the ledger, and the author does not audit the author's own work |
 | 6. what is not taken over | every statement of the stopped model about which pair condenses; the strength of the pairing interaction that was put in by hand, and everything that follows from it; the conclusions, the abstract and the summary of the old manuscript; the word "assumption" for the pair of spin zero; the output of the unfinished program `pair_cutoff`. Usable after the successor's own test: the scripts of the repository, the converter from Markdown to LaTeX, the script that starts Wolfram programs and its check, the program that lists the letters of a document, the build gate |
@@ -227,7 +228,8 @@ code/scripts/check_turnover.sh
 
 It changes nothing, starts no Wolfram program, uses no network, and reads nothing outside the folder. It prints one
 line for each of its twelve tests, PASS or FAIL with the reason, and the last line `ALL TESTS PASS` or
-`SOME TESTS FAIL`. What a FAIL means:
+`SOME TESTS FAIL`. Test T11 compares with the state of the repository on GitHub as git last fetched it; the command
+`git pull origin main` of Section 5.1, or `git fetch origin main`, brings that state up to date. What a FAIL means:
 
 | test | what a FAIL means | what the owner asks the successor to do |
 |:--|:--|:--|
@@ -283,9 +285,9 @@ The test script, word for word:
 File `code/scripts/check_turnover.sh`:
 
 ```
-lines    154
-bytes    7539
-sha256   79cccfcbeae0955e123d81129907cfb86c010cb03c8657edcd9c18f86d37b309
+lines    157
+bytes    7773
+sha256   cd0b16cfc719a573b6c1c0be71ccad7358a559d0548d025a538849f9ece06cda
 ```
 
 ~~~~
@@ -303,6 +305,9 @@ sha256   79cccfcbeae0955e123d81129907cfb86c010cb03c8657edcd9c18f86d37b309
 #
 # WHAT IT DOES NOT DO: it changes no file, starts no Wolfram program, uses no
 # network, and reads nothing outside this folder.  It takes a few seconds.
+# Test T11 compares the branch with the state of the repository on GitHub as
+# git last fetched it; to compare with the present state there, run
+# "git fetch origin main" first (that command uses the network).
 #
 # THE TESTS
 #   T1  it runs in the working folder /Users/nsh/Developer/github/gq (rule A1);
@@ -326,11 +331,12 @@ sha256   79cccfcbeae0955e123d81129907cfb86c010cb03c8657edcd9c18f86d37b309
 #       provenance file NAME_provenance.md beside it (rule C5); files in the
 #       folder provenance/ are provenance notes themselves;
 #   T9  for every such document a report of a separate reviewer stands in the
-#       folder reports/audit/ (a file whose name begins with the name of the
-#       document and contains "report" or "audit") (rule E5);
+#       folder reports/audit/ or one of its sub-folders (a file whose name begins
+#       with the name of the document and contains "report" or "audit") (rule E5);
 #   T10 every row of the claims ledger names a document that exists;
 #   T11 everything is committed and pushed: the working tree has no change that
-#       git would commit, and the branch is not ahead of origin/main (rule A2);
+#       git would commit, and the branch is not ahead of origin/main as git last
+#       fetched it (rule A2);
 #   T12 the folder download/2/ exists (the owner's order of 5 December 2026,
 #       14:26:45 UTC: every file offered to him is also copied there).
 #
@@ -417,7 +423,7 @@ if [ -z "$problems" ]; then pass "T8 every document under the rules has its prov
 problems=""
 for f in "${live[@]}"; do
   b="$(basename "${f%.md}")"
-  ls reports/audit/ 2>/dev/null | grep -E "^${b}\." | grep -qE 'report|audit' || problems="$problems; no report of a reviewer for $f"
+  find reports/audit -type f -name "${b}.*" 2>/dev/null | grep -qE 'report|audit' || problems="$problems; no report of a reviewer for $f"
 done
 if [ -z "$problems" ]; then pass "T9 a report of a separate reviewer exists for every document under the rules"; else bad "T9$problems"; fi
 
@@ -433,7 +439,6 @@ if [ -z "$problems" ]; then pass "T10 every row of the claims ledger names a doc
 
 # T11
 changes="$(git status --porcelain | head -5)"
-git fetch -q origin main 2>/dev/null
 ahead="$(git rev-list --count origin/main..HEAD 2>/dev/null || echo '?')"
 if [ -z "$changes" ] && [ "$ahead" = "0" ]; then pass "T11 everything is committed and pushed (HEAD $(git log -1 --format=%h))"
 else bad "T11 uncommitted changes: [$(printf '%s' "$changes" | tr '\n' ' ')]; commits not pushed: $ahead"; fi
@@ -452,14 +457,14 @@ contains this file (the program that fills this block cannot read a name with a 
 
 <!-- GQ:HASH HANDOFF_GPT_6_2_Sol.md HANDOFF_GPT_6_2_Sol.pdf HANDOFF_GPT_6_2_Sol_FIRST_MESSAGE.txt code/scripts/check_turnover.sh -->
 ```
-HANDOFF_GPT_6_2_Sol.md   (192735 bytes)
-    sha256 2c3cd4deecfff65c701b0a24e0e9cc11f7681f47be8f1d4d2f4e1d66641d59ae
-HANDOFF_GPT_6_2_Sol.pdf   (650784 bytes)
-    sha256 5aad3e38f1131998b3dc552697da36c7b877545fb950e2ffcc10d8b7368b415f
-HANDOFF_GPT_6_2_Sol_FIRST_MESSAGE.txt   (3005 bytes)
-    sha256 8b6a21f0be19bf1eeff0ab0920a4ca09a8e1fd285b52197f329b5096c0bc6ff4
-code/scripts/check_turnover.sh   (7539 bytes)
-    sha256 79cccfcbeae0955e123d81129907cfb86c010cb03c8657edcd9c18f86d37b309
+HANDOFF_GPT_6_2_Sol.md   (194248 bytes)
+    sha256 3d14c5ba2396fb95c10a62eedc7615165238170713e0d13fe81a1be84edb5397
+HANDOFF_GPT_6_2_Sol.pdf   (652738 bytes)
+    sha256 9650165790c27f8472d5042bc5903038516c5d3e19fd0e3fdaa635b4adce5b91
+HANDOFF_GPT_6_2_Sol_FIRST_MESSAGE.txt   (3019 bytes)
+    sha256 ae67237256672b06b2ff3e5e059c4d184428200aefd3650b911171e085a091fb
+code/scripts/check_turnover.sh   (7773 bytes)
+    sha256 cd0b16cfc719a573b6c1c0be71ccad7358a559d0548d025a538849f9ece06cda
 ```
 <!-- GQ:END -->
 

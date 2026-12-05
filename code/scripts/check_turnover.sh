@@ -12,6 +12,9 @@
 #
 # WHAT IT DOES NOT DO: it changes no file, starts no Wolfram program, uses no
 # network, and reads nothing outside this folder.  It takes a few seconds.
+# Test T11 compares the branch with the state of the repository on GitHub as
+# git last fetched it; to compare with the present state there, run
+# "git fetch origin main" first (that command uses the network).
 #
 # THE TESTS
 #   T1  it runs in the working folder /Users/nsh/Developer/github/gq (rule A1);
@@ -35,11 +38,12 @@
 #       provenance file NAME_provenance.md beside it (rule C5); files in the
 #       folder provenance/ are provenance notes themselves;
 #   T9  for every such document a report of a separate reviewer stands in the
-#       folder reports/audit/ (a file whose name begins with the name of the
-#       document and contains "report" or "audit") (rule E5);
+#       folder reports/audit/ or one of its sub-folders (a file whose name begins
+#       with the name of the document and contains "report" or "audit") (rule E5);
 #   T10 every row of the claims ledger names a document that exists;
 #   T11 everything is committed and pushed: the working tree has no change that
-#       git would commit, and the branch is not ahead of origin/main (rule A2);
+#       git would commit, and the branch is not ahead of origin/main as git last
+#       fetched it (rule A2);
 #   T12 the folder download/2/ exists (the owner's order of 5 December 2026,
 #       14:26:45 UTC: every file offered to him is also copied there).
 #
@@ -126,7 +130,7 @@ if [ -z "$problems" ]; then pass "T8 every document under the rules has its prov
 problems=""
 for f in "${live[@]}"; do
   b="$(basename "${f%.md}")"
-  ls reports/audit/ 2>/dev/null | grep -E "^${b}\." | grep -qE 'report|audit' || problems="$problems; no report of a reviewer for $f"
+  find reports/audit -type f -name "${b}.*" 2>/dev/null | grep -qE 'report|audit' || problems="$problems; no report of a reviewer for $f"
 done
 if [ -z "$problems" ]; then pass "T9 a report of a separate reviewer exists for every document under the rules"; else bad "T9$problems"; fi
 
@@ -142,7 +146,6 @@ if [ -z "$problems" ]; then pass "T10 every row of the claims ledger names a doc
 
 # T11
 changes="$(git status --porcelain | head -5)"
-git fetch -q origin main 2>/dev/null
 ahead="$(git rev-list --count origin/main..HEAD 2>/dev/null || echo '?')"
 if [ -z "$changes" ] && [ "$ahead" = "0" ]; then pass "T11 everything is committed and pushed (HEAD $(git log -1 --format=%h))"
 else bad "T11 uncommitted changes: [$(printf '%s' "$changes" | tr '\n' ' ')]; commits not pushed: $ahead"; fi

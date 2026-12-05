@@ -24,17 +24,18 @@ Five things were found, in this order.
    the superfluid and the manuscript had said that the potential is without influence on the two particles of a
    pair. That sentence had been written without a computation. Three programs give the matrix element of the
    potential between two pair states, and the Wolfram program the pairing couplings that follow from it, for the
-   pair of the project and for a pair of two like members (claim HG-30, Section 7.8); their values at the benchmark,
-   which depend on the angle between the two momenta, are claim HG-31. For two like members the density-density part
+   pair of the project and for a pair of two like members (claim HG-30, Section 7.8); their values at the benchmark are claim HG-31, which for the pair of the
+   project gives them for three angles between the two momenta. For two like members the density-density part
    of the exchange of the zeugon has the sign opposite to its sign in the pair of the project (claim HG-33). The sum
    of all forces in these channels was not computed.
 4. **Two slow particles: spin one against spin zero** (reported at 11:15 UTC; provenance note D4). The correction of
    point 3 had said that for slow particles the forces of the model select the pair of the project. Only pairs of
    spin zero had been compared. One member $(+)$ and one member $(-)$ can also be in one of the three states of spin
-   one (claim HG-34 gives the forces in all four spin states). The programs of the bound pairs put a hard core in the
+   one (claim HG-34 gives the potential and the zeugon in all four spin states). The programs of the bound pairs put a hard core in the
    place of the cutoff of the model (an assumption, claim HG-43); for every gauge coupling and every radius of the
-   core of their tables they find the pair of spin one bound more strongly than the pair of spin zero (claim HG-37,
-   Section 7.9; the forces that enter are in claims HG-34 to HG-36).
+   core of its tables the Rust program finds the pair of spin one bound more strongly than the pair of spin zero,
+   and the Python program reproduces its binding energies (claim HG-37, Section 7.9; claims HG-34 to HG-36 give the
+   forces of the model between the two particles).
 5. **States with orbital angular momentum, with the same hard core** (reported at 13:43 UTC). For a gauge coupling of
    its tables the binding energy of the state ${}^3{\rm P}_0$ minus that of the pair of spin one changes its sign at
    a radius of the core that the programs print, and for another gauge coupling and a smaller radius the state
@@ -43,7 +44,8 @@ Five things were found, in this order.
 **Conclusion.** The superfluid that the repository computes is that of the interaction that was put in by hand
 (point 1); a gap equation with the forces of the model was not set up (Section 8.4). The two-body comparisons that
 were computed with the forces of the model, with a hard core in the place of the cutoff, put the pair of spin one
-(point 4) and, for small cores, the state ${}^3{\rm P}_0$ (point 5) above the pair of spin zero in binding energy. By
+(point 4) and, for the cores that point 5 names, the state ${}^3{\rm P}_0$ (point 5) above the pair of spin zero in
+binding energy. By
 the instruction of Section 2.1, as the owner ruled (Section 2.4), the model had to be changed: at point 2 at the
 latest, and plainly at points 4 and 5.
 
@@ -57,10 +59,11 @@ Hermitian $2\times2$ matrix is the matrix of exactly one point.[[/c]]
 $\mathbf e_1,\mathbf e_2,\mathbf e_3$ are the quaternion units; $M_{\rm LL}$ is the map that gives each bi-quaternion its
 $2\times2$ matrix, with $M_{\rm LL}(\mathbf e_0)=\sigma_0$ and $M_{\rm LL}(\mathbf e_j)=-i\sigma_j$, where $\sigma_\mu$ are
 the Pauli matrices and $\sigma_0$ is the unit matrix; the Hermitian conjugate $x^\dagger$ of a bi-quaternion $x$ is the
-bi-quaternion whose matrix is the Hermitian conjugate of the matrix of $x$; a point of M31 is a bi-quaternion $x$ with
-$x^\dagger=x$, and its coordinates $x^\mu$ are the real numbers with
-$x=x^0\mathbf e_0+i(x^1\mathbf e_1+x^2\mathbf e_2+x^3\mathbf e_3)$, so that its matrix is $x^\mu\sigma_\mu$; $N_{\rm LL}$ is
-the norm of a bi-quaternion; $\eta={\rm diag}(1,-1,-1,-1)$ is the Minkowski metric; a unit bi-quaternion
+bi-quaternion $a_0^\ast\mathbf e_0-a_1^\ast\mathbf e_1-a_2^\ast\mathbf e_2-a_3^\ast\mathbf e_3$ for
+$x=a_0\mathbf e_0+a_1\mathbf e_1+a_2\mathbf e_2+a_3\mathbf e_3$ with complex coefficients $a_0,\dots,a_3$ and their
+complex conjugates $a_0^\ast,\dots,a_3^\ast$; the norm of $x$ is $N_{\rm LL}(x)=a_0^2+a_1^2+a_2^2+a_3^2$; a point of M31
+is a bi-quaternion $x$ with $x^\dagger=x$, and its coordinates $x^\mu$ are the real numbers with
+$x=x^0\mathbf e_0+i(x^1\mathbf e_1+x^2\mathbf e_2+x^3\mathbf e_3)$; $\eta={\rm diag}(1,-1,-1,-1)$ is the Minkowski metric; a unit bi-quaternion
 $\mathbf g$ has the norm one, and $\mathbf g^\dagger$ is its Hermitian conjugate.[[/d]]
 [[c:HG-01]]For a point $x$ of M31 with symbols for its coordinates the norm, the interval $\eta_{\mu\nu}x^\mu x^\nu$
 and the determinant of the matrix of the point are equal; and for unit bi-quaternions $\mathbf g$ and points drawn at
@@ -107,10 +110,9 @@ names every check together with the file in which its verdict stands.
    in blocks of states of the same total angular momentum. [[n]]Its output, the three tables named in Section 6.6,
    is NOT COMPUTED as a result of the project: one program, one run, one language. This file therefore states
    none of its numbers.[[/n]] What the program printed on the screen in that run was not saved.
-2. [[n]]NOT COMPUTED: an idea of the assistant that stands in no document, on why the forces of short range might
-   bind less for particles of any speed than the treatment for slow particles suggests: an identity for the
-   divergence of the axial current might limit the part of the force of the heavy bosons that grows with the
-   square of the transferred momentum.[[/n]]
+2. [[n]]NOT COMPUTED, a question of the assistant that stands in no document: whether the force of the heavy
+   bosons has a part that grows with the square of the transferred momentum, and whether, for particles of any
+   speed, an identity for the divergence of the axial current limits that part.[[/n]]
 3. [[n]]NOT COMPUTED: a second idea that stands in no document: whether a reflection of space combined with a
    rotation by half a turn about the first axis of dark isospin separates spin zero from spin one exactly.[[/n]]
 4. [[c:HG-41]]For slow particles the Python program compares the force of the heavy bosons between two pair states
@@ -119,10 +121,10 @@ names every check together with the file in which its verdict stands.
    between two odd ones.[[/c]] [[n]]NOT COMPUTED, a question: whether the force has a part of first order in the
    speed that connects even wave functions with odd ones.[[/n]] The computations of the repository include no such
    part.
-5. **Approximations.** The documents of the stopped model obtain the number that they call the mass of the heavy
-   bosons (the second row of claim HG-14) and the squared masses of the modes of the second potential (claim HG-23)
-   at one loop, and the pairing strength of the zeugon (claim HG-28) from a static exchange that is screened in the
-   gas of unpaired dark spinors. [[n]]How good these approximations are is NOT COMPUTED.[[/n]]
+5. **Approximations.** By their own words, the documents of the stopped model obtain the mass of the heavy bosons
+   (claim HG-14 gives its ratio to the gauge coupling) and the squared masses of the modes of the second potential
+   (claim HG-23) at one loop, and the pairing strength of the zeugon (claim HG-28) from a static exchange that is
+   screened in the gas of unpaired dark spinors. [[n]]How good these approximations are is NOT COMPUTED.[[/n]]
 6. **One reference of the manuscript,** Comte and Nozieres (1982), was confirmed only through a citation in a later
    article. The policy of the journal on the use of AI tools was read from the summaries of a search tool. The year
    and the volume of the input files 4 and 5 were read from scans.
@@ -167,7 +169,7 @@ the spin connection $\omega_{IJ\mu}$ and the spinor connection $\Omega_\mu=\tfra
    $\gamma^5_{\rm Lord}=-\gamma^{\rm ch}_{\rm LL}$.[[/c]]
 3. **Dictionary.** [[c:HG-51]]${\rm diag}(S_{\rm Lord},(S_{\rm Lord}^\dagger)^{-1})=\mathsf S_{\rm LL}(\mathbf g)$ for
    $S_{\rm Lord}=M_{\rm LL}(\tilde{\mathbf g})$; Lord's change of the Pauli matrices,
-   $\sigma^\mu\to S_{\rm Lord}\sigma^\mu S_{\rm Lord}^\dagger$, is the turning of the canonical frame of M31 by
+   $\sigma^\mu\to S_{\rm Lord}\sigma^\mu S_{\rm Lord}^\dagger$, is the turning of the canonical frame by
    $\tilde{\mathbf g}$; and on the spinor charges $\mathbf g$ acts by the matrix $M_{\rm LL}(\mathbf g)$, which is the
    right-handed block of $\mathsf S_{\rm LL}(\mathbf g)$ and equals Lord's $(S_{\rm Lord}^\dagger)^{-1}$.[[/c]]
    [[c:HG-52]]His spinor connection is minus the spinor connection of the project,
@@ -177,18 +179,21 @@ the spin connection $\omega_{IJ\mu}$ and the spinor connection $\Omega_\mu=\tfra
    [[c:HG-53]]The transformation law (4.14) of the spinor connection fails as printed and holds with the term
    `+ (d'_a L) L^-1`; the printed term has the opposite sign and the derivation $d_a$ in the place of the
    transformed one.[[/c]]
-   [[c:HG-62]]The covariance (4.30), (4.31) under a change of representation fails with the printed term
-   `+ S d_a S^-1` and holds with `+ (d_a S) S^-1`.[[/c]]
+   [[c:HG-62]]The covariance (4.31) under a change of representation fails with the printed term `+ S d_a S^-1`
+   and holds with `+ (d_a S) S^-1`.[[/c]] [[n]]NOT COMPUTED to the standard of rule E4 for the equation (4.30):
+   one check in one language, S4-15 (Wolfram), records the same for (4.30) and (4.31) together.[[/n]]
    [[c:HG-54]]Equation (4.32) fails as printed; the checks give
    `a_abc -> a_abc - (1/(4g)) tr[gamma_bc (d_a S) S^-1]`, with the transformed `gamma_bc`, where $1/g$ and
    `S d_a S^-1` are printed.[[/c]]
-   [[c:HG-55]]Equation (4.16) fails as printed; the Wolfram check gives
+   [[c:HG-55]]For equation (4.16) the Wolfram check gives the form
    `a_abc -> (L^-1)_a^e (L^-1)_b^f (L^-1)_c^h a_efh - (1/(4g)) (L^-1)_a^e tr[gamma_bc (d_e L) L^-1]`, where two
-   inverse factors, the coefficient $-1/g$ and the term `L d_a L^-1` are printed.[[/c]]
+   inverse factors, the coefficient $-1/g$ and the term `L d_a L^-1` are printed.[[/c]] [[n]]NOT COMPUTED to the
+   standard of rule E4: that (4.16) fails as printed; one check in one language, S4-9 (Wolfram), records it.[[/n]]
    [[c:HG-56]]Equation (4.20) fails as printed and holds in the form
    $C_{ba}{}^e=2g\,a_{ab}{}^e+\tfrac14{\rm tr}[(d_a\gamma_b)\gamma^e]$; printed are $g$ and $\tfrac12$.[[/c]]
-   [[c:HG-57]]The extra term of (4.21) to (4.23) fails as printed and holds as
-   $(\Lambda^{-1})_a{}^f\,{\rm tr}[\gamma_b{}^e(d_fL)L^{-1}]$.[[/c]]
+   [[c:HG-57]]The extra term of (4.23) fails as printed and holds as
+   $(\Lambda^{-1})_a{}^f\,{\rm tr}[\gamma_b{}^e(d_fL)L^{-1}]$.[[/c]] [[n]]NOT COMPUTED to the standard of rule E4 for the
+   equations (4.21) and (4.22): one check in one language, S4-13 (Wolfram), records the same for (4.21) to (4.23).[[/n]]
    [[c:HG-58]]Equation (4.38) is printed with the free index $\mu$ on its left side and $\rho$ on its right side;
    the checks of the project use the form `D_a v^rho = d_a v^rho + Gamma_{mu a}^rho v^mu`.[[/c]]
    [[c:HG-59]]With the corrected equation (4.20), `C = 2 g a`, the spinor curvature of (4.47), (4.48) is
@@ -204,7 +209,8 @@ the spin connection $\omega_{IJ\mu}$ and the spinor connection $\Omega_\mu=\tfra
 ## 12. Directions for a new potential and a new gauge group that were not examined
 
 This section states no new result. It lists the tests that a new model has to pass, and the questions that the
-assistant would ask first. Where it names a claim of Section 7, that claim stands there with its checks.
+assistant would ask first. Where it names a claim of Section 7, that claim stands there with its checks or, for an
+assumption, with its status.
 
 **12.1 The tests.**
 
@@ -227,8 +233,8 @@ assistant would ask first. Where it names a claim of Section 7, that claim stand
 with two values, could a pair without orbital angular momentum be antisymmetric in dark isospin, in the second
 label and in the spins at once, that is, be a spin singlet and a singlet of dark isospin; would the factor that
 claim HG-16 gives for an isosinglet in the model of 5 December hold for such a pair as well; and would it mean
-attraction? A dark spinor with a second label would also have more components than the eight of which the author's
-context and item [8] of the task speak.[[/n]] Whether that is acceptable is a question for the owner.
+attraction? And would a dark spinor with a second label have more components than the eight of which the author's
+context and item [8] of the task speak?[[/n]] Whether that is acceptable is a question for the owner.
 
 **12.3 Massive bosons whose currents contain only $\tau_3$ and the unit matrix.** In the model of 5 December the
 currents of the two heavy bosons contain the matrices $\tau_1$ and $\tau_2$ (claim HG-29). [[n]]NOT COMPUTED,
@@ -250,6 +256,6 @@ sets a limit to this direction: it demands that the zeugon mediates the pairing,
 pairing by itself would fall short of the task.
 
 **12.5 The other reading of the custodial symmetry** (Section 3.4, point 1, reading B): a zeugon that has a mass
-from the Higgs mechanism. Not examined.
+from the Higgs mechanism. [[n]]NOT COMPUTED: not examined.[[/n]]
 
-**12.6 The group of twistors** as the non-compact group, which the task names as an example. Not examined.
+**12.6 The group of twistors** as the non-compact group, which the task names as an example. [[n]]NOT COMPUTED: not examined.[[/n]]

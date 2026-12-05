@@ -1,0 +1,81 @@
+REPORT OF THE SEPARATE REVIEWER (rule E5) ON PART 2 OF 7 OF HANDOFF_GPT_6_2_Sol.md
+Read once, completely: the brief, the TEXT file (Sections 3.1 to 3.4 and 4.1 to 4.11) and the LEDGER file
+(3 claims: HG-10, HG-15, HG-42). No other file was read.
+This part holds no claim with its full tag; it names HG-10 (Sections 3.3 point 2, 3.4 points 4 and 7),
+HG-15 (Section 3.4 point 3) and HG-42 (Section 3.4 point 2) in short form. Most of the rest is records,
+readings of the owner's words, or statements about the making of the repository (outside the audit).
+Findings follow section by section.
+
+== Sections 3.1, 3.2, 3.3 ==
+3.1 and 3.2: records of the owner and statements about the making of the document. No physics statement. No finding.
+
+F1. Section 3.3 point 2 (and the claim it names, HG-10). Phrase: "that set is a normal subgroup, every element of the
+gauge group is uniquely a product of one of its elements and an element of ${\rm SL}(2,\mathbb C)$, and
+${\rm SL}(2,\mathbb C)$ is not a normal subgroup." The short form matches the text of HG-10 (no (e) finding). But the
+LEDGER entry of HG-10 does not cover the claim part by part. Category (b):
+  - "form a normal subgroup": E11 (Wolfram and Rust) reports one conjugation, of the one translation (1,0,0,0) by
+    one boost. One instance does not test normality; it involves no element U of the compact group, no conjugation
+    by a translation or by an element of the compact group, and no closure of the set (1,t,U) under products and
+    inverses ("form a subgroup"). The general statement and the compact-group part rest only on the words of X1
+    (one language, Wolfram), which state the result but not what was computed.
+  - "uniquely a product": X1 and E11 only name "unique factorization"; the says lines do not show whether the
+    uniqueness was tested for general elements or for one example.
+  - "SL(2,C) is not a normal subgroup" (negative, rule E4): one counterexample suffices and E11 gives it in Wolfram
+    and in Rust. Covered; no (c) finding.
+Section 3.3 points 1 and 3: statements about what the assistant did and about files. Outside the audit. No finding.
+
+== Section 3.4 ==
+F2. Section 3.4, opening paragraph, against points 2, 3 and 7. Phrase: "This section reports readings of the owner's
+words; it states no result." Category (f) (also (d)): the same section states results, in short form: "one of the
+three pairs that turn into each other under rotations of dark isospin like the components of a vector (claim HG-42)",
+"The pair of the project carries the dark fermion number two (claim HG-15)", "${\rm SL}(2,\mathbb C)$ is not a normal
+subgroup (claim HG-10)". The section contradicts its own description of itself.
+
+F3. Section 3.4 point 2. Phrase: "one of the three pairs that turn into each other under rotations of dark isospin like
+the components of a vector (claim HG-42)". Category (e): the short form says more than the claim. HG-42 is limited
+to "rotations U of dark isospin drawn at random (with rational coefficients in the Wolfram program)"; the short form
+states it for all rotations of dark isospin. HG-42 speaks of the three matrices E_LL tau_iota; the short form speaks
+of the three pairs. Nothing in HG-42 ties the pairs to those matrices.
+
+F4. Claim HG-42 (named in Section 3.4 point 2), ledger entry. Category (b): the claim says the rotations U were
+"drawn at random (with rational coefficients in the Wolfram program)". The says lines of E10 (Wolfram and Rust) name
+one specific rotation, M(v) for v = 3/5 e0 + 4/5 e2, a rotation about the second axis, and say nothing of random draws,
+of their number, or of the coefficients used in Rust. One rotation about one fixed axis does not cover the claim. The
+says lines also do not state how "the rotation matrix R that belongs to U" is obtained from U.
+
+F5. Claim HG-15 (named in Section 3.4 point 3), ledger entry. The short form in this part ("carries the dark fermion
+number two") is covered by P2 ("the iota=3 pair has ... fermion number 2"), given "pair 3 of Section 7.3" in point 2.
+Category (b) for the full claim: its second part, "for slow particles it is the spin singlet of one member (+) and
+one member (-)", rests on P4, which tests the bilinear psi_+^T Sing psi_-; no says line shows that the iota=3 pair
+of the project is that bilinear.
+
+F6. Section 3.4 point 3. Phrase: "The documents of the stopped model call its condensate a superfluid ...". Category
+(a), weak: "its condensate" presupposes that the pair of the project condenses. NOT COMPUTED is set only for "the two
+properties" (superfluid, superconductor), not for the existence of a condensate, and no tag is given for it.
+
+Points 1, 4, 5, 6 of 3.4: readings, with NOT COMPUTED where a physics consequence is named ("range of the force of the
+zeugon", "these fields gravitate because the dark spinor does"). No finding. Point 4's "(Section 7.1)" short form of
+HG-10 matches the claim. Note outside the six categories: "(claim HG-42)", "(claim HG-15)" and the second
+"(claim HG-10)" in point 7 do not name the section in which the claim stands.
+
+== Section 4 (4.1 to 4.11) ==
+Rules of conduct, files, programs, the gate and the audit: statements about the making of the repository and about
+programs, outside the audit. 4.6 ("the letter Lambda is the cosmological constant only") is a convention of
+notation (definition). No physics statement without a tag found. No finding.
+
+== Summary by category ==
+(a) F6 (weak: "its condensate", Section 3.4 point 3). No other finding.
+(b) F1 (HG-10: normality shown by one conjugation only; compact part and closure only in X1's words, one language;
+    uniqueness not shown to be general), F4 (HG-42: one fixed rotation, not rotations drawn at random), F5 (HG-15:
+    the singlet part not tied to the iota=3 pair).
+(c) No finding: the one negative claim here, "SL(2,C) is not a normal subgroup" (HG-10), has a counterexample in
+    Wolfram and in Rust (E11).
+(d) Only as part of F2 (Section 3.4 presented as stating no result, but it states results).
+(e) F3 (Section 3.4 point 2: short form of HG-42 drops "drawn at random" and speaks of pairs, not matrices).
+(f) F2 (Section 3.4: "it states no result" against the results it states in short form).
+
+Claims examined and found fully covered: none. HG-10, HG-15 and HG-42 were all examined; each has a part that its
+evidence does not cover (F1, F5, F4). The short forms of HG-10 (Sections 3.3 point 2, 3.4 points 4 and 7) and of
+HG-15 (Section 3.4 point 3) match their claims; the short form of HG-42 does not (F3).
+Claims for which there was no time: none.
+END OF REPORT

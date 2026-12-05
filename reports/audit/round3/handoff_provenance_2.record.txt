@@ -1,0 +1,51 @@
+PROJECT gq: record of a separate reviewer (hard rule E5), taken from the record of the session by
+code/python/audit_extract.py; the brief and the report are unchanged.
+
+reviewer (name given by the application): ae66669fb18c81dbe
+short description given at the start:      Facts read: handoff provenance 2
+started:                                   2026-12-05T16:43:10 UTC
+report arrived:                            2026-12-05T16:45:43 UTC
+seconds from the start to the report:      153
+
+============================== THE BRIEF ==============================
+
+You are a separate reviewer for PROJECT gq. First read the file /Users/nsh/Developer/github/gq/code/audit/brief_facts.txt and follow it exactly, above all its strict limits (work only inside /Users/nsh/Developer/github/gq, read-only commands, never wolframscript).
+TEXT = /Users/nsh/Developer/github/gq/reports/audit/round3/HANDOFF_GPT_6_2_Sol_provenance.part2.txt (Sections 9 to 15 and the appendix of the provenance file of the handoff; long listings are left out of this copy and marked).
+SECTIONS = all of this part. Also report every statement of the text that is not supported by what it prints or by the repository, and every place where the text refers the reader to another file for a definition, a symbol or an equation.
+REPORT = /Users/nsh/Developer/github/gq/reports/audit/round3/HANDOFF_GPT_6_2_Sol_provenance.part2.report.txt
+Known, and not to be reported: the files of this build are not yet committed.
+You have 360 seconds from now; a timer will stop you without warning. Write to REPORT early and often, as the brief says.
+
+============================== THE REPORT =============================
+
+done
+
+I reviewed part 2 of the provenance file (Sections 9 to 15 and the appendix). The report is at /Users/nsh/Developer/github/gq/reports/audit/round3/HANDOFF_GPT_6_2_Sol_provenance.part2.report.txt and ends with "END OF REPORT". I ran only read-only commands inside the gq folder.
+
+**Three statements to look at:**
+1. **Section 15, "H15 came with the second reading":** check H15 is already in `code/python/handoff_check.py` at commit dd3db16 (16:23:43 UTC). That commit's message says the second reading was "not yet done". The sentence is only true if "came with" means "during" the second reading, not "as a result of" it.
+2. **Section 13.3, "They are used by none of the documents":** this holds for `docs/*.md`. But `HANDOFF_GPT_6_2_Sol.md`, `HANDOFF_GPT_6_2_Sol_INSTRUCTIONS.md` and `TASK_RECORD.md` name `code/rust/pair_cutoff` or its three `cutoff_*rust.tsv` tables. The text should say which documents it means.
+3. **Section 13.5, "build_doc.sh and build_all.sh ... run the gate":** `build_all.sh` does not call `claims_gate.py` itself. It runs the gate only by calling `build_doc.sh`. This is not false, but it is indirect.
+
+**Checked and correct:**
+- **Commits:** the four the text names have the stated UTC times and messages: c67f7e5 13:54:20, e2fad89 14:38:54, e5059aa 14:45:49, fcea655.
+- **Program runs:** `reports/runs/RUNS.tsv` has 41 rows, running 13:47:00 to 13:52:06 + 1 s. The `manuscript_symbols` run at 13:52 is recorded there.
+- **Output tables:** all three are dated 13:54:00 UTC.
+- **Symbols list:** `reports/symbols/HANDOFF_GPT_6_2_Sol.txt` has 127 lines, 7031 bytes, and the printed sha256. `manuscript_symbols.py` reads a fixed DOCUMENTS list.
+- **HANDOFF.md and TASK_RECORD.md:** HANDOFF.md is version 9 (Section 0 added; Section 5.6 and item 9 of Section 8 withdrawn) in commit e2fad89. TASK_RECORD.md is at versions 9 and 10, with decisions 26 to 29.
+- **pair_cutoff:** the program and its three tables were added in e2fad89. Note D5 was added in e5059aa.
+- **Ledger and frozen list:** `claims/LEDGER.tsv` exists. `claims/LEGACY.txt` lists HANDOFF.md, TASK_RECORD.md and notes D1 to D5.
+- **Build scripts:** all the named scripts exist. `build_doc.sh` fills the marked blocks, runs the gate, converts to LaTeX, compiles under `timeout -k 10 360` and prints the page count. `build_rules_file.sh` also uses `-k 10`. `build_manuscript.sh` refuses to build the frozen manuscript.
+- **Checking program:** it grew from 9 checks (H1 to H9 at fcea655) to 15 (H1 to H15).
+- **Notes, briefs and instructions:** notes T3 and HANDOFF_T3 exist, and there are two briefs. The instructions, their provenance file, the first-message text and `check_turnover.sh` were all added in one commit, 842450e.
+- **Page count:** the committed version 4 PDF has 56 pages (the file is unchanged against HEAD).
+
+**Not checked:**
+- **Session-record times in Section 9:** the record is outside the repository. The 11 minutes 32 seconds arithmetic is right.
+- **Records left out of this copy:** the Section 10 record and symbol list, and the Section 11 tools listing.
+- **Section 12 build details:** the four overfull-line warnings, the build durations, and the two full runs of `manuscript_symbols.py`. I found no record of these.
+- **Section 13.7, the gate's new test:** I did not read that part of `claims_gate.py` for lack of time.
+- **Outside the repository or not provable here:** Sections 13.6 and 13.8, the Section 14 limits, and the push of version 3.
+- **Appendix:** the sha256 of the 17 reviewer reports. The brief forbids reading `reports/audit/`.
+
+**References to other files or sections:** the report lists every place where the text sends the reader elsewhere for a definition or symbol. These are handoff Sections 1.1, 2.3, 2.5, 2.6, 3.2, 3.4, 5.3, 7, 7.10, 7.11, 8.3, 10, 12 and 15, plus incidents 15 to 18. They also include rules C6, E1 to E6 and A to E (defined in `NEW HARD RULES.md`), the symbol registry (MASTER provenance), Lord's print, note D5, check H8, and messages 12, 14 to 17, G and H. The symbols $\mathsf R$, $\mathsf A$ and $\mathsf t$ are explained in the text itself.

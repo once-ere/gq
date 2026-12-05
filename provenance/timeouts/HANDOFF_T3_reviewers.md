@@ -43,7 +43,7 @@ later version of a document whose text changes in more than wording, is read in 
 ## 2. How the stage is carried out
 
 All commands are given from the top folder of the repository, `/Users/nsh/Developer/github/gq`. The programs need
-Python 3.10 or later and its standard library only.
+Python 3.10 or later and its standard library, and the program git (the build gate uses it).
 
 **Step 1. Cut the document into parts.** Write a small text file that names the places where the parts begin, and
 run the program that cuts:
@@ -52,13 +52,17 @@ run the program that cuts:
 python3 code/python/audit_parts.py DOCUMENT.md reports/audit/NAME.parts.txt reports/audit
 ```
 
-In the text file a line "PART text" gives the beginning of the line of the document at which a part starts, and a
-line "INVENTORY text" gives the beginning of the head row of a table that is only a list of files or of programs
-and whose rows are left out. The program first runs the build gate; if the gate fails, nothing is written. It
-writes for part K the files `NAME.partK.txt` (the printed text of the part; records of more than six lines, such as
+In the text file a line "PART text" gives the beginning of a line of the printed document (the text that the build
+gate writes to the folder `build/claims/`) at which a part starts; lines inside listings are not searched, each
+beginning must be found exactly once and in the order of the file, and the program stops otherwise; text before
+the first such line belongs to no part. A line "INVENTORY text" gives the beginning of the head row of a table that
+is only a list of files or of programs and whose rows are left out. The program first runs the build gate, which
+writes the printed document to `build/claims/`; if the gate fails, nothing is written. It then writes for part K the
+files `NAME.partK.txt` (the printed text of the part; records of more than six lines, such as
 texts of the owner and listings of files, are replaced by a line that says how many lines were left out) and
-`NAME.partK.ledger.txt` (the rows of the ledger for the claims that the part contains or names). A part should have
-fewer than about 300 lines of text and fewer than about 20 claims. As an example, the file that cuts the handoff
+`NAME.partK.ledger.txt` (the rows of the ledger for the claims that the part contains or names). The assistant keeps a
+part below about 300 lines of text and about 20 claims; the program prints both numbers for each part, and tests
+neither. As an example, the file that cuts the handoff
 for GPT 6.2 Sol into seven parts:
 
 <!-- GQ:FILE reports/audit/HANDOFF_GPT_6_2_Sol.parts.txt -->
@@ -256,7 +260,7 @@ python3 code/python/audit_extract.py RECORD AGENT reports/audit/NAME.partK.recor
 ```
 
 writes the time of the start, the brief, the time of the report or of the stop, the number of seconds, and the
-answer of the reviewer, taken from the record of the session (RECORD is the file of that record, AGENT the name
+final answer of the reviewer (the word done, or a short form of its report), taken from the record of the session (RECORD is the file of that record, AGENT the name
 that the application gave to the reviewer). The REPORT files that the reviewers wrote themselves stay in
 `reports/audit/` as they are.
 
@@ -270,14 +274,16 @@ was changed in more than wording are read again in the same way.
 1. *The limit holds for every agent,* and it is the task of whoever starts an agent to measure the time. A brief
    that names the limit is not enough: the first two reviewers of this project did not stop by themselves.
 2. *A reviewer must write as it goes.* A reviewer that composes one long answer at the end loses everything when it
-   is stopped. The standing briefs therefore demand a first block in the REPORT file as soon as the two files are
-   read.
-3. *A reviewer of rule E5 sees the text and the ledger and nothing else.* It must not be given the repository, the
-   provenance files, or any explanation by the author. A reviewer for the facts sees the repository, but not the
-   author's account of how the document was made.
+   is stopped. The brief of the reviewers of rule E5 therefore demands a first block in the REPORT file as soon as
+   the two files are read, and the brief of the reviewers for the facts demands a block after every few checks.
+3. *A reviewer of rule E5 sees the text and the ledger and nothing else.* Its brief forbids it to read anything else; no
+   program prevents it, so the brief must say so plainly. A reviewer for the facts sees the repository, but its brief
+   forbids it the author's account of how the document was made; the standing brief names the files of that account
+   for the handoff, and for another document the message that starts the reviewer must name them.
 4. *On the computer of the owner* a reviewer with access to the repository must be told in its brief: to work only
    inside the folder of the project; never to run the command `wolframscript` or a Wolfram program; to run only
-   commands that read; and never to open the owner's input files at the top of the folder.
+   commands that read; and never to open the owner's input files at the top of the folder. The standing brief of
+   Step 4 contains the first three of these points; the fourth must be added in the message that starts the reviewer.
 5. *The author does not audit the author's work.* The assistant may reject a finding only with a reason that it
    writes down next to the finding.
 

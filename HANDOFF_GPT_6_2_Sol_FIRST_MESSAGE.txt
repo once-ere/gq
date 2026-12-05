@@ -11,7 +11,7 @@ https://github.com/once-ere/gq.git (branch main). The HARD RULES of the project 
 
 STEP 1. READ, COMPLETELY AND IN THIS ORDER, AND NOTHING ELSE YET
   (a) the file "NEW HARD RULES.md";
-  (b) the file HANDOFF_GPT_6_2_Sol.md, all sixteen sections (if you cannot read Markdown, read
+  (b) the file HANDOFF_GPT_6_2_Sol.md, all its sections, numbered 0 to 16 (if you cannot read Markdown, read
       HANDOFF_GPT_6_2_Sol.pdf). Section 3.1 holds the task word for word, Section 3.2 every later message of the
       owner word for word, Section 2 the reason why the earlier work was stopped.
 

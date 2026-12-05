@@ -114,7 +114,7 @@ programs and files, as follows. The successor may use them or build its own; wha
 
 The owner has not ruled on these readings. They are listed so that the successor decides each of them knowingly, and
 asks the owner where the task does not settle it. This section reports readings of the owner's words; it states no
-result.
+new result, and where it names a claim, the claim stands with its checks in Section 7.
 
 1. **"protects the mass" of the zeugon.** Item [3] says that the custodial ${\rm U}(1)$ "protects the mass of a new,
    undiscovered, spin-1 vector gauge boson that appears via a 'Higgs Mechanism' after spontaneous symmetry breaking".
@@ -124,10 +124,11 @@ result.
    computed about the masses of the gauge bosons in the model of 5 December is said in Section 7.2.
    [[n]]What either reading implies for the range of the force of the zeugon is NOT COMPUTED in this file.[[/n]]
 2. **"singlet (S = 0)".** The assistant read "S = 0" as total spin zero of the pair, and "singlet" as the spin singlet.
-   The pair of the project is the pair 3 of Section 7.3, one of the three pairs that turn into each other under
-   rotations of dark isospin like the components of a vector (claim HG-42). Whether "singlet" also demands a singlet of the gauge group was not asked.
+   The pair of the project is the pair 3 of Section 7.3; for rotations of dark isospin drawn at random the three
+   matrices of the three pairs turn into each other like the components of a vector (claim HG-42, Section 7.3). Whether "singlet" also demands a singlet of the gauge group was not asked.
 3. **"superfluid or a superconductor".** The pair of the project carries the dark fermion number two (claim HG-15).
-   The documents of the stopped model call its condensate a superfluid with respect to the zeugon and a
+   The documents of the stopped model call the condensate of the reduced interaction of Section 7.4 a superfluid
+   with respect to the zeugon and a
    superconductor with respect to the gauge field of dark fermion number. [[n]]Neither of the two properties is
    tested by a check with a name: NOT COMPUTED.[[/n]] The assistant treated both names as allowed by the task.
 4. **The group.** Item [2] calls the gauge group both "cg \rtimes ncg" and "the direct product" of cg and ncg. The

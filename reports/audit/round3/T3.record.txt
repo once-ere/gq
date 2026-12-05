@@ -1,0 +1,21 @@
+PROJECT gq: record of a separate reviewer (hard rule E5), taken from the record of the session by
+code/python/audit_extract.py; the brief and the report are unchanged.
+
+reviewer (name given by the application): a2e191df416c5f293
+short description given at the start:      Facts read: note T3
+started:                                   2026-12-05T16:43:13 UTC
+report arrived:                            2026-12-05T16:45:25 UTC
+seconds from the start to the report:      132
+
+============================== THE BRIEF ==============================
+
+You are a separate reviewer for PROJECT gq. First read the file /Users/nsh/Developer/github/gq/code/audit/brief_facts.txt and follow it exactly, above all its strict limits (work only inside /Users/nsh/Developer/github/gq, read-only commands, never wolframscript).
+TEXT = /Users/nsh/Developer/github/gq/reports/audit/round3/T3_reviewers.part1.txt (a provenance note on two reviewers that ran longer than 360 seconds; long listings are left out of this copy and marked). You may read the files in reports/audit/ that it names.
+SECTIONS = all. Also report every statement not supported by what it prints or by the repository, and every place where it refers the reader to another file for a definition.
+REPORT = /Users/nsh/Developer/github/gq/reports/audit/round3/T3_reviewers.report.txt
+Known, and not to be reported: the files of this build are not yet committed.
+You have 360 seconds from now; a timer will stop you without warning. Write to REPORT early and often, as the brief says.
+
+============================== THE REPORT =============================
+
+done

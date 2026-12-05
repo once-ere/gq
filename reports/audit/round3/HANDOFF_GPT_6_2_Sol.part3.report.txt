@@ -1,0 +1,46 @@
+REPORT OF THE SEPARATE REVIEWER (hard rule E5), PART 3 OF 7 of HANDOFF_GPT_6_2_Sol.md
+Files read, once each, and nothing else: the brief brief_E5.txt; TEXT HANDOFF_GPT_6_2_Sol.part3.txt; LEDGER HANDOFF_GPT_6_2_Sol.part3.ledger.txt.
+TEXT covers Sections 5.1-5.3 and 6.1-6.6. LEDGER has 3 entries: HG-02 (CITED), HG-01 (COMPUTED, commit c67f7e5, checks E3 and E2 in Wolfram and Rust), HG-03 (CITED).
+Tags found in TEXT: [HG-02 ...], [HG-01 ...], [HG-03 ...], all in Section 5.3. Every tag has a LEDGER entry, and the LEDGER texts match the TEXT sentences word for word.
+No round-bracket claim references "(claim HG-.., Section ..)" occur in this part.
+Scope: Sections 5.1, 5.2 and 6.1-6.6 hold only statements about the computer, the folder, files, counts of files, commits and programs; by the brief these are outside this audit and are not judged here. All findings below are in Section 5.3.
+
+== Section 5.3, claim HG-01 (checks E3, E2; Rust, Wolfram) ==
+F1. Section 5.3. "For a point $x$ of M31 with symbols for its coordinates the norm, the interval $\eta_{\mu\nu}x^\mu x^\nu$ and the determinant of the matrix of the point are equal" [HG-01]. Category (b).
+    The claim says the identity holds for symbolic coordinates (i.e. for every x) and the tag says "in Rust, Wolfram". The "says" lines of E3 give only "N(x) = interval = det M(x)"; they do not say that the test was made with symbols for the coordinates, in either program. The Rust and Wolfram "says" lines are word for word the same, so the evidence cannot show that the Rust program did a symbolic (not numeric spot) test. The part "with symbols for its coordinates", in Rust, is not covered.
+F2. Section 5.3. "for unit bi-quaternions $\mathbf g$ and points drawn at random (with rational coefficients in the Wolfram program, from a fixed pseudo-random sequence in the Rust program) the map ... keeps M31 and the interval" [HG-01]. Category (b).
+    The "says" lines of E3 and E2 mention no random points and no random g; the only instance they name is one example boost (17/8, 15/8) applied to the point (5,1,2,2). The scope "points drawn at random" (and random unit g) is not shown by the evidence. Also, E3's "says" does not state that g is a unit bi-quaternion; only E2 is about unit bi-quaternions.
+F3. Section 5.3, HG-01, the parts "keeps M31 and the interval", "$\mathsf L^{\mathsf T}\eta\,\mathsf L=\eta$", "$M_{\rm LL}(\mathbf g)$ has the determinant one": covered by E3 ("keeps M31 and the interval and is the matrix L(g); L^T eta L = eta") and E2 ("det M = 1"), each in Wolfram and in Rust. These are "the same"-type statements (category c); two languages are named, so no (c) finding for HG-01.
+
+== Section 5.3, claims HG-02 and HG-03 (CITED) ==
+F4. Section 5.3. "and that every Hermitian $2\times2$ matrix is the matrix of exactly one point" [HG-02]. Category (c).
+    "exactly one" contains a uniqueness (negative) statement: no two points have the same matrix. The LEDGER entry names a citation only and no check in any programming language, let alone two. Rule E4 as written makes no exception for cited claims.
+F5. Section 5.3, HG-02 and HG-03 as a whole. Category (b), limited.
+    Both entries have status CITED with reference and page (Definition 7.1 and Theorem 7.2, pages 13-14; Definitions 6.1 and 6.4, pages 10-11), which is the form rule E2 allows. The brief forbids me to open the cited file, so I could not confirm that those pages say what the claims say. HG-02 does not say which of its three parts (definition of M31 as a real 4-dimensional space; matrix $x^\mu\sigma_\mu$ Hermitian; bijection onto Hermitian 2x2 matrices) rests on Definition 7.1 and which on Theorem 7.2. HG-03 attributes a number ("the real dimension 8") to two Definitions only; a dimension is usually a result, not a definition, and no program check tests the 8.
+
+== Section 5.3, the paragraph of definitions "In this file: ..." (no tag) ==
+F6. Section 5.3. "its coordinates $x^\mu$ are the real numbers with $x=x^0\mathbf e_0+i(x^1\mathbf e_1+x^2\mathbf e_2+x^3\mathbf e_3)$, so that its matrix is $x^\mu\sigma_\mu$". Category (d), also (a).
+    Presented as a definition, but "so that its matrix is $x^\mu\sigma_\mu$" states a derived result (from $M_{\rm LL}(\mathbf e_j)=-i\sigma_j$). It repeats a part of HG-02 without the round-bracket reference "(claim HG-02, ...)" and carries no tag and no NOT COMPUTED. No check in the LEDGER tests "M(x) = x^mu sigma_mu" (E3 tests N = interval = det M only).
+    The same phrase also asserts, without tag, that every bi-quaternion with $x^\dagger=x$ has real coordinates of this form and that they are unique; that is a result, not a definition.
+F7. Section 5.3. "the Hermitian conjugate $x^\dagger$ of a bi-quaternion $x$ is the bi-quaternion whose matrix is the Hermitian conjugate of the matrix of $x$". Category (d).
+    As a definition it presupposes, without tag, that $M_{\rm LL}$ is a bijection from bi-quaternions onto all complex 2x2 matrices (that such a bi-quaternion exists and is unique). That is a mathematical result; no check or citation is given for it.
+F8. Section 5.3. "In this file: a bi-quaternion is ... $M_{\rm LL}(\mathbf e_j)=-i\sigma_j$ ... $\eta={\rm diag}(1,-1,-1,-1)$ is the Minkowski metric ...". Category (a), weak.
+    The paragraph attributes these conventions (in particular the sign $M_{\rm LL}(\mathbf e_j)=-i\sigma_j$ and the signature of $\eta$) to the author's context file, but gives no citation (definition or page), unlike HG-02 and HG-03 which are tagged as cited. If they are the reviewer's own definitions they need no tag; if they are reports of the file, they are untagged cited statements.
+F9. Section 5.3. "$N_{\rm LL}$ is the norm of a bi-quaternion". Category (d), weak.
+    The text never says what this "norm" is, yet HG-01 asserts that it equals the interval (which can be negative). The "definition" defines nothing that a reader can test; the content of HG-01's first part rests on the program's N(x), not on a definition in the text.
+F10. Section 5.3, heading "**5.3 The space-time M31 and the context of the author.**" Category (a), weak.
+    Calling M31 "the space-time" is a physical identification; HG-02 only says the context defines M31 as the vector space of Hermitian bi-quaternions. No tag, no NOT COMPUTED.
+
+== Categories with no finding ==
+(e) No finding: this part has no round-bracket short form "(claim HG-.., Section ..)"; the round brackets it has point to sections only (4.10, 4.11, 2.6, 8.3, 13, incident 18 of Section 9).
+(f) No finding in statements of physics or mathematics. The definitions paragraph agrees with HG-02 (M31 = bi-quaternions with x^dagger = x). Sections 5.1, 5.2 and 6 (file counts, versions, commits, programs) were not judged, by the brief.
+Not judged (outside the audit by the brief): "Item [1] of the task places the dark spinor "on M31""; "Item [8] of the task asks for worked examples of these objects, and the manuscript of the repository contains them" (statements about the task and the manuscript); 5.2 "Rule C6 says that they often use the same symbol for different objects".
+
+== Summary ==
+Findings: F1 (b), F2 (b), F4 (c), F5 (b, limited), F6 (d, a), F7 (d), F8 (a, weak), F9 (d, weak), F10 (a, weak). F3 records what was found covered.
+Claims examined and found fully covered: none.
+  HG-01: the parts "keeps M31 and the interval", "L^T eta L = eta", "det M_LL(g) = 1" and "norm = interval = det" as bare identities are covered by E3/E2 in Wolfram and Rust; not covered: "with symbols for its coordinates" (Rust in particular) and "points drawn at random" (F1, F2).
+  HG-02: in form CITED with reference and page; the uniqueness "exactly one" has no check in two languages (F4); the source text could not be confirmed (F5).
+  HG-03: in form CITED with reference and page; the source text could not be confirmed, and the number 8 is attributed to Definitions only (F5).
+Claims for which there was no time: none (all 3 claims of the LEDGER were examined).
+END OF REPORT

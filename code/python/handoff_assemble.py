@@ -146,7 +146,7 @@ b = rep(b, "**6.2 The folders.**\n", "**6.2 The folders,** as they are in the co
 b = rep(b, "| top | `HANDOFF` and `TASK_RECORD` (the earlier handoff file and the task record, each as `.md`, `.tex`, `.pdf`), this file and its provenance file, `LICENSE`; and, not in the repository:",
         "| top | `HANDOFF` and `TASK_RECORD` (the earlier handoff file and the task record, each as `.md`, `.tex`, `.pdf`); this file `HANDOFF_GPT_6_2_Sol` and its provenance file; the instructions for the owner on the use of this file, `HANDOFF_GPT_6_2_Sol_INSTRUCTIONS`, with their provenance file and with the text of a first message to the successor (`HANDOFF_GPT_6_2_Sol_FIRST_MESSAGE.txt`); the rule file `NEW HARD RULES` (`.md`, `.tex`, `.pdf`) and its provenance file `NEW_HARD_RULES_provenance`; `LICENSE`; and, not in the repository:")
 b = rep(b, "| `code/scripts/` | `run_all.sh`, `build_all.sh`, `build_doc.sh`, `build_manuscript.sh`, `wolfram_run.sh`, `check_wolfram_lock.sh` |",
-        "| `code/scripts/` | `run_all.sh`, `build_all.sh`, `build_doc.sh`, `build_manuscript.sh`, `build_rules_file.sh`, `wolfram_run.sh`, `check_wolfram_lock.sh`, `check_turnover.sh` |\n"
+        "| `code/scripts/` | `run_all.sh`, `build_all.sh`, `build_doc.sh`, `build_manuscript.sh`, `build_rules_file.sh`, `wolfram_run.sh`, `check_wolfram_lock.sh`, `check_turnover.sh`, `rules_fingerprints.sh` |\n"
         "| `claims/` | the claims ledger `LEDGER.tsv`, the list of the frozen documents `LEGACY.txt`, and the list `RECORDS.txt` of the files that hold the owner's words unchanged (Section 4.11) |")
 b = rep(b, "the execution records in `reports/runs/` (one record and one saved output per program), the lists of letters in `reports/symbols/` |",
         "the execution records in `reports/runs/` (one record and one saved output per program), the lists of letters in `reports/symbols/`, the records of this handoff in `reports/handoff/` (the messages of the owner as the programs took them from the record of the session, and the outputs of the checks), and the briefs and reports of the reviewers in `reports/audit/` |")
@@ -178,11 +178,11 @@ c = rep(c, "Errors of derivation, each found by a program before or soon after a
 c = rep(c, "The sentence that the potential is without influence on the two particles of a pair, written without a computation; false (point 3 of Section 2.2)",
         "The sentence that the potential is without influence on the two particles of a pair, written without a computation; the coupling of claim HG-30 contradicts it (point 3 of Section 2.2)")
 c = rep(c, "The sentence that the forces select the pair of the project at low density, written after a comparison of the pairs of spin zero only; false (point 4 of Section 2.2)",
-        "The sentence that the forces select the pair of the project at low density, written after a comparison of the pairs of spin zero only; by claim HG-37 the pair of spin one is bound more strongly (point 4 of Section 2.2)")
+        "The sentence that the forces select the pair of the project at low density, written after a comparison of the pairs of spin zero only; by claim HG-37 the pair of spin one is bound more strongly, with a hard core in the place of the cutoff (point 4 of Section 2.2)")
 c = rep(c, "corrected; a check added (K11); the values with two or three decimals in the text were not affected", "corrected; a check added (K11)")
 c = rep(c, "The condensate that the forces of the model produce, in any pair channel;", "A condensate computed with the forces of the model, in any pair channel;")
 c = rep(c, "the model was kept although its forces do not give the required superfluid",
-        "the model was kept although its superfluid rested on an interaction put in by hand and the two-body comparisons with the forces of the model (claims HG-37 and HG-39) went against the pair of spin zero")
+        "the model was kept although its superfluid rested on an interaction put in by hand and the two-body comparisons with the forces of the model and a hard core (claims HG-37 and HG-39) went against the pair of spin zero")
 c = rep(c, "the assistant wrote a number that no program had computed ($-0.07325$; the computed value is $+0.0155133$), and a sentence that claimed a check that had not been made",
         "the assistant wrote a number that no program had computed, and a sentence that claimed a check that had not been made (the computed number is the first one of claim HG-27)")
 c = rep(c, "the assistant paused as rule 2 demands;", "the assistant paused as rule B1 demands (in the task as first given: rule 2);")
@@ -198,6 +198,7 @@ d = rep(d, "of the 28 input files in the MASTER provenance;", "of the input file
 d = rep(d, "the derivations of the coupling to gravity (Section 7.5), which have\nto be made again for a new gauge group;",
         "the derivations of the coupling to gravity (Section 7.5), which were\nmade for the model of 5 December;")
 d = rep(d, "the rotations about the third axis of dark isospin that remain after the first breaking |", "the group of the rotations about the third axis of dark isospin |")
+d = rep(d, "| $r_{\\rm c}$ | radius of a hard core that stands for the cutoff |", "| $r_{\\rm c}$ | radius of a hard core that the programs of the bound pairs put in the place of the cutoff (assumption HG-43) |")
 d = rep(d, "The benchmark\nstrength of the pairing interaction (claim HG-17) and everything that follows from it as a statement about the model.",
         "The strength\n12 of the reduced pairing interaction (claims HG-17 and HG-18) and everything that follows from it as a statement about the model.")
 d = rep(d, "output of the program `pair_cutoff` and the two arguments of Section 8.3.", "output of the program `pair_cutoff` and the two ideas of Section 8.3.")

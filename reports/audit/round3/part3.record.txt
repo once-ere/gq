@@ -1,0 +1,20 @@
+PROJECT gq: record of a separate reviewer (hard rule E5), taken from the record of the session by
+code/python/audit_extract.py; the brief and the report are unchanged.
+
+reviewer (name given by the application): a48e0a0ee2c6e0703
+short description given at the start:      E5 third read part 3
+started:                                   2026-12-05T16:42:42 UTC
+report arrived:                            2026-12-05T16:45:48 UTC
+seconds from the start to the report:      186
+
+============================== THE BRIEF ==============================
+
+You are a separate reviewer for PROJECT gq. First read the file /Users/nsh/Developer/github/gq/code/audit/brief_E5.txt and follow it exactly. Your three files:
+TEXT = /Users/nsh/Developer/github/gq/reports/audit/round3/HANDOFF_GPT_6_2_Sol.part3.txt
+LEDGER = /Users/nsh/Developer/github/gq/reports/audit/round3/HANDOFF_GPT_6_2_Sol.part3.ledger.txt
+REPORT = /Users/nsh/Developer/github/gq/reports/audit/round3/HANDOFF_GPT_6_2_Sol.part3.report.txt
+You have 360 seconds from now; a timer will stop you without warning. Read nothing but the brief, TEXT and LEDGER. Write to REPORT early and often, as the brief says.
+
+============================== THE REPORT =============================
+
+done

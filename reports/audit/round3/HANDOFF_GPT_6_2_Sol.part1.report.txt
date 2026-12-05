@@ -1,0 +1,39 @@
+REPORT OF THE SEPARATE REVIEWER (rule E5) - HANDOFF_GPT_6_2_Sol.md, part 1 of 7
+Read: TEXT (part 1, Sections 0 to 2.7) and LEDGER (14 claims: HG-16, 17, 18, 28, 44, 30, 31, 33, 43, 34, 35, 36, 37, 39). Nothing else read.
+Part 1 contains no claim with its own tag; it contains the sample tag [HG-16: check P3] (Section 0) and short forms in round brackets. The audit is therefore mainly (a), (c), (e), (f).
+
+SECTION 0 and 1.1
+- No finding. Section 0: definitions only; the sample tag [HG-16: check P3] is covered by P3 (Wolfram). Section 1.1: record and rules, outside the audit.
+
+SECTION 1.2 (Twelve points)
+1. Point 2, "The superfluid of pairs of spin zero that the task requires was computed with a pairing interaction that was put in by hand (claims HG-17 and HG-18)" - (e). HG-17 and HG-18 only report printed numbers (gap, density, c_s, recursion flags for G_pair). Neither claim says that the interaction was put in by hand (not derived from the forces of the model), nor that the condensed pairs are pairs of spin zero.
+2. Point 2, "the two-body comparisons that were computed with the forces of the model put states of spin one above the pair of spin zero in binding energy (claims HG-37 and HG-39; Section 2.2)" - (e). HG-37 and HG-39 hold only with the hard core put in place of the cutoff (HG-43, ASSUMED) and only for the couplings and radii of the tables. The short form leaves out that condition and reads as a result of "the forces of the model". HG-39 compares 3P0 with spin zero at one point only (g_I = 1, core 1/k_max).
+- Other points of 1.2 concern the task, rules, times, files and conduct, which are outside the audit.
+
+SECTION 2.2 (What was found)
+3. Point 1, "The superfluid was computed from a pairing interaction that was put in by hand." ... "(claims HG-17 and HG-18)" - (e). Same issue as finding 1: the claims give numbers only. Also (b) for HG-17: the parameter rows mu_N = 0.6 and G_pair = 12 are evidenced only in results_rust.tsv. Nothing shows that the Python and Wolfram tables, whose gap the claim calls "the same", were computed with those parameters.
+4. Point 2, "computes a pairing strength from the exchange of one zeugon alone, for the gauge couplings of its table and for the limit of very strong coupling (claim HG-28)" - (e)/(b). HG-28 only reports values printed in rows named G_zeugon (9.79, 0.714, 3.1327, 4e-24). No check in its entry tests that the strength comes from one-zeugon exchange "alone", i.e. that no other force enters. HG-28 gives values only for g_I = 1, g_I = 3 and the limit, not for "the gauge couplings of its table".
+5. Point 2, "The value of that limit is smaller than the value 12 of point 1 (claim HG-44)" - (b). HG-44 compares numbers from two different tables (modes/results_rust.tsv G_zeugon and superfluid/results_rust.tsv G_pair). No check shows that the two strengths have the same definition and normalization (same channel, mu_N, cutoff). The text uses the comparison as physics (the zeugon strength falls short of the strength put in by hand), and the arithmetic 9.79 < 12 alone does not cover that.
+6. Point 3, "their values at the benchmark, which depend on the angle between the two momenta, are claim HG-31" - (e) and (f). HG-31 asserts no angle dependence; it gives forward and backward values only for the pair of the project. For a pair of two like members HG-30 gives M/G_P = -[sin^2 - cos^2 + m^2/(e_k e_k')], with no k.k' term: that coupling does NOT depend on the angle. The text contradicts HG-30 for the like pair.
+7. Point 3, "For two like members the density-density part of the exchange of the zeugon has the sign opposite ... (claim HG-33)" - no finding on the claim (F5, Wolfram, covers both sides). Note: the Python check Q4 gives only the like-member factor, not the comparison with the pair of the project.
+8. Point 4, "(claim HG-34 gives the forces in all four spin states)" - (e). HG-34 gives only the matrix element of V_ds (-G_P sin^2) and the zeugon factor (-1/4), for two particles at rest. It does not give the forces of the heavy bosons (those are only in the "says" of J2/H2, not in the claim) and gives nothing away from rest. "the forces" says more than the claim.
+9. Point 4, "for every gauge coupling and every radius of the core of their tables they find the pair of spin one bound more strongly than the pair of spin zero (claim HG-37 ...)" - (e)/(c). The text says "they" (the programs, plural). In HG-37 only the Rust program (K6) finds the ordering for every coupling and radius. The Python check V6 tests agreement of binding energies "with the same hard core". It does not state that it covers every coupling and radius, or spin one with the tensor force. This universal ("never the other way") statement therefore has its ordering tested in one language only.
+10. Point 4, "the forces that enter are in claims HG-34 to HG-36" - (e). HG-34 (V_ds, an "attraction of zero range" per W3) and the contact terms of HG-35 (1/(6f^2) delta^3, 1/(2f^2)) are zero-range. With a hard core of radius r_c > 0 they cannot act in the bound-state computation. No entry shows which forces enter the programs of HG-37/HG-39. (Partly a statement about what a program does; reported to be strict.)
+11. Point 5 and Conclusion, "for small cores, the state 3P0 (point 5) above the pair of spin zero in binding energy" - (e). HG-39 compares 3P0 with spin zero only at g_I = 1, core 1/k_max (15152.2 vs 0.9226), and compares 3P0 with the spin-one pair only near r = 1.417 for g_I = 0.5. A statement for small cores in general is not in HG-39.
+12. Conclusion, "The two-body comparisons that were computed with the forces of the model, with a hard core in the place of the cutoff, put the pair of spin one (point 4) and ... above the pair of spin zero" and "The superfluid that the repository computes is that of the interaction that was put in by hand (point 1)" - (a). These are physics statements repeated without a tag and without a claim named in round brackets (points instead of claims).
+13. Point 5, "changes its sign at a radius of the core that the programs print" - (b), advisory. The Python values +0.0729 and -0.0727 at 0.999999 and 1.000001 times the radius are a jump of 0.146 E_Ry across a relative change of 2e-6. The evidence shows a sign change but no smooth zero crossing. The Rust row name "bound equally" is not tested by any check in the entry.
+
+SECTIONS 2.1, 2.3, 2.4, 2.6, 2.7
+- No finding. Records (~~~~ blocks, ">" lines, LEFT OUT places), times, conduct and rules are outside the audit. Section 2.1 "In plain words" is a reading of the task, not physics.
+
+SECTION 2.5 (The account of the assistant)
+14. Item 1, "when it had concluded that the first potential cannot supply dark energy, it changed the potential (Section 7.6 says what that conclusion rests on)" - (a) and (c). This is a negative physics statement ("cannot supply dark energy") with no tag, no claim named in round brackets and no NOT COMPUTED. No checks in two languages are visible. It is framed as an earlier conclusion, but the text uses it as the valid ground for a change of the model.
+15. Item 2, "and so the recursion had never tested the model" - (c)/(a), weak. A negative statement with no tag; it is partly about what a program does.
+
+CATEGORY SUMMARY
+(a) findings 12, 14, 15. (b) findings 3, 4, 5, 13. (c) findings 9, 14, 15. (d) no finding. (e) findings 1, 2, 3, 4, 6, 8, 9, 10, 11. (f) finding 6.
+
+CLAIMS EXAMINED AND FOUND FULLY COVERED (claim text against its entry): HG-16, HG-18, HG-30, HG-33, HG-35, HG-36, HG-43 (ASSUMED, stated as an assumption in the text).
+CLAIMS COVERED AS WORDED IN THE LEDGER, BUT OVERSTATED OR EXTENDED WHERE PART 1 USES THEM: HG-17 (also the parameter gap of finding 3), HG-28, HG-31, HG-34, HG-37, HG-39, HG-44.
+CLAIMS FOR WHICH THERE WAS NO TIME: none; all 14 entries were examined, the numeric rows only as far as the entry names them.
+END OF REPORT

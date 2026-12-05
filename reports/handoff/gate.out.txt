@@ -1,2 +1,2 @@
-claims_gate: HANDOFF_GPT_6_2_Sol.md: 48 claims (44 computed, 3 cited, 1 assumed), 16 definitions, 22 statements marked NOT COMPUTED
+claims_gate: HANDOFF_GPT_6_2_Sol.md: 48 claims (44 computed, 3 cited, 1 assumed), 16 definitions, 28 statements marked NOT COMPUTED
 claims_gate: the gate passes for HANDOFF_GPT_6_2_Sol.md

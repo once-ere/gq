@@ -1,0 +1,93 @@
+REPORT of a separate reviewer: HANDOFF_GPT_6_2_Sol_provenance.part2.txt (Sections 9 to 15 and the appendix)
+Brief: code/audit/brief_facts.txt. Only read-only commands were run, inside /Users/nsh/Developer/github/gq.
+(Findings are appended in the order of the text as they are checked.)
+
+CHECKED AND FOUND CORRECT (so far)
+- S9/S15 commits (TZ=UTC git log -1 --format='%h %ad %s'): c67f7e5 2026-12-05 13:54:20; e2fad89 14:38:54 (handoff, version 1);
+  e5059aa 14:45:49 ("version 2: six messages of the owner ... (note D5)"); fcea655 15:42:55 ("version 3 ... state before the audit").
+- S9 reports/runs/RUNS.tsv: 42 lines = header + 41 rows; first started 2026-12-05T13:47:00Z; last row manuscript_symbols_python
+  started 13:52:06Z, 1 second (so 13:52:07 end). S12 "recorded execution of that program of 13:52 UTC": row present at 13:52:06Z.
+
+- S9 "the time 13:54:00 of the three output tables": TZ=UTC ls -l --time-style=full-iso reports/pair/cutoff_*rust.tsv ->
+  cutoff_kernel_rust.tsv, cutoff_rust.tsv, cutoff_table_rust.tsv all 2026-12-05 13:54:00.01 +0000.
+- S13.1 HANDOFF.md: line 3 "version 9 (version 9 adds Section 0 ...; Section 5.6 and item 9 of Section 8 are withdrawn)";
+  "## 0. Read this first: the work was stopped by the owner"; git show e2fad89:HANDOFF.md | sed -n 3p shows version 9,
+  and git show --stat e2fad89 lists HANDOFF.md (commit of version 1 of the handoff).
+- S13.2 TASK_RECORD.md line 3: "version 10 (version 9: ... first row of Section 3, decisions 26 to 28, item 6 of Section 7;
+  version 10: decision 29)"; decisions 26, 27, 28, 29 present (grep).
+- S13.3 git log --diff-filter=A -- code/rust/pair_cutoff -> e2fad89; git show --stat e2fad89 adds code/rust/pair_cutoff/
+  {Cargo.lock,Cargo.toml,src/main.rs} and reports/pair/{cutoff_kernel_rust,cutoff_rust,cutoff_table_rust}.tsv (three tables).
+  "They are used by none of the documents": no docs/*.md names them (grep -l -E 'cutoff_(kernel_|table_)?rust|pair_cutoff');
+  NOTE: the top-level files HANDOFF_GPT_6_2_Sol.md, HANDOFF_GPT_6_2_Sol_INSTRUCTIONS.md, TASK_RECORD.md (and this provenance
+  file) do name them; "used by none of the documents" holds only if "documents" means the documents of the physics (docs/).
+- S15 e5059aa --stat adds provenance/deviations/D5_messages_not_all.{md,pdf,tex} (note D5) - consistent with S13.4 / S15.
+
+- S10 code/python/manuscript_symbols.py exists; head comment: lists every letter of the mathematics; line 89 a fixed tuple
+  DOCUMENTS of documents that it reads (sed -n 1,40p; grep -n DOCUMENTS).
+- S10 reports/symbols/HANDOFF_GPT_6_2_Sol.txt: wc -l -c -> 127 lines, 7031 bytes; shasum -a 256 -> bdd3e99f...a7325 (= text).
+
+- S12 the named programs exist (ls): code/python/handoff_assemble.py, handoff_ledger.py, handoff_check.py,
+  code/scripts/build_doc.sh. build_doc.sh head comment: step 0 fill_blocks.py (fills the printed blocks), 0b claims_gate.py
+  (gate; nothing built if it fails), 1 md2tex.py (LaTeX), 2 latexmk with "timeout -k 10 360" (line 57), line 70-72 prints
+  "($pages pages, $over overfull-box warnings)". Text agrees.
+- S13.5 claims/LEDGER.tsv, claims/LEGACY.txt, code/python/claims_gate.py exist; LEGACY.txt lists HANDOFF.md, TASK_RECORD.md
+  and provenance/deviations/D1..D5 (cat). build_all.sh skips the LEGACY files (lines 47-48) and builds each other file by
+  calling build_doc.sh (line 51), so it runs the gate only indirectly through build_doc.sh (grep finds no direct
+  claims_gate call in build_all.sh) - consistent with the text in effect.
+- S13.7 build_rules_file.sh line 26 "timeout -k 10 360 latexmk" (kill 10 s after stop): correct. build_manuscript.sh lines
+  47-50: if manuscript/$name.tex is on claims/LEGACY.txt it prints "frozen, not built" and exits 1; manuscript/
+  toward_quantum_gravity.tex is on LEGACY.txt: correct. code/python/audit_parts.py, audit_extract.py,
+  code/scripts/check_turnover.sh exist; code/audit/ holds two briefs (brief_E5.txt, brief_facts.txt).
+
+- S13.7 notes T3 and HANDOFF_T3 exist: provenance/timeouts/T3_reviewers.md and HANDOFF_T3_reviewers.md (ls). They are NOT on
+  claims/LEGACY.txt (not claimed by the text). The instructions (HANDOFF_GPT_6_2_Sol_INSTRUCTIONS.md), their provenance
+  file, HANDOFF_GPT_6_2_Sol_FIRST_MESSAGE.txt and code/scripts/check_turnover.sh were all added in one commit, 842450e
+  (git show --stat 842450e, 16:43:25 UTC): correct.
+
+- S13.7 "the checking program grew from nine to fifteen checks": grep -o '"H[0-9]+' code/python/handoff_check.py -> H1..H15
+  (15); git show fcea655:code/python/handoff_check.py -> H1..H9 (9). Correct.
+- S12 "the build of version 4 that was committed had 56 pages": git status --short HANDOFF_GPT_6_2_Sol.pdf is empty (file
+  equals HEAD 842450e); pdfinfo HANDOFF_GPT_6_2_Sol.pdf -> Pages: 56. Correct. S12 "one of the 41 programs": 41 rows in RUNS.tsv.
+
+STATEMENTS TO LOOK AT (the repository does not clearly bear them out)
+1. S15 Version 4: "five new checks by program (H10 to H14, Section 6; H15 came with the second reading)".
+   git show dd3db16:code/python/handoff_check.py | grep -o '"H[0-9]+' -> H1..H15: H15 is already in commit dd3db16, whose
+   message (TZ=UTC git log) is "version 4 (work in progress): corrected after the first reading by ten separate reviewers;
+   second reading not yet done" (16:23:43 UTC). So H15 was committed before the second reading was done; the sentence holds
+   only if "came with" means "during", not "as a result of", the second reading.
+2. S13.3 "They are used by none of the documents": true for docs/*.md (grep finds none), but HANDOFF_GPT_6_2_Sol.md,
+   HANDOFF_GPT_6_2_Sol_INSTRUCTIONS.md and TASK_RECORD.md name code/rust/pair_cutoff or the cutoff_*rust.tsv tables
+   (grep -l -E 'cutoff_(kernel_|table_)?rust|pair_cutoff' *.md). The word "documents" should be made precise.
+3. S13.5 "the scripts build_doc.sh and build_all.sh, which now run the gate": build_all.sh contains no call of claims_gate.py;
+   it runs the gate only through build_doc.sh (line 51). Not false, but indirect.
+
+NOT CHECKED (reason)
+- S9 all times and events taken from "the record of the session" and "the thread" (13:45:09, 13:46:58, 13:48-13:54,
+  13:55:38, 13:56:15, 13:56:41/44, 13:59:31, 14:01:02, "11 minutes and 32 seconds", "no program run after 13:56:41"): the
+  record is outside the repository (the text says so in S14.1). The arithmetic 13:45:09 -> 13:56:41 = 11 min 32 s is right.
+- S10 the 9-line record and the 127-line list are left out of this copy; "two uses of letters were removed", the claims on
+  $\mathsf R$, $\mathsf A$, $\mathsf t$ and the registry: not checkable from this copy in the time.
+- S11 the tools record is left out of this copy.
+- S12 "four warnings of lines ... in tables of file names", "each build took a few seconds", "looked at the pages ... as
+  images", "manuscript_symbols.py was run twice in full ... those runs left every tracked file as it was": no record of
+  these in the repository that I could find in the time.
+- S13.6 and S13.8 (outside the repository; download/2/ not listed for lack of time); S13.7 the new test of the gate (code
+  font text in evidence; numbers printed by two programs) was not read in claims_gate.py for lack of time.
+- S14 limits: statements about the session record, the chat and the owner: outside the repository.
+- S15 "Version 3 was pushed" (no network); "one minute after the commit the assistant read that chat": session record.
+- Appendix: the 17 report files under reports/audit/ and reports/audit/round2/ (lines, bytes, sha256): the brief forbids
+  reading reports/audit/ apart from my own TEXT and REPORT, so they were not hashed. (git show --stat 842450e does list
+  the seven round2 *.report.txt files as added.)
+
+REFERENCES TO OTHER FILES OR SECTIONS FOR A DEFINITION, A SYMBOL OR AN EQUATION
+- S9 "Section 2.6 of the handoff" (the times); S14.2 "Section 3.2 of the handoff"; S14.3 "Section 2.3"; S14.5 "Section 2.5",
+  "message 12"; S14.6 "Sections 3.4 and 12 of the handoff"; S14.1 "the two data files of Section 4" (part 1 of this file);
+  S14.4/S14.7/S15 "Section 8" (reviewers); S15 "Section 6" (checks H10-H14), "Section 1.1" (rules), "Sections 1.2, 2.2, 7.10,
+  7.11, 5.3, 7, 8.3, 10, 12" of the handoff, "incident number 15 of Section 9 of the handoff", "incidents 16 to 18",
+  "provenance note D5", "check H8", "messages 14 to 16", "message 17", "messages G and H".
+- S10 "rule C6" and S15 "rules E1 to E6", "HARD RULES ... sections A to E": defined in the rule file (NEW HARD RULES.md),
+  not in this text. S10 "the letters of the registry of the project" (the registry = docs/MASTER_provenance, per HANDOFF.md
+  line 76), "Lord's own print in Section 10 of the handoff", "the table of the symbols in Section 15 of the handoff".
+- S10 symbols $\mathsf R$, $\mathsf A$, $\mathsf t$, ${\rm SL}(2,\mathbb C)$ are named with their meaning in the text itself.
+- Appendix: the reports of the reviewers are only fingerprinted here; their text is in reports/audit/ (left out of the copy).
+END OF REPORT

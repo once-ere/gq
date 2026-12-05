@@ -1,0 +1,53 @@
+PROJECT gq: record of a separate reviewer (hard rule E5), taken from the record of the session by
+code/python/audit_extract.py; the brief and the report are unchanged.
+
+reviewer (name given by the application): aa9bb1c149a09400d
+short description given at the start:      Facts read: handoff provenance 1
+started:                                   2026-12-05T16:43:07 UTC
+report arrived:                            2026-12-05T16:44:49 UTC
+seconds from the start to the report:      102
+
+============================== THE BRIEF ==============================
+
+You are a separate reviewer for PROJECT gq. First read the file /Users/nsh/Developer/github/gq/code/audit/brief_facts.txt and follow it exactly, above all its strict limits (work only inside /Users/nsh/Developer/github/gq, read-only commands, never wolframscript). Exception to the brief for this task: you may read the file you are reviewing (named below) and the outputs it names in reports/handoff/.
+TEXT = /Users/nsh/Developer/github/gq/reports/audit/round3/HANDOFF_GPT_6_2_Sol_provenance.part1.txt (Sections 1 to 8 of the provenance file of the handoff; long listings are left out of this copy and marked).
+SECTIONS = all of this part. Also report every statement of the text that is not supported by what it prints or by the repository, and every place where the text refers the reader to another file for a definition, a symbol or an equation.
+REPORT = /Users/nsh/Developer/github/gq/reports/audit/round3/HANDOFF_GPT_6_2_Sol_provenance.part1.report.txt
+Known, and not to be reported: the third reading is said to be under way; the files of this build are not yet committed.
+You have 360 seconds from now; a timer will stop you without warning. Write to REPORT early and often, as the brief says.
+
+============================== THE REPORT =============================
+
+done
+
+I reviewed Sections 1 to 8 and wrote the report to /Users/nsh/Developer/github/gq/reports/audit/round3/HANDOFF_GPT_6_2_Sol_provenance.part1.report.txt. It ends with the line END OF REPORT. I stayed inside the repository, ran only commands that read, and ran claims_gate.py only on HANDOFF_GPT_6_2_Sol.md. I did not run wolframscript or any build script.
+
+**Statement the repository does not bear out (1):**
+- **Section 7:** "The script that builds a document runs the following program first, and builds nothing if it fails." In `code/scripts/build_doc.sh`, line 46 runs `fill_blocks.py` and line 48 runs `claims_gate.py`, so the gate is the second program, not the first. The header comment of the script gives the same order (step 0 is fill_blocks.py, step 0b is claims_gate.py). The second half of the sentence holds: when the gate fails, the script sets `status=1; continue` and builds nothing for that document.
+
+**Imprecise (Section 7):** the text says "Two claims (HG-02 and HG-03) cite the author's context". The gate counts 3 cited claims, and this part does not name the third.
+
+**Checked and correct:**
+- **Records:** the lines, bytes and sha256 printed for all 18 records outside `reports/audit/` match the files exactly. That covers the 16 GQ:FILE records plus `owner_messages.json` and `owner_chat_messages.json`.
+- **Files named:** all exist.
+- **Last chat read time:** `chat_last_read.txt` holds 2026-12-05T15:40:35Z, as the text says.
+- **Commit c67f7e5:** it exists, at 13:54:20 UTC. The next commit is e2fad89 at 14:38:54, the first handoff commit, so "the last commit before the handoff was begun" holds.
+- **Gate output:** running `claims_gate.py` on HANDOFF_GPT_6_2_Sol.md reproduces the printed output exactly: 48 claims (44 computed, 3 cited, 1 assumed), 16 definitions, 22 NOT COMPUTED, and the gate passes.
+- **Fifteen checks (Section 6):** `handoff_check.py` emits verdicts H1 to H15.
+- **41 programs (Section 6):** H5 tests that there are 41 programs, and `RUNS.tsv` has 41 data rows.
+- **Negative test of the checks:** it stops 15 faults, matching "fifteen in all".
+- **Negative test of the gate:** it has 7 numbered faults, matching "seven in all".
+- **Records left out of the copies (Section 8):** `audit_parts.py` leaves out records of more than six lines, as stated.
+
+**Could not check:**
+- Everything in `reports/audit/` (the two summaries and the kept brief): the brief forbids reading that folder.
+- The times and counts of the readings, the owner's messages, and the times the chat was read: they come from the record of the session, which is outside the repository.
+- "Seven parts": the number depends on the SPEC given to `audit_parts.py`, which I did not see.
+- The source table of Section 3 and the comparison of "30 file names": not reached within the time limit.
+- That the evidence was committed before any sentence was written: the commit order fits, but the repository does not show when the sentences were written.
+
+**References to other places for definitions, symbols or equations:**
+- **Section 1:** the rules are named in their 15:12 UTC form, which lives in `NEW HARD RULES.md`.
+- **Section 3:** the definitions and the theorem of `context_M31.pdf` (with page numbers) and the symbol registry of the MASTER provenance.
+- **Section 8:** symbols used but not defined in this part: m in check A8, the constant in T5, the Rust row m_Y/g_I, `zeugon_rust.tsv`, m_⋆, ³S₁-³D₁, 8πG, m_ds and Λ.
+- **Section 6:** the remark on checks H1 to H3 of `pair_spin1` sends the reader to the ledger for the file that holds each verdict.

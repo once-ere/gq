@@ -1,0 +1,44 @@
+PROJECT gq: record of a separate reviewer (hard rule E5), taken from the record of the session by
+code/python/audit_extract.py; the brief and the report are unchanged.
+
+reviewer (name given by the application): a5b9adfb7423a8df3
+short description given at the start:      Facts read: handoff note T3
+started:                                   2026-12-05T16:43:17 UTC
+report arrived:                            2026-12-05T16:45:26 UTC
+seconds from the start to the report:      129
+
+============================== THE BRIEF ==============================
+
+You are a separate reviewer for PROJECT gq. First read the file /Users/nsh/Developer/github/gq/code/audit/brief_facts.txt and follow it exactly, above all its strict limits (work only inside /Users/nsh/Developer/github/gq, read-only commands, never wolframscript).
+TEXT = /Users/nsh/Developer/github/gq/reports/audit/round3/HANDOFF_T3_reviewers.part1.txt (a handoff note that says how the audit by separate reviewers is carried out within 360 seconds; long listings are left out of this copy and marked). You may read the programs and briefs that it names (code/python/audit_parts.py, code/python/audit_extract.py, code/audit/).
+SECTIONS = all. Test that the procedure it describes is what the programs do, and report every statement not supported, and every place where it refers the reader to another file for a definition.
+REPORT = /Users/nsh/Developer/github/gq/reports/audit/round3/HANDOFF_T3_reviewers.report.txt
+Known, and not to be reported: the files of this build are not yet committed.
+You have 360 seconds from now; a timer will stop you without warning. Write to REPORT early and often, as the brief says.
+
+============================== THE REPORT =============================
+
+done
+
+I finished the review in time and ended the report file with END OF REPORT: /Users/nsh/Developer/github/gq/reports/audit/round3/HANDOFF_T3_reviewers.report.txt
+
+The four files whose sizes and fingerprints the handoff prints all match what is on disk: code/python/audit_parts.py, code/python/audit_extract.py, code/audit/brief_E5.txt and code/audit/brief_facts.txt. Most of the procedure is what the two programs do. The places where the text is wrong or only partly right:
+
+- **F1: requirements.** The text says the programs need "Python 3.10 or later and its standard library only". The head comment of audit_parts.py also says git must be installed.
+- **F2: where the program looks for the PART lines.** It does not search the Markdown document. It searches the printed text in build/claims/, ignores lines inside listings, and stops unless each start line is found exactly once and in order. Any text before the first PART line ends up in no part. The handoff says none of this.
+- **F3: an extra output file.** Each run also writes build/claims/DOCUMENT, which the text does not name. "If the gate fails, nothing is written" is correct: claims_gate.py only writes that file after it passes.
+- **F4: part size.** No program enforces "fewer than about 300 lines and about 20 claims"; it only prints the two counts.
+- **F5: the first block in the report.** Section 3 item 2 says "the standing briefs" demand one as soon as the two files are read. Only brief_E5.txt says so. brief_facts.txt gives one text file, not two, and demands no first block.
+- **F6: the owner's input files.** Section 3 item 4 says a reviewer with repository access must be told never to open the owner's input files at the top of the folder. brief_facts.txt contains no such order.
+- **F7: the author's account.** brief_facts.txt only keeps facts reviewers away from the account of one document, the handoff for GPT 6.2 Sol. For any other document, including this one with its provenance/timeouts/T3_reviewers.md, the brief does not forbid it. So "a reviewer for the facts sees … not the author's account" does not hold in general.
+- **F8: keeping the repository from E5 reviewers.** "It must not be given the repository" rests only on the brief forbidding it; no program limits what the reviewer can reach.
+- **F9 (minor): what the record file holds.** Each reviewer answers with the one word "done", so the record that audit_extract.py writes contains "done", not the findings. The findings are only in the REPORT files.
+
+As asked, the report also lists, as R1 to R8, every place where the text sends the reader to another file for a definition or for content.
+
+Could not check:
+- The overrun times (953 s and 789 s) and the claim of ten reviewers between 85 and 208 seconds: they come from the session record, which lies outside the repository.
+- reports/audit/HANDOFF_GPT_6_2_Sol.parts.txt and its "seven parts": the brief forbids reading reports/audit/.
+- The table of sizes and fingerprints at the end (GQ:HASH): it is left out of this copy.
+
+One deviation from the brief: my first command listed the file names in reports/audit/round3/. I read no file there except the text and the report, and I say so in the report.

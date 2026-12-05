@@ -1,0 +1,49 @@
+REPORT of the separate reviewer (rule E5) on HANDOFF_GPT_6_2_Sol.md part 4 of 7 (Section 7.1 to 7.7), against its ledger rows (17 claims).
+Both files read once, completely.
+
+Section 7.1
+- "every element of the gauge group is uniquely a product ...; and SL(2,C) ... is not a normal subgroup" [HG-10]: the negative parts (uniqueness, "not normal") have E11 in Rust and Wolfram: (c) satisfied.
+- "The elements (1,t,U) form a normal subgroup of this gauge group" [HG-10] -- (b), partial: only X1 (Wolfram) says the general statement. E11, the only Rust evidence, tests one boost conjugating one translation (1,0,0,0), with U = 1; it does not test normality in general and never conjugates a compact element U. The tag "in Rust, Wolfram" overstates the Rust part for this sub-claim.
+
+Section 7.2
+- "With this mass matrix both members of the doublet have the mass sqrt(m_ds^2+upsilon^2)." [HG-11: check B1; in Wolfram] -- (c): the claim states that the two members have the same mass (mass splitting nought) and rests on one check in one language (B1, Wolfram). By the section's own convention (Section 7 intro: "where one check in one language exists, the statement is marked NOT COMPUTED") it should be marked; it is not. Also (f), mildly: the text breaks its own stated convention here.
+- HG-13, HG-14: every number and row matches the ledger rows in Rust and Python. Covered.
+- NOT COMPUTED statements (mass matrix from the potential; commutation; heavy-boson masses, zeugon massless): correctly marked, no finding.
+
+Section 7.3
+- "Of the four states of the spins of two members, the antisymmetric one is called the spin singlet (it has total spin zero) and the three symmetric ones the states of spin one." -- (d)/(a): presented as a definition, but the parentheses and "states of spin one" assert results (total spin 0 and 1) without tag. P4 says it, but it is not cited here.
+- "for slow particles it is the spin singlet of one member (+) and one member (-)" [HG-15: checks P2, P4; in Wolfram] -- (c): "spin singlet" is defined in the text as total spin zero, i.e. a value nought; only one language (Wolfram). Should be NOT COMPUTED by the section's convention.
+- same sentence -- (b), partial: P4 tests psi_+^T Sing psi_-; neither P4 nor P2 says that the project pair Psi^T(Sing x E_LL tau_3)Psi reduces to psi_+^T Sing psi_- (P2 gives only T3 charge 0 and fermion number 2). The step from the iota=3 pair to the (+)(-) spin-singlet form is not shown by the evidence.
+- "For rotations U of dark isospin drawn at random (with rational coefficients in the Wolfram program), the three matrices ... turn into each other like the components of a vector" [HG-42: check E10] -- (b): E10 in both languages says it uses ONE specific rotation, M(v) for v = 3/5 e0 + 4/5 e2, "a rotation about the second axis with cos = -7/25, sin = 24/25". Nothing in the evidence shows rotations "drawn at random", nor more than one rotation, nor rotations about other axes. The words "drawn at random" and the general statement are not covered.
+- HG-16: P3 (Wolfram) covers every part (+1/4, -3/4, -1/4 on (+)(-), +1/4 on like members); E10 covers the first three in Rust too. Covered.
+- NOT COMPUTED (pair carries no zeugon charge): correctly marked.
+
+Section 7.4
+- "The row c_s holds the square root of the row c_s^2 = n/(mu dn/dmu)" -- (a), low: a numerical relation between two rows, no tag, no ledger entry; no row c_s^2 appears in any evidence.
+- "For this interaction, with the rows mu_N = 0.6 and G_pair = 12 of its table, ... the Python program and the Wolfram program print the same gap in their tables." [HG-17] -- (b), partial: mu_N and G_pair are evidenced only from results_rust.tsv; no row shows that the Python and Wolfram programs used mu_N = 0.6 and G_pair = 12, so "the same gap" for "this interaction" is covered only as equal printed numbers, not as the same computation. The other numbers (0.1887427, -1.1537e-4, 0.0070384, c_s 0.4074) match the ledger rows. Also: no evidence shows that the programs implement the reduced interaction defined in the text (statement about programs, noted only).
+- HG-18: all rows of recursion_rust.tsv named. Covered.
+
+Section 7.5
+- "When the torsion is eliminated ..., the contact term +3/16 kappa_E J_ax J_ax remains in the Lagrangian." [HG-19: checks T4, T5; in Wolfram] -- (b), partial: T5 says LAMBDA4 = +(3/16) kappa with current J5; the evidence does not say that the check's kappa is kappa_E = 8 pi G_Newton, nor that J5 is J_ax = Psibar gamma^I gamma^ch Psi with the text's normalization and sign. The sign and factor of the text's formula depend on these identifications.
+- "The masses of the static balls of the superfluid are written in the unit M_Pl^3/k_max^2." with HG-20 -- (b)/(d), low: the unit is asserted for the numbers 1.2407 and 1.4809, but no ledger row states the unit. The numbers themselves match the rows (Rust, Python, Wolfram; 1.4809 Rust only, as stated). 
+
+Section 7.6
+- "The programs print two differences of energy densities with the sign minus: ... the row V_HS(Delta_0), -1.154e-4" [HG-21] -- (b), partial: the numbers match, but the rows are V_HS(Delta_0) / "condensation energy density"; no evidence says V_HS(Delta_0) is a difference (V_HS(Delta_0) - V_HS(0)), nor that V(upsilon_star)-V(0) is an energy density. The description "two differences of energy densities" is not covered.
+- NOT COMPUTED (no dark-energy candidate): correctly marked; the sentence "On that conclusion the assistant changed the potential" is history, outside audit.
+- HG-23: A8 says mu^2 = 4 m^2, 4 upsilon^2, 4 M^2 with propagator (kslash + C)/(k^2 - M^2). Covered, provided A8's m is m_ds (not stated in the says; low).
+- NOT COMPUTED (Goldstone zero, no mixing): correctly marked, one language A8 named.
+- HG-24: covered in three languages.
+
+Section 7.7
+- HG-27: both rows in results_rust.tsv. Covered.
+- HG-28: 9.79, 0.714, 4e-24 (zeugon_rust.tsv row 1, gap), 3.1327 Rust and Python. Covered.
+- HG-44: 9.79 and 12 both in rows; the comparison is arithmetic. Covered. The normalization caveat is correctly marked NOT COMPUTED.
+
+Categories with no finding:
+(e) no short form "(claim HG-.., Section ..)" occurs in this part: no finding.
+(f) apart from the conflict noted under HG-11 and HG-15 (claims stated as results although the section's own convention requires NOT COMPUTED for one-language "value nought / the same" statements), no self-contradiction found; -1.1537e-4 (HG-17) and -1.154e-4 (HG-21) are the same number at different rounding.
+
+Claims examined and found fully covered: HG-13, HG-14, HG-16, HG-18, HG-24, HG-27, HG-28, HG-44 (HG-20 and HG-23 covered as to numbers, with the low remarks above).
+Claims with findings: HG-10 (b partial), HG-11 (c, f), HG-15 (b, c), HG-42 (b), HG-17 (b partial), HG-19 (b partial), HG-20 (unit, low), HG-21 (b partial).
+Claims for which there was no time: none.
+END OF REPORT

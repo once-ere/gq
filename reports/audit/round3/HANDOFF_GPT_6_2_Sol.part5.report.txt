@@ -1,0 +1,61 @@
+REPORT of the separate reviewer (rule E5) on HANDOFF_GPT_6_2_Sol.md, part 5 of 7 (Sections 7.8 to 7.11).
+Read: the brief, the TEXT file and the LEDGER file, each once, completely. Nothing else was read.
+Tags in the text: HG-29, HG-30, HG-31, HG-32, HG-33, HG-45, HG-43, HG-34, HG-35, HG-36, HG-37, HG-38, HG-39.
+Short forms in round brackets: HG-31, HG-33 (7.8); HG-28, HG-44, HG-43, HG-37, HG-39, HG-31, HG-18, HG-21, HG-23, HG-17, HG-14 (7.10); HG-37, HG-16, HG-36 (7.11).
+Every tag and every short form has an entry in the LEDGER file (no finding of the kind "no entry").
+
+--- Section 7.8 ---
+F1. 7.8, "The field of definite mass, $\hat\Psi_\star$, is defined by ..." -- category (d), minor.
+    The definition names the field "of definite mass"; that it has definite mass is a result (claim HG-29, checks B3, F1), asserted here inside a definition without a tag.
+F2. 7.8, HG-29, "$\hat\Psi_{\rm ds}=\exp(-\tfrac i2\theta_\star\gamma^{\rm ch}\otimes\tau_3)\hat\Psi_\star$" together with the signs of the sin terms in the two currents -- category (b), minor.
+    F1 says "R = exp(-i theta gCh tau_3/2) gives the mass m_star" and B3 says "exp(+-i theta ...)"; neither says in which direction R acts (Psi_ds = R Psi_star or the inverse). The signs "- sin ... tau_2/2" and "+ sin ... tau_1/2" of the text depend on that direction; the evidence as quoted does not fix it. Otherwise HG-29 is covered (one language, positive statement).
+F3. 7.8, "NOT COMPUTED to the standard of rule E4: that the current of the zeugon and the pairing matrix are the same ..." -- category (c), handled correctly as a marking; remark only.
+    The negative statement is properly marked. But claims HG-30, HG-33 and HG-34 are stated for the pair states and the zeugon "in terms of $\hat\Psi_\star$" and so rest on this sameness, which has one language (F1, Wolfram). Their own checks do not cite F1.
+F4. 7.8, HG-31, "The Rust program prints the same value $3.8633$ in the row `the same from explicit states, pair of the project (q perpendicular to k): -M/2`" -- category (c).
+    A statement of sameness (formula result = result from explicit states); the explicit-state computation has evidence from one program only (forces_rust.tsv, Rust). No second language for the agreement.
+F5. 7.8, HG-31, "for two momenta of the size of the Fermi momentum $3.8633$ for the pair of the project" -- category (b), minor.
+    The pairing coupling depends on the angle between k and k' (term 3 k.k'); the text names no angle. The value 3.8633 is the q-perpendicular-to-k (angle-averaged) value; the rows cited say only "(k = q = k_F)". The statement as written is not tied to the angle that the evidence uses.
+F6. 7.8, HG-33, tag "in Python, Wolfram" -- category (b), remark.
+    Q4 (Python) tests only the density-density factor between like members, +(1/4)(1 + m^2/(ek eq)); the factors +1/4 and -1/4 of dark isospin and the comparison of signs ("opposite") rest on Wolfram only (P3, F5). Covered by Wolfram; the tag suggests more than Python gives.
+HG-30, HG-32: compared part by part with F3, F4, N2, N3, Q1, Q2 and with F7, W6, U7, W3 and the three rows: fully covered.
+7.8 NOT COMPUTED paragraph on the sum of all forces: short forms (claim HG-31), (claim HG-33) say no more than the claims. No finding.
+
+--- Section 7.9 ---
+F7. 7.9 definitions, "together with the state of spin one and orbital angular momentum two to which the tensor operator couples it" -- category (d)/(a), minor.
+    A physics statement (the tensor operator couples the S-state of spin one to that D-state) inside a definition, without a tag; its support is claim HG-45 in the next sentence, which the phrase does not cite.
+F8. 7.9, HG-39, "the binding energy of ${}^3{\rm P}_0$ divided by $m_\star$ is $1.50$ there" against the definition "those programs solve for two slow particles outside a sphere of this radius" -- category (f).
+    A binding energy of 1.50 m_star (and 15152.2 E_Ry) is not a result for slow particles; the text reports it without saying that it lies outside the approximation it has just named. The text conflicts with itself here (the numbers themselves are covered by the rows).
+HG-45 (U9), HG-43 (assumed, stated as an assumption), HG-34 (W3, W4 Wolfram; J2 Python; H2 Rust: the sameness in four spin states has three languages), HG-35 (U8, W6 and four rows), HG-36 (U8, U7), HG-37 (K6 Rust, V6 Python), HG-38 (W11), HG-39 (all eleven numbers and four parameters): compared part by part; fully covered.
+
+--- Section 7.10 ---
+F9. 7.10, row items [3],[4]: "and for small cores the state ${}^3{\rm P}_0$ more strongly still (claim HG-39)" -- category (e).
+    HG-39 gives two cases only: g_I = 0.5 at 0.999999 and 1.000001 times the radius 1.417, and g_I = 1 at the core 1/k_max. It says nothing for "small cores" in general, for other couplings, or for all radii below 1.417; nor does it compare 3P0 with spin one at the radius 1.3. The short form generalizes beyond the claim.
+F10. 7.10, same row: "the couplings of the potential in two channels of spin zero (claim HG-31)" -- category (e), minor.
+    HG-31 (text and "says" rows) names the pair of the project and a pair of two like members but never their spin; "of spin zero" is added by the short form (it comes only from the heading of 7.8).
+F11. 7.10, same row, judgment "the two-body comparisons that were computed go against the pair of spin zero" -- category (d), minor.
+    Placed under the NOT COMPUTED judgments, but it states a result in plain words (a summary of HG-37 and HG-39, the latter overstated as in F9).
+F12. 7.10, row item [5]: "the recursion was made on the strength of the reduced interaction (claim HG-18), not on the potential" -- category (e), minor.
+    HG-18 states the values of the column all_three_above_1e-4 in the rows of G_pair; it does not state on what the recursion was made, nor the negative "not on the potential". The short form says something other than the claim. (If this is read as a statement on how the repository was made, it is outside the audit.)
+F13. 7.10, row item [3] (mass of the zeugon): "the documents give the other two bosons the mass of claim HG-14" -- category (e), minor.
+    HG-14 gives m_Y / g_I = 0.0683523 and f(m_star), not a mass, and does not say that m_Y belongs to "the other two bosons".
+Short forms HG-28, HG-44, HG-43, HG-21, HG-23, HG-17, HG-37 (this row): no more than the claims. No further finding in 7.10.
+
+--- Section 7.11 ---
+F14. 7.11, "that the pair of spin one is bound more strongly than the pair of spin zero (claim HG-37)" -- category (e).
+    HG-37 holds only for the tables of the Rust program of the bound pairs, two slow particles with a hard core (assumption HG-43), with the central force alone (and with the tensor force added). The short form drops every qualifier and states it as a general fact about the pairs.
+F15. 7.11, "If the conjecture holds, a model that is to give the pair of spin zero by its own forces would need another group, another content of the dark spinor, or a potential that itself decides the spin of the pair" -- category (d), minor.
+    Inside the NOT COMPUTED conjecture, but asserted as a consequence (a necessity, with a list of alternatives presented as complete), not as one of the steps "that would have to be computed".
+Steps (1) to (5) are put as questions; the short forms (claim HG-16) and (claim HG-36) say no more than the claims. No further finding.
+
+--- Summary by category ---
+(a) only the minor untagged phrase of F7 (7.9); no other untagged physics statement found.
+(b) F2, F5 (minor), F6 (remark). No tag without a ledger entry.
+(c) F4; F3 is a remark (the negative statement is marked correctly, but later claims rest on it).
+(d) F1, F7, F11, F15 (all minor).
+(e) F9, F14; minor: F10, F12, F13.
+(f) F8.
+
+Claims examined and found fully covered: HG-30, HG-32, HG-34, HG-35, HG-36, HG-37, HG-38, HG-39 (numbers), HG-43 (assumed, stated as such), HG-45; and, for the short forms, HG-14 (apart from F13), HG-16, HG-17, HG-18 (apart from F12), HG-21, HG-23, HG-28, HG-44.
+Covered except for the points named: HG-29 (F2), HG-31 (F4, F5), HG-33 (F6).
+Claims for which there was no time: none.
+END OF REPORT

@@ -1,0 +1,47 @@
+REVIEW of reports/audit/round3/HANDOFF_GPT_6_2_Sol_provenance.part1.txt (Sections 1-8), separate reviewer, started 2026-12-05 16:43 UTC
+CHECKED AND CORRECT (batch 1; command: wc -l, wc -c, shasum -a 256 on each file; ls -la; git log):
+- Sections 2,4,5,6,7,8: lines, bytes and sha256 printed for all 18 records outside reports/audit/ match the files exactly:
+  provenance_orders.txt, handoff_extract_owner.py, handoff_extract_chat.py, handoff_assemble.py, handoff_check.py, check.out.txt,
+  handoff_check_negative.py, check_negative_test.out.txt, handoff_ledger.py, ledger_rows.txt, claims_gate.py, gate.out.txt,
+  claims_gate_negative.py, gate_negative_test.out.txt, code/audit/brief_E5.txt, code/audit/brief_facts.txt;
+  and the two GQ:HASH files owner_messages.json (36083 B) and owner_chat_messages.json (28794 B), sha256 equal.
+- Exist: HANDOFF_GPT_6_2_Sol.md/.tex/.pdf, NEW HARD RULES.md, HANDOFF.md, claims/LEDGER.tsv, reports/runs/TOOLS.tsv, reports/runs/RUNS.tsv,
+  code/python/audit_parts.py, code/python/audit_extract.py, context_M31.pdf, reports/handoff/chat_last_read.txt.
+- Section 4: chat_last_read.txt holds "2026-12-05T15:40:35Z" (text: "for this version: 15:40 UTC") - consistent.
+- Commit c67f7e5 exists: 2026-12-05 13:54:20 UTC "Manuscript: the eleven references of the document on the bound pairs are in the reference list".
+- Section 7: "claims_gate: HANDOFF_GPT_6_2_Sol.md: 48 claims (44 computed, 3 cited, 1 assumed), 16 definitions, 22 statements marked NOT COMPUTED / the gate passes"
+  is reproduced exactly by: python3 code/python/claims_gate.py HANDOFF_GPT_6_2_Sol.md
+- Section 7: "c67f7e5, the last commit before the handoff was begun": git log c67f7e5..HEAD shows the next commit is e2fad89 2026-12-05 14:38:54
+  "Handoff to GPT 6.2 Sol, ordered by the owner..." - consistent.
+- Section 6: handoff_check.py emits verdicts H1..H15 (grep verdict("H..) lines 162-611): fifteen checks, as stated.
+- Section 7: code/scripts/build_doc.sh line 48 runs claims_gate.py on the source and on failure sets status=1 and continues (does not build that document).
+NOTE (Section 7): text says "Two claims (HG-02 and HG-03) cite the author's context with pages"; the gate counts "3 cited". The text does not
+  name the third cited claim in this part. Not a contradiction, but the third cited claim is not identified here.
+NOT BORNE OUT / IMPRECISE:
+1. Section 7, "The script that builds a document runs the following program first, and builds nothing if it fails."
+   code/scripts/build_doc.sh (sed -n 1,20p) lists step "0. python3 code/python/fill_blocks.py NAME.md" BEFORE step
+   "0b. python3 code/python/claims_gate.py ...". The gate is the second program, not the first. ("builds nothing if it fails" is borne out:
+   line 48 "claims_gate.py ... || { status=1; continue; }").
+- Section 6: H5 in handoff_check.py line 224 tests len(runs) == len(rows) == 41 and exit code 0 - "the table of the 41 programs" borne out by code.
+- Section 6: check_negative_test.out.txt line 1 "one deliberate fault at a time; the check that is aimed at must fail"; per-check lines H1.. present.
+- Finding 1 confirmed: build_doc.sh line 46 runs fill_blocks.py, line 48 runs claims_gate.py (grep -n).
+- Section 6: check_negative_test.out.txt has 15 lines "stopped" (grep -c stopped) = "fifteen in all"; last line "EVERY FAULT WAS STOPPED BY ITS CHECK: True".
+- Section 7: gate_negative_test.out.txt has 7 numbered faults (grep -c '^[0-9]+\. ') against "seven in all"; last line "ALL FAULTS STOPPED THE GATE: True".
+- Section 8: audit_parts.py line 85 "if len(body) > 6:" = "records of more than six lines ... were left out" - borne out.
+- Section 6 (H5): reports/runs/RUNS.tsv has 41 data rows (awk NR>1 | wc -l) = "41 programs".
+COULD NOT CHECK (reason):
+- Section 8: files in reports/audit/ (audit_2.summary.txt, round2/summary.txt, the kept brief of the first attempt) - the brief forbids reading reports/audit/.
+- Section 8: times and counts of the readings (15:27:25, 789 s, 15:41, 15:57-16:01, 16:21, 16:23-16:29, ten/seven reviewers, timer 345 s, usage limit):
+  they come from the record of the session, outside the repository.
+- Section 8: "cut into seven parts": the number of parts depends on the SPEC given to audit_parts.py, not seen.
+- Sections 1-4: who-is-who, the owner's messages 9/11/14/16/17, read times of the chat 14:39:54 and 14:40:05, the record of the session: outside the repository.
+- Section 3: the source table (which section came from where) and "a command compared the 30 file names": not checkable by a reading command in time.
+- Section 7: "made and committed before any sentence of the handoff was written": commit order is consistent, the writing time is not in the repository.
+REFERENCES TO OTHER FILES FOR DEFINITIONS/SYMBOLS/EQUATIONS (as asked):
+- Section 1: the HARD RULES "in their form of 5 December 2026, 15:12 UTC" -> NEW HARD RULES.md; Section 3: definitions of context_M31.pdf
+  (Definitions 6.1, 6.4, 7.1, Theorem 7.2, pp. 10,11,13,14); Section 3: "registry of symbols of the MASTER provenance"; Section 8: "the letter m
+  of check A8", "constant of check T5", "Rust row m_Y / g_I = (upsilon_star/m_star) f", "zeugon_rust.tsv", "$m_\star", "${}^3S_1-{}^3D_1$",
+  "$8\pi G_{Newton}$", "$m_{ds}$", "$\Lambda$": these symbols are not defined in this part; the reader is sent to the handoff, the ledger rows
+  (Section 7 record, left out of this copy) or the check outputs. Section 6: "check H1 to H3 are also names of checks of the Rust program pair_spin1"
+  - the reader is sent to the ledger for which file holds the verdict.
+END OF REPORT
