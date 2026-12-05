@@ -1,0 +1,9 @@
+Delta_0 (minimum of V_HS)                               0.0943713424
+V_HS(Delta_0)                                           -0.0001153706
+first excited state 2 Delta_0                           0.1887426848
+density n_N                                             0.0070383618
+dn/dmu                                                  0.0706929728
+c_s^2                                                   0.1659373286
+c_s                                                     0.4073540581
+check: residual of the gap equation at the minimum      0.0000000007
+AGREES WITH THE RUST PROGRAM: True

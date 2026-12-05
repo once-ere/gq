@@ -1,0 +1,30 @@
+S1-1  (1.2)         holds as printed                            sigmabar^mu = (1,-Pauli) for the standard sigma^mu
+S1-2  (1.3)         holds as printed                            (sigma^mu sigmabar^nu + sigma^nu sigmabar^mu)/2 = eta^{mu nu}
+S1-3  (1.5)         holds as printed                            [s^{mu nu}, s^{rho sig}] = 2(eta^{nu sig}s^{rho mu} - eta^{mu sig}s^{rho nu} + eta^{mu rho}s^{sig nu} - eta^{nu rho}s^{sig mu})
+S1-4  (1.6),(1.7)   holds as printed                            sigma_{mu nu} is self-dual: sigma_{mu nu} = (i/2) e_{mu nu rho sigma} sigma^{rho sigma}, e_{0123}=+1
+S1-5  (1.8)         holds as printed                            first order: L = 1 + (1/4) lambda_{mu nu} sigma^{mu nu}, Lambda_mu^nu = delta + eta^{nu rho} lambda_{rho mu}
+S1-6  (1.10)-(1.12) holds as printed                            Clifford relation; gamma^mu gamma^5 = -gamma^5 gamma^mu; (gamma^5)^2 = 1
+S1-7  (1.13)        holds as printed                            gamma^5 = -i gamma^0 gamma^1 gamma^2 gamma^3 = -(i/24) e_{mu nu rho sigma} gamma^mu gamma^nu gamma^rho gamma^sigma
+S1-8  (1.14)        holds as printed                            C gamma^mu C^-1 = -gamma^mu^T with C = diag(epsilon, -epsilon)
+S1-9  (1.15)        holds as printed                            gamma^{mu nu} = diag(sigma^{mu nu}, -sigma^{mu nu dagger})
+S1-10 (1.16)        holds as printed                            Lambda_nu^mu L4 gamma^nu L4^-1 = gamma^mu, Lambda from (1.8), L unimodular
+S1-11 (1.17)        holds as printed                            gamma5 gamma_{mu nu} = gamma_{mu nu} gamma5 = dual of gamma_{mu nu}
+S1-12 (1.22),(1.23) holds as printed                            epsilon S = (S^T)^-1 epsilon; sigmabar -> (S^dag)^-1 sigmabar S^-1 when sigma -> S sigma S^dag
+S4-1  (4.2)-(4.5)   holds as printed                            under sigma^a -> S sigma^a S^dag: sigmabar^a -> (S^dag)^-1 sigmabar^a S^-1 and gamma^a -> S4 gamma^a S4^-1
+S4-2  (4.2) text    FAILS as stated; holds after restriction    claim: sigma^a(x) may be ANY linearly independent Hermitian set; is (1.10) with constant eta kept?
+S4-3  (4.8)         holds as printed                            Lambda^a_b L(x) sigma^b(x) L^dag(x) = sigma^a(x) with CONSTANT Lambda, L(x) = S L0 S^-1, sigma(x) = S sigma_std S^dag
+S4-4  (4.9)         holds as printed                            generators (1/2) sigma^{ab}(x) = (sigma^a sigmabar^b - sigma^b sigmabar^a)/4 of L(x), first order
+S4-5  (4.11),(4.12) holds as printed (NOT invariant)            under (4.12) the operator gamma^a d_a acquires the extra term gamma^a (Lambda^-1)^b_a (d_b L4) psi
+S4-6  (4.14)        FAILS as printed; holds after correction    transformation law of Gamma_a that makes D_a psi covariant
+S4-7  (4.15)        holds as printed                            (d_a L4) L4^-1 lies in the span of the gamma^{bc}, so Gamma_a = (1/2) g a_{abc} gamma^{bc} is consistent
+S4-8  (4.15) inv.   holds (derived here)                        tr(gamma_{de} gamma^{bc}) = -4(delta_d^b delta_e^c - delta_d^c delta_e^b); hence a_{ade} = -(1/(4g)) tr(gamma_{de} Gamma_a)
+S4-9  (4.16)        FAILS as printed; holds after correction    transformation law of a_{abc} under the Lorentz rotation (4.12)
+S4-10 (4.19)        holds as printed                            C_ba^e can be chosen so that D_a gamma_b = 0 (d_a gamma_b - [Gamma_a,gamma_b] lies in span gamma_e)
+S4-11 (4.20)        FAILS as printed; holds after correction    C_ba^e = g a_ab^e + (1/2) tr[(d_a gamma_b) gamma^e]
+S4-12 (4.24)        holds as printed                            C_{bae} = -C_{eab} (skew in b and e)
+S4-13 (4.21)-(4.23) FAILS as printed; holds after correction    the extra (non-tensor) term of (1/2) tr[(d_a gamma_b) gamma^e] under the Lorentz rotation
+S4-14 (4.25)        holds (sign slip in the printed first line) D_e e_abcd = 0 for C skew in its first and third index; C_fe^f = 0
+S4-15 (4.30),(4.31) FAILS as printed; holds after correction    gauge (change-of-representation) covariance: D'_a psi' = S D_a psi
+S4-16 (4.32)        FAILS as printed; holds after correction    a_abc -> a_abc - (1/g) tr[gamma_bc S d_a S^-1]
+S4-17 (4.32) text   holds (with the corrected (4.31))           the C_abc are invariant under the group (4.30)
+written reports/lord/checks_part1_wolfram.tsv with 29 checks

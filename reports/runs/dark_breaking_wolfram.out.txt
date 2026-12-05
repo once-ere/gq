@@ -1,0 +1,13 @@
+m_ds                                         0.05`12.
+G_crit(m_ds)                                 20.03949875863323089274596695947365237485`12.
+G_P (broken benchmark)                       30.`12.
+upsilon_star                                 0.42541707257245670774191338907247938353`12.
+m_star                                       0.42834528786496402549211772716061599343`12.
+V(upsilon_star) - V(0)                       -0.00058341549601570918129069396429945144`12.
+f(m_star)                                    0.06882274400128679450656689710241544592`12.
+m_Y / g_I                                    0.06835226418706641265611696434784214654`12.
+check: residual of the gap equation          0``31.303848690722926
+ALL CHECKS PASS: True
+
+RegisterFormat::interr: An internal error occurred: ImageMetadataTools could not be installed.
+written figures/fig_first_breaking.pdf and .png

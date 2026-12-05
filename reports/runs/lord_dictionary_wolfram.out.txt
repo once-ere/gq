@@ -1,0 +1,9 @@
+D0   verified    the random elements are unit bi-quaternions  | exact rational coefficients
+D1   verified    M(gh) = M(g)M(h); (gh)~ = g~ h~; det M(g~) = 1  | so g -> S = M(g~) is a group isomorphism onto SL(2,C)
+D2   verified    Lord's diag(S, (S^dag)^-1) = S_LL(g)  | with S = M(g~)
+D3   verified    Lord's sigma^mu -> S sigma^mu S^dag is the turning of the canonical frame by g~  | M(f_mu) = sigma_mu checked too
+D4   verified    sigmabar^mu = M(conjugate of f_mu); it transforms as (S^dag)^-1 sigmabar S^-1  | exact
+D5   verified    Lord's gamma^mu = gq gamma^mu_LL; Lord's gamma^5 = -gamma^ch_LL  | exact
+D6   found       Lord's Lambda (1.8) for L = M(g~), in terms of gq's L_LL  | relations that hold: Lambda_nu^mu = [L_LL(g~)^-1]_{nu mu}; Lambda_nu^mu = [L_LL(g)]_{mu nu}
+D7   verified    spinor charges: psi'(b gbar) = M(g) psi'(b), the right-handed block of S_LL(g) = Lord's (S^dag)^-1  | exact, random b
+written reports/lord/dictionary_wolfram.tsv

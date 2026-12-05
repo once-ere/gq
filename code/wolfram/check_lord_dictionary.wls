@@ -1,5 +1,9 @@
 #!/usr/bin/env wolframscript
 (* ::Package:: *)
+(* Rule 0 of PROJECT gq: this program must run on the kernel of /Applications/Wolfram.app, started by the
+   wolframscript of /Applications/WolframScript.app.  Run it with: code/scripts/wolfram_run.sh <this file> *)
+If[$InstallationDirectory =!= "/Applications/Wolfram.app/Contents",
+  Print["STOP: wrong Wolfram kernel (", $InstallationDirectory, "). Use code/scripts/wolfram_run.sh"]; Exit[3]];
 (* ===========================================================================
    check_lord_dictionary.wls  --  PROJECT gq, item [7](iv)
 

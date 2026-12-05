@@ -1,0 +1,15 @@
+m_ds                                                    0.050000000000
+G_crit(m_ds)                                            20.039498758633
+G_crit(0) = 2 pi^2                                      19.739208802179
+G_P (broken benchmark)                                  30.000000000000
+upsilon_star                                            0.425417072572
+m_star = sqrt(m_ds^2+upsilon_star^2)                    0.428345287865
+upsilon_star from the scan of V                         0.425415000000
+V(upsilon_star) - V(0)                                  -0.000583415496
+f(m_star)                                               0.068822744001
+m_Y / g_I = (upsilon_star/m_star) f                     0.068352264187
+m_Z (zeugon)                                            0.000000000000
+check: |Simpson - closed form| of the loop integral     0.000000000000
+check: |upsilon_scan - upsilon_gap|                     0.000002072572
+check: minimum at 0 for G_P = 15 (1 = yes)              1.000000000000
+ALL CHECKS PASS: true

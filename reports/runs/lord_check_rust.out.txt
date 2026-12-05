@@ -1,0 +1,18 @@
+R1     (4.2) text     FAILS as stated; holds after restriction        1.03e0  random Hermitian set: Clifford residual 1.03e0; sigma = S sigma_std S^dag: 2.22e-16
+R2     (1.14)         holds as printed                                0.00e0  C gamma C^-1 = -gamma^T
+R3     (1.16)         holds as printed                              8.65e-16  Lambda L4 gamma L4^-1 = gamma
+R4     (4.14)         FAILS as printed; holds after correction        9.11e1  printed (old d_a) 9.11e1; printed (new d'_a) 1.80e2; corrected +(d'_a L)L^-1 2.06e-11
+R5     (4.31)         FAILS as printed; holds after correction        7.37e0  printed +S d_a S^-1 7.37e0; corrected +(d_a S)S^-1 1.07e-14
+R6     (4.15) inv.    holds as printed                              4.97e-16  a_ade = -(1/(4g)) tr(gamma_de Gamma_a)
+R7     (4.32)         FAILS as printed; holds after correction       9.62e-1  fitted coefficient of tr[gamma_bc (d_a S)S^-1] = -0.1923076923 +8.8e-17i (fit residual 1.1e-15); printed means +1/g = 0.7692307692; correct -1/(4g) = -0.1923076923
+R8     (4.19)         holds as printed                              1.99e-15  C chosen so that D_a gamma_b = 0
+R9     (4.20)         FAILS as printed; holds after correction        2.71e0  printed g a + (1/2)tr 2.71e0; corrected 2 g a + (1/4)tr 1.90e-15
+R10    (4.24)         holds as printed                              1.26e-15  C_bae = -C_eab
+R11    (4.23)         FAILS as printed; holds after correction        8.69e1  printed +(1/2)tr[gamma_b^e L d_a L^-1] 8.69e1; corrected (L^-1)_a^f tr[gamma_b^e (d_f L)L^-1] 9.58e-14
+R12    (4.45),(4.46)  holds as printed                              2.35e-13  commutator on a covector, arbitrary connection
+R13    (4.50)         holds as printed                              4.55e-13  printed sign 4.55e-13; opposite sign 2.00e0
+R14    (4.51)         FAILS as printed; holds after correction        2.00e0  printed sign 2.00e0; opposite sign 8.71e-15
+R15    (4.43) text    holds as printed                              3.28e-13  D_mu g_{rho sigma} = 0 for C skew
+R16    (4.43)         holds as printed                              5.75e-13  printed torsion terms 5.75e-13; opposite sign 2.13e0
+R17    (4.48)         FAILS as printed; holds after correction       2.50e-1  with C = 2 g a: best k = 0.2500000000 (relative residual 2.5e-12); with the printed C = g a: best k = 0.492588, relative residual 7.10e-2 (no exact k)
+written reports/lord/checks_rust.tsv with 17 checks

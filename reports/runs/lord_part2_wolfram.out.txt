@@ -1,0 +1,16 @@
+S4-18 (4.7a)        holds as printed                            Jacobi identity: d_(a X_bc)^f + X_(bc^e X_a)e^f = 0 (cyclic sums)
+S4-19 (4.34)-(4.36) holds as printed                            eta_ab = h^mu_a h_{b mu} when g^{mu nu} = h^mu_a h^{a nu}
+S4-20 (4.39)        holds as printed                            Y_mu nu^rho = X_mu nu^rho + (d_mu h^a_nu - d_nu h^a_mu) h_a^rho
+S4-21 (4.40),(4.41) holds as printed                            Y transforms as a tensor under h -> G h if and only if d_rho G^mu_nu - d_nu G^mu_rho = 0
+S4-22 (4.37)        holds (definition)                          D_a h_b^rho = d_a h_b^rho - C_ba^rho + Gamma_ba^rho = 0 defines Gamma
+S4-23 (4.38)        FAILS as printed; holds after correction    D_a v^mu = d_a v^rho + Gamma_{mu a}^rho v^mu
+S4-24 (4.43) text   holds as printed                            D_mu g_{rho sigma} = 0 follows from (4.34) (with C skew)
+S4-25 (4.43)        holds as printed                            symmetric part of Gamma = Christoffel symbol + torsion terms (T_{nu sigma mu} + T_{mu sigma nu})
+S4-26 (4.44)        holds (definition)                          skew part (Gamma_mu nu^rho - Gamma_nu mu^rho)/2 = T_mu nu^rho / 2, a tensor
+S4-27 (4.42)        holds as printed                            transformation law of Gamma_mu nu^rho under the general coordinate transformation
+S4-28 (4.45),(4.46) holds as printed                            [D_mu,D_nu] v_rho = R_mu nu rho^sigma v_sigma + T_mu nu^sigma D_sigma v_rho with R of (4.46)
+S4-29 (4.49),(4.50) holds as printed                            D_(lambda R_mu nu) rho^sigma = -T_(lambda mu^alpha R_nu) alpha rho^sigma
+S4-30 (4.51)        FAILS as printed; holds after correction (siR_(lambda mu nu)^sigma = -D_(lambda T_mu nu)^sigma - T_(lambda mu^alpha T_nu) alpha^sigma
+S4-31 (4.47),(4.48) FAILS as printed; holds after correction    (1/2) R_mu nu alpha beta gamma^{alpha beta} = d_nu Gamma_mu - d_mu Gamma_nu + [Gamma_mu, Gamma_nu]
+S4-32 (4.26)-(4.29) enabling identities hold                    D_a gamma^5 = 0 and D_a C = 0 (with D_a gamma_b = 0, D_a eta_ab = 0, D_a e_abcd = 0 they let d_a be replaced by D_a)
+written reports/lord/checks_part2_wolfram.tsv with 15 checks

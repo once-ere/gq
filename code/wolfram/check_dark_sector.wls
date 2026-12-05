@@ -1,5 +1,9 @@
 #!/usr/bin/env wolframscript
 (* ::Package:: *)
+(* Rule 0 of PROJECT gq: this program must run on the kernel of /Applications/Wolfram.app, started by the
+   wolframscript of /Applications/WolframScript.app.  Run it with: code/scripts/wolfram_run.sh <this file> *)
+If[$InstallationDirectory =!= "/Applications/Wolfram.app/Contents",
+  Print["STOP: wrong Wolfram kernel (", $InstallationDirectory, "). Use code/scripts/wolfram_run.sh"]; Exit[3]];
 (* ===========================================================================
    check_dark_sector.wls  --  PROJECT gq, items [1]-[3]: exact algebra of the
    dark spinor, of its spin-zero pairs and of the first symmetry breaking.

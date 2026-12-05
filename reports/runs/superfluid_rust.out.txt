@@ -1,0 +1,33 @@
+m_star                                                         0.4283452879
+mu_N                                                           0.6000000000
+k_F = sqrt(mu_N^2 - m_star^2)                                  0.4201432070
+G_pair                                                         12.0000000000
+Delta_0 (HS, gap equation)                                     0.0943713398
+Delta_0 (CJT, minimum of the variational energy)               0.0943713427
+Delta_0 (KS, self-consistent iteration at fixed density)       0.0943713398
+mu_KS returned by the KS iteration                             0.6000000000
+KS iterations                                                  90.0000000000
+ground state: V_HS(Delta_0) (condensation energy density)      -0.0001153706
+ground state: V_CJT(Delta_0)                                   -0.0001153706
+ground state: V_KS(Delta_0) (fixed density)                    -0.0001532757
+quasi-particle gap min_k E_-(k)                                0.0943713399
+first excited state (one broken pair): 2 min_k E_-             0.1887426799
+density n_N in the superfluid                                  0.0070383618
+density of the normal state at the same mu_N                   0.0050095767
+dn/dmu                                                         0.0706931892
+phase stiffness in time (1/8) dn/dmu                           0.0088366487
+phase stiffness in space n/(8 mu)                              0.0014663254
+c_s^2 = n/(mu dn/dmu)                                          0.1659368188
+c_s                                                            0.4073534323
+check |Delta_HS - Delta_CJT|                                   0.0000000029
+check |Delta_HS - Delta_KS|                                    0.0000000000
+check |mu_KS - mu_N|                                           0.0000000000
+check |V_HS - V_CJT| at the minimum                            0.0000000000
+ALL CHECKS PASS: true
+G_pair =   0.5: Delta HS 4.296194e-7  CJT 4.274596e-7  KS 4.296270e-7  all three above 1e-4: false
+G_pair =   2.0: Delta HS 3.176164e-6  CJT 3.173928e-6  KS 3.176193e-6  all three above 1e-4: false
+G_pair =   4.0: Delta HS 1.403268e-4  CJT 1.403291e-4  KS 1.403270e-4  all three above 1e-4: true
+G_pair =   6.0: Delta HS 3.675402e-3  CJT 3.675399e-3  KS 3.675402e-3  all three above 1e-4: true
+G_pair =   8.0: Delta HS 1.875862e-2  CJT 1.875862e-2  KS 1.875862e-2  all three above 1e-4: true
+G_pair =  10.0: Delta HS 4.965596e-2  CJT 4.965596e-2  KS 4.965596e-2  all three above 1e-4: true
+G_pair =  12.0: Delta HS 9.437134e-2  CJT 9.437134e-2  KS 9.437134e-2  all three above 1e-4: true
