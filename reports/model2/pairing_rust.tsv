@@ -1,0 +1,1013 @@
+quantity	value
+m_star = 0.1: G	1.012261581655e1
+m_star = 0.1: f	3.185633000422e-2
+m_star = 0.1, k_F = 0.05: m(k_F)/m_star - 1 (normal state)	-1.986392e-2
+m_star = 0.1, k_F = 0.05: eps_F	1.118033988750e-1
+m_star = 0.1, k_F = 0.1: m(k_F)/m_star - 1 (normal state)	-1.538011e-1
+m_star = 0.1, k_F = 0.1: eps_F	1.414213562373e-1
+m_star = 0.1, k_F = 0.2: m(k_F)/m_star - 1 (normal state)	-1.000000e0
+m_star = 0.1, k_F = 0.2: eps_F	2.236067977500e-1
+m_star = 0.1, k_F = 0.3: m(k_F)/m_star - 1 (normal state)	-1.000000e0
+m_star = 0.1, k_F = 0.3: eps_F	3.162277660168e-1
+form A, m_star = 0.1, k_F = 0.05, g_A = 0.5, g_V = 0: within the validity of the vacuum forces (|m(k_F)/m_star - 1| <= 0.05; 1 = yes)	1
+form A, m_star = 0.1, k_F = 0.05, g_A = 0.5, g_V = 0: T_c of 1S0 of (+)(-)	3.299158098345e-2
+form A, m_star = 0.1, k_F = 0.05, g_A = 0.5, g_V = 0: highest T_c of all other channels	2.888995923589e-7
+form A, m_star = 0.1, k_F = 0.05, g_A = 0.5, g_V = 0: gap at the Fermi surface at T = 0, 1S0 of (+)(-)	1.578613867410e-2
+form A, m_star = 0.1, k_F = 0.05, g_A = 0.5, g_V = 0: gap divided by eps_F	1.411955167101e-1
+form A, m_star = 0.1, k_F = 0.05, g_A = 0.5, g_V = 0: smallest quasi-particle energy min E_k	1.901398163061e-2
+form A, m_star = 0.1, k_F = 0.05, g_A = 0.5, g_V = 0: mu - eps_F at T = 0	-2.052373487166e-2
+form A, m_star = 0.1, k_F = 0.05, g_A = 0.5, g_V = 0: condensation energy per volume	-9.912438512919e-9
+form A, m_star = 0.1, k_F = 0.05, g_A = 0.5, g_V = 0: gap/T_c	4.784899117755e-1
+form A, m_star = 0.1, k_F = 0.05, g_A = 0.5, g_V = 0: mu - m_star at T = 0	-8.720335996675e-3
+form A, m_star = 0.1, k_F = 0.05, g_A = 2, g_V = 0: within the validity of the vacuum forces (|m(k_F)/m_star - 1| <= 0.05; 1 = yes)	1
+form A, m_star = 0.1, k_F = 0.05, g_A = 2, g_V = 0: T_c of 1S0 of (+)(-)	5.532035758138e-2
+form A, m_star = 0.1, k_F = 0.05, g_A = 2, g_V = 0: highest T_c of all other channels	0.000000000000e0
+form A, m_star = 0.1, k_F = 0.05, g_A = 2, g_V = 0: gap at the Fermi surface at T = 0, 1S0 of (+)(-)	1.956441414975e-2
+form A, m_star = 0.1, k_F = 0.05, g_A = 2, g_V = 0: gap divided by eps_F	1.749894399152e-1
+form A, m_star = 0.1, k_F = 0.05, g_A = 2, g_V = 0: smallest quasi-particle energy min E_k	3.112785970669e-2
+form A, m_star = 0.1, k_F = 0.05, g_A = 2, g_V = 0: mu - eps_F at T = 0	-3.492891131636e-2
+form A, m_star = 0.1, k_F = 0.05, g_A = 2, g_V = 0: condensation energy per volume	-7.121706260311e-9
+form A, m_star = 0.1, k_F = 0.05, g_A = 2, g_V = 0: gap/T_c	3.536566827315e-1
+form A, m_star = 0.1, k_F = 0.05, g_A = 2, g_V = 0: mu - m_star at T = 0	-2.312551244137e-2
+form B, m_star = 0.1, k_F = 0.05, g_A = 0.5, g_V = 0: within the validity of the vacuum forces (|m(k_F)/m_star - 1| <= 0.05; 1 = yes)	1
+form B, m_star = 0.1, k_F = 0.05, g_A = 0.5, g_V = 0: T_c of 1S0 of (+)(-)	3.300986526867e-7
+form B, m_star = 0.1, k_F = 0.05, g_A = 0.5, g_V = 0: highest T_c of all other channels	0.000000000000e0
+form B, m_star = 0.1, k_F = 0.05, g_A = 0.5, g_V = 0: gap at the Fermi surface at T = 0, 1S0 of (+)(-)	5.741358945018e-7
+form B, m_star = 0.1, k_F = 0.05, g_A = 0.5, g_V = 0: gap divided by eps_F	5.135227553715e-6
+form B, m_star = 0.1, k_F = 0.05, g_A = 0.5, g_V = 0: smallest quasi-particle energy min E_k	5.787427410120e-7
+form B, m_star = 0.1, k_F = 0.05, g_A = 0.5, g_V = 0: mu - eps_F at T = 0	3.868477323199e-8
+form B, m_star = 0.1, k_F = 0.05, g_A = 0.5, g_V = 0: condensation energy per volume	-7.163561738365e-17
+form B, m_star = 0.1, k_F = 0.05, g_A = 0.5, g_V = 0: gap/T_c	1.739285785715e0
+form B, m_star = 0.1, k_F = 0.05, g_A = 0.5, g_V = 0: mu - m_star at T = 0	1.180343755976e-2
+form B, m_star = 0.1, k_F = 0.05, g_A = 2, g_V = 0: within the validity of the vacuum forces (|m(k_F)/m_star - 1| <= 0.05; 1 = yes)	1
+form B, m_star = 0.1, k_F = 0.05, g_A = 2, g_V = 0: T_c of 1S0 of (+)(-)	5.635989042727e-5
+form B, m_star = 0.1, k_F = 0.05, g_A = 2, g_V = 0: highest T_c of all other channels	0.000000000000e0
+form B, m_star = 0.1, k_F = 0.05, g_A = 2, g_V = 0: gap at the Fermi surface at T = 0, 1S0 of (+)(-)	9.939161196159e-5
+form B, m_star = 0.1, k_F = 0.05, g_A = 2, g_V = 0: gap divided by eps_F	8.889856029576e-4
+form B, m_star = 0.1, k_F = 0.05, g_A = 2, g_V = 0: smallest quasi-particle energy min E_k	9.939282871788e-5
+form B, m_star = 0.1, k_F = 0.05, g_A = 2, g_V = 0: mu - eps_F at T = 0	-1.163505066640e-6
+form B, m_star = 0.1, k_F = 0.05, g_A = 2, g_V = 0: condensation energy per volume	-2.797375892336e-12
+form B, m_star = 0.1, k_F = 0.05, g_A = 2, g_V = 0: gap/T_c	1.763516770670e0
+form B, m_star = 0.1, k_F = 0.05, g_A = 2, g_V = 0: mu - m_star at T = 0	1.180223536992e-2
+form A, m_star = 0.1, k_F = 0.05, g_A = 0.5, g_V = 1: within the validity of the vacuum forces (|m(k_F)/m_star - 1| <= 0.05; 1 = yes)	1
+form A, m_star = 0.1, k_F = 0.05, g_A = 0.5, g_V = 1: T_c of 1S0 of (+)(-)	4.014452244160e-2
+form A, m_star = 0.1, k_F = 0.05, g_A = 0.5, g_V = 1: highest T_c of all other channels	5.922712835520e-6
+form A, m_star = 0.1, k_F = 0.05, g_A = 0.5, g_V = 1: gap at the Fermi surface at T = 0, 1S0 of (+)(-)	1.714673348511e-2
+form A, m_star = 0.1, k_F = 0.05, g_A = 0.5, g_V = 1: gap divided by eps_F	1.533650466591e-1
+form A, m_star = 0.1, k_F = 0.05, g_A = 0.5, g_V = 1: smallest quasi-particle energy min E_k	2.257380882811e-2
+form A, m_star = 0.1, k_F = 0.05, g_A = 0.5, g_V = 1: mu - eps_F at T = 0	-2.501822555985e-2
+form A, m_star = 0.1, k_F = 0.05, g_A = 0.5, g_V = 1: condensation energy per volume	-8.760974088505e-9
+form A, m_star = 0.1, k_F = 0.05, g_A = 0.5, g_V = 1: gap/T_c	4.271251080408e-1
+form A, m_star = 0.1, k_F = 0.05, g_A = 0.5, g_V = 1: mu - m_star at T = 0	-1.321482668486e-2
+form A, m_star = 0.1, k_F = 0.05, g_A = 2, g_V = 1: within the validity of the vacuum forces (|m(k_F)/m_star - 1| <= 0.05; 1 = yes)	1
+form A, m_star = 0.1, k_F = 0.05, g_A = 2, g_V = 1: T_c of 1S0 of (+)(-)	6.315233228563e-2
+form A, m_star = 0.1, k_F = 0.05, g_A = 2, g_V = 1: highest T_c of all other channels	1.189320624083e-6
+form A, m_star = 0.1, k_F = 0.05, g_A = 2, g_V = 1: gap at the Fermi surface at T = 0, 1S0 of (+)(-)	2.065690961139e-2
+form A, m_star = 0.1, k_F = 0.05, g_A = 2, g_V = 1: gap divided by eps_F	1.847610163845e-1
+form A, m_star = 0.1, k_F = 0.05, g_A = 2, g_V = 1: smallest quasi-particle energy min E_k	3.595315417063e-2
+form A, m_star = 0.1, k_F = 0.05, g_A = 2, g_V = 1: mu - eps_F at T = 0	-4.028311838804e-2
+form A, m_star = 0.1, k_F = 0.05, g_A = 2, g_V = 1: condensation energy per volume	-6.538780219499e-9
+form A, m_star = 0.1, k_F = 0.05, g_A = 2, g_V = 1: gap/T_c	3.270965436076e-1
+form A, m_star = 0.1, k_F = 0.05, g_A = 2, g_V = 1: mu - m_star at T = 0	-2.847971951305e-2
+form B, m_star = 0.1, k_F = 0.05, g_A = 0.5, g_V = 1: within the validity of the vacuum forces (|m(k_F)/m_star - 1| <= 0.05; 1 = yes)	1
+form B, m_star = 0.1, k_F = 0.05, g_A = 0.5, g_V = 1: T_c of 1S0 of (+)(-)	8.366991916536e-6
+form B, m_star = 0.1, k_F = 0.05, g_A = 0.5, g_V = 1: highest T_c of all other channels	0.000000000000e0
+form B, m_star = 0.1, k_F = 0.05, g_A = 0.5, g_V = 1: gap at the Fermi surface at T = 0, 1S0 of (+)(-)	1.478394513309e-5
+form B, m_star = 0.1, k_F = 0.05, g_A = 0.5, g_V = 1: gap divided by eps_F	1.322316251729e-4
+form B, m_star = 0.1, k_F = 0.05, g_A = 0.5, g_V = 1: smallest quasi-particle energy min E_k	1.478395447510e-5
+form B, m_star = 0.1, k_F = 0.05, g_A = 0.5, g_V = 1: mu - eps_F at T = 0	-2.763278357520e-8
+form B, m_star = 0.1, k_F = 0.05, g_A = 0.5, g_V = 1: condensation energy per volume	-6.175452778287e-14
+form B, m_star = 0.1, k_F = 0.05, g_A = 0.5, g_V = 1: gap/T_c	1.766936705636e0
+form B, m_star = 0.1, k_F = 0.05, g_A = 0.5, g_V = 1: mu - m_star at T = 0	1.180337124221e-2
+form B, m_star = 0.1, k_F = 0.05, g_A = 2, g_V = 1: within the validity of the vacuum forces (|m(k_F)/m_star - 1| <= 0.05; 1 = yes)	1
+form B, m_star = 0.1, k_F = 0.05, g_A = 2, g_V = 1: T_c of 1S0 of (+)(-)	1.678181608199e-4
+form B, m_star = 0.1, k_F = 0.05, g_A = 2, g_V = 1: highest T_c of all other channels	0.000000000000e0
+form B, m_star = 0.1, k_F = 0.05, g_A = 2, g_V = 1: gap at the Fermi surface at T = 0, 1S0 of (+)(-)	2.962415590707e-4
+form B, m_star = 0.1, k_F = 0.05, g_A = 2, g_V = 1: gap divided by eps_F	2.649665055371e-3
+form B, m_star = 0.1, k_F = 0.05, g_A = 2, g_V = 1: smallest quasi-particle energy min E_k	2.962673750990e-4
+form B, m_star = 0.1, k_F = 0.05, g_A = 2, g_V = 1: mu - eps_F at T = 0	-8.175255798229e-6
+form B, m_star = 0.1, k_F = 0.05, g_A = 2, g_V = 1: condensation energy per volume	-2.477683993172e-11
+form B, m_star = 0.1, k_F = 0.05, g_A = 2, g_V = 1: gap/T_c	1.765253281429e0
+form B, m_star = 0.1, k_F = 0.05, g_A = 2, g_V = 1: mu - m_star at T = 0	1.179522361919e-2
+form A, m_star = 0.1, k_F = 0.1, g_A = 0.5, g_V = 0: within the validity of the vacuum forces (|m(k_F)/m_star - 1| <= 0.05; 1 = yes)	0
+form A, m_star = 0.1, k_F = 0.1, g_A = 0.5, g_V = 0: T_c of 1S0 of (+)(-)	5.442864845808e-2
+form A, m_star = 0.1, k_F = 0.1, g_A = 0.5, g_V = 0: highest T_c of all other channels	1.539816893780e-4
+form A, m_star = 0.1, k_F = 0.1, g_A = 0.5, g_V = 0: gap at the Fermi surface at T = 0, 1S0 of (+)(-)	4.190165267780e-2
+form A, m_star = 0.1, k_F = 0.1, g_A = 0.5, g_V = 0: gap divided by eps_F	2.962894275139e-1
+form A, m_star = 0.1, k_F = 0.1, g_A = 0.5, g_V = 0: smallest quasi-particle energy min E_k	4.902496399507e-2
+form A, m_star = 0.1, k_F = 0.1, g_A = 0.5, g_V = 0: mu - eps_F at T = 0	-3.850728829282e-2
+form A, m_star = 0.1, k_F = 0.1, g_A = 0.5, g_V = 0: condensation energy per volume	-4.242496329466e-7
+form A, m_star = 0.1, k_F = 0.1, g_A = 0.5, g_V = 0: gap/T_c	7.698455476084e-1
+form A, m_star = 0.1, k_F = 0.1, g_A = 0.5, g_V = 0: mu - m_star at T = 0	2.914067944486e-3
+form A, m_star = 0.1, k_F = 0.1, g_A = 2, g_V = 0: within the validity of the vacuum forces (|m(k_F)/m_star - 1| <= 0.05; 1 = yes)	0
+form A, m_star = 0.1, k_F = 0.1, g_A = 2, g_V = 0: T_c of 1S0 of (+)(-)	7.593332406751e-2
+form A, m_star = 0.1, k_F = 0.1, g_A = 2, g_V = 0: highest T_c of all other channels	9.037701858752e-5
+form A, m_star = 0.1, k_F = 0.1, g_A = 2, g_V = 0: gap at the Fermi surface at T = 0, 1S0 of (+)(-)	5.011620168478e-2
+form A, m_star = 0.1, k_F = 0.1, g_A = 2, g_V = 0: gap divided by eps_F	3.543750605862e-1
+form A, m_star = 0.1, k_F = 0.1, g_A = 2, g_V = 0: smallest quasi-particle energy min E_k	6.212462837551e-2
+form A, m_star = 0.1, k_F = 0.1, g_A = 2, g_V = 0: mu - eps_F at T = 0	-5.503151855608e-2
+form A, m_star = 0.1, k_F = 0.1, g_A = 2, g_V = 0: condensation energy per volume	-3.533442591701e-7
+form A, m_star = 0.1, k_F = 0.1, g_A = 2, g_V = 0: gap/T_c	6.600027366143e-1
+form A, m_star = 0.1, k_F = 0.1, g_A = 2, g_V = 0: mu - m_star at T = 0	-1.361016231877e-2
+form B, m_star = 0.1, k_F = 0.1, g_A = 0.5, g_V = 0: within the validity of the vacuum forces (|m(k_F)/m_star - 1| <= 0.05; 1 = yes)	0
+form B, m_star = 0.1, k_F = 0.1, g_A = 0.5, g_V = 0: T_c of 1S0 of (+)(-)	4.629450500126e-5
+form B, m_star = 0.1, k_F = 0.1, g_A = 0.5, g_V = 0: highest T_c of all other channels	2.981048652066e-7
+form B, m_star = 0.1, k_F = 0.1, g_A = 0.5, g_V = 0: gap at the Fermi surface at T = 0, 1S0 of (+)(-)	8.165651420055e-5
+form B, m_star = 0.1, k_F = 0.1, g_A = 0.5, g_V = 0: gap divided by eps_F	5.773987491927e-4
+form B, m_star = 0.1, k_F = 0.1, g_A = 0.5, g_V = 0: smallest quasi-particle energy min E_k	8.165681544537e-5
+form B, m_star = 0.1, k_F = 0.1, g_A = 0.5, g_V = 0: mu - eps_F at T = 0	-3.127905159328e-7
+form B, m_star = 0.1, k_F = 0.1, g_A = 0.5, g_V = 0: condensation energy per volume	-4.777030723486e-12
+form B, m_star = 0.1, k_F = 0.1, g_A = 0.5, g_V = 0: gap/T_c	1.763848953528e0
+form B, m_star = 0.1, k_F = 0.1, g_A = 0.5, g_V = 0: mu - m_star at T = 0	4.142104344679e-2
+form B, m_star = 0.1, k_F = 0.1, g_A = 2, g_V = 0: within the validity of the vacuum forces (|m(k_F)/m_star - 1| <= 0.05; 1 = yes)	0
+form B, m_star = 0.1, k_F = 0.1, g_A = 2, g_V = 0: T_c of 1S0 of (+)(-)	8.719594938058e-4
+form B, m_star = 0.1, k_F = 0.1, g_A = 2, g_V = 0: highest T_c of all other channels	0.000000000000e0
+form B, m_star = 0.1, k_F = 0.1, g_A = 2, g_V = 0: gap at the Fermi surface at T = 0, 1S0 of (+)(-)	1.534100892976e-3
+form B, m_star = 0.1, k_F = 0.1, g_A = 2, g_V = 0: gap divided by eps_F	1.084773144448e-2
+form B, m_star = 0.1, k_F = 0.1, g_A = 2, g_V = 0: smallest quasi-particle energy min E_k	1.534643593127e-3
+form B, m_star = 0.1, k_F = 0.1, g_A = 2, g_V = 0: mu - eps_F at T = 0	-6.966513282006e-5
+form B, m_star = 0.1, k_F = 0.1, g_A = 2, g_V = 0: condensation energy per volume	-1.682781450548e-9
+form B, m_star = 0.1, k_F = 0.1, g_A = 2, g_V = 0: gap/T_c	1.759371741318e0
+form B, m_star = 0.1, k_F = 0.1, g_A = 2, g_V = 0: mu - m_star at T = 0	4.135169110449e-2
+form A, m_star = 0.1, k_F = 0.1, g_A = 0.5, g_V = 1: within the validity of the vacuum forces (|m(k_F)/m_star - 1| <= 0.05; 1 = yes)	0
+form A, m_star = 0.1, k_F = 0.1, g_A = 0.5, g_V = 1: T_c of 1S0 of (+)(-)	6.128695920427e-2
+form A, m_star = 0.1, k_F = 0.1, g_A = 0.5, g_V = 1: highest T_c of all other channels	3.491505921515e-4
+form A, m_star = 0.1, k_F = 0.1, g_A = 0.5, g_V = 1: gap at the Fermi surface at T = 0, 1S0 of (+)(-)	4.470397058222e-2
+form A, m_star = 0.1, k_F = 0.1, g_A = 0.5, g_V = 1: gap divided by eps_F	3.161048074465e-1
+form A, m_star = 0.1, k_F = 0.1, g_A = 0.5, g_V = 1: smallest quasi-particle energy min E_k	5.313581195352e-2
+form A, m_star = 0.1, k_F = 0.1, g_A = 0.5, g_V = 1: mu - eps_F at T = 0	-4.370053671135e-2
+form A, m_star = 0.1, k_F = 0.1, g_A = 0.5, g_V = 1: condensation energy per volume	-3.983698876192e-7
+form A, m_star = 0.1, k_F = 0.1, g_A = 0.5, g_V = 1: gap/T_c	7.294206004448e-1
+form A, m_star = 0.1, k_F = 0.1, g_A = 0.5, g_V = 1: mu - m_star at T = 0	-2.279180474045e-3
+form A, m_star = 0.1, k_F = 0.1, g_A = 2, g_V = 1: within the validity of the vacuum forces (|m(k_F)/m_star - 1| <= 0.05; 1 = yes)	0
+form A, m_star = 0.1, k_F = 0.1, g_A = 2, g_V = 1: T_c of 1S0 of (+)(-)	8.317418570129e-2
+form A, m_star = 0.1, k_F = 0.1, g_A = 2, g_V = 1: highest T_c of all other channels	2.389825480041e-4
+form A, m_star = 0.1, k_F = 0.1, g_A = 2, g_V = 1: gap at the Fermi surface at T = 0, 1S0 of (+)(-)	5.260504208605e-2
+form A, m_star = 0.1, k_F = 0.1, g_A = 2, g_V = 1: gap divided by eps_F	3.719738198365e-1
+form A, m_star = 0.1, k_F = 0.1, g_A = 2, g_V = 1: smallest quasi-particle energy min E_k	6.631934635676e-2
+form A, m_star = 0.1, k_F = 0.1, g_A = 2, g_V = 1: mu - eps_F at T = 0	-6.080424774476e-2
+form A, m_star = 0.1, k_F = 0.1, g_A = 2, g_V = 1: condensation energy per volume	-3.349373629165e-7
+form A, m_star = 0.1, k_F = 0.1, g_A = 2, g_V = 1: gap/T_c	6.324683751636e-1
+form A, m_star = 0.1, k_F = 0.1, g_A = 2, g_V = 1: mu - m_star at T = 0	-1.938289150745e-2
+form B, m_star = 0.1, k_F = 0.1, g_A = 0.5, g_V = 1: within the validity of the vacuum forces (|m(k_F)/m_star - 1| <= 0.05; 1 = yes)	0
+form B, m_star = 0.1, k_F = 0.1, g_A = 0.5, g_V = 1: T_c of 1S0 of (+)(-)	1.945009641716e-4
+form B, m_star = 0.1, k_F = 0.1, g_A = 0.5, g_V = 1: highest T_c of all other channels	0.000000000000e0
+form B, m_star = 0.1, k_F = 0.1, g_A = 0.5, g_V = 1: gap at the Fermi surface at T = 0, 1S0 of (+)(-)	3.439659291367e-4
+form B, m_star = 0.1, k_F = 0.1, g_A = 0.5, g_V = 1: gap divided by eps_F	2.432206409897e-3
+form B, m_star = 0.1, k_F = 0.1, g_A = 0.5, g_V = 1: smallest quasi-particle energy min E_k	3.439735565708e-4
+form B, m_star = 0.1, k_F = 0.1, g_A = 0.5, g_V = 1: mu - eps_F at T = 0	-4.264687466615e-6
+form B, m_star = 0.1, k_F = 0.1, g_A = 0.5, g_V = 1: condensation energy per volume	-8.443869535530e-11
+form B, m_star = 0.1, k_F = 0.1, g_A = 0.5, g_V = 1: gap/T_c	1.768453594056e0
+form B, m_star = 0.1, k_F = 0.1, g_A = 0.5, g_V = 1: mu - m_star at T = 0	4.141709154984e-2
+form B, m_star = 0.1, k_F = 0.1, g_A = 2, g_V = 1: within the validity of the vacuum forces (|m(k_F)/m_star - 1| <= 0.05; 1 = yes)	0
+form B, m_star = 0.1, k_F = 0.1, g_A = 2, g_V = 1: T_c of 1S0 of (+)(-)	1.515976326526e-3
+form B, m_star = 0.1, k_F = 0.1, g_A = 2, g_V = 1: highest T_c of all other channels	0.000000000000e0
+form B, m_star = 0.1, k_F = 0.1, g_A = 2, g_V = 1: gap at the Fermi surface at T = 0, 1S0 of (+)(-)	2.665670257355e-3
+form B, m_star = 0.1, k_F = 0.1, g_A = 2, g_V = 1: gap divided by eps_F	1.884913515383e-2
+form B, m_star = 0.1, k_F = 0.1, g_A = 2, g_V = 1: smallest quasi-particle energy min E_k	2.667976024723e-3
+form B, m_star = 0.1, k_F = 0.1, g_A = 2, g_V = 1: mu - eps_F at T = 0	-1.874791877641e-4
+form B, m_star = 0.1, k_F = 0.1, g_A = 2, g_V = 1: condensation energy per volume	-5.043864937308e-9
+form B, m_star = 0.1, k_F = 0.1, g_A = 2, g_V = 1: gap/T_c	1.758385148048e0
+form B, m_star = 0.1, k_F = 0.1, g_A = 2, g_V = 1: mu - m_star at T = 0	4.123387704955e-2
+form A, m_star = 0.1, k_F = 0.2, g_A = 0.5, g_V = 0: within the validity of the vacuum forces (|m(k_F)/m_star - 1| <= 0.05; 1 = yes)	0
+form A, m_star = 0.1, k_F = 0.2, g_A = 0.5, g_V = 0: T_c of 1S0 of (+)(-)	9.636707241290e-2
+form A, m_star = 0.1, k_F = 0.2, g_A = 0.5, g_V = 0: highest T_c of all other channels	4.633519594673e-3
+form A, m_star = 0.1, k_F = 0.2, g_A = 0.5, g_V = 0: gap at the Fermi surface at T = 0, 1S0 of (+)(-)	1.016697533007e-1
+form A, m_star = 0.1, k_F = 0.2, g_A = 0.5, g_V = 0: gap divided by eps_F	4.546809592719e-1
+form A, m_star = 0.1, k_F = 0.2, g_A = 0.5, g_V = 0: smallest quasi-particle energy min E_k	1.204247539653e-1
+form A, m_star = 0.1, k_F = 0.2, g_A = 0.5, g_V = 0: mu - eps_F at T = 0	-7.376996879532e-2
+form A, m_star = 0.1, k_F = 0.2, g_A = 0.5, g_V = 0: condensation energy per volume	-1.158441009476e-5
+form A, m_star = 0.1, k_F = 0.2, g_A = 0.5, g_V = 0: gap/T_c	1.055025858470e0
+form A, m_star = 0.1, k_F = 0.2, g_A = 0.5, g_V = 0: mu - m_star at T = 0	4.983682895465e-2
+form A, m_star = 0.1, k_F = 0.2, g_A = 2, g_V = 0: within the validity of the vacuum forces (|m(k_F)/m_star - 1| <= 0.05; 1 = yes)	0
+form A, m_star = 0.1, k_F = 0.2, g_A = 2, g_V = 0: T_c of 1S0 of (+)(-)	1.167119250402e-1
+form A, m_star = 0.1, k_F = 0.2, g_A = 2, g_V = 0: highest T_c of all other channels	5.068171640429e-3
+form A, m_star = 0.1, k_F = 0.2, g_A = 2, g_V = 0: gap at the Fermi surface at T = 0, 1S0 of (+)(-)	1.168374414104e-1
+form A, m_star = 0.1, k_F = 0.2, g_A = 2, g_V = 0: gap divided by eps_F	5.225129226217e-1
+form A, m_star = 0.1, k_F = 0.2, g_A = 2, g_V = 0: smallest quasi-particle energy min E_k	1.429850992374e-1
+form A, m_star = 0.1, k_F = 0.2, g_A = 2, g_V = 0: mu - eps_F at T = 0	-9.366155357609e-2
+form A, m_star = 0.1, k_F = 0.2, g_A = 2, g_V = 0: condensation energy per volume	-1.203357963510e-5
+form A, m_star = 0.1, k_F = 0.2, g_A = 2, g_V = 0: gap/T_c	1.001075437409e0
+form A, m_star = 0.1, k_F = 0.2, g_A = 2, g_V = 0: mu - m_star at T = 0	2.994524417389e-2
+form B, m_star = 0.1, k_F = 0.2, g_A = 0.5, g_V = 0: within the validity of the vacuum forces (|m(k_F)/m_star - 1| <= 0.05; 1 = yes)	0
+form B, m_star = 0.1, k_F = 0.2, g_A = 0.5, g_V = 0: T_c of 1S0 of (+)(-)	1.679028368951e-3
+form B, m_star = 0.1, k_F = 0.2, g_A = 0.5, g_V = 0: highest T_c of all other channels	8.333553062917e-6
+form B, m_star = 0.1, k_F = 0.2, g_A = 0.5, g_V = 0: gap at the Fermi surface at T = 0, 1S0 of (+)(-)	2.953240253698e-3
+form B, m_star = 0.1, k_F = 0.2, g_A = 0.5, g_V = 0: gap divided by eps_F	1.320729192231e-2
+form B, m_star = 0.1, k_F = 0.2, g_A = 0.5, g_V = 0: smallest quasi-particle energy min E_k	2.954087445287e-3
+form B, m_star = 0.1, k_F = 0.2, g_A = 0.5, g_V = 0: mu - eps_F at T = 0	-1.359903824290e-4
+form B, m_star = 0.1, k_F = 0.2, g_A = 0.5, g_V = 0: condensation energy per volume	-1.972130878409e-8
+form B, m_star = 0.1, k_F = 0.2, g_A = 0.5, g_V = 0: gap/T_c	1.758898365453e0
+form B, m_star = 0.1, k_F = 0.2, g_A = 0.5, g_V = 0: mu - m_star at T = 0	1.234708073675e-1
+form B, m_star = 0.1, k_F = 0.2, g_A = 2, g_V = 0: within the validity of the vacuum forces (|m(k_F)/m_star - 1| <= 0.05; 1 = yes)	0
+form B, m_star = 0.1, k_F = 0.2, g_A = 2, g_V = 0: T_c of 1S0 of (+)(-)	7.874308828426e-3
+form B, m_star = 0.1, k_F = 0.2, g_A = 2, g_V = 0: highest T_c of all other channels	0.000000000000e0
+form B, m_star = 0.1, k_F = 0.2, g_A = 2, g_V = 0: gap at the Fermi surface at T = 0, 1S0 of (+)(-)	1.351442191569e-2
+form B, m_star = 0.1, k_F = 0.2, g_A = 2, g_V = 0: gap divided by eps_F	6.043833216017e-2
+form B, m_star = 0.1, k_F = 0.2, g_A = 2, g_V = 0: smallest quasi-particle energy min E_k	1.356890149243e-2
+form B, m_star = 0.1, k_F = 0.2, g_A = 2, g_V = 0: mu - eps_F at T = 0	-1.984391402973e-3
+form B, m_star = 0.1, k_F = 0.2, g_A = 2, g_V = 0: condensation energy per volume	-4.041603789893e-7
+form B, m_star = 0.1, k_F = 0.2, g_A = 2, g_V = 0: gap/T_c	1.716267701731e0
+form B, m_star = 0.1, k_F = 0.2, g_A = 2, g_V = 0: mu - m_star at T = 0	1.216224063470e-1
+form A, m_star = 0.1, k_F = 0.2, g_A = 0.5, g_V = 1: within the validity of the vacuum forces (|m(k_F)/m_star - 1| <= 0.05; 1 = yes)	0
+form A, m_star = 0.1, k_F = 0.2, g_A = 0.5, g_V = 1: T_c of 1S0 of (+)(-)	1.028259164746e-1
+form A, m_star = 0.1, k_F = 0.2, g_A = 0.5, g_V = 1: highest T_c of all other channels	5.905703796549e-3
+form A, m_star = 0.1, k_F = 0.2, g_A = 0.5, g_V = 1: gap at the Fermi surface at T = 0, 1S0 of (+)(-)	1.066304673356e-1
+form A, m_star = 0.1, k_F = 0.2, g_A = 0.5, g_V = 1: gap divided by eps_F	4.768659468698e-1
+form A, m_star = 0.1, k_F = 0.2, g_A = 0.5, g_V = 1: smallest quasi-particle energy min E_k	1.277053881610e-1
+form A, m_star = 0.1, k_F = 0.2, g_A = 0.5, g_V = 1: mu - eps_F at T = 0	-7.997949215931e-2
+form A, m_star = 0.1, k_F = 0.2, g_A = 0.5, g_V = 1: condensation energy per volume	-1.184450359468e-5
+form A, m_star = 0.1, k_F = 0.2, g_A = 0.5, g_V = 1: gap/T_c	1.036999921726e0
+form A, m_star = 0.1, k_F = 0.2, g_A = 0.5, g_V = 1: mu - m_star at T = 0	4.362730559067e-2
+form A, m_star = 0.1, k_F = 0.2, g_A = 2, g_V = 1: within the validity of the vacuum forces (|m(k_F)/m_star - 1| <= 0.05; 1 = yes)	0
+form A, m_star = 0.1, k_F = 0.2, g_A = 2, g_V = 1: T_c of 1S0 of (+)(-)	1.231454960515e-1
+form A, m_star = 0.1, k_F = 0.2, g_A = 2, g_V = 1: highest T_c of all other channels	6.399827571598e-3
+form A, m_star = 0.1, k_F = 0.2, g_A = 2, g_V = 1: gap at the Fermi surface at T = 0, 1S0 of (+)(-)	1.215300465356e-1
+form A, m_star = 0.1, k_F = 0.2, g_A = 2, g_V = 1: gap divided by eps_F	5.434988907246e-1
+form A, m_star = 0.1, k_F = 0.2, g_A = 2, g_V = 1: smallest quasi-particle energy min E_k	1.501988540682e-1
+form A, m_star = 0.1, k_F = 0.2, g_A = 2, g_V = 1: mu - eps_F at T = 0	-1.002138125875e-1
+form A, m_star = 0.1, k_F = 0.2, g_A = 2, g_V = 1: condensation energy per volume	-1.204345299970e-5
+form A, m_star = 0.1, k_F = 0.2, g_A = 2, g_V = 1: gap/T_c	9.868817815695e-1
+form A, m_star = 0.1, k_F = 0.2, g_A = 2, g_V = 1: mu - m_star at T = 0	2.339298516250e-2
+form B, m_star = 0.1, k_F = 0.2, g_A = 0.5, g_V = 1: within the validity of the vacuum forces (|m(k_F)/m_star - 1| <= 0.05; 1 = yes)	0
+form B, m_star = 0.1, k_F = 0.2, g_A = 0.5, g_V = 1: T_c of 1S0 of (+)(-)	3.084662192275e-3
+form B, m_star = 0.1, k_F = 0.2, g_A = 0.5, g_V = 1: highest T_c of all other channels	1.013199160964e-6
+form B, m_star = 0.1, k_F = 0.2, g_A = 0.5, g_V = 1: gap at the Fermi surface at T = 0, 1S0 of (+)(-)	5.422287050923e-3
+form B, m_star = 0.1, k_F = 0.2, g_A = 0.5, g_V = 1: gap divided by eps_F	2.424920487876e-2
+form B, m_star = 0.1, k_F = 0.2, g_A = 0.5, g_V = 1: smallest quasi-particle energy min E_k	5.426909991959e-3
+form B, m_star = 0.1, k_F = 0.2, g_A = 0.5, g_V = 1: mu - eps_F at T = 0	-3.902769217118e-4
+form B, m_star = 0.1, k_F = 0.2, g_A = 0.5, g_V = 1: condensation energy per volume	-6.598362927570e-8
+form B, m_star = 0.1, k_F = 0.2, g_A = 0.5, g_V = 1: gap/T_c	1.757821995712e0
+form B, m_star = 0.1, k_F = 0.2, g_A = 0.5, g_V = 1: mu - m_star at T = 0	1.232165208283e-1
+form B, m_star = 0.1, k_F = 0.2, g_A = 2, g_V = 1: within the validity of the vacuum forces (|m(k_F)/m_star - 1| <= 0.05; 1 = yes)	0
+form B, m_star = 0.1, k_F = 0.2, g_A = 2, g_V = 1: T_c of 1S0 of (+)(-)	1.052031393002e-2
+form B, m_star = 0.1, k_F = 0.2, g_A = 2, g_V = 1: highest T_c of all other channels	2.636183337205e-6
+form B, m_star = 0.1, k_F = 0.2, g_A = 2, g_V = 1: gap at the Fermi surface at T = 0, 1S0 of (+)(-)	1.786468840401e-2
+form B, m_star = 0.1, k_F = 0.2, g_A = 2, g_V = 1: gap divided by eps_F	7.989331533644e-2
+form B, m_star = 0.1, k_F = 0.2, g_A = 2, g_V = 1: smallest quasi-particle energy min E_k	1.797800265381e-2
+form B, m_star = 0.1, k_F = 0.2, g_A = 2, g_V = 1: mu - eps_F at T = 0	-3.212112857463e-3
+form B, m_star = 0.1, k_F = 0.2, g_A = 2, g_V = 1: condensation energy per volume	-6.943361593657e-7
+form B, m_star = 0.1, k_F = 0.2, g_A = 2, g_V = 1: gap/T_c	1.698113623115e0
+form B, m_star = 0.1, k_F = 0.2, g_A = 2, g_V = 1: mu - m_star at T = 0	1.203946848925e-1
+form A, m_star = 0.1, k_F = 0.3, g_A = 0.5, g_V = 0: within the validity of the vacuum forces (|m(k_F)/m_star - 1| <= 0.05; 1 = yes)	0
+form A, m_star = 0.1, k_F = 0.3, g_A = 0.5, g_V = 0: T_c of 1S0 of (+)(-)	1.285733062921e-1
+form A, m_star = 0.1, k_F = 0.3, g_A = 0.5, g_V = 0: highest T_c of all other channels	1.463204617957e-2
+form A, m_star = 0.1, k_F = 0.3, g_A = 0.5, g_V = 0: gap at the Fermi surface at T = 0, 1S0 of (+)(-)	1.579591064783e-1
+form A, m_star = 0.1, k_F = 0.3, g_A = 0.5, g_V = 0: gap divided by eps_F	4.995105536364e-1
+form A, m_star = 0.1, k_F = 0.3, g_A = 0.5, g_V = 0: smallest quasi-particle energy min E_k	1.836186008153e-1
+form A, m_star = 0.1, k_F = 0.3, g_A = 0.5, g_V = 0: mu - eps_F at T = 0	-9.724581717788e-2
+form A, m_star = 0.1, k_F = 0.3, g_A = 0.5, g_V = 0: condensation energy per volume	-7.086061038261e-5
+form A, m_star = 0.1, k_F = 0.3, g_A = 0.5, g_V = 0: gap/T_c	1.228552885771e0
+form A, m_star = 0.1, k_F = 0.3, g_A = 0.5, g_V = 0: mu - m_star at T = 0	1.189819488390e-1
+form A, m_star = 0.1, k_F = 0.3, g_A = 2, g_V = 0: within the validity of the vacuum forces (|m(k_F)/m_star - 1| <= 0.05; 1 = yes)	0
+form A, m_star = 0.1, k_F = 0.3, g_A = 2, g_V = 0: T_c of 1S0 of (+)(-)	1.476070275920e-1
+form A, m_star = 0.1, k_F = 0.3, g_A = 2, g_V = 0: highest T_c of all other channels	1.722920810089e-2
+form A, m_star = 0.1, k_F = 0.3, g_A = 2, g_V = 0: gap at the Fermi surface at T = 0, 1S0 of (+)(-)	1.786839480272e-1
+form A, m_star = 0.1, k_F = 0.3, g_A = 2, g_V = 0: gap divided by eps_F	5.650482570773e-1
+form A, m_star = 0.1, k_F = 0.3, g_A = 2, g_V = 0: smallest quasi-particle energy min E_k	2.122068606146e-1
+form A, m_star = 0.1, k_F = 0.3, g_A = 2, g_V = 0: mu - eps_F at T = 0	-1.184228793641e-1
+form A, m_star = 0.1, k_F = 0.3, g_A = 2, g_V = 0: condensation energy per volume	-7.769567859463e-5
+form A, m_star = 0.1, k_F = 0.3, g_A = 2, g_V = 0: gap/T_c	1.210538217199e0
+form A, m_star = 0.1, k_F = 0.3, g_A = 2, g_V = 0: mu - m_star at T = 0	9.780488665274e-2
+form B, m_star = 0.1, k_F = 0.3, g_A = 0.5, g_V = 0: within the validity of the vacuum forces (|m(k_F)/m_star - 1| <= 0.05; 1 = yes)	0
+form B, m_star = 0.1, k_F = 0.3, g_A = 0.5, g_V = 0: T_c of 1S0 of (+)(-)	9.773703998084e-3
+form B, m_star = 0.1, k_F = 0.3, g_A = 0.5, g_V = 0: highest T_c of all other channels	2.106189143739e-5
+form B, m_star = 0.1, k_F = 0.3, g_A = 0.5, g_V = 0: gap at the Fermi surface at T = 0, 1S0 of (+)(-)	1.670501786446e-2
+form B, m_star = 0.1, k_F = 0.3, g_A = 0.5, g_V = 0: gap divided by eps_F	5.282590480548e-2
+form B, m_star = 0.1, k_F = 0.3, g_A = 0.5, g_V = 0: smallest quasi-particle energy min E_k	1.675462148015e-2
+form B, m_star = 0.1, k_F = 0.3, g_A = 0.5, g_V = 0: mu - eps_F at T = 0	-2.406252328933e-3
+form B, m_star = 0.1, k_F = 0.3, g_A = 0.5, g_V = 0: condensation energy per volume	-1.321450880050e-6
+form B, m_star = 0.1, k_F = 0.3, g_A = 0.5, g_V = 0: gap/T_c	1.709179842947e0
+form B, m_star = 0.1, k_F = 0.3, g_A = 0.5, g_V = 0: mu - m_star at T = 0	2.138215136879e-1
+form B, m_star = 0.1, k_F = 0.3, g_A = 2, g_V = 0: within the validity of the vacuum forces (|m(k_F)/m_star - 1| <= 0.05; 1 = yes)	0
+form B, m_star = 0.1, k_F = 0.3, g_A = 2, g_V = 0: T_c of 1S0 of (+)(-)	2.447556950270e-2
+form B, m_star = 0.1, k_F = 0.3, g_A = 2, g_V = 0: highest T_c of all other channels	8.319200677128e-6
+form B, m_star = 0.1, k_F = 0.3, g_A = 2, g_V = 0: gap at the Fermi surface at T = 0, 1S0 of (+)(-)	3.972173278532e-2
+form B, m_star = 0.1, k_F = 0.3, g_A = 2, g_V = 0: gap divided by eps_F	1.256111482102e-1
+form B, m_star = 0.1, k_F = 0.3, g_A = 2, g_V = 0: smallest quasi-particle energy min E_k	4.019055315981e-2
+form B, m_star = 0.1, k_F = 0.3, g_A = 2, g_V = 0: mu - eps_F at T = 0	-9.979687261453e-3
+form B, m_star = 0.1, k_F = 0.3, g_A = 2, g_V = 0: condensation energy per volume	-7.090362163043e-6
+form B, m_star = 0.1, k_F = 0.3, g_A = 2, g_V = 0: gap/T_c	1.622913525299e0
+form B, m_star = 0.1, k_F = 0.3, g_A = 2, g_V = 0: mu - m_star at T = 0	2.062480787554e-1
+form A, m_star = 0.1, k_F = 0.3, g_A = 0.5, g_V = 1: within the validity of the vacuum forces (|m(k_F)/m_star - 1| <= 0.05; 1 = yes)	0
+form A, m_star = 0.1, k_F = 0.3, g_A = 0.5, g_V = 1: T_c of 1S0 of (+)(-)	1.345366595287e-1
+form A, m_star = 0.1, k_F = 0.3, g_A = 0.5, g_V = 1: highest T_c of all other channels	1.683020026826e-2
+form A, m_star = 0.1, k_F = 0.3, g_A = 0.5, g_V = 1: gap at the Fermi surface at T = 0, 1S0 of (+)(-)	1.645357688465e-1
+form A, m_star = 0.1, k_F = 0.3, g_A = 0.5, g_V = 1: gap divided by eps_F	5.203077861218e-1
+form A, m_star = 0.1, k_F = 0.3, g_A = 0.5, g_V = 1: smallest quasi-particle energy min E_k	1.925514813752e-1
+form A, m_star = 0.1, k_F = 0.3, g_A = 0.5, g_V = 1: mu - eps_F at T = 0	-1.037511250543e-1
+form A, m_star = 0.1, k_F = 0.3, g_A = 0.5, g_V = 1: condensation energy per volume	-7.347246607941e-5
+form A, m_star = 0.1, k_F = 0.3, g_A = 0.5, g_V = 1: gap/T_c	1.222980928937e0
+form A, m_star = 0.1, k_F = 0.3, g_A = 0.5, g_V = 1: mu - m_star at T = 0	1.124766409625e-1
+form A, m_star = 0.1, k_F = 0.3, g_A = 2, g_V = 1: within the validity of the vacuum forces (|m(k_F)/m_star - 1| <= 0.05; 1 = yes)	0
+form A, m_star = 0.1, k_F = 0.3, g_A = 2, g_V = 1: T_c of 1S0 of (+)(-)	1.534282889063e-1
+form A, m_star = 0.1, k_F = 0.3, g_A = 2, g_V = 1: highest T_c of all other channels	1.953964487758e-2
+form A, m_star = 0.1, k_F = 0.3, g_A = 2, g_V = 1: gap at the Fermi surface at T = 0, 1S0 of (+)(-)	1.850315726686e-1
+form A, m_star = 0.1, k_F = 0.3, g_A = 2, g_V = 1: gap divided by eps_F	5.851212086757e-1
+form A, m_star = 0.1, k_F = 0.3, g_A = 2, g_V = 1: smallest quasi-particle energy min E_k	2.211564677708e-1
+form A, m_star = 0.1, k_F = 0.3, g_A = 2, g_V = 1: mu - eps_F at T = 0	-1.251680597794e-1
+form A, m_star = 0.1, k_F = 0.3, g_A = 2, g_V = 1: condensation energy per volume	-7.917816912968e-5
+form A, m_star = 0.1, k_F = 0.3, g_A = 2, g_V = 1: gap/T_c	1.205980813496e0
+form A, m_star = 0.1, k_F = 0.3, g_A = 2, g_V = 1: mu - m_star at T = 0	9.105970623744e-2
+form B, m_star = 0.1, k_F = 0.3, g_A = 0.5, g_V = 1: within the validity of the vacuum forces (|m(k_F)/m_star - 1| <= 0.05; 1 = yes)	0
+form B, m_star = 0.1, k_F = 0.3, g_A = 0.5, g_V = 1: T_c of 1S0 of (+)(-)	1.347552159392e-2
+form B, m_star = 0.1, k_F = 0.3, g_A = 0.5, g_V = 1: highest T_c of all other channels	2.397159602851e-6
+form B, m_star = 0.1, k_F = 0.3, g_A = 0.5, g_V = 1: gap at the Fermi surface at T = 0, 1S0 of (+)(-)	2.279326722097e-2
+form B, m_star = 0.1, k_F = 0.3, g_A = 0.5, g_V = 1: gap divided by eps_F	7.207863973511e-2
+form B, m_star = 0.1, k_F = 0.3, g_A = 0.5, g_V = 1: smallest quasi-particle energy min E_k	2.290070509400e-2
+form B, m_star = 0.1, k_F = 0.3, g_A = 0.5, g_V = 1: mu - eps_F at T = 0	-3.986880364449e-3
+form B, m_star = 0.1, k_F = 0.3, g_A = 0.5, g_V = 1: condensation energy per volume	-2.426355547185e-6
+form B, m_star = 0.1, k_F = 0.3, g_A = 0.5, g_V = 1: gap/T_c	1.691457140423e0
+form B, m_star = 0.1, k_F = 0.3, g_A = 0.5, g_V = 1: mu - m_star at T = 0	2.122408856524e-1
+form B, m_star = 0.1, k_F = 0.3, g_A = 2, g_V = 1: within the validity of the vacuum forces (|m(k_F)/m_star - 1| <= 0.05; 1 = yes)	0
+form B, m_star = 0.1, k_F = 0.3, g_A = 2, g_V = 1: T_c of 1S0 of (+)(-)	2.929759875547e-2
+form B, m_star = 0.1, k_F = 0.3, g_A = 2, g_V = 1: highest T_c of all other channels	6.765776716837e-5
+form B, m_star = 0.1, k_F = 0.3, g_A = 2, g_V = 1: gap at the Fermi surface at T = 0, 1S0 of (+)(-)	4.684565096243e-2
+form B, m_star = 0.1, k_F = 0.3, g_A = 2, g_V = 1: gap divided by eps_F	1.481389555145e-1
+form B, m_star = 0.1, k_F = 0.3, g_A = 2, g_V = 1: smallest quasi-particle energy min E_k	4.754610645991e-2
+form B, m_star = 0.1, k_F = 0.3, g_A = 2, g_V = 1: mu - eps_F at T = 0	-1.303708861748e-2
+form B, m_star = 0.1, k_F = 0.3, g_A = 2, g_V = 1: condensation energy per volume	-9.649903045158e-6
+form B, m_star = 0.1, k_F = 0.3, g_A = 2, g_V = 1: gap/T_c	1.598958718543e0
+form B, m_star = 0.1, k_F = 0.3, g_A = 2, g_V = 1: mu - m_star at T = 0	2.031906773994e-1
+m_star = 0.3: G	1.132705721024e1
+m_star = 0.3: f	6.619633373836e-2
+m_star = 0.3, k_F = 0.05: m(k_F)/m_star - 1 (normal state)	-1.595147e-3
+m_star = 0.3, k_F = 0.05: eps_F	3.041381265149e-1
+m_star = 0.3, k_F = 0.1: m(k_F)/m_star - 1 (normal state)	-1.259718e-2
+m_star = 0.3, k_F = 0.1: eps_F	3.162277660168e-1
+m_star = 0.3, k_F = 0.2: m(k_F)/m_star - 1 (normal state)	-1.000485e-1
+m_star = 0.3, k_F = 0.2: eps_F	3.605551275464e-1
+m_star = 0.3, k_F = 0.3: m(k_F)/m_star - 1 (normal state)	-3.718740e-1
+m_star = 0.3, k_F = 0.3: eps_F	4.242640687119e-1
+form A, m_star = 0.3, k_F = 0.05, g_A = 0.5, g_V = 0: within the validity of the vacuum forces (|m(k_F)/m_star - 1| <= 0.05; 1 = yes)	1
+form A, m_star = 0.3, k_F = 0.05, g_A = 0.5, g_V = 0: T_c of 1S0 of (+)(-)	9.703987615021e-3
+form A, m_star = 0.3, k_F = 0.05, g_A = 0.5, g_V = 0: highest T_c of all other channels	0.000000000000e0
+form A, m_star = 0.3, k_F = 0.05, g_A = 0.5, g_V = 0: gap at the Fermi surface at T = 0, 1S0 of (+)(-)	5.346723493564e-3
+form A, m_star = 0.3, k_F = 0.05, g_A = 0.5, g_V = 0: gap divided by eps_F	1.757991855487e-2
+form A, m_star = 0.3, k_F = 0.05, g_A = 0.5, g_V = 0: smallest quasi-particle energy min E_k	5.722504177594e-3
+form A, m_star = 0.3, k_F = 0.05, g_A = 0.5, g_V = 0: mu - eps_F at T = 0	-5.965374351356e-3
+form A, m_star = 0.3, k_F = 0.05, g_A = 0.5, g_V = 0: condensation energy per volume	-4.544761233516e-9
+form A, m_star = 0.3, k_F = 0.05, g_A = 0.5, g_V = 0: gap/T_c	5.509821019648e-1
+form A, m_star = 0.3, k_F = 0.05, g_A = 0.5, g_V = 0: mu - m_star at T = 0	-1.827247836445e-3
+form A, m_star = 0.3, k_F = 0.05, g_A = 2, g_V = 0: within the validity of the vacuum forces (|m(k_F)/m_star - 1| <= 0.05; 1 = yes)	1
+form A, m_star = 0.3, k_F = 0.05, g_A = 2, g_V = 0: T_c of 1S0 of (+)(-)	2.746890189123e-2
+form A, m_star = 0.3, k_F = 0.05, g_A = 2, g_V = 0: highest T_c of all other channels	0.000000000000e0
+form A, m_star = 0.3, k_F = 0.05, g_A = 2, g_V = 0: gap at the Fermi surface at T = 0, 1S0 of (+)(-)	8.098814938711e-3
+form A, m_star = 0.3, k_F = 0.05, g_A = 2, g_V = 0: gap divided by eps_F	2.662873948595e-2
+form A, m_star = 0.3, k_F = 0.05, g_A = 2, g_V = 0: smallest quasi-particle energy min E_k	1.512855044229e-2
+form A, m_star = 0.3, k_F = 0.05, g_A = 2, g_V = 0: mu - eps_F at T = 0	-1.685142704422e-2
+form A, m_star = 0.3, k_F = 0.05, g_A = 2, g_V = 0: condensation energy per volume	-2.754762152302e-9
+form A, m_star = 0.3, k_F = 0.05, g_A = 2, g_V = 0: gap/T_c	2.948357735879e-1
+form A, m_star = 0.3, k_F = 0.05, g_A = 2, g_V = 0: mu - m_star at T = 0	-1.271330052931e-2
+form B, m_star = 0.3, k_F = 0.05, g_A = 0.5, g_V = 0: within the validity of the vacuum forces (|m(k_F)/m_star - 1| <= 0.05; 1 = yes)	1
+form B, m_star = 0.3, k_F = 0.05, g_A = 0.5, g_V = 0: T_c of 1S0 of (+)(-)	1.397250189517e-4
+form B, m_star = 0.3, k_F = 0.05, g_A = 0.5, g_V = 0: highest T_c of all other channels	0.000000000000e0
+form B, m_star = 0.3, k_F = 0.05, g_A = 0.5, g_V = 0: gap at the Fermi surface at T = 0, 1S0 of (+)(-)	2.442329675242e-4
+form B, m_star = 0.3, k_F = 0.05, g_A = 0.5, g_V = 0: gap divided by eps_F	8.030330505513e-4
+form B, m_star = 0.3, k_F = 0.05, g_A = 0.5, g_V = 0: smallest quasi-particle energy min E_k	2.442655191853e-4
+form B, m_star = 0.3, k_F = 0.05, g_A = 0.5, g_V = 0: mu - eps_F at T = 0	-1.812105424936e-5
+form B, m_star = 0.3, k_F = 0.05, g_A = 0.5, g_V = 0: condensation energy per volume	-4.581327176406e-11
+form B, m_star = 0.3, k_F = 0.05, g_A = 0.5, g_V = 0: gap/T_c	1.747954441922e0
+form B, m_star = 0.3, k_F = 0.05, g_A = 0.5, g_V = 0: mu - m_star at T = 0	4.120005460662e-3
+form B, m_star = 0.3, k_F = 0.05, g_A = 2, g_V = 0: within the validity of the vacuum forces (|m(k_F)/m_star - 1| <= 0.05; 1 = yes)	1
+form B, m_star = 0.3, k_F = 0.05, g_A = 2, g_V = 0: T_c of 1S0 of (+)(-)	2.592943254399e-3
+form B, m_star = 0.3, k_F = 0.05, g_A = 2, g_V = 0: highest T_c of all other channels	0.000000000000e0
+form B, m_star = 0.3, k_F = 0.05, g_A = 2, g_V = 0: gap at the Fermi surface at T = 0, 1S0 of (+)(-)	2.886241370229e-3
+form B, m_star = 0.3, k_F = 0.05, g_A = 2, g_V = 0: gap divided by eps_F	9.489903167689e-3
+form B, m_star = 0.3, k_F = 0.05, g_A = 2, g_V = 0: smallest quasi-particle energy min E_k	2.901189018762e-3
+form B, m_star = 0.3, k_F = 0.05, g_A = 2, g_V = 0: mu - eps_F at T = 0	-1.614302637048e-3
+form B, m_star = 0.3, k_F = 0.05, g_A = 2, g_V = 0: condensation energy per volume	-4.773634259130e-9
+form B, m_star = 0.3, k_F = 0.05, g_A = 2, g_V = 0: gap/T_c	1.113113973988e0
+form B, m_star = 0.3, k_F = 0.05, g_A = 2, g_V = 0: mu - m_star at T = 0	2.523823877863e-3
+form A, m_star = 0.3, k_F = 0.05, g_A = 0.5, g_V = 1: within the validity of the vacuum forces (|m(k_F)/m_star - 1| <= 0.05; 1 = yes)	1
+form A, m_star = 0.3, k_F = 0.05, g_A = 0.5, g_V = 1: T_c of 1S0 of (+)(-)	1.464989564766e-2
+form A, m_star = 0.3, k_F = 0.05, g_A = 0.5, g_V = 1: highest T_c of all other channels	1.553886695072e-7
+form A, m_star = 0.3, k_F = 0.05, g_A = 0.5, g_V = 1: gap at the Fermi surface at T = 0, 1S0 of (+)(-)	6.373996612795e-3
+form A, m_star = 0.3, k_F = 0.05, g_A = 0.5, g_V = 1: gap divided by eps_F	2.095757176463e-2
+form A, m_star = 0.3, k_F = 0.05, g_A = 0.5, g_V = 1: smallest quasi-particle energy min E_k	8.061500759891e-3
+form A, m_star = 0.3, k_F = 0.05, g_A = 0.5, g_V = 1: mu - eps_F at T = 0	-8.935450126995e-3
+form A, m_star = 0.3, k_F = 0.05, g_A = 0.5, g_V = 1: condensation energy per volume	-3.747396224931e-9
+form A, m_star = 0.3, k_F = 0.05, g_A = 0.5, g_V = 1: gap/T_c	4.350881921683e-1
+form A, m_star = 0.3, k_F = 0.05, g_A = 0.5, g_V = 1: mu - m_star at T = 0	-4.797323612084e-3
+form A, m_star = 0.3, k_F = 0.05, g_A = 2, g_V = 1: within the validity of the vacuum forces (|m(k_F)/m_star - 1| <= 0.05; 1 = yes)	1
+form A, m_star = 0.3, k_F = 0.05, g_A = 2, g_V = 1: T_c of 1S0 of (+)(-)	3.403859444999e-2
+form A, m_star = 0.3, k_F = 0.05, g_A = 2, g_V = 1: highest T_c of all other channels	0.000000000000e0
+form A, m_star = 0.3, k_F = 0.05, g_A = 2, g_V = 1: gap at the Fermi surface at T = 0, 1S0 of (+)(-)	8.840733175209e-3
+form A, m_star = 0.3, k_F = 0.05, g_A = 2, g_V = 1: gap divided by eps_F	2.906815162083e-2
+form A, m_star = 0.3, k_F = 0.05, g_A = 2, g_V = 1: smallest quasi-particle energy min E_k	1.919972711256e-2
+form A, m_star = 0.3, k_F = 0.05, g_A = 2, g_V = 1: mu - eps_F at T = 0	-2.112186363148e-2
+form A, m_star = 0.3, k_F = 0.05, g_A = 2, g_V = 1: condensation energy per volume	-2.521650111334e-9
+form A, m_star = 0.3, k_F = 0.05, g_A = 2, g_V = 1: gap/T_c	2.597267401331e-1
+form A, m_star = 0.3, k_F = 0.05, g_A = 2, g_V = 1: mu - m_star at T = 0	-1.698373711657e-2
+form B, m_star = 0.3, k_F = 0.05, g_A = 0.5, g_V = 1: within the validity of the vacuum forces (|m(k_F)/m_star - 1| <= 0.05; 1 = yes)	1
+form B, m_star = 0.3, k_F = 0.05, g_A = 0.5, g_V = 1: T_c of 1S0 of (+)(-)	4.870561380638e-4
+form B, m_star = 0.3, k_F = 0.05, g_A = 0.5, g_V = 1: highest T_c of all other channels	0.000000000000e0
+form B, m_star = 0.3, k_F = 0.05, g_A = 0.5, g_V = 1: gap at the Fermi surface at T = 0, 1S0 of (+)(-)	8.195512332055e-4
+form B, m_star = 0.3, k_F = 0.05, g_A = 0.5, g_V = 1: gap divided by eps_F	2.694667855677e-3
+form B, m_star = 0.3, k_F = 0.05, g_A = 0.5, g_V = 1: smallest quasi-particle energy min E_k	8.213195364682e-4
+form B, m_star = 0.3, k_F = 0.05, g_A = 0.5, g_V = 1: mu - eps_F at T = 0	-1.461490393880e-4
+form B, m_star = 0.3, k_F = 0.05, g_A = 0.5, g_V = 1: condensation energy per volume	-5.033801166604e-10
+form B, m_star = 0.3, k_F = 0.05, g_A = 0.5, g_V = 1: gap/T_c	1.682662775719e0
+form B, m_star = 0.3, k_F = 0.05, g_A = 0.5, g_V = 1: mu - m_star at T = 0	3.991977475523e-3
+form B, m_star = 0.3, k_F = 0.05, g_A = 2, g_V = 1: within the validity of the vacuum forces (|m(k_F)/m_star - 1| <= 0.05; 1 = yes)	1
+form B, m_star = 0.3, k_F = 0.05, g_A = 2, g_V = 1: T_c of 1S0 of (+)(-)	4.917324570244e-3
+form B, m_star = 0.3, k_F = 0.05, g_A = 2, g_V = 1: highest T_c of all other channels	0.000000000000e0
+form B, m_star = 0.3, k_F = 0.05, g_A = 2, g_V = 1: gap at the Fermi surface at T = 0, 1S0 of (+)(-)	4.092608985934e-3
+form B, m_star = 0.3, k_F = 0.05, g_A = 2, g_V = 1: gap divided by eps_F	1.345641545449e-2
+form B, m_star = 0.3, k_F = 0.05, g_A = 2, g_V = 1: smallest quasi-particle energy min E_k	4.154324598781e-3
+form B, m_star = 0.3, k_F = 0.05, g_A = 2, g_V = 1: mu - eps_F at T = 0	-3.144248282758e-3
+form B, m_star = 0.3, k_F = 0.05, g_A = 2, g_V = 1: condensation energy per volume	-6.344850439135e-9
+form B, m_star = 0.3, k_F = 0.05, g_A = 2, g_V = 1: gap/T_c	8.322836793608e-1
+form B, m_star = 0.3, k_F = 0.05, g_A = 2, g_V = 1: mu - m_star at T = 0	9.938782321525e-4
+form A, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 0: within the validity of the vacuum forces (|m(k_F)/m_star - 1| <= 0.05; 1 = yes)	1
+form A, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 0: T_c of 1S0 of (+)(-)	1.874360232977e-2
+form A, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 0: highest T_c of all other channels	4.180137454776e-8
+form A, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 0: gap at the Fermi surface at T = 0, 1S0 of (+)(-)	1.607617925571e-2
+form A, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 0: gap divided by eps_F	5.083734252119e-2
+form A, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 0: smallest quasi-particle energy min E_k	1.663034851917e-2
+form A, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 0: mu - eps_F at T = 0	-1.236676938579e-2
+form A, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 0: condensation energy per volume	-1.992413311203e-7
+form A, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 0: gap/T_c	8.576888782032e-1
+form A, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 0: mu - m_star at T = 0	3.860996631046e-3
+form A, m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 0: within the validity of the vacuum forces (|m(k_F)/m_star - 1| <= 0.05; 1 = yes)	1
+form A, m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 0: T_c of 1S0 of (+)(-)	3.675469453288e-2
+form A, m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 0: highest T_c of all other channels	0.000000000000e0
+form A, m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 0: gap at the Fermi surface at T = 0, 1S0 of (+)(-)	2.265077601642e-2
+form A, m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 0: gap divided by eps_F	7.162804298220e-2
+form A, m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 0: smallest quasi-particle energy min E_k	2.519449847020e-2
+form A, m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 0: mu - eps_F at T = 0	-2.479793064891e-2
+form A, m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 0: condensation energy per volume	-1.569636236189e-7
+form A, m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 0: gap/T_c	6.162689230394e-1
+form A, m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 0: mu - m_star at T = 0	-8.570164632075e-3
+form B, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 0: within the validity of the vacuum forces (|m(k_F)/m_star - 1| <= 0.05; 1 = yes)	1
+form B, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 0: T_c of 1S0 of (+)(-)	2.058244210965e-3
+form B, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 0: highest T_c of all other channels	8.348004681081e-8
+form B, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 0: gap at the Fermi surface at T = 0, 1S0 of (+)(-)	3.370133548284e-3
+form B, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 0: gap divided by eps_F	1.065729803152e-2
+form B, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 0: smallest quasi-particle energy min E_k	3.374139839750e-3
+form B, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 0: mu - eps_F at T = 0	-7.280902159011e-4
+form B, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 0: condensation energy per volume	-1.760608281958e-8
+form B, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 0: gap/T_c	1.637382741236e0
+form B, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 0: mu - m_star at T = 0	1.549967580094e-2
+form B, m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 0: within the validity of the vacuum forces (|m(k_F)/m_star - 1| <= 0.05; 1 = yes)	1
+form B, m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 0: T_c of 1S0 of (+)(-)	9.297404378498e-3
+form B, m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 0: highest T_c of all other channels	0.000000000000e0
+form B, m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 0: gap at the Fermi surface at T = 0, 1S0 of (+)(-)	1.086364806267e-2
+form B, m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 0: gap divided by eps_F	3.435387157650e-2
+form B, m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 0: smallest quasi-particle energy min E_k	1.100990175556e-2
+form B, m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 0: mu - eps_F at T = 0	-5.784606296061e-3
+form B, m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 0: condensation energy per volume	-1.421861116176e-7
+form B, m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 0: gap/T_c	1.168460316493e0
+form B, m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 0: mu - m_star at T = 0	1.044315972078e-2
+form A, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1: within the validity of the vacuum forces (|m(k_F)/m_star - 1| <= 0.05; 1 = yes)	1
+form A, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1: T_c of 1S0 of (+)(-)	2.384474565791e-2
+form A, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1: highest T_c of all other channels	4.410600954212e-6
+form A, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1: gap at the Fermi surface at T = 0, 1S0 of (+)(-)	1.825453672397e-2
+form A, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1: gap divided by eps_F	5.772591367893e-2
+form A, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1: smallest quasi-particle energy min E_k	1.906532974316e-2
+form A, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1: mu - eps_F at T = 0	-1.584116221918e-2
+form A, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1: condensation energy per volume	-1.898850033839e-7
+form A, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1: gap/T_c	7.655580389013e-1
+form A, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1: mu - m_star at T = 0	3.866037976581e-4
+form A, m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1: within the validity of the vacuum forces (|m(k_F)/m_star - 1| <= 0.05; 1 = yes)	1
+form A, m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1: T_c of 1S0 of (+)(-)	4.303739144076e-2
+form A, m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1: highest T_c of all other channels	1.919413738504e-7
+form A, m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1: gap at the Fermi surface at T = 0, 1S0 of (+)(-)	2.445015904670e-2
+form A, m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1: gap divided by eps_F	7.731819174093e-2
+form A, m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1: smallest quasi-particle energy min E_k	2.867185396856e-2
+form A, m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1: mu - eps_F at T = 0	-2.923689494071e-2
+form A, m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1: condensation energy per volume	-1.468002852828e-7
+form A, m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1: gap/T_c	5.681143356552e-1
+form A, m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1: mu - m_star at T = 0	-1.300912892387e-2
+form B, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1: within the validity of the vacuum forces (|m(k_F)/m_star - 1| <= 0.05; 1 = yes)	1
+form B, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1: T_c of 1S0 of (+)(-)	3.458093982149e-3
+form B, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1: highest T_c of all other channels	0.000000000000e0
+form B, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1: gap at the Fermi surface at T = 0, 1S0 of (+)(-)	5.330188079942e-3
+form B, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1: gap divided by eps_F	1.685553468970e-2
+form B, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1: smallest quasi-particle energy min E_k	5.347017511619e-3
+form B, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1: mu - eps_F at T = 0	-1.582304989937e-3
+form B, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1: condensation energy per volume	-4.237553191757e-8
+form B, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1: gap/T_c	1.541365881742e0
+form B, m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1: mu - m_star at T = 0	1.464546102690e-2
+form B, m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1: within the validity of the vacuum forces (|m(k_F)/m_star - 1| <= 0.05; 1 = yes)	1
+form B, m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1: T_c of 1S0 of (+)(-)	1.273570385959e-2
+form B, m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1: highest T_c of all other channels	0.000000000000e0
+form B, m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1: gap at the Fermi surface at T = 0, 1S0 of (+)(-)	1.312587008869e-2
+form B, m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1: gap divided by eps_F	4.150764575175e-2
+form B, m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1: smallest quasi-particle energy min E_k	1.335058043141e-2
+form B, m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1: mu - eps_F at T = 0	-8.196539311753e-3
+form B, m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1: condensation energy per volume	-1.806339222603e-7
+form B, m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1: gap/T_c	1.030635623552e0
+form B, m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1: mu - m_star at T = 0	8.031226705085e-3
+form A, m_star = 0.3, k_F = 0.2, g_A = 0.5, g_V = 0: within the validity of the vacuum forces (|m(k_F)/m_star - 1| <= 0.05; 1 = yes)	0
+form A, m_star = 0.3, k_F = 0.2, g_A = 0.5, g_V = 0: T_c of 1S0 of (+)(-)	4.387871097614e-2
+form A, m_star = 0.3, k_F = 0.2, g_A = 0.5, g_V = 0: highest T_c of all other channels	5.494236743886e-5
+form A, m_star = 0.3, k_F = 0.2, g_A = 0.5, g_V = 0: gap at the Fermi surface at T = 0, 1S0 of (+)(-)	4.890194133692e-2
+form A, m_star = 0.3, k_F = 0.2, g_A = 0.5, g_V = 0: gap divided by eps_F	1.356295822769e-1
+form A, m_star = 0.3, k_F = 0.2, g_A = 0.5, g_V = 0: smallest quasi-particle energy min E_k	5.187778440816e-2
+form A, m_star = 0.3, k_F = 0.2, g_A = 0.5, g_V = 0: mu - eps_F at T = 0	-2.975990940523e-2
+form A, m_star = 0.3, k_F = 0.2, g_A = 0.5, g_V = 0: condensation energy per volume	-5.633726853851e-6
+form A, m_star = 0.3, k_F = 0.2, g_A = 0.5, g_V = 0: gap/T_c	1.114479898088e0
+form A, m_star = 0.3, k_F = 0.2, g_A = 0.5, g_V = 0: mu - m_star at T = 0	3.079521814117e-2
+form A, m_star = 0.3, k_F = 0.2, g_A = 2, g_V = 0: within the validity of the vacuum forces (|m(k_F)/m_star - 1| <= 0.05; 1 = yes)	0
+form A, m_star = 0.3, k_F = 0.2, g_A = 2, g_V = 0: T_c of 1S0 of (+)(-)	6.280751574226e-2
+form A, m_star = 0.3, k_F = 0.2, g_A = 2, g_V = 0: highest T_c of all other channels	1.360579239992e-5
+form A, m_star = 0.3, k_F = 0.2, g_A = 2, g_V = 0: gap at the Fermi surface at T = 0, 1S0 of (+)(-)	6.226094438972e-2
+form A, m_star = 0.3, k_F = 0.2, g_A = 2, g_V = 0: gap divided by eps_F	1.726807903507e-1
+form A, m_star = 0.3, k_F = 0.2, g_A = 2, g_V = 0: smallest quasi-particle energy min E_k	6.809900627438e-2
+form A, m_star = 0.3, k_F = 0.2, g_A = 2, g_V = 0: mu - eps_F at T = 0	-4.531716920604e-2
+form A, m_star = 0.3, k_F = 0.2, g_A = 2, g_V = 0: condensation energy per volume	-6.651653710810e-6
+form A, m_star = 0.3, k_F = 0.2, g_A = 2, g_V = 0: gap/T_c	9.912976759854e-1
+form A, m_star = 0.3, k_F = 0.2, g_A = 2, g_V = 0: mu - m_star at T = 0	1.523795834036e-2
+form B, m_star = 0.3, k_F = 0.2, g_A = 0.5, g_V = 0: within the validity of the vacuum forces (|m(k_F)/m_star - 1| <= 0.05; 1 = yes)	0
+form B, m_star = 0.3, k_F = 0.2, g_A = 0.5, g_V = 0: T_c of 1S0 of (+)(-)	1.584505524394e-2
+form B, m_star = 0.3, k_F = 0.2, g_A = 0.5, g_V = 0: highest T_c of all other channels	7.565025405228e-5
+form B, m_star = 0.3, k_F = 0.2, g_A = 0.5, g_V = 0: gap at the Fermi surface at T = 0, 1S0 of (+)(-)	2.292250185161e-2
+form B, m_star = 0.3, k_F = 0.2, g_A = 0.5, g_V = 0: gap divided by eps_F	6.357558137530e-2
+form B, m_star = 0.3, k_F = 0.2, g_A = 0.5, g_V = 0: smallest quasi-particle energy min E_k	2.308230818861e-2
+form B, m_star = 0.3, k_F = 0.2, g_A = 0.5, g_V = 0: mu - eps_F at T = 0	-8.335955164644e-3
+form B, m_star = 0.3, k_F = 0.2, g_A = 0.5, g_V = 0: condensation energy per volume	-1.717979064908e-6
+form B, m_star = 0.3, k_F = 0.2, g_A = 0.5, g_V = 0: gap/T_c	1.446665947118e0
+form B, m_star = 0.3, k_F = 0.2, g_A = 0.5, g_V = 0: mu - m_star at T = 0	5.221917238176e-2
+form B, m_star = 0.3, k_F = 0.2, g_A = 2, g_V = 0: within the validity of the vacuum forces (|m(k_F)/m_star - 1| <= 0.05; 1 = yes)	0
+form B, m_star = 0.3, k_F = 0.2, g_A = 2, g_V = 0: T_c of 1S0 of (+)(-)	3.177783200829e-2
+form B, m_star = 0.3, k_F = 0.2, g_A = 2, g_V = 0: highest T_c of all other channels	1.556687437506e-6
+form B, m_star = 0.3, k_F = 0.2, g_A = 2, g_V = 0: gap at the Fermi surface at T = 0, 1S0 of (+)(-)	3.881611136707e-2
+form B, m_star = 0.3, k_F = 0.2, g_A = 2, g_V = 0: gap divided by eps_F	1.076565229601e-1
+form B, m_star = 0.3, k_F = 0.2, g_A = 2, g_V = 0: smallest quasi-particle energy min E_k	3.972151229362e-2
+form B, m_star = 0.3, k_F = 0.2, g_A = 2, g_V = 0: mu - eps_F at T = 0	-2.013564915456e-2
+form B, m_star = 0.3, k_F = 0.2, g_A = 2, g_V = 0: condensation energy per volume	-4.104204156983e-6
+form B, m_star = 0.3, k_F = 0.2, g_A = 2, g_V = 0: gap/T_c	1.221483937512e0
+form B, m_star = 0.3, k_F = 0.2, g_A = 2, g_V = 0: mu - m_star at T = 0	4.041947839184e-2
+form A, m_star = 0.3, k_F = 0.2, g_A = 0.5, g_V = 1: within the validity of the vacuum forces (|m(k_F)/m_star - 1| <= 0.05; 1 = yes)	0
+form A, m_star = 0.3, k_F = 0.2, g_A = 0.5, g_V = 1: T_c of 1S0 of (+)(-)	4.949590560789e-2
+form A, m_star = 0.3, k_F = 0.2, g_A = 0.5, g_V = 1: highest T_c of all other channels	1.938489448830e-4
+form A, m_star = 0.3, k_F = 0.2, g_A = 0.5, g_V = 1: gap at the Fermi surface at T = 0, 1S0 of (+)(-)	5.299933695434e-2
+form A, m_star = 0.3, k_F = 0.2, g_A = 0.5, g_V = 1: gap divided by eps_F	1.469937130419e-1
+form A, m_star = 0.3, k_F = 0.2, g_A = 0.5, g_V = 1: smallest quasi-particle energy min E_k	5.667511683674e-2
+form A, m_star = 0.3, k_F = 0.2, g_A = 0.5, g_V = 1: mu - eps_F at T = 0	-3.426358631113e-2
+form A, m_star = 0.3, k_F = 0.2, g_A = 0.5, g_V = 1: condensation energy per volume	-6.011964278017e-6
+form A, m_star = 0.3, k_F = 0.2, g_A = 0.5, g_V = 1: gap/T_c	1.070782245590e0
+form A, m_star = 0.3, k_F = 0.2, g_A = 0.5, g_V = 1: mu - m_star at T = 0	2.629154123527e-2
+form A, m_star = 0.3, k_F = 0.2, g_A = 2, g_V = 1: within the validity of the vacuum forces (|m(k_F)/m_star - 1| <= 0.05; 1 = yes)	0
+form A, m_star = 0.3, k_F = 0.2, g_A = 2, g_V = 1: T_c of 1S0 of (+)(-)	6.880416048957e-2
+form A, m_star = 0.3, k_F = 0.2, g_A = 2, g_V = 1: highest T_c of all other channels	7.744744173903e-5
+form A, m_star = 0.3, k_F = 0.2, g_A = 2, g_V = 1: gap at the Fermi surface at T = 0, 1S0 of (+)(-)	6.600555892668e-2
+form A, m_star = 0.3, k_F = 0.2, g_A = 2, g_V = 1: gap divided by eps_F	1.830664824429e-1
+form A, m_star = 0.3, k_F = 0.2, g_A = 2, g_V = 1: smallest quasi-particle energy min E_k	7.270544308348e-2
+form A, m_star = 0.3, k_F = 0.2, g_A = 2, g_V = 1: mu - eps_F at T = 0	-5.040324435794e-2
+form A, m_star = 0.3, k_F = 0.2, g_A = 2, g_V = 1: condensation energy per volume	-6.662326355976e-6
+form A, m_star = 0.3, k_F = 0.2, g_A = 2, g_V = 1: gap/T_c	9.593251114035e-1
+form A, m_star = 0.3, k_F = 0.2, g_A = 2, g_V = 1: mu - m_star at T = 0	1.015188318846e-2
+form B, m_star = 0.3, k_F = 0.2, g_A = 0.5, g_V = 1: within the validity of the vacuum forces (|m(k_F)/m_star - 1| <= 0.05; 1 = yes)	0
+form B, m_star = 0.3, k_F = 0.2, g_A = 0.5, g_V = 1: T_c of 1S0 of (+)(-)	1.970433527041e-2
+form B, m_star = 0.3, k_F = 0.2, g_A = 0.5, g_V = 1: highest T_c of all other channels	1.277409586998e-5
+form B, m_star = 0.3, k_F = 0.2, g_A = 0.5, g_V = 1: gap at the Fermi surface at T = 0, 1S0 of (+)(-)	2.726160887628e-2
+form B, m_star = 0.3, k_F = 0.2, g_A = 0.5, g_V = 1: gap divided by eps_F	7.561009896545e-2
+form B, m_star = 0.3, k_F = 0.2, g_A = 0.5, g_V = 1: smallest quasi-particle energy min E_k	2.753585044432e-2
+form B, m_star = 0.3, k_F = 0.2, g_A = 0.5, g_V = 1: mu - eps_F at T = 0	-1.111325385385e-2
+form B, m_star = 0.3, k_F = 0.2, g_A = 0.5, g_V = 1: condensation energy per volume	-2.332010512785e-6
+form B, m_star = 0.3, k_F = 0.2, g_A = 0.5, g_V = 1: gap/T_c	1.383533547423e0
+form B, m_star = 0.3, k_F = 0.2, g_A = 0.5, g_V = 1: mu - m_star at T = 0	4.944187369255e-2
+form B, m_star = 0.3, k_F = 0.2, g_A = 2, g_V = 1: within the validity of the vacuum forces (|m(k_F)/m_star - 1| <= 0.05; 1 = yes)	0
+form B, m_star = 0.3, k_F = 0.2, g_A = 2, g_V = 1: T_c of 1S0 of (+)(-)	3.686119687987e-2
+form B, m_star = 0.3, k_F = 0.2, g_A = 2, g_V = 1: highest T_c of all other channels	9.220965175706e-7
+form B, m_star = 0.3, k_F = 0.2, g_A = 2, g_V = 1: gap at the Fermi surface at T = 0, 1S0 of (+)(-)	4.294451213409e-2
+form B, m_star = 0.3, k_F = 0.2, g_A = 2, g_V = 1: gap divided by eps_F	1.191066465379e-1
+form B, m_star = 0.3, k_F = 0.2, g_A = 2, g_V = 1: smallest quasi-particle energy min E_k	4.402475229101e-2
+form B, m_star = 0.3, k_F = 0.2, g_A = 2, g_V = 1: mu - eps_F at T = 0	-2.401995736627e-2
+form B, m_star = 0.3, k_F = 0.2, g_A = 2, g_V = 1: condensation energy per volume	-4.710575246454e-6
+form B, m_star = 0.3, k_F = 0.2, g_A = 2, g_V = 1: gap/T_c	1.165033036611e0
+form B, m_star = 0.3, k_F = 0.2, g_A = 2, g_V = 1: mu - m_star at T = 0	3.653517018013e-2
+form A, m_star = 0.3, k_F = 0.3, g_A = 0.5, g_V = 0: within the validity of the vacuum forces (|m(k_F)/m_star - 1| <= 0.05; 1 = yes)	0
+form A, m_star = 0.3, k_F = 0.3, g_A = 0.5, g_V = 0: T_c of 1S0 of (+)(-)	7.124650231326e-2
+form A, m_star = 0.3, k_F = 0.3, g_A = 0.5, g_V = 0: highest T_c of all other channels	6.256374655929e-4
+form A, m_star = 0.3, k_F = 0.3, g_A = 0.5, g_V = 0: gap at the Fermi surface at T = 0, 1S0 of (+)(-)	8.971810422186e-2
+form A, m_star = 0.3, k_F = 0.3, g_A = 0.5, g_V = 0: gap divided by eps_F	2.114675996349e-1
+form A, m_star = 0.3, k_F = 0.3, g_A = 0.5, g_V = 0: smallest quasi-particle energy min E_k	9.626361297765e-2
+form A, m_star = 0.3, k_F = 0.3, g_A = 0.5, g_V = 0: mu - eps_F at T = 0	-4.818157350891e-2
+form A, m_star = 0.3, k_F = 0.3, g_A = 0.5, g_V = 0: condensation energy per volume	-3.636707689059e-5
+form A, m_star = 0.3, k_F = 0.3, g_A = 0.5, g_V = 0: gap/T_c	1.259263280426e0
+form A, m_star = 0.3, k_F = 0.3, g_A = 0.5, g_V = 0: mu - m_star at T = 0	7.608249520301e-2
+form A, m_star = 0.3, k_F = 0.3, g_A = 2, g_V = 0: within the validity of the vacuum forces (|m(k_F)/m_star - 1| <= 0.05; 1 = yes)	0
+form A, m_star = 0.3, k_F = 0.3, g_A = 2, g_V = 0: T_c of 1S0 of (+)(-)	8.995982229603e-2
+form A, m_star = 0.3, k_F = 0.3, g_A = 2, g_V = 0: highest T_c of all other channels	5.004768103234e-4
+form A, m_star = 0.3, k_F = 0.3, g_A = 2, g_V = 0: gap at the Fermi surface at T = 0, 1S0 of (+)(-)	1.085205017152e-1
+form A, m_star = 0.3, k_F = 0.3, g_A = 2, g_V = 0: gap divided by eps_F	2.557852755353e-1
+form A, m_star = 0.3, k_F = 0.3, g_A = 2, g_V = 0: smallest quasi-particle energy min E_k	1.191448340210e-1
+form A, m_star = 0.3, k_F = 0.3, g_A = 2, g_V = 0: mu - eps_F at T = 0	-6.536663583278e-2
+form A, m_star = 0.3, k_F = 0.3, g_A = 2, g_V = 0: condensation energy per volume	-4.504370097591e-5
+form A, m_star = 0.3, k_F = 0.3, g_A = 2, g_V = 0: gap/T_c	1.206321877316e0
+form A, m_star = 0.3, k_F = 0.3, g_A = 2, g_V = 0: mu - m_star at T = 0	5.889743287915e-2
+form B, m_star = 0.3, k_F = 0.3, g_A = 0.5, g_V = 0: within the validity of the vacuum forces (|m(k_F)/m_star - 1| <= 0.05; 1 = yes)	0
+form B, m_star = 0.3, k_F = 0.3, g_A = 0.5, g_V = 0: T_c of 1S0 of (+)(-)	3.947609398511e-2
+form B, m_star = 0.3, k_F = 0.3, g_A = 0.5, g_V = 0: highest T_c of all other channels	5.693504026397e-4
+form B, m_star = 0.3, k_F = 0.3, g_A = 0.5, g_V = 0: gap at the Fermi surface at T = 0, 1S0 of (+)(-)	5.525190987397e-2
+form B, m_star = 0.3, k_F = 0.3, g_A = 0.5, g_V = 0: gap divided by eps_F	1.302300004846e-1
+form B, m_star = 0.3, k_F = 0.3, g_A = 0.5, g_V = 0: smallest quasi-particle energy min E_k	5.613119727838e-2
+form B, m_star = 0.3, k_F = 0.3, g_A = 0.5, g_V = 0: mu - eps_F at T = 0	-2.266278589743e-2
+form B, m_star = 0.3, k_F = 0.3, g_A = 0.5, g_V = 0: condensation energy per volume	-1.670640883495e-5
+form B, m_star = 0.3, k_F = 0.3, g_A = 0.5, g_V = 0: gap/T_c	1.399629606080e0
+form B, m_star = 0.3, k_F = 0.3, g_A = 0.5, g_V = 0: mu - m_star at T = 0	1.016012828145e-1
+form B, m_star = 0.3, k_F = 0.3, g_A = 2, g_V = 0: within the validity of the vacuum forces (|m(k_F)/m_star - 1| <= 0.05; 1 = yes)	0
+form B, m_star = 0.3, k_F = 0.3, g_A = 2, g_V = 0: T_c of 1S0 of (+)(-)	5.941933580460e-2
+form B, m_star = 0.3, k_F = 0.3, g_A = 2, g_V = 0: highest T_c of all other channels	2.899915687335e-5
+form B, m_star = 0.3, k_F = 0.3, g_A = 2, g_V = 0: gap at the Fermi surface at T = 0, 1S0 of (+)(-)	7.730377178828e-2
+form B, m_star = 0.3, k_F = 0.3, g_A = 2, g_V = 0: gap divided by eps_F	1.822067374760e-1
+form B, m_star = 0.3, k_F = 0.3, g_A = 2, g_V = 0: smallest quasi-particle energy min E_k	7.967848587864e-2
+form B, m_star = 0.3, k_F = 0.3, g_A = 2, g_V = 0: mu - eps_F at T = 0	-3.836236042372e-2
+form B, m_star = 0.3, k_F = 0.3, g_A = 2, g_V = 0: condensation energy per volume	-2.843379132665e-5
+form B, m_star = 0.3, k_F = 0.3, g_A = 2, g_V = 0: gap/T_c	1.300986804068e0
+form B, m_star = 0.3, k_F = 0.3, g_A = 2, g_V = 0: mu - m_star at T = 0	8.590170828821e-2
+form A, m_star = 0.3, k_F = 0.3, g_A = 0.5, g_V = 1: within the validity of the vacuum forces (|m(k_F)/m_star - 1| <= 0.05; 1 = yes)	0
+form A, m_star = 0.3, k_F = 0.3, g_A = 0.5, g_V = 1: T_c of 1S0 of (+)(-)	7.692361517165e-2
+form A, m_star = 0.3, k_F = 0.3, g_A = 0.5, g_V = 1: highest T_c of all other channels	1.208283133580e-3
+form A, m_star = 0.3, k_F = 0.3, g_A = 0.5, g_V = 1: gap at the Fermi surface at T = 0, 1S0 of (+)(-)	9.539951892263e-2
+form A, m_star = 0.3, k_F = 0.3, g_A = 0.5, g_V = 1: gap divided by eps_F	2.248588225071e-1
+form A, m_star = 0.3, k_F = 0.3, g_A = 0.5, g_V = 1: smallest quasi-particle energy min E_k	1.030036733846e-1
+form A, m_star = 0.3, k_F = 0.3, g_A = 0.5, g_V = 1: mu - eps_F at T = 0	-5.326100469611e-2
+form A, m_star = 0.3, k_F = 0.3, g_A = 0.5, g_V = 1: condensation energy per volume	-3.916486373564e-5
+form A, m_star = 0.3, k_F = 0.3, g_A = 0.5, g_V = 1: gap/T_c	1.240185068132e0
+form A, m_star = 0.3, k_F = 0.3, g_A = 0.5, g_V = 1: mu - m_star at T = 0	7.100306401582e-2
+form A, m_star = 0.3, k_F = 0.3, g_A = 2, g_V = 1: within the validity of the vacuum forces (|m(k_F)/m_star - 1| <= 0.05; 1 = yes)	0
+form A, m_star = 0.3, k_F = 0.3, g_A = 2, g_V = 1: T_c of 1S0 of (+)(-)	9.559468515523e-2
+form A, m_star = 0.3, k_F = 0.3, g_A = 2, g_V = 1: highest T_c of all other channels	1.008983702916e-3
+form A, m_star = 0.3, k_F = 0.3, g_A = 2, g_V = 1: gap at the Fermi surface at T = 0, 1S0 of (+)(-)	1.138977485218e-1
+form A, m_star = 0.3, k_F = 0.3, g_A = 2, g_V = 1: gap divided by eps_F	2.684595678054e-1
+form A, m_star = 0.3, k_F = 0.3, g_A = 2, g_V = 1: smallest quasi-particle energy min E_k	1.257032690116e-1
+form A, m_star = 0.3, k_F = 0.3, g_A = 2, g_V = 1: mu - eps_F at T = 0	-7.082443592903e-2
+form A, m_star = 0.3, k_F = 0.3, g_A = 2, g_V = 1: condensation energy per volume	-4.711775028851e-5
+form A, m_star = 0.3, k_F = 0.3, g_A = 2, g_V = 1: gap/T_c	1.191465282163e0
+form A, m_star = 0.3, k_F = 0.3, g_A = 2, g_V = 1: mu - m_star at T = 0	5.343963278290e-2
+form B, m_star = 0.3, k_F = 0.3, g_A = 0.5, g_V = 1: within the validity of the vacuum forces (|m(k_F)/m_star - 1| <= 0.05; 1 = yes)	0
+form B, m_star = 0.3, k_F = 0.3, g_A = 0.5, g_V = 1: T_c of 1S0 of (+)(-)	4.476494435280e-2
+form B, m_star = 0.3, k_F = 0.3, g_A = 0.5, g_V = 1: highest T_c of all other channels	1.915214005120e-4
+form B, m_star = 0.3, k_F = 0.3, g_A = 0.5, g_V = 1: gap at the Fermi surface at T = 0, 1S0 of (+)(-)	6.129234210464e-2
+form B, m_star = 0.3, k_F = 0.3, g_A = 0.5, g_V = 1: gap divided by eps_F	1.444674357900e-1
+form B, m_star = 0.3, k_F = 0.3, g_A = 0.5, g_V = 1: smallest quasi-particle energy min E_k	6.241252282698e-2
+form B, m_star = 0.3, k_F = 0.3, g_A = 0.5, g_V = 1: mu - eps_F at T = 0	-2.670295598394e-2
+form B, m_star = 0.3, k_F = 0.3, g_A = 0.5, g_V = 1: condensation energy per volume	-1.965538756166e-5
+form B, m_star = 0.3, k_F = 0.3, g_A = 0.5, g_V = 1: gap/T_c	1.369204027633e0
+form B, m_star = 0.3, k_F = 0.3, g_A = 0.5, g_V = 1: mu - m_star at T = 0	9.756111272799e-2
+form B, m_star = 0.3, k_F = 0.3, g_A = 2, g_V = 1: within the validity of the vacuum forces (|m(k_F)/m_star - 1| <= 0.05; 1 = yes)	0
+form B, m_star = 0.3, k_F = 0.3, g_A = 2, g_V = 1: T_c of 1S0 of (+)(-)	6.503333953138e-2
+form B, m_star = 0.3, k_F = 0.3, g_A = 2, g_V = 1: highest T_c of all other channels	7.722820534656e-5
+form B, m_star = 0.3, k_F = 0.3, g_A = 2, g_V = 1: gap at the Fermi surface at T = 0, 1S0 of (+)(-)	8.301790271004e-2
+form B, m_star = 0.3, k_F = 0.3, g_A = 2, g_V = 1: gap divided by eps_F	1.956750732205e-1
+form B, m_star = 0.3, k_F = 0.3, g_A = 2, g_V = 1: smallest quasi-particle energy min E_k	8.597247648832e-2
+form B, m_star = 0.3, k_F = 0.3, g_A = 2, g_V = 1: mu - eps_F at T = 0	-4.307920705609e-2
+form B, m_star = 0.3, k_F = 0.3, g_A = 2, g_V = 1: condensation energy per volume	-3.172053875551e-5
+form B, m_star = 0.3, k_F = 0.3, g_A = 2, g_V = 1: gap/T_c	1.276543743690e0
+form B, m_star = 0.3, k_F = 0.3, g_A = 2, g_V = 1: mu - m_star at T = 0	8.118486165584e-2
+m_star = 0.5: G	1.303563194637e1
+m_star = 0.5: f	8.340146388043e-2
+m_star = 0.5, k_F = 0.05: m(k_F)/m_star - 1 (normal state)	-6.054321e-4
+m_star = 0.5, k_F = 0.05: eps_F	5.024937810560e-1
+m_star = 0.5, k_F = 0.1: m(k_F)/m_star - 1 (normal state)	-4.817605e-3
+m_star = 0.5, k_F = 0.1: eps_F	5.099019513593e-1
+m_star = 0.5, k_F = 0.2: m(k_F)/m_star - 1 (normal state)	-3.825109e-2
+m_star = 0.5, k_F = 0.2: eps_F	5.385164807135e-1
+m_star = 0.5, k_F = 0.3: m(k_F)/m_star - 1 (normal state)	-1.311580e-1
+m_star = 0.5, k_F = 0.3: eps_F	5.830951894845e-1
+form A, m_star = 0.5, k_F = 0.05, g_A = 0.5, g_V = 0: within the validity of the vacuum forces (|m(k_F)/m_star - 1| <= 0.05; 1 = yes)	1
+form A, m_star = 0.5, k_F = 0.05, g_A = 0.5, g_V = 0: T_c of 1S0 of (+)(-)	7.285276760107e-2
+form A, m_star = 0.5, k_F = 0.05, g_A = 0.5, g_V = 0: highest T_c of all other channels	5.388851301601e-9
+form A, m_star = 0.5, k_F = 0.05, g_A = 0.5, g_V = 0: gap at the Fermi surface at T = 0, 1S0 of (+)(-)	8.154532681740e-3
+form A, m_star = 0.5, k_F = 0.05, g_A = 0.5, g_V = 0: gap divided by eps_F	1.622812657423e-2
+form A, m_star = 0.5, k_F = 0.05, g_A = 0.5, g_V = 0: smallest quasi-particle energy min E_k	4.704779414752e-2
+form A, m_star = 0.5, k_F = 0.05, g_A = 0.5, g_V = 0: mu - eps_F at T = 0	-4.882337795094e-2
+form A, m_star = 0.5, k_F = 0.05, g_A = 0.5, g_V = 0: condensation energy per volume	-8.979848927582e-10
+form A, m_star = 0.5, k_F = 0.05, g_A = 0.5, g_V = 0: gap/T_c	1.119316801579e-1
+form A, m_star = 0.5, k_F = 0.05, g_A = 0.5, g_V = 0: mu - m_star at T = 0	-4.632959689489e-2
+form A, m_star = 0.5, k_F = 0.05, g_A = 2, g_V = 0: within the validity of the vacuum forces (|m(k_F)/m_star - 1| <= 0.05; 1 = yes)	1
+form A, m_star = 0.5, k_F = 0.05, g_A = 2, g_V = 0: T_c of 1S0 of (+)(-)	9.468978823412e-2
+form A, m_star = 0.5, k_F = 0.05, g_A = 2, g_V = 0: highest T_c of all other channels	0.000000000000e0
+form A, m_star = 0.5, k_F = 0.05, g_A = 2, g_V = 0: gap at the Fermi surface at T = 0, 1S0 of (+)(-)	9.499309322560e-3
+form A, m_star = 0.5, k_F = 0.05, g_A = 2, g_V = 0: gap divided by eps_F	1.890433211451e-2
+form A, m_star = 0.5, k_F = 0.05, g_A = 2, g_V = 0: smallest quasi-particle energy min E_k	6.728461643826e-2
+form A, m_star = 0.5, k_F = 0.05, g_A = 2, g_V = 0: mu - eps_F at T = 0	-6.909853191553e-2
+form A, m_star = 0.5, k_F = 0.05, g_A = 2, g_V = 0: condensation energy per volume	-8.796959906272e-10
+form A, m_star = 0.5, k_F = 0.05, g_A = 2, g_V = 0: gap/T_c	1.003203143624e-1
+form A, m_star = 0.5, k_F = 0.05, g_A = 2, g_V = 0: mu - m_star at T = 0	-6.660475085949e-2
+form B, m_star = 0.5, k_F = 0.05, g_A = 0.5, g_V = 0: within the validity of the vacuum forces (|m(k_F)/m_star - 1| <= 0.05; 1 = yes)	1
+form B, m_star = 0.5, k_F = 0.05, g_A = 0.5, g_V = 0: T_c of 1S0 of (+)(-)	4.695025950239e-2
+form B, m_star = 0.5, k_F = 0.05, g_A = 0.5, g_V = 0: highest T_c of all other channels	0.000000000000e0
+form B, m_star = 0.5, k_F = 0.05, g_A = 0.5, g_V = 0: gap at the Fermi surface at T = 0, 1S0 of (+)(-)	6.203955785286e-3
+form B, m_star = 0.5, k_F = 0.05, g_A = 0.5, g_V = 0: gap divided by eps_F	1.234633346556e-2
+form B, m_star = 0.5, k_F = 0.05, g_A = 0.5, g_V = 0: smallest quasi-particle energy min E_k	2.572528074827e-2
+form B, m_star = 0.5, k_F = 0.05, g_A = 0.5, g_V = 0: mu - eps_F at T = 0	-2.745816344824e-2
+form B, m_star = 0.5, k_F = 0.05, g_A = 0.5, g_V = 0: condensation energy per volume	-9.326790381751e-10
+form B, m_star = 0.5, k_F = 0.05, g_A = 0.5, g_V = 0: gap/T_c	1.321389029803e-1
+form B, m_star = 0.5, k_F = 0.05, g_A = 0.5, g_V = 0: mu - m_star at T = 0	-2.496438239220e-2
+form B, m_star = 0.5, k_F = 0.05, g_A = 2, g_V = 0: within the validity of the vacuum forces (|m(k_F)/m_star - 1| <= 0.05; 1 = yes)	1
+form B, m_star = 0.5, k_F = 0.05, g_A = 2, g_V = 0: T_c of 1S0 of (+)(-)	7.315946036371e-2
+form B, m_star = 0.5, k_F = 0.05, g_A = 2, g_V = 0: highest T_c of all other channels	0.000000000000e0
+form B, m_star = 0.5, k_F = 0.05, g_A = 2, g_V = 0: gap at the Fermi surface at T = 0, 1S0 of (+)(-)	7.753829221009e-3
+form B, m_star = 0.5, k_F = 0.05, g_A = 2, g_V = 0: gap divided by eps_F	1.543069688288e-2
+form B, m_star = 0.5, k_F = 0.05, g_A = 2, g_V = 0: smallest quasi-particle energy min E_k	4.616385371544e-2
+form B, m_star = 0.5, k_F = 0.05, g_A = 2, g_V = 0: mu - eps_F at T = 0	-4.799929964284e-2
+form B, m_star = 0.5, k_F = 0.05, g_A = 2, g_V = 0: condensation energy per volume	-8.622487560847e-10
+form B, m_star = 0.5, k_F = 0.05, g_A = 2, g_V = 0: gap/T_c	1.059853255131e-1
+form B, m_star = 0.5, k_F = 0.05, g_A = 2, g_V = 0: mu - m_star at T = 0	-4.550551858680e-2
+form A, m_star = 0.5, k_F = 0.05, g_A = 0.5, g_V = 1: within the validity of the vacuum forces (|m(k_F)/m_star - 1| <= 0.05; 1 = yes)	1
+form A, m_star = 0.5, k_F = 0.05, g_A = 0.5, g_V = 1: T_c of 1S0 of (+)(-)	7.947977314538e-2
+form A, m_star = 0.5, k_F = 0.05, g_A = 0.5, g_V = 1: highest T_c of all other channels	8.756018140658e-6
+form A, m_star = 0.5, k_F = 0.05, g_A = 0.5, g_V = 1: gap at the Fermi surface at T = 0, 1S0 of (+)(-)	8.551824906599e-3
+form A, m_star = 0.5, k_F = 0.05, g_A = 0.5, g_V = 1: gap divided by eps_F	1.701876765246e-2
+form A, m_star = 0.5, k_F = 0.05, g_A = 0.5, g_V = 1: smallest quasi-particle energy min E_k	5.280131536743e-2
+form A, m_star = 0.5, k_F = 0.05, g_A = 0.5, g_V = 1: mu - eps_F at T = 0	-5.459185058656e-2
+form A, m_star = 0.5, k_F = 0.05, g_A = 0.5, g_V = 1: condensation energy per volume	-8.880399720382e-10
+form A, m_star = 0.5, k_F = 0.05, g_A = 0.5, g_V = 1: gap/T_c	1.075975001961e-1
+form A, m_star = 0.5, k_F = 0.05, g_A = 0.5, g_V = 1: mu - m_star at T = 0	-5.209806953051e-2
+form A, m_star = 0.5, k_F = 0.05, g_A = 2, g_V = 1: within the validity of the vacuum forces (|m(k_F)/m_star - 1| <= 0.05; 1 = yes)	1
+form A, m_star = 0.5, k_F = 0.05, g_A = 2, g_V = 1: T_c of 1S0 of (+)(-)	1.008461361682e-1
+form A, m_star = 0.5, k_F = 0.05, g_A = 2, g_V = 1: highest T_c of all other channels	9.996510131576e-7
+form A, m_star = 0.5, k_F = 0.05, g_A = 2, g_V = 1: gap at the Fermi surface at T = 0, 1S0 of (+)(-)	9.855185695444e-3
+form A, m_star = 0.5, k_F = 0.05, g_A = 2, g_V = 1: gap divided by eps_F	1.961255256678e-2
+form A, m_star = 0.5, k_F = 0.05, g_A = 2, g_V = 1: smallest quasi-particle energy min E_k	7.335406091608e-2
+form A, m_star = 0.5, k_F = 0.05, g_A = 2, g_V = 1: mu - eps_F at T = 0	-7.517697366183e-2
+form A, m_star = 0.5, k_F = 0.05, g_A = 2, g_V = 1: condensation energy per volume	-8.758387107909e-10
+form A, m_star = 0.5, k_F = 0.05, g_A = 2, g_V = 1: gap/T_c	9.772497063251e-2
+form A, m_star = 0.5, k_F = 0.05, g_A = 2, g_V = 1: mu - m_star at T = 0	-7.268319260578e-2
+form B, m_star = 0.5, k_F = 0.05, g_A = 0.5, g_V = 1: within the validity of the vacuum forces (|m(k_F)/m_star - 1| <= 0.05; 1 = yes)	1
+form B, m_star = 0.5, k_F = 0.05, g_A = 0.5, g_V = 1: T_c of 1S0 of (+)(-)	5.424689261863e-2
+form B, m_star = 0.5, k_F = 0.05, g_A = 0.5, g_V = 1: highest T_c of all other channels	1.711147701920e-6
+form B, m_star = 0.5, k_F = 0.05, g_A = 0.5, g_V = 1: gap at the Fermi surface at T = 0, 1S0 of (+)(-)	6.643092920128e-3
+form B, m_star = 0.5, k_F = 0.05, g_A = 0.5, g_V = 1: gap divided by eps_F	1.322024902710e-2
+form B, m_star = 0.5, k_F = 0.05, g_A = 0.5, g_V = 1: smallest quasi-particle energy min E_k	3.093768592997e-2
+form B, m_star = 0.5, k_F = 0.05, g_A = 0.5, g_V = 1: mu - eps_F at T = 0	-3.270762877910e-2
+form B, m_star = 0.5, k_F = 0.05, g_A = 0.5, g_V = 1: condensation energy per volume	-9.037934077475e-10
+form B, m_star = 0.5, k_F = 0.05, g_A = 0.5, g_V = 1: gap/T_c	1.224603401126e-1
+form B, m_star = 0.5, k_F = 0.05, g_A = 0.5, g_V = 1: mu - m_star at T = 0	-3.021384772306e-2
+form B, m_star = 0.5, k_F = 0.05, g_A = 2, g_V = 1: within the validity of the vacuum forces (|m(k_F)/m_star - 1| <= 0.05; 1 = yes)	1
+form B, m_star = 0.5, k_F = 0.05, g_A = 2, g_V = 1: T_c of 1S0 of (+)(-)	7.986599096937e-2
+form B, m_star = 0.5, k_F = 0.05, g_A = 2, g_V = 1: highest T_c of all other channels	1.111881847128e-7
+form B, m_star = 0.5, k_F = 0.05, g_A = 2, g_V = 1: gap at the Fermi surface at T = 0, 1S0 of (+)(-)	8.122774360599e-3
+form B, m_star = 0.5, k_F = 0.05, g_A = 2, g_V = 1: gap divided by eps_F	1.616492515296e-2
+form B, m_star = 0.5, k_F = 0.05, g_A = 2, g_V = 1: smallest quasi-particle energy min E_k	5.193129665009e-2
+form B, m_star = 0.5, k_F = 0.05, g_A = 2, g_V = 1: mu - eps_F at T = 0	-5.378330752945e-2
+form B, m_star = 0.5, k_F = 0.05, g_A = 2, g_V = 1: condensation energy per volume	-8.524109422913e-10
+form B, m_star = 0.5, k_F = 0.05, g_A = 2, g_V = 1: gap/T_c	1.017050469419e-1
+form B, m_star = 0.5, k_F = 0.05, g_A = 2, g_V = 1: mu - m_star at T = 0	-5.128952647341e-2
+form A, m_star = 0.5, k_F = 0.1, g_A = 0.5, g_V = 0: within the validity of the vacuum forces (|m(k_F)/m_star - 1| <= 0.05; 1 = yes)	1
+form A, m_star = 0.5, k_F = 0.1, g_A = 0.5, g_V = 0: T_c of 1S0 of (+)(-)	7.752776081524e-2
+form A, m_star = 0.5, k_F = 0.1, g_A = 0.5, g_V = 0: highest T_c of all other channels	2.042562593331e-5
+form A, m_star = 0.5, k_F = 0.1, g_A = 0.5, g_V = 0: gap at the Fermi surface at T = 0, 1S0 of (+)(-)	2.283948363433e-2
+form A, m_star = 0.5, k_F = 0.1, g_A = 0.5, g_V = 0: gap divided by eps_F	4.479191258916e-2
+form A, m_star = 0.5, k_F = 0.1, g_A = 0.5, g_V = 0: smallest quasi-particle energy min E_k	5.049719266187e-2
+form A, m_star = 0.5, k_F = 0.1, g_A = 0.5, g_V = 0: mu - eps_F at T = 0	-5.475503682615e-2
+form A, m_star = 0.5, k_F = 0.1, g_A = 0.5, g_V = 0: condensation energy per volume	-5.684445509559e-8
+form A, m_star = 0.5, k_F = 0.1, g_A = 0.5, g_V = 0: gap/T_c	2.945974886177e-1
+form A, m_star = 0.5, k_F = 0.1, g_A = 0.5, g_V = 0: mu - m_star at T = 0	-4.485308546687e-2
+form A, m_star = 0.5, k_F = 0.1, g_A = 2, g_V = 0: within the validity of the vacuum forces (|m(k_F)/m_star - 1| <= 0.05; 1 = yes)	1
+form A, m_star = 0.5, k_F = 0.1, g_A = 2, g_V = 0: T_c of 1S0 of (+)(-)	9.866623013323e-2
+form A, m_star = 0.5, k_F = 0.1, g_A = 2, g_V = 0: highest T_c of all other channels	3.889595263354e-7
+form A, m_star = 0.5, k_F = 0.1, g_A = 2, g_V = 0: gap at the Fermi surface at T = 0, 1S0 of (+)(-)	2.656225201106e-2
+form A, m_star = 0.5, k_F = 0.1, g_A = 2, g_V = 0: gap divided by eps_F	5.209286204976e-2
+form A, m_star = 0.5, k_F = 0.1, g_A = 2, g_V = 0: smallest quasi-particle energy min E_k	7.052524938116e-2
+form A, m_star = 0.5, k_F = 0.1, g_A = 2, g_V = 0: mu - eps_F at T = 0	-7.505751765451e-2
+form A, m_star = 0.5, k_F = 0.1, g_A = 2, g_V = 0: condensation energy per volume	-5.585717388169e-8
+form A, m_star = 0.5, k_F = 0.1, g_A = 2, g_V = 0: gap/T_c	2.692132047125e-1
+form A, m_star = 0.5, k_F = 0.1, g_A = 2, g_V = 0: mu - m_star at T = 0	-6.515556629523e-2
+form B, m_star = 0.5, k_F = 0.1, g_A = 0.5, g_V = 0: within the validity of the vacuum forces (|m(k_F)/m_star - 1| <= 0.05; 1 = yes)	1
+form B, m_star = 0.5, k_F = 0.1, g_A = 0.5, g_V = 0: T_c of 1S0 of (+)(-)	5.282007192180e-2
+form B, m_star = 0.5, k_F = 0.1, g_A = 0.5, g_V = 0: highest T_c of all other channels	8.883385758019e-7
+form B, m_star = 0.5, k_F = 0.1, g_A = 0.5, g_V = 0: gap at the Fermi surface at T = 0, 1S0 of (+)(-)	1.756489175328e-2
+form B, m_star = 0.5, k_F = 0.1, g_A = 0.5, g_V = 0: gap divided by eps_F	3.444758684773e-2
+form B, m_star = 0.5, k_F = 0.1, g_A = 0.5, g_V = 0: smallest quasi-particle energy min E_k	2.932498639642e-2
+form B, m_star = 0.5, k_F = 0.1, g_A = 0.5, g_V = 0: mu - eps_F at T = 0	-3.334298327428e-2
+form B, m_star = 0.5, k_F = 0.1, g_A = 0.5, g_V = 0: condensation energy per volume	-5.850615377415e-8
+form B, m_star = 0.5, k_F = 0.1, g_A = 0.5, g_V = 0: gap/T_c	3.325419885698e-1
+form B, m_star = 0.5, k_F = 0.1, g_A = 0.5, g_V = 0: mu - m_star at T = 0	-2.344103191500e-2
+form B, m_star = 0.5, k_F = 0.1, g_A = 2, g_V = 0: within the validity of the vacuum forces (|m(k_F)/m_star - 1| <= 0.05; 1 = yes)	1
+form B, m_star = 0.5, k_F = 0.1, g_A = 2, g_V = 0: T_c of 1S0 of (+)(-)	7.792479990613e-2
+form B, m_star = 0.5, k_F = 0.1, g_A = 2, g_V = 0: highest T_c of all other channels	0.000000000000e0
+form B, m_star = 0.5, k_F = 0.1, g_A = 2, g_V = 0: gap at the Fermi surface at T = 0, 1S0 of (+)(-)	2.183707531861e-2
+form B, m_star = 0.5, k_F = 0.1, g_A = 2, g_V = 0: gap divided by eps_F	4.282602814207e-2
+form B, m_star = 0.5, k_F = 0.1, g_A = 2, g_V = 0: smallest quasi-particle energy min E_k	4.926183374131e-2
+form B, m_star = 0.5, k_F = 0.1, g_A = 2, g_V = 0: mu - eps_F at T = 0	-5.398999755049e-2
+form B, m_star = 0.5, k_F = 0.1, g_A = 2, g_V = 0: condensation energy per volume	-5.460990470711e-8
+form B, m_star = 0.5, k_F = 0.1, g_A = 2, g_V = 0: gap/T_c	2.802326774648e-1
+form B, m_star = 0.5, k_F = 0.1, g_A = 2, g_V = 0: mu - m_star at T = 0	-4.408804619121e-2
+form A, m_star = 0.5, k_F = 0.1, g_A = 0.5, g_V = 1: within the validity of the vacuum forces (|m(k_F)/m_star - 1| <= 0.05; 1 = yes)	1
+form A, m_star = 0.5, k_F = 0.1, g_A = 0.5, g_V = 1: T_c of 1S0 of (+)(-)	8.379972890466e-2
+form A, m_star = 0.5, k_F = 0.1, g_A = 0.5, g_V = 1: highest T_c of all other channels	1.246974851095e-4
+form A, m_star = 0.5, k_F = 0.1, g_A = 0.5, g_V = 1: gap at the Fermi surface at T = 0, 1S0 of (+)(-)	2.388826864983e-2
+form A, m_star = 0.5, k_F = 0.1, g_A = 0.5, g_V = 1: gap divided by eps_F	4.684874922748e-2
+form A, m_star = 0.5, k_F = 0.1, g_A = 0.5, g_V = 1: smallest quasi-particle energy min E_k	5.602087017779e-2
+form A, m_star = 0.5, k_F = 0.1, g_A = 0.5, g_V = 1: mu - eps_F at T = 0	-6.039515750618e-2
+form A, m_star = 0.5, k_F = 0.1, g_A = 0.5, g_V = 1: condensation energy per volume	-5.622447711464e-8
+form A, m_star = 0.5, k_F = 0.1, g_A = 0.5, g_V = 1: gap/T_c	2.850637939057e-1
+form A, m_star = 0.5, k_F = 0.1, g_A = 0.5, g_V = 1: mu - m_star at T = 0	-5.049320614690e-2
+form A, m_star = 0.5, k_F = 0.1, g_A = 2, g_V = 1: within the validity of the vacuum forces (|m(k_F)/m_star - 1| <= 0.05; 1 = yes)	1
+form A, m_star = 0.5, k_F = 0.1, g_A = 2, g_V = 1: T_c of 1S0 of (+)(-)	1.045319535277e-1
+form A, m_star = 0.5, k_F = 0.1, g_A = 2, g_V = 1: highest T_c of all other channels	1.890166108224e-5
+form A, m_star = 0.5, k_F = 0.1, g_A = 2, g_V = 1: gap at the Fermi surface at T = 0, 1S0 of (+)(-)	2.751174147998e-2
+form A, m_star = 0.5, k_F = 0.1, g_A = 2, g_V = 1: gap divided by eps_F	5.395496409975e-2
+form A, m_star = 0.5, k_F = 0.1, g_A = 2, g_V = 1: smallest quasi-particle energy min E_k	7.639069870483e-2
+form A, m_star = 0.5, k_F = 0.1, g_A = 2, g_V = 1: mu - eps_F at T = 0	-8.099554368764e-2
+form A, m_star = 0.5, k_F = 0.1, g_A = 2, g_V = 1: condensation energy per volume	-5.560347949129e-8
+form A, m_star = 0.5, k_F = 0.1, g_A = 2, g_V = 1: gap/T_c	2.631897764419e-1
+form A, m_star = 0.5, k_F = 0.1, g_A = 2, g_V = 1: mu - m_star at T = 0	-7.109359232836e-2
+form B, m_star = 0.5, k_F = 0.1, g_A = 0.5, g_V = 1: within the validity of the vacuum forces (|m(k_F)/m_star - 1| <= 0.05; 1 = yes)	1
+form B, m_star = 0.5, k_F = 0.1, g_A = 0.5, g_V = 1: T_c of 1S0 of (+)(-)	5.964398092121e-2
+form B, m_star = 0.5, k_F = 0.1, g_A = 0.5, g_V = 1: highest T_c of all other channels	2.519013351241e-5
+form B, m_star = 0.5, k_F = 0.1, g_A = 0.5, g_V = 1: gap at the Fermi surface at T = 0, 1S0 of (+)(-)	1.870610968028e-2
+form B, m_star = 0.5, k_F = 0.1, g_A = 0.5, g_V = 1: gap divided by eps_F	3.668569933968e-2
+form B, m_star = 0.5, k_F = 0.1, g_A = 0.5, g_V = 1: smallest quasi-particle energy min E_k	3.421138843325e-2
+form B, m_star = 0.5, k_F = 0.1, g_A = 0.5, g_V = 1: mu - eps_F at T = 0	-3.849567339875e-2
+form B, m_star = 0.5, k_F = 0.1, g_A = 0.5, g_V = 1: condensation energy per volume	-5.682613734593e-8
+form B, m_star = 0.5, k_F = 0.1, g_A = 0.5, g_V = 1: gap/T_c	3.136294625437e-1
+form B, m_star = 0.5, k_F = 0.1, g_A = 0.5, g_V = 1: mu - m_star at T = 0	-2.859372203947e-2
+form B, m_star = 0.5, k_F = 0.1, g_A = 2, g_V = 1: within the validity of the vacuum forces (|m(k_F)/m_star - 1| <= 0.05; 1 = yes)	1
+form B, m_star = 0.5, k_F = 0.1, g_A = 2, g_V = 1: T_c of 1S0 of (+)(-)	8.426057438339e-2
+form B, m_star = 0.5, k_F = 0.1, g_A = 2, g_V = 1: highest T_c of all other channels	1.358691752405e-6
+form B, m_star = 0.5, k_F = 0.1, g_A = 2, g_V = 1: gap at the Fermi surface at T = 0, 1S0 of (+)(-)	2.281573257732e-2
+form B, m_star = 0.5, k_F = 0.1, g_A = 2, g_V = 1: gap divided by eps_F	4.474533293410e-2
+form B, m_star = 0.5, k_F = 0.1, g_A = 2, g_V = 1: smallest quasi-particle energy min E_k	5.478768222306e-2
+form B, m_star = 0.5, k_F = 0.1, g_A = 2, g_V = 1: mu - eps_F at T = 0	-5.964447206644e-2
+form B, m_star = 0.5, k_F = 0.1, g_A = 2, g_V = 1: condensation energy per volume	-5.399935998950e-8
+form B, m_star = 0.5, k_F = 0.1, g_A = 2, g_V = 1: gap/T_c	2.707758966074e-1
+form B, m_star = 0.5, k_F = 0.1, g_A = 2, g_V = 1: mu - m_star at T = 0	-4.974252070716e-2
+form A, m_star = 0.5, k_F = 0.2, g_A = 0.5, g_V = 0: within the validity of the vacuum forces (|m(k_F)/m_star - 1| <= 0.05; 1 = yes)	1
+form A, m_star = 0.5, k_F = 0.2, g_A = 0.5, g_V = 0: T_c of 1S0 of (+)(-)	9.285180492692e-2
+form A, m_star = 0.5, k_F = 0.2, g_A = 0.5, g_V = 0: highest T_c of all other channels	9.787078748234e-4
+form A, m_star = 0.5, k_F = 0.2, g_A = 0.5, g_V = 0: gap at the Fermi surface at T = 0, 1S0 of (+)(-)	6.269348190238e-2
+form A, m_star = 0.5, k_F = 0.2, g_A = 0.5, g_V = 0: gap divided by eps_F	1.164188732336e-1
+form A, m_star = 0.5, k_F = 0.2, g_A = 0.5, g_V = 0: smallest quasi-particle energy min E_k	7.437418275931e-2
+form A, m_star = 0.5, k_F = 0.2, g_A = 0.5, g_V = 0: mu - eps_F at T = 0	-7.224504583335e-2
+form A, m_star = 0.5, k_F = 0.2, g_A = 0.5, g_V = 0: condensation energy per volume	-3.396228704800e-6
+form A, m_star = 0.5, k_F = 0.2, g_A = 0.5, g_V = 0: gap/T_c	6.751993884419e-1
+form A, m_star = 0.5, k_F = 0.2, g_A = 0.5, g_V = 0: mu - m_star at T = 0	-3.372856511990e-2
+form A, m_star = 0.5, k_F = 0.2, g_A = 2, g_V = 0: within the validity of the vacuum forces (|m(k_F)/m_star - 1| <= 0.05; 1 = yes)	1
+form A, m_star = 0.5, k_F = 0.2, g_A = 2, g_V = 0: T_c of 1S0 of (+)(-)	1.120113885304e-1
+form A, m_star = 0.5, k_F = 0.2, g_A = 2, g_V = 0: highest T_c of all other channels	3.489539875742e-4
+form A, m_star = 0.5, k_F = 0.2, g_A = 2, g_V = 0: gap at the Fermi surface at T = 0, 1S0 of (+)(-)	7.223758806307e-2
+form A, m_star = 0.5, k_F = 0.2, g_A = 2, g_V = 0: gap divided by eps_F	1.341418334447e-1
+form A, m_star = 0.5, k_F = 0.2, g_A = 2, g_V = 0: smallest quasi-particle energy min E_k	9.367767149096e-2
+form A, m_star = 0.5, k_F = 0.2, g_A = 2, g_V = 0: mu - eps_F at T = 0	-9.259293158208e-2
+form A, m_star = 0.5, k_F = 0.2, g_A = 2, g_V = 0: condensation energy per volume	-3.390965897782e-6
+form A, m_star = 0.5, k_F = 0.2, g_A = 2, g_V = 0: gap/T_c	6.449128879735e-1
+form A, m_star = 0.5, k_F = 0.2, g_A = 2, g_V = 0: mu - m_star at T = 0	-5.407645086863e-2
+form B, m_star = 0.5, k_F = 0.2, g_A = 0.5, g_V = 0: within the validity of the vacuum forces (|m(k_F)/m_star - 1| <= 0.05; 1 = yes)	1
+form B, m_star = 0.5, k_F = 0.2, g_A = 0.5, g_V = 0: T_c of 1S0 of (+)(-)	7.124320224396e-2
+form B, m_star = 0.5, k_F = 0.2, g_A = 0.5, g_V = 0: highest T_c of all other channels	2.212208048983e-4
+form B, m_star = 0.5, k_F = 0.2, g_A = 0.5, g_V = 0: gap at the Fermi surface at T = 0, 1S0 of (+)(-)	5.013529992491e-2
+form B, m_star = 0.5, k_F = 0.2, g_A = 0.5, g_V = 0: gap divided by eps_F	9.309891474164e-2
+form B, m_star = 0.5, k_F = 0.2, g_A = 0.5, g_V = 0: smallest quasi-particle energy min E_k	5.216481199183e-2
+form B, m_star = 0.5, k_F = 0.2, g_A = 0.5, g_V = 0: mu - eps_F at T = 0	-5.087359392246e-2
+form B, m_star = 0.5, k_F = 0.2, g_A = 0.5, g_V = 0: condensation energy per volume	-3.365589388935e-6
+form B, m_star = 0.5, k_F = 0.2, g_A = 0.5, g_V = 0: gap/T_c	7.037204722105e-1
+form B, m_star = 0.5, k_F = 0.2, g_A = 0.5, g_V = 0: mu - m_star at T = 0	-1.235711320901e-2
+form B, m_star = 0.5, k_F = 0.2, g_A = 2, g_V = 0: within the validity of the vacuum forces (|m(k_F)/m_star - 1| <= 0.05; 1 = yes)	1
+form B, m_star = 0.5, k_F = 0.2, g_A = 2, g_V = 0: T_c of 1S0 of (+)(-)	9.349549156656e-2
+form B, m_star = 0.5, k_F = 0.2, g_A = 2, g_V = 0: highest T_c of all other channels	3.949844909764e-5
+form B, m_star = 0.5, k_F = 0.2, g_A = 2, g_V = 0: gap at the Fermi surface at T = 0, 1S0 of (+)(-)	6.089790093300e-2
+form B, m_star = 0.5, k_F = 0.2, g_A = 2, g_V = 0: gap divided by eps_F	1.130845630803e-1
+form B, m_star = 0.5, k_F = 0.2, g_A = 2, g_V = 0: smallest quasi-particle energy min E_k	7.060502186872e-2
+form B, m_star = 0.5, k_F = 0.2, g_A = 2, g_V = 0: mu - eps_F at T = 0	-7.189054694681e-2
+form B, m_star = 0.5, k_F = 0.2, g_A = 2, g_V = 0: condensation energy per volume	-3.272955355091e-6
+form B, m_star = 0.5, k_F = 0.2, g_A = 2, g_V = 0: gap/T_c	6.513458554271e-1
+form B, m_star = 0.5, k_F = 0.2, g_A = 2, g_V = 0: mu - m_star at T = 0	-3.337406623336e-2
+form A, m_star = 0.5, k_F = 0.2, g_A = 0.5, g_V = 1: within the validity of the vacuum forces (|m(k_F)/m_star - 1| <= 0.05; 1 = yes)	1
+form A, m_star = 0.5, k_F = 0.2, g_A = 0.5, g_V = 1: T_c of 1S0 of (+)(-)	9.838510519435e-2
+form A, m_star = 0.5, k_F = 0.2, g_A = 0.5, g_V = 1: highest T_c of all other channels	1.661604971898e-3
+form A, m_star = 0.5, k_F = 0.2, g_A = 0.5, g_V = 1: gap at the Fermi surface at T = 0, 1S0 of (+)(-)	6.524605460339e-2
+form A, m_star = 0.5, k_F = 0.2, g_A = 0.5, g_V = 1: gap divided by eps_F	1.211588817429e-1
+form A, m_star = 0.5, k_F = 0.2, g_A = 0.5, g_V = 1: smallest quasi-particle energy min E_k	7.931559002728e-2
+form A, m_star = 0.5, k_F = 0.2, g_A = 0.5, g_V = 1: mu - eps_F at T = 0	-7.778074942692e-2
+form A, m_star = 0.5, k_F = 0.2, g_A = 0.5, g_V = 1: condensation energy per volume	-3.374383575693e-6
+form A, m_star = 0.5, k_F = 0.2, g_A = 0.5, g_V = 1: gap/T_c	6.631700446374e-1
+form A, m_star = 0.5, k_F = 0.2, g_A = 0.5, g_V = 1: mu - m_star at T = 0	-3.926426871347e-2
+form A, m_star = 0.5, k_F = 0.2, g_A = 2, g_V = 1: within the validity of the vacuum forces (|m(k_F)/m_star - 1| <= 0.05; 1 = yes)	1
+form A, m_star = 0.5, k_F = 0.2, g_A = 2, g_V = 1: T_c of 1S0 of (+)(-)	1.172647252815e-1
+form A, m_star = 0.5, k_F = 0.2, g_A = 2, g_V = 1: highest T_c of all other channels	7.754621857677e-4
+form A, m_star = 0.5, k_F = 0.2, g_A = 2, g_V = 1: gap at the Fermi surface at T = 0, 1S0 of (+)(-)	7.461855048990e-2
+form A, m_star = 0.5, k_F = 0.2, g_A = 2, g_V = 1: gap divided by eps_F	1.385631696750e-1
+form A, m_star = 0.5, k_F = 0.2, g_A = 2, g_V = 1: smallest quasi-particle energy min E_k	9.904332932233e-2
+form A, m_star = 0.5, k_F = 0.2, g_A = 2, g_V = 1: mu - eps_F at T = 0	-9.837246490395e-2
+form A, m_star = 0.5, k_F = 0.2, g_A = 2, g_V = 1: condensation energy per volume	-3.383607825173e-6
+form A, m_star = 0.5, k_F = 0.2, g_A = 2, g_V = 1: gap/T_c	6.363256325443e-1
+form A, m_star = 0.5, k_F = 0.2, g_A = 2, g_V = 1: mu - m_star at T = 0	-5.985598419050e-2
+form B, m_star = 0.5, k_F = 0.2, g_A = 0.5, g_V = 1: within the validity of the vacuum forces (|m(k_F)/m_star - 1| <= 0.05; 1 = yes)	1
+form B, m_star = 0.5, k_F = 0.2, g_A = 0.5, g_V = 1: T_c of 1S0 of (+)(-)	7.714961014684e-2
+form B, m_star = 0.5, k_F = 0.2, g_A = 0.5, g_V = 1: highest T_c of all other channels	5.597860410060e-4
+form B, m_star = 0.5, k_F = 0.2, g_A = 0.5, g_V = 1: gap at the Fermi surface at T = 0, 1S0 of (+)(-)	5.281968754679e-2
+form B, m_star = 0.5, k_F = 0.2, g_A = 0.5, g_V = 1: gap divided by eps_F	9.808369741407e-2
+form B, m_star = 0.5, k_F = 0.2, g_A = 0.5, g_V = 1: smallest quasi-particle energy min E_k	5.622749309026e-2
+form B, m_star = 0.5, k_F = 0.2, g_A = 0.5, g_V = 1: mu - eps_F at T = 0	-5.604456054374e-2
+form B, m_star = 0.5, k_F = 0.2, g_A = 0.5, g_V = 1: condensation energy per volume	-3.311569719723e-6
+form B, m_star = 0.5, k_F = 0.2, g_A = 0.5, g_V = 1: gap/T_c	6.846397207485e-1
+form B, m_star = 0.5, k_F = 0.2, g_A = 0.5, g_V = 1: mu - m_star at T = 0	-1.752807983029e-2
+form B, m_star = 0.5, k_F = 0.2, g_A = 2, g_V = 1: within the validity of the vacuum forces (|m(k_F)/m_star - 1| <= 0.05; 1 = yes)	1
+form B, m_star = 0.5, k_F = 0.2, g_A = 2, g_V = 1: T_c of 1S0 of (+)(-)	9.905931968717e-2
+form B, m_star = 0.5, k_F = 0.2, g_A = 2, g_V = 1: highest T_c of all other channels	1.765210869767e-4
+form B, m_star = 0.5, k_F = 0.2, g_A = 2, g_V = 1: gap at the Fermi surface at T = 0, 1S0 of (+)(-)	6.332841256830e-2
+form B, m_star = 0.5, k_F = 0.2, g_A = 2, g_V = 1: gap divided by eps_F	1.175979098809e-1
+form B, m_star = 0.5, k_F = 0.2, g_A = 2, g_V = 1: smallest quasi-particle energy min E_k	7.547560311602e-2
+form B, m_star = 0.5, k_F = 0.2, g_A = 2, g_V = 1: mu - eps_F at T = 0	-7.743692507570e-2
+form B, m_star = 0.5, k_F = 0.2, g_A = 2, g_V = 1: condensation energy per volume	-3.251958302133e-6
+form B, m_star = 0.5, k_F = 0.2, g_A = 2, g_V = 1: gap/T_c	6.392978749328e-1
+form B, m_star = 0.5, k_F = 0.2, g_A = 2, g_V = 1: mu - m_star at T = 0	-3.892044436225e-2
+form A, m_star = 0.5, k_F = 0.3, g_A = 0.5, g_V = 0: within the validity of the vacuum forces (|m(k_F)/m_star - 1| <= 0.05; 1 = yes)	0
+form A, m_star = 0.5, k_F = 0.3, g_A = 0.5, g_V = 0: T_c of 1S0 of (+)(-)	1.110109286950e-1
+form A, m_star = 0.5, k_F = 0.3, g_A = 0.5, g_V = 0: highest T_c of all other channels	4.376726280325e-3
+form A, m_star = 0.5, k_F = 0.3, g_A = 0.5, g_V = 0: gap at the Fermi surface at T = 0, 1S0 of (+)(-)	1.106635219982e-1
+form A, m_star = 0.5, k_F = 0.3, g_A = 0.5, g_V = 0: gap divided by eps_F	1.897863744958e-1
+form A, m_star = 0.5, k_F = 0.3, g_A = 0.5, g_V = 0: smallest quasi-particle energy min E_k	1.228095977075e-1
+form A, m_star = 0.5, k_F = 0.3, g_A = 0.5, g_V = 0: mu - eps_F at T = 0	-9.013359993942e-2
+form A, m_star = 0.5, k_F = 0.3, g_A = 0.5, g_V = 0: condensation energy per volume	-3.454102119108e-5
+form A, m_star = 0.5, k_F = 0.3, g_A = 0.5, g_V = 0: gap/T_c	9.968705180573e-1
+form A, m_star = 0.5, k_F = 0.3, g_A = 0.5, g_V = 0: mu - m_star at T = 0	-7.038410454893e-3
+form A, m_star = 0.5, k_F = 0.3, g_A = 2, g_V = 0: within the validity of the vacuum forces (|m(k_F)/m_star - 1| <= 0.05; 1 = yes)	0
+form A, m_star = 0.5, k_F = 0.3, g_A = 2, g_V = 0: T_c of 1S0 of (+)(-)	1.282587632701e-1
+form A, m_star = 0.5, k_F = 0.3, g_A = 2, g_V = 0: highest T_c of all other channels	2.927159480719e-3
+form A, m_star = 0.5, k_F = 0.3, g_A = 2, g_V = 0: gap at the Fermi surface at T = 0, 1S0 of (+)(-)	1.258462217180e-1
+form A, m_star = 0.5, k_F = 0.3, g_A = 2, g_V = 0: gap divided by eps_F	2.158244897016e-1
+form A, m_star = 0.5, k_F = 0.3, g_A = 2, g_V = 0: smallest quasi-particle energy min E_k	1.431423714583e-1
+form A, m_star = 0.5, k_F = 0.3, g_A = 2, g_V = 0: mu - eps_F at T = 0	-1.100339405609e-1
+form A, m_star = 0.5, k_F = 0.3, g_A = 2, g_V = 0: condensation energy per volume	-3.511394315723e-5
+form A, m_star = 0.5, k_F = 0.3, g_A = 2, g_V = 0: gap/T_c	9.811900451040e-1
+form A, m_star = 0.5, k_F = 0.3, g_A = 2, g_V = 0: mu - m_star at T = 0	-2.693875107640e-2
+form B, m_star = 0.5, k_F = 0.3, g_A = 0.5, g_V = 0: within the validity of the vacuum forces (|m(k_F)/m_star - 1| <= 0.05; 1 = yes)	0
+form B, m_star = 0.5, k_F = 0.3, g_A = 0.5, g_V = 0: T_c of 1S0 of (+)(-)	9.223402274211e-2
+form B, m_star = 0.5, k_F = 0.3, g_A = 0.5, g_V = 0: highest T_c of all other channels	1.772777501587e-3
+form B, m_star = 0.5, k_F = 0.3, g_A = 0.5, g_V = 0: gap at the Fermi surface at T = 0, 1S0 of (+)(-)	9.259416171002e-2
+form B, m_star = 0.5, k_F = 0.3, g_A = 0.5, g_V = 0: gap divided by eps_F	1.587976772573e-1
+form B, m_star = 0.5, k_F = 0.3, g_A = 0.5, g_V = 0: smallest quasi-particle energy min E_k	9.461397421262e-2
+form B, m_star = 0.5, k_F = 0.3, g_A = 0.5, g_V = 0: mu - eps_F at T = 0	-6.980363994328e-2
+form B, m_star = 0.5, k_F = 0.3, g_A = 0.5, g_V = 0: condensation energy per volume	-3.268141714671e-5
+form B, m_star = 0.5, k_F = 0.3, g_A = 0.5, g_V = 0: gap/T_c	1.003904621713e0
+form B, m_star = 0.5, k_F = 0.3, g_A = 0.5, g_V = 0: mu - m_star at T = 0	1.329154954125e-2
+form B, m_star = 0.5, k_F = 0.3, g_A = 2, g_V = 0: within the validity of the vacuum forces (|m(k_F)/m_star - 1| <= 0.05; 1 = yes)	0
+form B, m_star = 0.5, k_F = 0.3, g_A = 2, g_V = 0: T_c of 1S0 of (+)(-)	1.118874894198e-1
+form B, m_star = 0.5, k_F = 0.3, g_A = 2, g_V = 0: highest T_c of all other channels	9.947974216258e-4
+form B, m_star = 0.5, k_F = 0.3, g_A = 2, g_V = 0: gap at the Fermi surface at T = 0, 1S0 of (+)(-)	1.094957462573e-1
+form B, m_star = 0.5, k_F = 0.3, g_A = 2, g_V = 0: gap divided by eps_F	1.877836556226e-1
+form B, m_star = 0.5, k_F = 0.3, g_A = 2, g_V = 0: smallest quasi-particle energy min E_k	1.141592330408e-1
+form B, m_star = 0.5, k_F = 0.3, g_A = 2, g_V = 0: mu - eps_F at T = 0	-9.060256300797e-2
+form B, m_star = 0.5, k_F = 0.3, g_A = 2, g_V = 0: condensation energy per volume	-3.347925905303e-5
+form B, m_star = 0.5, k_F = 0.3, g_A = 2, g_V = 0: gap/T_c	9.786236765626e-1
+form B, m_star = 0.5, k_F = 0.3, g_A = 2, g_V = 0: mu - m_star at T = 0	-7.507373523437e-3
+form A, m_star = 0.5, k_F = 0.3, g_A = 0.5, g_V = 1: within the validity of the vacuum forces (|m(k_F)/m_star - 1| <= 0.05; 1 = yes)	0
+form A, m_star = 0.5, k_F = 0.3, g_A = 0.5, g_V = 1: T_c of 1S0 of (+)(-)	1.159031034774e-1
+form A, m_star = 0.5, k_F = 0.3, g_A = 0.5, g_V = 1: highest T_c of all other channels	5.799026869259e-3
+form A, m_star = 0.5, k_F = 0.3, g_A = 0.5, g_V = 1: gap at the Fermi surface at T = 0, 1S0 of (+)(-)	1.146650302821e-1
+form A, m_star = 0.5, k_F = 0.3, g_A = 0.5, g_V = 1: gap divided by eps_F	1.966489045870e-1
+form A, m_star = 0.5, k_F = 0.3, g_A = 0.5, g_V = 1: smallest quasi-particle energy min E_k	1.278047676593e-1
+form A, m_star = 0.5, k_F = 0.3, g_A = 0.5, g_V = 1: mu - eps_F at T = 0	-9.553773652342e-2
+form A, m_star = 0.5, k_F = 0.3, g_A = 0.5, g_V = 1: condensation energy per volume	-3.452806398502e-5
+form A, m_star = 0.5, k_F = 0.3, g_A = 0.5, g_V = 1: gap/T_c	9.893180324071e-1
+form A, m_star = 0.5, k_F = 0.3, g_A = 0.5, g_V = 1: mu - m_star at T = 0	-1.244254703889e-2
+form A, m_star = 0.5, k_F = 0.3, g_A = 2, g_V = 1: within the validity of the vacuum forces (|m(k_F)/m_star - 1| <= 0.05; 1 = yes)	0
+form A, m_star = 0.5, k_F = 0.3, g_A = 2, g_V = 1: T_c of 1S0 of (+)(-)	1.329615912629e-1
+form A, m_star = 0.5, k_F = 0.3, g_A = 2, g_V = 1: highest T_c of all other channels	4.157436545506e-3
+form A, m_star = 0.5, k_F = 0.3, g_A = 2, g_V = 1: gap at the Fermi surface at T = 0, 1S0 of (+)(-)	1.296750126480e-1
+form A, m_star = 0.5, k_F = 0.3, g_A = 2, g_V = 1: gap divided by eps_F	2.223908119747e-1
+form A, m_star = 0.5, k_F = 0.3, g_A = 2, g_V = 1: smallest quasi-particle energy min E_k	1.480796073535e-1
+form A, m_star = 0.5, k_F = 0.3, g_A = 2, g_V = 1: mu - eps_F at T = 0	-1.156183287445e-1
+form A, m_star = 0.5, k_F = 0.3, g_A = 2, g_V = 1: condensation energy per volume	-3.518118447398e-5
+form A, m_star = 0.5, k_F = 0.3, g_A = 2, g_V = 1: gap/T_c	9.752817442714e-1
+form A, m_star = 0.5, k_F = 0.3, g_A = 2, g_V = 1: mu - m_star at T = 0	-3.252313925996e-2
+form B, m_star = 0.5, k_F = 0.3, g_A = 0.5, g_V = 1: within the validity of the vacuum forces (|m(k_F)/m_star - 1| <= 0.05; 1 = yes)	0
+form B, m_star = 0.5, k_F = 0.3, g_A = 0.5, g_V = 1: T_c of 1S0 of (+)(-)	9.738165600104e-2
+form B, m_star = 0.5, k_F = 0.3, g_A = 0.5, g_V = 1: highest T_c of all other channels	2.765096220496e-3
+form B, m_star = 0.5, k_F = 0.3, g_A = 0.5, g_V = 1: gap at the Fermi surface at T = 0, 1S0 of (+)(-)	9.672296917082e-2
+form B, m_star = 0.5, k_F = 0.3, g_A = 0.5, g_V = 1: gap divided by eps_F	1.658785236358e-1
+form B, m_star = 0.5, k_F = 0.3, g_A = 0.5, g_V = 1: smallest quasi-particle energy min E_k	9.886395761762e-2
+form B, m_star = 0.5, k_F = 0.3, g_A = 0.5, g_V = 1: mu - eps_F at T = 0	-7.495013446680e-2
+form B, m_star = 0.5, k_F = 0.3, g_A = 0.5, g_V = 1: condensation energy per volume	-3.288923495040e-5
+form B, m_star = 0.5, k_F = 0.3, g_A = 0.5, g_V = 1: gap/T_c	9.932360276332e-1
+form B, m_star = 0.5, k_F = 0.3, g_A = 0.5, g_V = 1: mu - m_star at T = 0	8.145055017732e-3
+form B, m_star = 0.5, k_F = 0.3, g_A = 2, g_V = 1: within the validity of the vacuum forces (|m(k_F)/m_star - 1| <= 0.05; 1 = yes)	0
+form B, m_star = 0.5, k_F = 0.3, g_A = 2, g_V = 1: T_c of 1S0 of (+)(-)	1.167878514975e-1
+form B, m_star = 0.5, k_F = 0.3, g_A = 2, g_V = 1: highest T_c of all other channels	1.762297847521e-3
+form B, m_star = 0.5, k_F = 0.3, g_A = 2, g_V = 1: gap at the Fermi surface at T = 0, 1S0 of (+)(-)	1.133858836159e-1
+form B, m_star = 0.5, k_F = 0.3, g_A = 2, g_V = 1: gap divided by eps_F	1.944551861526e-1
+form B, m_star = 0.5, k_F = 0.3, g_A = 2, g_V = 1: smallest quasi-particle energy min E_k	1.184694384398e-1
+form B, m_star = 0.5, k_F = 0.3, g_A = 2, g_V = 1: mu - eps_F at T = 0	-9.600813080981e-2
+form B, m_star = 0.5, k_F = 0.3, g_A = 2, g_V = 1: condensation energy per volume	-3.347706244464e-5
+form B, m_star = 0.5, k_F = 0.3, g_A = 2, g_V = 1: gap/T_c	9.708705328686e-1
+form B, m_star = 0.5, k_F = 0.3, g_A = 2, g_V = 1: mu - m_star at T = 0	-1.291294132528e-2
+weak-coupling test, factor 0.62: T_c	1.189822982801e-5
+weak-coupling test, factor 0.62: Delta(k_F)	2.098675962709e-5
+weak-coupling test, factor 0.58: T_c	4.970024694527e-6
+weak-coupling test, factor 0.58: Delta(k_F)	8.766488595128e-6
+weak-coupling test, factor 0.55: T_c	2.392063261991e-6
+weak-coupling test, factor 0.55: Delta(k_F)	4.219303059268e-6
+weak-coupling test, factor 0.52: T_c	1.064426011987e-6
+weak-coupling test, factor 0.52: Delta(k_F)	1.877572581521e-6
+weak-coupling test, factor 0.5: T_c	5.898351224286e-7
+weak-coupling test, factor 0.5: Delta(k_F)	1.039885303770e-6
+form A: parameter sets with 1S0 of (+)(-) highest	48
+form A: parameter sets with no pairing above 1e-9	0
+form A: parameter sets with another channel highest	0
+form B: parameter sets with 1S0 of (+)(-) highest	48
+form B: parameter sets with no pairing above 1e-9	0
+form B: parameter sets with another channel highest	0
+check K1	verified -- M is symmetric (largest asymmetry 1.60e-16) and lambda(T) falls with T in every channel and parameter set: true
+check K2a	verified -- T_c and the gap at T = 0 of 1S0 of (+)(-), N = 32 against N = 48 points per side (40 values): largest relative difference 1.73e-3 (T_c form B m_star 0.3 k_F 0.05 g_A 0.5 g_V 1 (+)(-) 1S0: 4.870561e-4 against 4.862119e-4)
+check K2b	verified -- with N = 48 points per side the 1S0 of (+)(-) still has the highest T_c of all 13 channels in all 20 parameter sets of the convergence table: true
+check K3	verified -- weak coupling (kernel of one case multiplied by a factor below 1): in 5 cases with Delta(k_F) < 2e-3 (eps_F - m_star), Delta(k_F)/T_c against pi exp(-gamma_E) = 1.7639: largest relative deviation 4.91e-4
+check K4	verified -- the solutions at T = 0 satisfy the gap and density equations: largest relative residual 9.77e-13
+check K5	verified -- I_F(m) by quadrature against its closed form: largest relative deviation 1.49e-14
