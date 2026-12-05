@@ -1,0 +1,6 @@
+id	verdict	detail
+SR2-S1	verified	Polarization reduction matches the direct form (ratio 0.999009513), the Lindhard limit (ratio 0.999195) and the q->0 compressibility limit (ratio 1)
+SR2-S5	verified	At zero polarization the screened builder reproduces the committed unscreened kernel to 2e-15
+SR2-S2	verified	Self-consistently screened pairing onset Tc=0.008090938223, reduced from the unscreened 0.0189309
+SR2-S3	verified	At the screened onset the singlet kernel exceeds the triplet entrywise by at least 0.359116, stays positive (minimum 0.655377), and the triplet root bound 0.670317 stays below threshold
+SR2-S4	verified	Halving the grids moves the screened Tc by 0.000934 relative; coarse value 0.008083379378
