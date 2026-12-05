@@ -1,0 +1,48 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,amsfonts,mathrsfs,bm}
+\usepackage{longtable,booktabs,array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{fancyvrb}
+\setlength{\parskip}{0.5ex}
+\setlength{\parindent}{0pt}
+\setcounter{tocdepth}{2}
+\renewcommand{\arraystretch}{1.25}
+\title{Handoff T1: how to continue the second check of Lord's Section 4}
+\author{PROJECT gq (for Patrick Lee Nash, Ph.D.)}
+\date{4 December 2026}
+\begin{document}
+\maketitle
+\tableofcontents
+\bigskip
+
+\section*{1. The stage}
+\addcontentsline{toc}{section}{1. The stage}
+\textbf{Stage:} item 7 (\url{ii}) of PROJECT gq, the program check of the equations of Section 4 of E. A. Lord, "General relativity from gauge invariance", Proc. Camb. Phil. Soc. 69, 423 (1971), that involve fields varying in space-time: (4.7a), (4.26) to (4.29) (their enabling identities), and (4.33) to (4.51).
+
+\textbf{State when the limit was reached.} The first part of the checks (\texttt{code/wolfram/check\_lord\_part1.wls}, 29 exact checks of Lord's Section 1 and of the first-derivative equations of Section 4) is complete; its table is \texttt{reports/lord/checks\_part1\_wolfram.tsv}. The second part (\texttt{code/wolfram/check\_lord\_part2.wls}) is written but its first run did not finish within 360 seconds (provenance note \texttt{T1\_check\_lord\_part2.md} in this folder).
+
+\section*{2. What to do}
+\addcontentsline{toc}{section}{2. What to do}
+\begin{enumerate}
+\item Replace every polynomial field by its Taylor polynomial of total degree at most 3 at $x=0$, and truncate every product and every matrix inverse at degree 3 (a function that drops the monomials of total degree 4 or more, applied after each product; the inverse of a matrix $h=h_0+\delta h$ with constant $h_0$ by $h_0^{-1}\sum_{n=0}^{3}(-\delta h\,h_0^{-1})^n$, truncated). The values at $x=0$ of all derivatives of order at most 3 are then exact and unchanged.
+\item Keep the random seed (\texttt{SeedRandom[19710423]}), the list of checks (S4-18 to S4-32) and the verdict rules.
+\item Run the program with a limit that also ends a kernel that ignores the stop signal:
+\end{enumerate}
+\begin{Verbatim}[fontsize=\small,frame=single]
+timeout -k 10 360 wolframscript -file code/wolfram/check_lord_part2.wls
+\end{Verbatim}
+\begin{enumerate}
+\item Record every verdict in \texttt{reports/lord/checks\_part2\_wolfram.tsv} (columns: id, equation, what, verdict, detail).
+\item Check the same equations independently with the Rust program of the Lord study, in floating point at random points, and compare the verdicts.
+\end{enumerate}
+\section*{3. What must not be done}
+\addcontentsline{toc}{section}{3. What must not be done}
+No verdict of the second part may be stated before a run that finishes has produced it. In particular the coefficient in Lord's (4.48) (printed as $\tfrac12$) is not yet checked by a program; the hand computation of the gq assistant suggests that it depends on the factor in (4.20), which the first part found to be off by 2, but this is a hypothesis until a program confirms it.
+
+\end{document}
