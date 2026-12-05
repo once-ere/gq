@@ -1,0 +1,8 @@
+"id"	"what"	"verdict"
+"MD1"	"V2 = -(1/2) X.K.X; (1/2) Y.K^-1.Y = m^2 (G1 - Gx Cos[f+ + f-])/(2 (G1^2 - Gx^2)); K commutes with U(1)_A, not with U(1)_5 unless Gx = 0; mass term -m Psibar Exp[i f gCh] Psi; spectrum independent of the phase"	"verified"
+"MD2"	"h = alpha.k + beta m - mu5 gCh: Det[E - h] = (E^2 - m^2 - (|k| + mu5)^2)(E^2 - m^2 - (|k| - mu5)^2) (two directions of k); Psi = Exp[-i phi gCh/2] chi removes the phase and gives (1/2)(d phi) chibar gamma gCh chi"	"verified"
+"MD3"	"chi5 = (m^2/Pi^2)(ArcSinh[1/m] - 1/Sqrt[1+m^2]) = 2 m^2 J(m); I'(m) = -m J(m); the sea integral in closed form; dE/dm = m (1/G - 4 I(m))"	"verified"
+"MD4"	"(f^2/4)(df+^2 + df-^2) = (f^2/8)(dPhi^2 + dPhi'^2); the zeugon mass term (1/2) gA^2 f^2 A^2 and no mixing of A with dPhi; second-order term of V(Phi): eps^2 Sin[Phi]^2/(8 G1^2 J)"	"verified"
+"MD5"	"CX: C^T = -C, g0 C^dagger g0 = -C^-1, C gamma^T C^-1 = -gamma, the table of C; vector current even, axial current odd; S+ <-> S-, P+ <-> P-; V2 invariant; kinetic matrix odd (even after the integration by parts); condensate even; axial mode even; absorbed direction odd"	"verified"
+"MD6"	"radiation era: phi = phiI Gamma[5/4](2/(m t))^(1/4) J_{1/4}(m t) solves the equation, starts at rest at phiI; energy density -> m^2 phiI^2 Gamma[5/4]^2 (Sqrt[2]/Pi)(m t)^(-3/2), proportional to a^-3; OmegaA = (4 Gamma[5/4]^2/(3 Pi)) OmegaRad^(3/4)(m/H0)^(1/2)(phiI/Mbar)^2"	"verified"
+"MD7"	"DeltaNeff = (8/7)(11/4)^(4/3) xi^4 = 4.4032 xi^4 for a massless vector boson at the temperature xi T_gamma"	"verified"
