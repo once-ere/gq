@@ -1,0 +1,3 @@
+# Files that hold the words of the owner unchanged (his rules).  They are records, not documents
+# of the project's own statements, and they are not sent through the build gate.
+NEW HARD RULES.md

@@ -1,0 +1,36 @@
+# Documents of the stopped first model and records written before the hard rules E1 to E6 (5 December 2026).
+# They are frozen: the build scripts do not rebuild them, because they do not carry claim tags and
+# ledger entries.  To change one of them it must first be brought under the rules and taken off this list.
+HANDOFF.md
+TASK_RECORD.md
+docs/MASTER_provenance.md
+docs/S1_dark_sector.md
+docs/S1_dark_sector_provenance.md
+docs/S4_superfluid.md
+docs/S4_superfluid_provenance.md
+docs/S5_superfluid_modes.md
+docs/S5_superfluid_modes_provenance.md
+docs/S6_dark_matter_dark_energy.md
+docs/S6_dark_matter_dark_energy_provenance.md
+docs/S7_Lord_gauge_theory.md
+docs/S7_Lord_gauge_theory_provenance.md
+docs/S8_gravity.md
+docs/S8_gravity_provenance.md
+docs/S9_pair_bound_state.md
+docs/S9_pair_bound_state_provenance.md
+manuscript/cover_letter.md
+manuscript/cover_letter_provenance.md
+manuscript/submission_information.md
+manuscript/submission_information_provenance.md
+manuscript/toward_quantum_gravity.md
+manuscript/toward_quantum_gravity_provenance.md
+provenance/deviations/D1_wolfram_kernel.md
+provenance/deviations/D2_made_up_value.md
+provenance/deviations/D3_pair_channel.md
+provenance/deviations/D4_spin_one_pair.md
+provenance/deviations/D5_messages_not_all.md
+provenance/timeouts/HANDOFF_T1_check_lord_part2.md
+provenance/timeouts/HANDOFF_T2_check_gravity_metrics.md
+provenance/timeouts/T1_check_lord_part2.md
+provenance/timeouts/T2_check_gravity_metrics.md
+manuscript/toward_quantum_gravity.tex

@@ -1,0 +1,2 @@
+rules_file: the two sources agree: 127 lines, 6013 characters, SHA-256 b6aaf37d37bc3d5e1416e6d6b259c699cc87f592fb1c93a7845b9512a79fa9cd
+rules_file: written: NEW HARD RULES.md

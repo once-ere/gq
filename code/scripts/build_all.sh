@@ -27,7 +27,10 @@
 set -uo pipefail
 cd "$(dirname "$0")/../.."
 status=0
-if [ -d manuscript/src ]; then
+# The hard rules E1 to E6 (5 December 2026): documents on the list claims/LEGACY.txt (the documents of the
+# stopped first model, written before those rules) are frozen and are skipped; so is the manuscript of that
+# model while its LaTeX file is on the list.
+if [ -d manuscript/src ] && ! grep -qxF "manuscript/toward_quantum_gravity.tex" claims/LEGACY.txt; then
   mkdir -p reports/manuscript
   code/scripts/build_manuscript.sh 2>&1 | tee reports/manuscript/build_manuscript.out.txt || status=1
 fi
@@ -35,11 +38,17 @@ first=(); second=()
 while IFS= read -r f; do
   case "$f" in
     manuscript/toward_quantum_gravity.md) ;;       # made from the LaTeX file, see above
+    "NEW HARD RULES.md") ;;                        # the owner's rules: built by build_rules_file.sh
     *_provenance.md|provenance/*) second+=("$f") ;;
     *) first+=("$f") ;;
   esac
 done < <(git ls-files '*.md' | sort)
 for f in "${first[@]}" "${second[@]}"; do
+  if grep -qxF "$f" claims/LEGACY.txt; then
+    echo "build_all: skipped (frozen, claims/LEGACY.txt): $f"
+    continue
+  fi
   code/scripts/build_doc.sh "$f" || status=1
 done
+code/scripts/build_rules_file.sh || status=1
 exit $status
