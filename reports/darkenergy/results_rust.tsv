@@ -11,6 +11,7 @@ I.3 m_ds = 0.05: barrier V(alpha=0) - V(alpha=pi/2), exact	2.342623706430e-5
 I.3 m_ds = 0.05: leading formula 8 I2 m_ds^2 upsilon_star^2 = 2 f_A^2 m_ds^2	2.368285046412e-5
 I.3 m_ds = 0.05: exact/formula - 1	-1.083541021446e-2
 I.3 m_ds = 0.05: upsilon at the bottom (alpha = pi/2)	4.254170750185e-1
+I.3 m_ds = 0.05: V at the bottom, measured from zero order parameters (the energy of the first breaking)	-5.834154960157e-4
 I.3 m_ds = 0.05: upsilon at the top (alpha = 0)	4.235800689948e-1
 I.3 m_ds = 0.05: largest deviation of the shape from cos^2(alpha)	7.097050129843e-4
 I.4 m_ds = 0.05: mass of the axial mode m_A / m_ds	9.930982355753e-1
@@ -18,6 +19,7 @@ I.3 m_ds = 0.005: barrier V(alpha=0) - V(alpha=pi/2), exact	2.368032103834e-7
 I.3 m_ds = 0.005: leading formula 8 I2 m_ds^2 upsilon_star^2 = 2 f_A^2 m_ds^2	2.368285046412e-7
 I.3 m_ds = 0.005: exact/formula - 1	-1.068041106127e-4
 I.3 m_ds = 0.005: upsilon at the bottom (alpha = pi/2)	4.283160923502e-1
+I.3 m_ds = 0.005: V at the bottom, measured from zero order parameters (the energy of the first breaking)	-6.043440884339e-4
 I.3 m_ds = 0.005: upsilon at the top (alpha = 0)	4.282986048877e-1
 I.3 m_ds = 0.005: largest deviation of the shape from cos^2(alpha)	7.364017426847e-6
 I.4 m_ds = 0.005: mass of the axial mode m_A / m_ds	9.998652082019e-1
@@ -25,6 +27,7 @@ I.3 m_ds = 0.0005: barrier V(alpha=0) - V(alpha=pi/2), exact	2.368282517578e-9
 I.3 m_ds = 0.0005: leading formula 8 I2 m_ds^2 upsilon_star^2 = 2 f_A^2 m_ds^2	2.368285046412e-9
 I.3 m_ds = 0.0005: exact/formula - 1	-1.067791439602e-6
 I.3 m_ds = 0.0005: upsilon at the bottom (alpha = pi/2)	4.283450045309e-1
+I.3 m_ds = 0.0005: V at the bottom, measured from zero order parameters (the energy of the first breaking)	-6.045584254321e-4
 I.3 m_ds = 0.0005: upsilon at the top (alpha = 0)	4.283448080327e-1
 I.3 m_ds = 0.0005: largest deviation of the shape from cos^2(alpha)	7.144363456391e-8
 I.4 m_ds = 0.0005: mass of the axial mode m_A / m_ds	9.999342102415e-1

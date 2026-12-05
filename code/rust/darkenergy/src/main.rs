@@ -335,6 +335,7 @@ fn main() {
         show(&format!("I.3 m_ds = {m}: leading formula 8 I2 m_ds^2 upsilon_star^2 = 2 f_A^2 m_ds^2"), formula, &mut res);
         show(&format!("I.3 m_ds = {m}: exact/formula - 1"), barrier / formula - 1.0, &mut res);
         show(&format!("I.3 m_ds = {m}: upsilon at the bottom (alpha = pi/2)"), u_bottom, &mut res);
+        show(&format!("I.3 m_ds = {m}: V at the bottom, measured from zero order parameters (the energy of the first breaking)"), v_bottom, &mut res);
         show(&format!("I.3 m_ds = {m}: upsilon at the top (alpha = 0)"), u_top, &mut res);
         // the shape: largest deviation of [V(alpha) - V(pi/2)]/barrier from cos^2(alpha)
         let mut dev = 0.0_f64;

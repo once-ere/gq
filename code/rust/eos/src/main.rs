@@ -20,6 +20,7 @@
 //! CHECKS: (1) n_N from its formula against the numerical derivative dP_E/dmu_N;
 //! (2) c_s^2 from n/(mu dn/dmu) against the numerical derivative dP_E/drho_E.
 //! BUILD AND RUN (from code/rust/eos): cargo run --release
+//! It also prints the condensation energy V_HS(Delta_0) at the benchmark mu_N = 0.6.
 //! OUTPUT: reports/eos/eos_rust.tsv (mu_N, k_F, Delta_0, n_N, P_E, rho_E, w_E, cs2)
 
 use std::f64::consts::PI;
@@ -103,6 +104,9 @@ fn main() {
         println!("{:7.3} {:8.4} {:10.6} {:11.4e} {:11.4e} {:11.4e} {:8.4} {:8.4}", mu, kf(mu), d, n, p, rho, p / rho, cs2);
         let _ = writeln!(out, "{}\t{:.6}\t{:.8e}\t{:.8e}\t{:.8e}\t{:.8e}\t{:.6}\t{:.6}", mu, kf(mu), d, n, p, rho, p / rho, cs2);
     }
+    // the two vacuum-like energies that the document quotes, at the benchmark mu_N = 0.6
+    println!("condensation energy V_HS(Delta_0) at mu_N = 0.6: {:.7e}", v_hs(gap(0.6), 0.6));
+    println!("density of the unpaired gas at mu_N = 0.6: {:.7e}", 2.0 * kf(0.6).powi(3) / (3.0 * PI * PI));
     println!("check: largest relative difference between n_N and dP_E/dmu_N: {:.2e}", worst_n);
     println!("check: largest relative difference between the two forms of c_s^2: {:.2e}", worst_cs);
     let ok = worst_n < 1e-4 && worst_cs < 1e-3;

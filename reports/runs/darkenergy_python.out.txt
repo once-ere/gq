@@ -50,6 +50,8 @@ III. F = 1.0: cutoff k_max / M_Pl  (k_max = F Mbar / 0.068823)                  
 III. F = 1.0: mass parameter m_ds = m_A in eV (w_0 = -0.82)                                                            2.194313e-33
 III. F = 1.0: height of the potential V_A0, fourth root in meV                                                         2.74906539
 III. F = 1.0: ratio m_ds / k_max                                                                                       6.201174e-62
+III. Lane-Emden function of index 3/2: first zero xi_1                                                                 3.65375374
+III. Lane-Emden function of index 3/2: xi_1^2 |theta'(xi_1)|                                                           2.71405512
 III. constant C of M R^3 = C/(G^3 m^8) for four fermion modes                                                          22.96723820
 III. dwarf galaxy (10^7 solar masses within 300 pc): mass of the dark spinor for which the degenerate gas has this size, in eV 300.25094411
 III. zeugon gas: Delta N_eff / xi^4                                                                                    4.40320466
@@ -64,8 +66,8 @@ III. m_star = 1 GeV: Fermi velocity k_F/m_star of the dark matter at its mean de
 III. m_star = 1 GeV: w_E = k_F^2/(5 m_star^2) today                                                                    5.490199e-32
 III. m_star = 0.43 M_Pl: Fermi velocity k_F/m_star of the dark matter at its mean density today                        5.771899e-41
 III. m_star = 0.43 M_Pl: w_E = k_F^2/(5 m_star^2) today                                                                6.662964e-82
-III. k_max = 1 GeV: largest mass of a dark ball in solar masses                                                        2.02421356
+III. k_max = 1 GeV: largest mass of a dark ball in solar masses                                                        2.02421338
 III. k_max = 1.4e5 GeV: largest mass of a dark ball in solar masses                                                    1.032762e-10
-III. k_max = 4.5e8 GeV: largest mass of a dark ball in solar masses                                                    9.996116e-18
+III. k_max = 4.5e8 GeV: largest mass of a dark ball in solar masses                                                    9.996115e-18
 III. k_max = M_Pl: largest mass of a dark ball in solar masses                                                         1.358011e-38
 AGREES WITH THE RUST PROGRAM: True

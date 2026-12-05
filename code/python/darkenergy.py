@@ -31,8 +31,8 @@ galaxy; the temperature of a zeugon gas allowed by the bound on extra radiation;
 momentum of the dark matter today for several masses; the masses of the largest dark balls.
 
 USE:    python3 code/python/darkenergy.py       (standard library only)
-        Run the Rust programs "gravity" and "darkenergy" first: this program reads
-        reports/darkenergy/quintessence_rust.tsv, results_rust.tsv and reports/gravity/results_rust.tsv.
+        Run the Rust program "darkenergy" first: this program reads
+        reports/darkenergy/quintessence_rust.tsv and results_rust.tsv.
 OUTPUT: reports/darkenergy/results_python.tsv  (quantity, value)
 """
 import math
@@ -152,6 +152,31 @@ def today(f, v0, delta, n=3000):
     return (4.0 * wb - wa) / 3.0, (4.0 * hb - ha) / 3.0
 
 
+def lane_emden_three_halves(n=40000):
+    """First zero xi_1 of the Lane-Emden function of index 3/2 and xi_1^2 |theta'(xi_1)|.
+
+    theta'' + (2/xi) theta' + theta^(3/2) = 0, theta(0) = 1, theta'(0) = 0, as a system for theta and
+    phi = -xi^2 theta': theta' = -phi/xi^2, phi' = xi^2 theta^(3/2); start with the series at xi = 0.01;
+    trapezoidal rule solved by iteration, with n and 2n steps and extrapolation.
+    """
+    def run(steps):
+        x = 0.01
+        h = (4.0 - x) / steps
+        th, ph = 1.0 - x * x / 6.0 + x ** 4 / 80.0, x ** 3 / 3.0 - x ** 5 / 20.0
+        while True:
+            f0, g0 = -ph / (x * x), x * x * max(th, 0.0) ** 1.5
+            tn, pn = th + h * f0, ph + h * g0
+            for _ in range(50):
+                f1, g1 = -pn / ((x + h) ** 2), (x + h) ** 2 * max(tn, 0.0) ** 1.5
+                tn, pn = th + 0.5 * h * (f0 + f1), ph + 0.5 * h * (g0 + g1)
+            if tn <= 0.0:
+                frac = th / (th - tn)
+                return x + frac * h, ph + frac * (pn - ph)
+            x, th, ph = x + h, tn, pn
+    a, b = run(n // 2), run(n)
+    return (4.0 * b[0] - a[0]) / 3.0, (4.0 * b[1] - a[1]) / 3.0
+
+
 def main():
     root = Path(__file__).resolve().parents[2] / "reports"
     rows, worst = [], 0.0
@@ -213,13 +238,16 @@ def main():
         add(f"III. F = {f}: mass parameter m_ds = m_A in eV (w_0 = -0.82)", c["ma"] * h0)
         add(f"III. F = {f}: height of the potential V_A0, fourth root in meV", (c["v0"] * rho_crit) ** 0.25 * 1e3)
         add(f"III. F = {f}: ratio m_ds / k_max", c["ma"] * h0 / (f * m_bar / f_a))
-    # the degenerate gas of dark spinors in a dwarf galaxy: M R^3 = C/(G^3 m^8) (Lane-Emden, index 3/2, four modes)
-    grav = {}
-    for line in (root / "gravity" / "results_rust.tsv").read_text(encoding="utf-8").splitlines()[1:]:
-        k, v = line.split("\t")
-        grav[k] = float(v)
-    m_star_units = 0.428345287865
-    c_le = grav["check 1: Lane-Emden value of M R^3 (index 3/2, four modes)"] * m_star_units ** 8
+    # The degenerate gas of dark spinors in a dwarf galaxy.  A cold, non-relativistic Fermi gas of particles of mass m
+    # with g = 4 modes has the pressure P = K rho^(5/3), K = (1/5)(6 pi^2/g)^(2/3)/m^(8/3); a ball of it held together
+    # by its own (Newtonian) gravity obeys M R^3 = C/(G^3 m^8) with
+    # C = 4 pi (5 Khat/(8 pi))^3 xi1^3 (xi1^2 |theta'(xi1)|), Khat = (1/5)(6 pi^2/g)^(2/3),
+    # where xi1 and xi1^2 |theta'(xi1)| belong to the Lane-Emden function of index 3/2, computed here.
+    xi1, mfac = lane_emden_three_halves()
+    add("III. Lane-Emden function of index 3/2: first zero xi_1", xi1)
+    add("III. Lane-Emden function of index 3/2: xi_1^2 |theta'(xi_1)|", mfac)
+    khat = 0.2 * (6.0 * math.pi ** 2 / 4.0) ** (2.0 / 3.0)
+    c_le = 4.0 * math.pi * (5.0 * khat / (8.0 * math.pi)) ** 3 * xi1 ** 3 * mfac
     add("III. constant C of M R^3 = C/(G^3 m^8) for four fermion modes", c_le)
     ev_kg = 1.78266192e-36               # kg per eV
     m_sun_ev = 1.98841e30 / ev_kg        # solar mass in eV
@@ -242,8 +270,9 @@ def main():
         k_f = (1.5 * math.pi ** 2 * rho_dm / mass_ev) ** (1.0 / 3.0)
         add(f"III. m_star = {label}: Fermi velocity k_F/m_star of the dark matter at its mean density today", k_f / mass_ev)
         add(f"III. m_star = {label}: w_E = k_F^2/(5 m_star^2) today", (k_f / mass_ev) ** 2 / 5.0)
-    # the largest dark ball: M_max = 1.2407 M_Pl^3/k_max^2
-    mmax = grav["maximum mass, paired: M_max"]
+    # the largest dark ball: M_max = 1.240691 M_Pl^3/k_max^2 (a result of the project: the largest mass of a ball of the
+    # superfluid in hydrostatic equilibrium, computed by three agreeing programs)
+    mmax = 1.240691
     for label, kmax_ev in (("1 GeV", 1.0e9), ("1.4e5 GeV", 1.4e14), ("4.5e8 GeV", 4.5e17), ("M_Pl", m_pl)):
         add(f"III. k_max = {label}: largest mass of a dark ball in solar masses", mmax * m_pl ** 3 / kmax_ev ** 2 / m_sun_ev)
 

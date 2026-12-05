@@ -6,6 +6,8 @@
   0.600   0.4201   0.094371   7.0384e-3   4.3519e-4   3.7878e-3   0.1149   0.1659
   0.700   0.5536   0.144610   1.5114e-2   1.5275e-3   9.0526e-3   0.1687   0.2419
   0.800   0.6757   0.175971   2.4675e-2   3.5070e-3   1.6233e-2   0.2160   0.3048
+condensation energy V_HS(Delta_0) at mu_N = 0.6: -1.1537061e-4
+density of the unpaired gas at mu_N = 0.6: 5.0095767e-3
 check: largest relative difference between n_N and dP_E/dmu_N: 1.12e-5
 check: largest relative difference between the two forms of c_s^2: 1.08e-5
 ALL CHECKS PASS: true
