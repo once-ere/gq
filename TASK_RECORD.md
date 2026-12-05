@@ -51,7 +51,7 @@ information; ask the author once, when the bibliography is written, whether his 
 | [1]-[3], first part | done: dark spinor, group, potential, first breaking (three programs agree to 9 digits), zeugon and the pair it binds | `docs/S1_dark_sector.md`; `code/wolfram/check_dark_sector.wls`, `code/rust/dark_breaking`, `code/python/dark_breaking.py`, `code/wolfram/dark_breaking.wls`; `reports/dark/` |
 | [4] and [5], first part | done: superfluid by HS, CJT and KS (three programs agree: gap $0.0943713$ in units of the cutoff), effective potentials, phase-mode Lagrangian | `docs/S4_superfluid.md`; `code/rust/superfluid`, `code/python/superfluid.py`, `code/wolfram/superfluid.wls`; `reports/superfluid/` |
 | [5], rest | not done: kinetic term of the amplitude mode; gauge-boson masses of the second breaking; time evolution; derivation of the pairing coupling from zeugon exchange | |
-| [3] and [6]: dark matter and dark energy | not started | |
+| [3] and [6]: dark matter and dark energy | first analysis done (preliminary): the dilute superfluid has the equation of state of cold matter (a dark matter candidate); **no viable dark energy candidate found** (the vacuum energies of both breakings are negative). Open: total vacuum energy, gravitational sector, abundance and bounds; Python and Wolfram cross-checks and a figure for this stage | `docs/S6_dark_matter_dark_energy_preliminary.md`; `code/rust/eos`; `reports/eos/` |
 | [7](v), [7](vi), [8] | not started | |
 
 ## 4. Decisions made, and why
