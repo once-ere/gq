@@ -7,3 +7,4 @@
 "MA6"	"with the condensate s 1_8: the derivative at a = 0 of the transformed mass matrix is 0 for U(1)_V and U(1)_N (unbroken) and 2 i s T_A for U(1)_A (broken when s is nonzero)"	"verified"
 "MA7"	"pair matrix K = Sing(x)(E tau3): antisymmetric, nonzero; invariant under U(1)_V and U(1)_A; U(1)_N multiplies it by Exp[2 i a] (dark fermion number 2)"	"verified"
 "MA8"	"the pair matrix K is Lorentz invariant: X^T.K + K.X = 0 for the six generators X = (1/4)[gamma_mu, gamma_nu](x)1"	"verified"
+"MA9"	"V2' = -(G/2)[S^2 - (tau3 S)^2 + P^2 - (gCh P)^2] = -2G[S+ S- - P+ P-]; S+-, P+- invariant under U(1)_V; under U(1)_A (S+,P+) turn by a and (S-,P-) by -a, so S+S- - P+P- is invariant"	"verified"

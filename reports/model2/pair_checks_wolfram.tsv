@@ -1,0 +1,7 @@
+"id"	"what"	"verdict"
+"MP1"	"the four pair states at rest are orthonormal; moving (three rational momenta, m = 3/7) they stay orthonormal"	"verified"
+"MP2"	"zeugon at rest: (+)(-) density -1/4 (spin 0) and -1/4 delta_ab (spin 1), space factors 0, no exchange; (+)(+) spin 0: density +1/4, exchange -1/4"	"verified"
+"MP3"	"axial boson at rest, (+)(-): time factor 0; space factors +(1/4) delta_ij (spin 0) and -(1/4)(delta_ab delta_ij - delta_bi delta_aj - delta_bj delta_ai) (spin 1); no exchange; spin 0 - spin 1: time 0, space antisymmetric"	"verified"
+"MP4"	"static force of the axial boson, (+)(-): spin 0  -(gA^2/4)[2/(p^2+MA^2) + 1/MA^2]; spin 1  (gA^2/4)[delta_ab(1 + p^2/(3MA^2)) - 2(p_a p_b - p^2 delta_ab/3)/MA^2]/(p^2+MA^2)"	"verified"
+"MP5"	"V2' at rest: M = -2G in each of the four states of (+)(-), no element between spin 0 and spin 1; M = 0 for (+)(+) spin 0"	"verified"
+"MP6"	"moving particles (three pairs of rational momenta, m = 3/7): every matrix element of V2' between (+)(+) states vanishes; for (+)(-) the zeugon and the axial boson have no exchange term"	"verified"

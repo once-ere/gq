@@ -1,0 +1,5 @@
+id	what	verdict
+RP1	at rest: zeugon density -1/4 (all four states of (+)(-)), space factors 0; axial time factor 0, space factors as stated, spin 0 - spin 1 antisymmetric in i, j; (+)(+): +1/4 and exchange -1/4; largest deviation 1.11e-16	verified
+RP2	moving particles (six random pairs of momenta): for (+)(-) the zeugon and the axial boson have no exchange term; largest exchange element 0.00e0	verified
+RP3	V2' at rest: -2G in each state of (+)(-), nothing between spin 0 and spin 1 (deviation 8.88e-16); (+)(+): every element vanishes at rest and for six random pairs of momenta (largest 0.00e0)	verified
+RP4	static force of the axial boson (gA = 0.8, MA = 0.35, six random transferred momenta) equals the closed forms for spin zero and spin one; largest deviation 8.88e-16	verified

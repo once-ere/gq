@@ -17,7 +17,13 @@ If[$InstallationDirectory =!= "/Applications/Wolfram.app/Contents",
            T_V = 1_4 (x) tau_3/2      (vector: the same charge for both chiralities),
            T_A = gammaCh (x) tau_3/2  (axial: opposite charges for the two chiralities),
        and the global group U(1)_N of the dark fermion number (generator 1_8);
-     - the potential V2 = -(G/2) [ (Psibar Psi)^2 + (Psibar i gammaCh tau_3 Psi)^2 ], with no mass term.
+     - the potential V2 = -(G/2) [ (Psibar Psi)^2 + (Psibar i gammaCh tau_3 Psi)^2 ], with no mass term, and a
+       second potential with the same symmetry,
+           V2' = -(G/2) [ (Psibar Psi)^2 - (Psibar tau_3 Psi)^2 + (Psibar i gammaCh tau_3 Psi)^2 - (Psibar i gammaCh Psi)^2 ]
+               = -2 G [ S+ S- - P+ P- ],
+       with S+- = Psibar Pi+- Psi and P+- = Psibar i gammaCh Pi+- Psi, where Pi+ = 1_4 (x) diag(1,0) and
+       Pi- = 1_4 (x) diag(0,1) project on the members (+) and (-).  V2' couples a member (+) only to a member (-);
+       it contains no product of two bilinears of the same member.
    This program tests the algebra of the candidate exactly.  It decides nothing about the forces, the pairs or the
    superfluid: those are the work of later programs.
 
@@ -56,6 +62,10 @@ If[$InstallationDirectory =!= "/Applications/Wolfram.app/Contents",
      MA8  the pair matrix K is Lorentz invariant: S(g)^T.K.S(g) = K for the spinor matrices of Lorentz
           transformations of random rational parameters (S = Exp of a combination of the six generators,
           tested through the infinitesimal condition  X^T.K + K.X = 0  for the six generators X).
+     MA9  the second potential: the identity V2' = -2 G [S+ S- - P+ P-] holds for the bilinear matrices
+          (sM^2 - tM^2 + pM^2 - qM^2 = 4 (sP sM' - pP pM') as quadratic forms in the bilinears); under U(1)_V the
+          four bilinears S+, S-, P+, P- are invariant; under U(1)_A with the angle a the pairs (S+, P+) and
+          (S-, P-) turn by the angles a and -a, so that S+ S- - P+ P- is invariant.
    =========================================================================== *)
 
 results = {};
@@ -140,6 +150,26 @@ Module[{gam = Prepend[gs, g0], k = kp[sing, eLL . sg[[3]]], xs},
   xs = Flatten[Table[kp[(gam[[m]] . gam[[n]] - gam[[n]] . gam[[m]])/4, s0], {m, 4}, {n, m + 1, 4}], 1];
   record["MA8", "the pair matrix K is Lorentz invariant: X^T.K + K.X = 0 for the six generators X = (1/4)[gamma_mu, gamma_nu](x)1",
    Length[xs] === 6 && AllTrue[xs, zeroQ[Transpose[#] . k + k . #] &]]];
+
+(* MA9 *)
+Module[{pp = kp[i4, {{1, 0}, {0, 0}}], pmn = kp[i4, {{0, 0}, {0, 1}}], sP, sMm, pP, pMm, uA = uOf[tA, a], uV = uOf[tV, a],
+    tM = kp[i4, sg[[3]]], qM = kp[I gCh, s0], x, y, xs, quad},
+  sP = pp; sMm = pmn; pP = I kp[gCh, s0] . pp; pMm = I kp[gCh, s0] . pmn;
+  (* a bilinear is linear in its matrix: write each of S, tau3-S, P, gammaCh-P as a combination of S+-, P+- *)
+  xs = {sP, sMm, pP, pMm};
+  quad[m_] := Module[{c = Table[cc[j], {j, 4}], sol}, sol = Solve[Thread[Flatten[Sum[c[[j]] xs[[j]], {j, 4}] - m] == 0], c];
+     If[sol === {}, $Failed, c /. First[sol]]];
+  (* coefficients of S, tau3 S, P (= pM) and gammaCh P (= qM) in the basis S+, S-, P+, P- *)
+  x = {quad[sM], quad[tM], quad[pM], quad[qM]};
+  record["MA9", "V2' = -(G/2)[S^2 - (tau3 S)^2 + P^2 - (gCh P)^2] = -2G[S+ S- - P+ P-]; S+-, P+- invariant under U(1)_V; under U(1)_A (S+,P+) turn by a and (S-,P-) by -a, so S+S- - P+P- is invariant",
+   FreeQ[x, $Failed] &&
+    (* the quadratic form: sum of eps_n (c_n . v)^2 with v = (S+, S-, P+, P-) as symbols *)
+    Expand[(x[[1]] . {u1, u2, u3, u4})^2 - (x[[2]] . {u1, u2, u3, u4})^2 + (x[[3]] . {u1, u2, u3, u4})^2 - (x[[4]] . {u1, u2, u3, u4})^2 -
+       4 (u1 u2 - u3 u4)] === 0 &&
+    AllTrue[xs, zeroQ[bil[#, uV] - #] &] &&
+    zeroQ[bil[sP, uA] - (Cos[a] sP + Sin[a] pP)] && zeroQ[bil[pP, uA] - (-Sin[a] sP + Cos[a] pP)] &&
+    zeroQ[bil[sMm, uA] - (Cos[a] sMm - Sin[a] pMm)] && zeroQ[bil[pMm, uA] - (Sin[a] sMm + Cos[a] pMm)] &&
+    Expand[(Cos[a] w1 + Sin[a] w3) (Cos[a] w2 - Sin[a] w4) - (-Sin[a] w1 + Cos[a] w3) (Sin[a] w2 + Cos[a] w4) - (w1 w2 - w3 w4)] // Simplify // # === 0 &]];
 
 Export["reports/model2/algebra_wolfram.tsv", Prepend[results, {"id", "what", "verdict"}], "TSV"];
 Print[If[AllTrue[results, #[[3]] === "verified" &], "ALL CHECKS VERIFIED", "SOME CHECKS FAIL"]];
