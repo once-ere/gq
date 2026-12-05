@@ -137,8 +137,8 @@ and (4.15)). With the identification
 $$a_{\mu IJ}=-\frac{1}{2g}\,\omega_{IJ\mu}$$
 his matrix is $\Gamma_\mu=-\Omega_\mu$, and his derivative is the derivative $\partial_\mu+\Omega_\mu$ of this document (check C0). The law
 $\Omega'=\mathsf S\Omega\mathsf S^{-1}-(\partial\mathsf S)\mathsf S^{-1}$ is, in his symbols, $\Gamma'=S\Gamma S^{-1}+(dS)S^{-1}$. (This is the form that
-follows from Lord's own definitions; the transformation law printed in his paper has the opposite sign in its second
-term, a point established in the study of his paper made for PROJECT gq and confirmed here by check C2.)
+follows from Lord's own definition (4.13), by the derivation of Section 2.3 and check C2. The law printed in his paper as
+equation (4.31) has the second term with the opposite sign.)
 
 ### 2.5 The full covariant derivative and its covariance
 
@@ -165,8 +165,9 @@ It has three properties (check C6). (a) It does not change under a local transla
 $\mathcal X^I\mapsto\mathcal X^I+\mathsf a^I(x)$, $\mathfrak b^I{}_\mu\mapsto\mathfrak b^I{}_\mu-(\partial_\mu\mathsf a^I+\omega^I{}_{J\mu}\mathsf a^J)$. (b) Under a local Lorentz
 transformation it turns as a frame vector, $\mathfrak e'^I{}_\mu=\mathsf L^I{}_J\mathfrak e^J{}_\mu$. (c) Its covariant curl is
 $$D_\mu\mathfrak e^I{}_\nu-D_\nu\mathfrak e^I{}_\mu=R^I{}_{J\mu\nu}\mathcal X^J+D_\mu\mathfrak b^I{}_\nu-D_\nu\mathfrak b^I{}_\mu ,$$
-and this curl is the torsion, $\mathcal T^I{}_{\mu\nu}=\mathfrak e^I{}_\rho\mathcal T^\rho{}_{\nu\mu}$ up to the order of the indices: it is the field
-strength of the translations. One may use the translations to set $\mathcal X^I=0$ everywhere; then the tetrad is the
+where $D_\mu\mathfrak e^I{}_\nu=\partial_\mu\mathfrak e^I{}_\nu+\omega^I{}_{J\mu}\mathfrak e^J{}_\nu$. The affine connection is defined by the *tetrad postulate*
+$\partial_\nu\mathfrak e^I{}_\mu+\omega^I{}_{J\nu}\mathfrak e^J{}_\mu-\Gamma^\rho{}_{\mu\nu}\mathfrak e^I{}_\rho=0$, so the left side of the equation above is
+$\mathfrak e^I{}_\rho(\Gamma^\rho{}_{\nu\mu}-\Gamma^\rho{}_{\mu\nu})=\mathfrak e^I{}_\rho\mathcal T^\rho{}_{\nu\mu}$: the torsion is the field strength of the translations. One may use the translations to set $\mathcal X^I=0$ everywhere; then the tetrad is the
 translation gauge field itself, $\mathfrak e^I{}_\mu=\mathfrak b^I{}_\mu$, and the only gauge freedom left is the local Lorentz group. In
 this sense a tetrad that is not zero *breaks* the local translations and leaves ${\rm SL}(2,\mathbb C)$: the field $\mathcal X^I$
 plays the part that the Goldstone field plays in a Higgs mechanism, and the gauge in which it vanishes is the analogue
@@ -180,8 +181,8 @@ $$[\mathcal D_\mu,\mathcal D_\nu]\Psi=\Big(\tfrac14R_{IJ\mu\nu}\,\gamma^I\gamma^
 $$R^I{}_{J\mu\nu}=\partial_\mu\omega^I{}_{J\nu}-\partial_\nu\omega^I{}_{J\mu}+\omega^I{}_{K\mu}\omega^K{}_{J\nu}-\omega^I{}_{K\nu}\omega^K{}_{J\mu},\qquad R_{IJ\mu\nu}=\eta_{IK}R^K{}_{J\mu\nu}$$
 (check C4, for an arbitrary spin connection, with or without torsion). Each gauge group contributes its field strength:
 the curvature for ${\rm SL}(2,\mathbb C)$, $\mathcal Y^\iota_{\mu\nu}$ for dark isospin, $\mathcal B_{\mu\nu}$ for dark fermion number. The coefficient
-$\tfrac14$ of the curvature is the one that the study of Lord's paper found in place of the $\tfrac12$ printed in his
-equation (4.48).
+of the curvature is $\tfrac14$. (Lord's equation (4.48), which is this statement for his connection $\Gamma_\mu=-\Omega_\mu$, is
+printed with the coefficient $\tfrac12$; check C4 confirms $\tfrac14$.)
 
 ## 3. The field equation in a curved space-time
 
@@ -336,8 +337,8 @@ $w_{\rm E}\approx\mathsf k_{\rm F}^2/(5m_\star^2)\propto a_{\rm FL}^{-2}$. At la
 cold matter: between the two latest epochs computed, the time elapsed is $0.9987$ times the value
 $\tfrac23(1/H_2-1/H_1)$ of exact cold matter. The expansion always decelerates ($w_{\rm E}>0>-\tfrac13$): the superfluid
 is a candidate for dark matter, not for dark energy. The gap falls with the density, exponentially at the end
-($\Delta_0\propto e^{-0.5\,\mathsf k_{\max}/\mathsf k_{\rm F}}$ for this coupling): the pairing becomes weak as the universe expands, but at zero
-temperature it never disappears.
+(roughly as $e^{-0.5\,\mathsf k_{\max}/\mathsf k_{\rm F}}$, a fit to the last two rows of the table): the pairing becomes weak as the universe
+expands, but at zero temperature it never disappears.
 
 ## 8. A static example: a ball of the superfluid held together by its own gravity
 
@@ -372,14 +373,15 @@ chemical potential $\mu_{\rm c}$, serves for every value of $\mathsf k_{\max}$.
 | 0.44 | $3.02\times10^{-5}$ | 30.510 | 0.5706 | 0.0374 | 0.9551 | 0.5725 |
 | 0.48 | $3.73\times10^{-4}$ | 18.423 | 1.1462 | 0.1244 | 0.8350 | 1.2485 |
 | 0.52 | $1.12\times10^{-3}$ | 14.202 | 1.2385 | 0.1744 | 0.7485 | 1.4437 |
-| 0.5301 | | 13.486 | **1.2407** | 0.1840 | | |
+| 0.53 | $1.37\times10^{-3}$ | 13.490 | **1.2407** | 0.1839 | 0.7301 | 1.4624 |
 | 0.56 | $2.27\times10^{-3}$ | 11.803 | 1.2280 | 0.2081 | 0.6807 | 1.4808 |
 | 0.60 | $3.79\times10^{-3}$ | 10.234 | 1.1913 | 0.2328 | 0.6253 | 1.4551 |
-| 0.70 | | 7.9737 | 1.0844 | | | |
+| 0.70 | $9.05\times10^{-3}$ | 7.9737 | 1.0844 | 0.2720 | 0.5221 | 1.3132 |
 | 0.80 | $1.62\times10^{-2}$ | 6.7818 | 0.9908 | 0.2922 | 0.4505 | 1.1683 |
 
 ($\mu_{\rm c}$ in units of $\mathsf k_{\max}$, $\rho_{\rm E}$ in $\mathsf k_{\max}^4$, $R_{\rm ball}$ in $M_{\rm Pl}/\mathsf k_{\max}^2$, masses in
-$M_{\rm Pl}^3/\mathsf k_{\max}^2$. "Unpaired": the same particles without the pairing interaction, $\Delta_0=0$.)
+$M_{\rm Pl}^3/\mathsf k_{\max}^2$. "Unpaired": the same particles without the pairing interaction, $\Delta_0=0$. The row in bold type is the one nearest to the
+largest mass, which lies at $\mu_{\rm c}=0.5301$.)
 
 ![Mass against radius for balls of the superfluid of pairs of dark spinors (solid line) and of the unpaired gas of the same particles (dashed line), each ball in hydrostatic equilibrium. The open ellipses mark the largest masses. Dots: three balls computed independently with the IDA solver of the Wolfram program. Made by the program gravity.wls from the table of the Rust program gravity.](figures/fig_mass_radius.pdf)
 
@@ -397,7 +399,8 @@ $M_{\rm Pl}^3/\mathsf k_{\max}^2$. "Unpaired": the same particles without the pa
    more particles and more energy than the unpaired gas, and the pressure does not grow in proportion: the equation of
    state is softer.
 3. *The gap is a function of position.* In the ball of the third figure it falls from $0.0944\,\mathsf k_{\max}$ at the centre
-   to zero at the surface, half its central value being reached at $0.38$ of the radius.
+   to zero at the surface; it has half its central value at $0.381$ of the radius. The redshift between the centre and
+   infinity is $e^{\Phi_{\rm gr}(0)}=0.625$.
 
 ### 8.3 Checks of the numerical work
 
@@ -574,7 +577,7 @@ growth of structure; rotating balls; the stability analysis of the balls; the qu
 | taken from the literature, not re-derived | listed in Section 13; quoted from the assistant's knowledge of the literature; none of the works listed under References was opened during this work |
 | an incident | the first version of `check_gravity_metrics.wls` ran past the limit of 360 seconds and was stopped; the cause was an error of naming in the program (a loop variable with the name of a coordinate); the corrected program runs in about 2 seconds. A provenance note and a handoff note were written for the incident, as the rules of the project require |
 | errors found by the checks themselves | check G3 first stated $\Omega_j$ with the two matrices in the wrong order and failed; check T4 first failed because of an error in the checking code, not in the result; a rearranged formula for the density in the Wolfram program had a wrong sign, which the comparison with the Rust program exposed at once. All three were corrected before any result was used |
-| a correction of an earlier statement | a hand estimate recorded in the handoff file of the project gave the torsion contact term with the opposite sign (taken from memory) and concluded that torsion gives a positive vacuum energy and opposes the pairing. The program shows the opposite on both counts; the handoff file was corrected |
+| a correction of an earlier statement | a hand estimate in the working notes of the project gave the torsion contact term with the opposite sign (taken from memory) and concluded that torsion gives a positive vacuum energy and opposes the pairing. The program shows the opposite on both counts; the notes were corrected |
 | numerical accuracy | the first versions of the Rust and Python programs integrated with equal steps in the momentum and disagreed in the sixth digit for a dilute, weakly paired gas; both now integrate in a variable that resolves the Fermi surface, and agree to nine digits |
 | written by | the assistant of PROJECT gq (an artificial-intelligence model), for Patrick Lee Nash, Ph.D.; 5 December 2026 |
 
@@ -699,8 +702,8 @@ File `code/wolfram/check_gravity_flrw.wls`:
 
 ```
 lines    68
-bytes    6042
-sha256   ad26cf4ef6bce67a977fd356919729dd97a4ebf4c21135556f37f683b4a9219e
+bytes    6050
+sha256   19c8bb34788203f83167f8530a0832b1e27a5a08de898fd05fbacef1a6dc0764
 ```
 
 ~~~~
@@ -734,8 +737,8 @@ If[$InstallationDirectory =!= "/Applications/Wolfram.app/Contents",
      G5  the curvature of the spinor connection,
          d_mu Omega_nu - d_nu Omega_mu + [Omega_mu, Omega_nu] = (1/4) Rs_{mu nu IJ} (1/2)[gamma^I, gamma^J],
          where Rs_{mu nu}^{IJ} = d_mu omega^{IJ}_nu - d_nu omega^{IJ}_mu + omega^I_{K mu} omega^{KJ}_nu - omega^I_{K nu} omega^{KJ}_mu
-         is the curvature of the spin connection: the coefficient 1/4 (the value that the gq study of
-         Lord's paper found for his equation (4.48), where 1/2 is printed).
+         is the curvature of the spin connection: the coefficient is 1/4.  (Lord's equation (4.48), the same
+         statement for his connection, is printed with the coefficient 1/2.)
      G6  Rs contracted to the scalar curvature gives |R| = 6 (a''/a + H_FL^2), the FLRW value.
    RUN: code/scripts/wolfram_run.sh code/wolfram/check_gravity_flrw.wls   (from the top folder of the repository)
    OUTPUT: reports/gravity/flrw_wolfram.tsv (id, what, verdict)
@@ -782,7 +785,7 @@ Execution record of the program `gravity_flrw_wolfram`:
 program         gravity_flrw_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/check_gravity_flrw.wls
-started (UTC)   2026-12-05T02:45:22Z
+started (UTC)   2026-12-05T02:52:07Z
 run time        2 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    6
@@ -990,8 +993,8 @@ Execution record of the program `gravity_coupling_wolfram`:
 program         gravity_coupling_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/check_gravity_coupling.wls
-started (UTC)   2026-12-05T02:45:24Z
-run time        3 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T02:52:09Z
+run time        2 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    10
 output sha256   dc6c832344200574f69fc20c2fb7f22ad1fa4bebda3c85b2a5b564ae297a0a96
@@ -1196,8 +1199,8 @@ Execution record of the program `gravity_metrics_wolfram`:
 program         gravity_metrics_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/check_gravity_metrics.wls
-started (UTC)   2026-12-05T02:45:27Z
-run time        2 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T02:52:11Z
+run time        3 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    10
 output sha256   d31823aa3190bf8c6eae192ee8c9e7c7715061534ac391901ad97b20ca0a154a
@@ -1226,8 +1229,8 @@ File `code/wolfram/check_torsion.wls`:
 
 ```
 lines    174
-bytes    15746
-sha256   2499abcbb83709e63c973ba02e6122fbb44dc095119ea7a12d174d5bb9f96175
+bytes    15735
+sha256   5041510326dd9d2bc0b3002801133d2379690100bec66de32346b5b808efe7ae
 ```
 
 ~~~~
@@ -1279,7 +1282,7 @@ If[$InstallationDirectory =!= "/Applications/Wolfram.app/Contents",
          unique solution K_{IJM} = (kappa/4) eps_{IJML} J5^L: the torsion is totally antisymmetric and proportional
          to the axial current.  The program prints the coefficient that it finds.
      T5  putting the solution back: L = LAMBDA4 J5^L J5_L, and the program prints LAMBDA4/kappa.  (Expected from the
-         derivation in the gq document: +3/16.)
+         derivation by hand: +3/16.)
      T6  the vacuum after the first breaking: with the mass matrix M = m 1_8 + i upsilon gammaCh (x) tau_3 and
          Mt = m 1_8 - i upsilon gammaCh (x) tau_3,  (kslash - M)(kslash + Mt) = (k^2 - m^2 - upsilon^2) 1_8, so the
          propagator at equal points is I1 Mt with I1 = Integral d^4k/(2 pi)^4 1/(k^2 + m^2 + upsilon^2) (Euclidean k).
@@ -1415,7 +1418,7 @@ Execution record of the program `torsion_wolfram`:
 program         torsion_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/check_torsion.wls
-started (UTC)   2026-12-05T02:45:29Z
+started (UTC)   2026-12-05T02:52:14Z
 run time        2 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    14
@@ -1474,9 +1477,9 @@ publish = false
 File `code/rust/gravity/src/main.rs`:
 
 ```
-lines    591
-bytes    30154
-sha256   07733e6eef28c9cf8782981108951b7815ddc94ca0d579c952862285e01de37a
+lines    606
+bytes    31025
+sha256   e5a735cfc42d710ba19ea7cc9d06cf2815aa0c592dbe3ecc79589d605cecb497
 ```
 
 ~~~~
@@ -2063,6 +2066,21 @@ fn main() {
         }
     }
     std::fs::write(format!("{dir}tov_profile_rust.tsv"), out).expect("write");
+    {
+        // where inside the benchmark ball the gap has fallen to half its central value (linear interpolation in the profile)
+        let r_ball = prof[prof.len() - 1].1;
+        let gap_c = paired.at(MU_REF).3;
+        let mut r_half = 0.0;
+        for w in prof.windows(2) {
+            let (g0, g1) = (paired.at(w[0].3).3 / gap_c, paired.at(w[1].3).3 / gap_c);
+            if g0 >= 0.5 && g1 < 0.5 {
+                r_half = w[0].1 + (w[1].1 - w[0].1) * (g0 - 0.5) / (g0 - g1);
+            }
+        }
+        show("ball, paired, mu_c = 0.6: r/R at which the gap is half its central value", r_half / r_ball, &mut res);
+        show("ball, paired, mu_c = 0.6: central gap", gap_c, &mut res);
+        show("ball, paired, mu_c = 0.6: exp(Phi_c) = m_star sqrt(1 - 2M/R)/mu_c", M_STAR * (1.0 - 2.0 * prof[prof.len() - 1].2 / r_ball).sqrt() / MU_REF, &mut res);
+    }
 
     println!("ALL CHECKS PASS: {}", ok);
     let _ = writeln!(res, "all checks pass (1 = yes)\t{}", if ok { 1 } else { 0 });
@@ -2081,11 +2099,11 @@ Execution record of the program `gravity_rust`:
 program         gravity_rust
 language        Rust
 command         cd code/rust/gravity && timeout -k 10 360 cargo run --release -q
-started (UTC)   2026-12-05T02:45:31Z
+started (UTC)   2026-12-05T02:52:16Z
 run time        3 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
-output lines    82
-output sha256   4cf21b96b083ebcf52fd270356b6155693dedefabdad22c8b257be6086dbc465
+output lines    85
+output sha256   5e50d9ad1de5f7487d517d4706dc4eb9b8ab694da845a923f98f96060fcdf42b
 ```
 
 Complete output of this execution (standard output and error output):
@@ -2172,6 +2190,9 @@ maximum mass, unpaired: radius                                                  
 check 2: 0.384/(sqrt(2) m_star^2) (Oppenheimer-Volkoff value, four modes)                   1.4798859233
 check 2: relative difference of the unpaired M_max from it                                     6.8783e-4
 effect of the pairing on the maximum mass: M_max(paired)/M_max(unpaired) - 1               -0.1622068319
+ball, paired, mu_c = 0.6: r/R at which the gap is half its central value                    0.3811442933
+ball, paired, mu_c = 0.6: central gap                                                       0.0943713398
+ball, paired, mu_c = 0.6: exp(Phi_c) = m_star sqrt(1 - 2M/R)/mu_c                           0.6253065710
 ALL CHECKS PASS: true
 ~~~~
 <!-- GQ:END -->
@@ -2521,7 +2542,7 @@ Execution record of the program `gravity_python`:
 program         gravity_python
 language        Python
 command         timeout -k 10 360 python3 code/python/gravity.py
-started (UTC)   2026-12-05T02:45:34Z
+started (UTC)   2026-12-05T02:52:19Z
 run time        3 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    54
@@ -2780,8 +2801,8 @@ Execution record of the program `gravity_wolfram`:
 program         gravity_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/gravity.wls
-started (UTC)   2026-12-05T02:45:37Z
-run time        7 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T02:52:22Z
+run time        6 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    28
 output sha256   96d70f05b3e6bbe3dda259afde4b217366accdeb9b794e7af96942271a39485c

@@ -80,4 +80,7 @@ maximum mass, unpaired: radius	1.293757680188e1
 check 2: 0.384/(sqrt(2) m_star^2) (Oppenheimer-Volkoff value, four modes)	1.479885923252e0
 check 2: relative difference of the unpaired M_max from it	6.878265124735e-4
 effect of the pairing on the maximum mass: M_max(paired)/M_max(unpaired) - 1	-1.622068318520e-1
+ball, paired, mu_c = 0.6: r/R at which the gap is half its central value	3.811442932943e-1
+ball, paired, mu_c = 0.6: central gap	9.437133982719e-2
+ball, paired, mu_c = 0.6: exp(Phi_c) = m_star sqrt(1 - 2M/R)/mu_c	6.253065710248e-1
 all checks pass (1 = yes)	1

@@ -581,6 +581,21 @@ fn main() {
         }
     }
     std::fs::write(format!("{dir}tov_profile_rust.tsv"), out).expect("write");
+    {
+        // where inside the benchmark ball the gap has fallen to half its central value (linear interpolation in the profile)
+        let r_ball = prof[prof.len() - 1].1;
+        let gap_c = paired.at(MU_REF).3;
+        let mut r_half = 0.0;
+        for w in prof.windows(2) {
+            let (g0, g1) = (paired.at(w[0].3).3 / gap_c, paired.at(w[1].3).3 / gap_c);
+            if g0 >= 0.5 && g1 < 0.5 {
+                r_half = w[0].1 + (w[1].1 - w[0].1) * (g0 - 0.5) / (g0 - g1);
+            }
+        }
+        show("ball, paired, mu_c = 0.6: r/R at which the gap is half its central value", r_half / r_ball, &mut res);
+        show("ball, paired, mu_c = 0.6: central gap", gap_c, &mut res);
+        show("ball, paired, mu_c = 0.6: exp(Phi_c) = m_star sqrt(1 - 2M/R)/mu_c", M_STAR * (1.0 - 2.0 * prof[prof.len() - 1].2 / r_ball).sqrt() / MU_REF, &mut res);
+    }
 
     println!("ALL CHECKS PASS: {}", ok);
     let _ = writeln!(res, "all checks pass (1 = yes)\t{}", if ok { 1 } else { 0 });

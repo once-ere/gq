@@ -28,8 +28,8 @@ If[$InstallationDirectory =!= "/Applications/Wolfram.app/Contents",
      G5  the curvature of the spinor connection,
          d_mu Omega_nu - d_nu Omega_mu + [Omega_mu, Omega_nu] = (1/4) Rs_{mu nu IJ} (1/2)[gamma^I, gamma^J],
          where Rs_{mu nu}^{IJ} = d_mu omega^{IJ}_nu - d_nu omega^{IJ}_mu + omega^I_{K mu} omega^{KJ}_nu - omega^I_{K nu} omega^{KJ}_mu
-         is the curvature of the spin connection: the coefficient 1/4 (the value that the gq study of
-         Lord's paper found for his equation (4.48), where 1/2 is printed).
+         is the curvature of the spin connection: the coefficient is 1/4.  (Lord's equation (4.48), the same
+         statement for his connection, is printed with the coefficient 1/2.)
      G6  Rs contracted to the scalar curvature gives |R| = 6 (a''/a + H_FL^2), the FLRW value.
    RUN: code/scripts/wolfram_run.sh code/wolfram/check_gravity_flrw.wls   (from the top folder of the repository)
    OUTPUT: reports/gravity/flrw_wolfram.tsv (id, what, verdict)
