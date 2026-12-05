@@ -18,38 +18,38 @@ set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), HS: speed of sound 
 set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), HS: kinetic coefficient (1/2) dn_total/dmu of (d_t theta)^2	3.805162893440e-3
 set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), HS: kinetic coefficient n_total/(2 mu) of (grad theta)^2	1.073348765803e-4
 set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), HS: potential part P(mu)	3.778403875520e-7
-set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), HS: amplitude potential V(1) = Omega(Delta) - Omega(0)	-4.249329298103e-8
+set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), HS: amplitude potential V(1) = Omega(Delta) - Omega(0)	-4.249329298063e-8
 set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), HS: V(lambda = 0.00)	0.000000000000e0
-set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), HS: V(lambda = 0.05)	-1.075299471301e-9
-set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), HS: V(lambda = 0.10)	-3.215783211805e-9
-set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), HS: V(lambda = 0.15)	-5.842429646085e-9
-set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), HS: V(lambda = 0.20)	-8.762092342953e-9
-set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), HS: V(lambda = 0.25)	-1.184872425873e-8
-set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), HS: V(lambda = 0.30)	-1.500894179236e-8
-set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), HS: V(lambda = 0.35)	-1.817072549444e-8
-set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), HS: V(lambda = 0.40)	-2.127695691543e-8
-set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), HS: V(lambda = 0.45)	-2.428115941310e-8
-set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), HS: V(lambda = 0.50)	-2.714464209808e-8
-set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), HS: V(lambda = 0.55)	-2.983456997570e-8
-set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), HS: V(lambda = 0.60)	-3.232263456654e-8
-set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), HS: V(lambda = 0.65)	-3.458411236134e-8
-set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), HS: V(lambda = 0.70)	-3.659717764423e-8
-set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), HS: V(lambda = 0.75)	-3.834238677341e-8
-set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), HS: V(lambda = 0.80)	-3.980228173162e-8
-set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), HS: V(lambda = 0.85)	-4.096107925402e-8
-set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), HS: V(lambda = 0.90)	-4.180442300128e-8
-set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), HS: V(lambda = 0.95)	-4.231918323303e-8
-set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), HS: V(lambda = 1.00)	-4.249329298103e-8
-set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), HS: V(lambda = 1.05)	-4.231561265406e-8
-set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), HS: V(lambda = 1.10)	-4.177581712981e-8
-set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), HS: V(lambda = 1.15)	-4.086430082783e-8
-set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), HS: V(lambda = 1.20)	-3.957209727120e-8
-set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), HS: V(lambda = 1.25)	-3.789081051418e-8
-set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), HS: V(lambda = 1.30)	-3.581255626906e-8
-set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), HS: V(lambda = 1.35)	-3.332991109874e-8
-set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), HS: V(lambda = 1.40)	-3.043586832055e-8
-set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), HS: V(lambda = 1.45)	-2.712379955979e-8
-set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), HS: V(lambda = 1.50)	-2.338742105551e-8
+set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), HS: V(lambda = 0.05)	-1.075299470667e-9
+set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), HS: V(lambda = 0.10)	-3.215783211209e-9
+set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), HS: V(lambda = 0.15)	-5.842429646030e-9
+set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), HS: V(lambda = 0.20)	-8.762092343791e-9
+set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), HS: V(lambda = 0.25)	-1.184872425910e-8
+set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), HS: V(lambda = 0.30)	-1.500894179240e-8
+set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), HS: V(lambda = 0.35)	-1.817072549304e-8
+set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), HS: V(lambda = 0.40)	-2.127695691479e-8
+set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), HS: V(lambda = 0.45)	-2.428115941207e-8
+set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), HS: V(lambda = 0.50)	-2.714464209668e-8
+set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), HS: V(lambda = 0.55)	-2.983456997474e-8
+set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), HS: V(lambda = 0.60)	-3.232263456590e-8
+set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), HS: V(lambda = 0.65)	-3.458411236084e-8
+set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), HS: V(lambda = 0.70)	-3.659717764477e-8
+set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), HS: V(lambda = 0.75)	-3.834238677337e-8
+set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), HS: V(lambda = 0.80)	-3.980228173124e-8
+set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), HS: V(lambda = 0.85)	-4.096107925451e-8
+set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), HS: V(lambda = 0.90)	-4.180442300088e-8
+set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), HS: V(lambda = 0.95)	-4.231918323284e-8
+set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), HS: V(lambda = 1.00)	-4.249329298063e-8
+set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), HS: V(lambda = 1.05)	-4.231561265325e-8
+set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), HS: V(lambda = 1.10)	-4.177581713049e-8
+set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), HS: V(lambda = 1.15)	-4.086430082682e-8
+set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), HS: V(lambda = 1.20)	-3.957209727047e-8
+set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), HS: V(lambda = 1.25)	-3.789081051395e-8
+set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), HS: V(lambda = 1.30)	-3.581255626938e-8
+set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), HS: V(lambda = 1.35)	-3.332991109833e-8
+set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), HS: V(lambda = 1.40)	-3.043586831983e-8
+set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), HS: V(lambda = 1.45)	-2.712379955835e-8
+set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), HS: V(lambda = 1.50)	-2.338742105536e-8
 set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), CJT: mass m in the gas	2.962999068776e-1
 set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), CJT: mass m in the normal gas of the same method	2.962270745841e-1
 set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), CJT: chemical potential mu = dE/dn_total (five densities, Richardson)	3.120434134061e-1
@@ -69,38 +69,38 @@ set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), CJT: speed of sound
 set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), CJT: kinetic coefficient (1/2) dn_total/dmu of (d_t theta)^2	5.157832546269e-3
 set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), CJT: kinetic coefficient n_total/(2 mu) of (grad theta)^2	1.082340675361e-4
 set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), CJT: potential part P(mu)	2.944631212950e-7
-set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), CJT: amplitude potential V(1) = Omega(Delta) - Omega(0)	-3.929096648729e-8
+set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), CJT: amplitude potential V(1) = Omega(Delta) - Omega(0)	-3.929096648791e-8
 set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), CJT: V(lambda = 0.00)	0.000000000000e0
-set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), CJT: V(lambda = 0.05)	-8.715982020472e-10
-set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), CJT: V(lambda = 0.10)	-2.822056826990e-9
-set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), CJT: V(lambda = 0.15)	-5.261470283569e-9
-set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), CJT: V(lambda = 0.20)	-7.973910555891e-9
-set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), CJT: V(lambda = 0.25)	-1.083968944484e-8
-set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), CJT: V(lambda = 0.30)	-1.377306863801e-8
-set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), CJT: V(lambda = 0.35)	-1.670786468369e-8
-set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), CJT: V(lambda = 0.40)	-1.959129586639e-8
-set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), CJT: V(lambda = 0.45)	-2.238024575515e-8
-set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), CJT: V(lambda = 0.50)	-2.503875271350e-8
-set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), CJT: V(lambda = 0.55)	-2.753627774791e-8
-set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), CJT: V(lambda = 0.60)	-2.984648902285e-8
-set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), CJT: V(lambda = 0.65)	-3.194639116368e-8
-set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), CJT: V(lambda = 0.70)	-3.381568645040e-8
-set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), CJT: V(lambda = 0.75)	-3.543629473647e-8
-set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), CJT: V(lambda = 0.80)	-3.679198444889e-8
-set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), CJT: V(lambda = 0.85)	-3.786808344437e-8
-set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), CJT: V(lambda = 0.90)	-3.865124859105e-8
-set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), CJT: V(lambda = 0.95)	-3.912927955406e-8
-set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), CJT: V(lambda = 1.00)	-3.929096648729e-8
+set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), CJT: V(lambda = 0.05)	-8.715982022981e-10
+set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), CJT: V(lambda = 0.10)	-2.822056827554e-9
+set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), CJT: V(lambda = 0.15)	-5.261470283045e-9
+set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), CJT: V(lambda = 0.20)	-7.973910555833e-9
+set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), CJT: V(lambda = 0.25)	-1.083968944532e-8
+set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), CJT: V(lambda = 0.30)	-1.377306863870e-8
+set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), CJT: V(lambda = 0.35)	-1.670786468445e-8
+set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), CJT: V(lambda = 0.40)	-1.959129586637e-8
+set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), CJT: V(lambda = 0.45)	-2.238024575544e-8
+set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), CJT: V(lambda = 0.50)	-2.503875271416e-8
+set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), CJT: V(lambda = 0.55)	-2.753627774805e-8
+set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), CJT: V(lambda = 0.60)	-2.984648902417e-8
+set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), CJT: V(lambda = 0.65)	-3.194639116302e-8
+set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), CJT: V(lambda = 0.70)	-3.381568645086e-8
+set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), CJT: V(lambda = 0.75)	-3.543629473589e-8
+set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), CJT: V(lambda = 0.80)	-3.679198444940e-8
+set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), CJT: V(lambda = 0.85)	-3.786808344546e-8
+set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), CJT: V(lambda = 0.90)	-3.865124859073e-8
+set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), CJT: V(lambda = 0.95)	-3.912927955453e-8
+set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), CJT: V(lambda = 1.00)	-3.929096648791e-8
 set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), CJT: V(lambda = 1.05)	-3.912596410801e-8
-set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), CJT: V(lambda = 1.10)	-3.862468664229e-8
-set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), CJT: V(lambda = 1.15)	-3.777821945026e-8
-set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), CJT: V(lambda = 1.20)	-3.657824411613e-8
-set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), CJT: V(lambda = 1.25)	-3.501697453224e-8
-set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), CJT: V(lambda = 1.30)	-3.308710201115e-8
-set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), CJT: V(lambda = 1.35)	-3.078174788864e-8
-set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), CJT: V(lambda = 1.40)	-2.809442237395e-8
-set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), CJT: V(lambda = 1.45)	-2.501898863737e-8
-set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), CJT: V(lambda = 1.50)	-2.154963135069e-8
+set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), CJT: V(lambda = 1.10)	-3.862468664237e-8
+set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), CJT: V(lambda = 1.15)	-3.777821945021e-8
+set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), CJT: V(lambda = 1.20)	-3.657824411654e-8
+set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), CJT: V(lambda = 1.25)	-3.501697453284e-8
+set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), CJT: V(lambda = 1.30)	-3.308710201207e-8
+set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), CJT: V(lambda = 1.35)	-3.078174788998e-8
+set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), CJT: V(lambda = 1.40)	-2.809442237359e-8
+set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), CJT: V(lambda = 1.45)	-2.501898863683e-8
+set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), CJT: V(lambda = 1.50)	-2.154963135021e-8
 set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), KS: mass m in the gas	2.962994424842e-1
 set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), KS: mass m in the normal gas of the same method	2.962270745841e-1
 set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), KS: chemical potential mu = dE/dn_total (five densities, Richardson)	3.120874666073e-1
@@ -120,38 +120,38 @@ set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), KS: speed of sound 
 set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), KS: kinetic coefficient (1/2) dn_total/dmu of (d_t theta)^2	5.084664344297e-3
 set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), KS: kinetic coefficient n_total/(2 mu) of (grad theta)^2	1.082187895846e-4
 set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), KS: potential part P(mu)	2.967197214346e-7
-set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), KS: amplitude potential V(1) = Omega(Delta) - Omega(0)	-3.881931570367e-8
+set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), KS: amplitude potential V(1) = Omega(Delta) - Omega(0)	-3.881931570411e-8
 set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), KS: V(lambda = 0.00)	0.000000000000e0
-set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), KS: V(lambda = 0.05)	-8.467853824410e-10
-set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), KS: V(lambda = 0.10)	-2.767947530611e-9
-set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), KS: V(lambda = 0.15)	-5.179576528120e-9
-set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), KS: V(lambda = 0.20)	-7.861888820902e-9
-set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), KS: V(lambda = 0.25)	-1.069553314320e-8
-set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), KS: V(lambda = 0.30)	-1.359573617290e-8
-set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), KS: V(lambda = 0.35)	-1.649715590617e-8
-set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), KS: V(lambda = 0.40)	-1.934766822426e-8
-set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), KS: V(lambda = 0.45)	-2.210467675302e-8
-set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), KS: V(lambda = 0.50)	-2.473264667028e-8
-set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), KS: V(lambda = 0.55)	-2.720140137923e-8
-set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), KS: V(lambda = 0.60)	-2.948492442792e-8
-set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), KS: V(lambda = 0.65)	-3.156049958970e-8
-set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), KS: V(lambda = 0.70)	-3.340807925211e-8
-set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), KS: V(lambda = 0.75)	-3.500980940542e-8
-set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), KS: V(lambda = 0.80)	-3.634966455036e-8
-set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), KS: V(lambda = 0.85)	-3.741316153981e-8
-set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), KS: V(lambda = 0.90)	-3.818713160112e-8
-set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), KS: V(lambda = 0.95)	-3.865953607215e-8
-set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), KS: V(lambda = 1.00)	-3.881931570367e-8
-set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), KS: V(lambda = 1.05)	-3.865626606964e-8
-set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), KS: V(lambda = 1.10)	-3.816093361822e-8
-set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), KS: V(lambda = 1.15)	-3.732452823385e-8
-set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), KS: V(lambda = 1.20)	-3.613884911938e-8
-set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), KS: V(lambda = 1.25)	-3.459622156260e-8
-set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), KS: V(lambda = 1.30)	-3.268944262608e-8
-set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), KS: V(lambda = 1.35)	-3.041173426544e-8
-set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), KS: V(lambda = 1.40)	-2.775670261187e-8
-set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), KS: V(lambda = 1.45)	-2.471830245664e-8
-set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), KS: V(lambda = 1.50)	-2.129080612669e-8
+set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), KS: V(lambda = 0.05)	-8.467853818100e-10
+set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), KS: V(lambda = 0.10)	-2.767947530662e-9
+set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), KS: V(lambda = 0.15)	-5.179576527984e-9
+set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), KS: V(lambda = 0.20)	-7.861888821514e-9
+set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), KS: V(lambda = 0.25)	-1.069553314326e-8
+set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), KS: V(lambda = 0.30)	-1.359573617141e-8
+set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), KS: V(lambda = 0.35)	-1.649715590669e-8
+set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), KS: V(lambda = 0.40)	-1.934766822414e-8
+set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), KS: V(lambda = 0.45)	-2.210467675263e-8
+set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), KS: V(lambda = 0.50)	-2.473264667075e-8
+set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), KS: V(lambda = 0.55)	-2.720140137961e-8
+set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), KS: V(lambda = 0.60)	-2.948492442728e-8
+set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), KS: V(lambda = 0.65)	-3.156049959062e-8
+set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), KS: V(lambda = 0.70)	-3.340807925117e-8
+set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), KS: V(lambda = 0.75)	-3.500980940609e-8
+set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), KS: V(lambda = 0.80)	-3.634966455086e-8
+set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), KS: V(lambda = 0.85)	-3.741316154117e-8
+set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), KS: V(lambda = 0.90)	-3.818713160045e-8
+set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), KS: V(lambda = 0.95)	-3.865953607152e-8
+set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), KS: V(lambda = 1.00)	-3.881931570411e-8
+set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), KS: V(lambda = 1.05)	-3.865626607013e-8
+set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), KS: V(lambda = 1.10)	-3.816093361902e-8
+set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), KS: V(lambda = 1.15)	-3.732452823407e-8
+set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), KS: V(lambda = 1.20)	-3.613884912010e-8
+set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), KS: V(lambda = 1.25)	-3.459622156256e-8
+set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), KS: V(lambda = 1.30)	-3.268944262685e-8
+set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), KS: V(lambda = 1.35)	-3.041173426622e-8
+set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), KS: V(lambda = 1.40)	-2.775670261208e-8
+set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), KS: V(lambda = 1.45)	-2.471830245710e-8
+set 3 (m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B), KS: V(lambda = 1.50)	-2.129080612652e-8
 set 3 check M2	verified -- all solutions converged: largest residual 9.58e-13
-set 3 check M3	verified -- V(lambda) minimal at lambda = 1: true; V(1) against the condensation formula: 3.53e-11
+set 3 check M3	verified -- V(lambda) minimal at lambda = 1: true; V(1) against the condensation formula: 3.64e-14
 set 3 check M6	verified -- E(m) minimal inside the search interval for CJT and KS: true

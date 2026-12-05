@@ -66,7 +66,11 @@
 //!       form (pi g_V^2/(4 k k')) ln(((k+k')^2 + m_D^2)/((k-k')^2 + m_D^2))
 //!   M2  every solution converged: gap and density equations to 1e-9, Sigma_F to 1e-9 (relative)
 //!   M3  V(lambda) has its minimum at lambda = 1 (step 0.05), and V(1) equals the condensation formula
-//!       Int d^3k/(2pi)^3 2 [|xi| - E + Delta^2/(2E)] to 1e-9 (relative)
+//!       Int d^3k/(2pi)^3 2 [|xi| - E + Delta^2/(2E)] to 1e-9 (relative).  (The first run of version 2 of the
+//!       potential found 1.1e-7 and 3.1e-8 in sets 3 and 4, where the gap is small: the differences |xi| - E and
+//!       1 - xi/E lost about 8 digits by cancellation where |xi| >> Delta, an absolute error of about 2e-18 against
+//!       V(1) = -1.8e-11.  The program now sums both in exactly rearranged forms without cancellation,
+//!       |xi| - xi^2/E = |xi| Delta^2/(E (E + |xi|)) and |xi| - E + Delta^2/(2E) = -Delta^4/(2 E (E + |xi|)^2).)
 //!   M4  (set 1 with g_V = 0, where the forces do not depend on the density) mu from the equations equals dE/dn_total
 //!       to 1e-5 (HS and CJT); dE/dn_total from five densities k_F (1 + 0.01 j), j = -2..2, by the three-point formulas
 //!       with the steps 0.01 and 0.02 and Richardson's extrapolation.  (The first run asked for 1e-6 and found 1.5e-6:
@@ -345,20 +349,27 @@ fn at_mass(t: &Tools, p: &Par, method: usize, kf: f64, m: f64, pairing: bool, st
     let evac = energy(m, p.g, &gx, &gw) - evac0;
     let energy_total = evac + kin + ex + epair;
     let (dkf, emin, vpot, vcond) = if pairing {
-        let omega = |lam: f64| -> f64 {
+        // V(lambda) = Omega(lambda Delta) - Omega(0), summed term by term in a form without cancellation:
+        // xi (1 - xi/e) - xi (1 - xi/|xi|) = |xi| - xi^2/e = |xi| lambda^2 Delta^2 / (e (e + |xi|)),
+        // e = sqrt(xi^2 + lambda^2 Delta^2).  (The direct form 1 - xi/e loses about 8 digits where xi >> Delta.)
+        let vlam = |lam: f64| -> f64 {
             let mut s = 0.0;
             let mut kap = vec![0.0; n];
             for i in 0..n {
                 let xi = eps[i] - mu;
-                let e = (xi * xi + lam * lam * delta[i] * delta[i]).sqrt();
-                s += gr.wk[i] * gr.ks[i] * gr.ks[i] * xi * (1.0 - xi / e);
-                kap[i] = lam * delta[i] / (2.0 * e);
+                let a = xi.abs();
+                let d2 = lam * lam * delta[i] * delta[i];
+                let e = (xi * xi + d2).sqrt();
+                if e > 0.0 {
+                    s += gr.wk[i] * gr.ks[i] * gr.ks[i] * a * d2 / (e * (e + a));
+                    kap[i] = lam * delta[i] / (2.0 * e);
+                }
             }
             s / (PI * PI) + pair_energy(&gr, &h, &kap)
         };
-        let o0 = omega(0.0);
-        let vpot: Vec<(f64, f64)> = (0..=30).map(|j| (0.05 * j as f64, omega(0.05 * j as f64) - o0)).collect();
-        let vcond: f64 = (0..n).map(|i| { let xi = eps[i] - mu; gr.wk[i] * gr.ks[i] * gr.ks[i] * (xi.abs() - ee[i] + delta[i] * delta[i] / (2.0 * ee[i])) }).sum::<f64>() / (PI * PI);
+        let vpot: Vec<(f64, f64)> = (0..=30).map(|j| (0.05 * j as f64, vlam(0.05 * j as f64))).collect();
+        // the condensation formula, |xi| - E + Delta^2/(2E) = -Delta^4 / (2 E (E + |xi|)^2) (the same rearrangement)
+        let vcond: f64 = (0..n).map(|i| { let xi = eps[i] - mu; let d2 = delta[i] * delta[i]; gr.wk[i] * gr.ks[i] * gr.ks[i] * (-d2 * d2 / (2.0 * ee[i] * (ee[i] + xi.abs()).powi(2))) }).sum::<f64>() / (PI * PI);
         (gap_at_kf(&gr, &delta, kf), ee.iter().cloned().fold(f64::INFINITY, f64::min), vpot, vcond)
     } else {
         (0.0, 0.0, Vec::new(), 0.0)
@@ -599,6 +610,8 @@ fn run_set(iset: usize) {
         }
         let v1 = s0.vpot.iter().find(|q| (q.0 - 1.0).abs() < 1e-12).unwrap().1;
         m3_cond = m3_cond.max((v1 - s0.vcond).abs() / s0.vcond.abs());
+        println!("  {:<4} M3 detail: V(1) = {:.15e}, condensation formula = {:.15e}, relative difference {:.2e}, largest |Delta(k)| / Delta(k_F) = {:.3e}",
+            METHOD_NAME[method], v1, s0.vcond, (v1 - s0.vcond).abs() / s0.vcond.abs(), s0.delta.iter().map(|x| x.abs()).fold(0.0, f64::max) / s0.dkf.abs());
         let tag = format!("set {} (m_star = {}, k_F = {}, g_A = {}, g_V = {}, form {}), {}", iset, mstar, kf, ga, gv, FORM_NAME[form], METHOD_NAME[method]);
         println!("  {:<4} m = {:.6}  mu - eps_F(m_star) = {:+.5e}  Delta(k_F) = {:.5e}  E_min = {:.5e}  E = {:.6e}  E_N = {:.6e}  E - E_N = {:.4e}  E_x = {:+.3e}  P = {:.5e}  c_s = {:.5}  ({:.1} s)",
             METHOD_NAME[method], s0.m, mu - epsf, s0.dkf, s0.emin, s0.energy, sn.energy, s0.energy - sn.energy, s0.ex, pressure, cs2.max(0.0).sqrt(), clock.elapsed().as_secs_f64());

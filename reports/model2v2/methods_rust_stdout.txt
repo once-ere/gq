@@ -1,0 +1,73 @@
+M1 verified largest relative deviation 1.60e-15
+exit m1 0
+version 2 of the potential: G_x = 0, G_1 = 11.327057210241344
+set 1: m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B
+  M4 test (g_V = 0) HS   mu from the equations 3.162005887087e-1, dE/dn_total 3.162005889487e-1 (steps 0.01: 3.162000079923e-1, 0.02: 3.161982651231e-1), relative difference 7.59e-10
+  M4 test (g_V = 0) CJT  mu from the equations 3.149473793612e-1, dE/dn_total 3.149474116731e-1 (steps 0.01: 3.149468096325e-1, 0.02: 3.149450035108e-1), relative difference 1.03e-7
+  HS   M3 detail: V(1) = -2.789320732501671e-9, condensation formula = -2.789320732501655e-9, relative difference 5.63e-15, largest |Delta(k)| / Delta(k_F) = 1.082e0
+  HS   m = 0.300000  mu - eps_F(m_star) = -8.86364e-5  Delta(k_F) = 1.32429e-3  E_min = 1.32517e-3  E = 2.092404e-5  E_N = 2.092686e-5  E - E_N = -2.8167e-9  E_x = +0.000e0  P = 4.30353e-7  c_s = 0.18178  (10.8 s)
+  CJT  M3 detail: V(1) = -2.921490942517738e-9, condensation formula = -2.921490942517824e-9, relative difference 2.94e-14, largest |Delta(k)| / Delta(k_F) = 1.083e0
+  CJT  m = 0.296234  mu - eps_F(m_star) = -1.61131e-3  Delta(k_F) = 1.35524e-3  E_min = 1.35623e-3  E = 2.087118e-5  E_N = 2.087414e-5  E - E_N = -2.9557e-9  E_x = +7.009e-8  P = 3.80359e-7  c_s = 0.16856  (20.1 s)
+  KS   M3 detail: V(1) = -2.685419781220153e-9, condensation formula = -2.685419781220140e-9, relative difference 4.93e-15, largest |Delta(k)| / Delta(k_F) = 1.083e0
+  KS   m = 0.296234  mu - eps_F(m_star) = -1.59974e-3  Delta(k_F) = 1.30670e-3  E_min = 1.30750e-3  E = 2.087143e-5  E_N = 2.087414e-5  E - E_N = -2.7108e-9  E_x = +7.035e-8  P = 3.80896e-7  c_s = 0.16875  (35.5 s)
+set 1 check M2 verified -- all solutions converged: largest residual 5.39e-13
+set 1 check M3 verified -- V(lambda) minimal at lambda = 1: true; V(1) against the condensation formula: 2.94e-14
+set 1 check M4 verified -- with g_V = 0, mu from the equations against dE/dn_total (five densities, Richardson), HS and CJT: largest relative deviation 1.03e-7
+set 1 check M5 verified -- N = 20 against N = 28 points per side: largest relative difference of Delta(k_F), m, mu 3.39e-4
+set 1 check M6 verified -- E(m) minimal inside the search interval for CJT and KS: true
+time 38.8 s
+exit set1 0
+version 2 of the potential: G_x = 0, G_1 = 11.327057210241344
+set 2: m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form A
+  HS   M3 detail: V(1) = -2.604688194165390e-8, condensation formula = -2.604688194165402e-8, relative difference 4.45e-15, largest |Delta(k)| / Delta(k_F) = 1.089e0
+  HS   m = 0.300000  mu - eps_F(m_star) = -7.58926e-4  Delta(k_F) = 4.11623e-3  E_min = 4.13755e-3  E = 2.089890e-5  E_N = 2.092686e-5  E - E_N = -2.7957e-8  E_x = +0.000e0  P = 4.10217e-7  c_s = 0.17760  (1.0 s)
+  CJT  M3 detail: V(1) = -2.719851437465605e-8, condensation formula = -2.719851437465698e-8, relative difference 3.39e-14, largest |Delta(k)| / Delta(k_F) = 1.089e0
+  CJT  m = 0.296237  mu - eps_F(m_star) = -2.32711e-3  Delta(k_F) = 4.21224e-3  E_min = 4.23586e-3  E = 2.084495e-5  E_N = 2.087422e-5  E - E_N = -2.9276e-8  E_x = +6.875e-8  P = 3.58243e-7  c_s = 0.16340  (10.5 s)
+  KS   M3 detail: V(1) = -2.577033784456766e-8, condensation formula = -2.577033784457058e-8, relative difference 1.13e-13, largest |Delta(k)| / Delta(k_F) = 1.090e0
+  KS   m = 0.296237  mu - eps_F(m_star) = -2.25908e-3  Delta(k_F) = 4.11683e-3  E_min = 4.13741e-3  E = 2.084659e-5  E_N = 2.087422e-5  E - E_N = -2.7633e-8  E_x = +7.043e-8  P = 3.61195e-7  c_s = 0.16434  (20.5 s)
+set 2 check M2 verified -- all solutions converged: largest residual 1.22e-12
+set 2 check M3 verified -- V(lambda) minimal at lambda = 1: true; V(1) against the condensation formula: 1.13e-13
+set 2 check M6 verified -- E(m) minimal inside the search interval for CJT and KS: true
+time 20.5 s
+exit set2 0
+version 2 of the potential: G_x = 0, G_1 = 11.327057210241344
+set 3: m_star = 0.3, k_F = 0.1, g_A = 0.5, g_V = 1, form B
+  HS   M3 detail: V(1) = -1.771418758716103e-11, condensation formula = -1.771418758716042e-11, relative difference 3.41e-14, largest |Delta(k)| / Delta(k_F) = 1.011e0
+  HS   m = 0.300000  mu - eps_F(m_star) = -7.67483e-7  Delta(k_F) = 1.05244e-4  E_min = 1.05244e-4  E = 2.092684e-5  E_N = 2.092686e-5  E - E_N = -1.7716e-11  E_x = +0.000e0  P = 4.33490e-7  c_s = 0.18256  (1.0 s)
+  CJT  M3 detail: V(1) = -1.742703247640625e-11, condensation formula = -1.742703247868598e-11, relative difference 1.31e-10, largest |Delta(k)| / Delta(k_F) = 1.010e0
+  CJT  m = 0.296227  mu - eps_F(m_star) = -2.38288e-3  Delta(k_F) = 1.04645e-4  E_min = 1.04645e-4  E = 2.084245e-5  E_N = 2.084247e-5  E - E_N = -1.7458e-11  E_x = +3.868e-8  P = 3.56971e-7  c_s = 0.16326  (11.9 s)
+  KS   M3 detail: V(1) = -1.681752997936958e-11, condensation formula = -1.681752997936928e-11, relative difference 1.81e-14, largest |Delta(k)| / Delta(k_F) = 1.010e0
+  KS   m = 0.296227  mu - eps_F(m_star) = -2.38284e-3  Delta(k_F) = 1.03131e-4  E_min = 1.03131e-4  E = 2.084245e-5  E_N = 2.084247e-5  E - E_N = -1.6819e-11  E_x = +3.868e-8  P = 3.56973e-7  c_s = 0.16326  (22.7 s)
+set 3 check M2 verified -- all solutions converged: largest residual 8.19e-12
+set 3 check M3 verified -- V(lambda) minimal at lambda = 1: true; V(1) against the condensation formula: 1.31e-10
+set 3 check M6 verified -- E(m) minimal inside the search interval for CJT and KS: true
+time 22.7 s
+exit set3 0
+version 2 of the potential: G_x = 0, G_1 = 11.327057210241344
+set 4: m_star = 0.3, k_F = 0.05, g_A = 2, g_V = 1, form B
+  HS   M3 detail: V(1) = -2.577076493938751e-11, condensation formula = -2.577076493958172e-11, relative difference 7.54e-12, largest |Delta(k)| / Delta(k_F) = 1.063e0
+  HS   m = 0.300000  mu - eps_F(m_star) = -7.22771e-6  Delta(k_F) = 1.83117e-4  E_min = 1.83149e-4  E = 2.554009e-6  E_N = 2.554035e-6  E - E_N = -2.5859e-11  E_x = +0.000e0  P = 1.38998e-8  c_s = 0.09475  (1.0 s)
+  CJT  M3 detail: V(1) = -2.350404985076408e-11, condensation formula = -2.350404985076528e-11, relative difference 5.11e-14, largest |Delta(k)| / Delta(k_F) = 1.062e0
+  CJT  m = 0.299522  mu - eps_F(m_star) = -2.46525e-4  Delta(k_F) = 1.76020e-4  E_min = 1.76053e-4  E = 2.552813e-6  E_N = 2.552836e-6  E - E_N = -2.3597e-11  E_x = +8.065e-10  P = 1.30752e-8  c_s = 0.09159  (11.0 s)
+  KS   M3 detail: V(1) = -2.560011961019213e-11, condensation formula = -2.560011961019185e-11, relative difference 1.09e-14, largest |Delta(k)| / Delta(k_F) = 1.063e0
+  KS   m = 0.299522  mu - eps_F(m_star) = -2.46907e-4  Delta(k_F) = 1.82652e-4  E_min = 1.82683e-4  E = 2.552811e-6  E_N = 2.552836e-6  E - E_N = -2.5688e-11  E_x = +8.045e-10  P = 1.30741e-8  c_s = 0.09159  (22.4 s)
+set 4 check M2 verified -- all solutions converged: largest residual 5.79e-12
+set 4 check M3 verified -- V(lambda) minimal at lambda = 1: true; V(1) against the condensation formula: 7.54e-12
+set 4 check M6 verified -- E(m) minimal inside the search interval for CJT and KS: true
+time 22.4 s
+exit set4 0
+version 2 of the potential: G_x = 0, G_1 = 13.035631946372952
+set 5: m_star = 0.5, k_F = 0.2, g_A = 2, g_V = 1, form B
+  HS   M3 detail: V(1) = -7.892344175306617e-7, condensation formula = -7.892344175308181e-7, relative difference 1.98e-13, largest |Delta(k)| / Delta(k_F) = 1.085e0
+  HS   m = 0.500000  mu - eps_F(m_star) = -2.61609e-3  Delta(k_F) = 1.24188e-2  E_min = 1.24990e-2  E = 2.819439e-4  E_N = 2.828097e-4  E - E_N = -8.6583e-7  E_x = +0.000e0  P = 7.64577e-6  c_s = 0.20813  (1.0 s)
+  CJT  M3 detail: V(1) = -7.961972838696687e-7, condensation formula = -7.961972838693895e-7, relative difference 3.51e-13, largest |Delta(k)| / Delta(k_F) = 1.087e0
+  CJT  m = 0.481201  mu - eps_F(m_star) = -9.47584e-3  Delta(k_F) = 1.24543e-2  E_min = 1.25362e-2  E = 2.801090e-4  E_N = 2.809851e-4  E - E_N = -8.7611e-7  E_x = +2.921e-6  P = 5.77384e-6  c_s = 0.17553  (10.5 s)
+  KS   M3 detail: V(1) = -6.960019542862199e-7, condensation formula = -6.960019542866715e-7, relative difference 6.49e-13, largest |Delta(k)| / Delta(k_F) = 1.087e0
+  KS   m = 0.481177  mu - eps_F(m_star) = -8.99765e-3  Delta(k_F) = 1.17647e-2  E_min = 1.18381e-2  E = 2.802372e-4  E_N = 2.809851e-4  E - E_N = -7.4786e-7  E_x = +3.058e-6  P = 5.90399e-6  c_s = 0.17771  (20.1 s)
+set 5 check M2 verified -- all solutions converged: largest residual 5.84e-12
+set 5 check M3 verified -- V(lambda) minimal at lambda = 1: true; V(1) against the condensation formula: 6.49e-13
+set 5 check M6 verified -- E(m) minimal inside the search interval for CJT and KS: true
+time 20.1 s
+exit set5 0
+ALL CHECKS VERIFIED
+exit combine 0

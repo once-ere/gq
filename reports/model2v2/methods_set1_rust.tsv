@@ -1,0 +1,164 @@
+quantity	value
+set 1 with g_V = 0, HS: mu from the equations minus dE/dn_total (relative)	-7.587748e-10
+set 1 with g_V = 0, CJT: mu from the equations minus dE/dn_total (relative)	-1.025945e-7
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), HS: mass m in the gas	3.000000000000e-1
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), HS: mass m in the normal gas of the same method	3.000000000000e-1
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), HS: chemical potential mu = dE/dn_total (five densities, Richardson)	3.161391295781e-1
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), HS: chemical potential from the equations	3.161365385527e-1
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), HS: rearrangement term: mu from the equations minus dE/dn_total	-2.591025361987e-6
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), HS: gap at the Fermi surface Delta(k_F)	1.324294528216e-3
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), HS: smallest quasi-particle energy E_min (one quasi-particle)	1.325174477579e-3
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), HS: two quasi-particles 2 E_min	2.650348955157e-3
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), HS: energy per volume relative to the vacuum	2.092404056284e-5
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), HS: energy per volume of the normal gas (same method)	2.092685723990e-5
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), HS: condensation energy per volume E - E_N	-2.816677053997e-9
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), HS: pairing energy per volume	-2.831353495397e-8
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), HS: exchange energy per volume	0.000000000000e0
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), HS: pressure P = mu n_total - E	4.303533068328e-7
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), HS: dn_total/dmu	6.465913778005e-3
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), HS: speed of sound c_s	1.817818071795e-1
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), HS: kinetic coefficient (1/2) dn_total/dmu of (d_t theta)^2	3.232956889002e-3
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), HS: kinetic coefficient n_total/(2 mu) of (grad theta)^2	1.068318494008e-4
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), HS: potential part P(mu)	4.303533068328e-7
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), HS: amplitude potential V(1) = Omega(Delta) - Omega(0)	-2.789320732502e-9
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), HS: V(lambda = 0.00)	0.000000000000e0
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), HS: V(lambda = 0.05)	-7.592074846068e-11
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), HS: V(lambda = 0.10)	-2.212748782759e-10
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), HS: V(lambda = 0.15)	-4.003255872704e-10
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), HS: V(lambda = 0.20)	-5.980303539493e-10
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), HS: V(lambda = 0.25)	-8.052929648211e-10
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), HS: V(lambda = 0.30)	-1.015826825831e-9
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), HS: V(lambda = 0.35)	-1.224971352330e-9
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), HS: V(lambda = 0.40)	-1.429119057173e-9
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), HS: V(lambda = 0.45)	-1.625388348991e-9
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), HS: V(lambda = 0.50)	-1.811421859085e-9
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), HS: V(lambda = 0.55)	-1.985255526009e-9
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), HS: V(lambda = 0.60)	-2.145229516777e-9
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), HS: V(lambda = 0.65)	-2.289925032484e-9
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), HS: V(lambda = 0.70)	-2.418117912910e-9
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), HS: V(lambda = 0.75)	-2.528743638114e-9
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), HS: V(lambda = 0.80)	-2.620870352748e-9
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), HS: V(lambda = 0.85)	-2.693677704228e-9
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), HS: V(lambda = 0.90)	-2.746439991029e-9
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), HS: V(lambda = 0.95)	-2.778512565494e-9
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), HS: V(lambda = 1.00)	-2.789320732502e-9
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), HS: V(lambda = 1.05)	-2.778350588495e-9
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), HS: V(lambda = 1.10)	-2.745141387932e-9
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), HS: V(lambda = 1.15)	-2.689279126024e-9
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), HS: V(lambda = 1.20)	-2.610391100499e-9
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), HS: V(lambda = 1.25)	-2.508141269427e-9
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), HS: V(lambda = 1.30)	-2.382226262388e-9
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), HS: V(lambda = 1.35)	-2.232371932587e-9
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), HS: V(lambda = 1.40)	-2.058330360411e-9
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), HS: V(lambda = 1.45)	-1.859877236530e-9
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), HS: V(lambda = 1.50)	-1.636809566189e-9
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), HS: Delta(k_F) with 28 points per side	1.323845951606e-3
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), CJT: mass m in the gas	2.962337942810e-1
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), CJT: mass m in the normal gas of the same method	2.962321162414e-1
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), CJT: chemical potential mu = dE/dn_total (five densities, Richardson)	3.146164560467e-1
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), CJT: chemical potential from the equations	3.145882446693e-1
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), CJT: rearrangement term: mu from the equations minus dE/dn_total	-2.821137746301e-5
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), CJT: gap at the Fermi surface Delta(k_F)	1.355243816014e-3
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), CJT: smallest quasi-particle energy E_min (one quasi-particle)	1.356234782868e-3
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), CJT: two quasi-particles 2 E_min	2.712469565736e-3
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), CJT: energy per volume relative to the vacuum	2.087118243610e-5
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), CJT: energy per volume of the normal gas (same method)	2.087413809587e-5
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), CJT: condensation energy per volume E - E_N	-2.955659777402e-9
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), CJT: pairing energy per volume	-2.938708558917e-8
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), CJT: exchange energy per volume	7.009441089028e-8
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), CJT: pressure P = mu n_total - E	3.803587105789e-7
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), CJT: dn_total/dmu	7.556560760002e-3
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), CJT: speed of sound c_s	1.685589010172e-1
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), CJT: kinetic coefficient (1/2) dn_total/dmu of (d_t theta)^2	3.778280380001e-3
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), CJT: kinetic coefficient n_total/(2 mu) of (grad theta)^2	1.073488917432e-4
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), CJT: potential part P(mu)	3.803587105789e-7
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), CJT: amplitude potential V(1) = Omega(Delta) - Omega(0)	-2.921490942518e-9
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), CJT: V(lambda = 0.00)	0.000000000000e0
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), CJT: V(lambda = 0.05)	-8.012127064933e-11
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), CJT: V(lambda = 0.10)	-2.327543465417e-10
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), CJT: V(lambda = 0.15)	-4.206549792075e-10
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), CJT: V(lambda = 0.20)	-6.280107216997e-10
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), CJT: V(lambda = 0.25)	-8.452910649678e-10
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), CJT: V(lambda = 0.30)	-1.065911345534e-9
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), CJT: V(lambda = 0.35)	-1.284996511108e-9
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), CJT: V(lambda = 0.40)	-1.498777924077e-9
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), CJT: V(lambda = 0.45)	-1.704248303736e-9
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), CJT: V(lambda = 0.50)	-1.898949732724e-9
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), CJT: V(lambda = 0.55)	-2.080836358068e-9
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), CJT: V(lambda = 0.60)	-2.248180999965e-9
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), CJT: V(lambda = 0.65)	-2.399508859524e-9
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), CJT: V(lambda = 0.70)	-2.533548824445e-9
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), CJT: V(lambda = 0.75)	-2.649196734728e-9
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), CJT: V(lambda = 0.80)	-2.745487079465e-9
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), CJT: V(lambda = 0.85)	-2.821570806801e-9
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), CJT: V(lambda = 0.90)	-2.876697664818e-9
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), CJT: V(lambda = 0.95)	-2.910201961215e-9
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), CJT: V(lambda = 1.00)	-2.921490942518e-9
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), CJT: V(lambda = 1.05)	-2.910035208159e-9
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), CJT: V(lambda = 1.10)	-2.875360725338e-9
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), CJT: V(lambda = 1.15)	-2.817042118040e-9
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), CJT: V(lambda = 1.20)	-2.734696981426e-9
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), CJT: V(lambda = 1.25)	-2.627981029856e-9
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), CJT: V(lambda = 1.30)	-2.496583929096e-9
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), CJT: V(lambda = 1.35)	-2.340225694982e-9
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), CJT: V(lambda = 1.40)	-2.158653564807e-9
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), CJT: V(lambda = 1.45)	-1.951639266104e-9
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), CJT: V(lambda = 1.50)	-1.718976621669e-9
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), CJT: Delta(k_F) with 28 points per side	1.354785552727e-3
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), KS: mass m in the gas	2.962337264626e-1
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), KS: mass m in the normal gas of the same method	2.962321162414e-1
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), KS: chemical potential mu = dE/dn_total (five densities, Richardson)	3.146280297504e-1
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), KS: chemical potential from the equations	3.125690129198e-1
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), KS: rearrangement term: mu from the equations minus dE/dn_total	-2.059016830538e-3
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), KS: gap at the Fermi surface Delta(k_F)	1.306699552446e-3
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), KS: smallest quasi-particle energy E_min (one quasi-particle)	1.307498257117e-3
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), KS: two quasi-particles 2 E_min	2.614996514234e-3
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), KS: energy per volume relative to the vacuum	2.087142733189e-5
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), KS: energy per volume of the normal gas (same method)	2.087413809587e-5
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), KS: condensation energy per volume E - E_N	-2.710763983718e-9
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), KS: pairing energy per volume	-2.727328967802e-8
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), KS: exchange energy per volume	7.034920670032e-8
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), KS: pressure P = mu n_total - E	3.808955890181e-7
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), KS: dn_total/dmu	7.538764440805e-3
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), KS: speed of sound c_s	1.687546333633e-1
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), KS: kinetic coefficient (1/2) dn_total/dmu of (d_t theta)^2	3.769382220402e-3
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), KS: kinetic coefficient n_total/(2 mu) of (grad theta)^2	1.073449428761e-4
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), KS: potential part P(mu)	3.808955890181e-7
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), KS: amplitude potential V(1) = Omega(Delta) - Omega(0)	-2.685419781220e-9
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), KS: V(lambda = 0.00)	0.000000000000e0
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), KS: V(lambda = 0.05)	-7.287329513165e-11
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), KS: V(lambda = 0.10)	-2.127656252301e-10
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), KS: V(lambda = 0.15)	-3.850867758110e-10
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), KS: V(lambda = 0.20)	-5.753840741004e-10
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), KS: V(lambda = 0.25)	-7.748969497834e-10
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), KS: V(lambda = 0.30)	-9.775743769382e-10
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), KS: V(lambda = 0.35)	-1.178928832035e-9
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), KS: V(lambda = 0.40)	-1.375485251413e-9
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), KS: V(lambda = 0.45)	-1.564467245731e-9
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), KS: V(lambda = 0.50)	-1.743603239235e-9
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), KS: V(lambda = 0.55)	-1.911000355774e-9
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), KS: V(lambda = 0.60)	-2.065058577335e-9
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), KS: V(lambda = 0.65)	-2.204409889950e-9
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), KS: V(lambda = 0.70)	-2.327873642934e-9
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), KS: V(lambda = 0.75)	-2.434422889114e-9
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), KS: V(lambda = 0.80)	-2.523158441852e-9
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), KS: V(lambda = 0.85)	-2.593288518795e-9
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), KS: V(lambda = 0.90)	-2.644112526558e-9
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), KS: V(lambda = 0.95)	-2.675007973269e-9
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), KS: V(lambda = 1.00)	-2.685419781220e-9
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), KS: V(lambda = 1.05)	-2.674851466564e-9
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), KS: V(lambda = 1.10)	-2.642857789349e-9
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), KS: V(lambda = 1.15)	-2.589038574682e-9
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), KS: V(lambda = 1.20)	-2.513033476638e-9
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), KS: V(lambda = 1.25)	-2.414517508625e-9
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), KS: V(lambda = 1.30)	-2.293197202724e-9
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), KS: V(lambda = 1.35)	-2.148807289646e-9
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), KS: V(lambda = 1.40)	-1.981107813110e-9
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), KS: V(lambda = 1.45)	-1.789881609368e-9
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), KS: V(lambda = 1.50)	-1.574932095752e-9
+set 1 (m_star = 0.3, k_F = 0.1, g_A = 2, g_V = 1, form B), KS: Delta(k_F) with 28 points per side	1.306259027425e-3
+set 1 check M2	verified -- all solutions converged: largest residual 5.39e-13
+set 1 check M3	verified -- V(lambda) minimal at lambda = 1: true; V(1) against the condensation formula: 2.94e-14
+set 1 check M4	verified -- with g_V = 0, mu from the equations against dE/dn_total (five densities, Richardson), HS and CJT: largest relative deviation 1.03e-7
+set 1 check M5	verified -- N = 20 against N = 28 points per side: largest relative difference of Delta(k_F), m, mu 3.39e-4
+set 1 check M6	verified -- E(m) minimal inside the search interval for CJT and KS: true
