@@ -1,0 +1,11 @@
+kernel	/Applications/Wolfram.app/Contents
+id	verdict	detail
+SR-M1	verified	Normal-ordered rest contact (3 + sigma1.sigma2)/4 is the triplet projector and annihilates the spin singlet
+SR-M2	verified	Even wave: spin singlet needs symmetric flavor; a singlet in both indices is excluded by exchange
+SR-M3	verified	Tree group factors in ordered flavor basis ++, symmetric opposite, --, antisymmetric opposite
+SR-M4	verified	Canonical doublet and adjoint Higgs kinetic Hessian yields the two charged and one neutral vector squared masses
+SR-M5	verified	All three positive potential terms attain zero at the aligned vacuum, which retains the combined global U(1)
+SR-M6	verified	Custodial charges distinguish the neutral vector from charged vectors, but preserve the vacuum symmetry when its neutral mass is varied
+SR-M7	verified	The symmetric opposite pair has zero residual global custodial charge
+SR-M8	verified	On positive energy rest spinors the scalar bilinear is the identity and the axial current is (0,sigma)
+SR-M9	verified	The alignment square is zero at the aligned vacuum and is invariant under tested SU(2) congruence
