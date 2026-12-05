@@ -41,9 +41,21 @@ with $f$ the Fermi function at temperature $\mathcal T$; its $q\to0$ limit is th
 
 [[c:SRD2-DECOUP]]The amplitude channel artificially decoupled from the phase does cross once below threshold, at $\omega=0.0320$ against the threshold $0.0330$, with the two implementations agreeing on the crossing to two parts in ten thousand: the amplitude-phase coupling is what removes the sub-threshold crossing.[[/c]]
 
-[[n]]NOT COMPUTED: finite total momentum, where the Goldstone zero becomes the sound branch; damping beyond the collisionless approximation; and the response of the full relativistic theory rather than the projected pairing truncation.[[/n]]
+[[n]]NOT COMPUTED: damping beyond the collisionless approximation, and the response of the full relativistic theory rather than the projected pairing truncation.[[/n]]
 
-## 5. The dilute paired fluid as a gravitational source
+## 5. The Goldstone branch at finite momentum, against the sound prediction
+
+[[d]]At total pair momentum $Q$ the two quasiparticles of a fluctuation carry $\vec k\pm\vec Q/2$. With $u_i^2=(1+\xi_i/E_i)/2$ and $v_i^2=(1-\xi_i/E_i)/2$, all positive on this negative-chemical-potential saddle, and the pair energy $\Omega=E_1+E_2$, the responses generalize the zero-momentum forms with the coherence combinations $u_1u_2\mp v_1v_2$ and reduce to them exactly at $Q=0$. The kernel is an S-wave function of the relative momenta alone, so the gap perturbation stays angle-independent and the responses are averaged over the angle between $\vec k$ and $\vec Q$. The saddle gap at arbitrary momentum is evaluated through the gap equation itself. The leading projected-action prediction for the branch slope is the Bogoliubov speed $\sqrt{(e+2\mu)/2}$ at the stationary background.[[/d]]
+
+[[c:SRD2-SOUND]]The coupled determinant acquires a zero that moves linearly with the total momentum: at the benchmark saddle the measured branch sits far below the continuum edge at each sampled momentum, its phase speed changes by under one part in a thousand across the sampled momenta, and the extrapolated speed is $0.0619$ in both implementations, which agree on it to better than one part in a thousand. Against the leading projected-action prediction $0.0638$ the measured speed differs by $0.0296$.[[/c]]
+
+![Measured Goldstone branch against the leading projected-action slope.](sol/figures/sound_branch.pdf)
+
+[[c:SRD2-SOUNDTREND]]At a thinner condensate, with the chemical potential moved toward the vacuum pole, the measured speed differs from the corresponding prediction by $0.016$: the deviation shrinks toward the dilute limit, as the leading matching requires.[[/c]]
+
+[[n]]NOT COMPUTED: the beyond-leading-order coefficients that would predict the measured deviation quantitatively; branch damping outside the collisionless truncation; and the branch at momenta comparable to the cutoff.[[/n]]
+
+## 6. The dilute paired fluid as a gravitational source
 
 [[d]]The committed dilute equation of state of the condensed pairs is energy density $\rho=m_{\rm B}n+\lambda_{\rm B}n^2$ and pressure $P=\lambda_{\rm B}n^2$ for pair density $n$, rest energy $m_{\rm B}$ and quartic coefficient $\lambda_{\rm B}$, so that $\rho=\rho_{\rm m}+P$ with rest-mass density $\rho_{\rm m}=m_{\rm B}n$ and $P=K\rho_{\rm m}^2$, $K=\lambda_{\rm B}/m_{\rm B}^2$. The gravity programs use geometric units: Newton's constant and $K$ equal one, and for the expansion the reduced-Planck Friedmann constraint $H^2=\rho/3$ with scale factor $a_{\rm sc}$ and $A=m_{\rm B}n_0$, $B=\lambda_{\rm B}n_0^2$ at unit scale factor.[[/d]]
 
@@ -57,18 +69,23 @@ with $f$ the Fermi function at temperature $\mathcal T$; its $q\to0$ limit is th
 
 [[c:SRD2-STRONG]]At one hundred times the weak central density the relativistic integration gives the radius $1.2198$, deviating measurably from the density-independent Newtonian radius while remaining outside its own horizon, with the two implementations agreeing to one part in ten thousand.[[/c]]
 
-[[n]]NOT COMPUTED: the maximum mass of the pair-fluid sphere, stability of the solutions, the breakdown of the dilute equation of state at the central densities where it would be reached, rotation, accretion, and any observational comparison.[[/n]]
+[[c:SRD2-MAXMASS]]Across central rest-mass densities spanning four decades the gravitational mass of the static sphere rises and then falls: the curve peaks at the mass $0.1637$ in geometric units, at the central density $0.3182$ and compactness $0.4289$, with the two independent integrations agreeing on the peak mass to one part in ten thousand and the peak location stable under halving the integration steps. By the standard static turning-point criterion the falling branch is unstable. At the peak the central quartic-to-rest pressure ratio is of order one, so the peak characterizes the extrapolated fluid rather than the dilute matched regime.[[/c]]
 
-## 6. What these stages establish, and what remains
+![Mass of the static pair-fluid spheres against the central density.](sol/figures/mass_curve.pdf)
+
+[[n]]NOT COMPUTED: stability of the rising branch beyond the turning-point criterion, the microscopic equation of state at the central densities of the peak, rotation, accretion, and any observational comparison.[[/n]]
+
+## 7. What these stages establish, and what remains
 
 | Question | Computed answer | Outstanding |
 |:--|:--|:--|
 | Do relativistic tree kinematics change the channel ordering? | Bounded far below every channel margin (claim SRD2-REL). | [[n]]NOT COMPUTED: loop and crossed topologies.[[/n]] |
 | Does medium screening remove the spin-zero onset? | The onset survives with the singlet dominant (claims SRD2-SCRTC, SRD2-SCRORD). | [[n]]NOT COMPUTED: dynamic screening and condensate feedback.[[/n]] |
-| What does the zero-momentum response contain? | The Goldstone zero alone; the decoupled amplitude crossing is removed by the coupling (claims SRD2-GOLD, SRD2-NOMODE, SRD2-DECOUP). | [[n]]NOT COMPUTED: finite-momentum sound and damping.[[/n]] |
-| How does the dilute paired fluid gravitate? | Exact-form expansion and Lane-Emden spheres verified in two integrations (claims SRD2-FLRW, SRD2-SPHERE, SRD2-STRONG). | [[n]]NOT COMPUTED: maximum mass, stability, observations.[[/n]] |
+| What does the zero-momentum response contain? | The Goldstone zero alone; the decoupled amplitude crossing is removed by the coupling (claims SRD2-GOLD, SRD2-NOMODE, SRD2-DECOUP). | [[n]]NOT COMPUTED: damping beyond the collisionless truncation.[[/n]] |
+| Does the condensate carry sound? | A linear Goldstone branch, with the speed matching the projected action at leading order and improving toward the dilute limit (claims SRD2-SOUND, SRD2-SOUNDTREND). | [[n]]NOT COMPUTED: beyond-leading-order speed coefficients and damping.[[/n]] |
+| How does the dilute paired fluid gravitate? | Exact-form expansion and Lane-Emden spheres verified in two integrations; the mass curve peaks at a computed turning point (claims SRD2-FLRW, SRD2-SPHERE, SRD2-STRONG, SRD2-MAXMASS). | [[n]]NOT COMPUTED: the microscopic equation of state at peak densities, rotation, observations.[[/n]] |
 
-## 7. Reproduction
+## 8. Reproduction
 
 Run from the restart worktree root on the project computer, with the project's guarded Wolfram launcher. Each command finishes within the stage time limit.
 
@@ -81,6 +98,10 @@ python3 sol/modes.py
 code/scripts/wolfram_run.sh sol/modes.wls
 code/scripts/wolfram_run.sh sol/sourced_gravity.wls
 python3 sol/sourced_gravity.py
+python3 sol/sound.py
+code/scripts/wolfram_run.sh sol/sound.wls
+python3 sol/maxmass.py
+code/scripts/wolfram_run.sh sol/maxmass.wls
 python3 sol/summarize2.py
 code/scripts/wolfram_run.sh sol/figures2.wls
 ~~~~

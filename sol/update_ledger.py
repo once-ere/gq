@@ -22,12 +22,14 @@ OUTPUT_1 = {
     "A": "axial_wolfram",
 }
 # Check outputs of the continuation stage (check ids SR2-*).
-EVIDENCE_2 = "632ac02cfb4151bee569fbc72ac37c87f69d56bf"
+EVIDENCE_2 = "efd346ec4da694e8ea896bc83f10af15bd82d4ba"
 OUTPUT_2 = {
     "V": "relativistic_python", "X": "relativistic_wolfram",
     "S": "screening_python", "R": "screening_rust",
     "M": "modes_python", "W": "modes_wolfram",
     "G": "sourced_gravity_wolfram", "F": "sourced_gravity_python",
+    "Q": "sound_python", "Y": "sound_wolfram",
+    "T": "maxmass_python", "Z": "maxmass_wolfram",
 }
 
 SCALARS_1 = "sol/results/scalars.tsv"
@@ -88,6 +90,17 @@ DOCS = {
                    [num("1.2530", "%.4f", SCALARS_2, "weak_sphere_radius")]),
         "STRONG": ("G5 F3",
                    [num("1.2198", "%.4f", SCALARS_2, "strong_sphere_radius")]),
+        "SOUND": ("Q1 Q--0.00406651-0.002 Q--0.00406651-0.004 Q--0.00406651-0.008 "
+                  "Q2 Q3 Y1 Y2 Y3",
+                  [num("0.0619", "%.4f", SCALARS_2, "sound_speed"),
+                   num("0.0638", "%.4f", SCALARS_2, "sound_predicted"),
+                   num("0.0296", "%.4f", SCALARS_2, "sound_relative_difference")]),
+        "SOUNDTREND": ("Q--0.00650642-0.002 Q--0.00650642-0.004 Q4",
+                       [num("0.016", "%.3f", SCALARS_2, "dilute_relative_difference")]),
+        "MAXMASS": ("T1 T2 T3 T4 Z1 Z2",
+                    [num("0.1637", "%.4f", SCALARS_2, "peak_mass"),
+                     num("0.3182", "%.4f", SCALARS_2, "peak_central_density"),
+                     num("0.4289", "%.4f", SCALARS_2, "peak_compactness")]),
     }),
 }
 
