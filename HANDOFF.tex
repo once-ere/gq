@@ -1,0 +1,57 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,amsfonts,mathrsfs,bm}
+\usepackage{longtable,booktabs,array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{fancyvrb}
+\setlength{\parskip}{0.5ex}
+\setlength{\parindent}{0pt}
+\setcounter{tocdepth}{2}
+\renewcommand{\arraystretch}{1.25}
+\title{Handoff of PROJECT gq: how to continue}
+\author{PROJECT gq (for Patrick Lee Nash, Ph.D.)}
+\date{5 December 2026, version 1}
+\begin{document}
+\maketitle
+\tableofcontents
+\bigskip
+
+\section*{1. Where things stand}
+\addcontentsline{toc}{section}{1. Where things stand}
+Repository \texttt{https:/\allowbreak{}/\allowbreak{}github.com/\allowbreak{}once-ere/\allowbreak{}gq.git}, branch \texttt{main}, folder \texttt{/\allowbreak{}Users/\allowbreak{}nsh/\allowbreak{}Developer/\allowbreak{}github/\allowbreak{}gq} on the computer M5MAX. Done: the MASTER provenance of symbols (version 1); Lord's study with program checks and the dictionary (item [7] (i)-(iv)); the task record \texttt{TASK\_\allowbreak{}RECORD.md} (read it first: it states the task, the decisions and what must be remembered about Lord's paper). Not done: items [1]-[6], [7](v)-(vi), [8].
+
+\section*{2. Next steps, in order}
+\addcontentsline{toc}{section}{2. Next steps, in order}
+\begin{enumerate}
+\item Dark-sector document (items [1]-[3]): the dark spinor $\hat\Psi_{\rm ds}$ (a four-component Dirac field that is a doublet of dark isospin), the group cg $={\rm SU}(2)_{\rm I}\times{\rm U}(1)_{\rm N}$ and ncg $={\rm ISL}(2,\mathbb C)$, the potential $V_{\rm ds}$ with a mass term and a quartic term in the pseudoscalar isovector channel, the first breaking ${\rm SU}(2)_{\rm I}\to{\rm U}(1)_{\rm cust}$ (the zeugon is the surviving gauge field), the pairing channel $\hat\Psi^{\mathsf T}_{\rm ds}(\mathsf{Sing}\otimes\mathsf E_{\rm LL}\tau_3)\hat\Psi_{\rm ds}$ (spin zero, dark-isospin triplet with third component zero), the second breaking of ${\rm U}(1)_{\rm N}$. Here $\mathsf{Sing}$ is the antisymmetric Lorentz-invariant $4\times4$ pairing matrix $C_{\rm LL}\gamma^{\rm ch}_{\rm LL}$, $\mathsf E_{\rm LL}=\begin{pmatrix}0&1\\-1&0\end{pmatrix}$ and $\tau_3$ the third Pauli matrix on dark isospin. A spin-zero, isospin-singlet pair of one doublet vanishes identically for anticommuting fields, so the pair must be an isospin triplet.
+\item Condensation by CJT, HS and KS (item [4]); effective Lagrangians and code in Rust, Python and Wolfram (item [5]).
+\item Dark matter and dark energy (items [3], [6]).
+\item Coupling to gravity, the flat FLRW universe and a static example, torsion (item [7](v)-(vi)).
+\item The manuscript and its supplements (item [8]); ask the author about his own papers in the bibliography.
+\item After each step: add new symbols to \texttt{docs/\allowbreak{}MASTER\_\allowbreak{}provenance.md} (raise its version), rebuild, commit, push.
+\end{enumerate}
+\section*{3. Commands}
+\addcontentsline{toc}{section}{3. Commands}
+\begin{Verbatim}[fontsize=\small,frame=single]
+code/scripts/build_doc.sh docs/NAME.md          # .md -> .tex -> .pdf (latexmk, 360 s limit)
+timeout -k 10 360 wolframscript -file code/wolfram/FILE.wls
+cd code/rust/CRATE && cargo run --release        # each crate has its own [workspace] section
+python3 code/python/audit_symbols.py             # symbol audit (needs build/ extracts)
+git add ... && git commit && git push origin main
+\end{Verbatim}
+\section*{4. Quirks of this computer}
+\addcontentsline{toc}{section}{4. Quirks of this computer}
+\begin{enumerate}
+\item \texttt{sed} is GNU sed (\texttt{sed -i 's/\allowbreak{}a/\allowbreak{}b/\allowbreak{}' file}, not \texttt{sed -i ''}); \texttt{stat} is GNU stat (\texttt{stat -c \%s}).
+\item A Wolfram kernel can ignore the plain stop signal: always use \texttt{timeout -k 10 360}.
+\item A broken \texttt{Cargo.toml} lies in the folder above the repository; every crate therefore declares \texttt{[workspace]}.
+\item \texttt{*.log} files are ignored by git; results are committed as \texttt{.tsv} tables.
+\item The converter \texttt{code/\allowbreak{}python/\allowbreak{}md2tex.py} accepts only ASCII outside mathematics (plus a short list of characters); headings carry their numbers by hand.
+\item A safety check of the assistant rejects some shell heredocs; edit files with the editor instead.
+\end{enumerate}
+\end{document}

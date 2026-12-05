@@ -1,0 +1,105 @@
+# Task record of PROJECT gq
+Author: PROJECT gq (for Patrick Lee Nash, Ph.D.)
+Date: 5 December 2026, version 1
+
+## 1. What this file is
+
+This is the task record of PROJECT gq: what the author asked for, what has been done, where it is, what was decided,
+and what is open. It is written so that a later working session can continue without the conversation in which the work
+was done. The companion file `HANDOFF.md` says how to continue. Every symbol used here is defined here.
+
+## 2. The task, in brief
+
+**Hard rules (summary).** (0) Use the local Wolfram applications and this computer for every calculation in Rust, Python
+and Wolfram; a stage longer than 360 seconds is stopped, with a provenance note (the command and why it matters), a named
+handoff file and a message to the author, and the other stages continue. (1) Write for first-year physics Ph.D. students;
+every document has a provenance. (2) Never invent results; follow the instructions exactly or explain in a provenance why
+not, and pause; no shortcuts. (3) Every document, symbol file and provenance exists as .md, .tex and .pdf. (4), (10) Every
+file is complete in itself. (5) Push as soon as anything is created or updated. (6), (7) Folder
+`/Users/nsh/Developer/github/gq`, repository `https://github.com/once-ere/gq.git`. (8) Resolve every symbol collision of the
+input files in a MASTER provenance and use the unique symbols. (9) Commented source code for every computed value (prefer
+Rust, then C, then Python 3, then Mathematica), run it, and a designed figure for every prediction.
+
+**Items.** [1] The *dark spinor*: a massive (mass may be zero), self-interacting, quantized four-component fermion field on
+M31 (Minkowski space-time written as the Hermitian bi-quaternions), coupled to gravity and to new gauge forces only, never to
+Standard-Model charges. [2] A gauge group cg $\times$ ncg: cg compact, ncg non-compact, non-unitary, containing the Poincare group.
+[3] cg, ncg and a potential Vds with quadratic and quartic terms that breaks the symmetry spontaneously into a product such
+as ${\rm SL}(2,\mathbb C)\times$(unknown)$\times{\rm U}(1)_{\rm custodial}$; the custodial ${\rm U}(1)$ protects the mass of a new spin-1 gauge
+boson, the *zeugon*, which binds two dark spinors into a spin-zero pair and drives their condensation into a superfluid or
+superconductor; analyse every viable identification of dark matter and dark energy; otherwise change Vds or the group.
+[4] The condensation by the methods of Cornwall-Jackiw-Tomboulis (CJT), Hubbard-Stratonovich (HS) and Kohn-Sham (KS); ground
+state, first excited state, gap. [5] An effective field equation; change the potential until all three methods give a
+superfluid; effective Lagrangians for each method split into kinetic and potential parts; code in Wolfram, Rust and Python,
+with figures. [6] Dark matter and dark energy again, with documentation and code. [7] Lord's paper "General relativity from
+gauge invariance" (1971): (i) a study re-deriving every equation used; (ii) program checks of Section 4; (iii) remember the
+understanding here and in the handoff file; (iv) the dictionary to the ${\rm SL}(2,\mathbb C)$ of the project; (v) the coupling of
+the dark spinor to gravity, the spatially flat Friedmann-Lemaitre-Robertson-Walker universe and one static example; (vi)
+predictions, torsion, whether gravity helps the pairing, what is classical and what quantum. [8] A Physical Review D regular
+article "Toward Quantum Gravity" by Patrick Lee Nash, Ph.D. (REVTeX 4.2), with appendices "Definitions" and "Symbols",
+worked examples, supplementary documents, figures, a Data Availability statement, a cover letter and submission
+information; ask the author once, when the bibliography is written, whether his own papers are listed for credit.
+
+## 3. Status (5 December 2026)
+
+| item | status | where |
+|:--|:--|:--|
+| rule 8: MASTER provenance | done, version 1 | `docs/MASTER_provenance.md` (.tex, .pdf) |
+| [7](i) Lord study | done, version 1 | `docs/S7_Lord_gauge_theory.md` (.tex, .pdf) |
+| [7](ii) checks of Lord's Section 4 | done: 44 exact Wolfram checks, 17 Rust checks, all verdicts agree | `code/wolfram/check_lord_part1.wls`, `check_lord_part2.wls`, `code/rust/lord_check`, `reports/lord/` |
+| [7](iii) remember | done: this file, `HANDOFF.md`, memory note | Section 5 |
+| [7](iv) dictionary | done, 8 exact checks | `code/wolfram/check_lord_dictionary.wls`; study, Section 8 |
+| [1]-[3] | design proposed in the registry (version 1); documents not yet written | `docs/MASTER_provenance.md`, Section 2.5 |
+| [4], [5], [6], [7](v), [7](vi), [8] | not started | |
+
+## 4. Decisions made, and why
+
+1. **Undefined references.** PART B.2, C.4, D.13, E.10, F and the placeholder "XXX" are not defined in any project file. The
+   author was asked on 4 December 2026. Working readings: B.2, the project chooses the dark spinor's symbol
+   ($\hat\Psi_{\rm ds}$); C.4, not needed (Lord's Section 4 checked independently); D.13, the project's own torsion analysis;
+   E.10, this file and `HANDOFF.md`; F, the project chooses the list of supplements; XXX, the compact group cg.
+2. **Independence.** The earlier project (`qg`) is read only for definitions; every gq result is derived and checked again.
+3. **Input files are never committed** (several are copyrighted); `.gitignore` enforces it.
+4. **Proposed group (version 1).** cg $={\rm SU}(2)_{\rm I}\times{\rm U}(1)_{\rm N}$ (dark isospin times dark fermion number), ncg
+   $={\rm ISL}(2,\mathbb C)={\rm SL}(2,\mathbb C)\ltimes\mathbb R^{3,1}$ (covering group of the Poincare group; its Lorentz part is Lord's local
+   group by the dictionary). The zeugon is the gauge field of ${\rm U}(1)_{\rm cust}$, the subgroup of ${\rm SU}(2)_{\rm I}$ generated by the
+   third generator $T^3_{\rm I}$, which survives the first breaking. Final only after the dark-sector document shows it meets
+   items [1]-[3].
+5. **Time limit.** Long programs run under `timeout -k 10 360` (a Wolfram kernel once ignored the plain stop signal;
+   `provenance/timeouts/T1_check_lord_part2.md`).
+
+## 5. What must be remembered about Lord's paper
+
+Symbols: $\eta={\rm diag}(1,-1,-1,-1)$; Pauli matrices $\sigma_\mu$ ($\sigma_0=1_2$); $\mathsf E_{\rm LL}=\begin{pmatrix}0&1\\-1&0\end{pmatrix}$;
+Dirac matrices $\gamma^\mu_{\rm LL}$ with blocks $\sigma^\mu$ (upper right) and $\bar\sigma^\mu=(\sigma_0,-\sigma_j)$ (lower left);
+$\gamma^{\rm ch}_{\rm LL}=i\gamma^0_{\rm LL}\gamma^1_{\rm LL}\gamma^2_{\rm LL}\gamma^3_{\rm LL}$; a unit bi-quaternion $\mathbf g$ (complex coefficients,
+norm 1), its complex conjugate $\tilde{\mathbf g}$, its matrix $M_{\rm LL}(\mathbf g)$ ($M_{\rm LL}(\mathbf e_0)=\sigma_0$,
+$M_{\rm LL}(\mathbf e_j)=-i\sigma_j$), $\mathsf S_{\rm LL}(\mathbf g)={\rm diag}(M_{\rm LL}(\tilde{\mathbf g}),M_{\rm LL}(\mathbf g))$ and
+$[\mathsf L_{\rm LL}(\mathbf g)]_{\mu\nu}=\tfrac12{\rm tr}(\sigma_\mu M_{\rm LL}(\mathbf g)\sigma_\nu M_{\rm LL}(\mathbf g)^\dagger)$.
+
+1. **Conventions.** Lord's metric and Dirac matrices are those of gq; his $\gamma^5=-\gamma^{\rm ch}_{\rm LL}$; his Levi-Civita symbol
+   is $+1$ at lower $0123$; his affine connection $\Gamma_{\mu\nu}{}^\rho$ has the derivative as second lower index; his curvature
+   has the opposite sign to Misner, Thorne and Wheeler.
+2. **Dictionary.** Lord's $S=M_{\rm LL}(\tilde{\mathbf g})$; ${\rm diag}(S,(S^\dagger)^{-1})=\mathsf S_{\rm LL}(\mathbf g)$; his change of representation
+   is the turning of a frame of M31 by $\tilde{\mathbf g}$; his $\Lambda_\nu{}^\mu$ for $L=M_{\rm LL}(\tilde{\mathbf h})$ is
+   $[\mathsf L_{\rm LL}(\mathbf h)]_{\mu\nu}$; on the spinor charges of the super-loop $\mathbf g$ acts by $M_{\rm LL}(\mathbf g)$.
+3. **Corrected equations of Section 4.** [4.14], [4.31]: inhomogeneous term $+(d\mathsf S)\mathsf S^{-1}$ (printed with the opposite
+   sign), with the transformed derivative. [4.16], [4.32]: coefficient $1/(4g)$ (printed $1/g$); [4.16] needs three inverse
+   Lorentz factors. [4.20]: $C_{ba}{}^e=2ga_{ab}{}^e+\tfrac14{\rm tr}[(d_a\gamma_b)\gamma^e]$ (printed $g$ and $\tfrac12$). [4.23]: extra term
+   $(\Lambda^{-1})_a{}^f{\rm tr}[\gamma_b{}^e(d_fL)L^{-1}]$. [4.38]: index misprint. [4.48]: spinor curvature
+   $\tfrac14R_{\mu\nu\alpha\beta}\gamma^{\alpha\beta}$ (printed $\tfrac12$). [4.51]: right side has the opposite sign. The local Pauli matrices
+   must be the matrices of a frame (Lord says "any"). All else in Sections 1 and 4 holds as printed.
+4. **Physics.** Lord's theory needs zero torsion; the Lagrangian Einstein-Cartan theory (Sciama, Kibble) has torsion sourced by
+   spin, which matters for the dark spinor.
+
+## 6. Dark-sector symbols fixed so far
+
+$\hat\Psi_{\rm ds}$: the dark spinor, a quantized four-component Dirac field that is also a doublet of dark isospin (eight
+complex anticommuting components). $g_{\rm I}$, $g_{\rm N}$: couplings of ${\rm SU}(2)_{\rm I}$, ${\rm U}(1)_{\rm N}$. $\mathcal Y^\iota_\mu$
+($\iota=1,2,3$): dark-isospin gauge fields; $\mathcal Z_\mu=\mathcal Y^3_\mu$: the zeugon; $\mathcal B_\mu$: fermion-number gauge field.
+$V_{\rm ds}$, $m_{\rm ds}$, $G_{\rm P}$: potential, its mass parameter, its quartic pseudoscalar-isovector coupling. $\Delta$: pair
+field (gap). $\mu_{\rm N}$: chemical potential. $\mathsf k_{\max}$: momentum cutoff. $\Lambda$: the cosmological constant only.
+
+## 7. Open questions for the author
+
+1. The meaning of PART B.2, C.4, D.13, E.10, F and "XXX" (asked 4 December 2026).
+2. Whether his own published papers are listed in the bibliography (to be asked when it is written).

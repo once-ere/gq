@@ -1,0 +1,46 @@
+# Handoff of PROJECT gq: how to continue
+Author: PROJECT gq (for Patrick Lee Nash, Ph.D.)
+Date: 5 December 2026, version 1
+
+## 1. Where things stand
+
+Repository `https://github.com/once-ere/gq.git`, branch `main`, folder `/Users/nsh/Developer/github/gq` on the computer
+M5MAX. Done: the MASTER provenance of symbols (version 1); Lord's study with program checks and the dictionary (item [7]
+(i)-(iv)); the task record `TASK_RECORD.md` (read it first: it states the task, the decisions and what must be remembered
+about Lord's paper). Not done: items [1]-[6], [7](v)-(vi), [8].
+
+## 2. Next steps, in order
+
+1. Dark-sector document (items [1]-[3]): the dark spinor $\hat\Psi_{\rm ds}$ (a four-component Dirac field that is a doublet of
+   dark isospin), the group cg $={\rm SU}(2)_{\rm I}\times{\rm U}(1)_{\rm N}$ and ncg $={\rm ISL}(2,\mathbb C)$, the potential $V_{\rm ds}$ with a mass
+   term and a quartic term in the pseudoscalar isovector channel, the first breaking ${\rm SU}(2)_{\rm I}\to{\rm U}(1)_{\rm cust}$ (the
+   zeugon is the surviving gauge field), the pairing channel $\hat\Psi^{\mathsf T}_{\rm ds}(\mathsf{Sing}\otimes\mathsf E_{\rm LL}\tau_3)\hat\Psi_{\rm ds}$
+   (spin zero, dark-isospin triplet with third component zero), the second breaking of ${\rm U}(1)_{\rm N}$. Here $\mathsf{Sing}$ is the
+   antisymmetric Lorentz-invariant $4\times4$ pairing matrix $C_{\rm LL}\gamma^{\rm ch}_{\rm LL}$, $\mathsf E_{\rm LL}=\begin{pmatrix}0&1\\-1&0\end{pmatrix}$ and
+   $\tau_3$ the third Pauli matrix on dark isospin. A spin-zero, isospin-singlet pair of one doublet vanishes identically for
+   anticommuting fields, so the pair must be an isospin triplet.
+2. Condensation by CJT, HS and KS (item [4]); effective Lagrangians and code in Rust, Python and Wolfram (item [5]).
+3. Dark matter and dark energy (items [3], [6]).
+4. Coupling to gravity, the flat FLRW universe and a static example, torsion (item [7](v)-(vi)).
+5. The manuscript and its supplements (item [8]); ask the author about his own papers in the bibliography.
+6. After each step: add new symbols to `docs/MASTER_provenance.md` (raise its version), rebuild, commit, push.
+
+## 3. Commands
+
+```
+code/scripts/build_doc.sh docs/NAME.md          # .md -> .tex -> .pdf (latexmk, 360 s limit)
+timeout -k 10 360 wolframscript -file code/wolfram/FILE.wls
+cd code/rust/CRATE && cargo run --release        # each crate has its own [workspace] section
+python3 code/python/audit_symbols.py             # symbol audit (needs build/ extracts)
+git add ... && git commit && git push origin main
+```
+
+## 4. Quirks of this computer
+
+1. `sed` is GNU sed (`sed -i 's/a/b/' file`, not `sed -i ''`); `stat` is GNU stat (`stat -c %s`).
+2. A Wolfram kernel can ignore the plain stop signal: always use `timeout -k 10 360`.
+3. A broken `Cargo.toml` lies in the folder above the repository; every crate therefore declares `[workspace]`.
+4. `*.log` files are ignored by git; results are committed as `.tsv` tables.
+5. The converter `code/python/md2tex.py` accepts only ASCII outside mathematics (plus a short list of characters);
+   headings carry their numbers by hand.
+6. A safety check of the assistant rejects some shell heredocs; edit files with the editor instead.
