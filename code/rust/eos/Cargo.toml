@@ -1,0 +1,11 @@
+[package]
+name = "eos"
+version = "1.0.0"
+edition = "2021"
+description = "PROJECT gq, items [3],[6]: equation of state of the superfluid of dark spinor pairs (standard library only)"
+publish = false
+
+[dependencies]
+
+# its own workspace, so that cargo does not search the folders above the repository
+[workspace]
