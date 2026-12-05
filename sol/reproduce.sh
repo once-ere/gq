@@ -5,7 +5,7 @@ export PYTHONDONTWRITEBYTECODE=1
 
 mkdir -p sol/results sol/figures build/sol-bin
 timeout -k 5 340 code/scripts/check_wolfram_lock.sh
-for stage in model gravity lord_torsion condensate axial figures relativistic modes sourced_gravity figures2; do
+for stage in model gravity lord_torsion condensate axial figures relativistic modes sourced_gravity figures2 sound maxmass; do
   file="sol/$stage.wls"
   if [ "$(head -c 2 "$file")" = '#!' ] ||
      ! grep -Fq 'If[$InstallationDirectory =!= "/Applications/Wolfram.app/Contents"' "$file"; then
@@ -40,6 +40,10 @@ timeout -k 5 340 python3 sol/modes.py > sol/results/modes_python.tsv
 timeout -k 5 340 code/scripts/wolfram_run.sh sol/modes.wls > sol/results/modes_wolfram.tsv
 timeout -k 5 340 code/scripts/wolfram_run.sh sol/sourced_gravity.wls > sol/results/sourced_gravity_wolfram.tsv
 timeout -k 5 340 python3 sol/sourced_gravity.py > sol/results/sourced_gravity_python.tsv
+timeout -k 5 340 python3 sol/sound.py > sol/results/sound_python.tsv
+timeout -k 5 340 code/scripts/wolfram_run.sh sol/sound.wls > sol/results/sound_wolfram.tsv
+timeout -k 5 340 python3 sol/maxmass.py > sol/results/maxmass_python.tsv
+timeout -k 5 340 code/scripts/wolfram_run.sh sol/maxmass.wls > sol/results/maxmass_wolfram.tsv
 timeout -k 5 340 python3 sol/summarize2.py > sol/results/scalars_continuation.tsv
 timeout -k 5 340 code/scripts/wolfram_run.sh sol/figures2.wls
 

@@ -6,3 +6,10 @@ decoupled_crossing	0.03195976373
 pair_breaking_threshold	0.03299787286
 weak_sphere_radius	1.252965
 strong_sphere_radius	1.2198309
+sound_speed	0.06188425145
+sound_predicted	0.06376920041
+sound_relative_difference	0.02955892415
+dilute_relative_difference	0.01603454352
+peak_mass	0.16372761
+peak_central_density	0.31820328
+peak_compactness	0.42886374
