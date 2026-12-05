@@ -46,6 +46,14 @@ If[$InstallationDirectory =!= "/Applications/Wolfram.app/Contents",
          symmetries of a Riemann tensor (antisymmetric in ab and in cd, symmetric under ab <-> cd, cyclic identity),
          gamma^a gamma^b gamma^c gamma^d R_{abcd} = -2 R 1_4,  R = eta^{ac} eta^{bd} R_{abcd}.
          With C4 (for zero torsion) it gives  (gamma^mu DD_mu)^2 = DD^mu DD_mu - R/4 - (i/2) gamma^mu gamma^nu (g_I Y_{mu nu} + g_N B_{mu nu}).
+     C6  The tetrad as a gauge field of the translations.  With a field X^I(x) of frame vectors (the Cartan field
+         of gq) and the gauge field b^I_mu of the translations, the tetrad is e^I_mu = d_mu X^I + omega^I_{J mu} X^J + b^I_mu.
+         (a) It does not change under a local translation X -> X + a(x), b_mu -> b_mu - (d_mu a + omega_mu a).
+         (b) Under a local Lorentz transformation (X -> Lam X, b -> Lam b, omega -> omega' as in C2) it turns as a
+             frame vector, e' = Lam e.
+         (c) Its covariant curl, the torsion T^I_{mu nu} = D_mu e^I_nu - D_nu e^I_mu, equals
+             R^I_{J mu nu} X^J + D_mu b^I_nu - D_nu b^I_mu:  curvature acting on X plus the curl of b.
+         In the gauge X = 0 the tetrad is the translation field itself, e = b.
    METHOD: all fields are polynomials in x with random rational coefficients (fixed seed); derivatives are exact;
    every identity is evaluated at x = 0, where the values and first derivatives of the fields are arbitrary.
    OUTPUT: reports/gravity/coupling_wolfram.tsv (id, what, verdict)
@@ -138,6 +146,22 @@ Module[{sym, kn, Rt, scal, lhs},
   lhs = Sum[Rt[[a, b, c, d]] gam[[a]] . gam[[b]] . gam[[c]] . gam[[d]], {a, 4}, {b, 4}, {c, 4}, {d, 4}];
   record["C5", "gamma^a gamma^b gamma^c gamma^d R_{abcd} = -2 R 1_4 for a random tensor with the symmetries of a Riemann tensor (R = eta^{ac} eta^{bd} R_{abcd})",
    zeroQ[Table[Rt[[a, b, c, d]] + Rt[[a, c, d, b]] + Rt[[a, d, b, c]], {a, 4}, {b, 4}, {c, 4}, {d, 4}]] && zeroQ[lhs + 2 scal id4] && scal =!= 0]];
+
+(* ---- C6: the tetrad from the gauge fields of the translations ---- *)
+Module[{Xc, bf, av, tet, tetOf, DX, eA, eB, XcP, bfP, tetP, tors, curlb, rhs},
+  Xc = Table[poly[2], {I, 4}]; bf = Table[poly[2], {I, 4}, {m, 4}]; av = Table[poly[2], {I, 4}];        (* X^I, b^I_mu, a^I *)
+  DX[v_] := Table[D[v[[I]], X[[m]]] + Sum[om[[I, J, m]] v[[J]], {J, 4}], {I, 4}, {m, 4}];                (* D_mu v^I *)
+  tetOf[xv_, bv_] := DX[xv] + bv;
+  tet = tetOf[Xc, bf];
+  eA = tetOf[Xc + av, bf - DX[av]];                                                                     (* after a local translation *)
+  (* after a local Lorentz transformation, evaluated at x = 0 with the transformed connection omP of check C2 *)
+  XcP = Lam . Xc; bfP = Lam . bf;
+  tetP = Table[at0[D[XcP[[I]], X[[m]]]] + Sum[omP[[I, J, m]] at0[XcP[[J]]], {J, 4}] + at0[bfP[[I, m]]], {I, 4}, {m, 4}];
+  tors = Table[D[tet[[I, n]], X[[m]]] - D[tet[[I, m]], X[[n]]] + Sum[om[[I, J, m]] tet[[J, n]] - om[[I, J, n]] tet[[J, m]], {J, 4}], {I, 4}, {m, 4}, {n, 4}];
+  curlb = Table[D[bf[[I, n]], X[[m]]] - D[bf[[I, m]], X[[n]]] + Sum[om[[I, J, m]] bf[[J, n]] - om[[I, J, n]] bf[[J, m]], {J, 4}], {I, 4}, {m, 4}, {n, 4}];
+  rhs = Table[Sum[Rm[[I, J, m, n]] Xc[[J]], {J, 4}] + curlb[[I, m, n]], {I, 4}, {m, 4}, {n, 4}];
+  record["C6", "tetrad e = D X + b: unchanged by local translations; e' = Lam e under local Lorentz transformations; its covariant curl (torsion) = R X + D b - D b",
+   zeroQ[eA - tet] && zeroQ[tetP - at0[Lam] . at0[tet]] && zeroQ[tors - rhs]]];
 
 Export["reports/gravity/coupling_wolfram.tsv", Prepend[results, {"id", "what", "verdict"}], "TSV"];
 Print["written reports/gravity/coupling_wolfram.tsv"];

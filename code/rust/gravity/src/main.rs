@@ -432,73 +432,10 @@ fn main() {
     // ---- (A) the FLRW universe ----
     let (_, n_ref, _, _) = paired.at(MU_REF);
     let du = paired.du;
-    // integrand of the time: dt = d(ln a)/H with ln a = -(1/3) ln n and H = sqrt(rho/3) (unit sqrt(kappa) k_max^2)
-    let integrand = |i: usize| -> f64 {
-        let u = i as f64 * du;
-        let mu = M_STAR + u * u;
-        let (p, n, _, _) = paired.at(mu);
-        let rho = mu * n - p;
-        -(paired.dndu[i] / (3.0 * n)) / (rho / 3.0).sqrt()
-    };
-    // t(u_i) - t(u_ref): Simpson's rule on the grid, in steps of two intervals, with u_ref interpolated by a short piece
-    let i_ref = (((MU_REF - M_STAR).sqrt() / du).round() as usize / 2) * 2; // nearest even grid index
-    let time_between = |ia: usize, ib: usize| -> f64 {
-        // Integral from u_ia to u_ib (ib - ia even, ib > ia) of the integrand du
-        let mut s = integrand(ia) + integrand(ib);
-        for i in ia + 1..ib {
-            s += integrand(i) * if (i - ia) % 2 == 1 { 4.0 } else { 2.0 };
-        }
-        s * du / 3.0
-    };
-    let mut out = String::from("mu_N\ta\tt\tDelta_0\trho_E\tP_E\tw_E\tcs2\tH\trho_E/(m_star n_N)\tdlnrho/dlna\t-3(1+w)\n");
-    let u_ref_grid = i_ref as f64 * du;
-    let mu_ref_grid = M_STAR + u_ref_grid * u_ref_grid;
-    let (_, n_ref_grid, _, _) = paired.at(mu_ref_grid);
-    let mut worst_cons = 0.0_f64;
-    let mut rows = 0;
-    let mut i = NT;
-    while i >= 20 {
-        if (i as isize - i_ref as isize) % 2 == 0 {
-            let u = i as f64 * du;
-            let mu = M_STAR + u * u;
-            let (p, n, dndmu, d) = paired.at(mu);
-            let rho = mu * n - p;
-            let a = (n_ref / n).powf(1.0 / 3.0);
-            // time from the grid point nearest to mu_ref (the scale factor there is (n_ref/n_ref_grid)^(1/3), almost 1)
-            let t = if i > i_ref { time_between(i_ref, i) } else { -time_between(i, i_ref) };
-            // t is measured so that it grows while mu falls: the integrand is negative for growing u
-            let t = -t;
-            let w = p / rho;
-            let cs2 = n / (mu * dndmu);
-            // conservation: d ln rho / d ln a = -3 (1 + w); here d rho = mu dn and d ln a = -dn/(3n)
-            let dlnrho_dlna = -3.0 * mu * n / rho;
-            worst_cons = worst_cons.max((dlnrho_dlna + 3.0 * (1.0 + w)).abs());
-            if (NT - i) % 20 == 0 || i <= 60 {
-                let _ = writeln!(
-                    out,
-                    "{:.8}\t{:.8e}\t{:.8e}\t{:.8e}\t{:.8e}\t{:.8e}\t{:.8}\t{:.8}\t{:.8e}\t{:.8}\t{:.8}\t{:.8}",
-                    mu, a, t, d, rho, p, w, cs2, (rho / 3.0).sqrt(), rho / (M_STAR * n), dlnrho_dlna, -3.0 * (1.0 + w)
-                );
-                rows += 1;
-            }
-        }
-        i -= 1;
-    }
-    let _ = n_ref_grid;
-    std::fs::write(format!("{dir}flrw_superfluid_rust.tsv"), out).expect("write");
-    show("FLRW: rows written", rows as f64, &mut res);
-    show("FLRW check: largest |dln(rho)/dln(a) + 3(1+w)|", worst_cons, &mut res);
-    ok &= worst_cons < 1e-9;
-    for mu in [0.9, 0.8, 0.7, 0.6, 0.5, 0.45, 0.435] {
-        let (p, n, dndmu, _) = paired.at(mu);
-        let rho = mu * n - p;
-        show(&format!("FLRW: scale factor a at mu_N = {mu}"), (n_ref / n).powf(1.0 / 3.0), &mut res);
-        show(&format!("FLRW: w_E at mu_N = {mu}"), p / rho, &mut res);
-        show(&format!("FLRW: c_s^2 at mu_N = {mu}"), n / (mu * dndmu), &mut res);
-    }
-    // the time between two values of mu, for comparison with the other programs (direct Simpson on a fine grid in u)
+    // The time between two values of mu: dt = d(ln a)/H with ln a = -(1/3) ln n and H = sqrt(rho/3) (unit
+    // sqrt(kappa) k_max^2), so  t(mu_b) - t(mu_a) = Int_{u_b}^{u_a} (2u dn/dmu)/(3n) / sqrt(rho/3) du  for mu_b < mu_a,
+    // by Simpson's rule with 2000 intervals in u on the interpolated table.
     let time_direct = |mu_a: f64, mu_b: f64| -> f64 {
-        // t(mu_b) - t(mu_a) for mu_b < mu_a, with 2000 Simpson intervals in u and the interpolated table
         let (ua, ub) = ((mu_a - M_STAR).sqrt(), (mu_b - M_STAR).sqrt());
         let m = 2000;
         let h = (ua - ub) / m as f64;
@@ -514,9 +451,62 @@ fn main() {
         }
         s * h / 3.0
     };
+    let mut out = String::from("mu_N\ta\tt\tDelta_0\trho_E\tP_E\tw_E\tcs2\tH\trho_E/(m_star n_N)\tdlnrho/dlna\t-3(1+w)\n");
+    let mut worst_cons = 0.0_f64;
+    let mut rows = 0;
+    let mut i = NT;
+    while i >= 20 {
+        let u = i as f64 * du;
+        let mu = M_STAR + u * u;
+        let (p, n, dndmu, d) = paired.at(mu);
+        let rho = mu * n - p;
+        let a = (n_ref / n).powf(1.0 / 3.0);
+        let w = p / rho;
+        let cs2 = n / (mu * dndmu);
+        // conservation of energy: d ln rho / d ln a = -3 (1 + w); here d rho = mu dn and d ln a = -dn/(3n)
+        let dlnrho_dlna = -3.0 * mu * n / rho;
+        worst_cons = worst_cons.max((dlnrho_dlna + 3.0 * (1.0 + w)).abs());
+        if (NT - i) % 20 == 0 || (i <= 60 && i % 4 == 0) {
+            // the time since the benchmark (a = 1): positive later (smaller mu), negative earlier
+            let t = if mu < MU_REF { time_direct(MU_REF, mu) } else { -time_direct(mu, MU_REF) };
+            let _ = writeln!(
+                out,
+                "{:.8}\t{:.8e}\t{:.8e}\t{:.8e}\t{:.8e}\t{:.8e}\t{:.8}\t{:.8}\t{:.8e}\t{:.8}\t{:.8}\t{:.8}",
+                mu, a, t, d, rho, p, w, cs2, (rho / 3.0).sqrt(), rho / (M_STAR * n), dlnrho_dlna, -3.0 * (1.0 + w)
+            );
+            rows += 1;
+        }
+        i -= 1;
+    }
+    std::fs::write(format!("{dir}flrw_superfluid_rust.tsv"), out).expect("write");
+    show("FLRW: rows written", rows as f64, &mut res);
+    show("FLRW check: largest |dln(rho)/dln(a) + 3(1+w)|", worst_cons, &mut res);
+    ok &= worst_cons < 1e-9;
+    for mu in [0.9, 0.8, 0.7, 0.6, 0.5, 0.45, 0.435] {
+        let (p, n, dndmu, _) = paired.at(mu);
+        let rho = mu * n - p;
+        show(&format!("FLRW: scale factor a at mu_N = {mu}"), (n_ref / n).powf(1.0 / 3.0), &mut res);
+        show(&format!("FLRW: w_E at mu_N = {mu}"), p / rho, &mut res);
+        show(&format!("FLRW: c_s^2 at mu_N = {mu}"), n / (mu * dndmu), &mut res);
+        let t = if mu < MU_REF { time_direct(MU_REF, mu) } else if mu > MU_REF { -time_direct(mu, MU_REF) } else { 0.0 };
+        show(&format!("FLRW: time t at mu_N = {mu} (unit 1/(sqrt(kappa) k_max^2), t = 0 at a = 1)"), t, &mut res);
+        show(&format!("FLRW: Hubble rate H at mu_N = {mu} (unit sqrt(kappa) k_max^2)"), (rho / 3.0).sqrt(), &mut res);
+        show(&format!("FLRW: gap Delta_0 at mu_N = {mu}"), paired.at(mu).3, &mut res);
+    }
     show("FLRW: time from mu_N = 0.8 to 0.6 (unit 1/(sqrt(kappa) k_max^2))", time_direct(0.8, 0.6), &mut res);
     show("FLRW: time from mu_N = 0.6 to 0.5", time_direct(0.6, 0.5), &mut res);
     show("FLRW: time from mu_N = 0.5 to 0.45", time_direct(0.5, 0.45), &mut res);
+    {
+        // late times: for cold matter H = 2/(3t), so H t tends to 2/3 (t counted from the beginning of the expansion;
+        // here the time between two late epochs is used: (t2 - t1) = (2/3)(1/H2 - 1/H1) for exact cold matter)
+        let (mu1, mu2) = (0.4300, 0.4295);
+        let h_of = |mu: f64| {
+            let (p, n, _, _) = paired.at(mu);
+            ((mu * n - p) / 3.0).sqrt()
+        };
+        let ratio = time_direct(mu1, mu2) / ((2.0 / 3.0) * (1.0 / h_of(mu2) - 1.0 / h_of(mu1)));
+        show("FLRW: late times, (t2 - t1) / [(2/3)(1/H2 - 1/H1)] (1 for cold matter)", ratio, &mut res);
+    }
 
     // ---- (B) the static ball ----
     // check 1: the dilute, unpaired limit against the Lane-Emden solution of index 3/2

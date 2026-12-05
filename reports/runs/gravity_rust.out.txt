@@ -1,32 +1,54 @@
 check: table against direct evaluation at mu = 0.6, |dP|/P                                    2.4083e-11
 check: table against direct evaluation at mu = 0.6, |dn|/n                                    1.9961e-12
 check: table against direct evaluation at mu = 0.6, |dDelta|/Delta                            1.1009e-12
-FLRW: rows written                                                                         48.0000000000
+FLRW: rows written                                                                         38.0000000000
 FLRW check: largest |dln(rho)/dln(a) + 3(1+w)|                                                1.3323e-15
 FLRW: scale factor a at mu_N = 0.9                                                          0.5845336400
 FLRW: w_E at mu_N = 0.9                                                                     0.2575524009
 FLRW: c_s^2 at mu_N = 0.9                                                                   0.3569305142
+FLRW: time t at mu_N = 0.9 (unit 1/(sqrt(kappa) k_max^2), t = 0 at a = 1)                  -9.8541419667
+FLRW: Hubble rate H at mu_N = 0.9 (unit sqrt(kappa) k_max^2)                                0.0916893955
+FLRW: gap Delta_0 at mu_N = 0.9                                                             0.1878047585
 FLRW: scale factor a at mu_N = 0.8                                                          0.6582755038
 FLRW: w_E at mu_N = 0.8                                                                     0.2160470919
 FLRW: c_s^2 at mu_N = 0.8                                                                   0.3047953723
+FLRW: time t at mu_N = 0.8 (unit 1/(sqrt(kappa) k_max^2), t = 0 at a = 1)                  -8.4036368807
+FLRW: Hubble rate H at mu_N = 0.8 (unit sqrt(kappa) k_max^2)                                0.0735585942
+FLRW: gap Delta_0 at mu_N = 0.8                                                             0.1759710122
 FLRW: scale factor a at mu_N = 0.7                                                          0.7751049399
 FLRW: w_E at mu_N = 0.7                                                                     0.1687325292
 FLRW: c_s^2 at mu_N = 0.7                                                                   0.2419012216
+FLRW: time t at mu_N = 0.7 (unit 1/(sqrt(kappa) k_max^2), t = 0 at a = 1)                  -5.8218775619
+FLRW: Hubble rate H at mu_N = 0.7 (unit sqrt(kappa) k_max^2)                                0.0549320570
+FLRW: gap Delta_0 at mu_N = 0.7                                                             0.1446102350
 FLRW: scale factor a at mu_N = 0.6                                                          1.0000000000
 FLRW: w_E at mu_N = 0.6                                                                     0.1148929933
 FLRW: c_s^2 at mu_N = 0.6                                                                   0.1659368132
+FLRW: time t at mu_N = 0.6 (unit 1/(sqrt(kappa) k_max^2), t = 0 at a = 1)                   0.0000000000
+FLRW: Hubble rate H at mu_N = 0.6 (unit sqrt(kappa) k_max^2)                                0.0355331899
+FLRW: gap Delta_0 at mu_N = 0.6                                                             0.0943713398
 FLRW: scale factor a at mu_N = 0.5                                                          1.6880597995
 FLRW: w_E at mu_N = 0.5                                                                     0.0544367390
 FLRW: c_s^2 at mu_N = 0.5                                                                   0.0784377152
+FLRW: time t at mu_N = 0.5 (unit 1/(sqrt(kappa) k_max^2), t = 0 at a = 1)                  23.2939721400
+FLRW: Hubble rate H at mu_N = 0.5 (unit sqrt(kappa) k_max^2)                                0.0152078619
+FLRW: gap Delta_0 at mu_N = 0.5                                                             0.0293666097
 FLRW: scale factor a at mu_N = 0.45                                                         3.3703468057
 FLRW: w_E at mu_N = 0.45                                                                    0.0190615579
 FLRW: c_s^2 at mu_N = 0.45                                                                  0.0297420209
+FLRW: time t at mu_N = 0.45 (unit 1/(sqrt(kappa) k_max^2), t = 0 at a = 1)                105.0522589059
+FLRW: Hubble rate H at mu_N = 0.45 (unit sqrt(kappa) k_max^2)                               0.0052019877
+FLRW: gap Delta_0 at mu_N = 0.45                                                            0.0030321353
 FLRW: scale factor a at mu_N = 0.435                                                        6.2059618329
 FLRW: w_E at mu_N = 0.435                                                                   0.0061323501
 FLRW: c_s^2 at mu_N = 0.435                                                                 0.0100925119
+FLRW: time t at mu_N = 0.435 (unit 1/(sqrt(kappa) k_max^2), t = 0 at a = 1)               298.4658477255
+FLRW: Hubble rate H at mu_N = 0.435 (unit sqrt(kappa) k_max^2)                              0.0020600539
+FLRW: gap Delta_0 at mu_N = 0.435                                                              1.3615e-4
 FLRW: time from mu_N = 0.8 to 0.6 (unit 1/(sqrt(kappa) k_max^2))                            8.4036368807
 FLRW: time from mu_N = 0.6 to 0.5                                                          23.2939721400
 FLRW: time from mu_N = 0.5 to 0.45                                                         81.7582867658
+FLRW: late times, (t2 - t1) / [(2/3)(1/H2 - 1/H1)] (1 for cold matter)                      0.9987177135
 check 1: Lane-Emden index 3/2, first zero xi_1 (computed here)                              3.6537537358
 check 1: Lane-Emden index 3/2, xi_1^2 |theta'(xi_1)| (computed here)                        2.7140551201
 check 1: unpaired, mu_c = 1.0005 m_star: M R^3                                          20181.7182282720

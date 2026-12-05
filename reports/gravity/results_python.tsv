@@ -47,4 +47,9 @@ maximum mass, paired: radius	1.348639737617e+01
 maximum mass, paired: radius: relative difference from the Rust program	4.449940271822e-08
 maximum mass, paired: central mu_c	5.300513558844e-01
 maximum mass, paired: central mu_c, difference from the Rust program	9.081671303868e-09
+units for k_max = 1 GeV: unit of mass M_Pl^3/k_max^2 in solar masses	1.631520963906e+00
+units for k_max = 1 GeV: unit of length M_Pl/k_max^2 in km	2.409145371006e+00
+units for k_max = 1 GeV: unit of time 1/(sqrt(kappa_E) k_max^2) in seconds	1.602958851523e-06
+for k_max = 1 GeV: maximum mass of the superfluid ball in solar masses	2.024213556878e+00
+for k_max = 1 GeV: its radius in km	3.249069181035e+01
 agrees with the Rust values within the stated tolerances (1 = yes)	1

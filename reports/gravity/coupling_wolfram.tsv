@@ -7,3 +7,4 @@
 "C3"	"full covariance: DD'_mu Psi' = (S (x) U) DD_mu Psi under simultaneous local SL(2,C), SU(2)_I and U(1)_N"	"verified"
 "C4"	"[DD_mu, DD_nu] Psi = ((1/4) R_{IJ mu nu} gamma^I gamma^J - i g_I Y^iota_{mu nu} T^iota - i g_N B_{mu nu}) Psi"	"verified"
 "C5"	"gamma^a gamma^b gamma^c gamma^d R_{abcd} = -2 R 1_4 for a random tensor with the symmetries of a Riemann tensor (R = eta^{ac} eta^{bd} R_{abcd})"	"verified"
+"C6"	"tetrad e = D X + b: unchanged by local translations; e' = Lam e under local Lorentz transformations; its covariant curl (torsion) = R X + D b - D b"	"verified"

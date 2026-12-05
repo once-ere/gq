@@ -295,6 +295,19 @@ def main():
     rows.append(("maximum mass, paired: central mu_c", mu_top))
     rows.append(("maximum mass, paired: central mu_c, difference from the Rust program", abs(mu_top - rust["maximum mass, paired: central mu_c"])))
 
+    # the units of the tables in ordinary units, for the example k_max = 1 GeV (everything scales as 1/k_max^2).
+    # Constants (standard values): hbar c = 1.973269804e-16 GeV m; hbar = 6.582119569e-25 GeV s; 1 GeV/c^2 =
+    # 1.78266192e-27 kg; Planck mass M_Pl = G_Newton^(-1/2) = 1.220890e19 GeV; solar mass 1.98841e30 kg.
+    hbar_c_m, hbar_s, gev_kg, m_pl, m_sun = 1.973269804e-16, 6.582119569e-25, 1.78266192e-27, 1.220890e19, 1.98841e30
+    unit_mass = m_pl ** 3 * gev_kg / m_sun                    # M_Pl^3/k_max^2 in solar masses, k_max = 1 GeV
+    unit_len = m_pl * hbar_c_m / 1000.0                       # M_Pl/k_max^2 in km
+    unit_time = m_pl / math.sqrt(8.0 * math.pi) * hbar_s      # 1/(sqrt(kappa_E) k_max^2) in seconds
+    rows.append(("units for k_max = 1 GeV: unit of mass M_Pl^3/k_max^2 in solar masses", unit_mass))
+    rows.append(("units for k_max = 1 GeV: unit of length M_Pl/k_max^2 in km", unit_len))
+    rows.append(("units for k_max = 1 GeV: unit of time 1/(sqrt(kappa_E) k_max^2) in seconds", unit_time))
+    rows.append(("for k_max = 1 GeV: maximum mass of the superfluid ball in solar masses", m_top * unit_mass))
+    rows.append(("for k_max = 1 GeV: its radius in km", r_top * unit_len))
+
     ok = worst <= 1.0
     with open(root / "results_python.tsv", "w", encoding="utf-8") as fh:
         fh.write("quantity\tvalue\n")

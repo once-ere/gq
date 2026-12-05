@@ -3,6 +3,7 @@
 "M2A"	"FLRW: (gamma.D)^2 psi = g^{mu nu} (covariant second derivative) psi - (R/4) psi for an arbitrary spinor field"	"verified"
 "M3"	"FLRW: G_tt = 3 H^2, G_jj = -(2 a a'' + a'^2), G off-diagonal = 0 (Friedmann: 3 H^2 = kappa rho, 2 a''/a + H^2 = -kappa P)"	"verified"
 "M4"	"FLRW: the spin connection drops out of the Lagrangian of a homogeneous dark spinor; with rho = V and P = Psibar dV/dPsibar - V the field equation gives d(rho)/dt = -3 H (rho + P), and d(a^3 Psi^dag Psi)/dt = 0"	"verified"
+"M4b"	"FLRW: the general energy-momentum tensor of the dark spinor gives T_tt = V, T_tj = 0, T_jk = a^2 delta_jk (Psibar dV/dPsibar - V) for the homogeneous field"	"verified"
 "M1B"	"static metric: scalar curvature from the spin connection = from the Christoffel symbols"	"verified"
 "M2B"	"static metric: (gamma.D)^2 psi = g^{mu nu} (covariant second derivative) psi - (R/4) psi for an arbitrary spinor field"	"verified"
 "M5"	"static metric: Dirac operator = gamma^0 e^-Phi d_t + gamma^1 e^-lam (d_r + 1/r + Phi'/2) + gamma^2 (1/r)(d_th + cot(th)/2) + gamma^3 d_ph/(r sin th)"	"verified"

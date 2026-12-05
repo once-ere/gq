@@ -36,6 +36,10 @@ If[$InstallationDirectory =!= "/Applications/Wolfram.app/Contents",
          functions).  The spin connection drops out of L (the sum over mu of gamma^mu Omega_mu + Omega_mu gamma^mu is 0), the
          field equation is i gamma^0 (d_t + 3H/2) Psi = dV/dPsibar, and with rho = V and P = Psibar dV/dPsibar - V
          the field equation implies d(rho)/dt = -3 H (rho + P): the energy-momentum tensor is conserved.
+     M4b (A) the energy-momentum tensor of the dark spinor,
+         T_{mu nu} = (i/4)[Psibar gamma_mu DD_nu Psi + Psibar gamma_nu DD_mu Psi - (DD_mu Psibar) gamma_nu Psi - (DD_nu Psibar) gamma_mu Psi] - g_{mu nu} L,
+         evaluated for the homogeneous field with the field equation: T_tt = V, T_tj = 0 and T_jk = a^2 delta_jk (Psibar dV/dPsibar - V).
+         So the general formula gives the energy density rho = V and the pressure P = Psibar dV/dPsibar - V used in M4.
      M5  (B) the Dirac operator is
          gamma^0 exp(-Phi) d_t + gamma^1 exp(-lam) (d_r + 1/r + Phi'/2) + gamma^2 (1/r)(d_th + cot(th)/2) + gamma^3 (1/(r sin th)) d_ph.
      M6  (B) Einstein's equations with exp(-2 lam) = 1 - 2 GN m(r)/r:
@@ -111,6 +115,23 @@ Module[{Om = geoA["Om"], ei = geoA["ei"], psi, psib, V, X8, rules, rho, P, spinP
   rho = V; P = Sum[qcomp[iK][t] D[V, qcomp[iK][t]], {iK, 8}] - V;
   record["M4", "FLRW: the spin connection drops out of the Lagrangian of a homogeneous dark spinor; with rho = V and P = Psibar dV/dPsibar - V the field equation gives d(rho)/dt = -3 H (rho + P), and d(a^3 Psi^dag Psi)/dt = 0",
    zeroQ[spinPart] && zeroQ[(D[rho, t] /. rules) + 3 hub (rho + P)] && zeroQ[D[a[t]^3 psib . psi, t] /. rules]]];
+
+Module[{Om = geoA["Om"], ei = geoA["ei"], g = geoA["g"], e = DiagonalMatrix[{1, a[t], a[t], a[t]}], psi, psib, bar, V, X8, rules, mds, GP,
+   g0 = kp[gam[[1]], id2], gLow, gUp, DPsi, DBar, Lag, T, dVdbar, target},
+  psi = Table[pcomp[iK][t], {iK, 8}]; psib = Table[qcomp[iK][t], {iK, 8}]; bar = psib . g0;         (* Psi, Psi^dagger, Psibar *)
+  X8 = Table[bar . kp[I gCh, s[[iK]]] . psi, {iK, 3}];
+  V = mds bar . psi - (GP/2) Sum[X8[[iK]]^2, {iK, 3}];
+  rules = Join[Table[pcomp[iK]'[t] -> -(3/2) hub pcomp[iK][t] - I D[V, qcomp[iK][t]], {iK, 8}], Table[qcomp[iK]'[t] -> -(3/2) hub qcomp[iK][t] + I D[V, pcomp[iK][t]], {iK, 8}]];
+  gLow = Table[Sum[e[[iI, mu]] eta[[iI, iI]] kp[gam[[iI]], id2], {iI, 4}], {mu, 4}];                 (* gamma_mu = e^I_mu gamma_I *)
+  gUp = Table[Sum[ei[[mu, iI]] kp[gam[[iI]], id2], {iI, 4}], {mu, 4}];                                (* gamma^mu = e_I^mu gamma^I *)
+  DPsi = Table[D[psi, XA[[mu]]] + kp[Om[[mu]], id2] . psi, {mu, 4}];
+  DBar = Table[D[bar, XA[[mu]]] - bar . kp[Om[[mu]], id2], {mu, 4}];
+  Lag = (I/2) Sum[bar . gUp[[mu]] . DPsi[[mu]] - DBar[[mu]] . gUp[[mu]] . psi, {mu, 4}] - V;
+  T = Table[(I/4) (bar . gLow[[mu]] . DPsi[[nu]] + bar . gLow[[nu]] . DPsi[[mu]] - DBar[[mu]] . gLow[[nu]] . psi - DBar[[nu]] . gLow[[mu]] . psi) - g[[mu, nu]] Lag, {mu, 4}, {nu, 4}] /. rules;
+  dVdbar = Sum[qcomp[iK][t] D[V, qcomp[iK][t]], {iK, 8}];                                             (* Psibar dV/dPsibar = Psi^dagger dV/dPsi^dagger *)
+  target = DiagonalMatrix[{V, a[t]^2 (dVdbar - V), a[t]^2 (dVdbar - V), a[t]^2 (dVdbar - V)}];
+  record["M4b", "FLRW: the general energy-momentum tensor of the dark spinor gives T_tt = V, T_tj = 0, T_jk = a^2 delta_jk (Psibar dV/dPsibar - V) for the homogeneous field",
+   zeroQ[T - target]]];
 
 (* ======================= (B) the static, spherically symmetric space-time ======================= *)
 XB = {t, r, th, ph};
