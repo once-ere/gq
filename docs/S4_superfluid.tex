@@ -10,13 +10,16 @@
 \usepackage{xcolor}
 \usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
 \usepackage{fancyvrb}
+\usepackage{fvextra}
+\DefineVerbatimEnvironment{GQListing}{Verbatim}{fontsize=\footnotesize,frame=single,numbers=left,numbersep=4pt,xleftmargin=7mm,breaklines=true,breakanywhere=true}
 \setlength{\parskip}{0.5ex}
 \setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{3em}
 \setcounter{tocdepth}{2}
 \renewcommand{\arraystretch}{1.25}
 \title{The condensation of dark spinor pairs into a spin-zero superfluid, by the methods of Hubbard-Stratonovich, Cornwall-Jackiw-Tomboulis and Kohn-Sham}
 \author{PROJECT gq (prepared for Patrick Lee Nash, Ph.D.)}
-\date{5 December 2026, version 1}
+\date{5 December 2026, version 2}
 \begin{document}
 \maketitle
 \tableofcontents
@@ -24,20 +27,29 @@
 
 \section*{0. What this document is}
 \addcontentsline{toc}{section}{0. What this document is}
-This document answers item [4] and the first part of item [5] of the task of PROJECT gq. It describes how pairs of dark spinors, attracted by the zeugon, condense into a superfluid whose order parameter has spin zero; it does so by three methods and shows by three independent programs that the three methods give the same ground state, the same first excited state and the same gap; it defines an effective Lagrangian for each method and splits it into a kinetic and a potential part. Section 8 says plainly what is established and what is not. Every symbol used is defined in Section 1.
+This document answers item [4] and the first part of item [5] of the task of PROJECT gq. It describes how pairs of dark spinors, attracted by the zeugon, condense into a superfluid whose order parameter has spin zero; it does so by three methods and shows by three independent programs that the three methods give the same ground state, the same first excited state and the same gap; it defines an effective Lagrangian for each method and splits it into a kinetic and a potential part. Section 8 says plainly what is established and what is not. Every symbol used is defined in Section 1, which also states what the document takes as given. The complete source code of every program whose result is quoted, the command that runs it and its complete output are printed in Appendix A.
 
 \section*{1. Symbols and words}
 \addcontentsline{toc}{section}{1. Symbols and words}
 \textbf{Units.} $c=\hbar=1$; the unit of mass is the momentum cutoff $\mathsf k_{\max}$.
 
+\textbf{What is taken as given.} The \emph{dark spinor} $\hat\Psi_{\rm ds}$ of PROJECT gq is a quantized fermion field with eight anticommuting components: a four-component Dirac spinor that is also a doublet of a new gauge group ${\rm SU}(2)_{\rm I}$, called \emph{dark isospin}. Its two members, written $(+)$ and $(-)$, are four-component Dirac fields with the third component of dark isospin $+\tfrac12$ and $-\tfrac12$. The dark spinor has no charge of the Standard Model. It also carries the charge $+1$ of a second new gauge group ${\rm U}(1)_{\rm N}$, the \emph{dark fermion number}. Its self-interaction breaks ${\rm SU}(2)_{\rm I}$ spontaneously down to the group ${\rm U}(1)_{\rm cust}$ of the rotations about the third axis of dark isospin (the \emph{first breaking}). After it both members have the same mass $m_\star$; the gauge boson of ${\rm U}(1)_{\rm cust}$, called the \emph{zeugon}, is massless and couples to the members $(+)$ and $(-)$ with the opposite charges $+\tfrac12g_{\rm I}$ and $-\tfrac12g_{\rm I}$ ($g_{\rm I}$ is the gauge coupling of dark isospin), so that it attracts a member $(+)$ to a member $(-)$; the gauge boson of ${\rm U}(1)_{\rm N}$, with the coupling $g_{\rm N}$, repels them; the net force is attractive when $g_{\rm N}<g_{\rm I}/2$. In this document $m_\star$ is a parameter. Its value $0.428345287865\,\mathsf k_{\max}$ is the positive root $M$ of the equation $\frac{1}{G_{\rm P}}=\frac{1}{2\pi^2}\big[\mathsf k_{\max}^2-M^2\ln(1+\mathsf k_{\max}^2/M^2)\big]$ for $G_{\rm P}=30/\mathsf k_{\max}^2$, the equation that fixes the mass in the mean-field treatment of the self-interaction with the quartic coupling $G_{\rm P}$ (the reader can verify the root by substitution: $M^2=0.183480$, $\ln(1+1/M^2)=1.864110$, $M^2\ln(1+1/M^2)=0.342026$, and $(1-0.342026)/(2\pi^2)=0.033333=1/30$).
+
 \textbf{Words.} A \emph{Cooper pair} is a bound pair of two fermions of opposite momenta near the Fermi surface. A \emph{condensate} is a state in which a macroscopic number of pairs occupy the same pair state; the \emph{order parameter} is the average of the pair operator. A \emph{superfluid} is a condensate that breaks a global phase symmetry; a \emph{superconductor} one that breaks a gauged phase symmetry. A \emph{quasi-particle} is the elementary fermionic excitation of the condensate, a mixture of a particle and a hole. The \emph{gap} is the smallest energy of a quasi-particle. The \emph{amplitude mode} is the oscillation of the magnitude of the order parameter; the \emph{phase (Goldstone) mode} that of its phase. The \emph{Fermi momentum} is the largest momentum of the occupied states of the normal (uncondensed) state. \emph{Spin zero} ($S=0$), \emph{singlet}: the pair is unchanged by rotations and by Lorentz transformations.
 
 {\small
-\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr 0.254\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.746\linewidth-2\tabcolsep\relax}}
+\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr 0.207\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.793\linewidth-2\tabcolsep\relax}}
 \toprule
 \textbf{symbol} & \textbf{meaning} \\
 \midrule\endhead
-{}$(+)$, $(-)$ & the two members of the dark spinor $\hat\Psi_{\rm ds}$ (third dark-isospin component $\pm\tfrac12$) \\
+{}$\hat\Psi_{\rm ds}$; $(+)$, $(-)$ & the dark spinor; its two members (third dark-isospin component $\pm\tfrac12$) \\
+{}$X^{\mathsf T}$, $\otimes$ & the transpose of $X$; the Kronecker product (the index of the left factor runs slower) \\
+{}$\sigma_1$, $\tau_3$ & the Pauli matrices $\begin{pmatrix}0&1\\1&0\end{pmatrix}$ and $\begin{pmatrix}1&0\\0&-1\end{pmatrix}$, the second acting on the dark-isospin label \\
+{}$\mathsf E_{\rm LL}$ & the matrix $\begin{pmatrix}0&1\\-1&0\end{pmatrix}$ \\
+{}$\mathsf{Sing}$ & the pairing matrix, the $4\times4$ matrix $-{\rm diag}(\mathsf E_{\rm LL},\mathsf E_{\rm LL})$ acting on the Dirac index; it is antisymmetric, and $\psi^{\mathsf T}\mathsf{Sing}\,\psi'$ is unchanged by Lorentz transformations of two Dirac spinors $\psi$, $\psi'$ \\
+{}$\hat{\mathcal K}$ & the pair operator of the dark spinor (Section 2) \\
+{}$\hat c^{(\pm)}_{\vec{\mathsf k},s}$ & the operator that removes a particle of the member $(\pm)$ with momentum $\vec{\mathsf k}$ and spin component $s=\pm\tfrac12$; a dagger marks the operator that adds it \\
+{}$g_{\rm I}$, $g_{\rm N}$, $G_{\rm P}$ & the gauge couplings of dark isospin and of dark fermion number; the quartic coupling of the self-\allowbreak{}interaction that causes the first breaking \\
 {}$m_\star$ & their common mass after the first breaking; here $m_\star=0.428345\,\mathsf k_{\max}$ \\
 {}$\mu_{\rm N}$ & chemical potential of dark fermion number (the energy needed to add one dark spinor) \\
 {}$\vec{\mathsf k}$, $k$ & a momentum and its magnitude; $\int_k$ stands for $\int\frac{d^3\mathsf k}{(2\pi)^3}=\frac1{2\pi^2}\int_0^{\mathsf k_{\max}}k^2dk$ \\
@@ -171,22 +183,742 @@ For the momentum $k=\mathsf k_{\rm F}$: $\xi^-=0$, $E^-=\Delta_0$, the pair is o
 
 \textbf{Not done.} The derivation of $G_{\rm pair}$ from the exchange of the zeugon and of the fermion-number boson, with screening; the kinetic term of the amplitude mode and the proof that it lies at $2\Delta_0$; the masses that the second breaking gives to the gauge fields; finite temperature; the time evolution of the superfluid.
 
-\section*{9. Provenance}
-\addcontentsline{toc}{section}{9. Provenance}
+\section*{9. How the results of this document were obtained}
+\addcontentsline{toc}{section}{9. How the results of this document were obtained}
 {\small
-\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr 0.188\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.812\linewidth-2\tabcolsep\relax}}
+\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr 0.241\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.759\linewidth-2\tabcolsep\relax}}
 \toprule
 \textbf{item} & \textbf{value} \\
 \midrule\endhead
-{}programs & \texttt{code/\allowbreak{}rust/\allowbreak{}superfluid} (1 s); \texttt{code/\allowbreak{}python/\allowbreak{}superfluid.py} (under 1 s); \texttt{code/\allowbreak{}wolfram/\allowbreak{}superfluid.wls} (5 s, also the figure) \\
-{}how to run & \texttt{cd code/\allowbreak{}rust/\allowbreak{}superfluid \&\& cargo run -\allowbreak{}-\allowbreak{}release}; \texttt{python3 code/\allowbreak{}python/\allowbreak{}superfluid.py}; \texttt{timeout -\allowbreak{}k 10 360 wolframscript -\allowbreak{}file code/\allowbreak{}wolfram/\allowbreak{}superfluid.wls} (the Rust program first: the Wolfram figure reads its table) \\
-{}reports & \texttt{reports/\allowbreak{}superfluid/\allowbreak{}results\_\allowbreak{}\allowbreak{}rust.tsv}, \texttt{recursion\_\allowbreak{}\allowbreak{}rust.tsv}, \texttt{potentials\_\allowbreak{}\allowbreak{}rust.tsv}, \texttt{results\_\allowbreak{}\allowbreak{}python.tsv}, \texttt{results\_\allowbreak{}\allowbreak{}wolfram.tsv} \\
-{}figure & \texttt{figures/\allowbreak{}fig\_\allowbreak{}\allowbreak{}superfluid\_\allowbreak{}\allowbreak{}potentials.pdf} and \texttt{.png} \\
-{}software & Rust 1.100.1; Python 3.15.2 (standard library); Mathematica 15.0.1 with WolframScript 1.14.0; computer M5MAX \\
+{}programs & three programs, printed in full in Appendix A: \texttt{superfluid} (Rust), \texttt{superfluid.py} (Python), \texttt{superfluid.wls} (Wolfram Language; it also draws the figure) \\
+{}the numbers of Sections 4, 5 and 6 & the outputs printed in Appendix A.2 (Rust: every number of the tables), A.3 (Python) and A.4 (Wolfram) \\
+{}the figure & drawn by the program of Appendix A.4 from the table of the three potentials written by the Rust program \\
+{}derived by hand in the text, not by a program & the three effective potentials and the gap equation (Section 3); the programs evaluate them and confirm that the minimum of each potential is the root of the gap equation \\
+{}taken from the literature, not re-\allowbreak{}derived & the Kohn-\allowbreak{}Sham scheme for superconductors; the form of the Lagrangian of the phase mode (the pressure as a function of the invariant of Section 6). These, and the works listed under References, are quoted from the assistant's knowledge of the literature; none of the works listed was opened during this work \\
 {}a correction made & the first run of the Wolfram program compared against a table row that was not numeric; the import now keeps numeric rows only \\
-{}written by & the assistant of PROJECT gq, for Patrick Lee Nash, Ph.D.; 5 December 2026 \\
+{}a deviation from a rule of the project, corrected & until 5 December 2026 the Wolfram program was executed on the kernel of a second Wolfram installation of the computer and not, as the project requires, on the kernel of the application Wolfram of the folder \texttt{/\allowbreak{}Applications}; the program now refuses any other kernel; it was executed again on the required kernel and printed the same results \\
+{}version 2 of this document & states in Section 1 what is taken as given and defines every symbol used; prints the programs and their outputs in Appendix A \\
+{}written by & the assistant of PROJECT gq (an artificial-\allowbreak{}intelligence model), for Patrick Lee Nash, Ph.D.; 5 December 2026 \\
 \bottomrule
 \end{longtable}}
-\textbf{References.} J. Bardeen, L. N. Cooper and J. R. Schrieffer, Phys. Rev. 108, 1175 (1957). J. M. Cornwall, R. Jackiw and E. Tomboulis, Phys. Rev. D 10, 2428 (1974). J. Hubbard, Phys. Rev. Lett. 3, 77 (1959). W. Kohn and L. J. Sham, Phys. Rev. 140, A1133 (1965). L. N. Oliveira, E. K. U. Gross and W. Kohn, Phys. Rev. Lett. 60, 2430 (1988). D. T. Son, arXiv:hep-ph/0204199 (2002).
+\textbf{References} (for credit; nothing in this document depends on the reader consulting them). J. Bardeen, L. N. Cooper and J. R. Schrieffer, Phys. Rev. 108, 1175 (1957). J. M. Cornwall, R. Jackiw and E. Tomboulis, Phys. Rev. D 10, 2428 (1974). J. Hubbard, Phys. Rev. Lett. 3, 77 (1959). W. Kohn and L. J. Sham, Phys. Rev. 140, A1133 (1965). L. N. Oliveira, E. K. U. Gross and W. Kohn, Phys. Rev. Lett. 60, 2430 (1988). D. T. Son, arXiv:hep-ph/0204199 (2002).
 
+\section*{Appendix A. The programs of this document: complete source code, how to run them, and their complete output}
+\addcontentsline{toc}{section}{Appendix A. The programs of this document: complete source code, how to run them, and their complete output}
+Every number quoted in this document was produced by one of the three programs printed here. Each subsection gives the purpose of the program, its complete source code, and the record and the complete output of its last execution on the computer of the project. In a listing the numbers at the left are line numbers and are not part of the program; a line that is too long for the page is continued on the next line.
+
+\subsection*{A.1 Tools, and how to compile and run}
+\addcontentsline{toc}{subsection}{A.1 Tools, and how to compile and run}
+The programs were executed with these tools:
+
+\begin{Verbatim}[fontsize=\small,frame=single,breaklines=true,breakanywhere=true]
+operating system
+    version  macOS 27.2.1, Darwin 27.2.0, arm64
+    path     -
+WolframScript
+    version  WolframScript 1.14.0 for Mac OS X ARM (64-bit)
+    path     /Applications/WolframScript.app/Contents/MacOS/wolframscript
+Wolfram kernel
+    version  15.0.1 for Mac OS X ARM (64-bit) (July 2, 2026)
+    path     /Applications/Wolfram.app/Contents/MacOS/WolframKernel
+Rust compiler
+    version  rustc 1.100.1 (20ddd0171 2026-11-25)
+    path     /Users/nsh/.cargo/bin/rustc
+Cargo
+    version  cargo 1.100.1 (3acc79c0c 2026-11-05)
+    path     /Users/nsh/.cargo/bin/cargo
+Python
+    version  Python 3.15.2
+    path     /opt/homebrew/bin/python3
+pdfTeX
+    version  pdfTeX 3.141592653-2.6-1.40.29 (TeX Live 2026)
+    path     /Library/TeX/texbin/pdflatex
+latexmk
+    version  Latexmk, John Collins, 9 March 2026. Version 4.88
+    path     /Library/TeX/texbin/latexmk
+timeout
+    version  timeout (GNU coreutils) 9.12
+    path     /opt/homebrew/opt/coreutils/libexec/gnubin/timeout
+\end{Verbatim}
+The commands, given from the top folder of the repository of the project (the folder that contains the folder \texttt{code}), in this order, because the Wolfram program reads the table of the three potentials that the Rust program writes:
+
+\begin{Verbatim}[fontsize=\small,frame=single,breaklines=true,breakanywhere=true]
+(cd code/rust/superfluid && cargo run --release)
+python3 code/python/superfluid.py
+code/scripts/wolfram_run.sh code/wolfram/superfluid.wls
+\end{Verbatim}
+The Rust program needs only the Rust standard library; \texttt{cargo run --release} compiles it and runs it. The Python program needs only the Python standard library (version 3.10 or later). The Wolfram program must be started with the script \texttt{wolfram\_\allowbreak{}run.sh}, printed next. As the project requires, it uses the two applications WolframScript and Wolfram of the folder \texttt{/\allowbreak{}Applications} (the program \texttt{wolframscript} of the first, the kernel of the second), and it stops a program that runs longer than 360 seconds. The Wolfram program checks the kernel itself and refuses to run on any other.
+
+File \texttt{code/\allowbreak{}scripts/\allowbreak{}wolfram\_\allowbreak{}run.sh}:
+
+\begin{Verbatim}[fontsize=\small,frame=single,breaklines=true,breakanywhere=true]
+lines    27
+bytes    1496
+sha256   d6a04df87ee79320f085c8d4c555cc3bf1d0935e3780c3fc3e725b94843b3a94
+\end{Verbatim}
+\begin{GQListing}
+#!/usr/bin/env bash
+# -----------------------------------------------------------------------------
+# wolfram_run.sh -- PROJECT gq: run a Wolfram Language program with exactly the
+# applications that rule 0 of the project prescribes:
+#     /Applications/WolframScript.app   (the program wolframscript)
+#     /Applications/Wolfram.app         (the Wolfram kernel)
+# and with the time limit of the same rule: the stop signal after 360 seconds
+# and the kill signal 10 seconds later (a kernel can ignore the stop signal).
+#
+# WHY THIS SCRIPT EXISTS.  On the project computer the command "wolframscript"
+# is the one of /Applications/WolframScript.app, but by default it starts the
+# kernel of a second Wolfram installation in the home folder.  The option
+# -local with the path of the kernel selects the kernel of /Applications/Wolfram.app.
+# Every Wolfram program of the project also checks $InstallationDirectory and
+# stops if it is not "/Applications/Wolfram.app/Contents".
+#
+# USE (from any folder):   code/scripts/wolfram_run.sh code/wolfram/NAME.wls
+# -----------------------------------------------------------------------------
+set -euo pipefail
+WS="/Applications/WolframScript.app/Contents/MacOS/wolframscript"
+WK="/Applications/Wolfram.app/Contents/MacOS/WolframKernel"
+if [ ! -x "$WS" ] || [ ! -x "$WK" ]; then
+  echo "wolfram_run: $WS or $WK is missing; rule 0 of PROJECT gq cannot be met" >&2
+  exit 4
+fi
+cd "$(dirname "$0")/../.."
+exec timeout -k 10 360 "$WS" -local "$WK" -file "$1"
+\end{GQListing}
+\subsection*{A.2 The three methods in Rust: the program \texttt{superfluid}}
+\addcontentsline{toc}{subsection}{A.2 The three methods in Rust: the program \texttt{superfluid}}
+The program evaluates the integrals by Simpson's rule, split at the Fermi momentum; it solves the gap equation by bisection (HS), minimizes $V^{\rm CJT}_{\rm eff}$ by golden-section search (CJT) and iterates the Kohn-Sham equations at fixed density (KS); it also repeats the three computations for the sequence of couplings of Section 5 and writes the table of the three potentials for the figure. It consists of the two files printed here.
+
+File \texttt{code/\allowbreak{}rust/\allowbreak{}superfluid/\allowbreak{}Cargo.toml}:
+
+\begin{Verbatim}[fontsize=\small,frame=single,breaklines=true,breakanywhere=true]
+lines    11
+bytes    337
+sha256   4967c6743e09074099cc53a9370f0c9fe348371a9f72ef48f70895fc3f9174a5
+\end{Verbatim}
+\begin{GQListing}
+[package]
+name = "superfluid"
+version = "1.0.0"
+edition = "2021"
+description = "PROJECT gq, items [4],[5]: the spin-zero superfluid of dark spinor pairs by the HS, CJT and KS methods (standard library only)"
+publish = false
+
+[dependencies]
+
+# its own workspace, so that cargo does not search the folders above the repository
+[workspace]
+\end{GQListing}
+File \texttt{code/\allowbreak{}rust/\allowbreak{}superfluid/\allowbreak{}src/\allowbreak{}main.rs}:
+
+\begin{Verbatim}[fontsize=\small,frame=single,breaklines=true,breakanywhere=true]
+lines    297
+bytes    12392
+sha256   4904ec68c817fec4243fe607815e9c28709c12554fcbcd9675687a9f080f9f64
+\end{Verbatim}
+\begin{GQListing}
+//! superfluid -- PROJECT gq, items [4] and [5]: the condensation of pairs of
+//! dark spinors into a spin-zero superfluid, by three methods:
+//!   HS  (Hubbard-Stratonovich), CJT (Cornwall-Jackiw-Tomboulis), KS (Kohn-Sham).
+//!
+//! THE MODEL.  After the first breaking the dark spinor has two members, (+)
+//! and (-), each a Dirac particle of mass m_star with two spin states.  At the
+//! chemical potential mu_N of dark fermion number, a particle of momentum k
+//! has the energy xi_-(k) = eps(k) - mu_N measured from mu_N, and an
+//! antiparticle xi_+(k) = eps(k) + mu_N, with eps(k) = sqrt(k^2 + m_star^2).
+//! The pair operator K of gq pairs a member (+) of momentum k and spin s with
+//! a member (-) of momentum -k and spin -s (spin zero, T3 = 0, N_f = 2): two
+//! pairs for each k among the particles, and two among the antiparticles.
+//! The attraction in this channel (zeugon exchange minus the repulsion of the
+//! fermion-number boson) is represented by the reduced pairing interaction
+//!     H_pair = -(G_pair/Vol) P^dagger P,   P = sum over these pairs of (c_-k,-s^(-) c_k,s^(+)),
+//! with a coupling G_pair > 0 (dimension 1/mass^2) and momenta |k| <= k_max.
+//!
+//! HS.  Write H_pair with an auxiliary complex pair field Delta and integrate
+//! out the fermions.  Result, relative to Delta = 0 (E_-+ = sqrt(xi_-+^2 + Delta^2)):
+//!     V_HS(Delta) = Delta^2/G_pair - 2 Int d^3k/(2 pi)^3 [ (E_- - |xi_-|) + (E_+ - xi_+) ].
+//! CJT.  The effective action for the composite (anomalous) propagator, with
+//! the two-particle-irreducible part at lowest (Hartree-Fock-Bogoliubov)
+//! order, evaluated on a propagator with the trial gap Delta, is the
+//! variational energy
+//!     V_CJT(Delta) = 2 Int [ xi_-(1 - xi_-/E_-) - (xi_- - |xi_-|) + xi_+(1 - xi_+/E_+) ] - G_pair chi(Delta)^2,
+//!     chi(Delta) = Int d^3k/(2 pi)^3 [ Delta/E_- + Delta/E_+ ]   (the anomalous density).
+//! KS.  Kohn-Sham scheme for superconductors at FIXED density n_N: a system of
+//! non-interacting quasi-particles in a pairing potential Delta_KS and with a
+//! chemical potential mu_KS chosen so that the density is n_N; the pairing
+//! potential is Delta_KS = -dE_xc/dchi with E_xc = -G_pair chi^2, i.e.
+//! Delta_KS = G_pair chi; the two equations are iterated to self-consistency.
+//! Its potential is the energy at fixed density,
+//!     V_KS(Delta) = [kinetic energy - G_pair chi^2 + mu n_N] at mu = mu(Delta; n_N), minus the same at Delta = 0.
+//! All three have the stationarity condition (gap equation)
+//!     1/G_pair = Int d^3k/(2 pi)^3 [ 1/E_- + 1/E_+ ],
+//! and describe the same state at the stationary point, but differ away from it.
+//! Density: n_N = 2 Int d^3k/(2 pi)^3 [ (1 - xi_-/E_-) - (1 - xi_+/E_+) ].
+//!
+//! STATES.  Ground state: the condensate; its energy density relative to the
+//! normal state is V(Delta_0) < 0.  First excited state: one broken pair, two
+//! quasi-particles, excitation energy 2 min_k E_-(k); the gap of one
+//! quasi-particle is min_k E_-(k) (= Delta_0 when mu_N > m_star).
+//! PHASE MODE (item [5]).  For Delta = |Delta| exp(i phi) the kinetic part of
+//! the effective Lagrangian of the phase is fixed by the pressure P(mu_N):
+//!     L_kin = (1/2)(dn/dmu)(d_t phi/2)^2 - (n_N/(2 mu_N)) (grad phi/2)^2,
+//! so the speed of the phase mode is  c_s^2 = n_N / (mu_N dn/dmu).
+//!
+//! UNITS: k_max = 1.   Int d^3k/(2 pi)^3 = (1/(2 pi^2)) Int_0^1 k^2 dk.
+//! NUMERICS: Simpson's rule on [0,k_F] and [k_F,1] separately (the integrands
+//! have a kink at the Fermi momentum k_F); bisection for the gap equation;
+//! golden-section search for the CJT minimum; damped iteration for KS.
+//! BUILD AND RUN (from code/rust/superfluid): cargo run --release
+//! OUTPUT: reports/superfluid/results_rust.tsv, recursion_rust.tsv, potentials_rust.tsv
+
+use std::f64::consts::PI;
+use std::fmt::Write as _;
+
+const M_STAR: f64 = 0.428345287865; // from the first breaking (document S1), units of k_max
+const NSIMP: usize = 4000;
+
+/// Int d^3k/(2 pi)^3 f(k) for |k| <= 1, with the interval split at ksplit
+fn int3<F: Fn(f64) -> f64>(f: F, ksplit: f64) -> f64 {
+    let seg = |a: f64, b: f64| -> f64 {
+        if b <= a {
+            return 0.0;
+        }
+        let h = (b - a) / NSIMP as f64;
+        let g = |k: f64| k * k * f(k);
+        let mut s = g(a) + g(b);
+        for i in 1..NSIMP {
+            s += g(a + i as f64 * h) * if i % 2 == 1 { 4.0 } else { 2.0 };
+        }
+        s * h / 3.0
+    };
+    let ks = ksplit.clamp(0.0, 1.0);
+    (seg(0.0, ks) + seg(ks, 1.0)) / (2.0 * PI * PI)
+}
+fn eps(k: f64) -> f64 {
+    (k * k + M_STAR * M_STAR).sqrt()
+}
+fn kf(mu: f64) -> f64 {
+    if mu > M_STAR { (mu * mu - M_STAR * M_STAR).sqrt() } else { 0.0 }
+}
+fn e(xi: f64, d: f64) -> f64 {
+    (xi * xi + d * d).sqrt()
+}
+/// right side of the gap equation
+fn gap_rhs(d: f64, mu: f64) -> f64 {
+    int3(|k| 1.0 / e(eps(k) - mu, d) + 1.0 / e(eps(k) + mu, d), kf(mu))
+}
+fn v_hs(d: f64, mu: f64, g: f64) -> f64 {
+    d * d / g
+        - 2.0 * int3(
+            |k| {
+                let (xm, xp) = (eps(k) - mu, eps(k) + mu);
+                (e(xm, d) - xm.abs()) + (e(xp, d) - xp)
+            },
+            kf(mu),
+        )
+}
+fn chi(d: f64, mu: f64) -> f64 {
+    int3(|k| d / e(eps(k) - mu, d) + d / e(eps(k) + mu, d), kf(mu))
+}
+/// kinetic energy measured from mu: 2 Int [xi_- (1 - xi_-/E_-) + xi_+ (1 - xi_+/E_+)]
+fn kin_abs(d: f64, mu: f64) -> f64 {
+    2.0 * int3(
+        |k| {
+            let (xm, xp) = (eps(k) - mu, eps(k) + mu);
+            let a = if d > 0.0 { xm * (1.0 - xm / e(xm, d)) } else { xm - xm.abs() };
+            let b = if d > 0.0 { xp * (1.0 - xp / e(xp, d)) } else { 0.0 };
+            a + b
+        },
+        kf(mu),
+    )
+}
+fn v_cjt(d: f64, mu: f64, g: f64) -> f64 {
+    kin_abs(d, mu) - kin_abs(0.0, mu) - g * chi(d, mu).powi(2)
+}
+fn density(d: f64, mu: f64) -> f64 {
+    2.0 * int3(
+        |k| {
+            let (xm, xp) = (eps(k) - mu, eps(k) + mu);
+            if d > 0.0 {
+                (1.0 - xm / e(xm, d)) - (1.0 - xp / e(xp, d))
+            } else if xm < 0.0 {
+                2.0
+            } else {
+                0.0
+            }
+        },
+        kf(mu),
+    )
+}
+/// HS: solve the gap equation by bisection (gap_rhs decreases with Delta)
+fn solve_hs(mu: f64, g: f64) -> f64 {
+    let (mut lo, mut hi) = (1e-12, 2.0);
+    if gap_rhs(lo, mu) < 1.0 / g {
+        return 0.0;
+    }
+    for _ in 0..80 {
+        let mid = 0.5 * (lo + hi);
+        if gap_rhs(mid, mu) > 1.0 / g {
+            lo = mid
+        } else {
+            hi = mid
+        }
+    }
+    0.5 * (lo + hi)
+}
+/// CJT: minimize the variational energy directly (golden section on [0, 1])
+fn solve_cjt(mu: f64, g: f64) -> f64 {
+    let r = (5.0_f64.sqrt() - 1.0) / 2.0;
+    let (mut a, mut b) = (0.0, 1.0);
+    let (mut c, mut d) = (b - r * (b - a), a + r * (b - a));
+    let (mut fc, mut fd) = (v_cjt(c, mu, g), v_cjt(d, mu, g));
+    for _ in 0..70 {
+        if fc < fd {
+            b = d;
+            d = c;
+            fd = fc;
+            c = b - r * (b - a);
+            fc = v_cjt(c, mu, g);
+        } else {
+            a = c;
+            c = d;
+            fc = fd;
+            d = a + r * (b - a);
+            fd = v_cjt(d, mu, g);
+        }
+    }
+    0.5 * (a + b)
+}
+/// the chemical potential that gives the density n at the gap d
+fn mu_of_n(n: f64, d: f64) -> f64 {
+    let (mut lo, mut hi) = (0.0, 1.5);
+    for _ in 0..60 {
+        let mid = 0.5 * (lo + hi);
+        if density(d, mid) < n {
+            lo = mid
+        } else {
+            hi = mid
+        }
+    }
+    0.5 * (lo + hi)
+}
+/// KS: self-consistent iteration at fixed density; returns (Delta_KS, mu_KS, iterations)
+fn solve_ks(n: f64, g: f64) -> (f64, f64, usize) {
+    let mut d = 0.05; // starting pairing potential
+    let mut mu = mu_of_n(n, d);
+    for it in 1..=400 {
+        let d_next = 0.5 * d + 0.5 * g * chi(d, mu); // Delta_KS = G chi, with damping
+        let mu_next = mu_of_n(n, d_next);
+        if (d_next - d).abs() < 1e-11 && (mu_next - mu).abs() < 1e-11 {
+            return (d_next, mu_next, it);
+        }
+        d = d_next;
+        mu = mu_next;
+        if d < 1e-13 {
+            return (0.0, mu, it);
+        }
+    }
+    (d, mu, 400)
+}
+/// energy at fixed density n, relative to the normal state energy f0 at the same density
+fn v_ks(d: f64, n: f64, g: f64, f0: f64) -> f64 {
+    let mu = mu_of_n(n, d);
+    kin_abs(d, mu) - g * chi(d, mu).powi(2) + mu * n - f0
+}
+
+fn main() {
+    let mu = 0.6; // chemical potential mu_N in units of k_max  (k_F = 0.4201)
+    let g = 12.0; // G_pair in units of 1/k_max^2
+    let root = concat!(env!("CARGO_MANIFEST_DIR"), "/../../../reports/superfluid/");
+
+    let d_hs = solve_hs(mu, g);
+    let d_cjt = solve_cjt(mu, g);
+    let n = density(d_hs, mu);
+    let (d_ks, mu_ks, iters) = solve_ks(n, g);
+    let (e_hs, e_cjt) = (v_hs(d_hs, mu, g), v_cjt(d_cjt, mu, g));
+    let f0 = {
+        let m0 = mu_of_n(n, 0.0);
+        kin_abs(0.0, m0) + m0 * n
+    };
+    let e_ks = v_ks(d_ks, n, g, f0);
+    let qp_gap = (0..=20000).map(|i| e(eps(i as f64 / 20000.0) - mu, d_hs)).fold(f64::INFINITY, f64::min);
+    let h = 1e-4;
+    let dn = (density(solve_hs(mu + h, g), mu + h) - density(solve_hs(mu - h, g), mu - h)) / (2.0 * h);
+    let cs2 = n / (mu * dn);
+    let n_normal = 4.0 * kf(mu).powi(3) / (6.0 * PI * PI);
+
+    let rows: Vec<(&str, f64)> = vec![
+        ("m_star", M_STAR),
+        ("mu_N", mu),
+        ("k_F = sqrt(mu_N^2 - m_star^2)", kf(mu)),
+        ("G_pair", g),
+        ("Delta_0 (HS, gap equation)", d_hs),
+        ("Delta_0 (CJT, minimum of the variational energy)", d_cjt),
+        ("Delta_0 (KS, self-consistent iteration at fixed density)", d_ks),
+        ("mu_KS returned by the KS iteration", mu_ks),
+        ("KS iterations", iters as f64),
+        ("ground state: V_HS(Delta_0) (condensation energy density)", e_hs),
+        ("ground state: V_CJT(Delta_0)", e_cjt),
+        ("ground state: V_KS(Delta_0) (fixed density)", e_ks),
+        ("quasi-particle gap min_k E_-(k)", qp_gap),
+        ("first excited state (one broken pair): 2 min_k E_-", 2.0 * qp_gap),
+        ("density n_N in the superfluid", n),
+        ("density of the normal state at the same mu_N", n_normal),
+        ("dn/dmu", dn),
+        ("phase stiffness in time (1/8) dn/dmu", dn / 8.0),
+        ("phase stiffness in space n/(8 mu)", n / (8.0 * mu)),
+        ("c_s^2 = n/(mu dn/dmu)", cs2),
+        ("c_s", cs2.sqrt()),
+        ("check |Delta_HS - Delta_CJT|", (d_hs - d_cjt).abs()),
+        ("check |Delta_HS - Delta_KS|", (d_hs - d_ks).abs()),
+        ("check |mu_KS - mu_N|", (mu_ks - mu).abs()),
+        ("check |V_HS - V_CJT| at the minimum", (e_hs - e_cjt).abs()),
+    ];
+    let mut out = String::from("quantity\tvalue\n");
+    for (k, v) in &rows {
+        println!("{:62} {:.10}", k, v);
+        let _ = writeln!(out, "{}\t{:.10e}", k, v);
+    }
+    let ok = d_hs > 1e-3
+        && (d_hs - d_cjt).abs() < 1e-6
+        && (d_hs - d_ks).abs() < 1e-6
+        && (mu_ks - mu).abs() < 1e-6
+        && (e_hs - e_cjt).abs() < 1e-9
+        && e_hs < 0.0
+        && e_ks < 0.0
+        && cs2 > 0.0
+        && cs2 < 1.0;
+    println!("ALL CHECKS PASS: {}", ok);
+    let _ = writeln!(out, "all checks pass (1 = yes)\t{}", if ok { 1 } else { 0 });
+    std::fs::write(format!("{root}results_rust.tsv"), out).expect("write");
+
+    // the recursion over the potential: raise G_pair until all three methods give a resolved superfluid
+    let mut rec = String::from("G_pair\tDelta_HS\tDelta_CJT\tDelta_KS\tall_three_above_1e-4\n");
+    for gg in [0.5, 2.0, 4.0, 6.0, 8.0, 10.0, 12.0] {
+        let a = solve_hs(mu, gg);
+        let b = solve_cjt(mu, gg);
+        let (c, _, _) = solve_ks(density(a, mu), gg);
+        let all = a > 1e-4 && b > 1e-4 && c > 1e-4;
+        println!("G_pair = {:5.1}: Delta HS {:.6e}  CJT {:.6e}  KS {:.6e}  all three above 1e-4: {}", gg, a, b, c, all);
+        let _ = writeln!(rec, "{}\t{:.8e}\t{:.8e}\t{:.8e}\t{}", gg, a, b, c, if all { 1 } else { 0 });
+    }
+    std::fs::write(format!("{root}recursion_rust.tsv"), rec).expect("write");
+
+    let mut pot = String::from("Delta\tV_HS\tV_CJT\tV_KS\n");
+    for i in 0..=60 {
+        let d = i as f64 * 0.005;
+        let _ = writeln!(pot, "{:.4}\t{:.8e}\t{:.8e}\t{:.8e}", d, v_hs(d, mu, g), v_cjt(d, mu, g), v_ks(d, n, g, f0));
+    }
+    std::fs::write(format!("{root}potentials_rust.tsv"), pot).expect("write");
+    if !ok {
+        std::process::exit(1);
+    }
+}
+\end{GQListing}
+Execution record of the program \texttt{superfluid\_\allowbreak{}rust}:
+
+\begin{Verbatim}[fontsize=\small,frame=single,breaklines=true,breakanywhere=true]
+program         superfluid_rust
+language        Rust
+command         cd code/rust/superfluid && timeout -k 10 360 cargo run --release -q
+started (UTC)   2026-12-05T01:24:26Z
+run time        0 s   (limit of the project: 360 s)
+exit code       0   (0 = the program ended without error)
+output lines    33
+output sha256   07b0ee95a1249d1c4acf167e05d5c5550eb97036e01ad16ed8a88a0d62df7d1a
+\end{Verbatim}
+Complete output of this execution (standard output and error output):
+
+\begin{GQListing}
+m_star                                                         0.4283452879
+mu_N                                                           0.6000000000
+k_F = sqrt(mu_N^2 - m_star^2)                                  0.4201432070
+G_pair                                                         12.0000000000
+Delta_0 (HS, gap equation)                                     0.0943713398
+Delta_0 (CJT, minimum of the variational energy)               0.0943713427
+Delta_0 (KS, self-consistent iteration at fixed density)       0.0943713398
+mu_KS returned by the KS iteration                             0.6000000000
+KS iterations                                                  90.0000000000
+ground state: V_HS(Delta_0) (condensation energy density)      -0.0001153706
+ground state: V_CJT(Delta_0)                                   -0.0001153706
+ground state: V_KS(Delta_0) (fixed density)                    -0.0001532757
+quasi-particle gap min_k E_-(k)                                0.0943713399
+first excited state (one broken pair): 2 min_k E_-             0.1887426799
+density n_N in the superfluid                                  0.0070383618
+density of the normal state at the same mu_N                   0.0050095767
+dn/dmu                                                         0.0706931892
+phase stiffness in time (1/8) dn/dmu                           0.0088366487
+phase stiffness in space n/(8 mu)                              0.0014663254
+c_s^2 = n/(mu dn/dmu)                                          0.1659368188
+c_s                                                            0.4073534323
+check |Delta_HS - Delta_CJT|                                   0.0000000029
+check |Delta_HS - Delta_KS|                                    0.0000000000
+check |mu_KS - mu_N|                                           0.0000000000
+check |V_HS - V_CJT| at the minimum                            0.0000000000
+ALL CHECKS PASS: true
+G_pair =   0.5: Delta HS 4.296194e-7  CJT 4.274596e-7  KS 4.296270e-7  all three above 1e-4: false
+G_pair =   2.0: Delta HS 3.176164e-6  CJT 3.173928e-6  KS 3.176193e-6  all three above 1e-4: false
+G_pair =   4.0: Delta HS 1.403268e-4  CJT 1.403291e-4  KS 1.403270e-4  all three above 1e-4: true
+G_pair =   6.0: Delta HS 3.675402e-3  CJT 3.675399e-3  KS 3.675402e-3  all three above 1e-4: true
+G_pair =   8.0: Delta HS 1.875862e-2  CJT 1.875862e-2  KS 1.875862e-2  all three above 1e-4: true
+G_pair =  10.0: Delta HS 4.965596e-2  CJT 4.965596e-2  KS 4.965596e-2  all three above 1e-4: true
+G_pair =  12.0: Delta HS 9.437134e-2  CJT 9.437134e-2  KS 9.437134e-2  all three above 1e-4: true
+\end{GQListing}
+\subsection*{A.3 An independent computation in Python: the program \texttt{superfluid.py}}
+\addcontentsline{toc}{subsection}{A.3 An independent computation in Python: the program \texttt{superfluid.py}}
+Gauss-Legendre quadrature, and a direct minimization of $V^{\rm HS}_{\rm eff}$ (not a root of the gap equation).
+
+File \texttt{code/\allowbreak{}python/\allowbreak{}superfluid.py}:
+
+\begin{Verbatim}[fontsize=\small,frame=single,breaklines=true,breakanywhere=true]
+lines    121
+bytes    4372
+sha256   3bccfefb309d7b3af7ef1af6e45d10a7dea74955ca0fd13e04465004b531f320
+\end{Verbatim}
+\begin{GQListing}
+#!/usr/bin/env python3
+"""
+superfluid.py -- PROJECT gq, items [4],[5]: independent check of the Rust
+program "superfluid" (the spin-zero superfluid of pairs of dark spinors).
+
+MODEL (as in the Rust program; units k_max = 1).  Two members (+), (-) of mass
+m_star, chemical potential mu_N, eps(k) = sqrt(k^2 + m_star^2),
+xi_-+ = eps -+ mu_N, E_-+ = sqrt(xi_-+^2 + Delta^2), pairing coupling G_pair:
+    gap equation   1/G_pair = I[1/E_- + 1/E_+],   I[f] = (1/(2 pi^2)) Int_0^1 k^2 f(k) dk
+    V_HS(Delta)  = Delta^2/G_pair - 2 I[(E_- - |xi_-|) + (E_+ - xi_+)]
+    n_N          = 2 I[(1 - xi_-/E_-) - (1 - xi_+/E_+)]
+    c_s^2        = n_N / (mu_N dn/dmu)
+METHOD (different from the Rust program on purpose): Gauss-Legendre quadrature
+(96 nodes on each side of the Fermi momentum); the gap is found by minimizing
+V_HS with a golden-section search (the Rust program solves the gap equation by
+bisection); the gap equation is then evaluated as a check.
+USE:    python3 code/python/superfluid.py        (standard library only)
+OUTPUT: reports/superfluid/results_python.tsv  (quantity, value)
+"""
+import math
+import sys
+from pathlib import Path
+
+M_STAR, MU, G = 0.428345287865, 0.6, 12.0
+
+
+def gauss_legendre(n):
+    """Nodes and weights of the n-point Gauss-Legendre rule on [-1, 1] (Newton iteration)."""
+    xs, ws = [], []
+    for i in range(1, n + 1):
+        x = math.cos(math.pi * (i - 0.25) / (n + 0.5))
+        dp = 1.0
+        for _ in range(100):
+            p0, p1 = 1.0, x
+            for k in range(2, n + 1):
+                p0, p1 = p1, ((2 * k - 1) * x * p1 - (k - 1) * p0) / k
+            dp = n * (x * p1 - p0) / (x * x - 1.0)
+            dx = p1 / dp
+            x -= dx
+            if abs(dx) < 1e-15:
+                break
+        xs.append(x)
+        ws.append(2.0 / ((1.0 - x * x) * dp * dp))
+    return xs, ws
+
+
+XS, WS = gauss_legendre(96)
+
+
+def integral3(f, mu):
+    """(1/(2 pi^2)) Int_0^1 k^2 f(k) dk, split at the Fermi momentum."""
+    kf = math.sqrt(max(mu * mu - M_STAR ** 2, 0.0))
+    total = 0.0
+    for a, b in ((0.0, kf), (kf, 1.0)):
+        if b > a:
+            half, mid = 0.5 * (b - a), 0.5 * (a + b)
+            total += half * sum(w * (mid + half * x) ** 2 * f(mid + half * x) for x, w in zip(XS, WS))
+    return total / (2.0 * math.pi ** 2)
+
+
+def eps(k):
+    return math.hypot(k, M_STAR)
+
+
+def v_hs(d, mu):
+    return d * d / G - 2.0 * integral3(
+        lambda k: (math.hypot(eps(k) - mu, d) - abs(eps(k) - mu)) + (math.hypot(eps(k) + mu, d) - (eps(k) + mu)), mu)
+
+
+def gap_rhs(d, mu):
+    return integral3(lambda k: 1.0 / math.hypot(eps(k) - mu, d) + 1.0 / math.hypot(eps(k) + mu, d), mu)
+
+
+def density(d, mu):
+    return 2.0 * integral3(
+        lambda k: (1 - (eps(k) - mu) / math.hypot(eps(k) - mu, d)) - (1 - (eps(k) + mu) / math.hypot(eps(k) + mu, d)), mu)
+
+
+def golden_min(f, a, b):
+    r = (math.sqrt(5.0) - 1.0) / 2.0
+    c, d = b - r * (b - a), a + r * (b - a)
+    for _ in range(120):
+        if f(c) < f(d):
+            b, d = d, c
+            c = b - r * (b - a)
+        else:
+            a, c = c, d
+            d = a + r * (b - a)
+    return 0.5 * (a + b)
+
+
+def gap(mu):
+    return golden_min(lambda d: v_hs(d, mu), 1e-3, 0.5)
+
+
+def main():
+    d0 = gap(MU)
+    n = density(d0, MU)
+    h = 1e-3
+    dn = (density(gap(MU + h), MU + h) - density(gap(MU - h), MU - h)) / (2 * h)
+    cs2 = n / (MU * dn)
+    res = 1.0 / G - gap_rhs(d0, MU)
+    rows = [("Delta_0 (minimum of V_HS)", d0), ("V_HS(Delta_0)", v_hs(d0, MU)), ("first excited state 2 Delta_0", 2 * d0),
+            ("density n_N", n), ("dn/dmu", dn), ("c_s^2", cs2), ("c_s", math.sqrt(cs2)),
+            ("check: residual of the gap equation at the minimum", res)]
+    # comparison with the values printed by the Rust program
+    ok = (abs(res) < 1e-6 and abs(d0 - 0.0943713398) < 1e-6 and abs(v_hs(d0, MU) + 1.153706e-4) < 1e-9
+          and abs(cs2 - 0.16593682) < 1e-4)
+    out = Path(__file__).resolve().parents[2] / "reports" / "superfluid" / "results_python.tsv"
+    with open(out, "w", encoding="utf-8") as fh:
+        fh.write("quantity\tvalue\n")
+        for k, v in rows:
+            print(f"{k:55s} {v:.10f}")
+            fh.write(f"{k}\t{v:.10e}\n")
+        fh.write(f"agrees with the Rust values (1 = yes)\t{1 if ok else 0}\n")
+    print("AGREES WITH THE RUST PROGRAM:", ok)
+    return 0 if ok else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+\end{GQListing}
+Execution record of the program \texttt{superfluid\_\allowbreak{}python}:
+
+\begin{Verbatim}[fontsize=\small,frame=single,breaklines=true,breakanywhere=true]
+program         superfluid_python
+language        Python
+command         timeout -k 10 360 python3 code/python/superfluid.py
+started (UTC)   2026-12-05T01:24:26Z
+run time        0 s   (limit of the project: 360 s)
+exit code       0   (0 = the program ended without error)
+output lines    9
+output sha256   6da3fd8a029c1c3eefee23d9e006ac8253d838d3eb717cc9ac3477f346cbecfc
+\end{Verbatim}
+Complete output of this execution (standard output and error output):
+
+\begin{GQListing}
+Delta_0 (minimum of V_HS)                               0.0943713424
+V_HS(Delta_0)                                           -0.0001153706
+first excited state 2 Delta_0                           0.1887426848
+density n_N                                             0.0070383618
+dn/dmu                                                  0.0706929728
+c_s^2                                                   0.1659373286
+c_s                                                     0.4073540581
+check: residual of the gap equation at the minimum      0.0000000007
+AGREES WITH THE RUST PROGRAM: True
+\end{GQListing}
+\subsection*{A.4 The Wolfram program \texttt{superfluid.wls}, and the figure}
+\addcontentsline{toc}{subsection}{A.4 The Wolfram program \texttt{superfluid.wls}, and the figure}
+Adaptive numerical integration, a root of the gap equation and a minimum of $V^{\rm CJT}_{\rm eff}$; the program compares its values of $V^{\rm HS}_{\rm eff}$ and $V^{\rm CJT}_{\rm eff}$ with the table of the Rust program and draws the figure of Section 4.
+
+File \texttt{code/\allowbreak{}wolfram/\allowbreak{}superfluid.wls}:
+
+\begin{Verbatim}[fontsize=\small,frame=single,breaklines=true,breakanywhere=true]
+lines    58
+bytes    5053
+sha256   f45f078dfe4c20eb5f54319b367c9c2368ef0546be48835798cab59c6651f2b9
+\end{Verbatim}
+\begin{GQListing}
+#!/usr/bin/env wolframscript
+(* ::Package:: *)
+(* Rule 0 of PROJECT gq: this program must run on the kernel of /Applications/Wolfram.app, started by the
+   wolframscript of /Applications/WolframScript.app.  Run it with: code/scripts/wolfram_run.sh <this file> *)
+If[$InstallationDirectory =!= "/Applications/Wolfram.app/Contents",
+  Print["STOP: wrong Wolfram kernel (", $InstallationDirectory, "). Use code/scripts/wolfram_run.sh"]; Exit[3]];
+(* ===========================================================================
+   superfluid.wls -- PROJECT gq, items [4],[5]: third, independent computation
+   of the spin-zero superfluid of pairs of dark spinors, and the figure of the
+   three effective potentials V_HS, V_CJT, V_KS.
+
+   MODEL (units k_max = 1): eps(k) = Sqrt[k^2 + mstar^2]; xi-+ = eps -+ mu;
+   E-+ = Sqrt[xi-+^2 + Delta^2];  I[f] = (1/(2 Pi^2)) Int_0^1 k^2 f dk;
+     gap equation  1/G = I[1/E- + 1/E+];
+     V_HS(Delta) = Delta^2/G - 2 I[(E- - |xi-|) + (E+ - xi+)];
+     V_CJT(Delta) = 2 I[xi-(1 - xi-/E-) - (xi- - |xi-|) + xi+(1 - xi+/E+)] - G chi^2,
+     chi = I[Delta/E- + Delta/E+];   n = 2 I[(1 - xi-/E-) - (1 - xi+/E+)].
+   METHOD: NIntegrate with the Fermi momentum given as a break point; FindRoot
+   on the gap equation; FindMinimum on V_CJT (an independent route to Delta_0).
+   The KS curve of the figure is read from the table written by the Rust
+   program (reports/superfluid/potentials_rust.tsv); the HS and CJT curves are
+   computed here and compared with that table.
+   RUN: code/scripts/wolfram_run.sh code/wolfram/superfluid.wls   (from the top folder of the repository)
+   OUTPUT: reports/superfluid/results_wolfram.tsv; figures/fig_superfluid_potentials.pdf, .png
+   =========================================================================== *)
+mstar = 0.428345287865; mu = 0.6; g = 12.; kF = Sqrt[mu^2 - mstar^2];
+eps[k_] := Sqrt[k^2 + mstar^2];
+int[f_] := NIntegrate[k^2 f[k], {k, 0, kF, 1}, PrecisionGoal -> 11, AccuracyGoal -> 14, MaxRecursion -> 30]/(2 Pi^2);
+En[x_, d_] := Sqrt[x^2 + d^2];
+gapRhs[d_?NumericQ] := int[Function[k, 1/En[eps[k] - mu, d] + 1/En[eps[k] + mu, d]]];
+vHS[d_?NumericQ] := d^2/g - 2 int[Function[k, (En[eps[k] - mu, d] - Abs[eps[k] - mu]) + (En[eps[k] + mu, d] - (eps[k] + mu))]];
+chi[d_?NumericQ] := int[Function[k, d/En[eps[k] - mu, d] + d/En[eps[k] + mu, d]]];
+vCJT[d_?NumericQ] := 2 int[Function[k, With[{xm = eps[k] - mu, xp = eps[k] + mu},
+      xm (1 - xm/En[xm, d]) - (xm - Abs[xm]) + xp (1 - xp/En[xp, d])]]] - g chi[d]^2;
+dens[d_?NumericQ] := 2 int[Function[k, (1 - (eps[k] - mu)/En[eps[k] - mu, d]) - (1 - (eps[k] + mu)/En[eps[k] + mu, d])]];
+d0 = dd /. FindRoot[gapRhs[dd] == 1/g, {dd, 0.08, 0.12}];
+d0cjt = dd /. Last[FindMinimum[vCJT[dd], {dd, 0.08, 0.05, 0.15}]];
+rows = {{"Delta_0 (gap equation)", d0}, {"Delta_0 (minimum of V_CJT)", d0cjt}, {"V_HS(Delta_0)", vHS[d0]}, {"V_CJT(Delta_0)", vCJT[d0]},
+   {"first excited state 2 Delta_0", 2 d0}, {"density n_N", dens[d0]}};
+Scan[Print[StringPadRight[#[[1]], 34], ToString[#[[2]], InputForm]] &, rows];
+tab = Select[Import["reports/superfluid/potentials_rust.tsv", "TSV"], Length[#] == 4 && VectorQ[#, NumericQ] &];   (* numeric rows only *)
+maxDiff = Max[Table[Max[Abs[vHS[t[[1]]] - t[[2]]], Abs[If[t[[1]] > 0, vCJT[t[[1]]], 0] - t[[3]]]], {t, tab[[1 ;; ;; 6]]}]];
+Print["largest difference from the Rust table of V_HS and V_CJT: ", ToString[maxDiff, InputForm]];
+ok = Abs[d0 - 0.0943713398] < 10^-7 && Abs[d0cjt - d0] < 10^-5 && Abs[vHS[d0] + 1.153706*^-4] < 10^-9 && maxDiff < 10^-8;
+Print["AGREES WITH THE RUST PROGRAM: ", ok];
+Export["reports/superfluid/results_wolfram.tsv", Join[{{"quantity", "value"}}, Map[{#[[1]], ToString[#[[2]], InputForm]} &, rows],
+   {{"largest difference from the Rust table", ToString[maxDiff, InputForm]}, {"agrees with the Rust values (1 = yes)", If[ok, 1, 0]}}], "TSV"];
+fig = ListLinePlot[{Transpose[{tab[[All, 1]], 10^4 tab[[All, 2]]}], Transpose[{tab[[All, 1]], 10^4 tab[[All, 3]]}], Transpose[{tab[[All, 1]], 10^4 tab[[All, 4]]}]},
+   PlotStyle -> {Directive[RGBColor[0, 0.447, 0.698], AbsoluteThickness[2]], Directive[RGBColor[0.835, 0.369, 0], AbsoluteThickness[2], Dashed],
+     Directive[RGBColor[0, 0.62, 0.451], AbsoluteThickness[2], DotDashed]},
+   Frame -> True, FrameLabel -> {"pair field  |\[CapitalDelta]| / k_max", "10^4 V(|\[CapitalDelta]|) / k_max^4"},
+   PlotRange -> {{0, 0.3}, {-2.5, 6}}, LabelStyle -> Directive[Black, 13], ImageSize -> 520,
+   PlotLegends -> Placed[LineLegend[{"HS (fixed \[Mu]_N)", "CJT (fixed \[Mu]_N)", "KS (fixed density n_N)"}, LabelStyle -> 12], {0.3, 0.8}],
+   Epilog -> {Black, PointSize[0.016], Point[{d0, 10^4 vHS[d0]}], Text[Style["HS and CJT stationary point |\[CapitalDelta]| = 0.0944 k_max", 11], {0.19, -2.1}]},
+   PlotLabel -> Style["Effective potentials of the pair field (G_pair = 12/k_max^2, \[Mu]_N = 0.6 k_max)", 12, Black]];
+Export["figures/fig_superfluid_potentials.pdf", fig];
+Export["figures/fig_superfluid_potentials.png", fig, ImageResolution -> 200];
+Print["written figures/fig_superfluid_potentials.pdf and .png"];
+\end{GQListing}
+Execution record of the program \texttt{superfluid\_\allowbreak{}wolfram}:
+
+\begin{Verbatim}[fontsize=\small,frame=single,breaklines=true,breakanywhere=true]
+program         superfluid_wolfram
+language        Wolfram
+command         code/scripts/wolfram_run.sh code/wolfram/superfluid.wls
+started (UTC)   2026-12-05T01:24:26Z
+run time        5 s   (limit of the project: 360 s)
+exit code       0   (0 = the program ended without error)
+output lines    11
+output sha256   c9134e1f7cb57cb7571cb96e91d43a65d8c7714c835d0ff19c684234abf42d29
+\end{Verbatim}
+Complete output of this execution (standard output and error output):
+
+\begin{GQListing}
+Delta_0 (gap equation)            0.0943713398272915
+Delta_0 (minimum of V_CJT)        0.09437132809695882
+V_HS(Delta_0)                     -0.00011537061124978901
+V_CJT(Delta_0)                    -0.00011537061124979194
+first excited state 2 Delta_0     0.188742679654583
+density n_N                       0.007038361759118488
+largest difference from the Rust table of V_HS and V_CJT: 3.784471217307961*^-12
+AGREES WITH THE RUST PROGRAM: True
+
+RegisterFormat::interr: An internal error occurred: ImageMetadataTools could not be installed.
+written figures/fig_superfluid_potentials.pdf and .png
+\end{GQListing}
 \end{document}

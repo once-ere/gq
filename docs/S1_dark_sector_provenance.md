@@ -33,8 +33,8 @@ content stays the same.
 ```
 docs/S1_dark_sector.md   (69343 bytes)
     sha256 eaf04c57c4b4126460b1f66e957d3c2867e02d70703120ed807613b1c68ec2f7
-docs/S1_dark_sector.tex   (75404 bytes)
-    sha256 173cc65a006559d43cf9e9a737b2cac1d35079a395e7fb53c8f7b0018a4fa6d4
+docs/S1_dark_sector.tex   (75439 bytes)
+    sha256 2d456f9eba77b2ea0517e764281fa8e7211605a43c99d8e3646388af6a187147
 reports/dark/algebra_wolfram.tsv   (1112 bytes)
     sha256 5542858d4c2442a7dd23d93dc046ee073d8bb90b4dfeb309241df62f316233ca
 reports/dark/first_breaking_rust.tsv   (647 bytes)
@@ -979,6 +979,14 @@ written figures/fig_first_breaking.pdf and .png
 ~~~~
 <!-- GQ:END -->
 
+**The message in this output.** When the kernel writes the PNG file of the figure it prints the message
+"RegisterFormat::interr: An internal error occurred: ImageMetadataTools could not be installed." The kernel wants to
+fetch an add-on for the metadata of images from the internet, and on the computer of the project the kernel is not
+allowed to use the internet (the setting of its add-on manager that allows the internet is switched off). The PNG file is
+written all the same; it and the PDF file of the figure were inspected by eye and show the two curves, the legend, the
+marked minimum and the labels. The message appears only at the writing of a PNG file; the numbers of the program are
+computed and printed before it.
+
 ### 6.6 The programs that make the three versions of the document
 
 <!-- GQ:FILE code/scripts/build_doc.sh -->
@@ -1309,9 +1317,9 @@ if __name__ == "__main__":
 File `code/python/md2tex.py`:
 
 ```
-lines    471
-bytes    20801
-sha256   440c64aeb38f4541a6b3634650836dae35241fd00c5aa391e4b4e7300bb3f772
+lines    472
+bytes    20836
+sha256   7625c555c2a6c7155a5355bb7355440221159b0d6642b6eeae88217b7505ae68
 ```
 
 ~~~~
@@ -1386,6 +1394,7 @@ PREAMBLE = r"""\documentclass[11pt,a4paper]{article}
 \DefineVerbatimEnvironment{GQListing}{Verbatim}{fontsize=\footnotesize,frame=single,numbers=left,numbersep=4pt,xleftmargin=7mm,breaklines=true,breakanywhere=true}
 \setlength{\parskip}{0.5ex}
 \setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{3em}
 \setcounter{tocdepth}{2}
 \renewcommand{\arraystretch}{1.25}
 """
@@ -1813,6 +1822,7 @@ if __name__ == "__main__":
 | 5 December 2026 | the first version of the Wolfram program that draws the figure recomputed a constant inside the plotting command and printed warnings | the constant is computed once, before the plot; the program was run again without warnings; the figure was inspected |
 | 5 December 2026 | **deviation from rule 0 of the project.** The rule requires the applications WolframScript and Wolfram of the folder `/Applications`. The command `wolframscript` belongs to the first, but by default it started the kernel of a second Wolfram installation in the home folder of the computer; the two Wolfram programs of this document had been run on that kernel | a script that names the required kernel explicitly; a test at the top of each Wolfram program that stops it on any other kernel; both programs run again on the required kernel: the tables they write were identical, byte for byte, to those written before |
 | 5 December 2026 | version 1 of the document sent the reader to other documents of the project in four places, which the rules of the project forbid | version 2 states in place what is needed and mentions no other document; it prints the programs and their outputs in an appendix |
+| 5 December 2026 | the message of the kernel at the writing of the PNG file (Section 6.5) | explained in Section 6.5; the figure was inspected |
 | 5 December 2026 | version 1 said that the formula for $f$ was "taken from the literature", which could be read as "looked up" | version 2 says that it was written from knowledge of the literature and not looked up |
 
 ## 9. How the document meets the rules of the project

@@ -69,6 +69,7 @@ PREAMBLE = r"""\documentclass[11pt,a4paper]{article}
 \DefineVerbatimEnvironment{GQListing}{Verbatim}{fontsize=\footnotesize,frame=single,numbers=left,numbersep=4pt,xleftmargin=7mm,breaklines=true,breakanywhere=true}
 \setlength{\parskip}{0.5ex}
 \setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{3em}
 \setcounter{tocdepth}{2}
 \renewcommand{\arraystretch}{1.25}
 """
