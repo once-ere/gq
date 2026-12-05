@@ -32,3 +32,20 @@ NOT COMPUTED notes (findings 4, 6). The reproduction pipeline now ends with
 a reproducibility gate that fails unless every tracked result matches the
 committed state, and the provenance points to it (finding 7). The
 strengthened checks were committed at 632ac02 before the revised statements.
+
+Second independent review, of the sound and maximum-mass extension at cd75ad2:
+1. The linearity statement read as absolute while the check recorded a
+   relative fraction; the Bogoliubov prediction formula and the zero-momentum
+   reduction were uncited; the trend wording overreached a two-point check.
+2. The turning-point instability sentence sat inside a claim without a
+   stability computation; the peak pressure ratio is about one third.
+3. The summary row dropped the sampled-window qualifier; the provenance
+   overstated the cross-implementation peak agreement and carried a stale
+   limits list.
+
+Disposition by the author, not a second independent review:
+A new check SR2-Q5 records the zero-momentum reduction, SR2-Q2/Q3/Q4 now
+record the formula and the relative wording explicitly (committed at bf2665b
+before the revised text), the instability sentence was moved outside the
+claim with its applicability added to NOT COMPUTED, the ratio, summary row,
+peak-agreement wording and limits list were corrected.
