@@ -1,0 +1,8 @@
+kernel	/Applications/Wolfram.app/Contents
+id	verdict	detail
+SR-L1	verified	For the constant metric and polynomial metric connections, Lord 4.43 reconstructs the symmetric part from lowered torsion
+SR-L2	verified	Lord 4.51: the cyclic torsion identity holds with plus signs on the right in the sampled connection family, not the printed signs
+SR-L3	verified	Lord 4.45-4.46 covector Hessian commutator has both the transposed curvature and the stated torsion derivative
+SR-L4	verified	An integrable unit-determinant coordinate shear has the expected affine inhomogeneity of Lord 4.41-4.42
+SR-L5	verified	Lord 4.6-4.7a and 4.49: explicit non-coordinate derivations have the computed frame brackets and operator Jacobi identity
+SR-L6	verified	Lord 4.48 requires one quarter of the curvature-bivector contraction in the tested spin lift after the connection normalization is corrected

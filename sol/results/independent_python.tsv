@@ -5,3 +5,5 @@ SR-I3	verified	Independent Clifford projection matches corrected coefficients of
 SR-I4	verified	Independent bivector reconstruction verifies the corrected inhomogeneity of Lord 4.32
 SR-I5	verified	The rest contact equals the symmetric-spin projector; it gives zero on the antisymmetric spin vector
 SR-I6	verified	Three exact rational radial evaluations verify the zero Ricci combinations in Schwarzschild exterior
+SR-I7	verified	Constant metric-compatible connection independently rejects the printed cyclic torsion sign of Lord 4.51
+SR-I8	verified	Constant connection spin lift independently checks the quarter factor and rejects the doubled curvature of Lord 4.48

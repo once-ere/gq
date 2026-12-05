@@ -92,6 +92,48 @@ def main():
             raise ArithmeticError("Static curvature sample was not vacuum")
     report("SR-I6", True, "Three exact rational radial evaluations verify the zero Ricci combinations in Schwarzschild exterior")
 
+    # A second, constant metric-compatible family for the printed cyclic sign and spin lift.
+    def rot(a, b):
+        return entries(4, lambda i, j: (int(i == a and j == b) - int(i == b and j == a)) * eta[j])
+
+    conn = [add(rot(0, 1), rot(2, 3)), add(rot(1, 2), rot(0, 3)), rot(0, 2), add(rot(1, 3), rot(0, 2))]
+
+    def gam(a, b, c):
+        return conn[b][c][a]
+
+    def tors(a, b, c):
+        return gam(a,b,c)-gam(b,a,c)
+
+    def term(a, b, c, mu):
+        return sum(gam(j,a,mu)*tors(b,c,j)-gam(b,a,j)*tors(j,c,mu)-
+                   gam(c,a,j)*tors(b,j,mu)+tors(a,b,j)*tors(c,j,mu) for j in range(4))
+
+    wrong_sign = False
+    for a, b, c, mu in product(range(4), repeat=4):
+        cyc = ((a,b,c), (b,c,a), (c,a,b))
+        lhs = sum(bracket(conn[j], conn[i])[mu][k] for i,j,k in cyc)
+        rhs = sum(term(i,j,k,mu) for i,j,k in cyc)
+        if lhs != rhs:
+            raise ArithmeticError("Constant torsion sample failed cyclic identity")
+        wrong_sign |= lhs != -rhs
+    report("SR-I7", wrong_sign, "Constant metric-compatible connection independently rejects the printed cyclic torsion sign of Lord 4.51")
+
+    def spin_lift(vector_conn):
+        out = zero
+        for i, j in product(range(4), repeat=2):
+            out = add(out, mm(gu[i], gu[j]), eta[i]*vector_conn[i][j]/4)
+        return out
+
+    connection_spin = [spin_lift(m) for m in conn]
+    wrong_factor = False
+    for a,b in product(range(4), repeat=2):
+        lhs = bracket(connection_spin[a], connection_spin[b])
+        lifted = spin_lift(bracket(conn[a], conn[b]))
+        if lhs != lifted:
+            raise ArithmeticError("Constant spin lift failed curvature identity")
+        wrong_factor |= lhs != mul(lifted, 2)
+    report("SR-I8", wrong_factor, "Constant connection spin lift independently checks the quarter factor and rejects the doubled curvature of Lord 4.48")
+
 
 if __name__ == "__main__":
     main()
