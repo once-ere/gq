@@ -1,4 +1,4 @@
 id	verdict	detail
-SR2-F1	verified	Implicit-trapezoid FLRW with the pair fluid matches the closed form a^3 = (3/4)(t+c)^2 - 1 to 1.1e-08
+SR2-F1	verified	Implicit-trapezoid FLRW with the pair fluid matches the closed form a^3 = (3/4)(t+c)^2 - 1 to 1.1e-08, and halving the step divides the error by 4: second-order convergence to the exact solution
 SR2-F2	verified	Weak-field sphere radius 1.252965 and mass 0.00025045258 match the exact Lane-Emden values (ratios 0.999721, 0.999161)
 SR2-F3	verified	Hundredfold central density gives radius 1.2198309 and mass 0.023094571, matching the independent IDA integration

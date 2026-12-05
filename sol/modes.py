@@ -104,11 +104,13 @@ def smallest_singular(matrix):
     return max(rayleigh, 0.0) ** 0.5
 
 
-def determinant_sign(matrix):
-    """Sign of the determinant by Gaussian elimination with partial pivoting."""
+def determinant_sign(matrix, with_magnitude=False):
+    """Determinant sign (and log magnitude) by elimination with partial pivoting."""
+    from math import log10
     a = [row[:] for row in matrix]
     n = len(a)
     sign = 1.0
+    magnitude = 0.0
     for col in range(n):
         pivot = max(range(col, n), key=lambda r: abs(a[r][col]))
         if pivot != col:
@@ -116,26 +118,27 @@ def determinant_sign(matrix):
             sign = -sign
         value = a[col][col]
         if value == 0:
-            return 0.0
+            return (0.0, float("-inf")) if with_magnitude else 0.0
         if value < 0:
             sign = -sign
+        magnitude += log10(abs(value))
         for r in range(col + 1, n):
             factor = a[r][col] / value
             for c in range(col, n):
                 a[r][c] -= factor * a[col][c]
-    return sign
+    return (sign, magnitude) if with_magnitude else sign
 
 
 def locate_modes(kernel, grid, xi, field, threshold):
-    """Zeros of the coupled determinant on the open sub-threshold frequency window."""
+    """Signed scan of the coupled determinant on the sub-threshold window."""
     points = 48
     window = [threshold * (0.02 + 0.9775 * step / (points - 1)) for step in range(points)]
-    signs = []
+    scan = []
     for omega in window:
         matrix, _ = coupled_operator(kernel, grid, xi, field, omega)
-        signs.append(determinant_sign(matrix))
+        scan.append(determinant_sign(matrix, with_magnitude=True))
     zeros = []
-    for (w0, s0), (w1, s1) in zip(zip(window, signs), zip(window[1:], signs[1:])):
+    for (w0, (s0, _)), (w1, (s1, _)) in zip(zip(window, scan), zip(window[1:], scan[1:])):
         if s0 * s1 < 0:
             low, high = w0, w1
             for _ in range(40):
@@ -146,7 +149,7 @@ def locate_modes(kernel, grid, xi, field, threshold):
                 else:
                     high = mid
             zeros.append((low + high) / 2)
-    return zeros
+    return zeros, min(magnitude for _, magnitude in scan)
 
 
 def main():
@@ -167,12 +170,13 @@ def main():
            f"regular (smallest singular value {above:.6g}): the zero sits at zero "
            f"frequency")
 
-    zeros = locate_modes(kernel, grid, xi, field, threshold)
-    report("SR2-M3", not zeros,
-           f"The coupled amplitude-phase determinant keeps one sign on the scanned "
-           f"sub-threshold window up to 0.9975 of the pair-breaking threshold "
-           f"{threshold:.10g}: no collective zero beyond the Goldstone at zero "
-           f"frequency in this projected zero-momentum linearization")
+    zeros, floor = locate_modes(kernel, grid, xi, field, threshold)
+    report("SR2-M3", not zeros and floor > -8,
+           f"The coupled amplitude-phase determinant keeps one sign at the 48 sampled "
+           f"frequencies up to 0.9975 of the pair-breaking threshold {threshold:.10g}, "
+           f"with its log10 magnitude never below {floor:.4g}: no sign-crossing "
+           f"collective zero beyond the Goldstone on the sampled window of this "
+           f"projected zero-momentum linearization")
 
     # The decoupled amplitude channel alone does cross: locating that crossing
     # shows that the amplitude-phase coupling is what removes it.

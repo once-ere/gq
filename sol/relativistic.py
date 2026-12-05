@@ -8,11 +8,10 @@ deviation and bound it at the benchmark mass m = 10^6 cutoff units. All momenta 
 cutoff units; the vector mass is the neutral benchmark value in the same units.
 """
 
-from cmath import sqrt as csqrt
 from itertools import product
 from math import cos, pi, sin, sqrt
 
-from pairing import NEUTRAL_MASS, report
+from pairing import NEUTRAL_MASS, gauss, report
 
 
 def dirac_spinor(momentum, spin, mass):
@@ -112,6 +111,34 @@ def main():
     predicted = worst[10000.0] * (10000.0 / 1.0e5) ** 2
     report("SR2-V4", abs(spot / predicted - 1) < 0.5,
            f"Spot deviation at m=1e5 is {spot:.4g}; scaling predicts about {predicted:.4g}")
+
+    # Convert the absolute amplitude bound into kernel-level bounds. The absolute
+    # deviation multiplies each exchange integrand by at most the bound, so the
+    # entrywise kernel perturbation is bounded by the bound times the magnitude
+    # kernel (neutral plus twice charged). Dividing by the channel kernels, which
+    # are positive, gives the fractional Perron bounds; spin-flip entries couple
+    # the channels by at most the bound times the same magnitude kernel, which by
+    # the symmetric eigenvalue inequality adds at most twice its weighted root.
+    from pairing import CHARGED, CHARGED_MASS, NEUTRAL, kernels, radius, \
+        vacuum_weight, yukawa_s
+    grid = gauss(48)
+    singlet, triplet = kernels(grid)
+    magnitude = [[NEUTRAL * yukawa_s(p, k, NEUTRAL_MASS) +
+                  2 * CHARGED * yukawa_s(p, k, CHARGED_MASS)
+                  for k, _ in grid] for p, _ in grid]
+    singlet_min = min(min(row) for row in singlet)
+    triplet_min = min(min(row) for row in triplet)
+    ratio = max(m / min(s, t) for rm, rs, rt in zip(magnitude, singlet, triplet)
+                for m, s, t in zip(rm, rs, rt))
+    report("SR2-V5", singlet_min > 0 and triplet_min > 0 and bound * ratio < 1e-10,
+           f"Channel kernels are positive (minima {singlet_min:.6g}, {triplet_min:.6g}), "
+           f"so the absolute bound converts to the fractional kernel bound "
+           f"{bound * ratio:.3g}, far below the committed channel margins")
+    flip_addition = 2 * bound * radius(magnitude, vacuum_weight(grid, 0.0))
+    report("SR2-V6", flip_addition < 1e-10,
+           f"Spin-flip couplings add at most {flip_addition:.3g} to any weighted "
+           f"channel root, by the symmetric eigenvalue inequality on the magnitude "
+           f"kernel majorant")
 
 
 if __name__ == "__main__":

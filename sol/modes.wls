@@ -48,9 +48,11 @@ check["SR2-W4", nullSize < 10^-7 && regular > 1000 nullSize,
   ToString[nullSize, InputForm], "), regular at 0.3 threshold (",
   ToString[regular, InputForm], ")"]];
 
-signs = Table[Sign[Det[coupled[threshold (0.02 + 0.9775 (s - 1)/47)]]], {s, 48}];
-check["SR2-W5", Length[Union[signs]] == 1,
- "The coupled determinant keeps one sign on the scanned sub-threshold window: no collective zero beyond the Goldstone at this projection"];
+dets = Table[Det[coupled[threshold (0.02 + 0.9775 (s - 1)/47)]], {s, 48}];
+check["SR2-W5", Length[Union[Sign[dets]]] == 1 && Min[Abs[dets]] > 10^-8,
+ StringJoin["The coupled determinant keeps one sign at the 48 sampled sub-threshold frequencies with magnitude at least ",
+  ToString[Min[Abs[dets]], InputForm],
+  ": no sign-crossing collective zero beyond the Goldstone on the sampled window"]];
 
 ampBlock[w_?NumericQ] := Module[{den = 4 energy^2 - w^2, c11},
  c11 = (xi/energy)^2 2 energy/den;

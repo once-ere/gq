@@ -37,7 +37,9 @@ check["SR2-G2", flrwError < 10^-9,
 wExact[a_] := 1/(a^3 + 1);
 check["SR2-G3", Abs[press[t]/rho[t] /. {n0 -> 1, mB -> 1, lam -> 1,
    ascale[t] -> 2}] == wExact[2] && N[wExact[1/2]] > 8/10 && N[wExact[10]] < 10^-2,
- "The pair-fluid equation of state crosses from stiff toward dust as the volume grows, with w = B/(A a^3 + B)"];
+ StringJoin["The pair-fluid w = B/(A a^3 + B) equals exactly one ninth at twice the unit scale, is ",
+  ToString[N[wExact[1/2]], InputForm], " at half the unit scale (above 0.8), and is ",
+  ToString[N[wExact[10]], InputForm], " at ten times it (below 0.01)"]];
 
 (* Static sphere of the same fluid. With P = K rhoM^2 and rho = rhoM + P the
  Newtonian limit is the index-one Lane-Emden polytrope: radius sqrt(pi K/(2 G))

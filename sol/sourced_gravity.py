@@ -96,11 +96,15 @@ def sphere(central, steps, profile_path=None):
 
 def main():
     print("id\tverdict\tdetail")
+    coarse_samples = flrw(3.0, 20000)
+    worst_coarse = max(abs(a - closed_form(t)) for t, a in coarse_samples[1:])
     samples = flrw(3.0, 40000)
     worst = max(abs(a - closed_form(t)) for t, a in samples[1:])
-    report("SR2-F1", worst < 5e-8,
+    order = worst_coarse / worst
+    report("SR2-F1", worst < 5e-8 and 3.3 < order < 4.7,
            f"Implicit-trapezoid FLRW with the pair fluid matches the closed form "
-           f"a^3 = (3/4)(t+c)^2 - 1 to {worst:.3g}")
+           f"a^3 = (3/4)(t+c)^2 - 1 to {worst:.3g}, and halving the step divides "
+           f"the error by {order:.3g}: second-order convergence to the exact solution")
 
     radius, mass = sphere(1e-4, 60000, "sol/results/sphere_profile.tsv")
     le_radius = sqrt(pi / 2)

@@ -5,7 +5,7 @@ export PYTHONDONTWRITEBYTECODE=1
 
 mkdir -p sol/results sol/figures build/sol-bin
 timeout -k 5 340 code/scripts/check_wolfram_lock.sh
-for stage in model gravity lord_torsion condensate axial figures; do
+for stage in model gravity lord_torsion condensate axial figures relativistic modes sourced_gravity figures2; do
   file="sol/$stage.wls"
   if [ "$(head -c 2 "$file")" = '#!' ] ||
      ! grep -Fq 'If[$InstallationDirectory =!= "/Applications/Wolfram.app/Contents"' "$file"; then
@@ -29,4 +29,22 @@ timeout -k 5 340 code/scripts/wolfram_run.sh sol/axial.wls > sol/results/axial_w
 timeout -k 5 340 python3 sol/axial.py > sol/results/axial_python.tsv
 timeout -k 5 340 python3 sol/summarize.py > sol/results/scalars.tsv
 timeout -k 5 340 code/scripts/wolfram_run.sh sol/figures.wls
-printf 'All restart calculations, comparisons and figure builds passed.\n'
+
+# Continuation stages.
+timeout -k 5 340 python3 sol/relativistic.py > sol/results/relativistic_python.tsv
+timeout -k 5 340 code/scripts/wolfram_run.sh sol/relativistic.wls > sol/results/relativistic_wolfram.tsv
+timeout -k 5 340 python3 sol/screening.py > sol/results/screening_python.tsv
+timeout -k 5 340 rustc --edition=2021 -D warnings -O sol/screening.rs -o build/sol-bin/screening
+timeout -k 5 340 build/sol-bin/screening > sol/results/screening_rust.tsv
+timeout -k 5 340 python3 sol/modes.py > sol/results/modes_python.tsv
+timeout -k 5 340 code/scripts/wolfram_run.sh sol/modes.wls > sol/results/modes_wolfram.tsv
+timeout -k 5 340 code/scripts/wolfram_run.sh sol/sourced_gravity.wls > sol/results/sourced_gravity_wolfram.tsv
+timeout -k 5 340 python3 sol/sourced_gravity.py > sol/results/sourced_gravity_python.tsv
+timeout -k 5 340 python3 sol/summarize2.py > sol/results/scalars_continuation.tsv
+timeout -k 5 340 code/scripts/wolfram_run.sh sol/figures2.wls
+
+# Reproducibility gate: every tracked result table must match the committed
+# state exactly. Figures are PDF and carry compile timestamps; their numerical
+# sources are the tracked tables compared here.
+git --no-pager diff --exit-code -- sol/results
+printf 'All restart calculations passed and every tracked result reproduced byte-for-byte.\n'

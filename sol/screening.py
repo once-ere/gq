@@ -164,9 +164,10 @@ def main():
     compress = chi0(1e-7, 0.02, cold) / chi0(0.0, 0.02, cold)
     report("SR2-S1", abs(ratio_cold - 1) < 5e-3 and abs(direct_ratio - 1) < 1e-3 and
            abs(compress - 1) < 1e-5,
-           f"Polarization reduction matches the direct form (ratio {direct_ratio:.9g}), "
-           f"the Lindhard limit (ratio {ratio_cold:.6g}) and the q->0 compressibility "
-           f"limit (ratio {compress:.9g})")
+           f"Polarization reduction deviates from the direct form by "
+           f"{abs(direct_ratio - 1):.3g}, from the Lindhard limit by "
+           f"{abs(ratio_cold - 1):.3g}, and from the q->0 compressibility limit by "
+           f"{abs(compress - 1):.3g}")
 
     def screened_root(temperature):
         singlet, _ = screened_kernels(grid, angular, polarization_table(temperature, qgrid))
