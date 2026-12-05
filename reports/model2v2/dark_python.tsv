@@ -10,6 +10,8 @@ Q1 m_star = 0.5: 2 m^2 J(m)	1.391160835480e-02
 check Q1	verified -- chi_5 from the numerically diagonalized Hamiltonian against 2 m^2 J(m): largest relative deviation 1.687e-08
 Q8 largest deviation of the CX properties (complex 8 x 8 matrices, floating point)	8.881784197001e-16
 check Q8	verified -- CX: C^T = -C, g0 C^dagger g0 = -C^-1, C gamma^T C^-1 = -gamma; vector currents even, axial currents odd; S+ <-> S-, P+ <-> P-; S+ + S- even; P+ + P- even; P+ - P- odd; kinetic matrices odd; V2 invariant at 1000 random points: largest deviation 8.9e-16
+Q10 largest deviation of the algebra of the potential and of the phases	8.881784197001e-16
+check Q10	verified -- R_A commutes with K, R_5 only for G_x = 0; G_1 term invariant under U(1)_5, G_x term turns by 4b, invariant under U(1)_A; phases: A^2 coefficient g^2 f^2/2, dPhi^2 and dPhi'^2 coefficients f^2/8, A dPhi coefficient 0: largest deviation 8.9e-16
 Q2 largest difference of E at fixed m for (phi_+, phi_-) = (Phi/2, Phi/2) and (Phi, 0)	8.673617379884e-19
 Q2 m_star = 0.3, G_x/G_1 = 1e-3: largest |V - V_0 (1 - cos Phi) - second-order term| / (2 V_0)	2.513405478417e-06
 Q2 at Phi = pi/2: (V - V_0 (1 - cos Phi)) / second-order term	9.997320020498e-01
@@ -35,6 +37,8 @@ Q3 F = 1.000000, w today -0.9: trapezoidal rule: h^2 today, w today, fitted w0, 
 Q3 F = 1.000000, w today -0.82: trapezoidal rule: h^2 today, w today, fitted w0, wa (extrapolated); Rust fit minus this	1.0000000000  -0.8200000000  -0.8304399  -0.2711778  +4.78e-13  -1.48e-11
 Q3 F = 1.000000, w today -0.7: trapezoidal rule: h^2 today, w today, fitted w0, wa (extrapolated); Rust fit minus this	1.0000000001  -0.7000000001  -0.7205044  -0.4489809  +5.25e-11  -1.33e-10
 check Q3	verified -- the 20 solutions of the Rust program integrated again with the implicit trapezoidal rule: h^2 and w today within 1.05e-07; fitted w0, wa within 8.20e-08
+Q9 largest w at redshift 3 over the 20 histories	-9.917545222351e-01
+check Q9	verified -- all 20 histories thaw: w at redshift 3 below -0.95 (largest -0.991755) and below w today; all fits have w0 > -1 and wa < 0: True
 Q7 smallest w over all points of the 20 histories	-1.000000000000e+00
 check Q7	verified -- w >= -1 at every point of the 20 histories: smallest w = -1.000000000000000
 Q5 n = 1: first zero (exact pi)	3.141592656759e+00

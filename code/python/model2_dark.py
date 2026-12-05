@@ -74,6 +74,16 @@ WHAT THIS PROGRAM DOES
      gamma^mu (x) tau_3/2 are even, the axial currents gamma^mu gammaCh (x) tau_3/2 odd; S_+ <-> S_-, P_+ <-> P_-;
      S_+ + S_- even; P_+ + P_- even; P_+ - P_- odd; the kinetic matrices gamma^mu (x) 1 odd (even after the
      integration by parts); V2 unchanged by S_+ <-> S_-, P_+ <-> P_- at 1000 random points.
+ Q9  every one of the 20 histories of Q3 is of the thawing kind: w at redshift 3 is below -0.95, w today is above w
+     at redshift 3, and the fitted w_0 > -1, w_a < 0 (criteria fixed before the first run).
+ Q10 the algebra of the potential and of the phases in floating point (the Wolfram program checks it exactly):
+     (a) the rotation R_A of U(1)_A (the planes (S+,P+) and (S-,P-) turned by +a and -a) commutes with the matrix K
+     of the potential, the rotation R_5 of U(1)_5 (both turned by the same angle 2b) does not for G_x > 0 and does for
+     G_x = 0 (eight angles); (b) at 1000 random points the term S+^2 + P+^2 + S-^2 + P-^2 is unchanged by R_5, the term
+     S+ S- - P+ P- turns into cos(4b)(S+ S- - P+ P-) + sin(4b)(S+ P- + P+ S-) and is unchanged by R_A; (c) the quadratic
+     form (f^2/4)[(dphi+ + g A)^2 + (dphi- - g A)^2] with phi+- = (Phi +- Phi')/2 has the coefficient g^2 f^2/2 of A^2,
+     f^2/8 of dPhi^2 and of dPhi'^2, and zero coefficient of A dPhi (polarization of the quadratic form at unit
+     vectors).  Largest deviation below 1e-12.
  Q7  along all 20 histories of Q3 (every point of the trajectories with 2n steps, from z = 99 to today) the
      equation of state w is never below -1 (within 1e-12): w = (K - V)/(K + V) with the kinetic energy
      K = h^2 y^2/6 >= 0 and the potential V >= 0, so w >= -1 must hold; the smallest w found is printed.
@@ -283,6 +293,62 @@ def check_cx():
     for _ in range(1000):
         a, b, c, d = (rnd.uniform(-1, 1) for _ in range(4))
         dev = max(dev, abs(v2(a, b, c, d) - v2(c, d, a, b)))
+    return dev
+
+
+# ------------------------------------------------------------------ Q10
+def check_algebra():
+    """largest deviation of the properties (a), (b), (c) of Q10"""
+    import random
+    def rot2(a):
+        return [[math.cos(a), math.sin(a)], [-math.sin(a), math.cos(a)]]
+    def blockdiag(r1, r2):
+        z = [[0.0, 0.0], [0.0, 0.0]]
+        return [ra + rz for ra, rz in zip(r1, z)] + [rz + rb for rz, rb in zip(z, r2)]
+    def mm(a, b):
+        return [[sum(a[i][k] * b[k][j] for k in range(len(b))) for j in range(len(b[0]))] for i in range(len(a))]
+    def kmat(g1, gx):
+        return [[2 * g1, 0, 2 * gx, 0], [0, 2 * g1, 0, -2 * gx], [2 * gx, 0, 2 * g1, 0], [0, -2 * gx, 0, 2 * g1]]
+    dev = 0.0
+    for i in range(8):
+        a = 0.37 * (i + 1)
+        ra = blockdiag(rot2(a), rot2(-a))
+        r5 = blockdiag(rot2(a), rot2(a))
+        for gx, must_commute5 in ((0.013, False), (0.0, True)):
+            k = kmat(1.3, gx)
+            ca = max(abs(x - y) for r1, r2 in zip(mm(ra, k), mm(k, ra)) for x, y in zip(r1, r2))
+            c5 = max(abs(x - y) for r1, r2 in zip(mm(r5, k), mm(k, r5)) for x, y in zip(r1, r2))
+            dev = max(dev, ca)
+            if must_commute5:
+                dev = max(dev, c5)
+            elif c5 < 1e-3:
+                dev = max(dev, 1.0)          # R_5 must NOT commute when G_x > 0
+    rnd = random.Random(5122026)
+    for _ in range(1000):
+        sp, pp, sm, pm = (rnd.uniform(-1, 1) for _ in range(4))
+        b = rnd.uniform(0, math.pi)
+        a = rnd.uniform(0, math.pi)
+        c2, s2 = math.cos(2 * b), math.sin(2 * b)
+        sp5, pp5 = c2 * sp + s2 * pp, -s2 * sp + c2 * pp          # U(1)_5: both planes by 2b
+        sm5, pm5 = c2 * sm + s2 * pm, -s2 * sm + c2 * pm
+        t1 = lambda u1, u2, u3, u4: u1 * u1 + u2 * u2 + u3 * u3 + u4 * u4
+        tx = lambda u1, u2, u3, u4: u1 * u3 - u2 * u4                 # (S+, P+, S-, P-)
+        dev = max(dev, abs(t1(sp5, pp5, sm5, pm5) - t1(sp, pp, sm, pm)))
+        dev = max(dev, abs(tx(sp5, pp5, sm5, pm5) - (math.cos(4 * b) * tx(sp, pp, sm, pm) + math.sin(4 * b) * (sp * pm + pp * sm))))
+        ca, sa = math.cos(a), math.sin(a)
+        spa, ppa = ca * sp + sa * pp, -sa * sp + ca * pp               # U(1)_A: (S+,P+) by +a, (S-,P-) by -a
+        sma, pma = ca * sm - sa * pm, sa * sm + ca * pm
+        dev = max(dev, abs(tx(spa, ppa, sma, pma) - tx(sp, pp, sm, pm)))
+    f, g = 0.0662, 0.77
+    def lag(dphi, dphip, aa):
+        dp, dm = (dphi + dphip) / 2, (dphi - dphip) / 2
+        return (f * f / 4) * ((dp + g * aa) ** 2 + (dm - g * aa) ** 2)
+    # polarization: coefficient of x_i x_j in a quadratic form q is (q(e_i + e_j) - q(e_i) - q(e_j))/2 for i != j
+    q = lambda v: lag(*v)
+    e = [(1.0, 0.0, 0.0), (0.0, 1.0, 0.0), (0.0, 0.0, 1.0)]
+    add = lambda u, v: tuple(x + y for x, y in zip(u, v))
+    dev = max(dev, abs(q(e[2]) - g * g * f * f / 2), abs(q(e[0]) - f * f / 8), abs(q(e[1]) - f * f / 8),
+              abs(q(add(e[0], e[2])) - q(e[0]) - q(e[2])))
     return dev
 
 
@@ -540,6 +606,11 @@ def main():
     put("Q8 largest deviation of the CX properties (complex 8 x 8 matrices, floating point)", dev8)
     verdict("Q8", dev8 < 1e-14, f"CX: C^T = -C, g0 C^dagger g0 = -C^-1, C gamma^T C^-1 = -gamma; vector currents even, axial currents odd; S+ <-> S-, P+ <-> P-; S+ + S- even; P+ + P- even; P+ - P- odd; kinetic matrices odd; V2 invariant at 1000 random points: largest deviation {dev8:.1e}")
 
+    # ---------------- Q10
+    dev10 = check_algebra()
+    put("Q10 largest deviation of the algebra of the potential and of the phases", dev10)
+    verdict("Q10", dev10 < 1e-12, f"R_A commutes with K, R_5 only for G_x = 0; G_1 term invariant under U(1)_5, G_x term turns by 4b, invariant under U(1)_A; phases: A^2 coefficient g^2 f^2/2, dPhi^2 and dPhi'^2 coefficients f^2/8, A dPhi coefficient 0: largest deviation {dev10:.1e}")
+
     # ---------------- Q2
     ms = 0.3
     g1 = 1 / (4 * i_closed(ms))
@@ -585,6 +656,9 @@ def main():
     dev3 = 0.0
     dev3fit = 0.0
     wmin = 1.0
+    thaw_ok = True
+    thaw_worst = -2.0
+    fits_ok = True
     for (fval, target), d in sorted(rows.items()):
         delta, v0r = d["delta"], d["v0"]
         n = 16000 if fval < 0.1 else 4000
@@ -595,9 +669,17 @@ def main():
         w_today = (4 * wb_ - wa_) / 3
         h2_today = (4 * hb_ - ha_) / 3
         wmin = min(wmin, min(w_of(fval, v0r, l, th, y) for (l, th, y) in tb))
+        l3 = -math.log(4.0)                      # redshift 3
+        k3 = max(i for i in range(len(tb)) if tb[i][0] <= l3)
+        (la, tha, ya), (lb, thb, yb) = tb[k3], tb[k3 + 1]
+        wa3, wb3 = w_of(fval, v0r, la, tha, ya), w_of(fval, v0r, lb, thb, yb)
+        w_z3 = wa3 + (wb3 - wa3) * (l3 - la) / (lb - la)
+        thaw_ok = thaw_ok and w_z3 < -0.95 and w_today > w_z3
+        thaw_worst = max(thaw_worst, w_z3)
         a0, a1 = fit_w(fval, v0r, ta)
         b0, b1 = fit_w(fval, v0r, tb)
         c0, c1 = (4 * b0 - a0) / 3, (4 * b1 - a1) / 3
+        fits_ok = fits_ok and c0 > -1 and c1 < 0
         dev3 = max(dev3, abs(h2_today - 1), abs(w_today - target))
         dev3fit = max(dev3fit, abs(c0 - d["w0_fit"]), abs(c1 - d["wa_fit"]))
         put(f"Q3 F = {fval:.6f}, w today {target}: trapezoidal rule: h^2 today, w today, fitted w0, wa (extrapolated); Rust fit minus this", f"{h2_today:.10f}  {w_today:.10f}  {c0:.7f}  {c1:.7f}  {d['w0_fit'] - c0:+.2e}  {d['wa_fit'] - c1:+.2e}")
@@ -605,6 +687,8 @@ def main():
             f"the 20 solutions of the Rust program integrated again with the implicit trapezoidal rule: h^2 and w today within {dev3:.2e}; fitted w0, wa within {dev3fit:.2e}")
 
     # ---------------- Q4
+    put("Q9 largest w at redshift 3 over the 20 histories", thaw_worst)
+    verdict("Q9", thaw_ok and fits_ok, f"all 20 histories thaw: w at redshift 3 below -0.95 (largest {thaw_worst:.6f}) and below w today; all fits have w0 > -1 and wa < 0: {fits_ok}")
     put("Q7 smallest w over all points of the 20 histories", wmin)
     verdict("Q7", wmin >= -1 - 1e-12, f"w >= -1 at every point of the 20 histories: smallest w = {wmin:.15f}")
 

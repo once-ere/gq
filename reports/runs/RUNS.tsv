@@ -43,4 +43,4 @@ manuscript_symbols_python	Python	timeout -k 10 360 python3 code/python/manuscrip
 model2v2_dark_rust	Rust	cd code/rust/model2_dark && cargo build --release -q && ./target/release/model2_dark	2026-12-05T19:30:24Z	42	0	64684b7c0245ecd25db2934248121b49b639249890b5071db0beab932999075e
 model2v2_dark_algebra_wolfram	Wolfram	code/scripts/wolfram_run.sh code/wolfram/check_model2v2_dark.wls	2026-12-05T19:31:13Z	3	0	e9f8a6fbded07fffcba7b22bcf2a3aae2fc99842ed462c53bd4ffe397aafbafd
 model2v2_dark_figures_wolfram	Wolfram	code/scripts/wolfram_run.sh code/wolfram/model2_dark_figures.wls	2026-12-05T19:31:16Z	5	0	691b299408b5ca1e3a6ef4e0e35eaf754fb002e0eed88e4f009929aa7f50f6a1
-model2v2_dark_python	Python	python3 code/python/model2_dark.py	2026-12-05T19:32:31Z	7	0	ce33bce91b91d5f798b24bb8d944e8aad56a70ddabf08cf08f0b28f8c3295863
+model2v2_dark_python	Python	python3 code/python/model2_dark.py	2026-12-05T19:40:45Z	6	0	d8ddbc1de3c6b5c2c721b775da1e79420df7b947d12b56f93e343619720705ca
