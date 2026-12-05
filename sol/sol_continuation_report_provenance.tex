@@ -1,0 +1,62 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,amsfonts,mathrsfs,bm}
+\usepackage{longtable,booktabs,array}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{fancyvrb}
+\usepackage{fvextra}
+\DefineVerbatimEnvironment{GQListing}{Verbatim}{fontsize=\footnotesize,frame=single,numbers=left,numbersep=4pt,xleftmargin=7mm,breaklines=true,breakanywhere=true}
+\setlength{\parskip}{0.5ex}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{3em}
+\setcounter{tocdepth}{2}
+\renewcommand{\arraystretch}{1.25}
+\title{Provenance of the continuation report}
+\author{PROJECT gq}
+\date{}
+\begin{document}
+\maketitle
+\tableofcontents
+\bigskip
+
+\section*{1. Order and scope}
+\addcontentsline{toc}{section}{1. Order and scope}
+The owner ordered the work continued to completion after the model change ("go", then "rebuild everything, correctly; do not stop", 5 December 2026). This provenance records how the continuation stages were computed and verified, and what their scope is. The work stayed in the isolated restart worktree on the \texttt{sol-restart} branch; the original branch was not modified, no history was rewritten, and nothing was tagged, released or submitted.
+
+Before the continuation, the complete committed pipeline was re-run from scratch. Every numerical result file, every ledger row and every LaTeX source reproduced byte-for-byte; the PDF documents and figures reproduced pixel-identically, differing only in embedded compile timestamps, so the committed bytes were kept and the pinned evidence revisions remained valid.
+
+\section*{2. How each stage was computed}
+\addcontentsline{toc}{section}{2. How each stage was computed}
+\textbf{Relativistic bound.} The full positive-energy Dirac current-current tree amplitude, with retardation in the propagator, was evaluated over all sixteen spin channels at several fermion masses in Python floating point, the inverse-squared-mass scaling of its deviation from the static amplitude was measured, and the benchmark bound followed from the measured constant with a ten percent allowance. Wolfram evaluated the same deviation in exact arithmetic directly at the benchmark mass and confirmed the scaling across three decades of mass. The conclusion for the channel ordering uses only entrywise Perron-root monotonicity against the committed channel margins.
+
+\textbf{Screening.} The finite-temperature static polarization was computed by an exact one-dimensional reduction derived in the program's commentary and verified in-code against the direct two-dimensional integral, the degenerate Lindhard limit and the zero-momentum compressibility limit. A regression identity checks that zero polarization reproduces the committed unscreened kernel. The screened onset is self-consistent: the polarization is evaluated at the bisected temperature. Python with Gauss quadratures and Rust with midpoint quadratures agree on the onset to better than one part in a thousand. During development a factor-of-two error in the angular average of the screened kernel builder was caught by exactly this zero-polarization regression identity before any result was committed; the identity is kept as a permanent check.
+
+\textbf{Collective response.} The two-level response matrices were derived from the exact matrix elements of a split two-level system, with the normalization fixed by the requirement that the static phase response reproduce the gap equation. The initial decoupled amplitude scan showed a sub-threshold crossing; the coupled amplitude-phase operator, which is exact at this projection, removes it. Both the coupled scan and the located decoupled crossing were verified independently in Python (hand-written elimination and inverse iteration) and Wolfram (built-in determinants and singular values). A conditioning message from evaluating a determinant at its own zero was suppressed with an explanatory comment after confirming it is expected.
+
+\textbf{Sourced gravity.} The pair-fluid expansion has a closed form derived in the program's commentary, so both integrators were tested against an exact solution rather than against each other alone. The static sphere was integrated in the variable equal to the square root of the pressure, which keeps the surface regular; the weak-field solution was tested against the exact index-one Lane-Emden radius and mass, and a hundredfold-density solution recorded the relativistic deviation. Wolfram used the IDA solver and Python an implicit trapezoid scheme with surface-adaptive step halving; no classical fourth-order Runge-Kutta scheme was used anywhere.
+
+\section*{3. Evidence, ledger and gating}
+\addcontentsline{toc}{section}{3. Evidence, ledger and gating}
+The check outputs were committed before the report text was written, at the evidence revision \texttt{acc14bb413939c5a3ff680aa10509dc18b578f0a}; the earlier documents keep their original evidence revision. Claim identifiers of this report begin \texttt{SRD2-} and cite checks \texttt{SR2-*}. The cross-language scalar table was produced by a program that fails if any cross-implementation comparison exceeds its stated tolerance. The claims gate validated every claim against the regenerated ledger before the LaTeX build, and the earlier documents were re-gated against the same regenerated ledger. A passing gate is mechanical and is not a substitute for the separate review, whose report and disposition are kept beside this document.
+
+\section*{4. Reproduction}
+\addcontentsline{toc}{section}{4. Reproduction}
+Run from the restart worktree root on the project computer:
+
+\begin{GQListing}
+bash sol/reproduce.sh
+python3 sol/update_ledger.py
+python3 code/python/claims_gate.py sol/sol_continuation_report.md
+timeout -k 10 350 code/scripts/build_doc.sh sol/sol_continuation_report.md
+\end{GQListing}
+\section*{5. Limits}
+\addcontentsline{toc}{section}{5. Limits}
+These stages test the committed static benchmark against specific corrections, each within a stated truncation. NOT COMPUTED: loop corrections and crossed topologies; dynamic screening, vertex corrections and condensate feedback; finite-momentum collective response and damping; sphere stability, maximum mass and any observational comparison; and the full relativistic many-body theory underlying the projected truncations. The project-wide requirements beyond these stages remain open, and no manuscript is represented as finished.
+
+\end{document}

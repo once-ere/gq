@@ -36,7 +36,7 @@ The direct notation sources for these restart reports are the M31 context and E.
 \section*{2. Conventions used here}
 \addcontentsline{toc}{section}{2. Conventions used here}
 {\small
-\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr 0.298\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.702\linewidth-2\tabcolsep\relax}}
+\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr 0.287\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.713\linewidth-2\tabcolsep\relax}}
 \toprule
 \textbf{Source ambiguity} & \textbf{Restart resolution} \\
 \midrule\endhead
@@ -51,10 +51,13 @@ The direct notation sources for these restart reports are the M31 context and E.
 {}Potential, kinetic matrices, pressure & A Legendre polynomial carries its orbital index. \texttt{K\_\allowbreak{}\allowbreak{}ell} is an attraction kernel using the specified radial measure. The stand-\allowbreak{}alone \texttt{P} in the cosmology calculation is pressure. \\
 {}Normalization of energy and density & \texttt{E\_\allowbreak{}\allowbreak{}star} is cutoff squared divided by fermion mass. The one-\allowbreak{}particle chemical potential in the pairing calculation excludes the rest energy. In cosmology, densities instead use the stated reference Hubble rate and reduced Planck mass. \\
 {}Temperature, torsion and the cosmic scale & \texttt{mathcal T} with the chemical potential is normalized temperature, the torsion and stress tensors carry indices, and \texttt{a\_\allowbreak{}\allowbreak{}sc} alone denotes cosmological scale factor. \texttt{v\_\allowbreak{}\allowbreak{}h} is a Higgs scale and is never the cosmic scale. \\
+{}Polarization and response functions & \texttt{chi\_\allowbreak{}\allowbreak{}0} with the momentum transfer is the static density response of the normal gas; the indexed \texttt{chi\_\allowbreak{}\allowbreak{}11}, \texttt{chi\_\allowbreak{}\allowbreak{}22}, \texttt{chi\_\allowbreak{}\allowbreak{}12} are the amplitude, phase and mixed pair responses at the saddle. \texttt{C\_\allowbreak{}\allowbreak{}scr} converts the density response into the squared-\allowbreak{}mass shift \texttt{delta(q)}. \\
+{}Retardation and currents & \texttt{q\_\allowbreak{}\allowbreak{}0} is the energy transfer in the relativistic tree amplitude, distinct from the spatial transfer \texttt{q}; \texttt{u} with a momentum is a positive-\allowbreak{}energy Dirac spinor and \texttt{E\_\allowbreak{}\allowbreak{}p} its one-\allowbreak{}particle energy. \\
+{}Expansion and sphere constants & \texttt{A} and \texttt{B} are the rest and quartic coefficients of the pair-\allowbreak{}fluid density in the expansion; \texttt{K} is the polytropic coefficient, \texttt{rho\_\allowbreak{}\allowbreak{}c} the central rest-\allowbreak{}mass density, and the index-\allowbreak{}one Lane-\allowbreak{}Emden length is the inverse square root of two pi times Newton's constant over \texttt{K}. \\
 \bottomrule
 \end{longtable}}
 \section*{3. Status and reproduction}
 \addcontentsline{toc}{section}{3. Status and reproduction}
-The inventory is regenerated locally by \texttt{python3 sol/\allowbreak{}source\_\allowbreak{}inventory.py} from the restart root. The manifest is read-only. The frame and matrix conventions were exercised by \texttt{sol/\allowbreak{}model.wls}, \texttt{sol/\allowbreak{}gravity.wls}, \texttt{sol/\allowbreak{}lord\_\allowbreak{}torsion.wls} and \texttt{sol/\allowbreak{}independent.py}. This scope record does not claim to be a complete symbol crosswalk for all original notebooks and papers. That broader reconciliation remains an unmet project requirement.
+The inventory is regenerated locally by \texttt{python3 sol/\allowbreak{}source\_\allowbreak{}inventory.py} from the restart root. The manifest is read-only. The frame and matrix conventions were exercised by \texttt{sol/\allowbreak{}model.wls}, \texttt{sol/\allowbreak{}gravity.wls}, \texttt{sol/\allowbreak{}lord\_\allowbreak{}torsion.wls} and \texttt{sol/\allowbreak{}independent.py}; the continuation symbols above are exercised by \texttt{sol/\allowbreak{}relativistic.py}, \texttt{sol/\allowbreak{}screening.py}, \texttt{sol/\allowbreak{}modes.py} and \texttt{sol/\allowbreak{}sourced\_\allowbreak{}gravity.py} with their twins. This scope record does not claim to be a complete symbol crosswalk for all original notebooks and papers. That broader reconciliation remains an unmet project requirement.
 
 \end{document}
