@@ -1,0 +1,10 @@
+Independent read-only review of the continuation provenance draft at d952207.
+
+Reviewer finding:
+- The byte-for-byte rebuild statement cited no artifact or check.
+
+Disposition by the author, not a second independent review:
+The provenance now names the pipeline script and the version-control
+comparison, and the pipeline itself ends with a permanent reproducibility
+gate (the final step of sol/reproduce.sh fails unless every tracked result
+table matches the committed state exactly).

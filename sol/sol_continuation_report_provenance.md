@@ -5,7 +5,7 @@ Author: PROJECT gq
 
 The owner ordered the work continued to completion after the model change ("go", then "rebuild everything, correctly; do not stop", 5 December 2026). This provenance records how the continuation stages were computed and verified, and what their scope is. The work stayed in the isolated restart worktree on the `sol-restart` branch; the original branch was not modified, no history was rewritten, and nothing was tagged, released or submitted.
 
-Before the continuation, the complete committed pipeline was re-run from scratch. Every numerical result file, every ledger row and every LaTeX source reproduced byte-for-byte; the PDF documents and figures reproduced pixel-identically, differing only in embedded compile timestamps, so the committed bytes were kept and the pinned evidence revisions remained valid.
+Before the continuation, the complete committed pipeline was re-run from scratch with `sol/reproduce.sh`, and the comparison was made with the version control system: every numerical result file, every ledger row and every LaTeX source reproduced byte-for-byte, and the PDF documents and figures were compared after rasterization and differed only in embedded compile timestamps, so the committed bytes were kept and the pinned evidence revisions remained valid. The pipeline now ends with a permanent reproducibility gate: it fails unless every tracked result table matches the committed state exactly.
 
 ## 2. How each stage was computed
 
@@ -19,7 +19,7 @@ Before the continuation, the complete committed pipeline was re-run from scratch
 
 ## 3. Evidence, ledger and gating
 
-The check outputs were committed before the report text was written, at the evidence revision `acc14bb413939c5a3ff680aa10509dc18b578f0a`; the earlier documents keep their original evidence revision. Claim identifiers of this report begin `SRD2-` and cite checks `SR2-*`. The cross-language scalar table was produced by a program that fails if any cross-implementation comparison exceeds its stated tolerance. The claims gate validated every claim against the regenerated ledger before the LaTeX build, and the earlier documents were re-gated against the same regenerated ledger. A passing gate is mechanical and is not a substitute for the separate review, whose report and disposition are kept beside this document.
+The check outputs were committed before the report text was written, at the evidence revision `acc14bb413939c5a3ff680aa10509dc18b578f0a`; the checks strengthened in response to the independent review were committed at `632ac02cfb4151bee569fbc72ac37c87f69d56bf` before the revised statements, and the ledger pins that revision. The earlier documents keep their original evidence revision. Claim identifiers of this report begin `SRD2-` and cite checks `SR2-*`. The cross-language scalar table was produced by a program that fails if any cross-implementation comparison exceeds its stated tolerance. The claims gate validated every claim against the regenerated ledger before the LaTeX build, and the earlier documents were re-gated against the same regenerated ledger. A passing gate is mechanical and is not a substitute for the separate review, whose report and disposition are kept beside this document.
 
 ## 4. Reproduction
 

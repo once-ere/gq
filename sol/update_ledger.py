@@ -22,7 +22,7 @@ OUTPUT_1 = {
     "A": "axial_wolfram",
 }
 # Check outputs of the continuation stage (check ids SR2-*).
-EVIDENCE_2 = "acc14bb413939c5a3ff680aa10509dc18b578f0a"
+EVIDENCE_2 = "632ac02cfb4151bee569fbc72ac37c87f69d56bf"
 OUTPUT_2 = {
     "V": "relativistic_python", "X": "relativistic_wolfram",
     "S": "screening_python", "R": "screening_rust",
@@ -68,7 +68,7 @@ DOCS = {
         "LFRAMEOPS": ("L4 L5", []), "LFRW": ("G7", []), "LSTATIC": ("G8 I6", []),
     }),
     "sol/sol_continuation_report.md": ("SRD2-", "SR2-", EVIDENCE_2, OUTPUT_2, {
-        "REL": ("V1 V2 V3 V4 X1 X2 X3",
+        "REL": ("V1 V2 V3 V4 V5 V6 X1 X2 X3",
                 [num(r"2.2\times10^{-12}", "sci1", SCALARS_2, "relativistic_bound")]),
         "SCRFORM": ("S1 S5", []),
         "SCRTC": ("S2 S4 R1 R3",
