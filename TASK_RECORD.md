@@ -1,6 +1,6 @@
 # Task record of PROJECT gq
 Author: PROJECT gq (for Patrick Lee Nash, Ph.D.)
-Date: 5 December 2026, version 9 (version 9: the owner stopped the work; first row of Section 3, decisions 26 to 28, item 6 of Section 7)
+Date: 5 December 2026, version 10 (version 9: the owner stopped the work; first row of Section 3, decisions 26 to 28, item 6 of Section 7; version 10: decision 29)
 
 ## 1. What this file is
 
@@ -187,6 +187,15 @@ information; ask the author once, when the bibliography is written, whether his 
 28. **Files that are offered to the owner are also copied into the folder `download/2/`** inside the folder of the
     project (his instruction of 5 December 2026, 14:26 UTC). That folder is his own and is not part of the
     repository. The 20 PDF files offered until then were copied there on the same day.
+29. **A sentence about completeness that had not been checked (5 December 2026, note D5).** Version 1 of the
+    handoff to GPT 6.2 Sol said that it contains every later message of the owner. The assistant had taken his
+    messages from the record of its own session and had not read the chat of the project, in which the owner
+    writes to the coordinator. Six messages that were never passed on were missing (four ask for the status or
+    whether the handoff had begun; one, of 4 December, repeats rule 0; one asks the coordinator how errors of this
+    kind can be eliminated). Found by the assistant one minute after the commit, on reading the whole chat;
+    corrected in version 2 of the handoff, with a check by program; reported to the owner. From now on a
+    statement that a list is complete is written only after the list has been made from every source, and the
+    document names the sources.
 
 ## 5. What must be remembered about Lord's paper
 

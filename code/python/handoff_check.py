@@ -16,8 +16,14 @@ WHY THIS PROGRAM EXISTS
           (each number rounded as the handoff prints it), and that each stands in the handoff;
       H5  the table of the programs (Section 6.4) with the execution records reports/runs/RUNS.tsv:
           41 programs, each with the exit code 0, in the same order, with the same seconds;
-      H6  the list of commits (Section 6.5) with the history of the repository;
-      H7  the table of the documents (Section 6.3) with the files: version and number of pages.
+      H6  the list of commits (Section 6.5) with the history of the repository: the list is the
+          history from the first commit to the last commit listed, without a gap;
+      H7  the table of the documents (Section 6.3) with the files: every tracked document except
+          the handoff itself and its provenance file has a row; version and number of pages agree;
+      H8  the messages of the owner in the chat of the project (reports/handoff/owner_chat_messages.json,
+          taken from the answers of the tool that read the chat): each of them is printed in
+          Section 3.2, either among the messages that reached the assistant or among those that
+          did not, and the second group is printed unchanged, in order, with its times.
     It prints one line for each check, "verified" or "FAILS", and ends with the exit code 1 if any
     check fails.
 
@@ -36,6 +42,8 @@ from pathlib import Path
 
 HANDOFF = Path("HANDOFF_GPT_6_2_Sol.md")
 RECORD = Path("reports/handoff/owner_messages.json")
+CHAT = Path("reports/handoff/owner_chat_messages.json")
+NOT_REACHED = "**Messages of the owner that did not reach the assistant.**"
 FENCE = "~~~~"
 GREEK = "\u03b6\u03b5\u1fe6\u03b3\u03bf\u03c2"      # the Greek word of item [3], as the owner wrote it
 
@@ -115,7 +123,9 @@ def main() -> int:
             continue                                # one message, written in the thread and shown in the chat
         later.append(d)
         seen[t] = d
-    sec32 = section(lines, "### 3.2 ", "### 3.3 ")
+    sec32_all = section(lines, "### 3.2 ", "### 3.3 ")
+    cut = next((i for i, ln in enumerate(sec32_all) if ln.startswith(NOT_REACHED)), len(sec32_all))
+    sec32, sec32_chat = sec32_all[:cut], sec32_all[cut:]
     heads = [ln for ln in sec32 if ln.startswith("**Message ")]
     got = listings(sec32)
     ok = len(got) == len(later) == len(heads)
@@ -202,18 +212,19 @@ def main() -> int:
     # H6 ------------------------------------------------------------------------------------------
     sec65 = section(lines, "**6.5 The commits,**", "**6.6 ")
     got = listings(sec65)[0].split("\n")
-    ok = len(got) == 56
-    for ln in got:
-        h, date, tm, subject = ln.split(None, 3)
-        out = subprocess.run(["git", "log", "-1", "--date=format-local:%Y-%m-%d %H:%M", "--format=%h  %ad  %s", h],
-                             capture_output=True, text=True, env={"TZ": "UTC", "PATH": "/usr/bin:/bin:/opt/homebrew/bin"})
-        ok = ok and out.returncode == 0 and out.stdout.rstrip("\n") == ln
-    verdict("H6", ok, f"{len(got)} commits, each line identical to the history (identifier, time in UTC, subject)")
+    last = got[-1].split()[0]
+    out = subprocess.run(["git", "log", "--reverse", "--date=format-local:%Y-%m-%d %H:%M", "--format=%h  %ad  %s", last],
+                         capture_output=True, text=True, env={"TZ": "UTC", "PATH": "/usr/bin:/bin:/opt/homebrew/bin"})
+    ok = out.returncode == 0 and out.stdout.rstrip("\n").split("\n") == got
+    verdict("H6", ok, f"{len(got)} commits, from the first one to {last}: each line identical to the history "
+            "(identifier, time in UTC, subject), none missing")
 
     # H7 ------------------------------------------------------------------------------------------
     sec63 = section(lines, "**6.3 The documents.**", "**6.4 ")
     rows = [ln for ln in sec63 if ln.startswith("| `")]
-    ok = len(rows) == 31
+    tracked = [f[:-3] for f in subprocess.run(["git", "ls-files", "*.md"], capture_output=True, text=True).stdout.split()
+               if not f.startswith("HANDOFF_GPT_6_2_Sol")]
+    ok = [ln.strip("|").split("|")[0].strip().strip("`") for ln in rows] == tracked
     for ln in rows:
         cells = [c.strip() for c in ln.strip("|").split("|")]
         base = cells[0].strip("`")
@@ -225,7 +236,26 @@ def main() -> int:
             ver = "-"
         ok = ok and m is not None and cells[3] == m.group(1) and cells[2] == (ver or "1") \
             and Path(base + ".tex").exists()
-    verdict("H7", ok, f"{len(rows)} documents: version and number of pages as in the files; each has .md, .tex and .pdf")
+    verdict("H7", ok, f"{len(rows)} documents, all tracked documents except the handoff and its provenance file: "
+            "version and number of pages as in the files; each has .md, .tex and .pdf")
+
+    # H8 ------------------------------------------------------------------------------------------
+    chat = json.load(open(CHAT, encoding="utf-8"))
+    passed_on = {d["id"] for d in record if d["where"] == "project chat"}
+    in_thread = {d["text"].rstrip("\n") for d in record if d["where"] == "thread"}
+    extra = [d for d in chat if not d.get("shortened") and d["id"] not in passed_on
+             and d["text"].rstrip("\n") not in in_thread]
+    printed_main = set(listings(sec32))
+    got = listings(sec32_chat)
+    heads = [ln for ln in sec32_chat if ln.startswith("**Chat message ")]
+    ok = len(got) == len(extra) == len(heads) and sum(1 for d in chat if d.get("shortened")) == 1
+    if ok:
+        for letter, d, g, h in zip("ABCDEFGHIJ", extra, got, heads):
+            ok = ok and g == d["text"].rstrip("\n") and h.startswith(f"**Chat message {letter}: ") and d["sent"][11:19] + " UTC" in h
+    covered = all(d.get("shortened") or d["text"].rstrip("\n") in printed_main or d in extra for d in chat)
+    verdict("H8", ok and covered, f"{len(chat)} messages of the owner in the chat of the project: 1 is the task, "
+            f"{len(chat) - 1 - len(extra)} are printed among the messages that reached the assistant, "
+            f"{len(extra)} did not reach it and are printed unchanged, in order, with their times")
 
     failed = [label for label, good, _ in results if not good]
     print("ALL CHECKS VERIFIED" if not failed else "FAILED: " + ", ".join(failed))

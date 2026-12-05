@@ -1,6 +1,6 @@
 # Provenance of the file "Handoff of PROJECT gq to GPT 6.2 Sol: the task word for word, the instruction that was not followed, the state of the work, and how to start again"
 Author: PROJECT gq (for Patrick Lee Nash, Ph.D.)
-Date: 5 December 2026, version 1
+Date: 5 December 2026, version 2 (version 2 belongs to version 2 of the handoff; Section 13 says what it corrects)
 
 ## 1. What this file is
 
@@ -66,7 +66,7 @@ explains this in its Section 2.
 | 2.5 | the assistant's own account | written new |
 | 2.6 | the record of the session, the history of the repository, the execution records, the times of files (Section 8 lists every time with its source) | written new |
 | 2.7 | the assistant's conclusion from the owner's ruling | written new |
-| 3.1, 3.2 | the record of the session | by two programs (Sections 4 and 5), unchanged except for three kinds of characters in the task; compared with the record by a program (Section 6, checks H1 and H2) |
+| 3.1, 3.2 | the record of the session; for the six messages that did not reach the assistant, the chat of the project, read in full on 5 December 2026 at 14:39:54 and 14:40:05 UTC with the tool of the application that returns its messages | by three programs (Sections 4 and 5), unchanged except for three kinds of characters in the task; compared with the records by a program (Section 6, checks H1, H2 and H8). The summary of the coordinator's answer to chat message F was written by hand from that answer |
 | 3.3 | the owner's message 2; the task record of the repository (its Section 4, decision 1) | written new |
 | 3.4 | the task, read again by the assistant on 5 December 2026 | written new; these are the assistant's observations |
 | 4 | the task; the owner's messages 3, 4 and 13; provenance note D1 of the repository; the scripts of the repository | written new |
@@ -81,7 +81,7 @@ explains this in its Section 2.
 | 8.1, 8.2, 8.4 | the task record and the earlier handoff file of the repository | written new |
 | 8.3, point 1 | the output table `reports/pair/cutoff_table_rust.tsv` of the unfinished program | written new; the quoted numbers compared with the table by a program (Section 6, check H4) |
 | 8.3, points 2 to 9 | the earlier handoff file; the provenance files of the documents | written new |
-| 9 | the provenance notes D1 to D4, T1 and T2 of the repository; the task record (its Section 4); the record of the session | written new |
+| 9 | the provenance notes D1 to D5, T1 and T2 of the repository; the task record (its Section 4); the record of the session | written new |
 | 10 | the earlier handoff file, its Section 3 | by a program (Section 5); one reference to a section adapted |
 | 11, 12, 13 | written new by the assistant; Section 12 contains ideas, not results | by hand |
 | 14 | the earlier handoff file, its Sections 5.3, 5.4, 6 and 7 | by a program (Section 5); the headings adapted, and the duration of the run of all programs corrected to about 5 minutes |
@@ -212,12 +212,131 @@ reports/handoff/owner_messages.json   (28265 bytes)
 ```
 <!-- GQ:END -->
 
+**The chat of the project.** The owner also writes to the coordinator, in the chat of the project, and the
+coordinator does not pass every message on. Version 1 of the handoff did not take this into account (Section 13).
+On 5 December 2026 at 14:39:54 and 14:40:05 UTC the assistant read the whole chat with the tool of the application
+that returns its messages, and once more at 14:41:29 UTC, when it held nothing newer. The answers of that tool
+stand in the record of the session. A second program takes the owner's messages out of those answers; the data
+file is `reports/handoff/owner_chat_messages.json`. It holds twenty messages: the task (which the tool returns
+shortened, and which is therefore kept without its text; the task is in the first data file); ten that the
+coordinator passed on; three that repeat messages which the owner also wrote in the thread; and six that never
+reached the assistant. The program, complete:
+
+<!-- GQ:FILE code/python/handoff_extract_chat.py -->
+File `code/python/handoff_extract_chat.py`:
+
+```
+lines    83
+bytes    3739
+sha256   480d88988d7fc1d6bcc904fc28663474070a08c4020e6246fa469c2d62bca799
+```
+
+~~~~
+#!/usr/bin/env python3
+"""
+handoff_extract_chat.py  --  PROJECT gq: take the messages that the owner wrote in the chat of the
+project out of the record of the assistant's session, unchanged.
+
+WHY THIS PROGRAM EXISTS
+    The owner writes in two places: in the thread, where the assistant works, and in the chat of the
+    project, where he speaks with the coordinator.  The coordinator passes most of his chat messages
+    on to the assistant, but not all.  Version 1 of the handoff for GPT 6.2 Sol printed only the
+    messages that had reached the assistant, and claimed to contain every later message of the owner.
+    That claim was false (provenance note D5).  On 5 December 2026 the assistant read the whole chat
+    of the project with the tool of the application that returns its messages; the answers of that
+    tool stand in the record of the session.  This program reads those answers and writes every
+    message of the owner in the chat to a file.
+
+WHAT IT READS
+    The entries of the record that hold an answer of the tool that reads the chat of the project
+    (a JSON object with the list "messages").  Of each message it keeps those whose author is the
+    user.  A message whose text the tool shortened (the task itself, which is longer than the tool
+    returns in one piece) is kept with the mark "shortened": true and without its text.
+
+USE
+    python3 code/python/handoff_extract_chat.py SESSION_RECORD.jsonl reports/handoff/owner_chat_messages.json
+    Python 3.10 or later, standard library only.
+
+OUTPUT
+    A JSON list ordered by time; each entry has "sent" (UTC), "id", "text", and "edited" (the time of
+    an edit, if the owner edited the message).
+"""
+import json
+import sys
+
+src, dst = sys.argv[1], sys.argv[2]
+
+
+def texts(obj, acc):
+    """Collect every string of a JSON value."""
+    if isinstance(obj, str):
+        acc.append(obj)
+    elif isinstance(obj, dict):
+        for v in obj.values():
+            texts(v, acc)
+    elif isinstance(obj, list):
+        for v in obj:
+            texts(v, acc)
+
+
+found = {}
+with open(src, encoding="utf-8", errors="replace") as f:
+    for line in f:
+        if "read_project_chat" not in line and '{\\"messages\\":[' not in line:
+            continue
+        try:
+            rec = json.loads(line)
+        except ValueError:
+            continue
+        if rec.get("type") != "user":
+            continue                                   # the answers of tools are entries of this kind
+        acc = []
+        texts(rec, acc)
+        for s in acc:
+            start = s.find('{"messages":[')
+            if start < 0:
+                continue
+            try:
+                answer, _ = json.JSONDecoder().raw_decode(s[start:])
+            except ValueError:
+                continue
+            for m in answer.get("messages", []):
+                if m.get("author") != "user" or m.get("id") != m.get("thread_id"):
+                    continue                           # only messages of the chat itself, written by the owner
+                body = m.get("body", "")
+                entry = {"sent": m.get("created_at", ""), "id": m.get("id", ""), "text": body}
+                if "bytes truncated" in body:
+                    entry = {"sent": entry["sent"], "id": entry["id"], "text": "", "shortened": True}
+                if m.get("edited_at"):
+                    entry["edited"] = m["edited_at"]
+                found[entry["id"]] = entry
+out = sorted(found.values(), key=lambda d: d["sent"])
+json.dump(out, open(dst, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+print(len(out), "messages of the owner in the chat of the project")
+for d in out:
+    print(d["sent"], "shortened" if d.get("shortened") else len(d["text"]), repr(d["text"][:60]))
+~~~~
+<!-- GQ:END -->
+
+The command, and the fingerprint of the data file:
+
+```
+python3 code/python/handoff_extract_chat.py RECORD reports/handoff/owner_chat_messages.json
+```
+
+<!-- GQ:HASH reports/handoff/owner_chat_messages.json -->
+```
+reports/handoff/owner_chat_messages.json   (7963 bytes)
+    sha256 09f3c9e34e73b37b39f0051bfcef5586105bad6b2cef3ae7a8e9ac93c5bdb1a8
+```
+<!-- GQ:END -->
+
 ## 5. How the tables and the passages taken over were made
 
 A second program reads the data file of Section 4, the execution records, the files of the documents, the history
 of the repository and the earlier handoff file, and writes the parts of the handoff that are not written by hand:
-the listing of the task (with the three replacements), the listings of the later messages with their times, the
-tables of the documents and of the programs, the list of the commits, and the passages that are taken over from the
+the listing of the task (with the three replacements), the listings of the later messages with their times (those
+that reached the assistant, and those of the chat that did not), the tables of the documents and of the programs, the list of the commits, and the passages that are taken over from the
 earlier handoff file. For every replacement that it makes in a passage it tests that the text to be replaced occurs
 exactly once, and it stops otherwise. The program, complete:
 
@@ -225,9 +344,9 @@ exactly once, and it stops otherwise. The program, complete:
 File `code/python/handoff_fragments.py`:
 
 ```
-lines    172
-bytes    9872
-sha256   c4cf76ad6763ff4dfe05046fba8aefb81f7e7ea0f4c8e117092430c84ca746d8
+lines    187
+bytes    10893
+sha256   00e6b03ac4f112cc4f29b6b47c508f76daee69f1ec4133be03521f7aa8992b22
 ```
 
 ~~~~
@@ -305,6 +424,21 @@ for o in out:
     res.append(o)
 (sp / "frag_messages.md").write_text("\n".join(res), encoding="utf-8")
 print("later messages:", len(res))
+
+# the messages that the owner wrote in the chat of the project and that were not passed on to the assistant
+chat = json.load(open(sp / "owner_chat_messages.json", encoding="utf-8"))
+passed_on = {d["id"] for d in ms if d["where"] == "project chat"}          # passed on by the coordinator
+in_thread = {d["text"].rstrip("\n") for d in ms if d["where"] == "thread"}    # written by the owner in the thread too
+extra = [d for d in chat if not d.get("shortened") and d["id"] not in passed_on
+         and d["text"].rstrip("\n") not in in_thread]
+res = []
+for letter, d in zip("ABCDEFGHIJ", extra):
+    t = d["text"].rstrip("\n")
+    check_ascii(t, "chat " + d["sent"])
+    date = "4 December 2026" if d["sent"].startswith("2026-12-04") else "5 December 2026"
+    res.append(f"**Chat message {letter}: {date}, {d['sent'][11:19]} UTC.**\n\n" + FENCE + "\n" + t + "\n" + FENCE + "\n")
+(sp / "frag_chat.md").write_text("\n".join(res), encoding="utf-8")
+print("chat messages not passed on:", len(res), [d["sent"] for d in extra])
 for o in res:
     print("   ", o.split("\n")[0])
 
@@ -413,21 +547,22 @@ command was replaced by the name of the program file, and the three forms of the
 
 ## 6. The checks
 
-The following program compares the finished handoff with the records. Its seven checks: H1, the task printed in
+The following program compares the finished handoff with the records. Its eight checks: H1, the task printed in
 Section 3.1 against the data file (after the three stated replacements, nothing else may differ); H2, every later
 message against the data file, in order, with its time; H3, the three passages quoted in Section 2.1 are
 uninterrupted parts of the task; H4, seventeen numbers that the newly written sections quote, and the quoted output
 of the unfinished program, against the result tables, each rounded as the handoff prints it; H5, the table of the 41
-programs against the execution records; H6, the list of the 56 commits against the history; H7, the table of the 31
-documents against the files. The program, complete:
+programs against the execution records; H6, the list of the commits against the history, without a gap; H7, the
+table of the documents against the files; H8, the messages of the owner in the chat of the project: each is
+printed in the handoff, and the six that did not reach the assistant are printed unchanged. The program, complete:
 
 <!-- GQ:FILE code/python/handoff_check.py -->
 File `code/python/handoff_check.py`:
 
 ```
-lines    236
-bytes    13563
-sha256   160db1e13ef4cc91770d3c8b0b4fdf1c80fea755500f7197667a1720da545d94
+lines    266
+bytes    16094
+sha256   9ed9489036420eb8ac12d4fcba0293f749ed71a3cac61b276d0be3db66b3724f
 ```
 
 ~~~~
@@ -449,8 +584,14 @@ WHY THIS PROGRAM EXISTS
           (each number rounded as the handoff prints it), and that each stands in the handoff;
       H5  the table of the programs (Section 6.4) with the execution records reports/runs/RUNS.tsv:
           41 programs, each with the exit code 0, in the same order, with the same seconds;
-      H6  the list of commits (Section 6.5) with the history of the repository;
-      H7  the table of the documents (Section 6.3) with the files: version and number of pages.
+      H6  the list of commits (Section 6.5) with the history of the repository: the list is the
+          history from the first commit to the last commit listed, without a gap;
+      H7  the table of the documents (Section 6.3) with the files: every tracked document except
+          the handoff itself and its provenance file has a row; version and number of pages agree;
+      H8  the messages of the owner in the chat of the project (reports/handoff/owner_chat_messages.json,
+          taken from the answers of the tool that read the chat): each of them is printed in
+          Section 3.2, either among the messages that reached the assistant or among those that
+          did not, and the second group is printed unchanged, in order, with its times.
     It prints one line for each check, "verified" or "FAILS", and ends with the exit code 1 if any
     check fails.
 
@@ -469,6 +610,8 @@ from pathlib import Path
 
 HANDOFF = Path("HANDOFF_GPT_6_2_Sol.md")
 RECORD = Path("reports/handoff/owner_messages.json")
+CHAT = Path("reports/handoff/owner_chat_messages.json")
+NOT_REACHED = "**Messages of the owner that did not reach the assistant.**"
 FENCE = "~~~~"
 GREEK = "\u03b6\u03b5\u1fe6\u03b3\u03bf\u03c2"      # the Greek word of item [3], as the owner wrote it
 
@@ -548,7 +691,9 @@ def main() -> int:
             continue                                # one message, written in the thread and shown in the chat
         later.append(d)
         seen[t] = d
-    sec32 = section(lines, "### 3.2 ", "### 3.3 ")
+    sec32_all = section(lines, "### 3.2 ", "### 3.3 ")
+    cut = next((i for i, ln in enumerate(sec32_all) if ln.startswith(NOT_REACHED)), len(sec32_all))
+    sec32, sec32_chat = sec32_all[:cut], sec32_all[cut:]
     heads = [ln for ln in sec32 if ln.startswith("**Message ")]
     got = listings(sec32)
     ok = len(got) == len(later) == len(heads)
@@ -635,18 +780,19 @@ def main() -> int:
     # H6 ------------------------------------------------------------------------------------------
     sec65 = section(lines, "**6.5 The commits,**", "**6.6 ")
     got = listings(sec65)[0].split("\n")
-    ok = len(got) == 56
-    for ln in got:
-        h, date, tm, subject = ln.split(None, 3)
-        out = subprocess.run(["git", "log", "-1", "--date=format-local:%Y-%m-%d %H:%M", "--format=%h  %ad  %s", h],
-                             capture_output=True, text=True, env={"TZ": "UTC", "PATH": "/usr/bin:/bin:/opt/homebrew/bin"})
-        ok = ok and out.returncode == 0 and out.stdout.rstrip("\n") == ln
-    verdict("H6", ok, f"{len(got)} commits, each line identical to the history (identifier, time in UTC, subject)")
+    last = got[-1].split()[0]
+    out = subprocess.run(["git", "log", "--reverse", "--date=format-local:%Y-%m-%d %H:%M", "--format=%h  %ad  %s", last],
+                         capture_output=True, text=True, env={"TZ": "UTC", "PATH": "/usr/bin:/bin:/opt/homebrew/bin"})
+    ok = out.returncode == 0 and out.stdout.rstrip("\n").split("\n") == got
+    verdict("H6", ok, f"{len(got)} commits, from the first one to {last}: each line identical to the history "
+            "(identifier, time in UTC, subject), none missing")
 
     # H7 ------------------------------------------------------------------------------------------
     sec63 = section(lines, "**6.3 The documents.**", "**6.4 ")
     rows = [ln for ln in sec63 if ln.startswith("| `")]
-    ok = len(rows) == 31
+    tracked = [f[:-3] for f in subprocess.run(["git", "ls-files", "*.md"], capture_output=True, text=True).stdout.split()
+               if not f.startswith("HANDOFF_GPT_6_2_Sol")]
+    ok = [ln.strip("|").split("|")[0].strip().strip("`") for ln in rows] == tracked
     for ln in rows:
         cells = [c.strip() for c in ln.strip("|").split("|")]
         base = cells[0].strip("`")
@@ -658,7 +804,26 @@ def main() -> int:
             ver = "-"
         ok = ok and m is not None and cells[3] == m.group(1) and cells[2] == (ver or "1") \
             and Path(base + ".tex").exists()
-    verdict("H7", ok, f"{len(rows)} documents: version and number of pages as in the files; each has .md, .tex and .pdf")
+    verdict("H7", ok, f"{len(rows)} documents, all tracked documents except the handoff and its provenance file: "
+            "version and number of pages as in the files; each has .md, .tex and .pdf")
+
+    # H8 ------------------------------------------------------------------------------------------
+    chat = json.load(open(CHAT, encoding="utf-8"))
+    passed_on = {d["id"] for d in record if d["where"] == "project chat"}
+    in_thread = {d["text"].rstrip("\n") for d in record if d["where"] == "thread"}
+    extra = [d for d in chat if not d.get("shortened") and d["id"] not in passed_on
+             and d["text"].rstrip("\n") not in in_thread]
+    printed_main = set(listings(sec32))
+    got = listings(sec32_chat)
+    heads = [ln for ln in sec32_chat if ln.startswith("**Chat message ")]
+    ok = len(got) == len(extra) == len(heads) and sum(1 for d in chat if d.get("shortened")) == 1
+    if ok:
+        for letter, d, g, h in zip("ABCDEFGHIJ", extra, got, heads):
+            ok = ok and g == d["text"].rstrip("\n") and h.startswith(f"**Chat message {letter}: ") and d["sent"][11:19] + " UTC" in h
+    covered = all(d.get("shortened") or d["text"].rstrip("\n") in printed_main or d in extra for d in chat)
+    verdict("H8", ok and covered, f"{len(chat)} messages of the owner in the chat of the project: 1 is the task, "
+            f"{len(chat) - 1 - len(extra)} are printed among the messages that reached the assistant, "
+            f"{len(extra)} did not reach it and are printed unchanged, in order, with their times")
 
     failed = [label for label, good, _ in results if not good]
     print("ALL CHECKS VERIFIED" if not failed else "FAILED: " + ", ".join(failed))
@@ -680,9 +845,9 @@ python3 code/python/handoff_check.py > reports/handoff/check.out.txt
 File `reports/handoff/check.out.txt`:
 
 ```
-lines    8
-bytes    767
-sha256   5d3b4c2bca4b205d479c610df3c9af7770c4f373bc03b7fcfa3206c01656f50d
+lines    9
+bytes    1097
+sha256   825b1a98e509809caa3a947abfd466a68187e1297541c0f21356b8e63ced4883
 ```
 
 ~~~~
@@ -691,38 +856,40 @@ H2: verified  (13 later messages, each identical to the record, in order, with i
 H3: verified  (the three passages quoted in Section 2.1 are uninterrupted parts of the task)
 H4: verified  (17 quoted numbers and the quoted output of pair_cutoff agree with the result tables)
 H5: verified  (41 programs, all with the exit code 0; started 2026-12-05T13:47:00Z to 2026-12-05T13:52:06Z; sum of the seconds 306)
-H6: verified  (56 commits, each line identical to the history (identifier, time in UTC, subject))
-H7: verified  (31 documents: version and number of pages as in the files; each has .md, .tex and .pdf)
+H6: verified  (57 commits, from the first one to e2fad89: each line identical to the history (identifier, time in UTC, subject), none missing)
+H7: verified  (32 documents, all tracked documents except the handoff and its provenance file: version and number of pages as in the files; each has .md, .tex and .pdf)
+H8: verified  (20 messages of the owner in the chat of the project: 1 is the task, 13 are printed among the messages that reached the assistant, 6 did not reach it and are printed unchanged, in order, with their times)
 ALL CHECKS VERIFIED
 ~~~~
 <!-- GQ:END -->
 
 **A test of the checks themselves.** A check that cannot fail proves nothing. The assistant made a copy of the
-handoff with three deliberate changes (one word of the task in the quotation of Section 2.1; the last digit of one
-number; one word of message 11) and ran the same checks on the copy. The checks H2, H3 and H4 failed, as they must;
-H1 was verified, because the listing of Section 3.1 was not touched. The output:
+handoff with four deliberate changes (one word of the task in the quotation of Section 2.1; the last digit of one
+number; one word of message 11; one word of chat message E) and ran the same checks on the copy. The checks H2, H3,
+H4 and H8 failed, as they must; H1 was verified, because the listing of Section 3.1 was not touched. The output:
 
 <!-- GQ:FILE reports/handoff/check_negative_test.out.txt -->
 File `reports/handoff/check_negative_test.out.txt`:
 
 ```
-lines    12
-bytes    1067
-sha256   2ecf3852da3ddfb2581f6aec3ab99dca9215e0cbf0651a1b14cbdfe53aba447f
+lines    13
+bytes    1438
+sha256   7d8e83d00e8ac490cece6440c8951a9107fa815a77bd5f74ec54b7ad3678db11
 ```
 
 ~~~~
-TEST OF THE CHECKS: a copy of the handoff with three deliberate changes (one word of the task changed in the
-quotation of Section 2.1, one number changed in the last digit, one word of message 11 changed).
-Expected: H2, H3 and H4 fail; the others are verified.
+TEST OF THE CHECKS: a copy of the handoff with four deliberate changes (one word of the task changed in the
+quotation of Section 2.1, one number changed in the last digit, one word of message 11 changed, one word of
+chat message E changed).  Expected: H2, H3, H4 and H8 fail; the others are verified.
 H1: verified  (the task: 19904 characters, 301 lines; replaced: 6 multiplication signs, 1 Greek word, 1 dash; nothing else differs)
 H2: FAILS  (13 later messages, each identical to the record, in order, with its time)
 H3: FAILS  (the three passages quoted in Section 2.1 are uninterrupted parts of the task)
 H4: FAILS  (17 quoted numbers and the quoted output of pair_cutoff agree with the result tables; DIFFERENCES: [('3.8633', '3.8633')])
 H5: verified  (41 programs, all with the exit code 0; started 2026-12-05T13:47:00Z to 2026-12-05T13:52:06Z; sum of the seconds 306)
-H6: verified  (56 commits, each line identical to the history (identifier, time in UTC, subject))
-H7: verified  (31 documents: version and number of pages as in the files; each has .md, .tex and .pdf)
-FAILED: H2, H3, H4
+H6: verified  (57 commits, from the first one to e2fad89: each line identical to the history (identifier, time in UTC, subject), none missing)
+H7: verified  (32 documents, all tracked documents except the handoff and its provenance file: version and number of pages as in the files; each has .md, .tex and .pdf)
+H8: FAILS  (20 messages of the owner in the chat of the project: 1 is the task, 13 are printed among the messages that reached the assistant, 6 did not reach it and are printed unchanged, in order, with their times)
+FAILED: H2, H3, H4, H8
 exit code 1
 ~~~~
 <!-- GQ:END -->
@@ -985,7 +1152,7 @@ code/scripts/build_doc.sh HANDOFF_GPT_6_2_Sol.md HANDOFF_GPT_6_2_Sol_provenance.
 ```
 
 The script fills the marked blocks, turns the Markdown file into LaTeX and compiles it under the time limit of 360
-seconds; each build took a few seconds. The handoff has 45 pages; its LaTeX log reports four boxes that are too wide, each by less than half a point (the rules of two tables). This file has 23 pages and no such warning. The assistant looked at the printed pages as images: of the first build of the handoff (44 pages then) at pages 1 to 7, 15, 16, 18, 20, 21, 23, 32 to 34, 36, 39 and 43; of a later build at pages 17, 18, 41 and 45; of this file at pages 1, 3, 17 and 23. The other pages were not looked at as images: their text was written or taken over as Section 3 says, and the checks of Section 6 read the whole of the handoff.
+seconds; each build took a few seconds. The handoff, version 2, has 46 pages; its LaTeX log reports four boxes that are too wide, each by less than half a point (the rules of two tables). This file has 26 pages and two such boxes (the rules of one table). The assistant looked at the printed pages as images: of the first build of version 1 of the handoff (44 pages then) at pages 1 to 7, 15, 16, 18, 20, 21, 23, 32 to 34, 36, 39 and 43; of a later build of version 1 at pages 17, 18, 41 and 45; of version 2 at page 16, which prints the six added messages; of version 1 of this file at pages 1, 3, 17 and 23; of the provenance note D5 at its first page. The other pages were not looked at as images: their text was written or taken over as Section 3 says, and the checks of Section 6 read the whole of the handoff.
 
 The tools:
 
@@ -1029,15 +1196,16 @@ execution of that program of 13:52 UTC stands unchanged in the execution records
 
 ## 11. What was changed in other files together with the handoff
 
-1. `HANDOFF.md`, the earlier handoff file: version 9. A new Section 0 says that the owner stopped the work and why;
+1. `HANDOFF.md`, the earlier handoff file: version 9 (in the commit of version 1 of the handoff). A new Section 0 says that the owner stopped the work and why;
    its Section 5.6 and item 9 of its Section 8 are marked as withdrawn; the duration of the run of all programs is
    corrected. Nothing else was changed.
-2. `TASK_RECORD.md`, the task record: version 9. A new first row of its status table, the new decisions 26 to 28,
-   and a mark at item 6 of its open questions, which the owner has answered.
+2. `TASK_RECORD.md`, the task record: version 9, with a new first row of its status table, the new decisions 26 to
+   28, and a mark at item 6 of its open questions, which the owner has answered; and version 10, with decision 29
+   (the incident of Section 13).
 3. The unfinished program `code/rust/pair_cutoff` and its three output tables were added to the repository, so that
    nothing that exists is hidden. No document uses them.
-4. The three programs of Sections 4 to 6 of this file and the folder `reports/handoff/` with the data file and the
-   two outputs of the checks.
+4. The four programs of Sections 4 to 6 of this file and the folder `reports/handoff/` with the two data files and
+   the two outputs of the checks. With version 2: the provenance note D5 (`provenance/deviations/`).
 5. The list of the letters of the handoff, and the lists of the two changed records, in `reports/symbols/`.
 6. Outside the repository: two lines in the local list of ignored files of the folder, so that the two PDF files of
    the handoff at the top of the folder can be committed; and, by the owner's message of 14:26 UTC, copies of the 20
@@ -1049,7 +1217,11 @@ execution of that program of 13:52 UTC stands unchanged in the execution records
 1. The record of the session is not in the repository, and nobody but the application and the assistant can read
    it. What was taken from it is kept in `reports/handoff/owner_messages.json`. That this data file agrees with what
    the owner wrote can be confirmed by him alone, from the thread.
-2. A message of the owner that never reached the assistant is not in the handoff. The assistant knows of none.
+2. The handoff contains the messages of the owner that reached the assistant, and those that stood in the chat of
+   the project when the assistant read it on 5 December 2026 at 14:40 UTC (checked again at 14:41:29 UTC). A message
+   that he wrote to the coordinator later, and that was not passed on, is not in it. Whether he has written about
+   the project in any other place the assistant cannot know. (Version 1 of this point said that the assistant knew
+   of no message that had not reached it; the assistant had not looked. Section 13.)
 3. The messages of the assistant that Section 2.3 of the handoff quotes were copied by hand from the thread; no
    program has compared them.
 4. Sections 7.1 to 7.9 and 10 of the handoff were not derived or computed again for the handoff. They were verified
@@ -1061,3 +1233,21 @@ execution of that program of 13:52 UTC stands unchanged in the execution records
 7. The output of the unfinished program is quoted in Section 8.3 of the handoff as what one program printed. It is
    not a result.
 8. The times are those of the records. They depend on the clocks of the computer and of the application.
+
+## 13. What version 2 corrects
+
+Version 1 of the handoff (commit e2fad89, 5 December 2026, 14:38:54 UTC) said in its Section 0 that it contains every
+later message of the owner word for word, and version 1 of this file said in its Section 12 that the assistant knew
+of no message that had not reached it. Neither sentence had been checked against the chat of the project, in which
+the owner writes to the coordinator. One minute after the commit the assistant read that chat in full and found six
+messages of the owner that had never been passed on: one of 4 December 2026 that repeats the beginning of rule 0 of
+the task, three that ask the coordinator for the status of the work, one that asks whether the handoff had been
+begun, and one that asks the coordinator how errors such as a statement written without a computation can be
+eliminated. The first sentence was false; the second was true in its words and worthless.
+
+Version 2 of the handoff prints the six messages word for word in its Section 3.2 and says which messages reached
+the assistant and which did not; it records the incident in its Section 9 (number 15). The checking program has the
+new check H8, and the checks H6 and H7 no longer rest on fixed counts. The provenance note D5 of the repository
+gives the full account of the incident, with the reason, as rule 2 of the task demands. The owner was told in the
+thread when version 2 was pushed.
+

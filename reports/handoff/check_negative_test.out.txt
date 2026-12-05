@@ -1,12 +1,13 @@
-TEST OF THE CHECKS: a copy of the handoff with three deliberate changes (one word of the task changed in the
-quotation of Section 2.1, one number changed in the last digit, one word of message 11 changed).
-Expected: H2, H3 and H4 fail; the others are verified.
+TEST OF THE CHECKS: a copy of the handoff with four deliberate changes (one word of the task changed in the
+quotation of Section 2.1, one number changed in the last digit, one word of message 11 changed, one word of
+chat message E changed).  Expected: H2, H3, H4 and H8 fail; the others are verified.
 H1: verified  (the task: 19904 characters, 301 lines; replaced: 6 multiplication signs, 1 Greek word, 1 dash; nothing else differs)
 H2: FAILS  (13 later messages, each identical to the record, in order, with its time)
 H3: FAILS  (the three passages quoted in Section 2.1 are uninterrupted parts of the task)
 H4: FAILS  (17 quoted numbers and the quoted output of pair_cutoff agree with the result tables; DIFFERENCES: [('3.8633', '3.8633')])
 H5: verified  (41 programs, all with the exit code 0; started 2026-12-05T13:47:00Z to 2026-12-05T13:52:06Z; sum of the seconds 306)
-H6: verified  (56 commits, each line identical to the history (identifier, time in UTC, subject))
-H7: verified  (31 documents: version and number of pages as in the files; each has .md, .tex and .pdf)
-FAILED: H2, H3, H4
+H6: verified  (57 commits, from the first one to e2fad89: each line identical to the history (identifier, time in UTC, subject), none missing)
+H7: verified  (32 documents, all tracked documents except the handoff and its provenance file: version and number of pages as in the files; each has .md, .tex and .pdf)
+H8: FAILS  (20 messages of the owner in the chat of the project: 1 is the task, 13 are printed among the messages that reached the assistant, 6 did not reach it and are printed unchanged, in order, with their times)
+FAILED: H2, H3, H4, H8
 exit code 1

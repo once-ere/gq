@@ -72,6 +72,21 @@ for o in out:
     res.append(o)
 (sp / "frag_messages.md").write_text("\n".join(res), encoding="utf-8")
 print("later messages:", len(res))
+
+# the messages that the owner wrote in the chat of the project and that were not passed on to the assistant
+chat = json.load(open(sp / "owner_chat_messages.json", encoding="utf-8"))
+passed_on = {d["id"] for d in ms if d["where"] == "project chat"}          # passed on by the coordinator
+in_thread = {d["text"].rstrip("\n") for d in ms if d["where"] == "thread"}    # written by the owner in the thread too
+extra = [d for d in chat if not d.get("shortened") and d["id"] not in passed_on
+         and d["text"].rstrip("\n") not in in_thread]
+res = []
+for letter, d in zip("ABCDEFGHIJ", extra):
+    t = d["text"].rstrip("\n")
+    check_ascii(t, "chat " + d["sent"])
+    date = "4 December 2026" if d["sent"].startswith("2026-12-04") else "5 December 2026"
+    res.append(f"**Chat message {letter}: {date}, {d['sent'][11:19]} UTC.**\n\n" + FENCE + "\n" + t + "\n" + FENCE + "\n")
+(sp / "frag_chat.md").write_text("\n".join(res), encoding="utf-8")
+print("chat messages not passed on:", len(res), [d["sent"] for d in extra])
 for o in res:
     print("   ", o.split("\n")[0])
 
