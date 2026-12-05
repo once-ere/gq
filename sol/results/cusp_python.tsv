@@ -1,0 +1,4 @@
+id	verdict	detail
+SR2-N1	verified	The quadratic-fit mass peak sits at central density 0.318949, consistent with the committed golden-section value
+SR2-N2	verified	The particle-number peak sits at 0.318904: the mass and number extrema coincide within 0.00014 relative, the structural premise of the static turning-point criterion
+SR2-N3	verified	Every sampled configuration is bound: the gravitational mass lies below the rest-mass count by 0.01499 to 0.01613

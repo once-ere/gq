@@ -1,0 +1,4 @@
+kernel	/Applications/Wolfram.app/Contents
+id	verdict	detail
+SR2-O1	verified	IDA mass and rest-mass-count peaks sit at 0.3182423091151048 and 0.3182421347871145: coincident within 5.477838280075104*^-7
+SR2-O2	verified	At central density 0.3 the configuration is bound: mass 0.1636276721417903 below the rest-mass count 0.17973044374634514
