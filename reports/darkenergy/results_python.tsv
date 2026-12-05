@@ -36,6 +36,7 @@ III. F = 0.05: mass of the axial mode m_A in eV (w_0 = -0.82)	2.936346395295e-32
 III. F = 0.05: mass parameter m_ds = m_A/2 in eV (w_0 = -0.82)	1.468173197647e-32
 III. F = 0.05: mass parameter m_ds in units of H_0	1.021179700000e+01
 III. F = 0.05: height of the potential V_A0, fourth root in meV	2.248663399762e+00
+III. F = 0.05: chance delta/pi that a random starting angle is this close to the top (w_0 = -0.82)	3.772699393875e-08
 III. F = 0.05: ratio m_ds / k_max	4.149088219265e-60
 III. F = 0.05: coupling g with exp(-8 pi^2/g^2) = m_ds/k_max (estimate)	7.599052385947e-01
 III. F = 0.1: cutoff k_max / M_Pl  (k_max = F Mbar / 0.034411)	5.796663387232e-01
@@ -43,6 +44,7 @@ III. F = 0.1: mass of the axial mode m_A in eV (w_0 = -0.82)	1.480970079526e-32
 III. F = 0.1: mass parameter m_ds = m_A/2 in eV (w_0 = -0.82)	7.404850397630e-33
 III. F = 0.1: mass parameter m_ds in units of H_0	5.150402500000e+00
 III. F = 0.1: height of the potential V_A0, fourth root in meV	2.258441970920e+00
+III. F = 0.1: chance delta/pi that a random starting angle is this close to the top (w_0 = -0.82)	3.019171177129e-04
 III. F = 0.1: ratio m_ds / k_max	1.046313118897e-60
 III. F = 0.1: coupling g with exp(-8 pi^2/g^2) = m_ds/k_max (estimate)	7.561057943789e-01
 III. F = 0.1725: cutoff k_max / M_Pl  (k_max = F Mbar / 0.034411)	9.999244342975e-01
@@ -50,6 +52,7 @@ III. F = 0.1725: mass of the axial mode m_A in eV (w_0 = -0.82)	8.717662996773e-
 III. F = 0.1725: mass parameter m_ds = m_A/2 in eV (w_0 = -0.82)	4.358831498386e-33
 III. F = 0.1725: mass parameter m_ds in units of H_0	3.031761000000e+00
 III. F = 0.1725: height of the potential V_A0, fourth root in meV	2.275780597745e+00
+III. F = 0.1725: chance delta/pi that a random starting angle is this close to the top (w_0 = -0.82)	1.077013977650e-02
 III. F = 0.1725: ratio m_ds / k_max	3.570478013123e-61
 III. F = 0.1725: coupling g with exp(-8 pi^2/g^2) = m_ds/k_max (estimate)	7.531797985472e-01
 III. F = 0.34: cutoff k_max / M_Pl  (k_max = F Mbar / 0.034411)	1.970865551659e+00
@@ -57,6 +60,7 @@ III. F = 0.34: mass of the axial mode m_A in eV (w_0 = -0.82)	4.650473540568e-33
 III. F = 0.34: mass parameter m_ds = m_A/2 in eV (w_0 = -0.82)	2.325236770284e-33
 III. F = 0.34: mass parameter m_ds in units of H_0	1.617305500000e+00
 III. F = 0.34: height of the potential V_A0, fourth root in meV	2.333586300422e+00
+III. F = 0.34: chance delta/pi that a random starting angle is this close to the top (w_0 = -0.82)	1.039173794944e-01
 III. F = 0.34: ratio m_ds / k_max	9.663482108290e-62
 III. F = 0.34: coupling g with exp(-8 pi^2/g^2) = m_ds/k_max (estimate)	7.496683737816e-01
 III. F = 1.0: cutoff k_max / M_Pl  (k_max = F Mbar / 0.034411)	5.796663387232e+00
@@ -64,8 +68,29 @@ III. F = 1.0: mass of the axial mode m_A in eV (w_0 = -0.82)	2.194312712565e-33
 III. F = 1.0: mass parameter m_ds = m_A/2 in eV (w_0 = -0.82)	1.097156356283e-33
 III. F = 1.0: mass parameter m_ds in units of H_0	7.631210000000e-01
 III. F = 1.0: height of the potential V_A0, fourth root in meV	2.749065392406e+00
+III. F = 1.0: chance delta/pi that a random starting angle is this close to the top (w_0 = -0.82)	4.649206218161e-01
 III. F = 1.0: ratio m_ds / k_max	1.550293425816e-62
 III. F = 1.0: coupling g with exp(-8 pi^2/g^2) = m_ds/k_max (estimate)	7.448333331284e-01
+III. radiation today (photons and three kinds of massless neutrinos): Omega_rad	9.207133630169e-05
+III. axial mode as cold matter: Omega_A / [(m_A/H_0)^(1/2) (f_A theta_i/Mbar)^2]	3.277361639925e-04
+III. cold dark matter today: Omega_cdm	2.641565920278e-01
+III. m_A = 2e-20 eV: f_A theta_i / Mbar for which the axial mode is all of the cold dark matter	1.470042274695e-02
+III. m_A = 2e-20 eV: the same, f_A theta_i in GeV	3.580028061832e+16
+III. m_A = 2e-20 eV: cutoff k_max / M_Pl for theta_i = 1	8.521340231406e-02
+III. m_A = 2e-20 eV: mass parameter m_ds = m_A/2 over the cutoff (theta_i = 1)	9.612039740971e-48
+III. m_A = 3e-19 eV: f_A theta_i / Mbar for which the axial mode is all of the cold dark matter	7.469766209441e-03
+III. m_A = 3e-19 eV: the same, f_A theta_i in GeV	1.819129497529e+16
+III. m_A = 3e-19 eV: cutoff k_max / M_Pl for theta_i = 1	4.329972029745e-02
+III. m_A = 3e-19 eV: mass parameter m_ds = m_A/2 over the cutoff (theta_i = 1)	2.837459239504e-46
+III. m_A = 1e-17 eV: f_A theta_i / Mbar for which the axial mode is all of the cold dark matter	3.108760914610e-03
+III. m_A = 1e-17 eV: the same, f_A theta_i in GeV	7.570837589784e+15
+III. m_A = 1e-17 eV: cutoff k_max / M_Pl for theta_i = 1	1.802044057338e-02
+III. m_A = 1e-17 eV: mass parameter m_ds = m_A/2 over the cutoff (theta_i = 1)	2.272626482607e-44
+III. k_max = 1 keV: largest g_N for which gravity wins over the number repulsion	1.243718508246e-25
+III. k_max = 1 GeV: largest g_N for which gravity wins over the number repulsion	1.243718508246e-19
+III. k_max = 1.4e5 GeV: largest g_N for which gravity wins over the number repulsion	1.741205911544e-14
+III. k_max = 4.5e8 GeV: largest g_N for which gravity wins over the number repulsion	5.596733287106e-11
+III. k_max = M_Pl: largest g_N for which gravity wins over the number repulsion	1.518443489532e+00
 III. Lane-Emden function of index 3/2: first zero xi_1	3.653753735766e+00
 III. Lane-Emden function of index 3/2: xi_1^2 |theta'(xi_1)|	2.714055120115e+00
 III. constant C of M R^3 = C/(G^3 m^8) for four fermion modes	2.296723820085e+01
@@ -83,7 +108,11 @@ III. m_star = 1 GeV: w_E = k_F^2/(5 m_star^2) today	5.490199225602e-32
 III. m_star = 0.43 M_Pl: Fermi velocity k_F/m_star of the dark matter at its mean density today	5.771899179186e-41
 III. m_star = 0.43 M_Pl: w_E = k_F^2/(5 m_star^2) today	6.662964026938e-82
 III. k_max = 1 GeV: largest mass of a dark ball in solar masses	2.024213376229e+00
-III. k_max = 1.4e5 GeV: largest mass of a dark ball in solar masses	1.032761926648e-10
+III. k_max = 1 GeV: radius of that ball in metres	3.249069331324e+04
+III. k_max = 4.5e5 GeV: largest mass of a dark ball in solar masses	9.996115438168e-12
+III. k_max = 4.5e5 GeV: radius of that ball in metres	1.604478682135e-07
 III. k_max = 4.5e8 GeV: largest mass of a dark ball in solar masses	9.996115438168e-18
+III. k_max = 4.5e8 GeV: radius of that ball in metres	1.604478682135e-13
 III. k_max = M_Pl: largest mass of a dark ball in solar masses	1.358010779589e-38
+III. k_max = M_Pl: radius of that ball in metres	2.179746081803e-34
 agrees with the Rust values within the stated tolerances (1 = yes)	1

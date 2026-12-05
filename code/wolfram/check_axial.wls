@@ -65,6 +65,11 @@ If[$InstallationDirectory =!= "/Applications/Wolfram.app/Contents",
                mu^2 = 4 M^2        for Gam = 1_4 (x) tau_1, tau_2      (two heavy scalar modes);
          the first bracket gives a constant that the gap equation cancels, so mu is the mass of the mode.  The mixed
          trace of the axial and the amplitude mode vanishes (they do not mix).
+     A9  The axial mode as cold matter (used for the question whether it can be the dark matter).  A homogeneous field
+         phi(t) of mass m in a universe filled with radiation (Hubble rate 1/(2 t)) obeys phi'' + (3/(2 t)) phi' + m^2 phi = 0.
+         The solution that starts at rest at the value phi_i is  phi = phi_i Gamma(5/4) (2/(m t))^(1/4) J_{1/4}(m t)
+         (J: the Bessel function); and at late times its energy density (phi'^2 + m^2 phi^2)/2 tends to
+         (1/2) m^2 phi_i^2 Gamma(5/4)^2 Sqrt[2] (2/Pi) (m t)^(-3/2):  it falls like the density of cold matter.
    OUTPUT: reports/darkenergy/axial_wolfram.tsv (id, what, verdict)
    RUN: code/scripts/wolfram_run.sh code/wolfram/check_axial.wls   (from the top folder of the repository)
    =========================================================================== *)
@@ -159,6 +164,16 @@ Module[{m, u, kv = {k0, k1, k2v, k3}, pv = {p0, p1, p2v, p3}, M2, mop, cc, K2, K
    zeroQ[trOf[gP1, gP1] - expect[0]] && zeroQ[trOf[gP2, gP2] - expect[0]] &&
    zeroQ[trOf[gS1, gS1] - expect[4 M2]] && zeroQ[trOf[gS2, gS2] - expect[4 M2]] &&
    zeroQ[trOf[gS3, gP3]] && zeroQ[trOf[gP3, gS3]]]];
+
+(* ---- A9: the oscillating field in the radiation era ---- *)
+Module[{x, phi, eq, lim, energy, late},
+  phi = Gamma[5/4] (2/x)^(1/4) BesselJ[1/4, x];                       (* x = m t, phi_i = 1 *)
+  eq = FullSimplify[D[phi, {x, 2}] + (3/(2 x)) D[phi, x] + phi, x > 0];
+  lim = Limit[phi, x -> 0, Direction -> "FromAbove"];
+  energy = (D[phi, x]^2 + phi^2)/2;
+  late = N[(energy /. x -> 40000) 40000^(3/2), 30]/N[(1/2) Gamma[5/4]^2 Sqrt[2] (2/Pi), 30];
+  record["A9", "phi = phi_i Gamma(5/4) (2/(m t))^(1/4) J_{1/4}(m t) solves phi'' + (3/(2t)) phi' + m^2 phi = 0 and starts at phi_i; at late times its energy density is (1/2) m^2 phi_i^2 Gamma(5/4)^2 Sqrt[2] (2/Pi) (m t)^(-3/2) (checked at m t = 40000 to one part in 10^4)",
+   zeroQ[eq] && lim === 1 && Abs[late - 1] < 10^-4]];
 
 Export["reports/darkenergy/axial_wolfram.tsv", Prepend[results, {"id", "what", "verdict"}], "TSV"];
 Print["written reports/darkenergy/axial_wolfram.tsv"];

@@ -19,7 +19,7 @@ THE MARKDOWN THAT IS UNDERSTOOD (everything else is an error or plain text)
                            (may span several lines; "$$" must start a line)
     \\begin{...} ... \\end{...} on lines of their own     (copied unchanged:
                            used for numbered or aligned equations)
-    **bold**, *italic*, `code`
+    **bold**, *italic*, `code`   (a bold passage may contain $mathematics$ and `code`)
     "- " or "* " items     -> itemize (two-space indent = next level)
     "1. " items            -> enumerate
     pipe tables            | a | b |  with the line |---|---| under the header
@@ -118,6 +118,7 @@ def inline(s: str, where: str) -> str:
     """
     pieces = re.split(r"(\$[^$]+\$|`[^`]+`)", s)
     out = []
+    bold = False        # ** ... ** may enclose mathematics and code, so the state is kept across the pieces
     for p in pieces:
         if not p:
             continue
@@ -125,12 +126,19 @@ def inline(s: str, where: str) -> str:
             out.append(p)                                   # mathematics: unchanged
         elif p.startswith("`") and p.endswith("`"):
             # code (file names, commands): allow a line break after "_" and "/"
-            # inside code a dollar sign is a literal character (as in "$InstallationDirectory"), never mathematics
-            code = (escape_text(p[1:-1], where).replace("$", r"\$")
+            # inside code a dollar sign is a literal character (as in "$InstallationDirectory"), never mathematics;
+            # two hyphens stay two hyphens (as in "--release") and are not joined into a dash
+            code = (escape_text(p[1:-1], where).replace("$", r"\$").replace("--", "-{}-")
                     .replace(r"\_", r"\_\allowbreak{}").replace("/", r"/\allowbreak{}"))
             out.append(r"\texttt{" + code + "}")
         else:
-            out.append(text_markup(p, where))
+            for i, seg in enumerate(p.split("**")):
+                if i > 0:
+                    out.append("}" if bold else r"\textbf{")
+                    bold = not bold
+                out.append(text_markup(seg, where))
+    if bold:
+        raise ConversionError(f"a bold passage is opened with ** and not closed at {where}: {s[:80]}")
     return "".join(out)
 
 

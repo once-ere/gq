@@ -29,11 +29,14 @@ PART III.  Numbers in ordinary units.  Constants (standard values, typed here; t
 ones are those of the Planck 2018 analysis: H_0 = 67.4 km/s/Mpc, Omega_mat = 0.315, cold dark
 matter Omega_c h^2 = 0.120): see the code.  Printed: the Hubble rate in eV; the critical and the
 dark energy density; the cutoff k_max = F Mbar/(f_A/k_max), the mass of the mode m_A, the mass
-parameter m_ds = m_A/2 and the height of the potential that belong to each F; the gauge coupling
-for which exp(-8 pi^2/g^2) equals m_ds/k_max (an order-of-magnitude estimate, see the code);
+parameter m_ds = m_A/2 and the height of the potential that belong to each F; the chance that a
+random starting angle lies as close to the top as required; the gauge coupling for which
+exp(-8 pi^2/g^2) equals m_ds/k_max (an order-of-magnitude estimate, see the code); the axial mode
+as cold matter (the abundance of an oscillating field, and what it requires); the largest coupling
+g_N of dark fermion number for which gravity still wins over the repulsion of two dark spinors;
 the smallest mass of a dark spinor whose degenerate gas fits into a dwarf
 galaxy; the temperature of a zeugon gas allowed by the bound on extra radiation; the Fermi
-momentum of the dark matter today for several masses; the masses of the largest dark balls.
+momentum of the dark matter today for several masses; the masses and radii of the largest dark balls.
 
 USE:    python3 code/python/darkenergy.py       (standard library only)
         Run the Rust program "darkenergy" first: this program reads
@@ -250,11 +253,37 @@ def main():
         add(f"III. F = {f}: mass parameter m_ds = m_A/2 in eV (w_0 = -0.82)", m_ds)
         add(f"III. F = {f}: mass parameter m_ds in units of H_0", m_ds / h0)
         add(f"III. F = {f}: height of the potential V_A0, fourth root in meV", (c["v0"] * rho_crit) ** 0.25 * 1e3)
+        # the starting angle must lie within delta of the top; a random angle between 0 and 2 pi does so with the chance delta/pi
+        add(f"III. F = {f}: chance delta/pi that a random starting angle is this close to the top (w_0 = -0.82)", c["delta"] / math.pi)
         add(f"III. F = {f}: ratio m_ds / k_max", m_ds / k_max)
         # An order-of-magnitude estimate, not a result of the project: if the mass parameter were produced by the
         # instantons of dark isospin, it would be of the order k_max exp(-8 pi^2/g^2) (prefactor ignored); the
         # coupling g for which this equals the m_ds found above:
         add(f"III. F = {f}: coupling g with exp(-8 pi^2/g^2) = m_ds/k_max (estimate)", math.sqrt(8.0 * math.pi ** 2 / math.log(k_max / m_ds)))
+    # The axial mode as cold matter.  A field of mass m_A displaced by the angle theta_i from the bottom of its potential
+    # starts to oscillate when the Hubble rate falls below its mass; in the radiation era the exact solution (check A9 of
+    # check_axial.wls) gives today the density parameter
+    #     Omega_A = (4 Gamma(5/4)^2/(3 pi)) Omega_rad^(3/4) (m_A/H_0)^(1/2) (f_A theta_i/Mbar)^2
+    # (small angles; the number of radiation species is taken as today's, which is right for m_A below about 1e-17 eV).
+    k_boltzmann = 8.617333e-5            # eV per kelvin
+    t_cmb = 2.7255 * k_boltzmann         # temperature of the cosmic microwave background in eV
+    omega_gamma = (math.pi ** 2 / 15.0) * t_cmb ** 4 / rho_crit
+    omega_rad = omega_gamma * (1.0 + (7.0 / 8.0) * (4.0 / 11.0) ** (4.0 / 3.0) * 3.044)
+    coeff_mis = 4.0 * math.gamma(1.25) ** 2 / (3.0 * math.pi) * omega_rad ** 0.75
+    omega_cdm = 0.120 / 0.674 ** 2
+    add("III. radiation today (photons and three kinds of massless neutrinos): Omega_rad", omega_rad)
+    add("III. axial mode as cold matter: Omega_A / [(m_A/H_0)^(1/2) (f_A theta_i/Mbar)^2]", coeff_mis)
+    add("III. cold dark matter today: Omega_cdm", omega_cdm)
+    for label, m_a in (("2e-20 eV", 2.0e-20), ("3e-19 eV", 3.0e-19), ("1e-17 eV", 1.0e-17)):
+        f_theta = math.sqrt(omega_cdm / (coeff_mis * math.sqrt(m_a / h0)))     # f_A theta_i / Mbar
+        add(f"III. m_A = {label}: f_A theta_i / Mbar for which the axial mode is all of the cold dark matter", f_theta)
+        add(f"III. m_A = {label}: the same, f_A theta_i in GeV", f_theta * m_bar * 1e-9)
+        add(f"III. m_A = {label}: cutoff k_max / M_Pl for theta_i = 1", f_theta * m_bar / f_a / m_pl)
+        add(f"III. m_A = {label}: mass parameter m_ds = m_A/2 over the cutoff (theta_i = 1)", 0.5 * m_a / (f_theta * m_bar / f_a))
+    # The repulsion of two dark spinors by the gauge boson of dark fermion number, g_N^2/(4 pi r), against their
+    # gravitational attraction, m_star^2/(M_Pl^2 r): gravity wins if g_N < sqrt(4 pi) m_star/M_Pl, m_star = 0.428345 k_max.
+    for label, kmax_ev in (("1 keV", 1.0e3), ("1 GeV", 1.0e9), ("1.4e5 GeV", 1.4e14), ("4.5e8 GeV", 4.5e17), ("M_Pl", m_pl)):
+        add(f"III. k_max = {label}: largest g_N for which gravity wins over the number repulsion", math.sqrt(4.0 * math.pi) * 0.428345 * kmax_ev / m_pl)
     # The degenerate gas of dark spinors in a dwarf galaxy.  A cold, non-relativistic Fermi gas of particles of mass m
     # with g = 4 modes has the pressure P = K rho^(5/3), K = (1/5)(6 pi^2/g)^(2/3)/m^(8/3); a ball of it held together
     # by its own (Newtonian) gravity obeys M R^3 = C/(G^3 m^8) with
@@ -290,8 +319,10 @@ def main():
     # the largest dark ball: M_max = 1.240691 M_Pl^3/k_max^2 (a result of the project: the largest mass of a ball of the
     # superfluid in hydrostatic equilibrium, computed by three agreeing programs)
     mmax = 1.240691
-    for label, kmax_ev in (("1 GeV", 1.0e9), ("1.4e5 GeV", 1.4e14), ("4.5e8 GeV", 4.5e17), ("M_Pl", m_pl)):
+    rmax = 13.486398                     # its radius in units M_Pl/k_max^2 (same computation)
+    for label, kmax_ev in (("1 GeV", 1.0e9), ("4.5e5 GeV", 4.5e14), ("4.5e8 GeV", 4.5e17), ("M_Pl", m_pl)):
         add(f"III. k_max = {label}: largest mass of a dark ball in solar masses", mmax * m_pl ** 3 / kmax_ev ** 2 / m_sun_ev)
+        add(f"III. k_max = {label}: radius of that ball in metres", rmax * m_pl / kmax_ev ** 2 * hbar_c_ev_m)
 
     ok = worst <= 1.0
     with open(root / "darkenergy" / "results_python.tsv", "w", encoding="utf-8") as fh:

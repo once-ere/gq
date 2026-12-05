@@ -27,7 +27,7 @@ If[$InstallationDirectory =!= "/Applications/Wolfram.app/Contents",
    redshift 99 to today, for the displacement and the height that the Rust program found for a present equation
    of state -0.82; the present equation of state and the present Hubble rate are compared with the Rust program.
    OUTPUT: reports/darkenergy/results_wolfram.tsv; figures/fig_axial_potential, fig_dark_energy_w,
-           fig_w0_wa (each .pdf and .png)
+           fig_w0_wa, fig_axial_start (each .pdf and .png)
    RUN (after the Rust program, whose tables it reads):
         code/scripts/wolfram_run.sh code/wolfram/darkenergy.wls   (from the top folder of the repository)
    =========================================================================== *)
@@ -91,7 +91,7 @@ fig1 = Show[
     FrameTicks -> {{Automatic, None}, {{{0, "0"}, {Pi/4, "\[Pi]/4"}, {Pi/2, "\[Pi]/2"}, {3 Pi/4, "3\[Pi]/4"}, {Pi, "\[Pi]"}}, None}},
     FrameLabel -> {lab[Row[{"angle ", "\[Alpha]", " between the scalar and the pseudoscalar order parameter"}]],
       lab[Row[{"potential of the angle / (8 ", Subscript[it["f"], "A"]^2, " ", Subscript[it["m"], "ds"]^2, ")"}]]},
-    PlotLegends -> Placed[LineLegend[{lab[Row[{"leading formula  ", Cos["\[Alpha]"]^2}]]}], {0.5, 0.88}], LabelStyle -> Directive[Black, 12], ImageSize -> 520],
+    PlotLegends -> Placed[LineLegend[{lab[Row[{"leading formula  ", Cos["\[Alpha]"]^2}]]}], {0.5, 0.88}], LabelStyle -> Directive[Black, 12], ImageSize -> 520, ImagePadding -> {{78, 14}, {58, 10}}],
    ListPlot[Transpose[{ac[[All, 1]], ac[[All, 2]]/top}], PlotStyle -> Directive[Black, PointSize[0.014]]],
    Graphics[{Black, Text[lab[Row[{"dots: exact one-loop potential, ", Subscript[it["m"], "ds"], " = 0.05 ", Subscript[Style["k", FontFamily -> "Helvetica"], "max"]}]], {Pi/2, 0.76}]}]];
 Export["figures/fig_axial_potential.pdf", fig1]; Export["figures/fig_axial_potential.png", fig1, ImageResolution -> 200];
@@ -104,7 +104,7 @@ fig2 = Show[
     PlotRange -> {{0, 3}, {-1.01, -0.8}},
     FrameLabel -> {lab[Row[{"redshift ", it["z"]}]], lab[Row[{"equation of state of the axial mode  ", Subscript[it["w"], "de"]}]]},
     PlotLegends -> Placed[LineLegend[Table[lab[Row[{Subscript[it["f"], "A"], " = ", fsLabel[[ii]], " ", OverBar[it["M"]], "  (", Subscript[Style["k", FontFamily -> "Helvetica"], "max"], " = ", ToString[NumberForm[fs[[ii]] kmaxPerF, {3, 2}]], " ", Subscript[it["M"], "Pl"], ")"}]], {ii, Length[fs]}]], {0.68, 0.7}],
-    LabelStyle -> Directive[Black, 12], ImageSize -> 520],
+    LabelStyle -> Directive[Black, 12], ImageSize -> 520, ImagePadding -> {{78, 14}, {58, 10}}],
    ListPlot[Flatten[curvesOwn, 1], PlotStyle -> Directive[Black, PointSize[0.014]]]];
 Export["figures/fig_dark_energy_w.pdf", fig2]; Export["figures/fig_dark_energy_w.png", fig2, ImageResolution -> 200];
 (* figure 3: the plane of the two fitted parameters; observational values from the abstract of DES Collaboration, arXiv:2605.27221 (2026) *)
@@ -112,12 +112,25 @@ tracks = Table[SortBy[Select[table, Abs[#[[1]] - ff] < 10^-9 &][[All, {6, 7}]], 
 obs = {{-0.84, -0.53, 0.07, 0.06, 0.28, 0.33}, {-0.82, -0.63, 0.05, 0.05, 0.18, 0.21}};   (* w0, wa, minus and plus errors of w0, minus and plus errors of wa *)
 cross[{w0_, wa_, m0_, p0_, ma_, pa_}, style_] := {style, Line[{{w0 - m0, wa}, {w0 + p0, wa}}], Line[{{w0, wa - ma}, {w0, wa + pa}}], PointSize[0.016], Point[{w0, wa}]};
 fig3 = Show[
-   ListLinePlot[tracks, PlotStyle -> styles, PlotMarkers -> {Automatic, 7}, Frame -> True, PlotRange -> {{-1.02, -0.68}, {-0.95, 0.08}},
+   ListLinePlot[tracks, PlotStyle -> styles, PlotMarkers -> {Automatic, 7}, Frame -> True, PlotRange -> {{-1.02, -0.56}, {-0.95, 0.08}},
     FrameLabel -> {lab[Row[{"fitted  ", Subscript[it["w"], "0"]}]], lab[Row[{"fitted  ", Subscript[it["w"], it["a"]]}]]},
-    PlotLegends -> Placed[LineLegend[Table[lab[Row[{Subscript[it["f"], "A"], " = ", fsLabel[[ii]], " ", OverBar[it["M"]]}]], {ii, Length[fs]}]], {0.84, 0.77}],
-    LabelStyle -> Directive[Black, 12], ImageSize -> 520],
+    PlotLegends -> Placed[LineLegend[Table[lab[Row[{Subscript[it["f"], "A"], " = ", fsLabel[[ii]], " ", OverBar[it["M"]]}]], {ii, Length[fs]}]], {0.825, 0.77}],
+    LabelStyle -> Directive[Black, 12], ImageSize -> 520, ImagePadding -> {{78, 14}, {58, 10}}],
    Graphics[{cross[obs[[1]], Directive[GrayLevel[0.45], AbsoluteThickness[1.5]]], cross[obs[[2]], Directive[Black, AbsoluteThickness[1.5]]],
      Black, Text[lab["DES + DESI"], {-0.925, -0.50}], Text[lab["DES + DESI + CMB"], {-0.742, -0.69}],
      PointSize[0.02], Point[{-1, 0}], Text[lab["cosmological constant"], {-0.925, 0.035}]}]];
 Export["figures/fig_w0_wa.pdf", fig3]; Export["figures/fig_w0_wa.png", fig3, ImageResolution -> 200];
-Print["written figures/fig_axial_potential, fig_dark_energy_w, fig_w0_wa (.pdf and .png)"];
+(* figure 4: how close to the top of its potential the angle must start, against the cutoff *)
+targets = {-0.95, -0.9, -0.82, -0.7};
+startTracks = Table[SortBy[Map[{#[[1]] kmaxPerF, #[[3]]} &, Select[table, Abs[#[[2]] - ww] < 10^-9 &]], First], {ww, targets}];
+styles4 = {Directive[blue, AbsoluteThickness[2]], Directive[verm, AbsoluteThickness[2], Dashed], Directive[green, AbsoluteThickness[2], DotDashed],
+   Directive[Black, AbsoluteThickness[1.3]]};
+fig4 = ListLogLogPlot[startTracks, Joined -> True, PlotStyle -> styles4, PlotMarkers -> {Automatic, 7}, Frame -> True,
+   PlotRange -> {{0.2, 8}, {10^-8, 5}},
+   FrameLabel -> {lab[Row[{"cutoff  ", Subscript[Style["k", FontFamily -> "Helvetica"], "max"], " / ", Subscript[it["M"], "Pl"]}]],
+     lab[Row[{"starting displacement  ", Subscript["\[Delta]", "A"], "  from the top (radian)"}]]},
+   PlotLegends -> Placed[LineLegend[Table[lab[Row[{"present ", Subscript[it["w"], "de"], " = ", ToString[NumberForm[targets[[ii]], {3, 2}]]}]], {ii, 4}]], {0.72, 0.3}],
+   GridLines -> {{1.}, None}, GridLinesStyle -> Directive[GrayLevel[0.6], Dashed],
+   LabelStyle -> Directive[Black, 12], ImageSize -> 520, ImagePadding -> {{78, 14}, {58, 10}}];
+Export["figures/fig_axial_start.pdf", fig4]; Export["figures/fig_axial_start.png", fig4, ImageResolution -> 200];
+Print["written figures/fig_axial_potential, fig_dark_energy_w, fig_w0_wa, fig_axial_start (.pdf and .png)"];

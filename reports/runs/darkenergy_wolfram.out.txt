@@ -14,4 +14,4 @@ II. F = 1.: h^2 today                                         0.999999995965535 
 AGREES WITH THE RUST PROGRAM: True
 
 RegisterFormat::interr: An internal error occurred: ImageMetadataTools could not be installed.
-written figures/fig_axial_potential, fig_dark_energy_w, fig_w0_wa (.pdf and .png)
+written figures/fig_axial_potential, fig_dark_energy_w, fig_w0_wa, fig_axial_start (.pdf and .png)
