@@ -1,0 +1,1 @@
+audit_extract: a474b97055dec4962: report of 30 lines after 142 seconds; written: reports/audit/round4/NEW_HARD_RULES_provenance.record.txt

@@ -1,0 +1,257 @@
+PART 1 OF 1 of the document NEW_HARD_RULES_provenance.md, as it is printed (for the separate reviewers of hard rule E5 of PROJECT gq).
+Written by code/python/audit_parts.py. Long records and the rows of inventory tables are left out; each such place is marked.
+==============================================================================================================
+# Provenance of the file "NEW HARD RULES.md": the HARD RULES of PROJECT gq as the owner adopted them on 5 December 2026
+Author: PROJECT gq (for Patrick Lee Nash, Ph.D.)
+Date: 5 December 2026, version 2 (version 2 settles the findings of the reading by a separate reviewer; Section 9)
+
+## 1. What this file is
+
+The file `NEW HARD RULES.md` at the top of the repository holds the HARD RULES of PROJECT gq in the form that the
+owner of the project adopted on 5 December 2026. He ordered the file for his records. The present file is its
+provenance file: it prints the rules, the owner's order, the program that wrote the file from the records with its
+output, the script that made the LaTeX and PDF forms, a program that prints every further fact that this file
+states, and the reading of version 1 by a separate reviewer with what was done about each finding. What this file
+cannot show is said in Section 8.
+
+**Who is who.** *The owner*: Patrick Lee Nash, Ph.D., who sets the rules and the task of the project. *The
+assistant*: Claude, the AI system that did the work of the project on 4 and 5 December 2026 and wrote this file.
+*The coordinator*: a second session of the same AI system, which speaks with the owner in the chat of the project
+and passes his messages on to the assistant. *The record of the session*: the file in which the application that
+runs the assistant keeps every message that the assistant received and every answer of a tool, with the times; it
+lies outside the repository. *The data files of the messages*: `reports/handoff/owner_messages.json` and
+`reports/handoff/owner_chat_messages.json`, into which two programs of the repository copied the owner's messages
+from that record, unchanged. Times are in Coordinated Universal Time (UTC) on 5 December 2026.
+
+**The rules, word for word** (the file `NEW HARD RULES.md`):
+
+<!-- GQ:FILE NEW HARD RULES.md -->
+File `NEW HARD RULES.md`:
+
+```
+lines    127
+bytes    6013
+sha256   b6aaf37d37bc3d5e1416e6d6b259c699cc87f592fb1c93a7845b9512a79fa9cd
+```
+
+[LEFT OUT OF THIS COPY: a record of 127 lines that the document prints here unchanged (a text of the owner, a file of the repository or the output of a program). A record is not a statement of the document.]
+<!-- GQ:END -->
+
+## 2. The order of the owner
+
+The owner's order is the fourth of the following five messages, which a program took from the data file of the
+messages (the other four are orders about the handoff to GPT 6.2 Sol):
+
+<!-- GQ:FILE reports/handoff/provenance_orders.txt -->
+File `reports/handoff/provenance_orders.txt`:
+
+```
+lines    39
+bytes    4234
+sha256   a75b826b13285b2c1ed64cb9275b7e393e61477ab3edb8dcaa9c1505a2b1d6e0
+```
+
+[LEFT OUT OF THIS COPY: a record of 39 lines that the document prints here unchanged (a text of the owner, a file of the repository or the output of a program). A record is not a statement of the document.]
+<!-- GQ:END -->
+
+His words "remove the part 'Each rule ends with the old rule numbers it comes from'" refer to the coordinator's answer
+of point 5 of Section 3, in which that sentence stood and every rule ended with a mark of the old rule numbers. The
+assistant read the order as: remove that sentence and the marks. Point F1 of the output of Section 7 shows that the
+file contains neither.
+
+## 3. Where the text of the rules comes from
+
+The facts in this section are printed by the program of Section 7 (points F2 and F3 of its output).
+
+1. The task of the project, of 4 December 2026, begins with HARD RULES numbered 0 to 10.
+2. After the owner's message in the chat of 14:34:23 UTC, which asked how to eliminate errors like "I wrote that
+   without computing it, and it is false", the coordinator proposed six further rules to him; at 14:54:54 UTC the
+   owner adopted them ("please add these six rules to the project instructions, and revise the handoff to GPT so that
+   these rules are included").
+3. At 14:58:02 UTC the owner wrote his rules as one list, with the headings numbered 0 to 16.
+4. At 15:03:00 UTC he asked the coordinator for a new form of that list ("refine and refactor the following HARD
+   RULES, such that the new rules are equivalent to the old").
+5. The coordinator answered in the chat with a set in five sections, A to E, in which the rules carried marks of the
+   form "[old 6]" that named the old rules they came from, together with the sentence that the owner names in his
+   order.
+6. At 15:12:21 UTC the owner adopted that set with the removal of the marks (Section 2), and the coordinator passed
+   the text without the marks on to the assistant.
+
+The text of the rules was thus written by the coordinator on the owner's order, from his rules, and adopted by him.
+
+## 4. How the file was written
+
+The text was not typed by hand. The following program takes it from the record of the session in two ways and
+writes the file only if both give the same text. Way 1 is the text that the coordinator passed on to the assistant
+between the lines `=====BEGIN=====` and `=====END=====`; the program decodes the HTML entities of that message,
+removes the indentation common to its lines and the white space at the ends of the lines, and removes empty lines
+at its beginning and end. Way 2 is the coordinator's answer in the chat, as the tool of the application that returns
+the messages of the chat gave it; the program takes the block of that answer that is fenced by three grave accents,
+deletes the marks of the form " [old ...]" at the ends of its lines, and removes the white space at the ends of the
+lines and empty lines at its beginning and end. Both texts were written by the coordinator: they are two copies in
+two places of the record, not the work of two authors. The program, complete:
+
+<!-- GQ:FILE code/python/rules_file.py -->
+File `code/python/rules_file.py`:
+
+```
+lines    89
+bytes    4362
+sha256   cd812fd2ae6e4eebcc5d72b7131e87582bbed430ce0c443d5457d99fabbee522
+```
+
+[LEFT OUT OF THIS COPY: a record of 89 lines that the document prints here unchanged (a text of the owner, a file of the repository or the output of a program). A record is not a statement of the document.]
+<!-- GQ:END -->
+
+The command, in which RECORD stands for the file of the record of the session (it lies outside the repository; its
+name is the identifier of the session; it grows while the session runs, so that no fingerprint of it at the time of
+the run exists), and the two lines that it printed, which the assistant saved in the file
+`reports/handoff/rules_file.out.txt`:
+
+```
+python3 code/python/rules_file.py RECORD "NEW HARD RULES.md"
+```
+
+<!-- GQ:FILE reports/handoff/rules_file.out.txt -->
+File `reports/handoff/rules_file.out.txt`:
+
+```
+lines    2
+bytes    175
+sha256   5b1a5829b4d34846270d6b9441ff167a1ad41931dc378e9b118a50cab86479fe
+```
+
+~~~~
+rules_file: the two sources agree: 127 lines, 6013 characters, SHA-256 b6aaf37d37bc3d5e1416e6d6b259c699cc87f592fb1c93a7845b9512a79fa9cd
+rules_file: written: NEW HARD RULES.md
+~~~~
+<!-- GQ:END -->
+
+The SHA-256 fingerprint that the program printed is the fingerprint of the file in the repository and of the copy in
+the owner's folder `download/2/` (point F4 of the output of Section 7), which also prints the commit that added the
+file, d7d6995, with its time.
+
+## 5. The LaTeX and PDF forms
+
+Rule C4 demands a LaTeX and a PDF form of every Markdown file. The converter of the project,
+`code/python/md2tex.py`, stops at a second line of the form "# ..." in a file, and the rule file has two such lines,
+its first and its last (point F6 of Section 7). The following script therefore converts a copy with another name, in
+which only the last line is written in bold type, and copies the results back under the names of the rule file
+(point F5 of Section 7 prints the one line in which the copy differs). The script, complete:
+
+<!-- GQ:FILE code/scripts/build_rules_file.sh -->
+File `code/scripts/build_rules_file.sh`:
+
+```
+lines    31
+bytes    1918
+sha256   4d05dfd34c9dd0b301b2dd1468b7c756d38db18fdd053a11cba89cbcc6623a65
+```
+
+[LEFT OUT OF THIS COPY: a record of 31 lines that the document prints here unchanged (a text of the owner, a file of the repository or the output of a program). A record is not a statement of the document.]
+<!-- GQ:END -->
+
+The number of pages of the PDF form, and the number of warnings of too wide lines in the log of its last build, are
+point F7 of Section 7; the one warning concerns the line that names the working folder, whose long name LaTeX does
+not break.
+
+## 6. The reading by a separate reviewer of version 1 (rule E5)
+
+Version 1 of this file was read by a separate reviewer, which received only the printed text of version 1 and the
+ledger extract for it (the ledger had no row for it). The reviewer ran 953 seconds, longer than the limit of rule A5;
+that is recorded in the provenance note T3 of the repository. Its brief and its report, word for word, from the
+record of the session (in this copy one dash outside ASCII is written as two hyphens, as its first line says):
+
+<!-- GQ:FILE reports/audit/NEW_HARD_RULES_provenance.audit_1.ascii.txt -->
+File `reports/audit/NEW_HARD_RULES_provenance.audit_1.ascii.txt`:
+
+```
+lines    130
+bytes    16125
+sha256   84219057932de82c12dce5c7bd723414ea4970537604fc0f0aec4758e7a55ab1
+```
+
+[LEFT OUT OF THIS COPY: a record of 130 lines that the document prints here unchanged (a text of the owner, a file of the repository or the output of a program). A record is not a statement of the document.]
+<!-- GQ:END -->
+
+What was done about each of the 26 findings:
+
+| finding | what was done |
+|:--|:--|
+| 1 (the number of sections and of rules) | printed by the program of Section 7 (F1) |
+| 2 ("complete in itself") | the rules are printed in Section 1; Section 8 says what this file cannot show |
+| 3 (the order "printed from the chat") | the order is printed from the data file of the messages (Section 2) |
+| 4 (eleven rules 0 to 10) | printed by the program (F2) |
+| 5 (seven clock times) | the times of the owner's messages are printed by the program (F3); the times of the coordinator's messages were left out, because no program of the repository prints them |
+| 6 (the list 0 to 16) | printed by the program (F2) |
+| 7 ("every rule ended with a mark") | reworded: the rules carried such marks, and the program deletes every mark at the end of a line |
+| 8 (no sentence and no mark in the file) | the reading of the order is stated as a reading (Section 2); the program prints that the file contains neither (F1) |
+| 9 ("the assistant did not type the text") | the fingerprint of the file is printed by the program (F1, F4) and is the one that the writing program printed |
+| 10 ("two independent ways") | reworded: two copies in two places of the record, both written by the coordinator (Section 4) |
+| 11 ("character for character") | the changes that the program makes to each text before it compares them are listed (Section 4) |
+| 12 (the record not identified; the output file) | the record is described, with the reason why it has no fingerprint; the saved output file is named (Section 4) |
+| 13 ("run twice") | removed: no record of the second run is printed |
+| 14 (commit, sending, copy) | the commit with its time, and the fingerprint of the copy in `download/2/`, are printed by the program (F4); the sending to the owner is the message in the thread, outside the repository |
+| 15 (the rule that demands the LaTeX and PDF forms) | named (rule C4) and printed in Section 1 |
+| 16 (the converter and the second title line) | the converter was run on the rule file; its message is printed (F6) |
+| 17 (file names with spaces) | removed |
+| 18 ("no word of the rules is changed") | the converted copy differs from the rule file in one line, which the program prints (F5) |
+| 19 (pages and a too wide line) | printed by the program (F7) |
+| 20 (the tools) | the tools that were used are printed by the program (F8); the list of the tools of the whole project is no longer printed here |
+| 21 (the coordinator's answer that nothing was dropped or added) | removed: the coordinator's answer is not printed in the repository |
+| 22 ("adopted the set as it stands") | corrected: he adopted it with the removal of the marks (Sections 2 and 3) |
+| 23 ("a record of the owner's words") | corrected: the text was written by the coordinator on his order and adopted by him (Section 3) |
+| 24 ("it makes no statement of physics") | reworded (Section 8) |
+| 25 ("contains no claim") | reworded: the gate finds no claim in this file and passes; the script that builds this file runs the gate first and builds nothing otherwise |
+| 26 (the reliance on the tool of the chat) | stated as a limit (Section 8) |
+
+## 7. The facts, printed by a program
+
+The program:
+
+<!-- GQ:FILE code/python/rules_provenance_facts.py -->
+File `code/python/rules_provenance_facts.py`:
+
+```
+lines    113
+bytes    6953
+sha256   34bbc2e59e66edc682a62283456125703dd3f4ad9f53f734f4cfed24c7cec0b0
+```
+
+[LEFT OUT OF THIS COPY: a record of 113 lines that the document prints here unchanged (a text of the owner, a file of the repository or the output of a program). A record is not a statement of the document.]
+<!-- GQ:END -->
+
+The command and its output:
+
+```
+python3 code/python/rules_provenance_facts.py > reports/handoff/rules_provenance_facts.out.txt
+```
+
+<!-- GQ:FILE reports/handoff/rules_provenance_facts.out.txt -->
+File `reports/handoff/rules_provenance_facts.out.txt`:
+
+```
+lines    31
+bytes    2561
+sha256   66256534b43c499f0f6dc433bee3faf798ff7d1f535971ea1c17d114f2227213
+```
+
+[LEFT OUT OF THIS COPY: a record of 31 lines that the document prints here unchanged (a text of the owner, a file of the repository or the output of a program). A record is not a statement of the document.]
+<!-- GQ:END -->
+
+## 8. What this file cannot show
+
+1. That the owner's messages and the coordinator's texts are what the owner wrote and read: they rest on the record
+   of the session and on the answers of the tool that returns the messages of the chat. The record lies outside the
+   repository; only the owner can compare the texts with what he saw.
+2. The rule file is the text of the rules, not a document of the project's own statements; it is therefore not sent
+   through the build gate of the claims. This provenance file is: the gate finds no claim in it and passes.
+3. The comparison of the refactored rules with the rules 0 to 16, rule by rule, was the coordinator's work, at the
+   owner's request; the assistant did not repeat it.
+
+## 9. What version 2 changed
+
+Version 1 (commit 87c6caf) stated numbers, times and facts of the history of the file that nothing in it printed, and
+some of its sentences went beyond what the records show. A separate reviewer found 26 such places (Section 6).
+Version 2 prints the rules, the order, a program that prints every further fact from its source, and the reviewer's
+report with what was done about each finding.

@@ -1377,7 +1377,7 @@ provenance file, and the rule file are not in the table. The last column says wh
 | file (each exists as `.md`, `.tex` and `.pdf`) | what it is | version | pages | frozen |
 |:--|:--|:--|:--|:--|
 | `HANDOFF` | Handoff of PROJECT gq: how to continue | 9 | 13 | yes |
-| `NEW_HARD_RULES_provenance` | Provenance of the file "NEW HARD RULES.md": the HARD RULES of PROJECT gq as the owner adopted them on 5 December 2026 | 2 | 18 | no |
+| `NEW_HARD_RULES_provenance` | Provenance of the file "NEW HARD RULES.md": the HARD RULES of PROJECT gq as the owner adopted them on 5 December 2026 | 2 | 21 | no |
 | `TASK_RECORD` | Task record of PROJECT gq | 10 | 14 | yes |
 | `docs/MASTER_provenance` | MASTER provenance of PROJECT gq: the symbols of the input files, their identification, and the unique symbols of gq | 11 | 29 | yes |
 | `docs/S1_dark_sector` | The dark spinor, its gauge group, its potential, and the two symmetry breakings | 9 | 87 | yes |
@@ -1533,6 +1533,7 @@ fcea655  2026-12-05 15:42  Handoff to GPT 6.2 Sol, version 3 under the hard rule
 dd3db16  2026-12-05 16:23  Handoff to GPT 6.2 Sol, version 4 (work in progress): corrected after the first reading by ten separate reviewers; second reading not yet done
 842450e  2026-12-05 16:43  Handoff to GPT 6.2 Sol, version 4, and the instructions for its use (third reading by separate reviewers under way)
 4458c9e  2026-12-05 16:53  Handoff to GPT 6.2 Sol, version 4, and the instructions for its use: third reading by separate reviewers settled
+da4321c  2026-12-05 16:57  Provenance of the rule file, version 2: the 26 findings of its separate reviewer settled (reading of version 2 under way)
 ~~~~
 
 **6.6 What is in the repository but unfinished.** The Rust program `code/rust/pair_cutoff` with its three output

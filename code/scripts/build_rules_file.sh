@@ -5,13 +5,14 @@
 #
 # WHY A SCRIPT OF ITS OWN.  The file is the owner's text and must stay exactly
 # as he adopted it.  It differs from the documents of the project in two ways
-# that the converter code/python/md2tex.py does not accept: its last line is a
-# second line of the form "# ...", and its name contains spaces, which the
-# LaTeX tools handle badly.  This script therefore works on a copy with another
-# name, in which only that last line is written as a line in bold type, and
-# copies the results back under the name of the file.  No word is changed.
-# The file is not sent through the build gate of the claims: it is the text of
-# the rules themselves, a record, and it makes no statement of physics.
+# that matter for the build: its last line is a second line of the form
+# "# ...", which the converter code/python/md2tex.py refuses, and its name
+# contains spaces.  This script therefore works on a copy with a name without
+# spaces, in which only that last line is written as a line in bold type, and
+# copies the results back under the name of the file.  The copy differs from the
+# file only in that last line.  The file is not sent through the build gate of
+# the claims: it is the text of the rules, not a document of the project's own
+# statements.
 #
 # USE (from the top folder of the repository):  code/scripts/build_rules_file.sh
 # -----------------------------------------------------------------------------

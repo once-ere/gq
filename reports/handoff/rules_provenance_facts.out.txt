@@ -23,6 +23,8 @@ F5  the converted copy build/rules/NEW_HARD_RULES.md: 127 lines against 127; lin
 F6  the converter on the rule file itself: md2tex: a second '# ' title at NEW HARD RULES.md:127; use '## ' for sections
     lines of the rule file that begin with '# ': [1, 127]
 F7  NEW HARD RULES.pdf: 3 pages; warnings of too wide lines in the log of its last build: 1
+    the warning: Overfull \hbox (4.57141pt too wide) in paragraph at lines 30--31
+    the line it concerns begins: \T1/lmr/m/n/10.95 A1. Work-ing di-rec-tory. Your work-ing di-rec-tory for this  project is "/Users/n
 F8  tools:
     python3   Python 3.15.2
     git       git version 2.54.0 (Apple Git-157)

@@ -5,12 +5,12 @@ rules_file.py  --  PROJECT gq: write the file "NEW HARD RULES.md" from the recor
 WHY THIS PROGRAM EXISTS
     On 5 December 2026 the owner of the project adopted a refactored set of his HARD RULES (sections A
     to E) and ordered a Markdown file "NEW HARD RULES.md" with that set, for his records.  The set was
-    written by the coordinator of the project in the chat of the project (15:03:30 UTC), where each
-    rule ended with the numbers of the old rules it came from; the owner adopted it without those
+    written by the coordinator of the project in the chat of the project (15:03:30 UTC), where the
+    rules carried marks with the numbers of the old rules they came from; the owner adopted it without those
     numbers (15:12:21 UTC), and the coordinator passed the text without them on to the assistant
     (15:12:58 UTC).  A text typed again by hand could differ from the adopted one.  This program takes
-    the text from the record of the assistant's session in two independent ways and writes the file
-    only if both give the same text:
+    the text from two places of the record of the assistant's session (both written by the coordinator)
+    and writes the file only if both give the same text:
       way 1  the text that the coordinator passed on, between its lines =====BEGIN===== and =====END=====;
       way 2  the text of the coordinator's message in the chat of the project, as the tool of the
              application returned it, with the marks " [old ...]" at the ends of the rules removed.

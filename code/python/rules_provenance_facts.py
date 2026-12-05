@@ -106,6 +106,12 @@ pages = re.search(r"Pages:\s+(\d+)", info)
 log = Path("build/rules/NEW_HARD_RULES.log")
 over = log.read_text(encoding="latin-1").count("Overfull") if log.is_file() else None
 print("F7  NEW HARD RULES.pdf: %s pages; warnings of too wide lines in the log of its last build: %s" % (pages.group(1) if pages else "?", over))
+if log.is_file():
+    lines = log.read_text(encoding="latin-1").split("\n")
+    for i, ln in enumerate(lines):
+        if ln.startswith("Overfull"):
+            print("    the warning: %s" % ln.strip()[:100])
+            print("    the line it concerns begins: %s" % " ".join(lines[i + 1:i + 3]).strip()[:100])
 
 print("F8  tools:")
 for cmd in (["python3", "--version"], ["git", "--version"], ["pdfinfo", "-v"], ["latexmk", "-v"], ["pdflatex", "--version"]):

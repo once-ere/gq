@@ -1,0 +1,49 @@
+PROJECT gq: record of a separate reviewer (hard rule E5), taken from the record of the session by
+code/python/audit_extract.py; the brief and the report are unchanged.
+
+reviewer (name given by the application): a474b97055dec4962
+short description given at the start:      Facts read: rules provenance v2
+started:                                   2026-12-05T16:57:32 UTC
+report arrived:                            2026-12-05T16:59:54 UTC
+seconds from the start to the report:      142
+
+============================== THE BRIEF ==============================
+
+You are a separate reviewer for PROJECT gq. First read the file /Users/nsh/Developer/github/gq/code/audit/brief_facts.txt and follow it exactly, above all its strict limits (work only inside /Users/nsh/Developer/github/gq, read-only commands, never wolframscript, never open the owner's input files at the top of the folder: the PDF files, the .nb notebooks, context_M31.* and prompt*.txt).
+TEXT = /Users/nsh/Developer/github/gq/reports/audit/round4/NEW_HARD_RULES_provenance.part1.txt (version 2 of the provenance file of the rule file "NEW HARD RULES.md"; long listings are left out of this copy and marked). You may read the files that it names in code/ and reports/handoff/, and "NEW HARD RULES.md".
+SECTIONS = all. Report every statement that the repository or the printed outputs do not bear out, every number or time that nothing printed supports, every place where the text contradicts itself, and every place where it refers the reader to another file for a definition, a symbol or an equation. For Section 6, test whether the table of the 26 findings states truthfully what was done.
+REPORT = /Users/nsh/Developer/github/gq/reports/audit/round4/NEW_HARD_RULES_provenance.report.txt
+You have 360 seconds from now; a timer will stop you without warning. Write to REPORT early and often, as the brief says.
+
+============================== THE REPORT =============================
+
+done
+
+I finished the review of reports/audit/round4/NEW_HARD_RULES_provenance.part1.txt (all sections) within the time. The full report is in /Users/nsh/Developer/github/gq/reports/audit/round4/NEW_HARD_RULES_provenance.report.txt. It has an addendum after the first END OF REPORT line and ends with a second END OF REPORT line.
+
+**Six findings the repository does not bear out:**
+1. **Section 2 contradicts its own correction.** It still says that in the coordinator's answer "every rule ended with a mark of the old rule numbers". The table says finding 7 was reworded to "the rules carried such marks", and nothing printed supports "every rule".
+2. **Section 3 over-claims.** It says "The facts in this section are printed by the program of Section 7 (F2 and F3)". F3 prints only the owner's five messages. The coordinator's six proposed rules, the set A to E with "[old 6]" marks, and the passing on of the text are printed nowhere.
+3. **Sections 1 and 9 over-claim.** They say a program "prints every further fact". The facts in findings 2 and 4 and the "953 seconds" of Section 6 are not in F1 to F8. The 953 seconds is backed only by note T3, provenance/timeouts/T3_reviewers.md.
+4. **Section 5: right, but not printed.** "The one warning concerns the line that names the working folder" is correct according to build/rules/NEW_HARD_RULES.log (line 639, at rule A1). F7 prints only the count.
+5. **Table rows 7, 10, 17, 18 and 24.** The wording these rows say was removed or reworded is still in the two files printed "complete":
+   - build_rules_file.sh, lines 8 to 14: "name contains spaces", "No word is changed.", "makes no statement of physics".
+   - rules_file.py, line 9 ("rule ended with the numbers of the old rules") and line 12 ("two independent ways").
+6. **"Deletes every mark" is broader than the code.** rules_file.py line 73 removes only marks whose content is digits, commas and spaces: `re.sub(r" \[old [0-9, ]+\]$", "", block, flags=re.M)`.
+
+**Found correct:**
+- The line counts, byte counts and SHA-256 fingerprints of all seven files the text fingerprints. This includes the copy in download/2/.
+- Commit d7d6995 (15:14:37 UTC) and commit 87c6caf (15:16:53 UTC, version 1), and what each added.
+- Every number in F1 to F8, and rules A5, C4 and E5.
+- The converter's refusal of a second '# ' title, and what the build script does.
+- That rules_file.py writes only when both sources agree.
+- Note T3 is committed.
+- The ledger has no row for the file.
+- The claims gate passes: 0 claims. build_doc.sh runs the gate first.
+- provenance_orders.txt holds five messages; the fourth is the 15:12:21 adoption.
+- The programs that wrote the data files and the order file exist.
+
+**Not checked:**
+- reports/audit/NEW_HARD_RULES_provenance.audit_1.ascii.txt, because the brief forbids reading it. So I could not test whether each of the 26 rows matches the original finding of that number.
+- Coordinator content, which lies in the session record outside the repository.
+- One recursive grep I tried was refused by the permission system, so I searched the files and folders one by one instead.

@@ -457,10 +457,10 @@ contains this file (the program that fills this block cannot read a name with a 
 
 <!-- GQ:HASH HANDOFF_GPT_6_2_Sol.md HANDOFF_GPT_6_2_Sol.pdf HANDOFF_GPT_6_2_Sol_FIRST_MESSAGE.txt code/scripts/check_turnover.sh -->
 ```
-HANDOFF_GPT_6_2_Sol.md   (194413 bytes)
-    sha256 8d36ec88de49554ba4f5ea9a91ac656d16ee10889f04e48769ee0db69d4695b3
-HANDOFF_GPT_6_2_Sol.pdf   (652800 bytes)
-    sha256 26a3feb77be21f98585258d7d2c8681e31174e2f9e677a5f0cf6d229acfb03de
+HANDOFF_GPT_6_2_Sol.md   (194562 bytes)
+    sha256 6bd3f51a149e235205e4d5ea8ed8ea90534b988e02c37bedf0bc244663fb01b4
+HANDOFF_GPT_6_2_Sol.pdf   (653302 bytes)
+    sha256 0b6bfde0905c6ba7115e7e697ebea6664ad8034282a5772686f8dbf521c6fb7c
 HANDOFF_GPT_6_2_Sol_FIRST_MESSAGE.txt   (3019 bytes)
     sha256 ae67237256672b06b2ff3e5e059c4d184428200aefd3650b911171e085a091fb
 code/scripts/check_turnover.sh   (7773 bytes)

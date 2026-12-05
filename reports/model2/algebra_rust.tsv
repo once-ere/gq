@@ -1,0 +1,5 @@
+id	what	verdict
+RA1	U(1)_A turns (S, P) by the angle a, U(1)_V leaves both: largest deviation 2.22e-16 over 12 angles; at a = pi/2 the mass term S becomes P (deviation 2.22e-16), so it is not invariant (largest change of its matrix 1.414)	verified
+RA2	anomaly coefficients (left minus right, products of three charges among V, A): [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]; with gravity: [0.0, 0.0]; all zero	verified
+RA3	condensate s = 0.37: derivative of the transformed mass matrix at a = 0 is zero for U(1)_V (0.0e0) and U(1)_N (4.2e-17) and 2 i s T_A for U(1)_A (deviation 6.2e-12): U(1)_A broken, the others unbroken	verified
+RA4	pair matrix Sing(x)(E tau3): antisymmetric (0.0e0), nonzero; invariant under U(1)_V and U(1)_A (1.1e-16, 12 angles); U(1)_N gives exp(2 i a) (2.5e-16)	verified

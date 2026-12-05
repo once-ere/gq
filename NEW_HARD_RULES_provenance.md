@@ -7,8 +7,8 @@ Date: 5 December 2026, version 2 (version 2 settles the findings of the reading 
 The file `NEW HARD RULES.md` at the top of the repository holds the HARD RULES of PROJECT gq in the form that the
 owner of the project adopted on 5 December 2026. He ordered the file for his records. The present file is its
 provenance file: it prints the rules, the owner's order, the program that wrote the file from the records with its
-output, the script that made the LaTeX and PDF forms, a program that prints every further fact that this file
-states, and the reading of version 1 by a separate reviewer with what was done about each finding. What this file
+output, the script that made the LaTeX and PDF forms, a program that prints the facts about the file, the owner's
+messages and the build that this file states, and the readings of version 1 by a separate reviewer with what was done about each finding. What this file
 cannot show is said in Section 8.
 
 **Who is who.** *The owner*: Patrick Lee Nash, Ph.D., who sets the rules and the task of the project. *The
@@ -220,13 +220,15 @@ Create a correct, precise , well organized set of instructions, in entirety, for
 <!-- GQ:END -->
 
 His words "remove the part 'Each rule ends with the old rule numbers it comes from'" refer to the coordinator's answer
-of point 5 of Section 3, in which that sentence stood and every rule ended with a mark of the old rule numbers. The
+of point 5 of Section 3, in which that sentence stood and the rules carried marks of the old rule numbers. The
 assistant read the order as: remove that sentence and the marks. Point F1 of the output of Section 7 shows that the
 file contains neither.
 
 ## 3. Where the text of the rules comes from
 
-The facts in this section are printed by the program of Section 7 (points F2 and F3 of its output).
+The owner's lists and messages that this section names are printed by the program of Section 7 (points F2 and F3
+of its output). The coordinator's texts of points 2, 5 and 6 stand in the record of the session, outside the
+repository, and are not printed here; what this section says about them is the assistant's account.
 
 1. The task of the project, of 4 December 2026, begins with HARD RULES numbered 0 to 10.
 2. After the owner's message in the chat of 14:34:23 UTC, which asked how to eliminate errors like "I wrote that
@@ -261,8 +263,8 @@ File `code/python/rules_file.py`:
 
 ```
 lines    89
-bytes    4362
-sha256   cd812fd2ae6e4eebcc5d72b7131e87582bbed430ce0c443d5457d99fabbee522
+bytes    4396
+sha256   c5b3ef15fc6a717d933f957cea207a625e60ab688c0361d80d5cf4f6498ef556
 ```
 
 ~~~~
@@ -273,12 +275,12 @@ rules_file.py  --  PROJECT gq: write the file "NEW HARD RULES.md" from the recor
 WHY THIS PROGRAM EXISTS
     On 5 December 2026 the owner of the project adopted a refactored set of his HARD RULES (sections A
     to E) and ordered a Markdown file "NEW HARD RULES.md" with that set, for his records.  The set was
-    written by the coordinator of the project in the chat of the project (15:03:30 UTC), where each
-    rule ended with the numbers of the old rules it came from; the owner adopted it without those
+    written by the coordinator of the project in the chat of the project (15:03:30 UTC), where the
+    rules carried marks with the numbers of the old rules they came from; the owner adopted it without those
     numbers (15:12:21 UTC), and the coordinator passed the text without them on to the assistant
     (15:12:58 UTC).  A text typed again by hand could differ from the adopted one.  This program takes
-    the text from the record of the assistant's session in two independent ways and writes the file
-    only if both give the same text:
+    the text from two places of the record of the assistant's session (both written by the coordinator)
+    and writes the file only if both give the same text:
       way 1  the text that the coordinator passed on, between its lines =====BEGIN===== and =====END=====;
       way 2  the text of the coordinator's message in the chat of the project, as the tool of the
              application returned it, with the marks " [old ...]" at the ends of the rules removed.
@@ -398,9 +400,9 @@ which only the last line is written in bold type, and copies the results back un
 File `code/scripts/build_rules_file.sh`:
 
 ```
-lines    31
-bytes    1918
-sha256   4d05dfd34c9dd0b301b2dd1468b7c756d38db18fdd053a11cba89cbcc6623a65
+lines    32
+bytes    1938
+sha256   b037a451fead155de66059a79e0137f481251cfdb950dfed58fe3e425ae4f4da
 ```
 
 ~~~~
@@ -411,13 +413,14 @@ sha256   4d05dfd34c9dd0b301b2dd1468b7c756d38db18fdd053a11cba89cbcc6623a65
 #
 # WHY A SCRIPT OF ITS OWN.  The file is the owner's text and must stay exactly
 # as he adopted it.  It differs from the documents of the project in two ways
-# that the converter code/python/md2tex.py does not accept: its last line is a
-# second line of the form "# ...", and its name contains spaces, which the
-# LaTeX tools handle badly.  This script therefore works on a copy with another
-# name, in which only that last line is written as a line in bold type, and
-# copies the results back under the name of the file.  No word is changed.
-# The file is not sent through the build gate of the claims: it is the text of
-# the rules themselves, a record, and it makes no statement of physics.
+# that matter for the build: its last line is a second line of the form
+# "# ...", which the converter code/python/md2tex.py refuses, and its name
+# contains spaces.  This script therefore works on a copy with a name without
+# spaces, in which only that last line is written as a line in bold type, and
+# copies the results back under the name of the file.  The copy differs from the
+# file only in that last line.  The file is not sent through the build gate of
+# the claims: it is the text of the rules, not a document of the project's own
+# statements.
 #
 # USE (from the top folder of the repository):  code/scripts/build_rules_file.sh
 # -----------------------------------------------------------------------------
@@ -439,14 +442,13 @@ echo "build_rules_file: NEW HARD RULES.md -> NEW HARD RULES.tex, NEW HARD RULES.
 <!-- GQ:END -->
 
 The number of pages of the PDF form, and the number of warnings of too wide lines in the log of its last build, are
-point F7 of Section 7; the one warning concerns the line that names the working folder, whose long name LaTeX does
-not break.
+point F7 of Section 7, which also prints the text of the warning.
 
-## 6. The reading by a separate reviewer of version 1 (rule E5)
+## 6. The readings by separate reviewers (rule E5)
 
 Version 1 of this file was read by a separate reviewer, which received only the printed text of version 1 and the
-ledger extract for it (the ledger had no row for it). The reviewer ran 953 seconds, longer than the limit of rule A5;
-that is recorded in the provenance note T3 of the repository. Its brief and its report, word for word, from the
+ledger extract for it (the ledger had no row for it). The reviewer ran longer than the limit of rule A5 (the head of
+its record below gives the times). Its brief and its report, word for word, from the
 record of the session (in this copy one dash outside ASCII is written as two hyphens, as its first line says):
 
 <!-- GQ:FILE reports/audit/NEW_HARD_RULES_provenance.audit_1.ascii.txt -->
@@ -602,7 +604,7 @@ What was done about each of the 26 findings:
 | 4 (eleven rules 0 to 10) | printed by the program (F2) |
 | 5 (seven clock times) | the times of the owner's messages are printed by the program (F3); the times of the coordinator's messages were left out, because no program of the repository prints them |
 | 6 (the list 0 to 16) | printed by the program (F2) |
-| 7 ("every rule ended with a mark") | reworded: the rules carried such marks, and the program deletes every mark at the end of a line |
+| 7 ("every rule ended with a mark") | reworded: the rules carried such marks, and the program deletes the marks of the form " [old N, M]" (numbers, commas and spaces) at the ends of lines |
 | 8 (no sentence and no mark in the file) | the reading of the order is stated as a reading (Section 2); the program prints that the file contains neither (F1) |
 | 9 ("the assistant did not type the text") | the fingerprint of the file is printed by the program (F1, F4) and is the one that the writing program printed |
 | 10 ("two independent ways") | reworded: two copies in two places of the record, both written by the coordinator (Section 4) |
@@ -623,6 +625,94 @@ What was done about each of the 26 findings:
 | 25 ("contains no claim") | reworded: the gate finds no claim in this file and passes; the script that builds this file runs the gate first and builds nothing otherwise |
 | 26 (the reliance on the tool of the chat) | stated as a limit (Section 8) |
 
+**The reading of version 2.** Version 2 was read by a separate reviewer of the same kind, with the brief of the
+reviewers for the facts (it compares what the text says with the repository and may run commands that only read).
+It ran within the limit of rule A5:
+
+<!-- GQ:FILE reports/audit/round4/summary.txt -->
+File `reports/audit/round4/summary.txt`:
+
+```
+lines    1
+bytes    139
+sha256   5cf78163f7bf7e6d798ab6d3a8d3fe286c2190d9cf8356c8461547aad25706db
+```
+
+~~~~
+audit_extract: a474b97055dec4962: report of 30 lines after 142 seconds; written: reports/audit/round4/NEW_HARD_RULES_provenance.record.txt
+~~~~
+<!-- GQ:END -->
+
+It found six places: two sentences of Sections 2 and 3 that still said more than the records print (corrected);
+the words "every further fact" in Sections 1 and 9 (corrected); a statement on the warning of the build that the
+program did not print (the program now prints the warning, point F7); comments in the printed program
+`rules_file.py` and script `build_rules_file.sh` that still used the wording that version 2 had removed from this
+text (the comments were corrected; the program's output is unchanged, because only comments changed); and the
+words "deletes every mark", broader than the pattern of the program (corrected). Its report, word for word:
+
+<!-- GQ:FILE reports/audit/round4/NEW_HARD_RULES_provenance.report.ascii.txt -->
+File `reports/audit/round4/NEW_HARD_RULES_provenance.report.ascii.txt`:
+
+```
+lines    50
+bytes    8325
+sha256   388f9834ff4b8409c9fabe004bcae3a723383d76abd341202f482a7fef88725a
+```
+
+~~~~
+[ASCII copy of reports/audit/round4/NEW_HARD_RULES_provenance.report.txt made by code/python/ascii_copy.py; no character replaced]
+REPORT of a separate reviewer on reports/audit/round4/NEW_HARD_RULES_provenance.part1.txt (version 2 of NEW_HARD_RULES_provenance.md), SECTIONS = all.
+Started 2026-12-05 16:57 UTC. Commands run from /Users/nsh/Developer/github/gq.
+
+FINDINGS (statements that the repository does not bear out)
+
+1. Section 2, sentence: "His words ... refer to the coordinator's answer of point 5 of Section 3, in which that sentence stood and every rule ended with a mark of the old rule numbers."
+   Contradiction with Section 6, finding 7, whose row says: "reworded: the rules carried such marks, and the program deletes every mark at the end of a line". Section 3 point 5 was reworded ("the rules carried marks"), but Section 2 still states the unprinted claim "every rule ended with a mark". Nothing printed supports "every rule": rules_provenance_facts.out.txt (F1-F8) prints no count of marks in the coordinator's answer; F1 counts marks only in the rule file (0). Command: cat reports/handoff/rules_provenance_facts.out.txt.
+
+2. Section 3, sentence: "The facts in this section are printed by the program of Section 7 (points F2 and F3 of its output)."
+   Not borne out. F2 prints only the headings of the task (0-10, 2026-12-04 23:33:31 UTC) and of the 14:58:02 list (0-16); F3 prints only five messages OF THE OWNER (14:34:23, 14:54:54, 14:58:02, 15:03:00, 15:12:21). Nothing printed supports: point 2 "the coordinator proposed six further rules to him"; point 5 "The coordinator answered in the chat with a set in five sections, A to E, in which the rules carried marks of the form "[old 6]" ... together with the sentence"; point 6 "the coordinator passed the text without the marks on to the assistant". The program code (code/python/rules_provenance_facts.py, F3 loop) reads only owner_messages.json and owner_chat_messages.json and prints no coordinator message. Command: cat code/python/rules_provenance_facts.py; cat reports/handoff/rules_provenance_facts.out.txt.
+
+3. Section 1 ("a program that prints every further fact that this file states") and Section 9 ("Version 2 prints ... a program that prints every further fact from its source").
+   Not borne out: the facts of finding 2 above, the line named in Section 5 (finding 4 below) and the "953 seconds" and "provenance note T3" of Section 6 are not printed by code/python/rules_provenance_facts.py (its output has only F1-F8, none of which contains them). Command: cat reports/handoff/rules_provenance_facts.out.txt; grep -n 953 reports/handoff/rules_provenance_facts.out.txt (no hit).
+
+4. Section 5, sentence: "the one warning concerns the line that names the working folder, whose long name LaTeX does not break."
+   Borne out by the build log (grep -n -A3 -i overfull build/rules/NEW_HARD_RULES.log: one Overfull \hbox at line 639, paragraph "A1. Working directory ... "/Users/nsh/Developer/github/gq""), but NOT printed by the program of Section 7: F7 prints only the count (1). So it is one of the facts that "the program prints every further fact" (Sections 1, 9) does not cover.
+
+5. Section 6, table, findings 17, 18 and 24 ("file names with spaces": removed; "no word of the rules is changed"; "it makes no statement of physics": reworded).
+   The script printed "complete" in Section 5 (code/scripts/build_rules_file.sh) still says, in its head comment, lines 8-14: "its name contains spaces, which the LaTeX tools handle badly", "No word is changed." and "it makes no statement of physics". The removed/reworded statements thus still stand in a file that the document prints. Command: grep -n -v '^\s*$' code/scripts/build_rules_file.sh.
+   Likewise code/python/rules_file.py (printed "complete" in Section 4), line 12: "the text from the record of the assistant's session in two independent ways", and line 9: "rule ended with the numbers of the old rules it came from" -- the wording that findings 10 and 7 say was reworded. Command: grep -n -E 'old|independent' code/python/rules_file.py.
+
+6. Section 4 ("deletes the marks of the form " [old ...]" at the ends of its lines") and Section 6 finding 7 ("the program deletes every mark at the end of a line").
+   The code deletes only marks whose content is digits, commas and spaces: code/python/rules_file.py line 73: re.sub(r" \[old [0-9, ]+\]$", "", block, flags=re.M). "every mark" is broader than the code. Command: grep -n old code/python/rules_file.py.
+
+CHECKED AND FOUND CORRECT
+- Lines, bytes and SHA-256 of all seven files that the text fingerprints (NEW HARD RULES.md 127/6013/b6aaf37d...; provenance_orders.txt 39/4234/a75b826b...; rules_file.py 89/4362/cd812fd2...; rules_file.out.txt 2/175/5b1a5829...; build_rules_file.sh 31/1918/4d05dfd3...; rules_provenance_facts.py 113/6953/34bbc2e5...; rules_provenance_facts.out.txt 31/2561/66256534...): all match (wc -l -c; shasum -a 256).
+- The two lines of rules_file.out.txt are as printed (cat).
+- download/2/NEW HARD RULES.md has the same SHA-256 b6aaf37d... (shasum).
+- Commit d7d6995, 2026-12-05 15:14:37 UTC, added NEW HARD RULES.md and code/python/rules_file.py; commit 87c6caf, 15:16:53 UTC, added NEW_HARD_RULES_provenance.md (version 1) and build_rules_file.sh (git log; git show --stat).
+- F1-F8 as cited (5 sections, 26 rules, 0 marks, headings 0-10 and 0-16, the five owner times 14:34:23, 14:54:54, 14:58:02, 15:03:00, 15:12:21; F5 one line differs; F6 lines [1, 127]; F7 3 pages, 1 warning).
+- Rules A5 (360 s), C4 (LaTeX versions), E5 (separate reviewer) exist in NEW HARD RULES.md (grep -n).
+- md2tex.py refuses a second '# ' title (line 409); build_rules_file.sh converts a renamed copy with only the last line in bold and copies the results back (lines 23-28).
+- rules_file.py writes only if way 1 == way 2 (lines 77-86); the listed changes (html.unescape, common indentation, trailing white space, empty lines at both ends) are in lines 58-61 and 73-74.
+- Note T3 exists and is committed: provenance/timeouts/T3_reviewers.md, "| seconds | 953 | 789 |" and "report of 93 lines after 953 seconds; written: reports/audit/NEW_HARD_RULES_provenance.audit_1.txt" (grep; git ls-files).
+- The ledger has no row for NEW_HARD_RULES (grep -n -i NEW_HARD_RULES claims/LEDGER.tsv: no hit).
+- Section 8.2 / finding 25: python3 code/python/claims_gate.py NEW_HARD_RULES_provenance.md prints "0 claims ... the gate passes"; build_doc.sh runs claims_gate.py before building and skips the file on failure (line 48: "|| { status=1; continue; }").
+- Section 6 table rows 1-4, 6, 8-16, 19-23, 26: the sections and F-points they name contain what the row says.
+
+COULD NOT CHECK
+- reports/audit/NEW_HARD_RULES_provenance.audit_1.ascii.txt (its size, fingerprint, "26 findings", the dash note, the brief and report word for word): the brief forbids reading reports/audit/ apart from my own files. Hence also whether each of the 26 rows matches the reviewer's finding of that number.
+- The record of the session, the coordinator's messages, "two programs copied ... unchanged", and that provenance_orders.txt holds five messages of which the owner's order is the fourth: outside the repository or not reached in the time (a recursive grep was refused by the permission system).
+- Rows 7 (see findings 1 and 6), 17, 18, 24 (see finding 5): what version 1 said was not compared (time).
+END OF REPORT
+ADDENDUM (written after the first END OF REPORT line, within the time)
+Checked and found correct, in addition:
+- Section 2: reports/handoff/provenance_orders.txt holds five messages (13:45:09, 13:59:31, 14:54:54, 15:12:21, 15:33:33 UTC); the fourth, 15:12:21, is "the adoption of the HARD RULES in sections A to E"; the other four concern the handoff (grep -n 'UTC, written in'). The program that wrote it exists: code/python/handoff_provenance_orders.py (ls code/python).
+- Section 1: the two copying programs exist: code/python/handoff_extract_owner.py and code/python/handoff_extract_chat.py (ls code/python).
+- Rows 13 and 17 ("run twice", "spaces"): version 1 (git show 87c6caf:NEW_HARD_RULES_provenance.md) had them at lines 185 and 192; the prose of version 2 no longer contains them (grep on the TEXT finds them only in the table). The sentences that remain are in the printed script and program (finding 5).
+END OF REPORT
+~~~~
+<!-- GQ:END -->
+
 ## 7. The facts, printed by a program
 
 The program:
@@ -631,9 +721,9 @@ The program:
 File `code/python/rules_provenance_facts.py`:
 
 ```
-lines    113
-bytes    6953
-sha256   34bbc2e59e66edc682a62283456125703dd3f4ad9f53f734f4cfed24c7cec0b0
+lines    119
+bytes    7264
+sha256   863acd7b68fc943a0e11bc125e9b7bf502ebc954ccd681777172a3f94f48199e
 ```
 
 ~~~~
@@ -745,6 +835,12 @@ pages = re.search(r"Pages:\s+(\d+)", info)
 log = Path("build/rules/NEW_HARD_RULES.log")
 over = log.read_text(encoding="latin-1").count("Overfull") if log.is_file() else None
 print("F7  NEW HARD RULES.pdf: %s pages; warnings of too wide lines in the log of its last build: %s" % (pages.group(1) if pages else "?", over))
+if log.is_file():
+    lines = log.read_text(encoding="latin-1").split("\n")
+    for i, ln in enumerate(lines):
+        if ln.startswith("Overfull"):
+            print("    the warning: %s" % ln.strip()[:100])
+            print("    the line it concerns begins: %s" % " ".join(lines[i + 1:i + 3]).strip()[:100])
 
 print("F8  tools:")
 for cmd in (["python3", "--version"], ["git", "--version"], ["pdfinfo", "-v"], ["latexmk", "-v"], ["pdflatex", "--version"]):
@@ -763,9 +859,9 @@ python3 code/python/rules_provenance_facts.py > reports/handoff/rules_provenance
 File `reports/handoff/rules_provenance_facts.out.txt`:
 
 ```
-lines    31
-bytes    2561
-sha256   66256534b43c499f0f6dc433bee3faf798ff7d1f535971ea1c17d114f2227213
+lines    33
+bytes    2777
+sha256   59a0bb77019c85836c9ae27ca176b5d6829e77bb4cba921207c8834b665dcfe3
 ```
 
 ~~~~
@@ -794,6 +890,8 @@ F5  the converted copy build/rules/NEW_HARD_RULES.md: 127 lines against 127; lin
 F6  the converter on the rule file itself: md2tex: a second '# ' title at NEW HARD RULES.md:127; use '## ' for sections
     lines of the rule file that begin with '# ': [1, 127]
 F7  NEW HARD RULES.pdf: 3 pages; warnings of too wide lines in the log of its last build: 1
+    the warning: Overfull \hbox (4.57141pt too wide) in paragraph at lines 30--31
+    the line it concerns begins: \T1/lmr/m/n/10.95 A1. Work-ing di-rec-tory. Your work-ing di-rec-tory for this  project is "/Users/n
 F8  tools:
     python3   Python 3.15.2
     git       git version 2.54.0 (Apple Git-157)
@@ -817,5 +915,5 @@ F8  tools:
 
 Version 1 (commit 87c6caf) stated numbers, times and facts of the history of the file that nothing in it printed, and
 some of its sentences went beyond what the records show. A separate reviewer found 26 such places (Section 6).
-Version 2 prints the rules, the order, a program that prints every further fact from its source, and the reviewer's
-report with what was done about each finding.
+Version 2 prints the rules, the order, a program that prints the facts about the file, the owner's messages and the
+build from their sources, and the reports of the reviewers with what was done about each finding.
