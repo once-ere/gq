@@ -71,10 +71,13 @@
 //!       for the parameter sets of the convergence table (m_star = 0.3 with g_V = 1 or k_F = 0.1)
 //!   K2b with N = 48 points per side 1S0 of (+)(-) still has the highest T_c of the 13 channels in those sets
 //!   K3  weak coupling: the kernel of one case (m_star = 0.3, k_F = 0.1, form B, g_A = 0.5, g_V = 0) multiplied by a
-//!       factor below 1 (a test of the numerics, not of the model); where the gap at the Fermi surface is below
+//!       factor of at most 1 (version 1: 0.62 to 0.5; version 2: 1 to 0.8; a test of the numerics, not of the model);
+//!       where the gap at the Fermi surface is below
 //!       2e-3 (eps_F - m_star), Delta(k_F)/T_c lies within 3 percent of pi exp(-gamma_E) = 1.7639 (the ratio of the
 //!       theory of Bardeen, Cooper and Schrieffer)
 //!   K4  the solution at T = 0 satisfies the gap equation (relative residual below 1e-8) and the density equation
+//!       (computed only where T_c lies above the resolution of the grid at the Fermi surface, 3 min_i |xi_i|; below it
+//!       T_c is reported as not resolved)
 //!   K5  the mass in the gas: I_F(m) by quadrature against its closed form, and m(k_F)/m_star - 1 printed
 //! BUILD AND RUN (from code/rust/model2_pairing):  timeout -k 10 360 cargo run --release
 //! VERSION 2 OF THE POTENTIAL (argument 2; outputs in reports/model2v2/): V2 = -G_1 [S_+^2 + P_+^2 + S_-^2 + P_-^2]
@@ -171,6 +174,9 @@ fn main() {
                 let md = (gv * gv * kf * epsf / (2.0 * PI * PI)).sqrt();
                 let gr = gas_grid(&t, m, kf, 32, &masses, md);
                 let xis: Vec<f64> = gr.ks.iter().map(|k| (k * k + m * m).sqrt() - epsf).collect();
+                // the resolution of the grid at the Fermi surface: a critical temperature below 3 min|xi| is reported but
+                // not resolved, and no gap at T = 0 is computed for it
+                let t_floor = 3.0 * xis.iter().map(|x| x.abs()).fold(f64::INFINITY, f64::min);
                 let conv_set = m == 0.3 && (gv == 1.0 || kf == 0.1);
                 let gr48 = if conv_set { Some(gas_grid(&t, m, kf, 48, &masses, md)) } else { None };
                 for form in 0..2 {
@@ -231,7 +237,10 @@ fn main() {
                         };
                         rows.push((format!("{}: T_c of 1S0 of (+)(-)", tag), format!("{:.12e}", tc1s0)));
                         rows.push((format!("{}: highest T_c of all other channels", tag), format!("{:.12e}", tcs.iter().find(|x| x.1 != "(+)(-) 1S0").unwrap().0)));
-                        if tc1s0 > 0.0 {
+                        if tc1s0 > 0.0 && tc1s0 < t_floor {
+                            rows.push((format!("{}: T_c of 1S0 below the resolution of the grid 3 min|xi| (1 = yes)", tag), "1".into()));
+                            summary.push(format!("{}{}: {}; T_c below the resolution of the grid ({:.3e}); no gap at T = 0 computed", if valid { "" } else { "[outside validity] " }, tag, outcome, t_floor));
+                        } else if tc1s0 > 0.0 {
                             let (h, _) = hmatrix(&gr, 0, false, fx * g, f1 * g, ga * ga, ig, form, gv * gv);
                             let shape = leading_shape(&gr, &h, &xis, tc1s0, kf);
                             let start: Vec<f64> = shape.iter().map(|x| 1.76 * tc1s0 * x).collect();
@@ -340,7 +349,9 @@ fn main() {
         let gr = gas_grid(&t, m, kf, 48, &[0.5 * f], 0.0);
         let xis: Vec<f64> = gr.ks.iter().map(|k| (k * k + m * m).sqrt() - epsf).collect();
         let (h, size) = hmatrix(&gr, 0, false, fx * g, f1 * g, 0.25, 0, 1, 0.0);
-        for &sc in &[0.62, 0.58, 0.55, 0.52, 0.5] {
+        // the factors on the kernel: version 1 as in its first run; version 2 (weaker kernel of 1S0) from 1 down
+        let factors: &[f64] = if version == 1 { &[0.62, 0.58, 0.55, 0.52, 0.5] } else { &[1.0, 0.95, 0.9, 0.85, 0.8] };
+        for &sc in factors {
             let hs: Vec<f64> = h.iter().map(|x| sc * x).collect();
             let (tc, flag, _, _) = critical_temperature(&hs, size, 1, &xis);
             if flag != 0 {
