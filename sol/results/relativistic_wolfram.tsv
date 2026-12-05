@@ -1,0 +1,5 @@
+kernel	/Applications/Wolfram.app/Contents
+id	verdict	detail
+SR2-X1	verified	Exact benchmark-mass deviation 9.999999999990000000000009999999999989999999999`30.*^-13 is positive and below 2e-12
+SR2-X2	verified	Exact masses 10^3 and 10^6 scale as 1/m^2 within 1 percent: ratio 0.999999000001999998000001999998000002`10.
+SR2-X3	verified	Exact unequal-magnitude deviation with retardation 3.032101876258242491621042180719467359842864785`30.*^-13 is below 2e-12
