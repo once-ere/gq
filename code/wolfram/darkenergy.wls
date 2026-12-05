@@ -93,9 +93,9 @@ top = ac[[1, 3]];
 fig1 = Show[
    Plot[Cos[x]^2, {x, 0, Pi}, PlotStyle -> Directive[blue, AbsoluteThickness[2]], Frame -> True, PlotRange -> {{0, Pi}, {-0.05, 1.08}},
     FrameTicks -> {{Automatic, None}, {{{0, "0"}, {Pi/4, "\[Pi]/4"}, {Pi/2, "\[Pi]/2"}, {3 Pi/4, "3\[Pi]/4"}, {Pi, "\[Pi]"}}, None}},
-    FrameLabel -> {lab[Row[{"angle ", "\[Alpha]", " between the scalar and the pseudoscalar order parameter"}]],
+    FrameLabel -> {lab[Row[{"angle ", Subscript["\[Alpha]", "A"], " between the scalar and the pseudoscalar order parameter"}]],
       lab[Row[{"potential of the angle / (8 ", Subscript[it["f"], "A"]^2, " ", Subscript[it["m"], "ds"]^2, ")"}]]},
-    PlotLegends -> Placed[LineLegend[{lab[Row[{"leading formula  ", Cos["\[Alpha]"]^2}]]}], {0.5, 0.88}], LabelStyle -> Directive[Black, 12], ImageSize -> 520, ImagePadding -> {{78, 14}, {58, 10}}],
+    PlotLegends -> Placed[LineLegend[{lab[Row[{"leading formula  ", Superscript["cos", "2"], Subscript["\[Alpha]", "A"]}]]}], {0.5, 0.88}], LabelStyle -> Directive[Black, 12], ImageSize -> 520, ImagePadding -> {{78, 14}, {58, 10}}],
    ListPlot[Transpose[{ac[[All, 1]], ac[[All, 2]]/top}], PlotStyle -> Directive[Black, PointSize[0.014]]],
    Graphics[{Black, Text[lab[Row[{"dots: exact one-loop potential, ", Subscript[it["m"], "ds"], " = 0.05 ", Subscript[Style["k", FontFamily -> "Helvetica"], "max"]}]], {Pi/2, 0.76}]}]];
 Export["figures/fig_axial_potential.pdf", fig1]; Export["figures/fig_axial_potential.png", fig1, ImageResolution -> 200];
@@ -107,7 +107,7 @@ fig2 = Show[
    ListLinePlot[Table[SortBy[Select[wz, Abs[#[[1]] - ff] < 10^-9 &][[All, {2, 3}]], First], {ff, fs}], PlotStyle -> styles, Frame -> True,
     PlotRange -> {{0, 3}, {-1.01, -0.8}},
     FrameLabel -> {lab[Row[{"redshift ", it["z"]}]], lab[Row[{"equation of state of the axial mode  ", Subscript[it["w"], "de"]}]]},
-    PlotLegends -> Placed[LineLegend[Table[lab[Row[{Subscript[it["f"], "A"], " = ", fsLabel[[ii]], " ", OverBar[it["M"]], "  (", Subscript[Style["k", FontFamily -> "Helvetica"], "max"], " = ", ToString[NumberForm[fs[[ii]] kmaxPerF, {3, 2}]], " ", Subscript[it["M"], "Pl"], ")"}]], {ii, Length[fs]}]], {0.68, 0.7}],
+    PlotLegends -> Placed[LineLegend[Table[lab[Row[{Subscript[it["f"], "A"], " = ", fsLabel[[ii]], " ", Subscript[OverBar[it["M"]], "Pl"], "  (", Subscript[Style["k", FontFamily -> "Helvetica"], "max"], " = ", ToString[NumberForm[fs[[ii]] kmaxPerF, {3, 2}]], " ", Subscript[it["M"], "Pl"], ")"}]], {ii, Length[fs]}]], {0.68, 0.7}],
     LabelStyle -> Directive[Black, 12], ImageSize -> 520, ImagePadding -> {{78, 14}, {58, 10}}],
    ListPlot[Flatten[curvesOwn, 1], PlotStyle -> Directive[Black, PointSize[0.014]]]];
 Export["figures/fig_dark_energy_w.pdf", fig2]; Export["figures/fig_dark_energy_w.png", fig2, ImageResolution -> 200];
@@ -118,7 +118,7 @@ cross[{w0_, wa_, m0_, p0_, ma_, pa_}, style_] := {style, Line[{{w0 - m0, wa}, {w
 fig3 = Show[
    ListLinePlot[tracks, PlotStyle -> styles, PlotMarkers -> {Automatic, 7}, Frame -> True, PlotRange -> {{-1.02, -0.56}, {-0.95, 0.08}},
     FrameLabel -> {lab[Row[{"fitted  ", Subscript[it["w"], "0"]}]], lab[Row[{"fitted  ", Subscript[it["w"], it["a"]]}]]},
-    PlotLegends -> Placed[LineLegend[Table[lab[Row[{Subscript[it["f"], "A"], " = ", fsLabel[[ii]], " ", OverBar[it["M"]]}]], {ii, Length[fs]}]], {0.825, 0.77}],
+    PlotLegends -> Placed[LineLegend[Table[lab[Row[{Subscript[it["f"], "A"], " = ", fsLabel[[ii]], " ", Subscript[OverBar[it["M"]], "Pl"]}]], {ii, Length[fs]}]], {0.825, 0.77}],
     LabelStyle -> Directive[Black, 12], ImageSize -> 520, ImagePadding -> {{78, 14}, {58, 10}}],
    Graphics[{cross[obs[[1]], Directive[GrayLevel[0.45], AbsoluteThickness[1.5]]], cross[obs[[2]], Directive[Black, AbsoluteThickness[1.5]]],
      Black, Text[lab["DES + DESI"], {-0.925, -0.50}], Text[lab["DES + DESI + CMB"], {-0.742, -0.69}],

@@ -75,7 +75,8 @@ $\gamma^\mu\gamma^\nu+\gamma^\nu\gamma^\mu=2\eta^{\mu\nu}$. The \emph{Dirac matr
 Clifford algebra of Minkowski space.
 
 \emph{Change of representation.} The replacement of the Pauli matrices by
-$S\sigma^\mu S^\dagger$ with a complex matrix $S$ of determinant one, together with the corresponding
+$S_{\mathrm{Lord}}\sigma^\mu S_{\mathrm{Lord}}^\dagger$ with a complex matrix $S_{\mathrm{Lord}}$ of
+determinant one, together with the corresponding
 change of the spinors, Eq.~\eqref{eq:changerep}. It leaves all equations unchanged and is the same
 thing as turning a \emph{frame} of M31.
 
@@ -359,13 +360,16 @@ $j,k,l$: indices of the directions of space, $1$ to $3$.\\
 $\iota$: index of the directions of dark isospin, $1$ to $3$.\\
 $p$: index of the octonion units, $0$ to $7$.\\
 $a,b$: components of a column or of a matrix.\\
-$s$; $\uparrow$, $\downarrow$: the spin state of a particle; its two values.\\
+$s$; $\uparrow$, $\downarrow$: the spin state of a particle; its two values. ($S=0$: total spin zero.)\\
 $\ell$: label of a pair state of the superfluid.\\
 $(+)$, $(-)$: the two members of the dark spinor.\\
 $\eta_{\mu\nu}$, $\eta_{IJ}$: the Minkowski metric $\mathrm{diag}(1,-1,-1,-1)$.\\
 $\delta_{ab}$: $1$ if $a=b$, otherwise $0$.\\
 $\delta^3(\vec{x})$: the delta function in three dimensions. $\delta$ in front of a symbol: a small
 change of it.\\
+$d$ in front of a variable: its differential; $d^3k$, $d^4x$: elements of volume. $ds^2$: the line
+element $g_{\mu\nu}dx^\mu dx^\nu$ of a space-time (one symbol).\\
+$O(\cdot)$: terms of the order of the argument.\\
 $\sgn(j,k,l)$: the sign of the permutation of $(1,2,3)$.\\
 $\varepsilon_{\mathrm{LC}}^{IJKL}$: the totally antisymmetric symbol, $\varepsilon_{\mathrm{LC}}^{0123}=+1$.\\
 $X^{\mathsf{T}}$, $X^*$, $X^\dagger$: transpose, complex conjugate, Hermitian conjugate.\\
@@ -413,7 +417,8 @@ its right-handed (lower) half.\\
 $\zeta$; $\zeta_\uparrow$, $\zeta_\downarrow$: a generic two-component spinor; its components.\\
 $\psi_{\mathrm{rest}}$, $\psi_{\mathrm{boost}}$: the two Dirac spinors of the example of
 Appendix~\ref{app:examples}.\\
-$S$: the complex $2\times2$ matrix of a change of representation, Eq.~\eqref{eq:changerep}.\\
+$S_{\mathrm{Lord}}$: the complex $2\times2$ matrix of a change of representation,
+Eq.~\eqref{eq:changerep} (the letter $S$ of Ref.~\cite{Lord1971}).\\
 $\SLtwoC$; $\ISLtwoC$: the Lorentz group as complex matrices; the same with the translations.\\
 $\SUI$, $\UN$, $\Ucust$: dark isospin; dark fermion number; the custodial group.\\
 $\Ggq$, $G_{\mathrm{cg}}$, $G_{\mathrm{ncg}}$, $\GXXX$: the gauge group; its compact and non-compact
@@ -502,7 +507,9 @@ $V^{\mathrm{X}}_{\mathrm{eff}}$, $\mathcal{L}^{\mathrm{X}}$: effective potential
 the method X (HS, CJT, KS).\\
 $\Delta_{\mathrm{KS}}$, $\mu_{\mathrm{KS}}$: the quantities of the Kohn-Sham scheme.\\
 $\xi_\ell$, $E_\ell$, $\mathsf{w}_\ell$, $\vec{\mathsf{s}}_\ell$, $\vec{\mathsf{b}}_\ell$: energy
-variable, quasi-particle energy, weight, pseudospin and its vector for the pair state $\ell$.\\
+variable, quasi-particle energy, weight, pseudospin (components $\mathsf{s}_{\ell,1}$,
+$\mathsf{s}_{\ell,2}$, $\mathsf{s}_{\ell,3}$) and its vector for the pair state $\ell$; $\xi$ and $E$
+without index: the same for one pair state.\\
 $\Delta_1$, $\Delta_2$: real and imaginary part of the pair field.\\
 $\omega_{\mathrm{osc}}$; $\mathsf{K}_{11}$, $\mathsf{K}_{12}$, $\mathsf{K}_{22}$, $\mathsf{J}$,
 $\mathsf{X}$: frequency; the kernels and sums of Eq.~\eqref{eq:kernels}.\\

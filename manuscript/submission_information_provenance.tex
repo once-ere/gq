@@ -19,7 +19,7 @@
 \renewcommand{\arraystretch}{1.25}
 \title{Provenance of the submission information for the manuscript "Toward Quantum Gravity"}
 \author{PROJECT gq (prepared for Patrick Lee Nash, Ph.D.)}
-\date{5 December 2026, version 1}
+\date{5 December 2026, version 2}
 \begin{document}
 \maketitle
 \tableofcontents
@@ -39,7 +39,7 @@ This is the provenance file of one document of PROJECT gq: the file of submissio
 {}title & Submission information for the manuscript "Toward Quantum Gravity" \\
 {}what it is & the title and the abstract in the form of a submission form; suggested subject headings; the list of the files to upload; the two statements that the journal asks for; what remains for the author to do \\
 {}what it answers & the part of item [8] of the task of PROJECT gq that asks for "a short file of submission information for the author (title, abstract, PhySH concepts that you suggest, the files to upload)" \\
-{}version described here & version 1, of 5 December 2026 \\
+{}version described here & version 2, of 5 December 2026 (version 2 changes two passages about the letters of the six earlier documents; see Section 8 of this file) \\
 {}writer & the assistant of PROJECT gq, an artificial-\allowbreak{}intelligence model (Claude, made by Anthropic), working on the author's computer at his request \\
 {}how the three versions are made & the Markdown file is written by hand, except three blocks that a program copies into it from files written by the programs of the manuscript; the LaTeX file is made from it by the program \texttt{md2tex.py}; the PDF file is made from the LaTeX file by pdfLaTeX, run by \texttt{latexmk} \\
 \bottomrule
@@ -47,16 +47,16 @@ This is the provenance file of one document of PROJECT gq: the file of submissio
 The files of the document and the three files that are copied into it, as they were when this provenance was made (SHA-256 is a fingerprint of the content of a file). The table of the files to upload changes whenever the figures are drawn again, because each figure file carries the time at which it was made.
 
 \begin{Verbatim}[fontsize=\small,frame=single,breaklines=true,breakanywhere=true]
-manuscript/submission_information.md   (15190 bytes)
-    sha256 c407fb98de3c42e783b1245008dec596dc6d8183912e678f0e94a53c09cadd82
-manuscript/submission_information.tex   (18660 bytes)
-    sha256 ab0c26c9adffe6116e84bf23c0e33998638b5293189eab0677d3d5b2f1dec35b
+manuscript/submission_information.md   (15215 bytes)
+    sha256 bcab839d0b4d739a0b43c012705f5d71dbb74b09bb8da076810aa1ccef092933
+manuscript/submission_information.tex   (18699 bytes)
+    sha256 e92a4d2994ed69a8d983fbd51469127e03fc79881ab816a1aaf012427601ab35
 reports/manuscript/abstract.txt   (2246 bytes)
     sha256 dedf8927c9f9e1688ffc839f26dc7b75fd8c97b4edff4754c314777afdbca6f4
 reports/manuscript/build_summary.tsv   (589 bytes)
     sha256 51be99403b43f1cc6dc03b3ae93ddb602a545c46bbeef7f57f6e945b84d11285
 reports/manuscript/submission_files.tsv   (1593 bytes)
-    sha256 aabf32b3ef5fc0eb5e45cd49674f1927d23cd5be7999aa423a73d36174964869
+    sha256 7da43ca4b275675581a95fc3b6d9a37aaec88c31b29ce7c9d7ae062e60ebd1c4
 \end{Verbatim}
 The command that makes the \texttt{.tex} and the \texttt{.pdf} from the \texttt{.md} (given from the top folder of the repository):
 
@@ -94,7 +94,7 @@ In the words of this file: a short file for the author with the title, the abstr
 \section*{5. Every statement of the document and the evidence for it}
 \addcontentsline{toc}{section}{5. Every statement of the document and the evidence for it}
 {\small
-\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr 0.388\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.612\linewidth-2\tabcolsep\relax}}
+\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr 0.334\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.666\linewidth-2\tabcolsep\relax}}
 \toprule
 \textbf{statement} & \textbf{evidence} \\
 \midrule\endhead
@@ -104,7 +104,7 @@ In the words of this file: a short file for the author with the title, the abstr
 {}the nine suggested subject headings and the two disciplines exist in the list, at the places named & read on the pages of the list named in Section 3. That they fit the paper is the assistant's judgement \\
 {}the table of the files to upload & written by the program that makes the folder (Section 6.2); the folder was compiled by itself, and the number of its pages was compared with that of the manuscript, by the script that builds the manuscript \\
 {}the seven files suggested as Supplemental Material & they are the six documents of the project with derivations and the MASTER provenance. That these seven are the right choice is a suggestion \\
-{}the remark that the six earlier documents still use some letters that were changed in the manuscript & a search of those documents for the letters in question; the MASTER provenance of the project records it as an open point \\
+{}the statement that the six earlier documents use the letters of the manuscript & for each of them a program of the project (\texttt{manuscript\_\allowbreak{}\allowbreak{}symbols.py}) listed every letter of its mathematics, the list was read, and the letters that stood for a second thing were changed; each document has a note of its new version, and the MASTER provenance of the project, version 8, records the whole \\
 {}the Data Availability statement of the manuscript; that the repository is public & the text of the manuscript; the test named in Section 3 \\
 {}what the policy of the journal asks about AI tools & summaries given by a search tool (Section 3). \textbf{Not read on the pages of the journal} \\
 {}the list of what remains for the author & each item is a place where the manuscript or the letter carries a placeholder, or a decision that the task reserves for the author \\
@@ -955,45 +955,45 @@ File \texttt{reports/\allowbreak{}manuscript/\allowbreak{}submission\_\allowbrea
 \begin{Verbatim}[fontsize=\small,frame=single,breaklines=true,breakanywhere=true]
 lines    36
 bytes    1947
-sha256   8c01b714b18b8d5c9022a367e8901ce13ed14103290b361e14bcd94dcfe4904c
+sha256   870d940f515db1b3c804c3375c064a955df60aeea4d4e075573ee8917911f180
 \end{Verbatim}
 \begin{GQListing}
 toward_quantum_gravity.tex
     made from: manuscript/toward_quantum_gravity.tex, with the list of references of manuscript/toward_quantum_gravity.bbl put in
-    244621 bytes, sha256 660d0ef6c73a9d8d3660e5f6108bfbd06b738ed596cf931055d8290d18b8b44c
+    245956 bytes, sha256 96dcb664988c36e7f110b82576951f727de06212195e95c6e514498a567f4d5d
 fig01.pdf
     made from: figures/ms_first_breaking.pdf (Figure 1)
-    24701 bytes, sha256 5ec35a967d8dfbce0ebc1c48466a88d7aab3e0c6f3d3cba547b13fe0f44d93c7
+    24701 bytes, sha256 9f72d8a823bd7e2de1e0395f118af6a3837457a7275c7fd6380373c4f1c6d1ee
 fig02.pdf
     made from: figures/ms_superfluid_potentials.pdf (Figure 2)
-    30245 bytes, sha256 a655715dde2a62c6c63c461c8a9fc910c8fd77d6853f38eb8e0c063779ed6d78
+    30245 bytes, sha256 5970d2868e7263819dd72a9e7f78dc38f8776f7da46d237b5699e6cb1a8c64b7
 fig03.pdf
     made from: figures/ms_amplitude_kernel.pdf (Figure 3)
-    20791 bytes, sha256 5d22907f59791dad3e0493b77404fb7f1bb72210a15625c43427513f603b7891
+    20791 bytes, sha256 d1e0010f183b1fa7d9f1f3fdf93326cceac380d2281dda744e2bd3ccd7e6bf01
 fig04.pdf
     made from: figures/ms_gap_oscillation.pdf (Figure 4)
-    41341 bytes, sha256 63a22f6069be837ca85a996d03d64d87ba0d73492ba373c38b9bcfd9436a321f
+    41341 bytes, sha256 8025cda657fd693a3663cb29787a03f51228713ebe4ab571f78de479f25ec33b
 fig05.pdf
     made from: figures/ms_zeugon_pairing.pdf (Figure 5)
-    22870 bytes, sha256 95a4b0fdc832d0bc81c0dcfca481e60a9b173c2a2aa13a775be50ae83f363b7f
+    22870 bytes, sha256 56c48695fefdb8b660669a4f44fb79b7829c3b6ccd1ee98665339234a62af32a
 fig06.pdf
     made from: figures/ms_flrw_superfluid.pdf (Figure 6)
-    19732 bytes, sha256 e5561b69b413f2d505591e4698425bca05e922172bf6d716b9557d4c6df84d9c
+    19732 bytes, sha256 cc93b6a55d53f59004c053805fa050548a423a4419b724f113b023d95f4ff829
 fig07.pdf
     made from: figures/ms_mass_radius.pdf (Figure 7)
-    27742 bytes, sha256 120e5d53b5e74dcae816d1659aa4266134607fcdd29f19d874c8efd686a4b3b2
+    27742 bytes, sha256 872272c2194f947928a9465625d3fb48d0946909d931c4574eaa3c7f647de1cb
 fig08.pdf
     made from: figures/ms_ball_profile.pdf (Figure 8)
-    21249 bytes, sha256 00b93afd0643e886828f81459c78653c3af879d032c19ffd9ab22002f6ee2a06
+    21249 bytes, sha256 cf600b9a7f0e90f786448d46eb44371ee56304e804fc63a3d97f120ca6fb9a7e
 fig09.pdf
     made from: figures/ms_dark_energy_w.pdf (Figure 9)
-    25665 bytes, sha256 98c68eb5c65e0cef62c996ca64c9a32d22f6009817fe3f04d445c1f7d7ee4e00
+    25665 bytes, sha256 9993fbc126b0a58ec770c90db36a225c6b12bf73dcda9c5d3baf59e3fc31c43c
 fig10.pdf
     made from: figures/ms_w0_wa.pdf (Figure 10)
-    27014 bytes, sha256 f2887a39f4015bc38723cbbb44324ab6361a6c732eba3bcbb53633e76fcc0f35
+    27014 bytes, sha256 95d96ec5053067ecb95d7dd638cd1e433e4a706a9947194e00312a0138b2a340
 fig11.pdf
     made from: figures/ms_axial_start.pdf (Figure 11)
-    24943 bytes, sha256 7f33bc1ce0bc57d9723508f673fafb98ce6b4703713a848372db5161287cd896
+    24943 bytes, sha256 8d6b56fc831c3029f6c8a4b89654a522217a8be1b04f6adb774a8c6bd2d08dba
 \end{GQListing}
 The script that runs both programs, compiles the manuscript, and compiles the folder by itself as a test:
 
@@ -1473,9 +1473,9 @@ if __name__ == "__main__":
 File \texttt{code/\allowbreak{}python/\allowbreak{}md2tex.py}:
 
 \begin{Verbatim}[fontsize=\small,frame=single,breaklines=true,breakanywhere=true]
-lines    480
-bytes    21415
-sha256   a2dca0b1dcf7bec5772d623c8c01eac4e1fefdff799f7e3a1e3057a5567ca92e
+lines    484
+bytes    21866
+sha256   ea54a98dbfa1b8e7992e734fcfd41439ab519225a42f142af241d107d478b18e
 \end{Verbatim}
 \begin{GQListing}
 #!/usr/bin/env python3
@@ -1596,7 +1596,11 @@ def inline(s: str, where: str) -> str:
     which **bold**, *italic* and [text](url) are translated and specials are
     escaped.
     """
-    pieces = re.split(r"(\$[^$]+\$|`[^`]+`)", s)
+    # A displayed formula $$...$$ that stands inside an item of a list reaches this function as part of the
+    # text of the item.  It must be taken as one piece: if only $...$ were looked for, the second dollar sign
+    # of its opening would be paired with the first of its closing, and every formula after it in the same
+    # item would be taken for text and escaped (this happened in one item of one document until 5 December 2026).
+    pieces = re.split(r"(\$\$.+?\$\$|\$[^$]+\$|`[^`]+`)", s)
     out = []
     bold = False        # ** ... ** may enclose mathematics and code, so the state is kept across the pieces
     for p in pieces:
@@ -2001,12 +2005,13 @@ timeout
 \section*{8. Corrections and incidents}
 \addcontentsline{toc}{section}{8. Corrections and incidents}
 {\small
-\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr 0.527\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.473\linewidth-2\tabcolsep\relax}}
+\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr 0.497\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.503\linewidth-2\tabcolsep\relax}}
 \toprule
 \textbf{what happened} & \textbf{what was done} \\
 \midrule\endhead
 {}A first draft of the document gave the numbers of pages of the six records of the earlier documents, typed by hand from a build log & Removed before the first build: the numbers change when those files are built again, and the document does not need them \\
 {}The address that the assistant first tried for a search of the list of subject headings does not exist on its site & The headings were then read on the pages of the list itself \\
+{}Version 1 of the document said that the six earlier documents still used some old letters, and listed among the things that remain for the author the decision whether they should be brought into line & That work was done a few hours later, on 5 December 2026, under rule 8 of the task. Version 2 says so in its Section 5, and item 8 of its Section 7 is no longer a decision. Nothing else in the document changed \\
 \bottomrule
 \end{longtable}}
 \section*{9. How the document meets the rules of the project}

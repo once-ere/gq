@@ -1,0 +1,75 @@
+The letters of the mathematics of the document docs/S4_superfluid.md
+43 letters; 106 forms at the base level, 35 forms inside subscripts and superscripts.
+Each entry: the form, and in brackets how often it occurs.
+'base': the letter with what stands in front of it and behind it.
+'script': the letter stands inside the subscript or superscript shown.
+
+Greek alpha, base: \alpha_{\rm g} [2]
+Greek chi, base: \chi [9]   \chi^2 [3]   \chi^* [1]   \partial\chi^* [1]
+Greek Delta, base: \Delta [30]   \Delta_0 [18]   \Delta_{\rm KS} [7]   \Delta^* [1]
+Greek Delta, script: \varphi_\Delta [13]   ]_{\mu_{\rm KS}=\mu_{\rm
+      KS}(\vert\Delta\vert;n_{\rm N})} [1]
+Greek epsilon, base: \epsilon_k [3]
+Greek Gamma, base: \Gamma_2 [4]
+Greek mu, base: \mu_{\rm N} [20]   \mu_{\rm KS} [7]   \mu [1]   \mu_{\rm N}^2 [1]
+Greek mu, script: ]_{\mu_{\rm KS}=\mu_{\rm KS}(\vert\Delta\vert;n_{\rm N})} [2]
+Greek phi, base: \phi [1]
+Greek pi, base: \pi^2 [3]   \pi [1]
+Greek Psi, base: \hat\Psi_{\rm ds} [3]   \hat\Psi^{\mathsf T}_{\rm ds} [1]
+Greek psi, base: \psi' [2]   \psi [1]   \psi^{(+)\mathsf T} [1]   \psi^{(-)} [1]
+      \psi^{\mathsf T} [1]
+Greek sigma, base: \sigma_1 [1]
+Greek tau, base: \tau_3 [3]
+Greek varphi, base: \varphi_\Delta [11]
+Greek varphi, script: e^{i\varphi_\Delta(x)} [1]   e^{i\varphi_\Delta} [1]
+Greek xi, base: \xi^-_k [11]   \xi^+_k [8]   \xi [3]   \xi^- [3]   \xi^2 [2]   \xi^\mp_k [1]
+Greek zeta, base: \zeta_\downarrow [2]   \zeta_\uparrow [2]   \zeta^{(+)}_\downarrow [1]
+      \zeta^{(+)}_\uparrow [1]   \zeta^{(-)}_\downarrow [1]   \zeta^{(-)}_\uparrow [1]
+sign hbar, base: \hbar [1]
+sign nabla, base: \nabla [2]   \nabla^2 [1]
+italic c, base: \hat c^{(\pm)}_{\vec k,s} [3]   c_{\rm s} [3]   \hat c [2]   \hat
+      c^{(+)}_{\vec k,\downarrow} [1]   \hat c^{(+)}_{\vec k,\uparrow} [1]   \hat
+      c^{(-)}_{-\vec k,\downarrow} [1]   \hat c^{(-)}_{-\vec k,\uparrow} [1]   \hat
+      c^{(\pm)\dagger}_{\vec k,s} [1]   c [1]   c_{\rm s}^2 [1]
+italic d, base: d [13]   d^3 [1]
+italic E, base: E^-_k [10]   E^+_k [6]   E^- [4]   E [3]   E^3 [2]   E_{\rm xc} [2]
+      E^\mp_k [1]   \partial E_{\rm xc} [1]
+italic e, base: e^{i\varphi_\Delta(x)} [1]   e^{i\varphi_\Delta} [1]
+italic G, base: G_{\rm pair} [24]   G_{\rm P} [4]
+italic g, base: g_{\rm I} [5]   g_{\rm N} [3]
+italic H, base: \hat H [1]
+italic i, script: e^{i\varphi_\Delta(x)} [1]   e^{i\varphi_\Delta} [1]
+italic k, base: \vec k [7]   k [5]   k^2 [2]
+italic k, script: \xi^-_k [11]   E^-_k [10]   \int_k [9]   \xi^+_k [8]   E^+_k [6]
+      \epsilon_k [3]   \hat c^{(\pm)}_{\vec k,s} [3]   \min_k [2]   E^\mp_k [1]   \hat
+      c^{(+)}_{\vec k,\downarrow} [1]   \hat c^{(+)}_{\vec k,\uparrow} [1]   \hat
+      c^{(-)}_{-\vec k,\downarrow} [1]   \hat c^{(-)}_{-\vec k,\uparrow} [1]   \hat
+      c^{(\pm)\dagger}_{\vec k,s} [1]   \sum_{\vec k,s,\pm} [1]   \sum_{\vec k} [1]
+      \xi^\mp_k [1]
+italic M, base: M^2 [6]   M [1]
+italic m, base: m_\star [8]   m_\star^2 [2]
+italic n, base: n_{\rm N} [18]
+italic n, script: ]_{\mu_{\rm KS}=\mu_{\rm KS}(\vert\Delta\vert;n_{\rm N})} [1]
+italic P, base: \hat P [7]   P_{\rm E} [3]   \hat P^\dagger [3]   P [1]
+italic S, base: S [1]
+italic s, base: s [4]
+italic s, script: \hat c^{(\pm)}_{\vec k,s} [3]   \hat c^{(\pm)\dagger}_{\vec k,s} [1]
+      \sum_{\vec k,s,\pm} [1]
+italic t, script: \partial_t [5]
+italic V, base: V^{\rm CJT}_{\rm eff} [8]   V^{\rm HS}_{\rm eff} [7]   V^{\rm KS}_{\rm eff}
+      [3]   V^{\rm X}_{\rm eff} [1]   V_{\rm ds} [1]
+italic X, base: X [1]   X^{\mathsf T} [1]
+italic x, base: x [2]
+italic x, script: e^{i\varphi_\Delta(x)} [1]
+mathsf E, base: \mathsf E_{\rm LL} [5]
+mathsf k, base: \mathsf k_{\max} [8]   \mathsf k_{\max}^2 [8]   \mathsf k_{\rm F} [3]
+      \mathsf k_{\max}^4 [2]
+mathsf k, script: \int_0^{\mathsf k_{\max}} [1]
+mathsf T, script: X^{\mathsf T} [1]   \hat\Psi^{\mathsf T} [1]   \psi^{(+)\mathsf T} [1]
+      \psi^{\mathsf T} [1]
+mathcal G, base: \mathcal G [3]
+mathcal K, base: \hat{\mathcal K} [2]
+mathcal L, base: \mathcal L^{\rm X}_{\rm kin} [2]   \mathcal L^{\rm X}_{\rm pot} [2]
+      \mathcal L^{\rm CJT} [1]   \mathcal L^{\rm HS} [1]   \mathcal L^{\rm KS} [1]
+      \mathcal L^{\rm X} [1]
+word Sing, base: \mathsf{Sing} [5]

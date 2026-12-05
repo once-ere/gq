@@ -1,0 +1,16 @@
+kind	letter	place	form	count
+Greek	kappa	base	\kappa_{\rm E}	2
+Greek	pi	base	\pi	2
+italic	a	script	w_a	1
+italic	g	base	g_{\rm N}	2
+italic	M	base	M_{\rm Pl}	1
+italic	M	base	M_{\rm Pl}^2	1
+italic	S	base	S	1
+italic	S	base	S_{\rm Lord}	1
+italic	w	base	w	1
+italic	w	base	w_0	1
+italic	w	base	w_a	1
+italic	x	base	x	1
+italic	y	base	y	1
+italic	z	base	z	1
+mathsf	k	base	\mathsf k_{\max}	1

@@ -169,7 +169,7 @@ kern = numeric[Import["reports/modes/kernel_rust.tsv", "TSV"]];       (* omega/(
 fig1 = Show[
    ListLinePlot[{kern[[All, {1, 2}]], Select[kern[[All, {1, 3}]], #[[2]] > -0.05 &]}, PlotStyle -> {Directive[blue, AbsoluteThickness[2]], Directive[verm, AbsoluteThickness[2], Dashed]},
     PlotRange -> {{0, 1.85}, {-0.05, 1.08}},
-    FrameLabel -> {lab[Row[{"frequency  ", "\[Omega]", " / (2 ", Subscript["\[CapitalDelta]", "0"], ")"}]], lab[Row[{"amplitude kernel  ", Subscript[it["K"], "11"], "(", "\[Omega]", ") / ", Subscript[it["K"], "11"], "(0)"}]]},
+    FrameLabel -> {lab[Row[{"frequency  ", Subscript["\[Omega]", "osc"], " / (2 ", Subscript["\[CapitalDelta]", "0"], ")"}]], lab[Row[{"amplitude kernel  ", Subscript[Style["K", FontFamily -> "Helvetica"], "11"], "(", Subscript["\[Omega]", "osc"], ") / ", Subscript[Style["K", FontFamily -> "Helvetica"], "11"], "(0)"}]]},
     PlotLegends -> Placed[LineLegend[{lab["exact"], lab["local Lagrangian"]}], {0.25, 0.2}], common],
    Plot[1 - (rust["I. Z_amp = Sum W xi^2/(4 E^5): coefficient of the kinetic term of the amplitude"] (2 rust["I. gap Delta_0 (benchmark), from the gap equation on the fine set of modes"] x)^2)/(2 rust["I. (1/2) V'' = Delta_0^2 Sum W/(2 E^3): curvature of the effective potential at the minimum"]), {x, 0.97, 1.75},
     PlotStyle -> Directive[verm, AbsoluteThickness[2], Dashed]],
@@ -186,7 +186,7 @@ fig2 = Show[
     FrameLabel -> {lab[Row[{"time  ", it["t"], "  (units 1/", Subscript[Style["k", FontFamily -> "Helvetica"], "max"], ")"}]], lab[Row[{"size of the pair field  |", "\[CapitalDelta]", "(", it["t"], ")|  (units ", Subscript[Style["k", FontFamily -> "Helvetica"], "max"], ")"}]]}, common],
    Plot[{dInf + aFit/Sqrt[t], dInf - aFit/Sqrt[t]}, {t, 8, 500}, PlotStyle -> Directive[verm, AbsoluteThickness[1.5], Dashed], PlotRange -> All],
    Graphics[{GrayLevel[0.35], Dotted, Line[{{0, d0}, {500, d0}}], Black,
-     Text[lab["gap of the final coupling"], {360, d0 + 0.00035}], Text[lab[Row[{"dashed: late-time mean \[PlusMinus] ", it["a"], " ", Superscript[it["t"], "\[Minus]1/2"]}]], {310, 0.0898}]}]];
+     Text[lab["gap of the final coupling"], {360, d0 + 0.00035}], Text[lab[Row[{"dashed: late-time mean \[PlusMinus] const \[Times] ", Superscript[it["t"], "\[Minus]1/2"]}]], {310, 0.0898}]}]];
 Export["figures/fig_gap_oscillation.pdf", fig2]; Export["figures/fig_gap_oscillation.png", fig2, ImageResolution -> 200];
 (* figure 3: the gap from the exchange of zeugons *)
 zt = numeric[Import["reports/modes/zeugon_rust.tsv", "TSV"]];       (* g_I, alpha_Z, m_D, G_zeugon, gap, log10(gap) *)

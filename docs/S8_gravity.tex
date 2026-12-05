@@ -19,7 +19,7 @@
 \renewcommand{\arraystretch}{1.25}
 \title{The dark spinor in a gravitational field: covariant derivative, field equation, energy-momentum tensor, Einstein's equations, the expanding universe, a static ball, and torsion}
 \author{PROJECT gq (prepared for Patrick Lee Nash, Ph.D.)}
-\date{5 December 2026, version 2}
+\date{5 December 2026, version 3}
 \begin{document}
 \maketitle
 \tableofcontents
@@ -33,9 +33,11 @@ This document answers parts (v) and (vi) of item [7] of the task of PROJECT gq. 
 \addcontentsline{toc}{section}{1. Symbols and words}
 \textbf{Units.} $c=\hbar=1$. In the numerical sections masses, energies and momenta are measured in units of the momentum cutoff $\mathsf k_{\max}$ of the dark sector.
 
-\textbf{Indices.} Greek letters $\mu,\nu,\rho,\sigma,\lambda=0,1,2,3$ label the coordinates $x^\mu$ of space-time; $\partial_\mu=\partial/\partial x^\mu$. Capital Latin letters $I,J,K,L,M,N=0,1,2,3$ label the four vectors of a local frame and are moved with $\eta_{IJ}=\eta^{IJ}={\rm diag}(1,-1,-1,-1)$. $j,k=1,2,3$ label directions of space; $\iota=1,2,3$ labels the directions of dark isospin. A repeated index is summed.
+\textbf{Indices.} Greek letters $\mu,\nu,\rho,\kappa,\lambda=0,1,2,3$ label the coordinates $x^\mu$ of space-time; $\partial_\mu=\partial/\partial x^\mu$. Capital Latin letters $I,J,K,L=0,1,2,3$ label the four vectors of a local frame and are moved with $\eta_{IJ}=\eta^{IJ}={\rm diag}(1,-1,-1,-1)$. $j,k=1,2,3$ label directions of space; $\iota=1,2,3$ labels the directions of dark isospin. A repeated index is summed.
 
 \textbf{Matrices.} $1_n$ is the $n\times n$ unit matrix; $X^\dagger$ the Hermitian conjugate; $[X,Y]=XY-YX$; $\{X,Y\}=XY+YX$; $X\otimes Y$ the Kronecker product (the index of $X$ runs slower). The Pauli matrices are $\sigma_1=\begin{pmatrix}0&1\\1&0\end{pmatrix}$, $\sigma_2=\begin{pmatrix}0&-i\\i&0\end{pmatrix}$, $\sigma_3=\begin{pmatrix}1&0\\0&-1\end{pmatrix}$; written $\tau_\iota$ they act on the dark-isospin label. The Dirac matrices (chiral basis) are $\gamma^0_{\rm LL}=\begin{pmatrix}0&1_2\\1_2&0\end{pmatrix}$, $\gamma^j_{\rm LL}=\begin{pmatrix}0&\sigma_j\\-\sigma_j&0\end{pmatrix}$; they obey $\{\gamma^I_{\rm LL},\gamma^J_{\rm LL}\}=2\eta^{IJ}1_4$. In this document they always carry a frame index and are written $\gamma^I$; $\gamma_I=\eta_{IJ}\gamma^J$. The chirality matrix is $\gamma^{\rm ch}=i\gamma^0\gamma^1\gamma^2\gamma^3={\rm diag}(-1,-1,1,1)$. The Levi-Civita symbol $\varepsilon_{\rm LC}^{IJKL}$ is totally antisymmetric with $\varepsilon_{\rm LC}^{0123}=+1$; with lower indices $\varepsilon_{{\rm LC}\,0123}=-1$.
+
+\textbf{Unit bi-quaternions (the elements of the Lorentz group).} A \emph{bi-quaternion} is a sum of the four units of the quaternions, $\mathbf e_0$ (the identity) and $\mathbf e_1,\mathbf e_2,\mathbf e_3$ (the imaginary units), with complex coefficients. Its matrix $M_{\rm LL}$ is the complex $2\times2$ matrix obtained by replacing $\mathbf e_0$ by $1_2$ and $\mathbf e_j$ by $-i\sigma_j$; the matrix of a product is the product of the matrices, and its determinant is the \emph{norm} of the bi-quaternion, the sum of the squares of the four coefficients. A \emph{unit} bi-quaternion, written $\mathbf g$, has the norm 1. The matrices $M_{\rm LL}(\mathbf g)$ are exactly the complex $2\times2$ matrices of determinant 1, which form the group ${\rm SL}(2,\mathbb C)$. $\tilde{\mathbf g}$ is $\mathbf g$ with complex-conjugated coefficients, and $M_{\rm LL}(\tilde{\mathbf g})=(M_{\rm LL}(\mathbf g)^\dagger)^{-1}$. The $4\times4$ matrix $\mathsf S_{\rm LL}(\mathbf g)={\rm diag}\big(M_{\rm LL}(\tilde{\mathbf g}),M_{\rm LL}(\mathbf g)\big)$ acts on Dirac spinors, and $\mathsf L_{\rm LL}(\mathbf g)$ is the Lorentz matrix of $\mathbf g$: the real $4\times4$ matrix with the entry $\tfrac12{\rm tr}\big(\sigma_IM_{\rm LL}(\mathbf g)\,\sigma_JM_{\rm LL}(\mathbf g)^\dagger\big)$ in row $I$ and column $J$, where $\sigma_0=1_2$.
 
 \textbf{The dark sector (what is taken as given).}
 
@@ -50,7 +52,7 @@ This document answers parts (v) and (vi) of item [7] of the task of PROJECT gq. 
 {}$g_{\rm I}$, $g_{\rm N}$ & the two gauge couplings \\
 {}$\mathcal Y^\iota_\mu$, $\mathcal B_\mu$ & the gauge fields of ${\rm SU}(2)_{\rm I}$ and ${\rm U}(1)_{\rm N}$; field strengths $\mathcal Y^\iota_{\mu\nu}=\partial_\mu\mathcal Y^\iota_\nu-\partial_\nu\mathcal Y^\iota_\mu+g_{\rm I}\,{\rm sgn}(\iota,\iota',\iota'')\mathcal Y^{\iota'}_\mu\mathcal Y^{\iota''}_\nu$ (${\rm sgn}$: the sign of the permutation of $(1,2,3)$, zero for equal indices) and $\mathcal B_{\mu\nu}=\partial_\mu\mathcal B_\nu-\partial_\nu\mathcal B_\mu$ \\
 {}$\mathcal Z_\mu=\mathcal Y^3_\mu$ & the zeugon: the gauge boson that stays massless when the self-interaction breaks ${\rm SU}(2)_{\rm I}$ to the rotations about the third axis; it attracts a member $(+)$ to a member $(-)$ \\
-{}$V_{\rm ds}$ & the potential $m_{\rm ds}\bar\Psi\Psi-\tfrac12G_{\rm P}\sum_\iota X_\iota^2$, with $X_\iota=\bar\Psi\,(i\gamma^{\rm ch}\otimes\tau_\iota)\,\Psi$; $m_{\rm ds}$ is a mass and $G_{\rm P}>0$ a coupling of dimension mass$^{-2}$ \\
+{}$V_{\rm ds}$ & the potential $m_{\rm ds}\bar\Psi\Psi-\tfrac12G_{\rm P}\sum_\iota P_\iota^2$, with $P_\iota=\bar\Psi\,(i\gamma^{\rm ch}\otimes\tau_\iota)\,\Psi$; $m_{\rm ds}$ is a mass and $G_{\rm P}>0$ a coupling of dimension mass$^{-2}$ \\
 {}$\upsilon_\star$, $m_\star$ & after the breaking of ${\rm SU}(2)_{\rm I}$ the mass matrix of the dark spinor is $m_{\rm ds}1_8+i\upsilon_\star\gamma^{\rm ch}\otimes\tau_3$, and both members have the mass $m_\star=\sqrt{m_{\rm ds}^2+\upsilon_\star^2}$. Benchmark: $m_{\rm ds}=0.05$, $G_{\rm P}=30$, $\upsilon_\star=0.425417$, $m_\star=0.428345$ (units of $\mathsf k_{\max}$) \\
 {}$\mu_{\rm N}$, $n_{\rm N}$ & the chemical potential and the density of dark fermion number \\
 {}$G_{\rm pair}$, $\Delta_0$ & the coupling of the pairing interaction (benchmark $12/\mathsf k_{\max}^2$) and the gap of the superfluid of pairs: the root of the gap equation of Section 7.3 \\
@@ -65,19 +67,19 @@ This document answers parts (v) and (vi) of item [7] of the task of PROJECT gq. 
 \textbf{symbol} & \textbf{meaning} \\
 \midrule\endhead
 {}$g_{\mu\nu}$, $g^{\mu\nu}$ & the metric of space-time, signature $(+,-,-,-)$, and its inverse \\
-{}$\mathfrak e^I{}_\mu$, $\mathfrak e_I{}^\mu$, $\vert\mathfrak e\vert$ & the tetrad, $g_{\mu\nu}=\eta_{IJ}\mathfrak e^I{}_\mu\mathfrak e^J{}_\nu$; its inverse; its determinant ($=\sqrt{-\det g}$) \\
+{}$\mathfrak e^I{}_\mu$, $\mathfrak e_I{}^\mu$, $\vert\mathfrak e\vert$ & the tetrad, $g_{\mu\nu}=\eta_{IJ}\mathfrak e^I{}_\mu\mathfrak e^J{}_\nu$; its inverse; its determinant (the square root of minus the determinant of the matrix $g_{\mu\nu}$) \\
 {}$\gamma^\mu$, $\gamma_\mu$ & $\mathfrak e_I{}^\mu\gamma^I$ and $\mathfrak e^I{}_\mu\gamma_I$: Dirac matrices with a coordinate index (they depend on the point) \\
 {}$\omega^I{}_{J\mu}$ & the spin connection, the gauge field of the local Lorentz group; $\omega_{IJ\mu}=\eta_{IK}\omega^K{}_{J\mu}=-\omega_{JI\mu}$ \\
 {}$\Omega_\mu$ & the spinor connection $\tfrac14\omega_{IJ\mu}\gamma^I\gamma^J$ \\
-{}$\mathsf S(x)$, $\mathsf L(x)$ & a local Lorentz transformation of spinors and its Lorentz matrix, $\mathsf S^{-1}\gamma^I\mathsf S=\mathsf L^I{}_J\gamma^J$ \\
+{}$\mathsf S(x)$, $\mathsf L(x)$ & a local Lorentz transformation of spinors and its Lorentz matrix, $\mathsf S^{-1}\gamma^I\mathsf S=\mathsf L^I{}_J\gamma^J$; for a field $\mathbf g(x)$ of unit bi-quaternions, $\mathsf S=\mathsf S_{\rm LL}(\mathbf g)$ \\
 {}$\mathsf U(x)$ & a local transformation of ${\rm SU}(2)_{\rm I}\times{\rm U}(1)_{\rm N}$ (a unitary $2\times2$ matrix) \\
 {}$\mathcal A_\mu$ & the $2\times2$ matrix $g_{\rm I}\mathcal Y^\iota_\mu\tfrac12\tau_\iota+g_{\rm N}\mathcal B_\mu1_2$ of the compact gauge fields \\
 {}$G_{\rm gq}$, $G_{\rm XXX}$ & the gauge group of PROJECT gq, $[{\rm SU}(2)_{\rm I}\times{\rm U}(1)_{\rm N}]\times{\rm ISL}(2,\mathbb C)$, where ${\rm ISL}(2,\mathbb C)$ is the group of the Lorentz transformations ${\rm SL}(2,\mathbb C)$ and the translations $\mathbb R^{3,1}$; and the part of it that the task calls XXX, defined by $G_{\rm gq}={\rm SL}(2,\mathbb C)\ltimes G_{\rm XXX}$ (a semidirect product in which ${\rm SL}(2,\mathbb C)$ acts on $G_{\rm XXX}$): it is $\mathbb R^{3,1}\times{\rm SU}(2)_{\rm I}\times{\rm U}(1)_{\rm N}$, the translations and the compact group (Section 2.6) \\
 {}$\mathcal D_\mu$, $\mathcal D_I$ & the covariant derivative with a coordinate index, which contains the spin connection and the compact gauge fields (Section 2.5), and the full covariant derivative with a frame index, $\mathcal D_I=\mathfrak e_I{}^\mu\mathcal D_\mu$, which contains the gauge field of the translations as well (Section 2.6) \\
 {}$\mathcal X^I$, $\mathfrak b^I{}_\mu$ & the Cartan field (a frame vector at each point) and the gauge field of the local translations (Section 2.6) \\
-{}$\Gamma^\rho{}_{\mu\nu}$ & the affine connection; the last index is the direction of differentiation. With zero torsion it is the Christoffel symbol $\tfrac12g^{\rho\sigma}(\partial_\nu g_{\sigma\mu}+\partial_\mu g_{\sigma\nu}-\partial_\sigma g_{\mu\nu})$ \\
-{}$\mathcal T^\rho{}_{\mu\nu}$, $\mathfrak K_{IJM}$ & the torsion $\Gamma^\rho{}_{\mu\nu}-\Gamma^\rho{}_{\nu\mu}$; the contortion, the difference between the spin connection and the torsion-free one (Section 9) \\
-{}$R^I{}_{J\mu\nu}$, $R^\rho{}_{\sigma\mu\nu}$, $R_{\sigma\nu}$, $R$ & the curvature of the spin connection (Section 2.7); the Riemann tensor $\mathfrak e_I{}^\rho\mathfrak e^J{}_\sigma R^I{}_{J\mu\nu}$; the Ricci tensor $R^\rho{}_{\sigma\rho\nu}$; the scalar curvature $g^{\sigma\nu}R_{\sigma\nu}$ \\
+{}$\Gamma^\rho{}_{\mu\nu}$ & the affine connection; the last index is the direction of differentiation. With zero torsion it is the Christoffel symbol $\tfrac12g^{\rho\kappa}(\partial_\nu g_{\kappa\mu}+\partial_\mu g_{\kappa\nu}-\partial_\kappa g_{\mu\nu})$ \\
+{}$\mathcal T^\rho{}_{\mu\nu}$, $\mathfrak K_{IJK}$ & the torsion $\Gamma^\rho{}_{\mu\nu}-\Gamma^\rho{}_{\nu\mu}$; the contortion, the difference between the spin connection and the torsion-free one (Section 9) \\
+{}$R^I{}_{J\mu\nu}$, $R^\rho{}_{\kappa\mu\nu}$, $R_{\kappa\nu}$, $R$ & the curvature of the spin connection (Section 2.7); the Riemann tensor $\mathfrak e_I{}^\rho\mathfrak e^J{}_\kappa R^I{}_{J\mu\nu}$; the Ricci tensor $R^\rho{}_{\kappa\rho\nu}$; the scalar curvature $g^{\kappa\nu}R_{\kappa\nu}$ \\
 {}$G_{\rm Newton}$, $\kappa_{\rm E}$, $M_{\rm Pl}$ & Newton's constant; $\kappa_{\rm E}=8\pi G_{\rm Newton}$; the Planck mass $M_{\rm Pl}=G_{\rm Newton}^{-1/2}=1.2209\times10^{19}$ GeV \\
 {}$\Theta_{\mu\nu}$ & the energy-momentum tensor (the letter $T$ is kept for the generators of dark isospin) \\
 {}$\rho_{\rm E}$, $P_{\rm E}$, $w_{\rm E}$, $c_{\rm s}$ & energy density, pressure, their ratio $w_{\rm E}=P_{\rm E}/\rho_{\rm E}$, and the speed of sound of a fluid \\
@@ -85,6 +87,38 @@ This document answers parts (v) and (vi) of item [7] of the task of PROJECT gq. 
 {}$\Phi_{\rm gr}(r)$, $m_{\rm gr}(r)$ & the two functions of the static metric of Section 8: the gravitational potential and the mass inside the radius $r$ \\
 {}$R_{\rm ball}$, $M_{\rm ball}$, $\mu_{\rm c}$ & radius, mass and central chemical potential of a ball \\
 {}$\mathcal J^I_{\rm ax}$ & the axial current $\bar\Psi(\gamma^I\gamma^{\rm ch}\otimes1_2)\Psi$ of the dark spinor \\
+\bottomrule
+\end{longtable}}
+\textbf{Further symbols, each defined again where it is first used.}
+
+{\small
+\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr 0.248\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.752\linewidth-2\tabcolsep\relax}}
+\toprule
+\textbf{symbol} & \textbf{meaning} \\
+\midrule\endhead
+{}$\mathbf g$, $\tilde{\mathbf g}$, $\mathbf e_0$; $M_{\rm LL}(\mathbf g)$, $\mathsf S_{\rm LL}(\mathbf g)$, $\mathsf L_{\rm LL}(\mathbf g)$ & a unit bi-quaternion, its complex conjugate, the identity; its $2\times2$ matrix, its $4\times4$ matrix on Dirac spinors, its Lorentz matrix (paragraph "Unit bi-quaternions" above) \\
+{}$S_{\rm Lord}$, $\Gamma^{\rm Lord}_I$, $g_{\rm Lord}$, $a^{\rm Lord}_{IJK}$, $\gamma^{JK}_{\rm Lord}$, $d_I$, $D_I$ & objects of E. A. Lord's paper, which carry the label Lord in PROJECT gq (Sections 2.1 and 2.4): his matrix of a change of representation, his connection for spinors, his coupling constant, his potentials, his matrices $\tfrac12[\gamma^J,\gamma^K]$, his derivations and his generalized derivative \\
+{}$v^I$, $v^\mu$ & the components of any vector, in a frame and in coordinates (Section 2.1) \\
+{}$D_\mu$ & the covariant derivative that contains the spin connection only (Sections 2.2 and 2.3); a prime on a field marks the transformed field \\
+{}$\alpha_{\rm g}(x)$ & the function of a phase transformation of ${\rm U}(1)_{\rm N}$ (Section 2.5) \\
+{}$\mathsf a^I$ & a translation (Section 2.6) \\
+{}$\mathcal L_{\rm dark}$, $\mathcal L_\Psi$, $\mathcal L_{\rm matter}$, $\mathcal L_{\rm torsion}$ & Lagrangians: of the dark sector (Section 3), of the dark spinor alone (Section 5.1), of all matter (Section 6), the contact term left by torsion (Section 9.2) \\
+{}$\psi$, $\zeta$ & a Dirac spinor with four components (one member of the dark spinor); a spinor with two components (Sections 3 and 9.4) \\
+{}$\nabla_\mu$ & the second covariant derivative of Section 4 \\
+{}$u^\mu$, $\varphi_\Delta$ & the four-\allowbreak{}velocity of the fluid; the phase of the pair field (Section 5.2) \\
+{}$\rho_{\rm vac}$, $\delta\rho_{\rm vac}$ & the energy density of the vacuum; its change by torsion (Sections 5.3 and 9.3) \\
+{}$ds^2$ & the line element $g_{\mu\nu}dx^\mu dx^\nu$ of a space-time (the three signs are one symbol; Sections 7.1 and 8.1) \\
+{}$k$, $\vec k$, $k_\mu$ & a momentum: its magnitude, the three-\allowbreak{}vector, a four-\allowbreak{}momentum (which one is said where it is used) \\
+{}$\epsilon_k$, $\xi^\mp_k$, $E^\mp_k$, $\int_k$ & the energies and the momentum integral of the equation of state (Section 7.3) \\
+{}$\mu_{\rm ref}$ & the chemical potential at which the scale factor is 1 (Section 7.3) \\
+{}$\theta_{\rm sph}$, $\phi_{\rm sph}$, $\lambda_{\rm gr}(r)$ & the polar angle and the azimuth of the static space-time; the function with $e^{-\lambda_{\rm gr}}=\sqrt{1-2G_{\rm Newton}m_{\rm gr}/r}$ (Section 8.1) \\
+{}$E$ & the energy of one state of a particle (Sections 5.1 and 8.1) \\
+{}$M_{\max}$ & the largest mass of a ball (Section 8.2) \\
+{}$\omega^{\rm LC}_{IJ\mu}$; $\Omega_K$, $\omega_{IJK}$ & the spin connection that the tetrad alone determines when the torsion is zero; the spinor connection and the spin connection with the direction given by a frame index (Section 9.1) \\
+{}$\mathsf M_{\rm op}$, $\mathsf C$, $I_1$ & the mass matrix of the dark spinor, the matrix in the numerator of its propagator, a momentum integral (Section 9.3) \\
+{}$V_{\rm torsion}(\vec r)$, $\vec\sigma_{(\pm)}$, $\delta^3(\vec r)$ & the two-body potential left by torsion, the Pauli matrices that act on the spin of the member $(\pm)$, the delta function in three dimensions (Section 9.4) \\
+{}$\alpha_{\mathcal Z}$ & $g_{\rm I}^2/(16\pi)$, the strength of the zeugon force between two dark spinors (Section 10) \\
+{}$V_{\rm c}$, $\hat P$, $\hat c^{(\pm)}_{\vec k,s}$, ${\rm Vol}$, $G^{\rm torsion}_{\rm pair}$ & the strength of a contact potential, the pair operator, the operator that removes one dark spinor, the volume, the pairing coupling that torsion provides (Section 10) \\
 \bottomrule
 \end{longtable}}
 \textbf{Words.} A \emph{tetrad} (vierbein) is a set of four orthonormal vectors at each point of space-time: a local inertial frame. A \emph{local Lorentz transformation} turns the frame at each point independently. A \emph{connection} is the field that tells how to compare objects at neighbouring points; adding it to the derivative gives a \emph{covariant derivative}, which transforms like the object itself. The \emph{spin connection} is the connection for objects with frame or spinor indices. \emph{Curvature} is the failure of covariant derivatives to commute. \emph{Torsion} is the antisymmetric part of the affine connection; in Einstein's theory it is zero. The \emph{energy-momentum tensor} is the source of gravity: for a fluid at rest its components are the energy density and the pressure. A \emph{perfect fluid} is described by these two numbers alone. The \emph{scale factor} measures the expansion of the universe: all distances grow in proportion to it. \emph{Hydrostatic equilibrium} is the balance of pressure and gravity in a static ball. \emph{Semi-classical gravity}: the gravitational field is an ordinary (not quantized) field, and its source is the expectation value of the energy-momentum tensor of the quantized matter. The \emph{Einstein-Cartan theory} is general relativity with the spin connection treated as an independent field, so that torsion is possible.
@@ -96,7 +130,7 @@ This document answers parts (v) and (vi) of item [7] of the task of PROJECT gq. 
 At each point of space-time choose four orthonormal vectors, the tetrad $\mathfrak e_I{}^\mu$. A vector with coordinate components $v^\mu$ has the frame components $v^I=\mathfrak e^I{}_\mu v^\mu$, and $g_{\mu\nu}=\eta_{IJ}\mathfrak e^I{}_\mu\mathfrak e^J{}_\nu$. The frame at each point may be turned by a Lorentz matrix $\mathsf L(x)$ without changing the metric: $v'^I=\mathsf L^I{}_J(x)v^J$. The dark spinor is a spinor with respect to these frames: it changes to $\Psi'=(\mathsf S(x)\otimes1_2)\Psi$, where the $4\times4$ matrix $\mathsf S$ belongs to $\mathsf L$ by
 
 \[\mathsf S^{-1}\gamma^I\mathsf S=\mathsf L^I{}_J\gamma^J .\]
-This is the local group ${\rm SL}(2,\mathbb C)$ of PROJECT gq: for a field $\mathbf g(x)$ of unit bi-quaternions (quaternions with complex coefficients and norm 1) with the $2\times2$ matrix $M(x)$ of determinant 1, $\mathsf S={\rm diag}\big((M^\dagger)^{-1},M\big)$. It is also the group that E. A. Lord made local in his gauge theory of gravitation, where it appears as the group of the changes of representation of the Pauli matrices: his matrix $S$ is the upper block $(M^\dagger)^{-1}$.
+This is the local group ${\rm SL}(2,\mathbb C)$ of PROJECT gq: for a field $\mathbf g(x)$ of unit bi-quaternions (Section 1), $\mathsf S=\mathsf S_{\rm LL}(\mathbf g)={\rm diag}\big(M_{\rm LL}(\tilde{\mathbf g}),M_{\rm LL}(\mathbf g)\big)$ (check C2a verifies, with an exact $\mathbf g$, that this matrix obeys the relation above with a Lorentz matrix). It is also the group that E. A. Lord made local in his gauge theory of gravitation, where it appears as the group of the changes of representation of the Pauli matrices: his $2\times2$ matrix, written $S_{\rm Lord}$ in PROJECT gq, is the upper block $M_{\rm LL}(\tilde{\mathbf g})$.
 
 \subsection*{2.2 The spin connection}
 \addcontentsline{toc}{subsection}{2.2 The spin connection}
@@ -104,7 +138,7 @@ The derivative of a frame vector is not a frame vector, because $\mathsf L$ depe
 
 \[D_\mu v^I=\partial_\mu v^I+\omega^I{}_{J\mu}v^J,\qquad
 \omega'^I{}_{J\mu}=\mathsf L^I{}_K\,\omega^K{}_{L\mu}\,(\mathsf L^{-1})^L{}_J-(\partial_\mu\mathsf L^I{}_K)(\mathsf L^{-1})^K{}_J .\]
-\emph{Derivation of the law.} Require $D'_\mu v'^I=\mathsf L^I{}_JD_\mu v^J$: $\partial_\mu(\mathsf Lv)+\omega'\mathsf Lv=\mathsf L\partial_\mu v+\mathsf L\omega v$ for every $v$ gives $\omega'\mathsf L=\mathsf L\omega-\partial_\mu\mathsf L$. The scalar product $\eta_{IJ}v^Iw^J$ must keep its ordinary derivative, which requires $\omega_{IJ\mu}=-\omega_{JI\mu}$: six fields for each direction $\mu$, one for each generator of the Lorentz group.
+\emph{Derivation of the law.} Require $D'_\mu v'^I=\mathsf L^I{}_JD_\mu v^J$: $\partial_\mu(\mathsf Lv)+\omega'\mathsf Lv=\mathsf L\partial_\mu v+\mathsf L\omega v$ for every $v$ gives $\omega'\mathsf L=\mathsf L\omega-\partial_\mu\mathsf L$. The square $\eta_{IJ}v^Iv^J$ of a vector does not depend on the frame, so its derivative must be the ordinary one, $\partial_\mu(\eta_{IJ}v^Iv^J)=2\eta_{IJ}v^ID_\mu v^J$ for every $v$, which requires $\omega_{IJ\mu}=-\omega_{JI\mu}$: six fields for each direction $\mu$, one for each generator of the Lorentz group.
 
 \subsection*{2.3 The spinor connection}
 \addcontentsline{toc}{subsection}{2.3 The spinor connection}
@@ -121,10 +155,10 @@ which is exactly what makes $D_\mu\Psi$ transform like $\Psi$: $(\partial_\mu+\O
 
 \subsection*{2.4 This is Lord's connection}
 \addcontentsline{toc}{subsection}{2.4 This is Lord's connection}
-Lord writes the generalized derivative of a spinor as $D_a\psi=d_a\psi-\Gamma_a\psi$ with $\Gamma_a=\tfrac12g\,a_{abc}\gamma^{bc}$, $\gamma^{bc}=\tfrac12[\gamma^b,\gamma^c]$, where $g$ is his coupling constant and $a_{abc}=-a_{acb}$ his potentials (his equations (4.13) and (4.15)). With the identification
+Lord writes the generalized derivative of a spinor as $D_I\psi=d_I\psi-\Gamma^{\rm Lord}_I\psi$ with $\Gamma^{\rm Lord}_I=\tfrac12g_{\rm Lord}\,a^{\rm Lord}_{IJK}\gamma^{JK}_{\rm Lord}$, $\gamma^{JK}_{\rm Lord}=\tfrac12[\gamma^J,\gamma^K]$, where the $d_I$ are his derivations (operators that obey the product rule; in a coordinate frame they are the $\partial_\mu$), $g_{\rm Lord}$ is his coupling constant and $a^{\rm Lord}_{IJK}=-a^{\rm Lord}_{IKJ}$ are his potentials (his equations (4.13) and (4.15); in PROJECT gq the objects of his paper carry the label Lord, and his frame indices $a,b,c$ are written $I,J,K$). With the index of the direction written as a coordinate index, and with the identification
 
-\[a_{\mu IJ}=-\frac{1}{2g}\,\omega_{IJ\mu}\]
-his matrix is $\Gamma_\mu=-\Omega_\mu$, and his derivative is the derivative $\partial_\mu+\Omega_\mu$ of this document (check C0). The law $\Omega'=\mathsf S\Omega\mathsf S^{-1}-(\partial\mathsf S)\mathsf S^{-1}$ is, in his symbols, $\Gamma'=S\Gamma S^{-1}+(dS)S^{-1}$. (This is the form that follows from Lord's own definition (4.13), by the derivation of Section 2.3 and check C2. The law printed in his paper as equation (4.31) has the second term with the opposite sign.)
+\[a^{\rm Lord}_{\mu IJ}=-\frac{1}{2g_{\rm Lord}}\,\omega_{IJ\mu}\]
+his matrix is $\Gamma^{\rm Lord}_\mu=-\Omega_\mu$, and his derivative is the derivative $\partial_\mu+\Omega_\mu$ of this document (check C0). The law $\Omega'_\mu=\mathsf S\Omega_\mu\mathsf S^{-1}-(\partial_\mu\mathsf S)\mathsf S^{-1}$ is, for his matrix, $\Gamma^{\rm Lord}_\mu\mapsto\mathsf S\,\Gamma^{\rm Lord}_\mu\,\mathsf S^{-1}+(\partial_\mu\mathsf S)\,\mathsf S^{-1}$. (This is the form that follows from Lord's own definition (4.13), by the derivation of Section 2.3 and check C2. The law printed in his paper as equation (4.31) has the second term with the opposite sign.)
 
 \subsection*{2.5 The covariant derivative with the spin connection and the compact gauge fields}
 \addcontentsline{toc}{subsection}{2.5 The covariant derivative with the spin connection and the compact gauge fields}
@@ -151,7 +185,7 @@ where $D_\mu\mathfrak e^I{}_\nu=\partial_\mu\mathfrak e^I{}_\nu+\omega^I{}_{J\mu
 \textbf{The group that the task calls XXX.} The task asks for the covariant derivative "with Lord's connection for ${\rm SL}(2,\mathbb C)$ and the gauge fields of XXX", and its author defines XXX as the gauge group with ${\rm SL}(2,\mathbb C)$ taken out: the whole gauge group is ${\rm SL}(2,\mathbb C)$ combined, as a semidirect product, with XXX. For the gauge group of PROJECT gq,
 
 \[G_{\rm gq}=[{\rm SU}(2)_{\rm I}\times{\rm U}(1)_{\rm N}]\times{\rm ISL}(2,\mathbb C),\]
-this fixes XXX completely (check C7, with exact numbers). An element of $G_{\rm gq}$ is a triple $(M,\mathsf a,\mathsf U)$: a complex $2\times2$ matrix $M$ of determinant 1, a translation $\mathsf a^I$, and a unitary $2\times2$ matrix $\mathsf U$ of the compact group; the product is $(M_1,\mathsf a_1,\mathsf U_1)(M_2,\mathsf a_2,\mathsf U_2)=(M_1M_2,\ \mathsf L(M_1)\mathsf a_2+\mathsf a_1,\ \mathsf U_1\mathsf U_2)$, with the Lorentz matrix $\mathsf L(M)$ of $M$. Then: (a) the triples $(1,\mathsf a,\mathsf U)$ form a subgroup that is \emph{normal} (conjugation by any element of $G_{\rm gq}$ leads back into it); (b) every element is, in exactly one way, a product $(1,\mathsf a,\mathsf U)(M,0,1)$ of an element of that subgroup and a Lorentz transformation; (c) the Lorentz transformations act on the subgroup by $(1,\mathsf a,\mathsf U)\mapsto(1,\mathsf L(M)\mathsf a,\mathsf U)$. These three statements are the definition of a semidirect product, so
+this fixes XXX completely (check C7, with exact numbers). An element of $G_{\rm gq}$ is a triple $(\mathbf g,\mathsf a,\mathsf U)$: a unit bi-quaternion $\mathbf g$ (that is, the complex $2\times2$ matrix $M_{\rm LL}(\mathbf g)$ of determinant 1), a translation $\mathsf a^I$, and a unitary $2\times2$ matrix $\mathsf U$ of the compact group; the product is $(\mathbf g_1,\mathsf a_1,\mathsf U_1)(\mathbf g_2,\mathsf a_2,\mathsf U_2)=(\mathbf g_1\mathbf g_2,\ \mathsf L_{\rm LL}(\mathbf g_1)\mathsf a_2+\mathsf a_1,\ \mathsf U_1\mathsf U_2)$, with the Lorentz matrix $\mathsf L_{\rm LL}(\mathbf g)$ of $\mathbf g$ (Section 1). Then: (a) the triples $(\mathbf e_0,\mathsf a,\mathsf U)$, whose first entry is the identity, form a subgroup that is \emph{normal} (conjugation by any element of $G_{\rm gq}$ leads back into it); (b) every element is, in exactly one way, a product $(\mathbf e_0,\mathsf a,\mathsf U)(\mathbf g,0,1_2)$ of an element of that subgroup and a Lorentz transformation; (c) the Lorentz transformations act on the subgroup by $(\mathbf e_0,\mathsf a,\mathsf U)\mapsto(\mathbf e_0,\mathsf L_{\rm LL}(\mathbf g)\mathsf a,\mathsf U)$. These three statements are the definition of a semidirect product, so
 
 \[G_{\rm gq}={\rm SL}(2,\mathbb C)\ltimes G_{\rm XXX},\qquad G_{\rm XXX}=\mathbb R^{3,1}\times{\rm SU}(2)_{\rm I}\times{\rm U}(1)_{\rm N}:\]
 \textbf{XXX is the group of the translations together with the compact group.} (d) ${\rm SL}(2,\mathbb C)$ itself is not a normal subgroup (a Lorentz transformation conjugated by a translation contains a translation), so the quotient $G_{\rm gq}/{\rm SL}(2,\mathbb C)$ of the task is a set of cosets, not a group; each coset contains exactly one element of $G_{\rm XXX}$, by (b), and in this sense $G_{\rm XXX}=G_{\rm gq}/{\rm SL}(2,\mathbb C)$. \emph{The gauge fields of XXX} are therefore three: the field $\mathfrak b^I{}_\mu$ of the translations, and the fields $\mathcal Y^\iota_\mu$ and $\mathcal B_\mu$ of the compact group.
@@ -169,7 +203,7 @@ with the inverse tetrad $\mathfrak e_I{}^\mu$. It contains every gauge field of 
 \addcontentsline{toc}{subsection}{2.7 The commutator of two covariant derivatives}
 \[[\mathcal D_\mu,\mathcal D_\nu]\Psi=\Big(\tfrac14R_{IJ\mu\nu}\,\gamma^I\gamma^J\otimes1_2-i\,g_{\rm I}\,\mathcal Y^\iota_{\mu\nu}\,T^\iota_{\rm I}-i\,g_{\rm N}\,\mathcal B_{\mu\nu}\Big)\Psi ,\]
 \[R^I{}_{J\mu\nu}=\partial_\mu\omega^I{}_{J\nu}-\partial_\nu\omega^I{}_{J\mu}+\omega^I{}_{K\mu}\omega^K{}_{J\nu}-\omega^I{}_{K\nu}\omega^K{}_{J\mu},\qquad R_{IJ\mu\nu}=\eta_{IK}R^K{}_{J\mu\nu}\]
-(check C4, for an arbitrary spin connection, with or without torsion). Each gauge group contributes its field strength: the curvature for ${\rm SL}(2,\mathbb C)$, $\mathcal Y^\iota_{\mu\nu}$ for dark isospin, $\mathcal B_{\mu\nu}$ for dark fermion number. The coefficient of the curvature is $\tfrac14$. (Lord's equation (4.48), which is this statement for his connection $\Gamma_\mu=-\Omega_\mu$, is printed with the coefficient $\tfrac12$; check C4 confirms $\tfrac14$.)
+(check C4, for an arbitrary spin connection, with or without torsion). Each gauge group contributes its field strength: the curvature for ${\rm SL}(2,\mathbb C)$, $\mathcal Y^\iota_{\mu\nu}$ for dark isospin, $\mathcal B_{\mu\nu}$ for dark fermion number. The coefficient of the curvature is $\tfrac14$. (Lord's equation (4.48), which is this statement for his connection $\Gamma^{\rm Lord}_\mu=-\Omega_\mu$, is printed with the coefficient $\tfrac12$; check C4 confirms $\tfrac14$.)
 
 \section*{3. The field equation in a curved space-time}
 \addcontentsline{toc}{section}{3. The field equation in a curved space-time}
@@ -181,7 +215,7 @@ where $\gamma^\mu=\mathfrak e_I{}^\mu\gamma^I\otimes1_2$, indices are raised wit
 \textbf{The field equation.} Varying $\bar\Psi$, for zero torsion:
 
 \[i\gamma^\mu\mathcal D_\mu\Psi-\frac{\partial V_{\rm ds}}{\partial\bar\Psi}=0,\qquad\text{that is}\qquad
-i\gamma^\mu\mathcal D_\mu\Psi-m_{\rm ds}\Psi+G_{\rm P}\sum_\iota X_\iota\,(i\gamma^{\rm ch}\otimes\tau_\iota)\Psi=0 .\]
+i\gamma^\mu\mathcal D_\mu\Psi-m_{\rm ds}\Psi+G_{\rm P}\sum_\iota P_\iota\,(i\gamma^{\rm ch}\otimes\tau_\iota)\Psi=0 .\]
 \emph{Derivation.} The variation of the second kinetic term is integrated by parts, $-\tfrac i2\vert\mathfrak e\vert(\partial_\mu\delta\bar\Psi)\gamma^\mu\Psi\to\tfrac i2\delta\bar\Psi\,\partial_\mu(\vert\mathfrak e\vert\gamma^\mu\Psi)$. The result contains $\tfrac i2\{\gamma^\mu,\Omega_\mu\}\Psi+\tfrac i2\vert\mathfrak e\vert^{-1}\partial_\mu(\vert\mathfrak e\vert\gamma^\mu)\Psi$. For zero torsion the matrices $\gamma^\mu$ are covariantly constant with the Christoffel symbol, $\partial_\mu\gamma^\nu+\Gamma^\nu{}_{\lambda\mu}\gamma^\lambda+[\Omega_\mu,\gamma^\nu]=0$, and $\Gamma^\mu{}_{\lambda\mu}=\partial_\lambda\ln\vert\mathfrak e\vert$; hence $\vert\mathfrak e\vert^{-1}\partial_\mu(\vert\mathfrak e\vert\gamma^\mu)=-[\Omega_\mu,\gamma^\mu]$, and the two terms add up to $i\gamma^\mu\Omega_\mu\Psi$. With torsion one more term appears (Section 9).
 
 \textbf{After the first breaking.} In the mean-field treatment the quartic term is replaced by the mass matrix of Section 1, and each member obeys the Dirac equation $i\gamma^\mu\mathcal D_\mu\psi=m_\star\psi$ (in the basis in which the mass matrix is $m_\star1_8$).
@@ -191,7 +225,7 @@ i\gamma^\mu\mathcal D_\mu\Psi-m_{\rm ds}\Psi+G_{\rm P}\sum_\iota X_\iota\,(i\gam
 For zero torsion,
 
 \[(\gamma^\mu\mathcal D_\mu)^2\Psi=g^{\mu\nu}\nabla_\mu\mathcal D_\nu\Psi-\frac R4\,\Psi-\frac i2\,\gamma^\mu\gamma^\nu\big(g_{\rm I}\mathcal Y^\iota_{\mu\nu}T^\iota_{\rm I}+g_{\rm N}\mathcal B_{\mu\nu}\big)\Psi ,\]
-where $\nabla_\mu\mathcal D_\nu\Psi=\mathcal D_\mu(\mathcal D_\nu\Psi)-\Gamma^\lambda{}_{\nu\mu}\mathcal D_\lambda\Psi$ is the second covariant derivative. \emph{Derivation.} Because the $\gamma^\mu$ are covariantly constant, $\gamma^\mu\mathcal D_\mu\gamma^\nu\mathcal D_\nu=\gamma^\mu\gamma^\nu\nabla_\mu\mathcal D_\nu$. Split $\gamma^\mu\gamma^\nu=g^{\mu\nu}+\tfrac12[\gamma^\mu,\gamma^\nu]$; the antisymmetric part picks out the commutator of Section 2.7, $\tfrac14[\gamma^\mu,\gamma^\nu][\mathcal D_\mu,\mathcal D_\nu]$. Its gravitational part is $\tfrac18R_{\rho\sigma\mu\nu}\gamma^\mu\gamma^\nu\gamma^\rho\gamma^\sigma$, and for any tensor with the symmetries of a Riemann tensor $\gamma^\mu\gamma^\nu\gamma^\rho\gamma^\sigma R_{\mu\nu\rho\sigma}=-2R$ (check C5), which gives $-R/4$. The formula was also verified directly, for an arbitrary spinor field, in the two space-times of Sections 7 and 8 (checks M2A, M2B).
+where $\nabla_\mu\mathcal D_\nu\Psi=\mathcal D_\mu(\mathcal D_\nu\Psi)-\Gamma^\lambda{}_{\nu\mu}\mathcal D_\lambda\Psi$ is the second covariant derivative. \emph{Derivation.} Because the $\gamma^\mu$ are covariantly constant, $\gamma^\mu\mathcal D_\mu\gamma^\nu\mathcal D_\nu=\gamma^\mu\gamma^\nu\nabla_\mu\mathcal D_\nu$. Split $\gamma^\mu\gamma^\nu=g^{\mu\nu}+\tfrac12[\gamma^\mu,\gamma^\nu]$; the antisymmetric part picks out the commutator of Section 2.7, $\tfrac14[\gamma^\mu,\gamma^\nu][\mathcal D_\mu,\mathcal D_\nu]$. Its gravitational part is $\tfrac18R_{\rho\kappa\mu\nu}\gamma^\mu\gamma^\nu\gamma^\rho\gamma^\kappa$, and for any tensor with the symmetries of a Riemann tensor $\gamma^\mu\gamma^\nu\gamma^\rho\gamma^\kappa R_{\mu\nu\rho\kappa}=-2R$ (check C5), which gives $-R/4$. The formula was also verified directly, for an arbitrary spinor field, in the two space-times of Sections 7 and 8 (checks M2A, M2B).
 
 \textbf{Consequence.} A dark spinor of mass $m_\star$ in a gravitational field alone obeys $\big(g^{\mu\nu}\nabla_\mu\mathcal D_\nu+m_\star^2-\tfrac14R\big)\psi=0$: the Klein-Gordon equation with the extra term $-R/4$, which is fixed and cannot be removed. In the conventions of this document $R$ is negative in an expanding universe filled with matter ($R=-\kappa_{\rm E}(\rho_{\rm E}-3P_{\rm E})$), so the term acts like a small positive addition to $m_\star^2$; it is of the order of the square of the Hubble rate and utterly negligible against $m_\star^2$ except near a singularity.
 
@@ -199,10 +233,10 @@ where $\nabla_\mu\mathcal D_\nu\Psi=\mathcal D_\mu(\mathcal D_\nu\Psi)-\Gamma^\l
 \addcontentsline{toc}{section}{5. The energy-momentum tensor}
 \subsection*{5.1 Of the dark spinor}
 \addcontentsline{toc}{subsection}{5.1 Of the dark spinor}
-The energy-momentum tensor is defined by the response of the matter action $S_{\rm m}$ to a change of the metric, $\Theta_{\mu\nu}=\frac{2}{\sqrt{-\det g}}\frac{\delta S_{\rm m}}{\delta g^{\mu\nu}}$; for a spinor the variation is taken with respect to the tetrad, and for zero torsion the result is symmetric:
+The energy-momentum tensor is defined by the response of the action of matter, $\int d^4x\,\vert\mathfrak e\vert\,\mathcal L_{\rm matter}$, to a small change $\delta g^{\mu\nu}$ of the inverse metric: that action changes by $\tfrac12\int d^4x\,\vert\mathfrak e\vert\,\Theta_{\mu\nu}\,\delta g^{\mu\nu}$; for a spinor the variation is taken with respect to the tetrad, and for zero torsion the result is symmetric:
 
 \[\Theta_{\mu\nu}=\frac i4\Big[\bar\Psi\gamma_\mu\mathcal D_\nu\Psi+\bar\Psi\gamma_\nu\mathcal D_\mu\Psi-(\mathcal D_\mu\bar\Psi)\gamma_\nu\Psi-(\mathcal D_\nu\bar\Psi)\gamma_\mu\Psi\Big]-g_{\mu\nu}\,\mathcal L_\Psi ,\]
-where $\mathcal L_\Psi=\tfrac i2[\bar\Psi\gamma^\mu\mathcal D_\mu\Psi-(\mathcal D_\mu\bar\Psi)\gamma^\mu\Psi]-V_{\rm ds}$. When the field equation holds, $\mathcal L_\Psi=\bar\Psi\,\partial V_{\rm ds}/\partial\bar\Psi-V_{\rm ds}=-\tfrac12G_{\rm P}\sum_\iota X_\iota^2$. This is the standard symmetric tensor of a Dirac field with the potential added; the general variation is not repeated here. What was checked by program (checks M4, M4b): for a field that depends on time only, in the expanding universe of Section 7, this formula gives the energy density $\Theta_{tt}=V_{\rm ds}$, no energy flow, and an isotropic pressure $\bar\Psi\,\partial V_{\rm ds}/\partial\bar\Psi-V_{\rm ds}$, and with the field equation the energy is conserved. For a plane wave $\Psi\propto e^{-iEt}$ in flat space-time the formula gives the energy density $E\,\Psi^\dagger\Psi$, positive, which fixes the overall sign.
+where $\mathcal L_\Psi=\tfrac i2[\bar\Psi\gamma^\mu\mathcal D_\mu\Psi-(\mathcal D_\mu\bar\Psi)\gamma^\mu\Psi]-V_{\rm ds}$. When the field equation holds, $\mathcal L_\Psi=\bar\Psi\,\partial V_{\rm ds}/\partial\bar\Psi-V_{\rm ds}=-\tfrac12G_{\rm P}\sum_\iota P_\iota^2$. This is the standard symmetric tensor of a Dirac field with the potential added; the general variation is not repeated here. What was checked by program (checks M4, M4b): for a field that depends on time only, in the expanding universe of Section 7, this formula gives the energy density $\Theta_{tt}=V_{\rm ds}$, no energy flow, and an isotropic pressure $\bar\Psi\,\partial V_{\rm ds}/\partial\bar\Psi-V_{\rm ds}$, and with the field equation the energy is conserved. For a plane wave $\Psi\propto e^{-iEt}$ in flat space-time the formula gives the energy density $E\,\Psi^\dagger\Psi$, positive, which fixes the overall sign.
 
 \subsection*{5.2 Of the condensate}
 \addcontentsline{toc}{subsection}{5.2 Of the condensate}
@@ -220,9 +254,9 @@ A state without particles contributes $\Theta_{\mu\nu}=\rho_{\rm vac}\,g_{\mu\nu
 
 \section*{6. Einstein's equations}
 \addcontentsline{toc}{section}{6. Einstein's equations}
-The action of gravity and matter is
+The action of gravity and matter, and Einstein's equations, which follow from it, are
 
-\[S=\int d^4x\,\vert\mathfrak e\vert\Big[-\frac{1}{2\kappa_{\rm E}}R+\mathcal L_{\rm matter}\Big],\qquad
+\[\text{action}=\int d^4x\,\vert\mathfrak e\vert\Big[-\frac{1}{2\kappa_{\rm E}}R+\mathcal L_{\rm matter}\Big],\qquad
 R_{\mu\nu}-\tfrac12g_{\mu\nu}R=\kappa_{\rm E}\,\Theta_{\mu\nu} .\]
 The signs are those of the convention of Landau and Lifshitz for the signature $(+,-,-,-)$. They were anchored by program: the curvature formulas of this document give $R=-6(\ddot a_{\rm FL}/a_{\rm FL}+H_{\rm FL}^2)$ for the expanding universe (checks T0a, M1A), and the action above, varied with respect to the lapse of time, gives $3H_{\rm FL}^2=\kappa_{\rm E}\rho_{\rm E}$ with a positive energy density on the right (check T0b). In this document the gravitational field is an ordinary field and $\Theta_{\mu\nu}$ stands for the expectation value of the energy-momentum tensor of the quantized dark sector.
 
@@ -241,7 +275,7 @@ $ds^2=dt^2-a_{\rm FL}(t)^2(dx_1^2+dx_2^2+dx_3^2)$, with the tetrad $\mathfrak e^
 \addcontentsline{toc}{subsection}{7.2 A homogeneous classical dark spinor (a check of the formulas, not a model of matter)}
 If the eight components of $\Psi$ are treated as ordinary functions of time, the spin connection drops out of the Lagrangian, the field equation is $i\gamma^0(\partial_t+\tfrac32H_{\rm FL})\Psi=\partial V_{\rm ds}/\partial\bar\Psi$, and
 
-\[\rho_{\rm E}=V_{\rm ds},\qquad P_{\rm E}=\bar\Psi\frac{\partial V_{\rm ds}}{\partial\bar\Psi}-V_{\rm ds}=-\tfrac12G_{\rm P}\sum_\iota X_\iota^2 ,\]
+\[\rho_{\rm E}=V_{\rm ds},\qquad P_{\rm E}=\bar\Psi\frac{\partial V_{\rm ds}}{\partial\bar\Psi}-V_{\rm ds}=-\tfrac12G_{\rm P}\sum_\iota P_\iota^2 ,\]
 with $\dot\rho_{\rm E}=-3H_{\rm FL}(\rho_{\rm E}+P_{\rm E})$ following from the field equation (checks M4, M4b). The mass term alone gives pressureless matter, $\rho_{\rm E}=m_{\rm ds}\bar\Psi\Psi\propto a_{\rm FL}^{-3}$. This exercise verifies the energy-momentum tensor; it is not a description of real dark spinors, whose components anticommute and whose state is the condensate of Section 7.3.
 
 \subsection*{7.3 The superfluid in the expanding universe}
@@ -249,16 +283,16 @@ with $\dot\rho_{\rm E}=-3H_{\rm FL}(\rho_{\rm E}+P_{\rm E})$ following from the 
 \textbf{The equation of state.} With $\epsilon_k=\sqrt{k^2+m_\star^2}$, $\xi^\mp_k=\epsilon_k\mp\mu_{\rm N}$, $E^\mp_k=\sqrt{(\xi^\mp_k)^2+\Delta_0^2}$, and $\int_k=\frac{1}{2\pi^2}\int_0^{\mathsf k_{\max}}k^2dk$, the gap $\Delta_0(\mu_{\rm N})$ is the root of the gap equation and the thermodynamic functions of the superfluid at zero temperature are
 
 \[\frac{1}{G_{\rm pair}}=\int_k\Big[\frac{1}{E^-_k}+\frac{1}{E^+_k}\Big],\qquad
-P_{\rm E}=4\int_k\theta(\mathsf k_{\rm F}-k)(\mu_{\rm N}-\epsilon_k)-\Big\{\frac{\Delta_0^2}{G_{\rm pair}}-2\int_k\big[(E^-_k-\vert\xi^-_k\vert)+(E^+_k-\xi^+_k)\big]\Big\},\]
+P_{\rm E}=4\int_k\max(\mu_{\rm N}-\epsilon_k,\,0)-\Big\{\frac{\Delta_0^2}{G_{\rm pair}}-2\int_k\big[(E^-_k-\vert\xi^-_k\vert)+(E^+_k-\xi^+_k)\big]\Big\},\]
 \[n_{\rm N}=2\int_k\Big[\Big(1-\frac{\xi^-_k}{E^-_k}\Big)-\Big(1-\frac{\xi^+_k}{E^+_k}\Big)\Big]=\frac{dP_{\rm E}}{d\mu_{\rm N}},\qquad
 \rho_{\rm E}=\mu_{\rm N}n_{\rm N}-P_{\rm E},\qquad c_{\rm s}^2=\frac{dP_{\rm E}}{d\rho_{\rm E}}=\frac{n_{\rm N}}{\mu_{\rm N}\,dn_{\rm N}/d\mu_{\rm N}}\]
-($\theta$ is the step function). The first term of $P_{\rm E}$ is the pressure of the unpaired gas of the four fermion modes (two members, two spin states); the bracket is the condensation energy.
+The first term of $P_{\rm E}$, to which only the momenta below the Fermi momentum $\mathsf k_{\rm F}$ contribute, is the pressure of the unpaired gas of the four fermion modes (two members, two spin states); the bracket is the condensation energy.
 
 \textbf{The solution.} At zero temperature the expansion is adiabatic and the dark fermion number in a comoving volume is conserved, $n_{\rm N}a_{\rm FL}^3=$ constant. With the first Friedmann equation this determines everything without solving a differential equation: the chemical potential $\mu_{\rm N}$ labels the epoch, and
 
 \[a_{\rm FL}(\mu_{\rm N})=\Big(\frac{n_{\rm N}(\mu_{\rm ref})}{n_{\rm N}(\mu_{\rm N})}\Big)^{1/3},\qquad
-t(\mu_{\rm N})=\int_{\mu_{\rm N}}^{\mu_{\rm ref}}\frac{dn_{\rm N}/d\mu}{3\,n_{\rm N}}\,\frac{d\mu}{\sqrt{\kappa_{\rm E}\rho_{\rm E}/3}} ,\]
-with $a_{\rm FL}=1$ and $t=0$ at the benchmark $\mu_{\rm ref}=0.6\,\mathsf k_{\max}$. Energy conservation, $d\ln\rho_{\rm E}/d\ln a_{\rm FL}=-3(1+w_{\rm E})$, then holds identically (verified to $10^{-15}$).
+t(\mu_{\rm N})=\int_{n_{\rm N}(\mu_{\rm N})}^{n_{\rm N}(\mu_{\rm ref})}\frac{dn_{\rm N}}{3\,n_{\rm N}\sqrt{\kappa_{\rm E}\rho_{\rm E}/3}} ,\]
+with $a_{\rm FL}=1$ and $t=0$ at the benchmark $\mu_{\rm ref}=0.6\,\mathsf k_{\max}$. (The integral is $\int dt$ with $dt=da_{\rm FL}/(a_{\rm FL}H_{\rm FL})$ and $da_{\rm FL}/a_{\rm FL}=-dn_{\rm N}/(3n_{\rm N})$; the energy density in it is the one that belongs to the density $n_{\rm N}$ of the integration.) Energy conservation, $d\ln\rho_{\rm E}/d\ln a_{\rm FL}=-3(1+w_{\rm E})$, then holds identically (verified to $10^{-15}$).
 
 {\small
 \begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr 0.117\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.132\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.132\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.162\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.162\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.147\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.147\linewidth-2\tabcolsep\relax}}
@@ -280,16 +314,18 @@ with $a_{\rm FL}=1$ and $t=0$ at the benchmark $\mu_{\rm ref}=0.6\,\mathsf k_{\m
 \includegraphics[width=0.82\linewidth]{figures/fig_flrw_superfluid.pdf}
 \caption*{The equation of state (solid line) and the squared speed of sound (dashed line) of the superfluid of pairs of dark spinors as the universe expands. The scale factor is 1 at the benchmark chemical potential. Dots: values computed independently by the Wolfram program. Both quantities fall towards zero: the superfluid becomes cold, pressureless matter. Made by the program gravity.wls from the table of the Rust program gravity.}
 \end{figure}
-\textbf{Reading the table and the figure.} While the universe expands by a factor of ten, $w_{\rm E}$ falls from $0.26$ to $0.006$ and keeps falling: at low density the superfluid is a non-relativistic Fermi gas, for which $w_{\rm E}\approx\mathsf k_{\rm F}^2/(5m_\star^2)\propto a_{\rm FL}^{-2}$. At late times the expansion is that of a universe filled with cold matter: between the two latest epochs computed, the time elapsed is $0.9987$ times the value $\tfrac23(1/H_2-1/H_1)$ of exact cold matter. The expansion always decelerates ($w_{\rm E}>0>-\tfrac13$): the superfluid is a candidate for dark matter, not for dark energy. The gap falls with the density, exponentially at the end (roughly as $e^{-0.5\,\mathsf k_{\max}/\mathsf k_{\rm F}}$, a fit to the last two rows of the table): the pairing becomes weak as the universe expands, but at zero temperature it never disappears.
+\textbf{Reading the table and the figure.} While the universe expands by a factor of ten, $w_{\rm E}$ falls from $0.26$ to $0.006$ and keeps falling: at low density the superfluid is a non-relativistic Fermi gas, for which $w_{\rm E}\approx\mathsf k_{\rm F}^2/(5m_\star^2)\propto a_{\rm FL}^{-2}$. At late times the expansion is that of a universe filled with cold matter: between the two latest epochs computed, the time elapsed is $0.9987$ times the value for exact cold matter, which is two thirds of the increase of $1/H_{\rm FL}$. The expansion always decelerates ($w_{\rm E}>0>-\tfrac13$): the superfluid is a candidate for dark matter, not for dark energy. The gap falls with the density, exponentially at the end (roughly as $e^{-0.5\,\mathsf k_{\max}/\mathsf k_{\rm F}}$, a fit to the last two rows of the table): the pairing becomes weak as the universe expands, but at zero temperature it never disappears.
 
 \section*{8. A static example: a ball of the superfluid held together by its own gravity}
 \addcontentsline{toc}{section}{8. A static example: a ball of the superfluid held together by its own gravity}
 \subsection*{8.1 The space-time, the Dirac operator, and the equations of equilibrium}
 \addcontentsline{toc}{subsection}{8.1 The space-time, the Dirac operator, and the equations of equilibrium}
-\[ds^2=e^{2\Phi_{\rm gr}(r)}dt^2-\frac{dr^2}{1-2G_{\rm Newton}m_{\rm gr}(r)/r}-r^2(d\theta^2+\sin^2\theta\,d\phi^2).\]
-With the diagonal tetrad $\big(e^{\Phi_{\rm gr}},(1-2G_{\rm Newton}m_{\rm gr}/r)^{-1/2},r,r\sin\theta\big)$ the Dirac operator is (check M5, with $e^{-\lambda_{\rm gr}}=\sqrt{1-2G_{\rm Newton}m_{\rm gr}/r}$)
+The coordinates are the time $t$, the radius $r$ and two angles on the sphere, the polar angle $\theta_{\rm sph}$ and the azimuth $\phi_{\rm sph}$. The line element is
 
-\[\gamma^\mu(\partial_\mu+\Omega_\mu)=\gamma^0e^{-\Phi_{\rm gr}}\partial_t+\gamma^1e^{-\lambda_{\rm gr}}\Big(\partial_r+\frac1r+\frac{\Phi_{\rm gr}'}{2}\Big)+\frac{\gamma^2}{r}\Big(\partial_\theta+\frac{\cot\theta}{2}\Big)+\frac{\gamma^3}{r\sin\theta}\partial_\phi\]
+\[ds^2=e^{2\Phi_{\rm gr}(r)}dt^2-\frac{dr^2}{1-2G_{\rm Newton}m_{\rm gr}(r)/r}-r^2\big(d\theta_{\rm sph}^2+\sin^2\theta_{\rm sph}\,d\phi_{\rm sph}^2\big).\]
+With the diagonal tetrad $\big(e^{\Phi_{\rm gr}},(1-2G_{\rm Newton}m_{\rm gr}/r)^{-1/2},r,r\sin\theta_{\rm sph}\big)$ the Dirac operator is (check M5, with $e^{-\lambda_{\rm gr}}=\sqrt{1-2G_{\rm Newton}m_{\rm gr}/r}$)
+
+\[\gamma^\mu(\partial_\mu+\Omega_\mu)=\gamma^0e^{-\Phi_{\rm gr}}\partial_t+\gamma^1e^{-\lambda_{\rm gr}}\Big(\partial_r+\frac1r+\frac{\Phi_{\rm gr}'}{2}\Big)+\frac{\gamma^2}{r}\Big(\frac{\partial}{\partial\theta_{\rm sph}}+\frac{\cot\theta_{\rm sph}}{2}\Big)+\frac{\gamma^3}{r\sin\theta_{\rm sph}}\frac{\partial}{\partial\phi_{\rm sph}}\]
 (a prime is $d/dr$). The factor $e^{-\Phi_{\rm gr}}$ in front of $\partial_t$ is the gravitational redshift: a state of energy $E$ measured at infinity has the local energy $Ee^{-\Phi_{\rm gr}(r)}$. For a perfect fluid at rest Einstein's equations are (check M6)
 
 \[m_{\rm gr}'=4\pi r^2\rho_{\rm E},\qquad\Phi_{\rm gr}'=\frac{G_{\rm Newton}\,(m_{\rm gr}+4\pi r^3P_{\rm E})}{r\,(r-2G_{\rm Newton}m_{\rm gr})},\qquad P_{\rm E}'=-(\rho_{\rm E}+P_{\rm E})\,\Phi_{\rm gr}' ;\]
@@ -301,7 +337,7 @@ the third is the conservation of the energy-momentum tensor, and with it the rem
 The local chemical potential is the redshifted value of one constant; it is largest at the centre and falls to $m_\star$ at the surface, where the density vanishes. The gap follows it, $\Delta_0(r)=\Delta_0(\mu_{\rm N}(r))$: the pairing is strongest at the centre. In the variable $\mu_{\rm N}$ the equations of equilibrium are
 
 \[\frac{d\mu_{\rm N}}{dr}=-\mu_{\rm N}\,\frac{G_{\rm Newton}\,(m_{\rm gr}+4\pi r^3P_{\rm E})}{r\,(r-2G_{\rm Newton}m_{\rm gr})},\qquad\frac{dm_{\rm gr}}{dr}=4\pi r^2\rho_{\rm E} .\]
-In the units $r=\hat r/(\sqrt{G_{\rm Newton}}\,\mathsf k_{\max}^2)=\hat r\,M_{\rm Pl}/\mathsf k_{\max}^2$ and $m_{\rm gr}=\hat m\,M_{\rm Pl}^3/\mathsf k_{\max}^2$ they contain no parameter: one family of solutions, labelled by the central chemical potential $\mu_{\rm c}$, serves for every value of $\mathsf k_{\max}$.
+If $r$ is measured in units of $M_{\rm Pl}/\mathsf k_{\max}^2$ (which is $1/(\sqrt{G_{\rm Newton}}\,\mathsf k_{\max}^2)$), $m_{\rm gr}$ in units of $M_{\rm Pl}^3/\mathsf k_{\max}^2$, $\mu_{\rm N}$ in units of $\mathsf k_{\max}$ and $\rho_{\rm E}$, $P_{\rm E}$ in units of $\mathsf k_{\max}^4$, they contain no parameter: one family of solutions, labelled by the central chemical potential $\mu_{\rm c}$, serves for every value of $\mathsf k_{\max}$.
 
 \subsection*{8.2 The solutions}
 \addcontentsline{toc}{subsection}{8.2 The solutions}
@@ -350,13 +386,13 @@ In the units $r=\hat r/(\sqrt{G_{\rm Newton}}\,\mathsf k_{\max}^2)=\hat r\,M_{\r
 \addcontentsline{toc}{subsection}{9.1 Why torsion appears, and what the dark spinor does to it}
 In Section 3 the spin connection was the one determined by the tetrad (zero torsion). In a gauge theory with a Lagrangian the spin connection is an independent field, as befits a gauge field, and is determined by its own field equation (the Einstein-Cartan theory). Write it as the torsion-free connection plus a remainder, the \emph{contortion}:
 
-\[\omega_{IJ\mu}=\omega^{\rm LC}_{IJ\mu}(\mathfrak e)+\mathfrak K_{IJM}\,\mathfrak e^M{}_\mu,\qquad\mathfrak K_{IJM}=-\mathfrak K_{JIM}\quad(24\text{ components}),\]
-with the torsion $\mathcal T_{IMN}=\mathfrak K_{IMN}-\mathfrak K_{INM}$ (frame components). Three facts, each checked by program:
+\[\omega_{IJ\mu}=\omega^{\rm LC}_{IJ\mu}(\mathfrak e)+\mathfrak K_{IJK}\,\mathfrak e^K{}_\mu,\qquad\mathfrak K_{IJK}=-\mathfrak K_{JIK}\quad(24\text{ components}),\]
+with the torsion $\mathcal T_{IJK}=\mathfrak K_{IJK}-\mathfrak K_{IKJ}$ (frame components). Three facts, each checked by program:
 
 \begin{enumerate}
-\item \emph{The Dirac field feels only the totally antisymmetric part of the spin connection.} The part of the Lagrangian of Section 3 that contains $\omega$ is $\tfrac i2\bar\Psi\{\gamma^M,\Omega_M\}\Psi$, and $$\tfrac i2\{\gamma^M,\Omega_M\}=-\tfrac14\,\varepsilon_{\rm LC}^{IJML}\,\omega_{IJM}\,\gamma_L\gamma^{\rm ch},\qquad\text{so}\qquad \mathcal L_{\rm dark}\ni-\tfrac14\,\varepsilon_{\rm LC}^{IJML}\,\mathfrak K_{IJM}\,\mathcal J_{{\rm ax}\,L}$$ (checks T1, T2). The source of torsion is the axial current of the dark spinor.
-\item \emph{The curvature contains the contortion quadratically and without derivatives} (apart from a total derivative): for a constant contortion on a flat tetrad $R=\mathfrak K^I{}_{LI}\mathfrak K^{LJ}{}_J-\mathfrak K^I{}_{LJ}\mathfrak K^{LJ}{}_I$, which is $-\mathfrak K_{IJM}\mathfrak K^{IJM}$ when $\mathfrak K$ is totally antisymmetric (checks T3a, T3b).
-\item \emph{The field equation of the contortion is therefore algebraic.} The 24 equations obtained by varying $-\frac{1}{2\kappa_{\rm E}}R-\tfrac14\varepsilon_{\rm LC}^{IJML}\mathfrak K_{IJM}\mathcal J_{{\rm ax}\,L}$ have exactly one solution (checks T4, T5b): $$\mathfrak K_{IJM}=\frac{\kappa_{\rm E}}{4}\,\varepsilon_{{\rm LC}\,IJML}\,\mathcal J_{\rm ax}^L,\qquad\mathcal T_{IMN}=\frac{\kappa_{\rm E}}{2}\,\varepsilon_{{\rm LC}\,IMNL}\,\mathcal J_{\rm ax}^L .$$ The torsion is totally antisymmetric, it is proportional to the axial current, and it vanishes where there is no dark spinor: it does not propagate.
+\item \emph{The Dirac field feels only the totally antisymmetric part of the spin connection.} The part of the Lagrangian of Section 3 that contains $\omega$ is $\tfrac i2\bar\Psi\{\gamma^K,\Omega_K\}\Psi$, where $\Omega_K=\mathfrak e_K{}^\mu\Omega_\mu$ and $\omega_{IJK}=\omega_{IJ\mu}\mathfrak e_K{}^\mu$ have a frame index for the direction, and $$\tfrac i2\{\gamma^K,\Omega_K\}=-\tfrac14\,\varepsilon_{\rm LC}^{IJKL}\,\omega_{IJK}\,\gamma_L\gamma^{\rm ch},\qquad\text{so}\qquad \mathcal L_{\rm dark}\ni-\tfrac14\,\varepsilon_{\rm LC}^{IJKL}\,\mathfrak K_{IJK}\,\mathcal J_{{\rm ax}\,L}$$ (checks T1, T2). The source of torsion is the axial current of the dark spinor.
+\item \emph{The curvature contains the contortion quadratically and without derivatives} (apart from a total derivative): for a constant contortion on a flat tetrad $R=\mathfrak K^I{}_{LI}\mathfrak K^{LJ}{}_J-\mathfrak K^I{}_{LJ}\mathfrak K^{LJ}{}_I$, which is $-\mathfrak K_{IJK}\mathfrak K^{IJK}$ when $\mathfrak K$ is totally antisymmetric (checks T3a, T3b).
+\item \emph{The field equation of the contortion is therefore algebraic.} The 24 equations obtained by varying $-\frac{1}{2\kappa_{\rm E}}R-\tfrac14\varepsilon_{\rm LC}^{IJKL}\mathfrak K_{IJK}\mathcal J_{{\rm ax}\,L}$ have exactly one solution (checks T4, T5b): $$\mathfrak K_{IJK}=\frac{\kappa_{\rm E}}{4}\,\varepsilon_{{\rm LC}\,IJKL}\,\mathcal J_{\rm ax}^L,\qquad\mathcal T_{IJK}=\frac{\kappa_{\rm E}}{2}\,\varepsilon_{{\rm LC}\,IJKL}\,\mathcal J_{\rm ax}^L .$$ The torsion is totally antisymmetric, it is proportional to the axial current, and it vanishes where there is no dark spinor: it does not propagate.
 \end{enumerate}
 \subsection*{9.2 The contact interaction that remains}
 \addcontentsline{toc}{subsection}{9.2 The contact interaction that remains}
@@ -364,20 +400,15 @@ Putting the solution back into the Lagrangian leaves Einstein's theory without t
 
 \[\mathcal L_{\rm torsion}=+\frac{3}{16}\,\kappa_{\rm E}\,\mathcal J_{\rm ax}^I\,\mathcal J_{{\rm ax}\,I},\qquad
 i\gamma^\mu\mathcal D_\mu\Psi-\frac{\partial V_{\rm ds}}{\partial\bar\Psi}+\frac38\,\kappa_{\rm E}\,\mathcal J_{\rm ax}^I\,(\gamma_I\gamma^{\rm ch}\otimes1_2)\Psi=0 .\]
-It is a self-interaction of the dark spinor of the same kind as the quartic term of $V_{\rm ds}$ (four fields at one point), with a coupling fixed by Newton's constant. The coefficient $\tfrac{3}{16}$ is the one found by Hehl and Datta in
+It is a self-interaction of the dark spinor of the same kind as the quartic term of $V_{\rm ds}$ (four fields at one point), with a coupling fixed by Newton's constant. The coefficient $\tfrac{3}{16}$ is the one found by Hehl and Datta in 1971. \textbf{The sign was derived here by program for the conventions of this document} (signature $(+,-,-,-)$, action $-R/(2\kappa_{\rm E})$ with the $R$ of Section 6, Dirac Lagrangian of Section 3); it was not taken from the literature, where it depends on conventions. An earlier estimate of PROJECT gq, made by hand with a sign taken from memory, had the opposite sign; the two consequences below are therefore the reverse of that estimate.
 
-\begin{enumerate}
-\item \textbf{The sign was derived here by program for the conventions of this document} (signature $(+,-,-,-)$, action
-$-R/(2\kappa_{\rm E})$ with the $R$ of Section 6, Dirac Lagrangian of Section 3); it was not taken from the literature, where it depends on conventions. An earlier estimate of PROJECT gq, made by hand with a sign taken from memory, had the opposite sign; the two consequences below are therefore the reverse of that estimate.
-
-\end{enumerate}
 \textbf{Its size.} In units of the cutoff the coupling is $\tfrac{3}{16}\kappa_{\rm E}\mathsf k_{\max}^2=\tfrac{3\pi}{2}(\mathsf k_{\max}/M_{\rm Pl})^2$, to be compared with $\tfrac12G_{\rm P}\mathsf k_{\max}^2=15$ for the benchmark. Torsion is negligible in the dark sector unless the cutoff is of the order of the Planck mass.
 
 \subsection*{9.3 Torsion and the vacuum}
 \addcontentsline{toc}{subsection}{9.3 Torsion and the vacuum}
-After the first breaking the dark spinor has the mass matrix $\mathsf M=m_{\rm ds}1_8+i\upsilon_\star\gamma^{\rm ch}\otimes\tau_3$. With $\tilde{\mathsf M}=m_{\rm ds}1_8-i\upsilon_\star\gamma^{\rm ch}\otimes\tau_3$ one has $(\gamma^\mu k_\mu-\mathsf M)(\gamma^\mu k_\mu+\tilde{\mathsf M})=(k^2-m_\star^2)1_8$ (check T6a), so the propagator of the dark spinor from a point to the same point is $I_1\tilde{\mathsf M}$, with $I_1=\int\frac{d^4k}{(2\pi)^4}\frac{1}{k^2+m_\star^2}$ (Euclidean momentum, $\vert k\vert\le\mathsf k_{\max}$). By Wick's theorem the vacuum expectation value of the product of two currents is the square of the expectation value of one current, which is zero, minus the trace over the two propagators that join the two currents:
+After the first breaking the dark spinor has the mass matrix $\mathsf M_{\rm op}=m_{\rm ds}1_8+i\upsilon_\star\gamma^{\rm ch}\otimes\tau_3$. With $\mathsf C=m_{\rm ds}1_8-i\upsilon_\star\gamma^{\rm ch}\otimes\tau_3$ one has $(\gamma^\mu k_\mu-\mathsf M_{\rm op})(\gamma^\mu k_\mu+\mathsf C)=(k^2-m_\star^2)1_8$ for a four-momentum $k_\mu$ (check T6a), so the propagator of the dark spinor from a point to the same point is $I_1\mathsf C$, with the momentum integral $I_1=\int\frac{d^4k}{(2\pi)^4}\frac{1}{k^2+m_\star^2}$ (Euclidean momentum, $\vert k\vert\le\mathsf k_{\max}$). By Wick's theorem the vacuum expectation value of the product of two currents is the square of the expectation value of one current, which is zero, minus the trace over the two propagators that join the two currents:
 
-\[\big\langle\mathcal J_{\rm ax}^I\mathcal J_{{\rm ax}\,I}\big\rangle=-I_1^2\,{\rm tr}\big[(\gamma_I\gamma^{\rm ch}\otimes1_2)\tilde{\mathsf M}(\gamma^I\gamma^{\rm ch}\otimes1_2)\tilde{\mathsf M}\big]=+32\,m_\star^2\,I_1^2\]
+\[\big\langle\mathcal J_{\rm ax}^I\mathcal J_{{\rm ax}\,I}\big\rangle=-I_1^2\,{\rm tr}\big[(\gamma_I\gamma^{\rm ch}\otimes1_2)\mathsf C(\gamma^I\gamma^{\rm ch}\otimes1_2)\mathsf C\big]=+32\,m_\star^2\,I_1^2\]
 (check T6). To first order in $\kappa_{\rm E}$ the energy density of the vacuum changes by minus the expectation value of $\mathcal L_{\rm torsion}$:
 
 \[\delta\rho_{\rm vac}=-\frac{3}{16}\kappa_{\rm E}\cdot32\,m_\star^2I_1^2=-6\,\kappa_{\rm E}\,m_\star^2I_1^2=-\frac{3}{32}\,\kappa_{\rm E}\,\frac{m_\star^2}{G_{\rm P}^2}
@@ -386,18 +417,18 @@ where the gap equation of the first breaking, $1/G_{\rm P}=\frac{1}{2\pi^2}[\mat
 
 \subsection*{9.4 Torsion and the pairing}
 \addcontentsline{toc}{subsection}{9.4 Torsion and the pairing}
-For slow particles the time component of the axial current vanishes and its space components are the spin density: $\bar\psi\gamma^0\gamma^{\rm ch}\psi=0$ and $\bar\psi\gamma^j\gamma^{\rm ch}\psi=\phi^\dagger\sigma_j\phi$ for $\psi=(\phi,\phi)/\sqrt2$ (check T7). Then $\mathcal J_{\rm ax}^I\mathcal J_{{\rm ax}\,I}\to-\vert\phi^\dagger\vec\sigma\phi\vert^2$, and the term of $\mathcal L_{\rm torsion}$ that joins a member $(+)$ to a member $(-)$ is the two-body potential
+For slow particles the time component of the axial current vanishes and its space components are the spin density: $\bar\psi\gamma^0\gamma^{\rm ch}\psi=0$ and $\bar\psi\gamma^j\gamma^{\rm ch}\psi=\zeta^\dagger\sigma_j\zeta$ for a Dirac spinor $\psi=(\zeta,\zeta)/\sqrt2$ whose upper and lower halves are the same two-component spinor $\zeta$ (check T7). Then $\mathcal J_{\rm ax}^I\mathcal J_{{\rm ax}\,I}\to-\vert\zeta^\dagger\vec\sigma\zeta\vert^2$, and the term of $\mathcal L_{\rm torsion}$ that joins a member $(+)$ to a member $(-)$ is the two-body potential
 
 \[V_{\rm torsion}(\vec r)=+\frac38\,\kappa_{\rm E}\,\vec\sigma_{(+)}\cdot\vec\sigma_{(-)}\,\delta^3(\vec r) .\]
-The product $\vec\sigma_{(+)}\cdot\vec\sigma_{(-)}$ has the value $-3$ in the spin singlet and $+1$ in the triplet. In the spin-zero pair that the zeugon binds, torsion therefore gives the \textbf{attractive} contact potential $-\tfrac98\kappa_{\rm E}\,\delta^3(\vec r)$, and it repels the pairs of spin one.
+Here $\vec r$ is the vector from one particle to the other, $\delta^3$ is the delta function in three dimensions, and $\vec\sigma_{(+)}$, $\vec\sigma_{(-)}$ are the Pauli matrices that act on the spin of the member $(+)$ and of the member $(-)$. The product $\vec\sigma_{(+)}\cdot\vec\sigma_{(-)}$ has the value $-3$ in the spin singlet and $+1$ in the triplet. In the spin-zero pair that the zeugon binds, torsion therefore gives the \textbf{attractive} contact potential $-\tfrac98\kappa_{\rm E}\,\delta^3(\vec r)$, and it repels the pairs of spin one.
 
 \section*{10. Can gravity itself contribute to the pairing?}
 \addcontentsline{toc}{section}{10. Can gravity itself contribute to the pairing?}
 Yes, in three ways, all with the right sign and all far too weak unless the dark sector lives at the Planck scale.
 
 \begin{enumerate}
-\item \emph{Newtonian attraction.} Two dark spinors attract each other with the potential energy $-G_{\rm Newton}m_\star^2/r$. The zeugon and the fermion-number boson together give $-\alpha_{\rm Z}/r$ with $\alpha_{\rm Z}=(g_{\rm I}^2/4-g_{\rm N}^2)/(4\pi)$. Gravity adds to the attraction in the proportion $G_{\rm Newton}m_\star^2/\alpha_{\rm Z}=(m_\star/M_{\rm Pl})^2/\alpha_{\rm Z}$. It acts in every channel alike; it does not select the spin-zero pair.
-\item \emph{Torsion.} The contact potential of Section 9.4 is attractive exactly in the spin singlet. A contact potential $v\,\delta^3(\vec r)$ in the singlet corresponds to the coupling $G_{\rm pair}=-v/2$ of the reduced pairing interaction $-\frac{G_{\rm pair}}{\rm Vol}\hat P^\dagger\hat P$, where $\hat P=\sum_{\vec{\mathsf k}}\big(\hat c^{(-)}_{-\vec{\mathsf k},\downarrow}\hat c^{(+)}_{\vec{\mathsf k},\uparrow}-\hat c^{(-)}_{-\vec{\mathsf k},\uparrow}\hat c^{(+)}_{\vec{\mathsf k},\downarrow}\big)$ removes a singlet pair with zero total momentum and Vol is the volume. Hence $$G_{\rm pair}^{\rm torsion}=\frac{9}{16}\,\kappa_{\rm E}=\frac{9\pi}{2}\,\frac{1}{M_{\rm Pl}^2},\qquad G_{\rm pair}^{\rm torsion}\,\mathsf k_{\max}^2=14.1\,\Big(\frac{\mathsf k_{\max}}{M_{\rm Pl}}\Big)^2 .$$ This is an estimate for slow particles (at the benchmark the dark spinors at the Fermi surface are not slow, so a factor of order one is uncertain). It would equal the benchmark value $12$ only for $\textbackslash{}mathsf k\_\{\textbackslash{}max\}\textbackslash{}approx0.9\textbackslash{},M\_\{\textbackslash{}rm Pl\}$.
+\item \emph{Newtonian attraction.} Two dark spinors attract each other with the potential energy $-G_{\rm Newton}m_\star^2/r$. The zeugon and the fermion-number boson together give, between a member $(+)$ and a member $(-)$, the potential energy $-(\alpha_{\mathcal Z}-g_{\rm N}^2/(4\pi))/r$, where $\alpha_{\mathcal Z}=g_{\rm I}^2/(16\pi)$ is the strength of the zeugon force. Gravity adds to the attraction in the proportion of $G_{\rm Newton}m_\star^2=(m_\star/M_{\rm Pl})^2$ to $\alpha_{\mathcal Z}-g_{\rm N}^2/(4\pi)$. It acts in every channel alike; it does not select the spin-zero pair.
+\item \emph{Torsion.} The contact potential of Section 9.4 is attractive exactly in the spin singlet. A contact potential $V_{\rm c}\,\delta^3(\vec r)$ in the singlet corresponds to the coupling $G_{\rm pair}=-V_{\rm c}/2$ of the reduced pairing interaction $-\frac{G_{\rm pair}}{\rm Vol}\hat P^\dagger\hat P$, where $\hat P=\sum_{\vec k}\big(\hat c^{(-)}_{-\vec k,\downarrow}\hat c^{(+)}_{\vec k,\uparrow}-\hat c^{(-)}_{-\vec k,\uparrow}\hat c^{(+)}_{\vec k,\downarrow}\big)$ removes a singlet pair with zero total momentum ($\hat c^{(\pm)}_{\vec k,s}$ removes a dark spinor of the member $(\pm)$ with the momentum $\vec k$ and the spin $s=\uparrow,\downarrow$) and ${\rm Vol}$ is the volume. Hence $$G_{\rm pair}^{\rm torsion}=\frac{9}{16}\,\kappa_{\rm E}=\frac{9\pi}{2}\,\frac{1}{M_{\rm Pl}^2},\qquad G_{\rm pair}^{\rm torsion}\,\mathsf k_{\max}^2=14.1\,\Big(\frac{\mathsf k_{\max}}{M_{\rm Pl}}\Big)^2 .$$ This is an estimate for slow particles (at the benchmark the dark spinors at the Fermi surface are not slow, so a factor of order one is uncertain). It would equal the benchmark value $12$ only for $\mathsf k_{\max}\approx0.9\,M_{\rm Pl}$.
 \item \emph{The gravitational potential well.} Inside a ball the chemical potential is raised by the redshift (Section 8.1), and the gap with it. Gravity does not create the pairing here, but it strengthens it where matter gathers.
 \end{enumerate}
 \section*{11. What is classical and what is quantum}
@@ -446,7 +477,7 @@ What a quantum theory of gravity would add, and this document does not contain: 
 \section*{14. How the results of this document were obtained}
 \addcontentsline{toc}{section}{14. How the results of this document were obtained}
 {\small
-\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr 0.210\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.790\linewidth-2\tabcolsep\relax}}
+\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr 0.178\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.822\linewidth-2\tabcolsep\relax}}
 \toprule
 \textbf{item} & \textbf{value} \\
 \midrule\endhead
@@ -454,6 +485,7 @@ What a quantum theory of gravity would add, and this document does not contain: 
 {}the tables of Sections 7.3 and 8.2 & the output and the tables of the Rust program (Appendix A.6); the Python and Wolfram programs (A.7, A.8) recompute a selection and agree \\
 {}the figures & drawn by the Wolfram program of Appendix A.8 \\
 {}a correction of a reading (version 2, 5 December 2026) & the task names "the gauge fields of XXX". Version 1 of this document did not know what XXX is and took it to be the compact gauge group. The author of the task has since defined it: the gauge group is ${\rm SL}(2,\mathbb C)$ combined, as a semidirect product, with XXX. For the gauge group of the project this makes XXX the translations together with the compact group (check C7). Version 1 already contained the gauge field of the translations (Section 2.6) and the compact gauge fields (Section 2.5), but it did not say that both belong to XXX, and it did not write or check the derivative that contains all of them. Version 2 does (Section 2.6, checks C7 and C8). No formula of version 1 had to be changed \\
+{}changes of version 3 (5 December 2026) & letters, so that no letter stands for two things in the project (its rule 8). A program listed every letter of the mathematics of this document with its decorations, and the list was read. Changed: the coordinate indices are $\mu,\nu,\rho,\kappa,\lambda$ and the frame indices $I,J,K,L$ only (the index $\sigma$ is the letter of the Pauli matrices, and the frame indices $M$, $N$ of the contortion are letters of masses and of the fermion number); an element of the Lorentz group is a unit bi-quaternion $\mathbf g$ with its matrix $M_{\rm LL}(\mathbf g)$ (it was a matrix $M$); the objects of Lord's paper carry the label Lord (they were $S$, $\Gamma_a$, $g$, $a_{abc}$); the pseudoscalar densities are $P_\iota$ (they were $X_\iota$); a two-component spinor is $\zeta$ (it was $\phi$); the two angles of the static space-time are $\theta_{\rm sph}$, $\phi_{\rm sph}$; the pressure of the unpaired gas is written with a maximum (it had a step function $\theta$); the action has no letter (it was $S$); the mass matrix and the numerator of the propagator are $\mathsf M_{\rm op}$ and $\mathsf C$; the strength of a contact potential is $V_{\rm c}$ (it was $v$, the letter of a vector); the strength of the zeugon force is the $\alpha_{\mathcal Z}$ of the project, and the net strength is written out; the time of the expanding universe is an integral over the density (its variable of integration was the letter $\mu$ of an index); a second vector $w$, two Hubble rates $H_1$, $H_2$ and two dimensionless variables with hats no longer have letters. A table of the symbols that are defined in the later sections was added to Section 1. One fault of the printed form was repaired: in Section 9.2 a line of the source began with the year 1971 followed by a full stop, and the converter printed the rest of the paragraph as item 1 of a list; all documents of the project were searched for such lines, and this was the only one. A second fault: the last formula of item 2 of Section 10 was printed as raw LaTeX code, because the converter mistook the dollar signs of a displayed formula inside an item of a list; the converter was corrected, and its output for every document of the project was compared before and after: only this item changed. In the three figures the scale factor, the radius and the mass of a ball and the mass enclosed carry the labels of the text. The two largest masses that are printed inside the second figure had been typed by hand in the program (they agreed with its output); the program now writes them itself. No statement and no number changed \\
 {}derived by hand in the text & the derivations of Sections 2 to 5 and 9, each of which ends in a statement that a program checks \\
 {}taken from the literature, not re-\allowbreak{}derived & listed in Section 13; quoted from the assistant's knowledge of the literature; none of the works listed under References was opened during this work \\
 {}an incident & the first version of \texttt{check\_\allowbreak{}\allowbreak{}gravity\_\allowbreak{}\allowbreak{}metrics.wls} ran past the limit of 360 seconds and was stopped; the cause was an error of naming in the program (a loop variable with the name of a coordinate); the corrected program runs in about 2 seconds. A provenance note and a handoff note were written for the incident, as the rules of the project require \\
@@ -640,8 +672,8 @@ Execution record of the program \texttt{gravity\_\allowbreak{}flrw\_\allowbreak{
 program         gravity_flrw_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/check_gravity_flrw.wls
-started (UTC)   2026-12-05T07:22:24Z
-run time        1 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T08:32:03Z
+run time        2 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    6
 output sha256   c462aff1e5848f47cfb3f53aceda2c606ceb5a783d3d83ed3a3eec1aeabe1afc
@@ -890,7 +922,7 @@ Execution record of the program \texttt{gravity\_\allowbreak{}coupling\_\allowbr
 program         gravity_coupling_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/check_gravity_coupling.wls
-started (UTC)   2026-12-05T07:22:25Z
+started (UTC)   2026-12-05T08:32:05Z
 run time        2 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    12
@@ -1090,7 +1122,7 @@ Execution record of the program \texttt{gravity\_\allowbreak{}metrics\_\allowbre
 program         gravity_metrics_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/check_gravity_metrics.wls
-started (UTC)   2026-12-05T07:22:27Z
+started (UTC)   2026-12-05T08:32:07Z
 run time        2 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    10
@@ -1301,8 +1333,8 @@ Execution record of the program \texttt{torsion\_\allowbreak{}wolfram}:
 program         torsion_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/check_torsion.wls
-started (UTC)   2026-12-05T07:22:29Z
-run time        2 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T08:32:09Z
+run time        1 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    14
 output sha256   4f5cd05bc42a46b8b32e5035b16c6b17bf204b8d364579d6cc27dba22435c07b
@@ -1970,7 +2002,7 @@ Execution record of the program \texttt{gravity\_\allowbreak{}rust}:
 program         gravity_rust
 language        Rust
 command         cd code/rust/gravity && timeout -k 10 360 cargo run --release -q
-started (UTC)   2026-12-05T07:22:31Z
+started (UTC)   2026-12-05T08:32:10Z
 run time        3 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    85
@@ -2405,7 +2437,7 @@ Execution record of the program \texttt{gravity\_\allowbreak{}python}:
 program         gravity_python
 language        Python
 command         timeout -k 10 360 python3 code/python/gravity.py
-started (UTC)   2026-12-05T07:22:34Z
+started (UTC)   2026-12-05T08:32:13Z
 run time        3 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    54
@@ -2475,8 +2507,8 @@ File \texttt{code/\allowbreak{}wolfram/\allowbreak{}gravity.wls}:
 
 \begin{Verbatim}[fontsize=\small,frame=single,breaklines=true,breakanywhere=true]
 lines    170
-bytes    15311
-sha256   f2459d58d337ebdb60c1c1a0c8615a9220c74ab845a3591f41c1b46f5e87ac74
+bytes    15568
+sha256   f1aa5da0fe3b74daeb59779c95eb0edffb29c4b6d5461ea9c5d9c9f0a0f9640f
 \end{Verbatim}
 \begin{GQListing}
 (* ::Package:: *)
@@ -2616,7 +2648,7 @@ fig1 = Show[
    ListLogLinearPlot[{flrw[[All, {2, 7}]], flrw[[All, {2, 8}]]}, Joined -> True,
     PlotStyle -> {Directive[blue, AbsoluteThickness[2]], Directive[verm, AbsoluteThickness[2], Dashed]},
     Frame -> True, PlotRange -> {{0.55, 12}, {0, 0.38}},
-    FrameLabel -> {lab[Row[{"scale factor ", it["a"], "  (", it["a"], " = 1 at ", Subscript["\[Mu]", "N"], " = 0.6 ", Subscript[Style["k", FontFamily -> "Helvetica"], "max"], ")"}]], lab["equation of state and squared speed of sound"]},
+    FrameLabel -> {lab[Row[{"scale factor ", Subscript[it["a"], "FL"], "  (", Subscript[it["a"], "FL"], " = 1 at ", Subscript["\[Mu]", "N"], " = 0.6 ", Subscript[Style["k", FontFamily -> "Helvetica"], "max"], ")"}]], lab["equation of state and squared speed of sound"]},
     PlotLegends -> Placed[LineLegend[{lab[Row[{"equation of state ", Subscript[it["w"], "E"], " = ", Subscript[it["P"], "E"], "/", Subscript["\[Rho]", "E"]}]],
         lab[Row[{"squared speed of sound ", Subscript[it["c"], "s"]^2}]]}], {0.67, 0.8}], LabelStyle -> Directive[Black, 12], ImageSize -> 520],
    ListLogLinearPlot[own, PlotStyle -> Directive[Black, PointSize[0.018]], PlotMarkers -> {Automatic, 9}]];
@@ -2627,15 +2659,15 @@ ownBalls = Table[ball[muc], {muc, {0.5, 0.6, 0.7}}];
 fig2 = Show[
    ListLinePlot[{seq[[All, {3, 4}]], seq[[All, {7, 8}]]}, PlotStyle -> {Directive[blue, AbsoluteThickness[2]], Directive[verm, AbsoluteThickness[2], Dashed]},
     Frame -> True, PlotRange -> {{5, 30}, {0, 1.6}},
-    FrameLabel -> {lab[Row[{"radius ", it["R"], "  [ ", Subscript[it["M"], "Pl"], "/", Subscript[Style["k", FontFamily -> "Helvetica"], "max"]^2, " ]"}]],
-      lab[Row[{"mass ", it["M"], "  [ ", Subscript[it["M"], "Pl"]^3, "/", Subscript[Style["k", FontFamily -> "Helvetica"], "max"]^2, " ]"}]]},
+    FrameLabel -> {lab[Row[{"radius ", Subscript[it["R"], "ball"], "  [ ", Subscript[it["M"], "Pl"], "/", Subscript[Style["k", FontFamily -> "Helvetica"], "max"]^2, " ]"}]],
+      lab[Row[{"mass ", Subscript[it["M"], "ball"], "  [ ", Subscript[it["M"], "Pl"]^3, "/", Subscript[Style["k", FontFamily -> "Helvetica"], "max"]^2, " ]"}]]},
     PlotLegends -> Placed[LineLegend[{lab["superfluid (paired)"], lab["unpaired gas of the same particles"]}], {0.42, 0.22}], LabelStyle -> Directive[Black, 12], ImageSize -> 520],
    ListPlot[ownBalls, PlotStyle -> Directive[Black, PointSize[0.018]]],
    (* the two maxima: open circles, each with its value *)
    Graphics[{Black, AbsoluteThickness[1.5], Circle[{rust["maximum mass, paired: radius"], rust["maximum mass, paired: M_max"]}, {0.32, 0.02}],
      Circle[{rust["maximum mass, unpaired: radius"], rust["maximum mass, unpaired: M_max"]}, {0.32, 0.02}],
-     Text[lab["maximum 1.241"], {rust["maximum mass, paired: radius"], rust["maximum mass, paired: M_max"] - 0.09}],
-     Text[lab["maximum 1.481"], {rust["maximum mass, unpaired: radius"], rust["maximum mass, unpaired: M_max"] + 0.075}]}]];
+     Text[lab["maximum " <> ToString[NumberForm[rust["maximum mass, paired: M_max"], {4, 3}]]], {rust["maximum mass, paired: radius"], rust["maximum mass, paired: M_max"] - 0.09}],
+     Text[lab["maximum " <> ToString[NumberForm[rust["maximum mass, unpaired: M_max"], {4, 3}]]], {rust["maximum mass, unpaired: radius"], rust["maximum mass, unpaired: M_max"] + 0.075}]}]];
 Export["figures/fig_mass_radius.pdf", fig2]; Export["figures/fig_mass_radius.png", fig2, ImageResolution -> 200];
 (* figure 3: the inside of the benchmark ball (mu_c = 0.6) *)
 prof = numeric[Import["reports/gravity/tov_profile_rust.tsv", "TSV"]];                  (* s, r, m, mu, Delta, P, rho *)
@@ -2643,10 +2675,10 @@ rB = prof[[-1, 2]]; mB = prof[[-1, 3]];
 fig3 = ListLinePlot[{Transpose[{prof[[All, 2]]/rB, prof[[All, 5]]/prof[[1, 5]]}], Transpose[{prof[[All, 2]]/rB, prof[[All, 7]]/prof[[1, 7]]}], Transpose[{prof[[All, 2]]/rB, prof[[All, 3]]/mB}]},
    PlotStyle -> {Directive[blue, AbsoluteThickness[2]], Directive[verm, AbsoluteThickness[2], Dashed], Directive[green, AbsoluteThickness[2], DotDashed]},
    Frame -> True, PlotRange -> {{0, 1}, {0, 1.05}},
-   FrameLabel -> {lab[Row[{"radius ", it["r"], " / ", it["R"]}]], lab["fraction of the central (or total) value"]},
+   FrameLabel -> {lab[Row[{"radius ", it["r"], " / ", Subscript[it["R"], "ball"]}]], lab["fraction of the central (or total) value"]},
    PlotLegends -> Placed[LineLegend[{lab[Row[{"gap ", Subscript["\[CapitalDelta]", "0"], "(", it["r"], ") / ", Subscript["\[CapitalDelta]", "0"], "(0)"}]],
        lab[Row[{"energy density ", Subscript["\[Rho]", "E"], "(", it["r"], ") / ", Subscript["\[Rho]", "E"], "(0)"}]],
-       lab[Row[{"enclosed mass ", it["m"], "(", it["r"], ") / ", it["M"]}]]}], {0.74, 0.5}], LabelStyle -> Directive[Black, 12], ImageSize -> 520];
+       lab[Row[{"enclosed mass ", Subscript[it["m"], "gr"], "(", it["r"], ") / ", Subscript[it["M"], "ball"]}]]}], {0.74, 0.5}], LabelStyle -> Directive[Black, 12], ImageSize -> 520];
 Export["figures/fig_ball_profile.pdf", fig3]; Export["figures/fig_ball_profile.png", fig3, ImageResolution -> 200];
 Print["written figures/fig_flrw_superfluid, fig_mass_radius, fig_ball_profile (.pdf and .png)"];
 \end{GQListing}
@@ -2656,7 +2688,7 @@ Execution record of the program \texttt{gravity\_\allowbreak{}wolfram}:
 program         gravity_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/gravity.wls
-started (UTC)   2026-12-05T07:22:37Z
+started (UTC)   2026-12-05T08:32:16Z
 run time        6 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    28

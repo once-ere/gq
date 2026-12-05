@@ -1,0 +1,136 @@
+The letters of the mathematics of the document docs/S6_dark_matter_dark_energy.md
+83 letters; 252 forms at the base level, 60 forms inside subscripts and superscripts.
+Each entry: the form, and in brackets how often it occurs.
+'base': the letter with what stands in front of it and behind it.
+'script': the letter stands inside the subscript or superscript shown.
+
+Greek alpha, base: \alpha_{\rm A} [19]   \alpha_{\mathcal Z} [3]   \alpha_{\mathcal Z}^2 [2]
+      \delta\alpha_{\rm A} [1]
+Greek beta, base: \beta_{\rm A} [14]
+Greek Delta, base: \Delta [6]   \Delta_0 [5]   \Delta_0^2 [2]
+Greek delta, base: \delta [18]   \delta_{\rm A} [8]
+Greek epsilon, base: \epsilon_k [3]
+Greek eta, base: \eta^{\mu\nu} [2]
+Greek Gamma, base: \mathsf\Gamma [7]   \Gamma_{\rm Euler} [6]
+Greek gamma, base: \gamma^{\rm ch} [15]   \gamma^\mu [9]   \gamma [6]   \gamma^0 [4]
+      \gamma^\nu [2]   \gamma^1 [1]   \gamma^2 [1]   \gamma^3 [1]   \gamma^j [1]
+Greek iota, base: \iota [1]
+Greek iota, script: P_\iota [17]   S_\iota [12]   \tau_\iota [10]   \Upsilon^\iota [9]
+      \Xi^\iota [7]   n^\iota [5]   \mathcal Y^\iota [4]   \sum_\iota [3]   \mathcal
+      Y^{\iota\,\mu\nu} [1]   \sum_{\iota=1} [1]
+Greek kappa, base: \kappa_{\rm E} [11]   \kappa_{\rm E}^{-1/2} [1]
+Greek mu, base: \mu_{\rm N} [9]   \mu [1]   \mu_{\rm N}^2 [1]   \mu_{\rm c} [1]
+Greek mu, script: \gamma^\mu [9]   \partial_\mu [7]   \partial^\mu [6]   \mathcal Y^\pm_\mu
+      [5]   \mathcal B_\mu [4]   \mathcal J^\mu [3]   \Theta_{\mu\nu} [2]   \eta^{\mu\nu}
+      [2]   \mathcal B_{\mu\nu} [2]   \mathcal J_{{\rm ax}\,\mu} [2]   \mathcal Y^\iota_\mu
+      [2]   \mathcal Y^\iota_{\mu\nu} [2]   k_\mu [2]   R_{\mu\nu} [1]   \mathcal B^{\mu\nu}
+      [1]   \mathcal Y^1_\mu [1]   \mathcal Y^2_\mu [1]   \mathcal Y^3_\mu [1]   \mathcal
+      Y^{\iota\,\mu\nu} [1]   \mathcal Z_\mu [1]   g_{\mu\nu} [1]   k^\mu [1]
+Greek nu, base: \nu [1]
+Greek nu, script: \Theta_{\mu\nu} [2]   \eta^{\mu\nu} [2]   \gamma^\nu [2]   \mathcal
+      B_{\mu\nu} [2]   \mathcal Y^\iota_{\mu\nu} [2]   R_{\mu\nu} [1]   \mathcal B^{\mu\nu}
+      [1]   \mathcal Y^{\iota\,\mu\nu} [1]   g_{\mu\nu} [1]
+Greek Omega, base: \Omega_{\rm cdm} [7]   \Omega_{\rm mat} [5]   \Omega_{\rm A} [4]
+      \Omega_{\rm rad} [3]   \Omega [1]   \Omega_{\rm rad}^{3/4} [1]
+Greek phi, base: \delta\phi [5]   \delta\phi^2 [5]   \phi_{\rm i} [3]   \phi [2]   \ddot\phi
+      [1]   \dot\phi [1]   \dot\phi^2 [1]   \phi^2 [1]   \phi_{\rm i}^2 [1]
+Greek pi, base: \pi [30]   \pi^2 [5]
+Greek pi, script: e^{-8\pi^2/g_{\rm I}^2} [2]
+Greek Psi, base: \Psi [20]   \bar\Psi [17]   \Psi^\dagger [1]   \hat\Psi_{\rm ds} [1]
+Greek rho, base: \rho_{\rm crit} [8]   \rho_{\rm E} [7]   \rho_{\rm A} [3]   \rho_{\rm
+      E}^{5/3} [1]   \rho_{\rm mat} [1]
+Greek sigma, base: \sigma_j [2]   \sigma_1 [1]   \sigma_2 [1]   \sigma_3 [1]
+Greek tau, base: \tau_\iota [10]   \tau_3 [4]   \tau_1 [2]   \tau_2 [2]
+Greek Theta, base: \Theta_{\mu\nu} [2]
+Greek theta, base: \theta_{\rm i} [9]   \theta [1]
+Greek Upsilon, base: \vec\Upsilon [10]   \Upsilon^\iota [9]   \delta\Upsilon^1 [1]
+      \delta\Upsilon^2 [1]   \delta\Upsilon^3 [1]
+Greek upsilon, base: \upsilon_\star [19]   \upsilon [13]   \upsilon_\star^2 [6]   \upsilon^2
+      [5]
+Greek vartheta, base: \vartheta_{\rm A} [29]   \dot\vartheta_{\rm A}^2 [2]
+      \ddot\vartheta_{\rm A} [1]   \dot\vartheta_{\rm A} [1]
+Greek Xi, base: \vec\Xi [11]   \Xi^\iota [7]   \delta\Xi^3 [2]   \delta\Xi^1 [1]
+      \delta\Xi^2 [1]
+Greek xi, base: \xi_{\mathcal Z} [5]   \xi_{\mathcal Z}^4 [3]   \xi^\mp_k [2]   \xi^+_k [1]
+      \xi^-_k [1]
+sign hbar, base: \hbar [1]
+italic a, base: a_{\rm FL} [10]   \dot a_{\rm FL} [1]   a_{\rm FL}^{-2} [1]   a_{\rm
+      FL}^{-3} [1]
+italic a, script: w_a [13]
+italic C, base: C_{\rm LE} [3]
+italic c, base: c_{\rm s}^2 [3]   c [2]   c_{\rm s} [2]
+italic d, base: d [23]   d^4 [7]
+italic E, base: E^+_k [2]   E^-_k [2]   E^\mp_k [1]
+italic e, base: e^{-3\mathsf N} [2]   e^{-8\pi^2/g_{\rm I}^2} [2]   e^{-10^6} [1]
+italic F, base: F_{\rm A} [16]
+italic f, base: f_{\rm A} [20]   f_{\rm A}^2 [5]
+italic G, base: G_{\rm P} [19]   G_{\rm pair} [9]   G_{\rm Newton} [4]   G_{\rm P}^2 [3]
+      G_{\rm Newton}^3 [1]   G_{\rm Newton}^{-1/2} [1]
+italic g, base: g_{\rm I} [20]   g_{\rm N} [13]   g_{\mu\nu} [1]   g_{\rm I}^2 [1]   g_{\rm
+      N}^2 [1]
+italic g, script: e^{-8\pi^2/g_{\rm I}^2} [2]
+italic H, base: H_0 [18]   H_{\rm FL} [4]   H_0^2 [1]   H_{\rm FL}^2 [1]
+italic I, base: I_2 [16]   I_1 [7]   I_1^2 [1]
+italic i, base: i [22]
+italic J, base: J_{1/4} [3]
+italic j, base: j [1]
+italic j, script: \sigma_j [2]   \gamma^j [1]
+italic k, base: k [19]   k^2 [17]   k_\mu [2]   k^\mu [1]
+italic k, script: \int_k [4]   \epsilon_k [3]   E^+_k [2]   E^-_k [2]   \xi^\mp_k [2]
+      E^\mp_k [1]   \xi^+_k [1]   \xi^-_k [1]
+italic M, base: M_{\rm Pl} [20]   M_\odot [11]   M^2 [10]   M [7]   \bar M_{\rm Pl} [7]
+      M_\pm^2 [5]   M_{\rm Pl}^3 [3]   M_{\rm ball} [2]   \bar M_{\rm Pl}^2 [2]   M_\pm [1]
+      M_{\max} [1]   M_{\rm Pl}^2 [1]
+italic m, base: m_{\rm ds} [45]   m_\star [26]   m_{\rm A} [23]   m_\star^2 [17]   m_{\rm
+      ds}^2 [15]   m_{\mathcal Y} [6]   m_{\rm gr} [5]   m_{\rm mode}^2 [5]   m_{\rm A}^2
+      [4]   m_{\rm mode} [3]   m [2]   m^8 [1]   m^{-8/3} [1]   m_\star^3 [1]
+      m_\star^{3/2} [1]   m_{\rm ds}^4 [1]
+italic N, base: N_{\rm eff} [6]
+italic n, base: n_{\rm N} [7]   n^\iota [5]   n [3]
+italic n, script: 1_n [1]
+italic O, base: O [1]
+italic P, base: P_\iota [11]   P_{\rm E} [11]   P_\iota^2 [6]   P_{\rm A} [2]
+italic p, base: p [1]
+italic R, base: R [1]   R_{\mu\nu} [1]   R_{\rm ball} [1]   R_{\rm ball}^3 [1]
+italic r, base: r [10]   r^2 [1]   r^3 [1]
+italic S, base: S_\iota [9]   S_\iota^2 [3]
+italic t, base: t [7]   t^{-3/2} [1]
+italic V, base: V [7]   V_2 [7]   V_{\rm A0} [7]   V_{\rm A} [6]   V_{\rm cond} [5]   V_{\rm
+      ds} [5]   V_1 [1]   V_{\rm A0}^{1/4} [1]
+italic w, base: w_0 [13]   w_a [13]   w_{\rm de} [13]   w_{\rm E} [12]
+italic X, base: X [2]
+italic x, base: x [2]
+italic Y, base: Y [1]
+italic z, base: z [2]
+mathsf A, base: \mathsf A_{\rm op} [6]   \mathsf A_{\rm op}^2 [1]
+mathsf a, base: \mathsf a [1]
+mathsf B, base: \mathsf B_{\rm op} [8]
+mathsf b, base: \mathsf b [1]
+mathsf C, base: \mathsf C [5]
+mathsf c, base: \mathsf c [4]
+mathsf F, base: \mathsf F [3]   \mathsf F^2 [2]
+mathsf h, base: \mathsf h^2 [7]   \mathsf h [6]
+mathsf K, base: \mathsf K_{\rm gas} [3]
+mathsf k, base: \mathsf k_{\max} [38]   \mathsf k_{\max}^2 [11]   \mathsf k_{\max}^4 [7]
+      \mathsf k_{\rm F} [7]   \mathsf k_{\rm F}^2 [3]   \mathsf k_{\max}^6 [2]   \mathsf
+      k_{\max}^3 [1]   \mathsf k_{\rm F}^3 [1]
+mathsf k, script: \int_0^{\mathsf k_{\max}} [1]
+mathsf M, base: \mathsf M_{\rm op} [3]
+mathsf N, base: \mathsf N [9]
+mathsf N, script: e^{-3\mathsf N} [2]
+mathsf p, base: \mathsf p [9]   \mathsf p^2 [7]
+mathsf R, base: \mathsf R [5]
+mathsf v, base: \mathsf v_0 [10]   \mathsf v [4]
+mathsf y, base: \mathsf y [7]   \mathsf y^2 [4]
+mathsf Z, base: \mathsf Z [5]
+mathcal B, base: \mathcal B_\mu [4]   \mathcal B_{\mu\nu} [2]   \mathcal B [1]   \mathcal
+      B^{\mu\nu} [1]
+mathcal J, base: \mathcal J^\mu_{\rm ax} [3]   \mathcal J_{{\rm ax}\,\mu} [2]
+mathcal L, base: \mathcal L^{(2)} [2]   \mathcal L [1]   \mathcal L_{\rm A} [1]
+mathcal Y, base: \mathcal Y^\pm [10]   \mathcal Y^\pm_\mu [5]   \mathcal Y^+ [2]   \mathcal
+      Y^\iota_\mu [2]   \mathcal Y^\iota_{\mu\nu} [2]   \mathcal Y^- [1]   \mathcal Y^1_\mu
+      [1]   \mathcal Y^2_\mu [1]   \mathcal Y^3_\mu [1]   \mathcal Y^{\iota\,\mu\nu} [1]
+mathcal Y, script: m_{\mathcal Y} [6]
+mathcal Z, base: \mathcal Z_\mu [1]
+mathcal Z, script: \xi_{\mathcal Z} [8]   \alpha_{\mathcal Z} [5]
+mathfrak a, base: \mathfrak a [7]

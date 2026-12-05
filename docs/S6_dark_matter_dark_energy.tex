@@ -19,7 +19,7 @@
 \renewcommand{\arraystretch}{1.25}
 \title{Dark matter and dark energy from the dark spinor: every field of the model examined, the changed potential, and its light axial mode}
 \author{PROJECT gq (prepared for Patrick Lee Nash, Ph.D.)}
-\date{5 December 2026, version 2}
+\date{5 December 2026, version 3}
 \begin{document}
 \maketitle
 \tableofcontents
@@ -66,7 +66,12 @@ Every number in this document was produced by a program that is printed in full 
 {}$\Upsilon^\iota$, $\Xi^\iota$ & the order parameters: $\Upsilon^\iota=-G_{\rm P}\langle P_\iota\rangle$ (pseudoscalar) and, in version 2, $\Xi^\iota=-G_{\rm P}\langle S_\iota\rangle$ (scalar); both have the dimension of a mass \\
 {}$\upsilon_\star$, $m_\star$ & the length of the order parameter in the vacuum, and the mass $m_\star=\sqrt{m_{\rm ds}^2+\upsilon_\star^2}$ of both members of the dark spinor after the first breaking \\
 {}$\mathsf M_{\rm op}$, $\mathsf C$, $\mathsf\Gamma$, $\mathsf Z$, $m_{\rm mode}$ & (Sections 5.2 and 5.4) the mass matrix of the dark spinor for given order parameters; the matrix in the numerator of its propagator; the matrix through which a fluctuation of an order parameter couples to the dark spinor; the factor of the kinetic term of that fluctuation; its mass \\
-{}$I_1(M)$, $I_2(M)$ & the two loop integrals $\int\frac{d^4k}{(2\pi)^4}\frac{1}{k^2+M^2}$ and $\int\frac{d^4k}{(2\pi)^4}\frac{1}{(k^2+M^2)^2}$ over Euclidean four-momenta with $\vert k\vert\le\mathsf k_{\max}$; $I_2(M,p^2)$ is the same as $I_2$ with $(k^2+M^2)((k+p)^2+M^2)$ in the denominator \\
+{}$I_1(M)$, $I_2(M)$ & the two loop integrals $\int\frac{d^4k}{(2\pi)^4}\frac{1}{k^2+M^2}$ and $\int\frac{d^4k}{(2\pi)^4}\frac{1}{(k^2+M^2)^2}$ over Euclidean four-momenta with $\vert k\vert\le\mathsf k_{\max}$; $I_2(M,\mathsf p^2)$ is the same as $I_2$ with $(k^2+M^2)((k+\mathsf p)^2+M^2)$ in the denominator, for a four-momentum $\mathsf p$ \\
+{}$\mathsf A_{\rm op}$, $\mathsf B_{\rm op}$, $M_\pm$ & (Section 5.2) two combinations of the order parameters, $m_{\rm ds}^2+\vert\vec\Xi\vert^2+\vert\vec\Upsilon\vert^2$ and $4\vert m_{\rm ds}\vec\Xi-\vec\Xi\times\vec\Upsilon\vert^2$, and the two masses $M_\pm^2=\mathsf A_{\rm op}\pm\sqrt{\mathsf B_{\rm op}}$ of the dark spinor that they give \\
+{}$V(\upsilon)$, $V_2$ & the effective potential of version 1 as a function of the length $\upsilon$ of its order parameter (Section 2); the effective potential of version 2 (Section 5) \\
+{}$\mathsf p$, $\delta\phi$ & (Section 5.4) the four-\allowbreak{}momentum of a fluctuation of an order parameter; the fluctuation of one of its components \\
+{}$\mathsf F$ & (Section 5.4) the decay constant that belongs to the angle $\beta_{\rm A}$ of the spinor; $f_{\rm A}=\mathsf F/4$ \\
+{}$\Gamma_{\rm Euler}$, $J_{1/4}$ & (Section 7) Euler's gamma function; the Bessel function of the first kind of order $\tfrac14$ \\
 {}$\mu_{\rm N}$, $n_{\rm N}$, $\mathsf k_{\rm F}$ & the chemical potential and the density of dark fermion number; the Fermi momentum $\sqrt{\mu_{\rm N}^2-m_\star^2}$ \\
 {}$G_{\rm pair}$, $\Delta_0$ & the coupling of the pairing interaction and the gap of the superfluid of pairs \\
 {}$\rho_{\rm E}$, $P_{\rm E}$, $w_{\rm E}$, $c_{\rm s}$ & energy density, pressure, their ratio $w_{\rm E}=P_{\rm E}/\rho_{\rm E}$ (the equation of state) and the speed of sound of a fluid \\
@@ -111,7 +116,7 @@ Every number in this document was produced by a program that is printed in full 
 {}$\Theta_{\mu\nu}$, $\mathcal J^\mu_{\rm ax}$ & the energy-momentum tensor; the axial current $\bar\Psi(\gamma^\mu\gamma^{\rm ch}\otimes1_2)\Psi$ \\
 \bottomrule
 \end{longtable}}
-\textbf{Words.} \emph{Dark matter}: matter that is known only by its gravity; today its pressure is negligible ("cold"), and its density is $\Omega_{\rm cdm}\rho_{\rm crit}$ with $\Omega_{\rm cdm}\approx0.26$. \emph{Dark energy}: whatever makes the expansion of the universe accelerate; a component does so only if its equation of state is below $-\tfrac13$, and the observed one is close to $-1$ and makes up about $0.69$ of $\rho_{\rm crit}$. \emph{Cosmological constant}: an energy density of the vacuum that does not change; its equation of state is exactly $-1$. \emph{Order parameter}: a quantity that vanishes in the symmetric state and not in the state of broken symmetry. \emph{Goldstone mode}: the massless wave that belongs to a spontaneously broken continuous symmetry; if the symmetry is in addition broken slightly by a term of the Lagrangian, the mode has a small mass and is called a \emph{pseudo-Goldstone mode}. \emph{Higgs mechanism}: in a gauge theory the Goldstone mode is absorbed by the gauge field of the broken symmetry, which becomes massive. \emph{Decay constant}: the constant $f$ that turns an angle $\vartheta$ into a field $f\vartheta$ with the standard kinetic term. \emph{One-loop approximation}: the fermions are integrated out once, with the order parameters as fixed backgrounds (also called the mean-field approximation, or, for the collective modes, the random-phase approximation). \emph{Thawing}: a field that the expansion holds fixed at early times and that begins to move only recently. \emph{Phase-space bound}: the lower bound on the mass of a fermion that follows from the Pauli principle when a given mass must fit into a given volume with given velocities.
+\textbf{Words.} \emph{Dark matter}: matter that is known only by its gravity; today its pressure is negligible ("cold"), and its density is $\Omega_{\rm cdm}\rho_{\rm crit}$ with $\Omega_{\rm cdm}\approx0.26$. \emph{Dark energy}: whatever makes the expansion of the universe accelerate; a component does so only if its equation of state is below $-\tfrac13$, and the observed one is close to $-1$ and makes up about $0.69$ of $\rho_{\rm crit}$. \emph{Cosmological constant}: an energy density of the vacuum that does not change; its equation of state is exactly $-1$. \emph{Order parameter}: a quantity that vanishes in the symmetric state and not in the state of broken symmetry. \emph{Goldstone mode}: the massless wave that belongs to a spontaneously broken continuous symmetry; if the symmetry is in addition broken slightly by a term of the Lagrangian, the mode has a small mass and is called a \emph{pseudo-Goldstone mode}. \emph{Higgs mechanism}: in a gauge theory the Goldstone mode is absorbed by the gauge field of the broken symmetry, which becomes massive. \emph{Decay constant}: the constant that turns an angle into a field with the standard kinetic term (here $f_{\rm A}$, which turns the axial angle $\vartheta_{\rm A}$ into the field $f_{\rm A}\vartheta_{\rm A}$). \emph{One-loop approximation}: the fermions are integrated out once, with the order parameters as fixed backgrounds (also called the mean-field approximation, or, for the collective modes, the random-phase approximation). \emph{Thawing}: a field that the expansion holds fixed at early times and that begins to move only recently. \emph{Phase-space bound}: the lower bound on the mass of a fermion that follows from the Pauli principle when a given mass must fit into a given volume with given velocities.
 
 \section*{2. The model, and what is taken as given}
 \addcontentsline{toc}{section}{2. The model, and what is taken as given}
@@ -123,19 +128,19 @@ with the field strengths $\mathcal Y^\iota_{\mu\nu}$ and $\mathcal B_{\mu\nu}$ o
 
 \textbf{Version 1 of the potential and the first breaking.} $V_{\rm ds}=m_{\rm ds}\bar\Psi\Psi-\tfrac12G_{\rm P}\sum_\iota P_\iota^2$. In the mean field $P_\iota$ is replaced by its expectation value plus a fluctuation; with $\Upsilon^\iota=-G_{\rm P}\langle P_\iota\rangle$ the dark spinor has the mass matrix $m_{\rm ds}1_8+i\gamma^{\rm ch}\otimes\Upsilon^\iota\tau_\iota$ and the vacuum has the energy density
 
-\[V_1(\upsilon)=\frac{\upsilon^2}{2G_{\rm P}}-4\int\frac{d^4k}{(2\pi)^4}\ln\frac{k^2+m_{\rm ds}^2+\upsilon^2}{k^2+m_{\rm ds}^2},\qquad \upsilon=\vert\Upsilon\vert ,\]
+\[V(\upsilon)=\frac{\upsilon^2}{2G_{\rm P}}-4\int\frac{d^4k}{(2\pi)^4}\ln\frac{k^2+m_{\rm ds}^2+\upsilon^2}{k^2+m_{\rm ds}^2},\qquad \upsilon=\vert\vec\Upsilon\vert ,\]
 measured from $\upsilon=0$ (each of the two Dirac fermions of mass $M$ contributes $-2\int\frac{d^4k}{(2\pi)^4}\ln(k^2+M^2)$). For $G_{\rm P}$ above a critical value the minimum is at $\upsilon_\star\ne0$, where
 
 \[\frac{1}{G_{\rm P}}=8\,I_1(m_\star),\qquad I_1(M)=\frac{1}{16\pi^2}\Big[\mathsf k_{\max}^2-M^2\ln\Big(1+\frac{\mathsf k_{\max}^2}{M^2}\Big)\Big]\]
-(the \emph{gap equation}; it fixes $m_\star$, whatever $m_{\rm ds}$ is). The order parameter points in some direction of isospin space, called the third; ${\rm SU}(2)_{\rm I}$ is broken to ${\rm U}(1)_{\rm cust}$. The bosons $\mathcal Y^\pm_\mu$ absorb the two Goldstone modes and become massive; the zeugon stays massless. Benchmark of the project: $m_{\rm ds}=0.05$, $G_{\rm P}=30$ (units of $\mathsf k_{\max}$), for which $\upsilon_\star=0.425417$, $m_\star=0.428345$ and $V_1(\upsilon_\star)-V_1(0)=-5.834\times10^{-4}\,\mathsf k_{\max}^4$ (recomputed by the Rust program \texttt{darkenergy}, Appendix A.3).
+(the \emph{gap equation}; it fixes $m_\star$, whatever $m_{\rm ds}$ is). The order parameter points in some direction of isospin space, called the third; ${\rm SU}(2)_{\rm I}$ is broken to ${\rm U}(1)_{\rm cust}$. The bosons $\mathcal Y^\pm_\mu$ absorb the two Goldstone modes and become massive; the zeugon stays massless. Benchmark of the project: $m_{\rm ds}=0.05$, $G_{\rm P}=30$ (units of $\mathsf k_{\max}$), for which $\upsilon_\star=0.425417$, $m_\star=0.428345$ and $V(\upsilon_\star)-V(0)=-5.834\times10^{-4}\,\mathsf k_{\max}^4$ (recomputed by the Rust program \texttt{darkenergy}, Appendix A.3).
 
 \textbf{The pairing and the superfluid.} The zeugon attracts a member $(+)$ to a member $(-)$. At a non-zero density of dark fermion number (chemical potential $\mu_{\rm N}>m_\star$) the dark spinors near the Fermi surface form pairs of spin zero, and the pairs condense. The project models this with a pairing interaction of constant strength $G_{\rm pair}$ that acts between the four fermion modes (two members, two spin states) up to the cutoff. With $\epsilon_k=\sqrt{k^2+m_\star^2}$, $\xi^\mp_k=\epsilon_k\mp\mu_{\rm N}$, $E^\mp_k=\sqrt{(\xi^\mp_k)^2+\Delta_0^2}$ and $\int_k=\frac{1}{2\pi^2}\int_0^{\mathsf k_{\max}}k^2dk$, the gap $\Delta_0$ and the thermodynamic functions at zero temperature are
 
 \[\frac{1}{G_{\rm pair}}=\int_k\Big[\frac{1}{E^-_k}+\frac{1}{E^+_k}\Big],\qquad
-P_{\rm E}=4\int_k\theta(\mathsf k_{\rm F}-k)(\mu_{\rm N}-\epsilon_k)-V_{\rm cond},\]
+P_{\rm E}=4\int_k\max(\mu_{\rm N}-\epsilon_k,\,0)-V_{\rm cond},\]
 \[V_{\rm cond}=\frac{\Delta_0^2}{G_{\rm pair}}-2\int_k\big[(E^-_k-\vert\xi^-_k\vert)+(E^+_k-\xi^+_k)\big],\]
 \[n_{\rm N}=\frac{dP_{\rm E}}{d\mu_{\rm N}},\qquad\rho_{\rm E}=\mu_{\rm N}n_{\rm N}-P_{\rm E},\qquad w_{\rm E}=\frac{P_{\rm E}}{\rho_{\rm E}},\qquad c_{\rm s}^2=\frac{dP_{\rm E}}{d\rho_{\rm E}}\]
-($\theta$ is the step function; $V_{\rm cond}<0$ is the condensation energy). Benchmark: $\mu_{\rm N}=0.6$, $G_{\rm pair}=12$, for which $\Delta_0=0.0944$ and $V_{\rm cond}=-1.154\times10^{-4}\,\mathsf k_{\max}^4$ (the Rust program \texttt{eos}, Appendix A.6). The pressure is measured from the state without particles.
+($V_{\rm cond}<0$ is the condensation energy). Benchmark: $\mu_{\rm N}=0.6$, $G_{\rm pair}=12$, for which $\Delta_0=0.0944$ and $V_{\rm cond}=-1.154\times10^{-4}\,\mathsf k_{\max}^4$ (the Rust program \texttt{eos}, Appendix A.6). The pressure is measured from the state without particles.
 
 \textbf{What is taken as given.} That the pairs condense, with the pairing model just described; that the dark spinor has no interaction with the particles of the Standard Model; the benchmark values. All numbers in units of $\mathsf k_{\max}$ are for the benchmark; the cutoff $\mathsf k_{\max}$ itself is a free scale, and much of this document is about what value it must have for each identification.
 
@@ -160,7 +165,7 @@ A constant energy density of the vacuum acts as dark energy only if it is positi
 \toprule
 \textbf{vacuum energy} & \textbf{value} & \textbf{where it comes from} \\
 \midrule\endhead
-{}of the first breaking & $V_1(\upsilon_\star)-V_1(0)=-5.834\times10^{-4}\,\mathsf k_{\max}^4$ & Section 2; Rust program \texttt{darkenergy} \\
+{}of the first breaking & $V(\upsilon_\star)-V(0)=-5.834\times10^{-4}\,\mathsf k_{\max}^4$ & Section 2; Rust program \texttt{darkenergy} \\
 {}of the pairing (inside matter of density $n_{\rm N}$ only) & $V_{\rm cond}=-1.154\times10^{-4}\,\mathsf k_{\max}^4$ at the benchmark & Section 2; Rust program \texttt{eos} \\
 {}of torsion & $-\tfrac{3}{32}\kappa_{\rm E}m_\star^2/G_{\rm P}^2=-1.91\times10^{-5}\,\kappa_{\rm E}\mathsf k_{\max}^6$ & below; Wolfram program \texttt{check\_\allowbreak{}\allowbreak{}torsion.wls} \\
 \bottomrule
@@ -206,7 +211,7 @@ Criterion (i) is met by a wide margin for every mass above the phase-space bound
 
 \textbf{Is the dark matter a superfluid?} The gap falls very fast when the density falls: in the table above, from $\mathsf k_{\rm F}=0.168$ to $\mathsf k_{\rm F}=0.101$ the gap falls by a factor of ten, which is the behaviour $\Delta_0\propto\exp(-0.58\,\mathsf k_{\max}/\mathsf k_{\rm F})$ of weak pairing. At the density of the dark matter today $\mathsf k_{\rm F}/\mathsf k_{\max}$ is at most about $10^{-7}$, and the gap of this pairing model is zero for every practical purpose (smaller than $e^{-10^6}\mathsf k_{\max}$). \textbf{At cosmic densities the dark matter of this model is a cold gas of unpaired dark spinors, not a superfluid.} The superfluid exists where the density is of the order $\mathsf k_{\max}^3$: in the early universe, if the dark sector was ever that dense, and inside the dark balls of Section 4.3. (A dilute gas could still be a superfluid if a member $(+)$ and a member $(-)$ formed bound states by exchanging zeugons, as an electron and a proton form an atom, and if those bosons condensed; this is not computed in this project.)
 
-\textbf{Collisions.} The members $(+)$ and $(-)$ are oppositely charged under the massless zeugon, with the strength $\alpha_{\mathcal Z}=g_{\rm I}^2/(16\pi)$ in the place of the fine-structure constant. Dark matter with such a long-range force has been studied: the demand that it be collisionless in galaxies was first found to require a strength below about $10^{-4}$ for particles of 1000 GeV (Ackerman and others, 2009), and a later analysis found this bound to be much weaker, so that even the strength of electromagnetism is allowed for particles of about 100 GeV (Agrawal and others, 2017); both read from the abstracts. The rate of collisions by such a force is proportional to $\alpha_{\mathcal Z}^2\rho/(m_\star^3v^3)$ (the Rutherford cross section $\propto\alpha_{\mathcal Z}^2/(m_\star^2v^4)$ times the number density $\rho/m_\star$ times the velocity $v$), so at a given place the allowed $\alpha_{\mathcal Z}$ grows like $m_\star^{3/2}$: heavy dark spinors are safe, light ones need a small $g_{\rm I}$. For $m_\star$ of the order of 1 keV the bound is very strong ($\alpha_{\mathcal Z}$ below about $3\times10^{-18}$ by this scaling from the first analysis; that is an extrapolation over nine powers of ten in the mass, not a published number).
+\textbf{Collisions.} The members $(+)$ and $(-)$ are oppositely charged under the massless zeugon, with the strength $\alpha_{\mathcal Z}=g_{\rm I}^2/(16\pi)$ in the place of the fine-structure constant. Dark matter with such a long-range force has been studied: the demand that it be collisionless in galaxies was first found to require a strength below about $10^{-4}$ for particles of 1000 GeV (Ackerman and others, 2009), and a later analysis found this bound to be much weaker, so that even the strength of electromagnetism is allowed for particles of about 100 GeV (Agrawal and others, 2017); both read from the abstracts. The rate of collisions by such a force is proportional to $\alpha_{\mathcal Z}^2$ times the mass density, divided by $m_\star^3$ and by the third power of the velocity (the Rutherford cross section, proportional to $\alpha_{\mathcal Z}^2/m_\star^2$ divided by the fourth power of the velocity, times the number density, times the velocity), so at a given place the allowed $\alpha_{\mathcal Z}$ grows like $m_\star^{3/2}$: heavy dark spinors are safe, light ones need a small $g_{\rm I}$. For $m_\star$ of the order of 1 keV the bound is very strong ($\alpha_{\mathcal Z}$ below about $3\times10^{-18}$ by this scaling from the first analysis; that is an extrapolation over nine powers of ten in the mass, not a published number).
 
 \textbf{The charge of dark fermion number.} A gas with a net density $n_{\rm N}$ of dark fermion number carries a net charge of the gauge field $\mathcal B_\mu$. That is a problem that the earlier documents of the project did not state. (i) Two dark spinors repel each other with the potential $g_{\rm N}^2/(4\pi r)$ and attract each other by gravity with $-m_\star^2/(M_{\rm Pl}^2r)$; gravity wins only if
 
@@ -281,14 +286,16 @@ With the two order parameters $\Xi^\iota=-G_{\rm P}\langle S_\iota\rangle$ and $
 \[\mathsf M_{\rm op}=m_{\rm ds}1_8+1_4\otimes\Xi^\iota\tau_\iota+i\gamma^{\rm ch}\otimes\Upsilon^\iota\tau_\iota .\]
 Check A2 (twelve random cases with exact rational numbers, and once with symbols) proves that
 
-\[\det(\gamma\!\cdot\!k\otimes1_2-\mathsf M_{\rm op})=\big[(k^2)^2-2\mathsf a\,k^2+\mathsf a^2-\mathsf b\big]^2,\qquad
-\mathsf a=m_{\rm ds}^2+\Xi^2+\Upsilon^2,\qquad\mathsf b=4\,\big\vert m_{\rm ds}\vec\Xi-\vec\Xi\times\vec\Upsilon\big\vert^2 :\]
-the dark spinor splits into two Dirac fermions with the squared masses $M_\pm^2=\mathsf a\pm\sqrt{\mathsf b}$, and the energy density of the vacuum, measured from $\Xi=\Upsilon=0$, is
+\[\det(\gamma\!\cdot\!k\otimes1_2-\mathsf M_{\rm op})=\big[(k^2)^2-2\mathsf A_{\rm op}\,k^2+\mathsf A_{\rm op}^2-\mathsf B_{\rm op}\big]^2\]
+with
 
-\[V_2(\Xi,\Upsilon)=\frac{\Xi^2+\Upsilon^2}{2G_{\rm P}}-2\sum_{\pm}\int\frac{d^4k}{(2\pi)^4}\ln\frac{k^2+M_\pm^2}{k^2+m_{\rm ds}^2} .\]
-\textbf{Without the mass parameter} ($m_{\rm ds}=0$). Parallel order parameters, $\Xi^\iota=\upsilon\cos\alpha_{\rm A}n^\iota$ and $\Upsilon^\iota=\upsilon\sin\alpha_{\rm A}n^\iota$, give $\mathsf b=0$ and $M_\pm^2=\upsilon^2$ for every $\alpha_{\rm A}$: the energy does not depend on the angle. This is the flat direction of the axial symmetry (the Rust program finds the same energy at five angles to $4\times10^{-19}$). The minimum is at $\upsilon_\star=0.428345\,\mathsf k_{\max}$, with $V_2=-6.0456\times10^{-4}\,\mathsf k_{\max}^4$. Order parameters that are not parallel cost energy: with the same lengths and an angle of 30, 60 and 90 degrees between $\vec\Xi$ and $\vec\Upsilon$ the energy is higher by $1.11\times10^{-4}$, $3.49\times10^{-4}$ and $4.81\times10^{-4}\,\mathsf k_{\max}^4$. So the vacuum has parallel order parameters, and its only freedom, apart from the direction $n^\iota$ in isospin space, is the angle $\alpha_{\rm A}$.
+\[\mathsf A_{\rm op}=m_{\rm ds}^2+\vert\vec\Xi\vert^2+\vert\vec\Upsilon\vert^2,\qquad\mathsf B_{\rm op}=4\,\big\vert m_{\rm ds}\vec\Xi-\vec\Xi\times\vec\Upsilon\big\vert^2 :\]
+the dark spinor splits into two Dirac fermions with the squared masses $M_\pm^2=\mathsf A_{\rm op}\pm\sqrt{\mathsf B_{\rm op}}$, and the energy density of the vacuum, measured from $\vec\Xi=\vec\Upsilon=0$, is
 
-\textbf{With the mass parameter} ($m_{\rm ds}>0$). With parallel order parameters check A3 gives $\mathsf b=4m_{\rm ds}^2\upsilon^2\cos^2\alpha_{\rm A}$, so
+\[V_2(\vec\Xi,\vec\Upsilon)=\frac{\vert\vec\Xi\vert^2+\vert\vec\Upsilon\vert^2}{2G_{\rm P}}-2\sum_{\pm}\int\frac{d^4k}{(2\pi)^4}\ln\frac{k^2+M_\pm^2}{k^2+m_{\rm ds}^2} .\]
+\textbf{Without the mass parameter} ($m_{\rm ds}=0$). Parallel order parameters, $\Xi^\iota=\upsilon\cos\alpha_{\rm A}n^\iota$ and $\Upsilon^\iota=\upsilon\sin\alpha_{\rm A}n^\iota$, give $\mathsf B_{\rm op}=0$ and $M_\pm^2=\upsilon^2$ for every $\alpha_{\rm A}$: the energy does not depend on the angle. This is the flat direction of the axial symmetry (the Rust program finds the same energy at five angles to $4\times10^{-19}$). The minimum is at $\upsilon_\star=0.428345\,\mathsf k_{\max}$, with $V_2=-6.0456\times10^{-4}\,\mathsf k_{\max}^4$. Order parameters that are not parallel cost energy: with the same lengths and an angle of 30, 60 and 90 degrees between $\vec\Xi$ and $\vec\Upsilon$ the energy is higher by $1.11\times10^{-4}$, $3.49\times10^{-4}$ and $4.81\times10^{-4}\,\mathsf k_{\max}^4$. So the vacuum has parallel order parameters, and its only freedom, apart from the direction $n^\iota$ in isospin space, is the angle $\alpha_{\rm A}$.
+
+\textbf{With the mass parameter} ($m_{\rm ds}>0$). With parallel order parameters check A3 gives $\mathsf B_{\rm op}=4m_{\rm ds}^2\upsilon^2\cos^2\alpha_{\rm A}$, so
 
 \[M_\pm^2=m_{\rm ds}^2+\upsilon^2\pm2m_{\rm ds}\upsilon\,\vert\cos\alpha_{\rm A}\vert .\]
 \subsection*{5.3 The potential of the angle}
@@ -322,17 +329,17 @@ The difference falls like $m_{\rm ds}^2$, as it must. Figure 1 shows the compari
 The masses and the kinetic terms of the fluctuations of the order parameters follow from one computation, which needs no expansion in $m_{\rm ds}$. In the vacuum the propagator of the dark spinor is
 
 \[\frac{\gamma\!\cdot\!k\otimes1_2+\mathsf C}{k^2-m_\star^2},\qquad\mathsf C=m_{\rm ds}1_8-i\upsilon_\star\gamma^{\rm ch}\otimes\tau_3\]
-(first part of check A8). Let $\delta\phi(x)$ be the fluctuation of one component of an order parameter, coupled to the dark spinor through the matrix $\mathsf\Gamma$ (the term $-\delta\phi\,\bar\Psi\mathsf\Gamma\Psi$ of the Lagrangian). Integrating out the dark spinor once gives, for a fluctuation of four-momentum $p$, the quadratic term
+(first part of check A8). Let $\delta\phi(x)$ be the fluctuation of one component of an order parameter, coupled to the dark spinor through the matrix $\mathsf\Gamma$ (the term $-\delta\phi\,\bar\Psi\mathsf\Gamma\Psi$ of the Lagrangian). Integrating out the dark spinor once gives, for a fluctuation of four-momentum $\mathsf p$, the quadratic term
 
 \[\mathcal L^{(2)}=-\frac{\delta\phi^2}{2G_{\rm P}}+\frac i2\,\delta\phi^2\int\frac{d^4k}{(2\pi)^4}\,
-\frac{{\rm tr}\big[\mathsf\Gamma(\gamma\!\cdot\!k+\mathsf C)\mathsf\Gamma(\gamma\!\cdot\!k+\gamma\!\cdot\!p+\mathsf C)\big]}{(k^2-m_\star^2)\,((k+p)^2-m_\star^2)} .\]
+\frac{{\rm tr}\big[\mathsf\Gamma(\gamma\!\cdot\!k+\mathsf C)\mathsf\Gamma(\gamma\!\cdot\!k+\gamma\!\cdot\!\mathsf p+\mathsf C)\big]}{(k^2-m_\star^2)\,((k+\mathsf p)^2-m_\star^2)} .\]
 Check A8 evaluates the trace exactly for the six fluctuations:
 
-\[{\rm tr}[\dots]=4\big[(k^2-m_\star^2)+((k+p)^2-m_\star^2)\big]-4\,(p^2-m_{\rm mode}^2) ,\]
-with a number $m_{\rm mode}^2$ that depends on $\mathsf\Gamma$ (table below; the program calls it \texttt{mu\textasciicircum{}2}). The first bracket cancels one of the two denominators and gives $8\cdot(-iI_1)$; the second term gives $-4(p^2-m_{\rm mode}^2)\cdot iI_2$ (the integrals over $k$ are turned to Euclidean momenta; a shift of the integration variable is used, which a sharp cutoff permits only up to terms that are small when the cutoff is large compared with $p$). Together:
+\[{\rm tr}[\dots]=4\big[(k^2-m_\star^2)+((k+\mathsf p)^2-m_\star^2)\big]-4\,(\mathsf p^2-m_{\rm mode}^2) ,\]
+with a number $m_{\rm mode}^2$ that depends on $\mathsf\Gamma$ (table below; the program calls it \texttt{mu\textasciicircum{}2}). The first bracket cancels one of the two denominators and gives $8\cdot(-iI_1)$; the second term gives $-4(\mathsf p^2-m_{\rm mode}^2)\cdot iI_2$ (the integrals over $k$ are turned to Euclidean momenta; a shift of the integration variable is used, which a sharp cutoff permits only up to terms that are small when the cutoff is large compared with $\mathsf p$). Together:
 
-\[\mathcal L^{(2)}=\Big[4I_1(m_\star)-\frac{1}{2G_{\rm P}}\Big]\delta\phi^2+2\,I_2(m_\star,p^2)\,(p^2-m_{\rm mode}^2)\,\delta\phi^2
-=\tfrac12\,\mathsf Z\,(p^2-m_{\rm mode}^2)\,\delta\phi^2,\qquad\mathsf Z=4\,I_2(m_\star,p^2) ,\]
+\[\begin{aligned}\mathcal L^{(2)}&=\Big[4I_1(m_\star)-\frac{1}{2G_{\rm P}}\Big]\delta\phi^2+2\,I_2(m_\star,\mathsf p^2)\,(\mathsf p^2-m_{\rm mode}^2)\,\delta\phi^2\\
+&=\tfrac12\,\mathsf Z\,(\mathsf p^2-m_{\rm mode}^2)\,\delta\phi^2,\qquad\mathsf Z=4\,I_2(m_\star,\mathsf p^2) ,\end{aligned}\]
 because the first bracket vanishes by the gap equation $1/G_{\rm P}=8I_1(m_\star)$. This is the Lagrangian of a field of mass $m_{\rm mode}$ with the kinetic term $\tfrac12\mathsf Z\,\partial_\mu\delta\phi\,\partial^\mu\delta\phi$:
 
 {\small
@@ -480,11 +487,11 @@ Stated without softening:
 \addcontentsline{toc}{section}{7. The axial mode as dark matter instead}
 If the mass of the axial mode is much larger than the Hubble rate today, the field fell from its starting value long ago and now swings about the bottom of its potential. A swinging field of mass $m_{\rm A}$ behaves as cold matter. Check A9 proves this for the radiation era, in which the Hubble rate is $1/(2t)$: the equation $\ddot\phi+\tfrac{3}{2t}\dot\phi+m_{\rm A}^2\phi=0$ has the solution that starts at rest at the value $\phi_{\rm i}$,
 
-\[\phi(t)=\phi_{\rm i}\,\Gamma(\tfrac54)\Big(\frac{2}{m_{\rm A}t}\Big)^{1/4}J_{1/4}(m_{\rm A}t),\qquad
-\tfrac12(\dot\phi^2+m_{\rm A}^2\phi^2)\ \to\ \tfrac12m_{\rm A}^2\phi_{\rm i}^2\,\Gamma(\tfrac54)^2\,\frac{2\sqrt2}{\pi}\,(m_{\rm A}t)^{-3/2}\]
-($J_{1/4}$: the Bessel function; $\Gamma$: the gamma function): at late times the energy density falls like $t^{-3/2}$, that is like $a_{\rm FL}^{-3}$, the law of cold matter. With $\phi_{\rm i}=f_{\rm A}\theta_{\rm i}$ (the angle starts at the distance $\theta_{\rm i}$ from the bottom; small angles) and the Hubble rate $H_0\sqrt{\Omega_{\rm rad}}\,a_{\rm FL}^{-2}$ of the radiation era, the density today, in units of the critical density, is
+\[\phi(t)=\phi_{\rm i}\,\Gamma_{\rm Euler}(\tfrac54)\Big(\frac{2}{m_{\rm A}t}\Big)^{1/4}J_{1/4}(m_{\rm A}t),\qquad
+\tfrac12(\dot\phi^2+m_{\rm A}^2\phi^2)\ \to\ \tfrac12m_{\rm A}^2\phi_{\rm i}^2\,\Gamma_{\rm Euler}(\tfrac54)^2\,\frac{2\sqrt2}{\pi}\,(m_{\rm A}t)^{-3/2}\]
+($J_{1/4}$: the Bessel function of the first kind of order $\tfrac14$; $\Gamma_{\rm Euler}$: Euler's gamma function): at late times the energy density falls like $t^{-3/2}$, that is like $a_{\rm FL}^{-3}$, the law of cold matter. With $\phi_{\rm i}=f_{\rm A}\theta_{\rm i}$ (the angle starts at the distance $\theta_{\rm i}$ from the bottom; small angles) and the Hubble rate $H_0\sqrt{\Omega_{\rm rad}}\,a_{\rm FL}^{-2}$ of the radiation era, the density today, in units of the critical density, is
 
-\[\Omega_{\rm A}=\frac{4\,\Gamma(\tfrac54)^2}{3\pi}\,\Omega_{\rm rad}^{3/4}\,\Big(\frac{m_{\rm A}}{H_0}\Big)^{1/2}\Big(\frac{f_{\rm A}\theta_{\rm i}}{\bar M_{\rm Pl}}\Big)^2
+\[\Omega_{\rm A}=\frac{4\,\Gamma_{\rm Euler}(\tfrac54)^2}{3\pi}\,\Omega_{\rm rad}^{3/4}\,\Big(\frac{m_{\rm A}}{H_0}\Big)^{1/2}\Big(\frac{f_{\rm A}\theta_{\rm i}}{\bar M_{\rm Pl}}\Big)^2
 =3.277\times10^{-4}\,\Big(\frac{m_{\rm A}}{H_0}\Big)^{1/2}\Big(\frac{f_{\rm A}\theta_{\rm i}}{\bar M_{\rm Pl}}\Big)^2\]
 ($\Omega_{\rm rad}=9.207\times10^{-5}$: photons of 2.7255 K and three kinds of massless neutrinos; the number of kinds of radiation is taken as today's, which is right for $m_{\rm A}$ below about $10^{-17}$ eV). Setting $\Omega_{\rm A}=\Omega_{\rm cdm}=0.264$ (Python program):
 
@@ -552,7 +559,7 @@ No single choice of the parameters makes every identification at once. The model
 
 \textbf{Assumed.} The one-loop (mean-field) approximation with a sharp cutoff throughout; the pairing model and that the pairs condense; that the energy of the true vacuum is zero; that the dark sector has no interaction with ordinary matter; the cosmological numbers of Section 3; a universe of matter and the axial mode only in Section 6 (no radiation, no curvature); small angles and today's number of kinds of radiation in Section 7.
 
-\textbf{Taken from the literature and not re-derived.} That the fermion loop gives the energy density $-2\int\frac{d^4k}{(2\pi)^4}\ln(k^2+M^2)$ per Dirac fermion; the equations of a scalar field in an expanding universe; the equations of hydrostatic equilibrium; the size $e^{-8\pi^2/g^2}$ of instanton effects; the observational results and limits, which were read from abstracts and search summaries only (this is said at each place).
+\textbf{Taken from the literature and not re-derived.} That the fermion loop gives the energy density $-2\int\frac{d^4k}{(2\pi)^4}\ln(k^2+M^2)$ per Dirac fermion; the equations of a scalar field in an expanding universe; the equations of hydrostatic equilibrium; the size $e^{-8\pi^2/g_{\rm I}^2}$ of instanton effects; the observational results and limits, which were read from abstracts and search summaries only (this is said at each place).
 
 \textbf{Estimates, not results.} The torsion vacuum energy and the torsion pairing strength; the scaling of the collision bound to light dark spinors; the instanton remark; the comparison with the observations in units of standard deviations.
 
@@ -561,7 +568,7 @@ No single choice of the parameters makes every identification at once. The model
 \section*{12. How the results of this document were obtained}
 \addcontentsline{toc}{section}{12. How the results of this document were obtained}
 {\small
-\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr 0.233\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.767\linewidth-2\tabcolsep\relax}}
+\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr 0.226\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.774\linewidth-2\tabcolsep\relax}}
 \toprule
 \textbf{item} & \textbf{value} \\
 \midrule\endhead
@@ -575,6 +582,7 @@ No single choice of the parameters makes every identification at once. The model
 {}a correction of the assistant's own error (5 December 2026) & the first version of the computation (committed to the repository of the project as commit 7154be2) took the angle between the two order parameters for the angle of the axial transformation of the spinor. The order parameters turn by twice that angle. In consequence the first version used a decay constant twice too large ($0.0688$ instead of $0.0344\,\mathsf k_{\max}$), stated $m_{\rm A}=m_{\rm ds}$ instead of $m_{\rm A}=2m_{\rm ds}$, and assigned to each expansion history half the true cutoff; its exact check A7 "verified" the wrong statement, because it tested the algebra that followed from the wrong premise. The error was found while this document was being written, by deriving the kinetic term a second way; check A7 was corrected and check A8, which needs no premise of that kind, was added. The expansion histories themselves were not affected. No document had used the wrong values \\
 {}an error found by the comparison of the programs & for the smallest decay constant the first search found, for one of the four cases, a field that had already passed the bottom of its potential and was swinging back (it also has the wanted $w_{\rm de}$ at one moment). The search now starts from very small displacements and takes the first solution; the program checks that $0<\vartheta_{\rm A}<\pi$ today \\
 {}a correction of version 2 (5 December 2026) & Section 4.3 quotes the bound $g_{\rm N}<5.6\times10^{-14}$ for the cutoff $4.5\times10^5$ GeV. The Python program of version 1 did not print this bound: it printed the bounds for the cutoffs $1.4\times10^5$ GeV (a value left over from before the correction of the factor two) and $4.5\times10^8$ GeV, and the number of the text had been obtained by dividing the latter by 1000 (the bound is proportional to the cutoff). The program now prints the bound for $4.5\times10^5$ GeV itself, $5.597\times10^{-14}$. Found on 5 December 2026 when every number of the project was traced to a line of a program output for the manuscript. The number of the document did not change \\
+{}changes of version 3 (5 December 2026) & letters, so that no letter stands for two things in the project (its rule 8) and no object has two letters: the four-momentum of a fluctuation is the sans-serif $\mathsf p$ (it was $p$, the index of the octonion units); the effective potential of the first version is $V(\upsilon)$ as elsewhere in the project (it was $V_1$); the pressure of the unpaired gas is written with a maximum (it had a step function $\theta$); the two abbreviations of the mass formula are $\mathsf A_{\rm op}$, $\mathsf B_{\rm op}$ (they were sans-serif $\mathsf a$, $\mathsf b$, which are a translation and a vector elsewhere); Euler's gamma function is $\Gamma_{\rm Euler}$; a velocity, a density and a generic angle no longer have letters. A second reading with the completed list of letters (the same day) removed three more: the squared lengths of the two order parameters are $\vert\vec\Xi\vert^2$, $\vert\vec\Upsilon\vert^2$ (they were written like their second components), a leftover remark on the step function is gone, and one exponent has $g_{\rm I}$. In the figures the angle is $\alpha_{\rm A}$ and the reduced Planck mass carries its label. No statement and no number changed \\
 {}numerical accuracy & for the smallest decay constant the Wolfram solver first disagreed with the other two programs in the fifth digit, because its error test was absolute while the angle starts at $10^{-7}$; with a relative test the three programs agree. For that case the Rust program uses four times as many steps \\
 {}a message in the output of the Wolfram program & the line "RegisterFormat::interr ... ImageMetadataTools could not be installed" is printed by the Wolfram kernel when it writes the image files; the files are written, and the four figures were looked at one by one \\
 {}observational values & looked up on the internet on 5 December 2026; the abstracts of the works marked "abstract" in the references were read, the works themselves were not \\
@@ -869,7 +877,7 @@ Execution record of the program \texttt{axial\_\allowbreak{}wolfram}:
 program         axial_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/check_axial.wls
-started (UTC)   2026-12-05T07:22:43Z
+started (UTC)   2026-12-05T08:32:22Z
 run time        2 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    11
@@ -1422,7 +1430,7 @@ Execution record of the program \texttt{darkenergy\_\allowbreak{}rust}:
 program         darkenergy_rust
 language        Rust
 command         cd code/rust/darkenergy && timeout -k 10 360 cargo run --release -q
-started (UTC)   2026-12-05T07:22:45Z
+started (UTC)   2026-12-05T08:32:24Z
 run time        42 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    64
@@ -1852,8 +1860,8 @@ Execution record of the program \texttt{darkenergy\_\allowbreak{}python}:
 program         darkenergy_python
 language        Python
 command         timeout -k 10 360 python3 code/python/darkenergy.py
-started (UTC)   2026-12-05T07:23:27Z
-run time        0 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T08:33:06Z
+run time        1 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    117
 output sha256   0ad186784e8c9ea37de16815157840d4ccd16bdd7591935775512a8036e55040
@@ -1985,8 +1993,8 @@ File \texttt{code/\allowbreak{}wolfram/\allowbreak{}darkenergy.wls}:
 
 \begin{Verbatim}[fontsize=\small,frame=single,breaklines=true,breakanywhere=true]
 lines    140
-bytes    13281
-sha256   50e35b308f726b780dafcc13d643b311b7be1ab9512623f9ae23d16c4de8436a
+bytes    13365
+sha256   33546cfad67a36bb6fddb2d875be1eae05e9c5546bb70aa616acbbbec6dbe390
 \end{Verbatim}
 \begin{GQListing}
 (* ::Package:: *)
@@ -2084,9 +2092,9 @@ top = ac[[1, 3]];
 fig1 = Show[
    Plot[Cos[x]^2, {x, 0, Pi}, PlotStyle -> Directive[blue, AbsoluteThickness[2]], Frame -> True, PlotRange -> {{0, Pi}, {-0.05, 1.08}},
     FrameTicks -> {{Automatic, None}, {{{0, "0"}, {Pi/4, "\[Pi]/4"}, {Pi/2, "\[Pi]/2"}, {3 Pi/4, "3\[Pi]/4"}, {Pi, "\[Pi]"}}, None}},
-    FrameLabel -> {lab[Row[{"angle ", "\[Alpha]", " between the scalar and the pseudoscalar order parameter"}]],
+    FrameLabel -> {lab[Row[{"angle ", Subscript["\[Alpha]", "A"], " between the scalar and the pseudoscalar order parameter"}]],
       lab[Row[{"potential of the angle / (8 ", Subscript[it["f"], "A"]^2, " ", Subscript[it["m"], "ds"]^2, ")"}]]},
-    PlotLegends -> Placed[LineLegend[{lab[Row[{"leading formula  ", Cos["\[Alpha]"]^2}]]}], {0.5, 0.88}], LabelStyle -> Directive[Black, 12], ImageSize -> 520, ImagePadding -> {{78, 14}, {58, 10}}],
+    PlotLegends -> Placed[LineLegend[{lab[Row[{"leading formula  ", Superscript["cos", "2"], Subscript["\[Alpha]", "A"]}]]}], {0.5, 0.88}], LabelStyle -> Directive[Black, 12], ImageSize -> 520, ImagePadding -> {{78, 14}, {58, 10}}],
    ListPlot[Transpose[{ac[[All, 1]], ac[[All, 2]]/top}], PlotStyle -> Directive[Black, PointSize[0.014]]],
    Graphics[{Black, Text[lab[Row[{"dots: exact one-loop potential, ", Subscript[it["m"], "ds"], " = 0.05 ", Subscript[Style["k", FontFamily -> "Helvetica"], "max"]}]], {Pi/2, 0.76}]}]];
 Export["figures/fig_axial_potential.pdf", fig1]; Export["figures/fig_axial_potential.png", fig1, ImageResolution -> 200];
@@ -2098,7 +2106,7 @@ fig2 = Show[
    ListLinePlot[Table[SortBy[Select[wz, Abs[#[[1]] - ff] < 10^-9 &][[All, {2, 3}]], First], {ff, fs}], PlotStyle -> styles, Frame -> True,
     PlotRange -> {{0, 3}, {-1.01, -0.8}},
     FrameLabel -> {lab[Row[{"redshift ", it["z"]}]], lab[Row[{"equation of state of the axial mode  ", Subscript[it["w"], "de"]}]]},
-    PlotLegends -> Placed[LineLegend[Table[lab[Row[{Subscript[it["f"], "A"], " = ", fsLabel[[ii]], " ", OverBar[it["M"]], "  (", Subscript[Style["k", FontFamily -> "Helvetica"], "max"], " = ", ToString[NumberForm[fs[[ii]] kmaxPerF, {3, 2}]], " ", Subscript[it["M"], "Pl"], ")"}]], {ii, Length[fs]}]], {0.68, 0.7}],
+    PlotLegends -> Placed[LineLegend[Table[lab[Row[{Subscript[it["f"], "A"], " = ", fsLabel[[ii]], " ", Subscript[OverBar[it["M"]], "Pl"], "  (", Subscript[Style["k", FontFamily -> "Helvetica"], "max"], " = ", ToString[NumberForm[fs[[ii]] kmaxPerF, {3, 2}]], " ", Subscript[it["M"], "Pl"], ")"}]], {ii, Length[fs]}]], {0.68, 0.7}],
     LabelStyle -> Directive[Black, 12], ImageSize -> 520, ImagePadding -> {{78, 14}, {58, 10}}],
    ListPlot[Flatten[curvesOwn, 1], PlotStyle -> Directive[Black, PointSize[0.014]]]];
 Export["figures/fig_dark_energy_w.pdf", fig2]; Export["figures/fig_dark_energy_w.png", fig2, ImageResolution -> 200];
@@ -2109,7 +2117,7 @@ cross[{w0_, wa_, m0_, p0_, ma_, pa_}, style_] := {style, Line[{{w0 - m0, wa}, {w
 fig3 = Show[
    ListLinePlot[tracks, PlotStyle -> styles, PlotMarkers -> {Automatic, 7}, Frame -> True, PlotRange -> {{-1.02, -0.56}, {-0.95, 0.08}},
     FrameLabel -> {lab[Row[{"fitted  ", Subscript[it["w"], "0"]}]], lab[Row[{"fitted  ", Subscript[it["w"], it["a"]]}]]},
-    PlotLegends -> Placed[LineLegend[Table[lab[Row[{Subscript[it["f"], "A"], " = ", fsLabel[[ii]], " ", OverBar[it["M"]]}]], {ii, Length[fs]}]], {0.825, 0.77}],
+    PlotLegends -> Placed[LineLegend[Table[lab[Row[{Subscript[it["f"], "A"], " = ", fsLabel[[ii]], " ", Subscript[OverBar[it["M"]], "Pl"]}]], {ii, Length[fs]}]], {0.825, 0.77}],
     LabelStyle -> Directive[Black, 12], ImageSize -> 520, ImagePadding -> {{78, 14}, {58, 10}}],
    Graphics[{cross[obs[[1]], Directive[GrayLevel[0.45], AbsoluteThickness[1.5]]], cross[obs[[2]], Directive[Black, AbsoluteThickness[1.5]]],
      Black, Text[lab["DES + DESI"], {-0.925, -0.50}], Text[lab["DES + DESI + CMB"], {-0.742, -0.69}],
@@ -2136,8 +2144,8 @@ Execution record of the program \texttt{darkenergy\_\allowbreak{}wolfram}:
 program         darkenergy_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/darkenergy.wls
-started (UTC)   2026-12-05T07:23:27Z
-run time        5 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T08:33:07Z
+run time        4 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    17
 output sha256   98ff510d69dd3c8634c1cfcc2e5bc19cde0fc1224149479c2398d1a6929dbab0
@@ -2320,7 +2328,7 @@ Execution record of the program \texttt{eos\_\allowbreak{}rust}:
 program         eos_rust
 language        Rust
 command         cd code/rust/eos && timeout -k 10 360 cargo run --release -q
-started (UTC)   2026-12-05T07:22:24Z
+started (UTC)   2026-12-05T08:32:03Z
 run time        0 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    13
@@ -2988,7 +2996,7 @@ Execution record of the program \texttt{gravity\_\allowbreak{}rust}:
 program         gravity_rust
 language        Rust
 command         cd code/rust/gravity && timeout -k 10 360 cargo run --release -q
-started (UTC)   2026-12-05T07:22:31Z
+started (UTC)   2026-12-05T08:32:10Z
 run time        3 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    85
@@ -3274,8 +3282,8 @@ Execution record of the program \texttt{torsion\_\allowbreak{}wolfram}:
 program         torsion_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/check_torsion.wls
-started (UTC)   2026-12-05T07:22:29Z
-run time        2 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T08:32:09Z
+run time        1 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    14
 output sha256   4f5cd05bc42a46b8b32e5035b16c6b17bf204b8d364579d6cc27dba22435c07b

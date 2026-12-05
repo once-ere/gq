@@ -1,6 +1,6 @@
 # The condensation of dark spinor pairs into a spin-zero superfluid, by the methods of Hubbard-Stratonovich, Cornwall-Jackiw-Tomboulis and Kohn-Sham
 Author: PROJECT gq (prepared for Patrick Lee Nash, Ph.D.)
-Date: 5 December 2026, version 3
+Date: 5 December 2026, version 4
 
 ## 0. What this document is
 
@@ -48,11 +48,11 @@ by rotations and by Lorentz transformations.
 | $\mathsf E_{\rm LL}$ | the matrix $\begin{pmatrix}0&1\\-1&0\end{pmatrix}$ |
 | $\mathsf{Sing}$ | the pairing matrix, the $4\times4$ matrix $-{\rm diag}(\mathsf E_{\rm LL},\mathsf E_{\rm LL})$ acting on the Dirac index; it is antisymmetric, and $\psi^{\mathsf T}\mathsf{Sing}\,\psi'$ is unchanged by Lorentz transformations of two Dirac spinors $\psi$, $\psi'$ |
 | $\hat{\mathcal K}$ | the pair operator of the dark spinor (Section 2) |
-| $\hat c^{(\pm)}_{\vec{\mathsf k},s}$ | the operator that removes a particle of the member $(\pm)$ with momentum $\vec{\mathsf k}$ and spin component $s=\pm\tfrac12$; a dagger marks the operator that adds it |
+| $\hat c^{(\pm)}_{\vec k,s}$ | the operator that removes a particle of the member $(\pm)$ with momentum $\vec k$ and spin component $s=\pm\tfrac12$; a dagger marks the operator that adds it |
 | $g_{\rm I}$, $g_{\rm N}$, $G_{\rm P}$ | the gauge couplings of dark isospin and of dark fermion number; the quartic coupling of the self-interaction that causes the first breaking |
 | $m_\star$ | their common mass after the first breaking; here $m_\star=0.428345\,\mathsf k_{\max}$ |
 | $\mu_{\rm N}$ | chemical potential of dark fermion number (the energy needed to add one dark spinor) |
-| $\vec{\mathsf k}$, $k$ | a momentum and its magnitude; $\int_k$ stands for $\int\frac{d^3\mathsf k}{(2\pi)^3}=\frac1{2\pi^2}\int_0^{\mathsf k_{\max}}k^2dk$ |
+| $\vec k$, $k$ | a momentum and its magnitude; $\int_k$ stands for $\int\frac{d^3k}{(2\pi)^3}=\frac1{2\pi^2}\int_0^{\mathsf k_{\max}}k^2dk$ |
 | $\epsilon_k$ | $\sqrt{k^2+m_\star^2}$, the energy of a free dark spinor |
 | $\xi^-_k$, $\xi^+_k$ | $\epsilon_k-\mu_{\rm N}$ (particles) and $\epsilon_k+\mu_{\rm N}$ (antiparticles) |
 | $\mathsf k_{\rm F}$ | Fermi momentum $\sqrt{\mu_{\rm N}^2-m_\star^2}$ |
@@ -76,19 +76,19 @@ After the first breaking the dark spinor consists of two Dirac particles $(+)$ a
 operator of gq, $\hat{\mathcal K}=\hat\Psi^{\mathsf T}_{\rm ds}(\mathsf{Sing}\otimes\mathsf E_{\rm LL}\tau_3)\hat\Psi_{\rm ds}$ (a Lorentz scalar built with the
 antisymmetric $4\times4$ pairing matrix $\mathsf{Sing}$ and the symmetric $2\times2$ isospin matrix $\mathsf E_{\rm LL}\tau_3$), pairs a
 member $(+)$ with a member $(-)$ in a state of spin zero. Written with the annihilation operators
-$\hat c^{(\pm)}_{\vec{\mathsf k},s}$ of particles of momentum $\vec{\mathsf k}$ and spin component $s=\uparrow,\downarrow$ (that is, $\pm\tfrac12$), its part that
+$\hat c^{(\pm)}_{\vec k,s}$ of particles of momentum $\vec k$ and spin component $s=\uparrow,\downarrow$ (that is, $\pm\tfrac12$), its part that
 pairs opposite momenta is, for slow particles and up to a constant factor,
-$$\hat P=\sum_{\vec{\mathsf k}}\Big(\hat c^{(-)}_{-\vec{\mathsf k},\downarrow}\,\hat c^{(+)}_{\vec{\mathsf k},\uparrow}-\hat c^{(-)}_{-\vec{\mathsf k},\uparrow}\,\hat c^{(+)}_{\vec{\mathsf k},\downarrow}\Big)\quad(\text{and the same for antiparticles}),$$
-two pairs for each $\vec{\mathsf k}$. **The relative minus sign matters:** it makes the pair antisymmetric in the two spins, which is
+$$\hat P=\sum_{\vec k}\Big(\hat c^{(-)}_{-\vec k,\downarrow}\,\hat c^{(+)}_{\vec k,\uparrow}-\hat c^{(-)}_{-\vec k,\uparrow}\,\hat c^{(+)}_{\vec k,\downarrow}\Big)\quad(\text{and the same for antiparticles}),$$
+two pairs for each $\vec k$. **The relative minus sign matters:** it makes the pair antisymmetric in the two spins, which is
 the state of total spin zero (the spin *singlet*). The same sum with a plus sign would be the member with zero spin
 component of the pairs of total spin one. The sign follows from the pairing matrix: for two slow particles
-$\psi^{(+)\mathsf T}\,\mathsf{Sing}\,\psi^{(-)}=-(\phi^{(+)}_\uparrow\phi^{(-)}_\downarrow-\phi^{(+)}_\downarrow\phi^{(-)}_\uparrow)$, where $\phi$ are the two spin components of
+$\psi^{(+)\mathsf T}\,\mathsf{Sing}\,\psi^{(-)}=-(\zeta^{(+)}_\uparrow\zeta^{(-)}_\downarrow-\zeta^{(+)}_\downarrow\zeta^{(-)}_\uparrow)$, where $\zeta_\uparrow$, $\zeta_\downarrow$ are the two spin components of
 each particle. (Version 2 of this document printed the sum without the minus sign. That was an error in the formula;
 no number changes, because the energies of the quasi-particles and the three effective potentials depend only on
 $\vert\Delta\vert$, and the sign can be moved into the definition of one of the operators.) The zeugon attracts $(+)$ and $(-)$, and the fermion-number boson repels them; at
 distances larger than the screening length of the medium their net effect in this channel is represented by the *reduced
 pairing interaction*
-$$\hat H=\sum_{\vec{\mathsf k},s,\pm}\xi^-_k\,\hat c^{(\pm)\dagger}_{\vec{\mathsf k},s}\hat c^{(\pm)}_{\vec{\mathsf k},s}+(\text{antiparticles with }\xi^+_k)-\frac{G_{\rm pair}}{{\rm Vol}}\hat P^\dagger\hat P,\qquad G_{\rm pair}>0 ,$$
+$$\hat H=\sum_{\vec k,s,\pm}\xi^-_k\,\hat c^{(\pm)\dagger}_{\vec k,s}\hat c^{(\pm)}_{\vec k,s}+(\text{antiparticles with }\xi^+_k)-\frac{G_{\rm pair}}{{\rm Vol}}\hat P^\dagger\hat P,\qquad G_{\rm pair}>0 ,$$
 with momenta up to $\mathsf k_{\max}$. This is the model of Bardeen, Cooper and Schrieffer for the pair channel of gq; the
 value of $G_{\rm pair}$ in terms of the gauge couplings is not derived here (Section 8).
 
@@ -98,7 +98,7 @@ value of $G_{\rm pair}$ in terms of the gauge couplings is not derived here (Sec
 
 The quartic term is rewritten with an auxiliary complex field $\Delta$:
 $-\frac{G_{\rm pair}}{\rm Vol}\hat P^\dagger\hat P\to\frac{{\rm Vol}}{G_{\rm pair}}\vert\Delta\vert^2-\Delta^*\hat P-\Delta\hat P^\dagger$ (complete the square). For a
-constant $\Delta$ the Hamiltonian is quadratic; each pair $(\vec{\mathsf k},s;-\vec{\mathsf k},-s)$ is a two-level problem with the energies
+constant $\Delta$ the Hamiltonian is quadratic; each pair $(\vec k,s;-\vec k,-s)$ is a two-level problem with the energies
 $\pm E^-_k$, and the ground-state energy per pair changes from $-\vert\xi^-_k\vert$ to $-E^-_k$. Summing the two pairs per momentum,
 for particles and antiparticles,
 $$V^{\rm HS}_{\rm eff}(\vert\Delta\vert)=\frac{\vert\Delta\vert^2}{G_{\rm pair}}-2\int_k\Big[(E^-_k-\vert\xi^-_k\vert)+(E^+_k-\xi^+_k)\Big].$$
@@ -130,7 +130,7 @@ $$\Delta_{\rm KS}=G_{\rm pair}\,\chi[\Delta_{\rm KS},\mu_{\rm KS}],\qquad n_{\rm
 solved by iteration: start from a guess of $\Delta_{\rm KS}$, find $\mu_{\rm KS}$ from the density, compute $\chi$, update
 $\Delta_{\rm KS}$, repeat. Its effective potential is the energy at fixed density, measured from the normal state at the
 same density:
-$$V^{\rm KS}_{\rm eff}(\vert\Delta\vert)=\Big[2\int_k\Big(\xi^-_k(1-\tfrac{\xi^-_k}{E^-_k})+\xi^+_k(1-\tfrac{\xi^+_k}{E^+_k})\Big)-G_{\rm pair}\chi^2+\mu\,n_{\rm N}\Big]_{\mu=\mu(\vert\Delta\vert;n_{\rm N})}-\big[\text{the same at }\Delta=0\big].$$
+$$V^{\rm KS}_{\rm eff}(\vert\Delta\vert)=\Big[2\int_k\Big(\xi^-_k(1-\tfrac{\xi^-_k}{E^-_k})+\xi^+_k(1-\tfrac{\xi^+_k}{E^+_k})\Big)-G_{\rm pair}\chi^2+\mu_{\rm KS}\,n_{\rm N}\Big]_{\mu_{\rm KS}=\mu_{\rm KS}(\vert\Delta\vert;n_{\rm N})}-\big[\text{the same at }\Delta=0\big].$$
 
 ## 4. Results: ground state, first excited state, gap
 
@@ -195,8 +195,8 @@ spontaneously: a maximum at $\Delta=0$ and a circle of minima $\vert\Delta\vert=
 **The kinetic part of the phase.** A pair has dark fermion number 2, so a phase rotation $\varphi_\Delta\to\varphi_\Delta+2\alpha_{\rm g}$
 is a transformation of ${\rm U}(1)_{\rm N}$, and a time-dependent phase acts like a shift of the chemical potential,
 $\mu_{\rm N}\to\mu_{\rm N}-\tfrac12\partial_t\varphi_\Delta$. Lorentz invariance then fixes the Lagrangian of a slowly varying phase to be the
-pressure $P$ of the superfluid evaluated at the invariant
-$\sqrt{(\mu_{\rm N}-\tfrac12\partial_t\varphi_\Delta)^2-(\tfrac12\nabla\varphi_\Delta)^2}$ (Son 2002). Expanding to second order, with $dP/d\mu_{\rm N}=n_{\rm N}$,
+pressure $P_{\rm E}$ of the superfluid evaluated at the invariant
+$\sqrt{(\mu_{\rm N}-\tfrac12\partial_t\varphi_\Delta)^2-(\tfrac12\nabla\varphi_\Delta)^2}$ (Son 2002). Expanding to second order, with $dP_{\rm E}/d\mu_{\rm N}=n_{\rm N}$,
 gives the two terms above (and a term linear in $\partial_t\varphi_\Delta$, a total derivative). Because the three methods have
 the same pressure at the minimum, this part is the same for the three. Its field equation is
 $$\frac12\frac{dn_{\rm N}}{d\mu_{\rm N}}\,\partial_t^2\varphi_\Delta-\frac{n_{\rm N}}{2\mu_{\rm N}}\nabla^2\varphi_\Delta=0,\qquad
@@ -242,6 +242,7 @@ to the gauge fields; finite temperature; the time evolution of the superfluid.
 | a deviation from a rule of the project, corrected | until 5 December 2026 the Wolfram program was executed on the kernel of a second Wolfram installation of the computer and not, as the project requires, on the kernel of the application Wolfram of the folder `/Applications`; the program now refuses any other kernel; it was executed again on the required kernel and printed the same results |
 | version 2 of this document | states in Section 1 what is taken as given and defines every symbol used; prints the programs and their outputs in Appendix A |
 | version 3 of this document | corrects the formula for the pair operator $\hat P$ in Section 2: the two spin orders enter with opposite signs (the spin singlet). The spin structure was checked in exact arithmetic for slow particles (the antisymmetric spin state has total spin zero). No number of the document changes |
+| version 4 of this document (5 December 2026) | changes letters, so that no letter stands for two things in the project (its rule 8) and no object has two letters: the two spin components of a slow particle are $\zeta_\uparrow$, $\zeta_\downarrow$ (they were written with $\phi$, the letter of a scalar field); the chemical potential inside the Kohn-Sham effective potential is $\mu_{\rm KS}$ (it was a bare $\mu$, which is a coordinate index); the pressure is $P_{\rm E}$ (it was $P$); a momentum vector is $\vec k$ in italic (it was sans-serif, which the project keeps for the cutoff and the Fermi momentum). The labels of the figure are now typeset with the symbols of the text (they were plain text). The numbers that stand inside the figure had been typed by hand in the program (they agreed with its output); the program now writes them itself. No statement and no number changed |
 | written by | the assistant of PROJECT gq (an artificial-intelligence model), for Patrick Lee Nash, Ph.D.; 5 December 2026 |
 
 **References** (for credit; nothing in this document depends on the reader consulting them). J. Bardeen, L. N. Cooper and
@@ -700,8 +701,8 @@ Execution record of the program `superfluid_rust`:
 program         superfluid_rust
 language        Rust
 command         cd code/rust/superfluid && timeout -k 10 360 cargo run --release -q
-started (UTC)   2026-12-05T07:22:19Z
-run time        0 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T08:31:58Z
+run time        1 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    33
 output sha256   07b0ee95a1249d1c4acf167e05d5c5550eb97036e01ad16ed8a88a0d62df7d1a
@@ -891,7 +892,7 @@ Execution record of the program `superfluid_python`:
 program         superfluid_python
 language        Python
 command         timeout -k 10 360 python3 code/python/superfluid.py
-started (UTC)   2026-12-05T07:22:19Z
+started (UTC)   2026-12-05T08:31:59Z
 run time        0 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    9
@@ -922,9 +923,9 @@ values of $V^{\rm HS}_{\rm eff}$ and $V^{\rm CJT}_{\rm eff}$ with the table of t
 File `code/wolfram/superfluid.wls`:
 
 ```
-lines    59
-bytes    5264
-sha256   278d2f09bdf0a1fadf35ea016518127f91e15abb0c81febfbb90ac7bcb89afe4
+lines    61
+bytes    5810
+sha256   51bc23f8db9722b93a3cfb16f338d984e0cb07397243f93b0c73a5ee6659db2e
 ```
 
 ~~~~
@@ -976,14 +977,16 @@ ok = Abs[d0 - 0.0943713398] < 10^-7 && Abs[d0cjt - d0] < 10^-5 && Abs[vHS[d0] + 
 Print["AGREES WITH THE RUST PROGRAM: ", ok];
 Export["reports/superfluid/results_wolfram.tsv", Join[{{"quantity", "value"}}, Map[{#[[1]], ToString[#[[2]], InputForm]} &, rows],
    {{"largest difference from the Rust table", ToString[maxDiff, InputForm]}, {"agrees with the Rust values (1 = yes)", If[ok, 1, 0]}}], "TSV"];
+(* the labels of the figure are typeset with the symbols of the project: k_max in sans-serif, italic letters with roman labels *)
+it[s_] := Style[s, Italic]; kmaxS = Subscript[Style["k", FontFamily -> "Helvetica"], "max"];
 fig = ListLinePlot[{Transpose[{tab[[All, 1]], 10^4 tab[[All, 2]]}], Transpose[{tab[[All, 1]], 10^4 tab[[All, 3]]}], Transpose[{tab[[All, 1]], 10^4 tab[[All, 4]]}]},
    PlotStyle -> {Directive[RGBColor[0, 0.447, 0.698], AbsoluteThickness[2]], Directive[RGBColor[0.835, 0.369, 0], AbsoluteThickness[2], Dashed],
      Directive[RGBColor[0, 0.62, 0.451], AbsoluteThickness[2], DotDashed]},
-   Frame -> True, FrameLabel -> {"pair field  |\[CapitalDelta]| / k_max", "10^4 V(|\[CapitalDelta]|) / k_max^4"},
+   Frame -> True, FrameLabel -> {Row[{"pair field  |", "\[CapitalDelta]", "| / ", kmaxS}], Row[{Superscript["10", "4"], " ", Subscript[it["V"], "eff"], "(|", "\[CapitalDelta]", "|) / ", Superscript[kmaxS, "4"]}]},
    PlotRange -> {{0, 0.3}, {-2.5, 6}}, LabelStyle -> Directive[Black, 13], ImageSize -> 520,
-   PlotLegends -> Placed[LineLegend[{"HS (fixed \[Mu]_N)", "CJT (fixed \[Mu]_N)", "KS (fixed density n_N)"}, LabelStyle -> 12], {0.3, 0.8}],
-   Epilog -> {Black, PointSize[0.016], Point[{d0, 10^4 vHS[d0]}], Text[Style["HS and CJT stationary point |\[CapitalDelta]| = 0.0944 k_max", 11], {0.19, -2.1}]},
-   PlotLabel -> Style["Effective potentials of the pair field (G_pair = 12/k_max^2, \[Mu]_N = 0.6 k_max)", 12, Black]];
+   PlotLegends -> Placed[LineLegend[{Row[{"HS (fixed ", Subscript["\[Mu]", "N"], ")"}], Row[{"CJT (fixed ", Subscript["\[Mu]", "N"], ")"}], Row[{"KS (fixed density ", Subscript[it["n"], "N"], ")"}]}, LabelStyle -> 12], {0.3, 0.8}],
+   Epilog -> {Black, PointSize[0.016], Point[{d0, 10^4 vHS[d0]}], Text[Style[Row[{"HS and CJT stationary point |", "\[CapitalDelta]", "| = ", ToString[NumberForm[d0, {3, 4}]], " ", kmaxS}], 11], {0.19, -2.1}]},
+   PlotLabel -> Style[Row[{"Effective potentials of the pair field (", Subscript[it["G"], "pair"], " = 12/", Superscript[kmaxS, "2"], ", ", Subscript["\[Mu]", "N"], " = 0.6 ", kmaxS, ")"}], 12, Black]];
 Export["figures/fig_superfluid_potentials.pdf", fig];
 Export["figures/fig_superfluid_potentials.png", fig, ImageResolution -> 200];
 Print["written figures/fig_superfluid_potentials.pdf and .png"];
@@ -997,8 +1000,8 @@ Execution record of the program `superfluid_wolfram`:
 program         superfluid_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/superfluid.wls
-started (UTC)   2026-12-05T07:22:19Z
-run time        5 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T08:31:59Z
+run time        4 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    11
 output sha256   c9134e1f7cb57cb7571cb96e91d43a65d8c7714c835d0ff19c684234abf42d29

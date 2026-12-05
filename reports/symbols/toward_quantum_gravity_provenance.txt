@@ -1,0 +1,17 @@
+The letters of the mathematics of the document manuscript/toward_quantum_gravity_provenance.md
+11 letters; 14 forms at the base level, 1 forms inside subscripts and superscripts.
+Each entry: the form, and in brackets how often it occurs.
+'base': the letter with what stands in front of it and behind it.
+'script': the letter stands inside the subscript or superscript shown.
+
+Greek kappa, base: \kappa_{\rm E} [2]
+Greek pi, base: \pi [2]
+italic a, script: w_a [1]
+italic g, base: g_{\rm N} [2]
+italic M, base: M_{\rm Pl} [1]   M_{\rm Pl}^2 [1]
+italic S, base: S [1]   S_{\rm Lord} [1]
+italic w, base: w [1]   w_0 [1]   w_a [1]
+italic x, base: x [1]
+italic y, base: y [1]
+italic z, base: z [1]
+mathsf k, base: \mathsf k_{\max} [1]

@@ -1,0 +1,7 @@
+The letters of the mathematics of the document manuscript/submission_information_provenance.md
+1 letters; 1 forms at the base level, 0 forms inside subscripts and superscripts.
+Each entry: the form, and in brackets how often it occurs.
+'base': the letter with what stands in front of it and behind it.
+'script': the letter stands inside the subscript or superscript shown.
+
+italic G, base: G_{\rm XXX} [1]

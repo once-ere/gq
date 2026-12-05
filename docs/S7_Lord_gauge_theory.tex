@@ -19,7 +19,7 @@
 \renewcommand{\arraystretch}{1.25}
 \title{Lord's gauge theory of gravitation, read and understood}
 \author{PROJECT gq (prepared for Patrick Lee Nash, Ph.D.)}
-\date{5 December 2026, version 2}
+\date{5 December 2026, version 3}
 \begin{document}
 \maketitle
 \tableofcontents
@@ -29,7 +29,7 @@
 \addcontentsline{toc}{section}{0. What this document is}
 \textbf{The paper.} E. A. Lord, "General relativity from gauge invariance", Proceedings of the Cambridge Philosophical Society 69 (1971) 423-442. In this document it is called \emph{Lord's paper}, and an equation number in square brackets, such as [4.14], is the number that the equation carries in Lord's paper. The paper is not reproduced here; every equation that PROJECT gq uses is written again, derived step by step, in the symbols of PROJECT gq, so that a reader can follow the argument without the paper.
 
-\textbf{The idea of the paper, in one paragraph.} The equations of free particles with spin can be written with the $2\times2$ Pauli matrices. These matrices are not unique: any other set obtained from them by $\sigma^\mu\mapsto S\sigma^\mu S^\dagger$, with a complex $2\times2$ matrix $S$ of determinant 1, serves equally well. Lord calls this freedom the group of the \emph{changes of representation}. He lets $S$ depend on the point of space-time (he makes the group \emph{local}, as in a Yang-Mills theory) and asks what auxiliary fields are then needed to keep the equations invariant. The auxiliary fields turn out to be a connection for spinors, a connection for vectors and a field of frames; he shows that, when their coupling constant tends to zero, they become the potentials of a free field of spin 2, and that with the coupling they obey Einstein's equations. Gravitation thus appears as the gauge theory of the local changes of representation of the Pauli algebra.
+\textbf{The idea of the paper, in one paragraph.} The equations of free particles with spin can be written with the $2\times2$ Pauli matrices. These matrices are not unique: any other set obtained from them by $\sigma^\mu\mapsto S_{\rm Lord}\sigma^\mu S_{\rm Lord}^\dagger$, with a complex $2\times2$ matrix $S_{\rm Lord}$ of determinant 1, serves equally well (the label Lord marks an object of his paper; he writes the matrix $S$). Lord calls this freedom the group of the \emph{changes of representation}. He lets $S_{\rm Lord}$ depend on the point of space-time (he makes the group \emph{local}, as in a Yang-Mills theory) and asks what auxiliary fields are then needed to keep the equations invariant. The auxiliary fields turn out to be a connection for spinors, a connection for vectors and a field of frames; he shows that, when their coupling constant tends to zero, they become the potentials of a free field of spin 2, and that with the coupling they obey Einstein's equations. Gravitation thus appears as the gauge theory of the local changes of representation of the Pauli algebra.
 
 \textbf{What PROJECT gq adds.} (1) Every equation of Lord's Section 4 was checked against Lord's own definitions by two independent programs (Section 7). Ten statements do not hold as printed; for each, the correct form is derived and verified. Four further slips of a sign or of an index, which do not change any result, are noted where they occur (in [4.12], [4.14], [4.25] and [4.37]). (2) The group of Lord's local changes of representation is identified, element by element, with the group of the unit bi-quaternions of PROJECT gq, which is the ${\rm SL}(2,\mathbb C)$ of the Lorentz super-loop (Section 8). (3) A short record of what must be remembered (Section 9).
 
@@ -39,7 +39,9 @@
 \addcontentsline{toc}{section}{1. Symbols and conventions used in this document}
 \textbf{Units.} $c=\hbar=1$.
 
-\textbf{Indices.} Greek letters $\mu,\nu,\rho,\kappa,\lambda,\alpha,\beta,\sigma$ (in this document only, $\alpha,\beta,\sigma$ are also used as Greek coordinate indices, as Lord does) run over $0,1,2,3$ and label the coordinates $x^\mu$ of space-time. Capital Latin letters $I,J,K,L,P,Q$ run over $0,1,2,3$ and label the four vectors of a \emph{frame} (Lord's small Latin letters $a,b,c,e,f,\dots$ from his Section 4 on). Latin $j,k,l$ run over $1,2,3$. A repeated index, once up and once down, is summed. Round brackets around three indices, as in $t_{(\lambda\mu\nu)}$, mean the sum of the three cyclic orders: $t_{(\lambda\mu\nu)}=t_{\lambda\mu\nu}+t_{\mu\nu\lambda}+t_{\nu\lambda\mu}$ (Lord's notation, kept).
+\textbf{Indices.} Greek letters $\mu,\nu,\rho,\kappa,\lambda$ run over $0,1,2,3$ and label the coordinates $x^\mu$ of space-time. Capital Latin letters $I,J,K,L$ run over $0,1,2,3$ and label the four vectors of a \emph{frame} (Lord's small Latin letters $a,b,c,e,f,\dots$ from his Section 4 on). Where a formula needs more indices than these, the same letters are used with a prime ($\mu',\nu'$; $I',J',K'$); a prime on an index has no other meaning. Latin $j,k,l$ run over $1,2,3$. The small letters $a,b$ with a number, as in $a_1$, label the four components of a Dirac spinor. A repeated index, once up and once down, is summed. Round brackets around three indices mean the sum of the three cyclic orders of these indices, for example $d_{(I}X_{JK)}{}^L=d_IX_{JK}{}^L+d_JX_{KI}{}^L+d_KX_{IJ}{}^L$ (Lord's notation, kept).
+
+\textbf{Lord's letters.} An object of Lord's paper with which this document computes carries the label Lord ($S_{\rm Lord}$, $L_{\rm Lord}$, $\Gamma^{\rm Lord}_I$, and so on; the table at the end of this section lists them). Where the document reports what is \emph{printed} in the paper, for example a misprint, the printed formula is quoted in Lord's own letters, and the sentence says so ("Lord prints", "the printed [4.14]"); the same table gives the name that PROJECT gq uses for each of these letters.
 
 \textbf{The metric.} $\eta_{\mu\nu}=\eta^{\mu\nu}={\rm diag}(1,-1,-1,-1)$, and the same matrix $\eta_{IJ}$, $\eta^{IJ}$ with frame indices. This is Lord's convention as well.
 
@@ -50,15 +52,15 @@
 \textbf{Dirac matrices.} For any four $2\times2$ matrices $\sigma^\mu$ the four $4\times4$ matrices
 
 \[\gamma^\mu=\begin{pmatrix}0&\sigma^\mu\\ \bar\sigma^\mu&0\end{pmatrix}\qquad[1.9]\]
-are formed. For the Pauli matrices they are the Dirac matrices $\gamma^\mu_{\rm LL}$ of PROJECT gq (the chiral basis). The chirality matrix of gq is $\gamma^{\rm ch}_{\rm LL}=i\gamma^0_{\rm LL}\gamma^1_{\rm LL}\gamma^2_{\rm LL}\gamma^3_{\rm LL}={\rm diag}(-1,-1,1,1)$; Lord's $\gamma^5={\rm diag}(1,1,-1,-1)$ is $-\gamma^{\rm ch}_{\rm LL}$ (check D5 of Section 8). The charge-conjugation matrix is $C_{\rm LL}={\rm diag}(\mathsf E_{\rm LL},-\mathsf E_{\rm LL})$ (Lord's $C$ is the same matrix). The products
+are formed. For the Pauli matrices they are the Dirac matrices $\gamma^\mu_{\rm LL}$ of PROJECT gq (the chiral basis). The chirality matrix of gq is $\gamma^{\rm ch}_{\rm LL}=i\gamma^0_{\rm LL}\gamma^1_{\rm LL}\gamma^2_{\rm LL}\gamma^3_{\rm LL}={\rm diag}(-1,-1,1,1)$; Lord's fifth matrix, written $\gamma^5_{\rm Lord}$ here, is ${\rm diag}(1,1,-1,-1)=-\gamma^{\rm ch}_{\rm LL}$ (check D5 of Section 8). The charge-conjugation matrix is $C_{\rm LL}={\rm diag}(\mathsf E_{\rm LL},-\mathsf E_{\rm LL})$ (the matrix that Lord writes $C$ is the same matrix). The products
 
 \[\gamma^{\mu\nu}_{\rm Lord}=\tfrac12(\gamma^\mu\gamma^\nu-\gamma^\nu\gamma^\mu),\qquad
 \sigma^{\mu\nu}_{\rm Lord}=\tfrac12(\sigma^\mu\bar\sigma^\nu-\sigma^\nu\bar\sigma^\mu)\qquad[1.15],[1.4]\]
 are called the \emph{pair matrices} here (the decoration "Lord" marks them as Lord's objects). With frame indices they are written $\gamma^{IJ}_{\rm Lord}$; indices are lowered with $\eta$.
 
-\textbf{Levi-Civita symbol.} Lord uses $\epsilon_{\mu\nu\rho\sigma}$, totally antisymmetric, with the \emph{lower} value $\epsilon_{0123}=+1$. PROJECT gq uses $\varepsilon_{\rm LC}^{\mu\nu\rho\kappa}$ with the \emph{upper} value $+1$, so $\varepsilon_{{\rm LC}\,0123}=-1$: Lord's $\epsilon_{\mu\nu\rho\sigma}=-\varepsilon_{{\rm LC}\,\mu\nu\rho\sigma}$.
+\textbf{Levi-Civita symbol.} Lord uses a totally antisymmetric symbol with the \emph{lower} value $+1$ for the indices $0123$; it is written $\epsilon^{\rm Lord}_{\mu\nu\rho\kappa}$ here, so $\epsilon^{\rm Lord}_{0123}=+1$. PROJECT gq uses $\varepsilon_{\rm LC}^{\mu\nu\rho\kappa}$ with the \emph{upper} value $+1$, so $\varepsilon_{{\rm LC}\,0123}=-1$ and $\epsilon^{\rm Lord}_{\mu\nu\rho\kappa}=-\varepsilon_{{\rm LC}\,\mu\nu\rho\kappa}$.
 
-\textbf{Bi-quaternions.} The units are $\mathbf e_0,\mathbf e_1,\mathbf e_2,\mathbf e_3$, with $\mathbf e_0$ the identity and $\mathbf e_j\mathbf e_k=-\delta_{jk}\mathbf e_0+{\rm sgn}(j,k,l)\mathbf e_l$, where ${\rm sgn}(j,k,l)$ is the sign of the permutation $(j,k,l)$ of $(1,2,3)$ and $0$ if two indices are equal. A bi-quaternion is $\mathbf b=\sum_{p=0}^3\xi_p\mathbf e_p$ with complex coefficients $\xi_p$; the imaginary unit $i$ commutes with every $\mathbf e_p$. Its \emph{conjugate} is $\bar{\mathbf b}$ (signs of $\xi_1,\xi_2,\xi_3$ changed), its \emph{complex conjugate} $\mathbf b^*$ (every $\xi_p$ conjugated; for a unit bi-quaternion also written $\tilde{\mathbf b}$), its \emph{Hermitian conjugate} $\mathbf b^\dagger=(\bar{\mathbf b})^*$. The norm is $N_{\rm LL}(\mathbf b)=\sum_p\xi_p^2$ (squares, not moduli). The matrix of $\mathbf b$ is
+\textbf{Bi-quaternions.} The units are $\mathbf e_0,\mathbf e_1,\mathbf e_2,\mathbf e_3$, with $\mathbf e_0$ the identity and $\mathbf e_j\mathbf e_k=-\delta_{jk}\mathbf e_0+{\rm sgn}(j,k,l)\mathbf e_l$, where ${\rm sgn}(j,k,l)$ is the sign of the permutation $(j,k,l)$ of $(1,2,3)$ and $0$ if two indices are equal. A bi-quaternion is $\mathbf b=\sum_{p=0}^3\xi_p\mathbf e_p$ with complex coefficients $\xi_p$; the imaginary unit $i$ commutes with every $\mathbf e_p$. Its \emph{conjugate} is $\bar{\mathbf b}$ (signs of $\xi_1,\xi_2,\xi_3$ changed), its \emph{complex conjugate} $\mathbf b^*$ (every $\xi_p$ conjugated; for a unit bi-quaternion $\mathbf g$ it is written $\tilde{\mathbf g}$), its \emph{Hermitian conjugate} $\mathbf b^\dagger=(\bar{\mathbf b})^*$. The norm is $N_{\rm LL}(\mathbf b)=\sum_p\xi_p^2$ (squares, not moduli). The matrix of $\mathbf b$ is
 
 \[M_{\rm LL}(\mathbf b)=\xi_0\sigma_0-i(\xi_1\sigma_1+\xi_2\sigma_2+\xi_3\sigma_3),\]
 and $M_{\rm LL}(\mathbf b\mathbf c)=M_{\rm LL}(\mathbf b)M_{\rm LL}(\mathbf c)$, $\det M_{\rm LL}(\mathbf b)=N_{\rm LL}(\mathbf b)$. A \emph{unit bi-quaternion} $\mathbf g$ has $N_{\rm LL}(\mathbf g)=1$; the unit bi-quaternions form a group, and $M_{\rm LL}$ maps it one-to-one onto ${\rm SL}(2,\mathbb C)$, the complex $2\times2$ matrices of determinant 1. Also $M_{\rm LL}(\tilde{\mathbf g})=(M_{\rm LL}(\mathbf g)^\dagger)^{-1}$.
@@ -69,32 +71,38 @@ and $M_{\rm LL}(\mathbf b\mathbf c)=M_{\rm LL}(\mathbf b)M_{\rm LL}(\mathbf c)$,
 [\mathsf L_{\rm LL}(\mathbf g)]_{\mu\nu}=\tfrac12{\rm tr}\big(\sigma_\mu M_{\rm LL}(\mathbf g)\sigma_\nu M_{\rm LL}(\mathbf g)^\dagger\big).\]
 $\mathsf L_{\rm LL}(\mathbf g)$ is a real Lorentz matrix, and $\mathsf S_{\rm LL}(\mathbf g)^{-1}\gamma^\mu_{\rm LL}\mathsf S_{\rm LL}(\mathbf g)=[\mathsf L_{\rm LL}(\mathbf g)]_{\mu\nu}\gamma^\nu_{\rm LL}$.
 
-\textbf{Space-time M31 and frames.} The points of flat space-time are the Hermitian bi-quaternions $\mathbf x=x^0\mathbf e_0+i(x^1\mathbf e_1+x^2\mathbf e_2+x^3\mathbf e_3)$, with $M_{\rm LL}(\mathbf x)=x^\mu\sigma_\mu$. The \emph{canonical frame} is $\mathbf f_0=\mathbf e_0$, $\mathbf f_j=i\mathbf e_j$, so $M_{\rm LL}(\mathbf f_\mu)=\sigma_\mu$. A unit bi-quaternion $\mathbf k$ \emph{turns} a frame by $\mathbf f_\mu\mapsto\mathbf k\,\mathbf f_\mu\,\mathbf k^\dagger$.
+\textbf{Space-time M31 and frames.} The points of flat space-time are the Hermitian bi-quaternions $\mathbf x=x^0\mathbf e_0+i(x^1\mathbf e_1+x^2\mathbf e_2+x^3\mathbf e_3)$, with $M_{\rm LL}(\mathbf x)=x^\mu\sigma_\mu$. The \emph{canonical frame} is $\mathbf f_0=\mathbf e_0$, $\mathbf f_j=i\mathbf e_j$, so $M_{\rm LL}(\mathbf f_\mu)=\sigma_\mu$. A unit bi-quaternion $\mathbf h$ \emph{turns} a frame by $\mathbf f_\mu\mapsto\mathbf h\,\mathbf f_\mu\,\mathbf h^\dagger$.
 
 \textbf{Names given in PROJECT gq to Lord's objects} (so that no gq symbol is overloaded):
 
 {\small
-\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr 0.133\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.387\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.479\linewidth-2\tabcolsep\relax}}
+\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr 0.171\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.420\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.410\linewidth-2\tabcolsep\relax}}
 \toprule
-\textbf{Lord} & \textbf{meaning} & \textbf{in this document} \\
+\textbf{Lord's letter} & \textbf{meaning} & \textbf{in this document} \\
 \midrule\endhead
-{}$S$, $S(x)$ & a unimodular $2\times2$ matrix of a change of representation & $M_{\rm LL}(\tilde{\mathbf g}(x))$, with a unit bi-quaternion field $\mathbf g(x)$ \\
-{}$S$ ($4\times4$) & ${\rm diag}(S,(S^\dagger)^{-1})$ & $\mathsf S_{\rm LL}(\mathbf g(x))$ \\
-{}$L$, $L(x)$ & the ${\rm SL}(2,\mathbb C)$ matrix of a Lorentz rotation & $M_{\rm LL}(\tilde{\mathbf h}(x))$, with a unit bi-quaternion field $\mathbf h(x)$ \\
-{}$L$ ($4\times4$) & ${\rm diag}(L,(L^\dagger)^{-1})$ & $\mathsf S$ (in Section 4.3 and 4.4); $\mathsf S_{\rm LL}(\mathbf h(x))$ \\
-{}$\Lambda^\mu{}_\nu$ & the Lorentz matrix of $L$ & the constant Lorentz matrix $\mathsf L$; $\Lambda_\nu{}^\mu=[\mathsf L_{\rm LL}(\mathbf h)]_{\mu\nu}$ (check D6) \\
+{}$S$, $S(x)$ & a unimodular $2\times2$ matrix of a change of representation & $S_{\rm Lord}$; it is $M_{\rm LL}(\tilde{\mathbf g}(x))$, with a unit bi-quaternion field $\mathbf g(x)$ \\
+{}$S$ ($4\times4$) & the block-diagonal matrix of $S$ and $(S^\dagger)^{-1}$ & $\mathsf S_{\rm LL}(\mathbf g(x))$ \\
+{}$L$, $L(x)$ & the ${\rm SL}(2,\mathbb C)$ matrix of a Lorentz rotation & $L_{\rm Lord}$; it is $M_{\rm LL}(\tilde{\mathbf h}(x))$, with a unit bi-quaternion field $\mathbf h(x)$ \\
+{}$L$ ($4\times4$) & the block-diagonal matrix of $L$ and $(L^\dagger)^{-1}$ & $\mathsf S$ (in Sections 4.3 and 4.4); $\mathsf S_{\rm LL}(\mathbf h(x))$ \\
+{}$\Lambda_\nu{}^\mu$ & the coefficients of a Lorentz transformation & the entry $[\mathsf L]_{\nu\mu}$ of the Lorentz matrix $\mathsf L$; it equals $[\mathsf L_{\rm LL}(\mathbf h)]_{\mu\nu}$ (check D6) \\
+{}$\phi$, $\chi$ & the upper and the lower half of a Dirac spinor & $\psi_{\rm L}$, $\psi_{\rm R}$ \\
+{}$\gamma^5$ & his fifth Dirac matrix, ${\rm diag}(1,1,-1,-1)$ & $\gamma^5_{\rm Lord}=-\gamma^{\rm ch}_{\rm LL}$ \\
+{}$\epsilon$ ($2\times2$); $\epsilon_{\mu\nu\rho\sigma}$ & the spinor metric; his Levi-\allowbreak{}Civita symbol & $\mathsf E_{\rm LL}$; $\epsilon^{\rm Lord}_{\mu\nu\rho\kappa}$ \\
+{}$C$ ($4\times4$) & the charge-\allowbreak{}conjugation matrix & $C_{\rm LL}$ \\
+{}$\psi_{A_1\cdots A_{2s}}$ & a symmetric spinor with $2s$ Dirac indices, for a particle of spin $s$ & $\psi_{a_1\cdots a_n}$ with $n$ Dirac indices, for the spin $\tfrac n2$ \\
+{}$A_{\mu\nu\rho\sigma}$, $A_{\mu\nu}$; $f_{\mu\nu}$; $j_{\nu\rho\sigma}$, $j_{\mu\nu}$, $j$ & the field tensor of spin 2 and its potential; the field tensor of spin 1; the sources & $A^{\rm Lord}_{\mu\nu\rho\kappa}$, $A^{\rm Lord}_{\mu\nu}$; $f^{\rm Lord}_{\mu\nu}$; $j^{\rm Lord}_{\nu\rho\kappa}$, $j^{\rm Lord}_{\mu\nu}$, $j^{\rm Lord}$ \\
 {}$\sigma^a(x)$, $\gamma^a(x)$ & local Pauli and Dirac matrices & $\sigma^I(x)$, $\gamma^I(x)$ \\
 {}$d_a$, $X_{ab}{}^c$ & derivations and their commutator coefficients & $d_I$, $X_{IJ}{}^K$ \\
-{}$\Gamma_a$ & auxiliary fields (spinor connection) & $\Gamma^{\rm Lord}_I$ \\
+{}$\Gamma_a$ & auxiliary fields (spinor connection) & $\Gamma^{\rm Lord}_I$; after a transformation, $\Gamma^{{\rm Lord}\,\prime}_I$ \\
 {}$g$ & coupling constant & $g_{\rm Lord}$ \\
-{}$a_{abc}$ & potentials & $a^{\rm Lord}_{IJK}$ \\
+{}$a_{abc}$; $a_a{}^\rho$ & potentials; the deviation of the frame of his equation [5.3] & $a^{\rm Lord}_{IJK}$; $a^{\rm Lord}_I{}^\rho$ \\
 {}$C_{ba}{}^e$ & connection coefficients of vectors & $C^{\rm Lord}_{JI}{}^K$ \\
 {}$h_a{}^\mu$ & reference vectors (vierbein) & the frame $\mathfrak e_I{}^\mu$ \\
 {}$\Gamma_{\mu\nu}{}^\rho$ & affine connection & $\Gamma^\rho{}_{\mu\nu}$ (same order of the lower indices; the second, $\nu$, is the derivative index) \\
 {}$T_{\mu\nu}{}^\rho$ & torsion & $\mathcal T^\rho{}_{\mu\nu}=\Gamma^\rho{}_{\mu\nu}-\Gamma^\rho{}_{\nu\mu}$ \\
-{}$R_{\mu\nu\rho}{}^\sigma$ & curvature, with Lord's index order and sign & $R^{\rm Lord}{}^\sigma{}_{\rho\mu\nu}$ \\
+{}$R_{\mu\nu\rho}{}^\sigma$ & curvature, with Lord's index order and sign & $R^{\rm Lord}{}^\kappa{}_{\rho\mu\nu}$; with the indices in his order, $R^{\rm Lord}_{\mu\nu\rho}{}^\kappa$ \\
 {}$Y_{\mu\nu}{}^\rho$ & commutator coefficients of the $d_\mu$ & $Y_{\mu\nu}{}^\rho$ \\
-{}$G^\mu{}_\nu$ & a general linear transformation of the frame & $G^{\rm Lord}{}^\mu{}_\nu$ \\
+{}$G^\mu{}_\nu$ & a general linear transformation of the frame & $G^{\rm Lord}{}^\mu{}_\nu$; in Section 4.8, where no other $G$ occurs, the label is left out \\
 \bottomrule
 \end{longtable}}
 Lord's curvature $R^{\rm Lord}$ has the opposite overall sign to the convention of Misner, Thorne and Wheeler, which PROJECT gq uses for its own curvature tensor; the superscript "Lord" keeps the two apart.
@@ -109,29 +117,29 @@ Lord's curvature $R^{\rm Lord}$ has the opposite overall sign to the convention 
 \textbf{2.2 The generators.} The pair matrices obey
 
 \[[\sigma^{\mu\nu}_{\rm Lord},\sigma^{\rho\kappa}_{\rm Lord}]=2\big(\eta^{\nu\kappa}\sigma^{\rho\mu}_{\rm Lord}-\eta^{\mu\kappa}\sigma^{\rho\nu}_{\rm Lord}+\eta^{\mu\rho}\sigma^{\kappa\nu}_{\rm Lord}-\eta^{\nu\rho}\sigma^{\kappa\mu}_{\rm Lord}\big),\qquad[1.5]\]
-the commutation relations of the Lie algebra of the Lorentz group, so $\tfrac12\sigma^{\mu\nu}_{\rm Lord}$ generate a representation of it. Lowered with $\eta$, $\sigma_{\mu\nu,{\rm Lord}}$ is \emph{self-dual}: $\sigma_{\mu\nu,{\rm Lord}}=\tfrac i2\epsilon_{\mu\nu\rho\kappa}\sigma^{\rho\kappa}_{\rm Lord}$ with Lord's $\epsilon_{0123}=+1$ [1.6], [1.7]. (Program checks S1-3 and S1-4 of Section 7.)
+the commutation relations of the Lie algebra of the Lorentz group, so $\tfrac12\sigma^{\mu\nu}_{\rm Lord}$ generate a representation of it. Lowered with $\eta$, $\sigma_{\mu\nu,{\rm Lord}}$ is \emph{self-dual}: $\sigma_{\mu\nu,{\rm Lord}}=\tfrac i2\epsilon^{\rm Lord}_{\mu\nu\rho\kappa}\sigma^{\rho\kappa}_{\rm Lord}$ [1.6], [1.7]. (Program checks S1-3 and S1-4 of Section 7.)
 
-\textbf{2.3 Lorentz transformations of two-component spinors.} Given a Lorentz matrix, Lord finds a unimodular $L$ with
+\textbf{2.3 Lorentz transformations of two-component spinors.} Given a Lorentz matrix $\mathsf L$, Lord finds a unimodular $2\times2$ matrix, written $L_{\rm Lord}$ here, with
 
-\[\Lambda_\nu{}^\mu\,L\,\sigma^\nu L^\dagger=\sigma^\mu.\qquad[1.8]\]
-For the infinitesimal Lorentz matrix $\Lambda_\mu{}^\nu=\delta_\mu^\nu+\eta^{\nu\rho}\varpi_{\rho\mu}$ with small antisymmetric $\varpi_{\rho\mu}=-\varpi_{\mu\rho}$, the solution is $L=1_2+\tfrac14\varpi_{\mu\nu}\sigma^{\mu\nu}_{\rm Lord}$ to first order (check S1-5). A column $\phi$ of two complex numbers that changes to $L\phi$ is a spinor of type $(\tfrac12,0)$; a column $\chi$ that changes to $(L^\dagger)^{-1}\chi$ is of type $(0,\tfrac12)$; a Dirac spinor is the column $\psi=(\phi,\chi)$ of four numbers, which changes by the $4\times4$ matrix ${\rm diag}(L,(L^\dagger)^{-1})$, and [1.8] becomes
+\[\textstyle\sum_\nu[\mathsf L]_{\nu\mu}\,L_{\rm Lord}\,\sigma^\nu L_{\rm Lord}^\dagger=\sigma^\mu.\qquad[1.8]\]
+(The entry $[\mathsf L]_{\nu\mu}$, in row $\nu$ and column $\mu$, is the coefficient that Lord writes $\Lambda_\nu{}^\mu$.) For the infinitesimal Lorentz matrix $[\mathsf L]_{\mu\nu}=\delta_\mu^\nu+\eta^{\nu\rho}\varpi_{\rho\mu}$ with small antisymmetric $\varpi_{\rho\mu}=-\varpi_{\mu\rho}$, the solution is $L_{\rm Lord}=1_2+\tfrac14\varpi_{\mu\nu}\sigma^{\mu\nu}_{\rm Lord}$ to first order (check S1-5). A column of two complex numbers that is multiplied by $L_{\rm Lord}$ is a spinor of type $(\tfrac12,0)$; a column that is multiplied by $(L_{\rm Lord}^\dagger)^{-1}$ is of type $(0,\tfrac12)$. A Dirac spinor $\psi$ is a column of four numbers: its upper half $\psi_{\rm L}$ is of the first type and its lower half $\psi_{\rm R}$ of the second (Lord writes $\phi$ and $\chi$ for the two halves). It changes by the $4\times4$ matrix ${\rm diag}(L_{\rm Lord},(L_{\rm Lord}^\dagger)^{-1})$, and [1.8] becomes
 
-\[\Lambda_\nu{}^\mu\,{\rm diag}(L,(L^\dagger)^{-1})\,\gamma^\nu\,{\rm diag}(L,(L^\dagger)^{-1})^{-1}=\gamma^\mu .\qquad[1.16]\]
-\emph{In gq symbols} (checks D2, D6): with $L=M_{\rm LL}(\tilde{\mathbf h})$ for a unit bi-quaternion $\mathbf h$, ${\rm diag}(L,(L^\dagger)^{-1})=\mathsf S_{\rm LL}(\mathbf h)$ and $\Lambda_\nu{}^\mu=[\mathsf L_{\rm LL}(\mathbf h)]_{\mu\nu}$; [1.16] becomes $[\mathsf L_{\rm LL}(\mathbf h)]_{\mu\nu}\mathsf S_{\rm LL}(\mathbf h)\gamma^\nu_{\rm LL}\mathsf S_{\rm LL}(\mathbf h)^{-1}=\gamma^\mu_{\rm LL}$, which is the covariance of the Dirac matrices stated in Section 1. Note: Lord's upper block $\phi$, of his type $(\tfrac12,0)$, changes by $M_{\rm LL}(\tilde{\mathbf h})$; in gq this is called a \emph{left-handed} spinor.
+\[\textstyle\sum_\nu[\mathsf L]_{\nu\mu}\,{\rm diag}(L_{\rm Lord},(L_{\rm Lord}^\dagger)^{-1})\,\gamma^\nu\,{\rm diag}(L_{\rm Lord},(L_{\rm Lord}^\dagger)^{-1})^{-1}=\gamma^\mu .\qquad[1.16]\]
+\emph{In gq symbols} (checks D2, D6): with $L_{\rm Lord}=M_{\rm LL}(\tilde{\mathbf h})$ for a unit bi-quaternion $\mathbf h$, the block-diagonal matrix of [1.16] is $\mathsf S_{\rm LL}(\mathbf h)$, and $[\mathsf L]_{\nu\mu}=[\mathsf L_{\rm LL}(\mathbf h)]_{\mu\nu}$; [1.16] becomes $[\mathsf L_{\rm LL}(\mathbf h)]_{\mu\nu}\mathsf S_{\rm LL}(\mathbf h)\gamma^\nu_{\rm LL}\mathsf S_{\rm LL}(\mathbf h)^{-1}=\gamma^\mu_{\rm LL}$, which is the covariance of the Dirac matrices stated in Section 1. Note: the upper half $\psi_{\rm L}$, of Lord's type $(\tfrac12,0)$, changes by $M_{\rm LL}(\tilde{\mathbf h})$; in gq this is called a \emph{left-handed} spinor.
 
-\textbf{2.4 Further identities} (all verified, checks S1-6 to S1-11): $\gamma^\mu\gamma^5+\gamma^5\gamma^\mu=0$ and $(\gamma^5)^2=1_4$ [1.11], [1.12]; $\gamma^5=-i\gamma^0\gamma^1\gamma^2\gamma^3=-\tfrac{i}{24}\epsilon_{\mu\nu\rho\kappa}\gamma^\mu\gamma^\nu\gamma^\rho\gamma^\kappa$ [1.13]; $C\gamma^\mu C^{-1}=-(\gamma^\mu)^{\mathsf T}$ [1.14]; $\gamma^{\mu\nu}_{\rm Lord}={\rm diag}(\sigma^{\mu\nu}_{\rm Lord},-(\sigma^{\mu\nu}_{\rm Lord})^\dagger)$ [1.15]; $\gamma^5\gamma_{\mu\nu,{\rm Lord}}=\gamma_{\mu\nu,{\rm Lord}}\gamma^5=$ the dual of $\gamma_{\mu\nu,{\rm Lord}}$ [1.17].
+\textbf{2.4 Further identities} (all verified, checks S1-6 to S1-11): $\gamma^\mu\gamma^5_{\rm Lord}+\gamma^5_{\rm Lord}\gamma^\mu=0$ and $(\gamma^5_{\rm Lord})^2=1_4$ [1.11], [1.12]; $\gamma^5_{\rm Lord}=-i\gamma^0\gamma^1\gamma^2\gamma^3=-\tfrac{i}{24}\epsilon^{\rm Lord}_{\mu\nu\rho\kappa}\gamma^\mu\gamma^\nu\gamma^\rho\gamma^\kappa$ [1.13]; $C_{\rm LL}\gamma^\mu C_{\rm LL}^{-1}=-(\gamma^\mu)^{\mathsf T}$ [1.14]; $\gamma^{\mu\nu}_{\rm Lord}={\rm diag}(\sigma^{\mu\nu}_{\rm Lord},-(\sigma^{\mu\nu}_{\rm Lord})^\dagger)$ [1.15]; $\gamma^5_{\rm Lord}\gamma_{\mu\nu,{\rm Lord}}=\gamma_{\mu\nu,{\rm Lord}}\gamma^5_{\rm Lord}=$ the dual of $\gamma_{\mu\nu,{\rm Lord}}$ [1.17].
 
-\textbf{2.5 The changes of representation.} The free equations keep their form when the Dirac matrices are replaced by $\gamma^\mu\mapsto\mathcal S\gamma^\mu\mathcal S^{-1}$ and the spinors by $\psi\mapsto\mathcal S\psi$ for any invertible $4\times4$ matrix $\mathcal S$ [1.21]. Lord keeps only the subgroup that preserves the block form [1.9]: a unimodular $2\times2$ matrix $S$ acts by
+\textbf{2.5 The changes of representation.} The free equations keep their form when the Dirac matrices are replaced by $\gamma^\mu\mapsto X\gamma^\mu X^{-1}$ and the spinors by $\psi\mapsto X\psi$ for any invertible $4\times4$ matrix $X$ [1.21]. Lord keeps only the subgroup that preserves the block form [1.9]: a unimodular $2\times2$ matrix $S_{\rm Lord}$ acts by
 
-\[\sigma^\mu\mapsto S\sigma^\mu S^\dagger,\qquad\phi\mapsto S\phi,\qquad\chi\mapsto(S^\dagger)^{-1}\chi .\qquad[1.22]\]
-Since $\mathsf E_{\rm LL}S=(S^{\mathsf T})^{-1}\mathsf E_{\rm LL}$ for every unimodular $S$ (write $S=\begin{pmatrix}s_1&s_2\\s_3&s_4\end{pmatrix}$ with $s_1s_4-s_2s_3=1$ and multiply out), the partners change by
+\[\sigma^\mu\mapsto S_{\rm Lord}\sigma^\mu S_{\rm Lord}^\dagger,\qquad\psi_{\rm L}\mapsto S_{\rm Lord}\psi_{\rm L},\qquad\psi_{\rm R}\mapsto(S_{\rm Lord}^\dagger)^{-1}\psi_{\rm R} .\qquad[1.22]\]
+For every $2\times2$ matrix $X$ the matrix $X^{\mathsf T}\mathsf E_{\rm LL}X$ is antisymmetric, and its one independent entry is $\det X$, so $X^{\mathsf T}\mathsf E_{\rm LL}X=\det X\,\mathsf E_{\rm LL}$; for the unimodular $S_{\rm Lord}$ this gives $\mathsf E_{\rm LL}S_{\rm Lord}=(S_{\rm Lord}^{\mathsf T})^{-1}\mathsf E_{\rm LL}$. Hence the partners change by
 
-\[\bar\sigma^\mu\mapsto(S^\dagger)^{-1}\bar\sigma^\mu S^{-1},\qquad[1.23]\]
-and so $\gamma^\mu\mapsto{\rm diag}(S,(S^\dagger)^{-1})\,\gamma^\mu\,{\rm diag}(S,(S^\dagger)^{-1})^{-1}$ (check S1-12). In gq symbols (Section 8): $S=M_{\rm LL}(\tilde{\mathbf g})$, ${\rm diag}(S,(S^\dagger)^{-1})=\mathsf S_{\rm LL}(\mathbf g)$, and $\sigma^\mu\mapsto S\sigma^\mu S^\dagger$ is the turning of the canonical frame by $\tilde{\mathbf g}$.
+\[\bar\sigma^\mu\mapsto(S_{\rm Lord}^\dagger)^{-1}\bar\sigma^\mu S_{\rm Lord}^{-1},\qquad[1.23]\]
+and so $\gamma^\mu\mapsto{\rm diag}(S_{\rm Lord},(S_{\rm Lord}^\dagger)^{-1})\,\gamma^\mu\,{\rm diag}(S_{\rm Lord},(S_{\rm Lord}^\dagger)^{-1})^{-1}$ (check S1-12). In gq symbols (Section 8): $S_{\rm Lord}=M_{\rm LL}(\tilde{\mathbf g})$, ${\rm diag}(S_{\rm Lord},(S_{\rm Lord}^\dagger)^{-1})=\mathsf S_{\rm LL}(\mathbf g)$, and $\sigma^\mu\mapsto S_{\rm Lord}\sigma^\mu S_{\rm Lord}^\dagger$ is the turning of the canonical frame by $\tilde{\mathbf g}$.
 
 \section*{3. Lord's Sections 2 and 3 in brief: the field of spin 2}
 \addcontentsline{toc}{section}{3. Lord's Sections 2 and 3 in brief: the field of spin 2}
-Lord describes a free particle of spin $s$ by a completely symmetric spinor $\psi_{A_1\cdots A_{2s}}$ with $2s$ Dirac indices $A_k\in\{1,2,3,4\}$ (the \emph{Bargmann-Wigner} (BW) formulation): each index obeys a Dirac equation, $\gamma^{\mu}{}_{A_1}{}^{E}\partial_\mu\psi_{EA_2\cdots A_{2s}}=m\psi_{A_1\cdots A_{2s}}$ [1.18], and for mass $m=0$ also $\gamma^5{}_{A_1}{}^E\psi_{EA_2\cdots}=\psi_{A_1A_2\cdots}$ [1.19]. For $s=1$ and $m=0$ the spinor is equivalent to a complex self-dual antisymmetric tensor whose real and imaginary parts obey Maxwell's equations [2.1]-[2.5]. For $s=2$ and $m=0$ the spinor is equivalent to a real tensor $A_{\mu\nu\rho\kappa}$ with the symmetries of a Riemann tensor (antisymmetric in each pair, symmetric under exchange of the pairs, cyclic identity, and traceless) [2.19]-[2.22]; the BW equation says that this tensor obeys the analogue of Maxwell's equations [2.24], [2.25]. Lord then introduces potentials: the tensor is a curl-like derivative of a three-index potential [2.26], which in turn is built from a symmetric two-index potential $A_{\mu\nu}$ (after a choice of gauge) [2.28]-[2.36]; the traceless condition then becomes [2.37], which is \emph{exactly the linearized form of Einstein's equations}, here holding exactly for a field in flat space-time. In Section 3 the spin-2 field is coupled to a source $j_{\nu\rho\kappa}$ [3.1], and the potentials are rebuilt in the presence of the source [3.6]-[3.22]. PROJECT gq does not use these sections beyond this summary; it uses the statement that the free spin-2 field and linearized gravity are the same equations, which is standard.
+Lord describes a free particle of spin $\tfrac n2$ by a completely symmetric spinor $\psi_{a_1\cdots a_n}$ with $n$ Dirac indices, each with the values $1,2,3,4$ (the \emph{Bargmann-Wigner} (BW) formulation): each index obeys a Dirac equation, $\gamma^{\mu}{}_{a_1}{}^{b}\partial_\mu\psi_{ba_2\cdots a_n}=m\psi_{a_1\cdots a_n}$ [1.18], and for mass $m=0$ also $\gamma^5_{\rm Lord}{}_{a_1}{}^b\psi_{ba_2\cdots a_n}=\psi_{a_1a_2\cdots a_n}$ [1.19]. For spin 1 ($n=2$) and $m=0$ the spinor is equivalent to a complex self-dual antisymmetric tensor whose real and imaginary parts obey Maxwell's equations [2.1]-[2.5]. For spin 2 ($n=4$) and $m=0$ the spinor is equivalent to a real tensor $A^{\rm Lord}_{\mu\nu\rho\kappa}$ with the symmetries of a Riemann tensor (antisymmetric in each pair, symmetric under exchange of the pairs, cyclic identity, and traceless) [2.19]-[2.22]; the BW equation says that this tensor obeys the analogue of Maxwell's equations [2.24], [2.25]. Lord then introduces potentials: the tensor is a curl-like derivative of a three-index potential [2.26], which in turn is built from a symmetric two-index potential $A^{\rm Lord}_{\mu\nu}$ (after a choice of gauge) [2.28]-[2.36]; the traceless condition then becomes [2.37], which is \emph{exactly the linearized form of Einstein's equations}, here holding exactly for a field in flat space-time. In Section 3 the spin-2 field is coupled to a source $j^{\rm Lord}_{\nu\rho\kappa}$ [3.1], and the potentials are rebuilt in the presence of the source [3.6]-[3.22]. PROJECT gq does not use these sections beyond this summary; it uses the statement that the free spin-2 field and linearized gravity are the same equations, which is standard.
 
 \section*{4. Lord's Section 4 in gq symbols, step by step}
 \addcontentsline{toc}{section}{4. Lord's Section 4 in gq symbols, step by step}
@@ -139,16 +147,16 @@ In each step Lord's statement is given first, in gq symbols, then the derivation
 
 \subsection*{4.1 Local changes of representation [4.1]-[4.5]}
 \addcontentsline{toc}{subsection}{4.1 Local changes of representation [4.1]-[4.5]}
-Let $\mathbf g(x)$ be a field of unit bi-quaternions on space-time and $S(x)=M_{\rm LL}(\tilde{\mathbf g}(x))$. Lord replaces the constant Pauli matrices by four fields of Hermitian matrices $\sigma^I(x)$ that change by
+Let $\mathbf g(x)$ be a field of unit bi-quaternions on space-time and $S_{\rm Lord}(x)=M_{\rm LL}(\tilde{\mathbf g}(x))$. Lord replaces the constant Pauli matrices by four fields of Hermitian matrices $\sigma^I(x)$ that change by
 
-\[\begin{aligned}&\sigma^I(x)\mapsto S(x)\,\sigma^I(x)\,S(x)^\dagger,&&[4.2]\\
-&\bar\sigma^I(x)=-\mathsf E_{\rm LL}\,\sigma^I(x)^{\mathsf T}\mathsf E_{\rm LL}\mapsto(S(x)^\dagger)^{-1}\bar\sigma^I(x)S(x)^{-1},&&[4.3],[4.4]\end{aligned}\]
+\[\begin{aligned}&\sigma^I(x)\mapsto S_{\rm Lord}(x)\,\sigma^I(x)\,S_{\rm Lord}(x)^\dagger,&&[4.2]\\
+&\bar\sigma^I(x)=-\mathsf E_{\rm LL}\,\sigma^I(x)^{\mathsf T}\mathsf E_{\rm LL}\mapsto(S_{\rm Lord}(x)^\dagger)^{-1}\bar\sigma^I(x)S_{\rm Lord}(x)^{-1},&&[4.3],[4.4]\end{aligned}\]
 and forms $\gamma^I(x)$ from them by [1.9]; then $\gamma^I(x)\mapsto\mathsf S_{\rm LL}(\mathbf g(x))\gamma^I(x)\mathsf S_{\rm LL}(\mathbf g(x))^{-1}$ [4.5] (check S4-1). The derivation is that of Section 2.5, applied at each point.
 
-\textbf{A restriction that Lord does not state (check S4-2).} Lord says that the $\sigma^I(x)$ may be \emph{any} four linearly independent Hermitian matrices. Then, however, the Clifford relation $\tfrac12(\gamma^I\gamma^J+\gamma^J\gamma^I)=\eta^{IJ}1_4$ with the constant $\eta$ fails: for a random Hermitian set the programs find residuals of order 1. Lord uses this relation later (for example in [4.24], where he uses that $\eta_{be}$ is constant). The relation holds exactly when
+\textbf{A restriction that Lord does not state (check S4-2).} Lord says that the $\sigma^I(x)$ may be \emph{any} four linearly independent Hermitian matrices. Then, however, the Clifford relation $\tfrac12(\gamma^I\gamma^J+\gamma^J\gamma^I)=\eta^{IJ}1_4$ with the constant $\eta$ fails: for a random Hermitian set the programs find residuals of order 1. Lord uses this relation later (for example in [4.24], where he uses that the metric of the frame is constant). The relation holds exactly when
 
 \[\tfrac12\big(\sigma^I(x)\bar\sigma^J(x)+\sigma^J(x)\bar\sigma^I(x)\big)=\eta^{IJ}1_2 ,\]
-that is, when the $\sigma^I(x)$ are the matrices of a \emph{frame} of M31 (four points $\mathbf f_I(x)$ with $N_{\rm LL}(\mathbf f_I,\mathbf f_J)=\eta_{IJ}$, where $N_{\rm LL}(\mathbf a,\mathbf b)$ is the polarization of the norm). Such frames are, up to a constant Lorentz matrix and up to the discrete reflections, the frames $\tilde{\mathbf g}(x)\mathbf f_I\tilde{\mathbf g}(x)^\dagger$ obtained from the canonical frame by a field $\mathbf g(x)$; their matrices are $S(x)\sigma_IS(x)^\dagger$. \emph{Derivation.} For a $2\times2$ matrix $X$, $\bar X$ is its adjugate, so $X\bar X=\det X\,1_2$; for Hermitian $X=x^\mu\sigma_\mu$, $\det X=\eta_{\mu\nu}x^\mu x^\nu$. The left side above is therefore the polarization of the Minkowski interval of the points with the matrices $\sigma^I$, $\sigma^J$. This is the precise form of Lord's statement used in all that follows.
+that is, when the $\sigma^I(x)$ are the matrices of a \emph{frame} of M31 (four points $\mathbf f_I(x)$ with $N_{\rm LL}(\mathbf f_I,\mathbf f_J)=\eta_{IJ}$, where $N_{\rm LL}(\mathbf a,\mathbf b)$ is the polarization of the norm). Such frames are, up to a constant Lorentz matrix and up to the discrete reflections, the frames $\tilde{\mathbf g}(x)\mathbf f_I\tilde{\mathbf g}(x)^\dagger$ obtained from the canonical frame by a field $\mathbf g(x)$; their matrices are $S_{\rm Lord}(x)\sigma_IS_{\rm Lord}(x)^\dagger$. \emph{Derivation.} For a $2\times2$ matrix $X$, $\bar X$ is its adjugate, so $X\bar X=\det X\,1_2$; for Hermitian $X=x^\mu\sigma_\mu$, $\det X=\eta_{\mu\nu}x^\mu x^\nu$. The left side above is therefore the polarization of the Minkowski interval of the points with the matrices $\sigma^I$, $\sigma^J$. This is the precise form of Lord's statement used in all that follows.
 
 \subsection*{4.2 Derivations and their commutators [4.6], [4.7], [4.7a]}
 \addcontentsline{toc}{subsection}{4.2 Derivations and their commutators [4.6], [4.7], [4.7a]}
@@ -157,41 +165,41 @@ The derivative $\partial_\mu$ in the free equations appears in the combination $
 \[[d_I,d_J]=X_{IJ}{}^K\,d_K .\qquad[4.7]\]
 The Jacobi identity of commutators, $[d_I,[d_J,d_K]]+[d_J,[d_K,d_I]]+[d_K,[d_I,d_J]]=0$, then gives
 
-\[d_{(I}X_{JK)}{}^L+X_{(JK}{}^P X_{I)P}{}^L=0 .\qquad[4.7a]\]
-\emph{Derivation.} $[d_I,X_{JK}{}^Pd_P]=(d_IX_{JK}{}^P)d_P+X_{JK}{}^PX_{IP}{}^Ld_L$; sum the three cyclic orders. Verified (check S4-18) with $d_I=k_I{}^\mu(x)\partial_\mu$ for a random polynomial frame $k$.
+\[d_{(I}X_{JK)}{}^L+X_{(JK}{}^{I'} X_{I)I'}{}^L=0 .\qquad[4.7a]\]
+\emph{Derivation.} $[d_I,X_{JK}{}^{I'}d_{I'}]=(d_IX_{JK}{}^{I'})d_{I'}+X_{JK}{}^{I'}X_{II'}{}^Ld_L$; sum the three cyclic orders. Verified (check S4-18) with $d_I=\mathfrak e_I{}^\mu(x)\partial_\mu$ for a random frame $\mathfrak e_I{}^\mu(x)$ whose components are polynomials.
 
 \subsection*{4.3 The Lorentz rotation with variable representation [4.8]-[4.12]}
 \addcontentsline{toc}{subsection}{4.3 The Lorentz rotation with variable representation [4.8]-[4.12]}
-With variable $\sigma^I(x)$, the matrix $L$ of a Lorentz rotation with a \emph{constant} Lorentz matrix $\mathsf L$ becomes variable:
+With variable $\sigma^I(x)$, the matrix $L_{\rm Lord}$ of a Lorentz rotation with a \emph{constant} Lorentz matrix $\mathsf L$ becomes variable:
 
-\[\Lambda^I{}_J\,L(x)\,\sigma^J(x)\,L(x)^\dagger=\sigma^I(x),\qquad[4.8]\]
-generated by $\tfrac12\sigma^{IJ}_{\rm Lord}(x)=\tfrac14(\sigma^I(x)\bar\sigma^J(x)-\sigma^J(x)\bar\sigma^I(x))$ [4.9]. If $\sigma^I(x)=S(x)\sigma_IS(x)^\dagger$, then $L(x)=S(x)L_0S(x)^{-1}$, where $L_0$ belongs to $\mathsf L$ by [1.8] (checks S4-3, S4-4). The Dirac equation $\gamma^I(x)d_I\psi=m\psi$ [4.11] is \emph{not} invariant under
+\[\textstyle\sum_J[\mathsf L]_{JI}\,L_{\rm Lord}(x)\,\sigma^J(x)\,L_{\rm Lord}(x)^\dagger=\sigma^I(x).\qquad[4.8]\]
+(Lord prints the coefficient of [4.8] as $\Lambda^a{}_b$; it is read as the $\Lambda_b{}^a$ of [1.8], that is, as $[\mathsf L]_{JI}$.) The rotation is generated by $\tfrac12\sigma^{IJ}_{\rm Lord}(x)=\tfrac14(\sigma^I(x)\bar\sigma^J(x)-\sigma^J(x)\bar\sigma^I(x))$ [4.9]. If $\sigma^I(x)=S_{\rm Lord}(x)\sigma_IS_{\rm Lord}(x)^\dagger$, then $L_{\rm Lord}(x)=S_{\rm Lord}(x)\,L_{{\rm Lord},0}\,S_{\rm Lord}(x)^{-1}$, where the constant matrix $L_{{\rm Lord},0}$ belongs to $\mathsf L$ by [1.8] (checks S4-3, S4-4). The Dirac equation $\gamma^I(x)d_I\psi=m\psi$ [4.11] is \emph{not} invariant under
 
 \[\psi\mapsto\mathsf S(x)\psi,\qquad\gamma^I\mapsto\gamma^I,\qquad d_I\mapsto d'_I=\textstyle\sum_J[\mathsf L^{-1}]_{JI}\,d_J ,\qquad[4.12]\]
-where $\mathsf S(x)={\rm diag}(L(x),(L(x)^\dagger)^{-1})$: $d'_I(\mathsf S\psi)$ contains the extra term $\sum_J[\mathsf L^{-1}]_{JI}(d_J\mathsf S)\psi$ (check S4-5). (In [4.12] Lord writes $(\Lambda^{-1})^b{}_a d_b$; with $\mathsf L$ the matrix whose entry in row $\nu$ and column $\mu$ is Lord's $\Lambda_\nu{}^\mu$, this is $d'_I=\sum_J[\mathsf L^{-1}]_{JI}d_J$. The second line of the printed [4.12] adds in parentheses that $\gamma^a$ equals $\Lambda^a{}_bL\gamma^aL^{-1}$; the summed index shows that $\gamma^b$ is meant between $L$ and $L^{-1}$, as in the printed [4.22].)
+where $\mathsf S(x)={\rm diag}(L_{\rm Lord}(x),(L_{\rm Lord}(x)^\dagger)^{-1})$: $d'_I(\mathsf S\psi)$ contains the extra term $\sum_J[\mathsf L^{-1}]_{JI}(d_J\mathsf S)\psi$ (check S4-5). (In [4.12] Lord writes $(\Lambda^{-1})^b{}_a d_b$; with $\mathsf L$ the matrix whose entry in row $\nu$ and column $\mu$ is Lord's $\Lambda_\nu{}^\mu$, this is $d'_I=\sum_J[\mathsf L^{-1}]_{JI}d_J$. The second line of the printed [4.12] adds in parentheses that $\gamma^a$ equals $\Lambda^a{}_bL\gamma^aL^{-1}$; the summed index shows that $\gamma^b$ is meant between $L$ and $L^{-1}$, as in the printed [4.22].)
 
 \subsection*{4.4 The spinor connection [4.13]-[4.16] (corrected)}
 \addcontentsline{toc}{subsection}{4.4 The spinor connection [4.13]-[4.16] (corrected)}
 Lord introduces the generalized derivative
 
 \[D_I\psi=d_I\psi-\Gamma^{\rm Lord}_I\psi\qquad[4.13]\]
-with a $4\times4$ matrix field $\Gamma^{\rm Lord}_I$, and asks how $\Gamma^{\rm Lord}_I$ must change so that $D_I\psi$ changes like $d_I\psi$ without the extra term: $D'_I\psi'=\sum_J[\mathsf L^{-1}]_{JI}\,\mathsf S\,D_J\psi$. \emph{Derivation.} $d'_I(\mathsf S\psi)=\sum_J[\mathsf L^{-1}]_{JI}\big((d_J\mathsf S)\psi+\mathsf S d_J\psi\big)$, and the requirement $d'_I(\mathsf S\psi)-\Gamma'_I\mathsf S\psi=\sum_J[\mathsf L^{-1}]_{JI}\mathsf S(d_J\psi-\Gamma^{\rm Lord}_J\psi)$ for every $\psi$ gives
+with a $4\times4$ matrix field $\Gamma^{\rm Lord}_I$, and asks how $\Gamma^{\rm Lord}_I$ must change so that $D_I\psi$ changes like $d_I\psi$ without the extra term: $D'_I\psi'=\sum_J[\mathsf L^{-1}]_{JI}\,\mathsf S\,D_J\psi$. \emph{Derivation.} $d'_I(\mathsf S\psi)=\sum_J[\mathsf L^{-1}]_{JI}\big((d_J\mathsf S)\psi+\mathsf S d_J\psi\big)$, and the requirement $d'_I(\mathsf S\psi)-\Gamma^{{\rm Lord}\,\prime}_I\mathsf S\psi=\sum_J[\mathsf L^{-1}]_{JI}\mathsf S(d_J\psi-\Gamma^{\rm Lord}_J\psi)$ for every $\psi$, where the prime marks the transformed field, gives
 
-\[\Gamma'_I=\sum_J[\mathsf L^{-1}]_{JI}\Big(\mathsf S\,\Gamma^{\rm Lord}_J\,\mathsf S^{-1}+(d_J\mathsf S)\,\mathsf S^{-1}\Big).\qquad[4.14],\ \text{corrected}\]
-Lord prints $\Gamma_a\to(\Lambda^{-1})^b{}_aL\Gamma_aL^{-1}+Ld_aL^{-1}$; the summed index $b$ shows that $\Gamma_b$ is meant between $L$ and $L^{-1}$ (an index misprint), and the law is read so here. Since $L(d_aL^{-1})=-(d_aL)L^{-1}$, the printed inhomogeneous term has the \textbf{opposite sign}, and it carries the old derivative $d_a$ instead of $d'_a$. Both programs find that every reading of the printed law fails and that the corrected law holds (checks S4-6, R4; residual of the corrected law $2\times10^{-11}$ in floating point, exactly zero in exact arithmetic). The printed sign would be right for the opposite convention $D_I=d_I+\Gamma_I$; Lord's [4.13] has the minus sign.
+\[\Gamma^{{\rm Lord}\,\prime}_I=\sum_J[\mathsf L^{-1}]_{JI}\Big(\mathsf S\,\Gamma^{\rm Lord}_J\,\mathsf S^{-1}+(d_J\mathsf S)\,\mathsf S^{-1}\Big).\qquad[4.14],\ \text{corrected}\]
+Lord prints $\Gamma_a\to(\Lambda^{-1})^b{}_aL\Gamma_aL^{-1}+Ld_aL^{-1}$; the summed index $b$ shows that $\Gamma_b$ is meant between $L$ and $L^{-1}$ (an index misprint), and the law is read so here. Since $L(d_aL^{-1})=-(d_aL)L^{-1}$, the printed inhomogeneous term has the \textbf{opposite sign}, and it carries the old derivative $d_a$ instead of $d'_a$. Both programs find that every reading of the printed law fails and that the corrected law holds (checks S4-6, R4; residual of the corrected law $2\times10^{-11}$ in floating point, exactly zero in exact arithmetic). The printed sign would be right for the opposite convention $D_I=d_I+\Gamma^{\rm Lord}_I$; Lord's [4.13] has the minus sign.
 
 Lord then takes $\Gamma^{\rm Lord}_I$ in the span of the pair matrices,
 
 \[\Gamma^{\rm Lord}_I=\tfrac12\,g_{\rm Lord}\,a^{\rm Lord}_{IJK}\,\gamma^{JK}_{\rm Lord},\qquad[4.15]\]
 with a coupling constant $g_{\rm Lord}$ and potentials $a^{\rm Lord}_{IJK}=-a^{\rm Lord}_{IKJ}$. This is consistent because $(d_J\mathsf S)\mathsf S^{-1}$ lies in that span (check S4-7). To read the potentials off, one needs (check S4-8)
 
-\[{\rm tr}\big(\gamma_{JK,{\rm Lord}}\,\gamma^{PQ}_{\rm Lord}\big)=-4\big(\delta_J^P\delta_K^Q-\delta_J^Q\delta_K^P\big),\qquad
+\[{\rm tr}\big(\gamma_{JK,{\rm Lord}}\,\gamma^{J'K'}_{\rm Lord}\big)=-4\big(\delta_J^{J'}\delta_K^{K'}-\delta_J^{K'}\delta_K^{J'}\big),\qquad
 \text{hence}\qquad a^{\rm Lord}_{IJK}=-\frac{1}{4g_{\rm Lord}}\,{\rm tr}\big(\gamma_{JK,{\rm Lord}}\,\Gamma^{\rm Lord}_I\big).\]
-\emph{Derivation of the trace.} For $J\ne K$, $\gamma_{JK,{\rm Lord}}=\gamma_J\gamma_K$; ${\rm tr}(\gamma_J\gamma_K\gamma^P\gamma^Q)=4(\eta_{JK}\eta^{PQ}-\delta_J^P\delta_K^Q+\delta_J^Q\delta_K^P)$ by the Clifford relation, and the first term vanishes for $J\ne K$. With [4.14] (corrected) the potentials change as
+\emph{Derivation of the trace.} For $J\ne K$, $\gamma_{JK,{\rm Lord}}=\gamma_J\gamma_K$; ${\rm tr}(\gamma_J\gamma_K\gamma^{J'}\gamma^{K'})=4(\eta_{JK}\eta^{J'K'}-\delta_J^{J'}\delta_K^{K'}+\delta_J^{K'}\delta_K^{J'})$ by the Clifford relation, and the first term vanishes for $J\ne K$. With [4.14] (corrected) the potentials change as
 
 \[\begin{aligned}a^{\rm Lord}_{IJK}\mapsto{}&\sum_{I'J'K'}[\mathsf L^{-1}]_{I'I}[\mathsf L^{-1}]_{J'J}[\mathsf L^{-1}]_{K'K}\,a^{\rm Lord}_{I'J'K'}\\
 &-\frac{1}{4g_{\rm Lord}}\sum_{I'}[\mathsf L^{-1}]_{I'I}\,{\rm tr}\big(\gamma_{JK,{\rm Lord}}(d_{I'}\mathsf S)\mathsf S^{-1}\big).\qquad[4.16],\ \text{corrected}\end{aligned}\]
-The printed [4.16] has three defects: only two factors $\Lambda^{-1}$ for three indices (its left side carries the index $c$, its right side the index $g$), the coefficient $1/g$ instead of $1/(4g)$, and the inhomogeneous term with the sign of the printed [4.14] (check S4-9).
+The printed [4.16] has three defects: only two factors of the inverse Lorentz matrix for three indices (its left side carries one index letter, its right side another), the coefficient $1/g_{\rm Lord}$ instead of $1/(4g_{\rm Lord})$, and the inhomogeneous term with the sign of the printed [4.14] (check S4-9).
 
 \subsection*{4.5 The connection for vectors [4.17]-[4.25] (corrected)}
 \addcontentsline{toc}{subsection}{4.5 The connection for vectors [4.17]-[4.25] (corrected)}
@@ -201,7 +209,7 @@ For a vector with frame components $v_J$ Lord defines
 and chooses $C^{\rm Lord}$ so that the Dirac matrices are constant under $D$:
 
 \[D_I\gamma_J=d_I\gamma_J-[\Gamma^{\rm Lord}_I,\gamma_J]-C^{\rm Lord}_{JI}{}^K\gamma_K=0.\qquad[4.19]\]
-This is possible (check S4-10): $d_I\gamma_J$ and $[\Gamma^{\rm Lord}_I,\gamma_J]$ are combinations of the $\gamma_K$. *Derivation of $C^{\rm Lord}$.* From the Clifford relation, $[\gamma^{PQ}_{\rm Lord},\gamma_J]=2(\delta^Q_J\gamma^P-\delta^P_J\gamma^Q)$; with [4.15], $[\Gamma^{\rm Lord}_I,\gamma_J]=\tfrac12g_{\rm Lord}a^{\rm Lord}_{IPQ}\cdot2(\delta^Q_J\gamma^P-\delta^P_J\gamma^Q)=-2g_{\rm Lord}\,a^{\rm Lord}_{IJ}{}^K\gamma_K$ (antisymmetry of $a^{\rm Lord}$ in its last two indices). Projecting [4.19] with ${\rm tr}(\gamma_K\gamma^P)=4\delta_K^P$:
+This is possible (check S4-10): $d_I\gamma_J$ and $[\Gamma^{\rm Lord}_I,\gamma_J]$ are combinations of the $\gamma_K$. *Derivation of $C^{\rm Lord}$.* From the Clifford relation, $[\gamma^{KL}_{\rm Lord},\gamma_J]=2(\delta^L_J\gamma^K-\delta^K_J\gamma^L)$; with [4.15], $[\Gamma^{\rm Lord}_I,\gamma_J]=\tfrac12g_{\rm Lord}a^{\rm Lord}_{IKL}\cdot2(\delta^L_J\gamma^K-\delta^K_J\gamma^L)=-2g_{\rm Lord}\,a^{\rm Lord}_{IJ}{}^K\gamma_K$ (antisymmetry of $a^{\rm Lord}$ in its last two indices). Projecting [4.19] with ${\rm tr}(\gamma_K\gamma^L)=4\delta_K^L$:
 
 \[C^{\rm Lord}_{JI}{}^K=2\,g_{\rm Lord}\,a^{\rm Lord}_{IJ}{}^K+\tfrac14\,{\rm tr}\big[(d_I\gamma_J)\gamma^K\big].\qquad[4.20],\ \text{corrected}\]
 Lord prints $g a_{ab}{}^e+\tfrac12{\rm tr}[(d_a\gamma_b)\gamma^e]$: \textbf{each term is off by a factor 2} (checks S4-11, R9). Because $\eta_{JK}$ is constant, $C^{\rm Lord}_{JIK}=-C^{\rm Lord}_{KIJ}$ [4.24] (checks S4-12, R10).
@@ -210,20 +218,20 @@ Lord prints $g a_{ab}{}^e+\tfrac12{\rm tr}[(d_a\gamma_b)\gamma^e]$: \textbf{each
 
 \emph{The Levi-Civita symbol [4.25].} The generalized derivative of the constant symbol vanishes,
 
-\[\begin{aligned}D_K\epsilon_{IJPQ}&=-\big(C_{IK}{}^L\epsilon_{LJPQ}+C_{JK}{}^L\epsilon_{ILPQ}+C_{PK}{}^L\epsilon_{IJLQ}+C_{QK}{}^L\epsilon_{IJPL}\big)\\&=-C_{LK}{}^L\epsilon_{IJPQ}=0,\qquad[4.25]\end{aligned}\]
-because in four dimensions the sum on the left equals the trace of the matrix $C_{\cdot K}{}^{\cdot}$ times $\epsilon$, and $C_{LK}{}^L=0$ by [4.24]. Lord prints the first line with plus signs (a sign slip that does not change the result; check S4-14).
+\[\begin{aligned}D_K\epsilon^{\rm Lord}_{IJI'J'}&=-\big(C^{\rm Lord}_{IK}{}^L\epsilon^{\rm Lord}_{LJI'J'}+C^{\rm Lord}_{JK}{}^L\epsilon^{\rm Lord}_{ILI'J'}+C^{\rm Lord}_{I'K}{}^L\epsilon^{\rm Lord}_{IJLJ'}+C^{\rm Lord}_{J'K}{}^L\epsilon^{\rm Lord}_{IJI'L}\big)\\&=-C^{\rm Lord}_{LK}{}^L\epsilon^{\rm Lord}_{IJI'J'}=0,\qquad[4.25]\end{aligned}\]
+because in four dimensions the sum in the first line equals the symbol itself times the trace $C^{\rm Lord}_{LK}{}^L$ of the connection coefficients over their first and last index, and $C^{\rm Lord}_{LK}{}^L=0$ by [4.24]. Lord prints the first line with plus signs (a sign slip that does not change the result; check S4-14).
 
 \subsection*{4.6 The tensor form of the equations [4.26]-[4.29]}
 \addcontentsline{toc}{subsection}{4.6 The tensor form of the equations [4.26]-[4.29]}
-Since $D_I$ annihilates $\gamma_J$, $\gamma^5$, $C_{\rm LL}$, $\eta_{IJ}$ and $\epsilon_{IJPQ}$ (checks S4-10, S4-14, S4-32), the translation of Section 2 between the BW spinor $\psi_{ABCD}$ and the tensor $A_{IJPQ}$ commutes with $D_I$; so the generalized BW equation $\gamma^{I}{}_A{}^ED_I\psi_{EBCD}=0$ [4.26] is equivalent to $D^IA_{IJPQ}=0$ [4.27], or $D_{(I}A_{JK)PQ}=0$ [4.28], and the spin-1 analogue is $D_{(I}f_{JK)}=0$ [4.29]. The flat-space equivalence of Section 2 itself was not re-derived by the programs of gq (Section 7).
+Since $D_I$ annihilates $\gamma_J$, $\gamma^5_{\rm Lord}$, $C_{\rm LL}$, $\eta_{IJ}$ and $\epsilon^{\rm Lord}_{IJKL}$ (checks S4-10, S4-14, S4-32), the translation of Section 2 between the BW spinor $\psi_{a_1a_2a_3a_4}$ and the tensor $A^{\rm Lord}_{IJKL}$ commutes with $D_I$; so the generalized BW equation $\gamma^{I}{}_{a_1}{}^bD_I\psi_{ba_2a_3a_4}=0$ [4.26] is equivalent to $D^IA^{\rm Lord}_{IJKL}=0$ [4.27], or $D_{(I}A^{\rm Lord}_{JK)LI'}=0$ [4.28], and the spin-1 analogue is $D_{(I}f^{\rm Lord}_{JK)}=0$ [4.29]. The flat-space equivalence of Section 2 itself was not re-derived by the programs of gq (Section 7).
 
 \subsection*{4.7 Gauge invariance under the local changes of representation [4.30]-[4.32] (corrected)}
 \addcontentsline{toc}{subsection}{4.7 Gauge invariance under the local changes of representation [4.30]-[4.32] (corrected)}
-With $\psi\mapsto\mathsf S_{\rm LL}(\mathbf g)\psi$, $\gamma^I\mapsto\mathsf S_{\rm LL}(\mathbf g)\gamma^I\mathsf S_{\rm LL}(\mathbf g)^{-1}$, $\gamma^5\mapsto\gamma^5$ and $d_I\mapsto d_I$ [4.30], the derivation of Section 4.4 (without $\mathsf L$) gives
+With $\psi\mapsto\mathsf S_{\rm LL}(\mathbf g)\psi$, $\gamma^I\mapsto\mathsf S_{\rm LL}(\mathbf g)\gamma^I\mathsf S_{\rm LL}(\mathbf g)^{-1}$, $\gamma^5_{\rm Lord}\mapsto\gamma^5_{\rm Lord}$ and $d_I\mapsto d_I$ [4.30], the derivation of Section 4.4 (without $\mathsf L$) gives
 
 \[\Gamma^{\rm Lord}_I\mapsto\mathsf S_{\rm LL}(\mathbf g)\,\Gamma^{\rm Lord}_I\,\mathsf S_{\rm LL}(\mathbf g)^{-1}+\big(d_I\mathsf S_{\rm LL}(\mathbf g)\big)\mathsf S_{\rm LL}(\mathbf g)^{-1},\qquad[4.31],\ \text{corrected}\]
 \[a^{\rm Lord}_{IJK}\mapsto a^{\rm Lord}_{IJK}-\frac{1}{4g_{\rm Lord}}{\rm tr}\big(\gamma'_{JK,{\rm Lord}}\,(d_I\mathsf S_{\rm LL}(\mathbf g))\mathsf S_{\rm LL}(\mathbf g)^{-1}\big),\qquad[4.32],\ \text{corrected}\]
-where $\gamma'$ are the transformed matrices. The printed laws have the sign of the printed [4.14] and the coefficient $1/g$ (checks S4-15, S4-16, R5, R7; the Rust program fits the coefficient as $-0.1923076923=-1/(4g_{\rm Lord})$ for $g_{\rm Lord}=1.3$). With the corrected laws the $C^{\rm Lord}_{IJK}$ are invariant, as Lord states (check S4-17).
+where $\gamma'_{JK,{\rm Lord}}$ is formed from the transformed matrices. The printed laws have the sign of the printed [4.14] and the coefficient $1/g_{\rm Lord}$ (checks S4-15, S4-16, R5, R7; the Rust program fits the coefficient as $-0.1923076923=-1/(4g_{\rm Lord})$ for $g_{\rm Lord}=1.3$). With the corrected laws the $C^{\rm Lord}_{IJK}$ are invariant, as Lord states (check S4-17).
 
 \subsection*{4.8 Frames, metric and the affine connection [4.33]-[4.44]}
 \addcontentsline{toc}{subsection}{4.8 Frames, metric and the affine connection [4.33]-[4.44]}
@@ -243,10 +251,10 @@ The printed [4.38] has the free index $\mu$ on the left and $\rho$ on the right 
 \[Y_{\mu\nu}{}^\rho=X_{\mu\nu}{}^\rho+\big(d_\mu\mathfrak e^I{}_\nu-d_\nu\mathfrak e^I{}_\mu\big)\mathfrak e_I{}^\rho,\qquad X_{\mu\nu}{}^\rho=\mathfrak e^I{}_\mu\mathfrak e^J{}_\nu X_{IJ}{}^K\mathfrak e_K{}^\rho\qquad[4.39]\]
 (check S4-20). Under $\mathfrak e_I{}^\mu\mapsto G^{\rm Lord}{}^\mu{}_\nu\mathfrak e_I{}^\nu$ [4.40], writing $G$ for $G^{\rm Lord}$, one finds the exact identity
 
-\[Y'_{\mu\nu}{}^\rho=[G^{-1}]^\alpha{}_\mu[G^{-1}]^\beta{}_\nu G^\rho{}_\kappa Y_{\alpha\beta}{}^\kappa-[G^{-1}]^\alpha{}_\mu[G^{-1}]^\beta{}_\nu\big(d_\alpha G^\rho{}_\beta-d_\beta G^\rho{}_\alpha\big),\]
-so $Y$ is a tensor exactly when $d_\rho G^\mu{}_\nu-d_\nu G^\mu{}_\rho=0$ [4.41] (check S4-21). If then $Y=0$, the $d_\mu$ commute, they are coordinate derivatives $\partial_\mu$, $G^\mu{}_\nu=\partial_\nu y^\mu$ is the Jacobian of a change of coordinates, and
+\[Y'_{\mu\nu}{}^\rho=[G^{-1}]^{\mu'}{}_\mu[G^{-1}]^{\nu'}{}_\nu G^\rho{}_\kappa Y_{\mu'\nu'}{}^\kappa-[G^{-1}]^{\mu'}{}_\mu[G^{-1}]^{\nu'}{}_\nu\big(d_{\mu'}G^\rho{}_{\nu'}-d_{\nu'}G^\rho{}_{\mu'}\big),\]
+so $Y$ is a tensor exactly when $d_\rho G^\mu{}_\nu-d_\nu G^\mu{}_\rho=0$ [4.41] (check S4-21). If then $Y=0$, the $d_\mu$ commute, they are coordinate derivatives $\partial_\mu$, $G^\mu{}_\nu=\partial_\nu x'^\mu$ is the Jacobian of a change of coordinates from $x^\mu$ to $x'^\mu$, and
 
-\[\Gamma^\rho{}_{\mu\nu}\mapsto[G^{-1}]^\beta{}_\nu\Big([G^{-1}]^\alpha{}_\mu\Gamma^\kappa{}_{\alpha\beta}G^\rho{}_\kappa+G^\rho{}_\alpha\,\partial_\beta[G^{-1}]^\alpha{}_\mu\Big),\qquad[4.42]\]
+\[\Gamma^\rho{}_{\mu\nu}\mapsto[G^{-1}]^{\nu'}{}_\nu\Big([G^{-1}]^{\mu'}{}_\mu\Gamma^\kappa{}_{\mu'\nu'}G^\rho{}_\kappa+G^\rho{}_{\mu'}\,\partial_{\nu'}[G^{-1}]^{\mu'}{}_\mu\Big),\qquad[4.42]\]
 the law of an affine connection (check S4-27). From $D_\mu g_{\rho\kappa}=0$ (check S4-24) the symmetric and antisymmetric parts are
 
 \[\begin{aligned}&\tfrac12(\Gamma^\rho{}_{\mu\nu}+\Gamma^\rho{}_{\nu\mu})=\tfrac12g^{\rho\kappa}\big(\partial_\nu g_{\kappa\mu}+\partial_\mu g_{\nu\kappa}-\partial_\kappa g_{\mu\nu}+\mathcal T_{\nu\kappa\mu}+\mathcal T_{\mu\kappa\nu}\big),&&[4.43]\\
@@ -264,19 +272,19 @@ For a covector, with $D_\nu v_\rho=\partial_\nu v_\rho-\Gamma^\kappa{}_{\rho\nu}
 \[[D_\mu,D_\nu]\psi=\big(\partial_\nu\Gamma^{\rm Lord}_\mu-\partial_\mu\Gamma^{\rm Lord}_\nu+[\Gamma^{\rm Lord}_\mu,\Gamma^{\rm Lord}_\nu]\big)\psi+\mathcal T^\kappa{}_{\mu\nu}D_\kappa\psi,\qquad[4.47]\]
 and, with the corrected $C^{\rm Lord}$ of [4.20],
 
-\[\partial_\nu\Gamma^{\rm Lord}_\mu-\partial_\mu\Gamma^{\rm Lord}_\nu+[\Gamma^{\rm Lord}_\mu,\Gamma^{\rm Lord}_\nu]=\tfrac14\,R^{\rm Lord}_{\mu\nu\alpha\beta}\,\gamma^{\alpha\beta}_{\rm Lord},\qquad
-R^{\rm Lord}_{\mu\nu\alpha\beta}=R^{\rm Lord}{}^\kappa{}_{\alpha\mu\nu}g_{\kappa\beta}.\qquad[4.48],\ \text{corrected}\]
-Lord prints the coefficient $\tfrac12$. Both programs find the coefficient $\tfrac14$ (check S4-31: the exact solution is $k=1/4$; check R17: $k=0.2500000000$, relative residual $2.5\times10^{-12}$). With Lord's printed $C^{\rm Lord}$ no coefficient makes the relation hold (the best fit is $k\approx0.49$ with a relative residual of 7 per cent), which may be how the value $\tfrac12$ arose. The coefficient $\tfrac14$ is the standard one: on Dirac spinors the generators of the Lorentz group are $\tfrac14\gamma^{\alpha\beta}_{\rm Lord}$, as the first-order form $L=1_2+\tfrac14\varpi_{\mu\nu}\sigma^{\mu\nu}_{\rm Lord}$ of Section 2.3 shows.
+\[\partial_\nu\Gamma^{\rm Lord}_\mu-\partial_\mu\Gamma^{\rm Lord}_\nu+[\Gamma^{\rm Lord}_\mu,\Gamma^{\rm Lord}_\nu]=\tfrac14\,R^{\rm Lord}_{\mu\nu\rho\kappa}\,\gamma^{\rho\kappa}_{\rm Lord},\qquad
+R^{\rm Lord}_{\mu\nu\rho\kappa}=R^{\rm Lord}{}^\lambda{}_{\rho\mu\nu}g_{\lambda\kappa}.\qquad[4.48],\ \text{corrected}\]
+Lord prints the coefficient $\tfrac12$. Both programs find the coefficient $\tfrac14$ (check S4-31: the exact solution for the coefficient is $1/4$; check R17: $0.2500000000$, relative residual $2.5\times10^{-12}$). With Lord's printed $C^{\rm Lord}$ no coefficient makes the relation hold (the best fit is about $0.49$ with a relative residual of 7 per cent), which may be how the value $\tfrac12$ arose. The coefficient $\tfrac14$ is the standard one: on Dirac spinors the generators of the Lorentz group are $\tfrac14\gamma^{\rho\kappa}_{\rm Lord}$, as the first-order form $L_{\rm Lord}=1_2+\tfrac14\varpi_{\mu\nu}\sigma^{\mu\nu}_{\rm Lord}$ of Section 2.3 shows.
 
-The Jacobi identity of the $D_\mu$ [4.49] gives two identities (cyclic sums over $\lambda,\mu,\nu$; written in Lord's index order $R_{\mu\nu\rho}{}^\sigma=R^{\rm Lord}{}^\sigma{}_{\rho\mu\nu}$, $T_{\mu\nu}{}^\rho=\mathcal T^\rho{}_{\mu\nu}$):
+The Jacobi identity of the $D_\mu$ [4.49] gives two identities (cyclic sums over $\lambda,\mu,\nu$; the indices are written in Lord's order, $R^{\rm Lord}_{\mu\nu\rho}{}^\kappa=R^{\rm Lord}{}^\kappa{}_{\rho\mu\nu}$ and $\mathcal T_{\mu\nu}{}^\rho=\mathcal T^\rho{}_{\mu\nu}$):
 
-\[D_{(\lambda}R_{\mu\nu)\rho}{}^\sigma=-T_{(\lambda\mu}{}^\alpha R_{\nu)\alpha\rho}{}^\sigma,\qquad[4.50]\]
-\[R_{(\lambda\mu\nu)}{}^\sigma=+D_{(\lambda}T_{\mu\nu)}{}^\sigma+T_{(\lambda\mu}{}^\alpha T_{\nu)\alpha}{}^\sigma.\qquad[4.51],\ \text{corrected}\]
+\[D_{(\lambda}R^{\rm Lord}_{\mu\nu)\rho}{}^\kappa=-\mathcal T_{(\lambda\mu}{}^{\mu'}R^{\rm Lord}_{\nu)\mu'\rho}{}^\kappa,\qquad[4.50]\]
+\[R^{\rm Lord}_{(\lambda\mu\nu)}{}^\kappa=+D_{(\lambda}\mathcal T_{\mu\nu)}{}^\kappa+\mathcal T_{(\lambda\mu}{}^{\mu'}\mathcal T_{\nu)\mu'}{}^\kappa.\qquad[4.51],\ \text{corrected}\]
 [4.50] holds as printed (checks S4-29, R13). [4.51] holds with the \textbf{opposite sign} of the whole right side (checks S4-30, R14: relative residual of the printed sign 2.00, of the corrected sign $9\times10^{-15}$). In the absence of torsion both reduce to the familiar Bianchi identities.
 
 \section*{5. Lord's Section 5 in brief: Einstein's theory}
 \addcontentsline{toc}{section}{5. Lord's Section 5 in brief: Einstein's theory}
-Lord fixes a particular gauge in which the $\gamma_I$ are constant, so that $d_I\gamma_J=0$ and, by [4.20], $C^{\rm Lord}_{JIK}$ is proportional to $g_{\rm Lord}a^{\rm Lord}_{IJK}$ [5.2] (with the corrected [4.20] the factor is $2g_{\rm Lord}$, not $g_{\rm Lord}$). He accompanies a change of the coupling constant by a change of the frame, $\mathfrak e_I{}^\rho=\delta_I^\rho+g_{\rm Lord}a_I{}^\rho$ [5.3], and lets $g_{\rm Lord}\to0$: the space-time becomes flat, the frame becomes the coordinate basis, the $\gamma$'s become constant, and $D\to\partial$ [5.1]-[5.7]. The metric is $g_{\mu\nu}=\eta_{\mu\nu}+g_{\rm Lord}A_{\mu\nu}$ [5.6], where $A_{\mu\nu}$ stays finite in the limit and becomes the symmetric potential of the free spin-2 field of Section 3. The curvature divided by the coupling, $A_{\mu\nu\rho\kappa}=(2/g_{\rm Lord})R_{\mu\nu\rho\kappa}$ [5.13], has a finite limit and becomes the spin-2 field tensor of Section 2. Its tracelessness, which the BW spin-2 equation imposes, becomes Einstein's equations in empty space, $R_{\mu\nu}=0$ [5.17], and Lord remarks that they follow from the chirality condition [5.18], the analogue of the condition that makes neutrinos left-handed. With a source, the traceless part of the curvature is the Weyl tensor $C^{\rm Weyl}_{\mu\nu\rho\kappa}$ [5.29], and the trace part gives an equation of the form $R_{\mu\nu}-\tfrac12g_{\mu\nu}R=-g_{\rm Lord}^2(j_{\mu\nu}-g_{\mu\nu}j)$ [5.24], which is Einstein's equation when $j_{\mu\nu}-g_{\mu\nu}j$ is identified with a multiple of the energy-momentum tensor of matter [5.25]. All of this requires zero torsion; Lord stresses that the vanishing of the torsion is essential to his formulation [5.8]-[5.11].
+Lord fixes a particular gauge in which the $\gamma_I$ are constant, so that $d_I\gamma_J=0$ and, by [4.20], $C^{\rm Lord}_{JIK}$ is proportional to $g_{\rm Lord}a^{\rm Lord}_{IJK}$ [5.2] (with the corrected [4.20] the factor is $2g_{\rm Lord}$, not $g_{\rm Lord}$). He accompanies a change of the coupling constant by a change of the frame, $\mathfrak e_I{}^\rho=\delta_I^\rho+g_{\rm Lord}a^{\rm Lord}_I{}^\rho$ [5.3], and lets $g_{\rm Lord}\to0$: the space-time becomes flat, the frame becomes the coordinate basis, the $\gamma$'s become constant, and $D\to\partial$ [5.1]-[5.7]. The metric is $g_{\mu\nu}=\eta_{\mu\nu}+g_{\rm Lord}A^{\rm Lord}_{\mu\nu}$ [5.6], where $A^{\rm Lord}_{\mu\nu}$ stays finite in the limit and becomes the symmetric potential of the free spin-2 field of Section 3. The curvature divided by the coupling, $A^{\rm Lord}_{\mu\nu\rho\kappa}=(2/g_{\rm Lord})R^{\rm Lord}_{\mu\nu\rho\kappa}$ [5.13], has a finite limit and becomes the spin-2 field tensor of Section 2. Its tracelessness, which the BW spin-2 equation imposes, becomes Einstein's equations in empty space, the vanishing of the Ricci tensor [5.17], and Lord remarks that they follow from the chirality condition [5.18], the analogue of the condition that makes neutrinos left-handed. With a source, the traceless part of the curvature is the Weyl tensor $C^{\rm Weyl}_{\mu\nu\rho\kappa}$ [5.29], and the trace part gives an equation of the form (Ricci tensor) $-\tfrac12g_{\mu\nu}\,$(scalar curvature) $=-g_{\rm Lord}^2(j^{\rm Lord}_{\mu\nu}-g_{\mu\nu}j^{\rm Lord})$ [5.24], with the curvature in Lord's convention, which is Einstein's equation when $j^{\rm Lord}_{\mu\nu}-g_{\mu\nu}j^{\rm Lord}$ is identified with a multiple of the energy-momentum tensor of matter [5.25]. All of this requires zero torsion; Lord stresses that the vanishing of the torsion is essential to his formulation [5.8]-[5.11].
 
 \textbf{What gq takes from Section 5.} The \emph{logic} (gravity as the gauge field of the local ${\rm SL}(2,\mathbb C)$, the frame as an auxiliary field, Einstein's equations from the gauge construction). The \emph{normalizations} of Section 5 inherit the factor-2 problems of [4.20] and [4.48]; PROJECT gq did not check Section 5 by program and does not use its numerical factors. The coupling of the dark spinor to gravity in gq is therefore not taken from Lord's Section 5; it has to be built from the tetrad and the spin connection, with the corrected relations of Section 4 of this document.
 
@@ -286,12 +294,12 @@ Lord's Lorentz group in [4.8] has constant parameters (the matrix $\mathsf L$ is
 
 \section*{7. Results of the programs}
 \addcontentsline{toc}{section}{7. Results of the programs}
-Two independent programs checked Lord's Sections 1 and 4: (A) Wolfram Language, exact rational arithmetic (\texttt{check\_\allowbreak{}lord\_\allowbreak{}part1.wls}, 29 checks; \texttt{check\_\allowbreak{}lord\_\allowbreak{}part2.wls}, 15 checks); (B) Rust, floating point, standard library only (\texttt{lord\_\allowbreak{}check}, 17 checks). All are printed in Appendix A with their outputs. Every quantity that the definitions leave free is drawn at random with a fixed seed. Every verdict of (B) agrees with the corresponding verdict of (A).
+Two independent programs checked Lord's Sections 1 and 4: (A) Wolfram Language, exact rational arithmetic (\texttt{check\_\allowbreak{}lord\_\allowbreak{}part1.wls}, 29 checks; \texttt{check\_\allowbreak{}lord\_\allowbreak{}part2.wls}, 15 checks); (B) Rust, floating point, standard library only (\texttt{lord\_\allowbreak{}check}, 17 checks). All are printed in Appendix A with their outputs. Every quantity that the definitions leave free is drawn at random with a fixed seed. Every verdict of (B) agrees with the corresponding verdict of (A). In the table the statements are named in the letters of Lord's paper, because the verdicts are verdicts on the equations as they are printed there; the table of Section 1 gives the name of each letter in PROJECT gq.
 
 {\small
 \begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr 0.215\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.321\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.312\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.152\linewidth-2\tabcolsep\relax}}
 \toprule
-\textbf{Lord} & \textbf{statement} & \textbf{verdict} & \textbf{checks} \\
+\textbf{Lord's equation} & \textbf{statement, in the letters of Lord's paper} & \textbf{verdict} & \textbf{checks} \\
 \midrule\endhead
 {}[1.2]-\allowbreak{}[1.17], [1.22], [1.23] & Section 1 identities & hold as printed & S1-\allowbreak{}1 to S1-\allowbreak{}12, R2, R3 \\
 {}[4.2] text & the local $\sigma^a$ may be any four linearly independent Hermitian matrices & needs the restriction of Section 4.1 & S4-\allowbreak{}2, R1 \\
@@ -327,35 +335,35 @@ Two independent programs checked Lord's Sections 1 and 4: (A) Wolfram Language, 
 \end{longtable}}
 \section*{8. The dictionary: Lord's group and the SL(2,C) of PROJECT gq (item [7](iv))}
 \addcontentsline{toc}{section}{8. The dictionary: Lord's group and the SL(2,C) of PROJECT gq (item [7](iv))}
-\textbf{The two groups.} (A) Lord's group: the unimodular $2\times2$ matrices $S(x)$, acting by $\sigma^I\mapsto S\sigma^IS^\dagger$ on the local Pauli matrices and by ${\rm diag}(S,(S^\dagger)^{-1})$ on Dirac spinors, made local. (B) The group of PROJECT gq: the unit bi-quaternions $\mathbf g(x)$, the Lorentz part of the Lorentz super-loop $\mathbb L_{\rm LL}$ (the bi-octonions of norm 1; a bi-octonion is a pair $\mathbf a+\mathbf b\mathbf e_4$ of bi-quaternions $\mathbf a$, $\mathbf b$, and its \emph{spinor charges} are the elements $\mathbf b\mathbf e_4$), acting on the points of M31 by $\mathbf x\mapsto\mathbf g\mathbf x\mathbf g^\dagger$, on frames by $\mathbf f\mapsto\tilde{\mathbf g}\mathbf f\tilde{\mathbf g}^\dagger$, on Dirac spinors by $\mathsf S_{\rm LL}(\mathbf g)$, and on the spinor charges by the automorphism $\mathbf b\mathbf e_4\mapsto(\mathbf b\bar{\mathbf g})\mathbf e_4$ of the bi-octonions.
+\textbf{The two groups.} (A) Lord's group: the unimodular $2\times2$ matrices $S_{\rm Lord}(x)$, acting by $\sigma^I\mapsto S_{\rm Lord}\sigma^IS_{\rm Lord}^\dagger$ on the local Pauli matrices and by ${\rm diag}(S_{\rm Lord},(S_{\rm Lord}^\dagger)^{-1})$ on Dirac spinors, made local. (B) The group of PROJECT gq: the unit bi-quaternions $\mathbf g(x)$, the Lorentz part of the Lorentz super-loop $\mathbb L_{\rm LL}$ (the bi-octonions of norm 1; a bi-octonion is a pair $\mathbf a+\mathbf b\mathbf e_4$ of bi-quaternions $\mathbf a$, $\mathbf b$, and its \emph{spinor charges} are the elements $\mathbf b\mathbf e_4$), acting on the points of M31 by $\mathbf x\mapsto\mathbf g\mathbf x\mathbf g^\dagger$, on frames by $\mathbf f\mapsto\tilde{\mathbf g}\mathbf f\tilde{\mathbf g}^\dagger$, on Dirac spinors by $\mathsf S_{\rm LL}(\mathbf g)$, and on the spinor charges by the automorphism $\mathbf b\mathbf e_4\mapsto(\mathbf b\bar{\mathbf g})\mathbf e_4$ of the bi-octonions.
 
-\textbf{The map.} $\mathbf g\mapsto S=M_{\rm LL}(\tilde{\mathbf g})$.
+\textbf{The map.} $\mathbf g\mapsto S_{\rm Lord}=M_{\rm LL}(\tilde{\mathbf g})$.
 
 \textbf{Statements and proofs.} Each statement below was verified in exact arithmetic (checks D0 to D7) by the program \texttt{check\_\allowbreak{}lord\_\allowbreak{}dictionary.wls}, printed in Appendix A.4 with its output.
 
 \begin{enumerate}
 \item *(D1) The map is an isomorphism of groups onto ${\rm SL}(2,\mathbb C)$.* $M_{\rm LL}$ is multiplicative and one-to-one from the unit bi-quaternions onto ${\rm SL}(2,\mathbb C)$; complex conjugation $\mathbf g\mapsto\tilde{\mathbf g}$ is multiplicative (it conjugates the coefficients and keeps the products of the units, which are real) and is its own inverse. The composition is therefore an isomorphism.
-\item \emph{(D2) The spinor actions agree:} ${\rm diag}(S,(S^\dagger)^{-1})=\mathsf S_{\rm LL}(\mathbf g)$, because $(M_{\rm LL}(\tilde{\mathbf g})^\dagger)^{-1}=M_{\rm LL}(\mathbf g)$.
-\item \emph{(D3) The actions on the Pauli matrices agree:} $S\sigma^\mu S^\dagger=M_{\rm LL}(\tilde{\mathbf g}\mathbf f_\mu\tilde{\mathbf g}^\dagger)$, since $M_{\rm LL}(\mathbf f_\mu)=\sigma_\mu$ and $M_{\rm LL}(\mathbf b^\dagger)=M_{\rm LL}(\mathbf b)^\dagger$. Lord's change of representation is the turning of the canonical frame of M31 by $\tilde{\mathbf g}$; a \emph{local} change of representation is a field of frames $\mathbf f_I(x)=\tilde{\mathbf g}(x)\mathbf f_I\tilde{\mathbf g}(x)^\dagger$, that is, a local Lorentz rotation of a frame.
-\item \emph{(D4) The partners:} $\bar\sigma^\mu$ is the matrix of the conjugate point $\bar{\mathbf f}_\mu$, and changes by $(S^\dagger)^{-1}\bar\sigma^\mu S^{-1}=M_{\rm LL}(\mathbf g)\bar\sigma^\mu M_{\rm LL}(\mathbf g)^\dagger$.
-\item \emph{(D5) The Dirac matrices} of Lord are those of gq; Lord's $\gamma^5$ is $-\gamma^{\rm ch}_{\rm LL}$.
-\item \emph{(D6) The Lorentz matrices:} for $L=M_{\rm LL}(\tilde{\mathbf h})$, Lord's $\Lambda_\nu{}^\mu$ of [1.8] equals $[\mathsf L_{\rm LL}(\mathbf h)]_{\mu\nu}$.
-\item \emph{(D7) The spinor charges of the super-loop:} under the automorphism with $(\mathbf g,\mathbf v=\mathbf e_0)$, a spinor charge $\mathbf b\mathbf e_4$ goes to $(\mathbf b\bar{\mathbf g})\mathbf e_4$, and its Weyl isodoublet $\psi'_{\rm LL}(\mathbf b)=\mathsf E_{\rm LL}^{-1}M_{\rm LL}(\mathbf b)^{\mathsf T}$ goes to $M_{\rm LL}(\mathbf g)\psi'_{\rm LL}(\mathbf b)$: each column is a right-handed spinor, transformed by the lower block of $\mathsf S_{\rm LL}(\mathbf g)$, which is Lord's $(S^\dagger)^{-1}$. \emph{Proof:} $M_{\rm LL}(\mathbf b\bar{\mathbf g})^{\mathsf T}=M_{\rm LL}(\bar{\mathbf g})^{\mathsf T}M_{\rm LL}(\mathbf b)^{\mathsf T}$, and $\mathsf E_{\rm LL}^{-1}Y^{\mathsf T}\mathsf E_{\rm LL}=Y^{-1}$ for every $2\times2$ matrix $Y$ of determinant 1, applied to $Y=M_{\rm LL}(\bar{\mathbf g})=M_{\rm LL}(\mathbf g)^{-1}$.
+\item \emph{(D2) The spinor actions agree:} ${\rm diag}(S_{\rm Lord},(S_{\rm Lord}^\dagger)^{-1})=\mathsf S_{\rm LL}(\mathbf g)$, because $(M_{\rm LL}(\tilde{\mathbf g})^\dagger)^{-1}=M_{\rm LL}(\mathbf g)$.
+\item \emph{(D3) The actions on the Pauli matrices agree:} $S_{\rm Lord}\sigma^\mu S_{\rm Lord}^\dagger=M_{\rm LL}(\tilde{\mathbf g}\mathbf f_\mu\tilde{\mathbf g}^\dagger)$, since $M_{\rm LL}(\mathbf f_\mu)=\sigma_\mu$ and $M_{\rm LL}(\mathbf b^\dagger)=M_{\rm LL}(\mathbf b)^\dagger$. Lord's change of representation is the turning of the canonical frame of M31 by $\tilde{\mathbf g}$; a \emph{local} change of representation is a field of frames $\mathbf f_I(x)=\tilde{\mathbf g}(x)\mathbf f_I\tilde{\mathbf g}(x)^\dagger$, that is, a local Lorentz rotation of a frame.
+\item \emph{(D4) The partners:} $\bar\sigma^\mu$ is the matrix of the conjugate point $\bar{\mathbf f}_\mu$, and changes by $(S_{\rm Lord}^\dagger)^{-1}\bar\sigma^\mu S_{\rm Lord}^{-1}=M_{\rm LL}(\mathbf g)\bar\sigma^\mu M_{\rm LL}(\mathbf g)^\dagger$.
+\item \emph{(D5) The Dirac matrices} of Lord are those of gq; his fifth matrix is $\gamma^5_{\rm Lord}=-\gamma^{\rm ch}_{\rm LL}$.
+\item \emph{(D6) The Lorentz matrices:} for $L_{\rm Lord}=M_{\rm LL}(\tilde{\mathbf h})$, the coefficient of [1.8] that Lord writes $\Lambda_\nu{}^\mu$ equals $[\mathsf L_{\rm LL}(\mathbf h)]_{\mu\nu}$.
+\item \emph{(D7) The spinor charges of the super-loop:} under the automorphism with $(\mathbf g,\mathbf v=\mathbf e_0)$, a spinor charge $\mathbf b\mathbf e_4$ goes to $(\mathbf b\bar{\mathbf g})\mathbf e_4$, and its Weyl isodoublet $\psi'_{\rm LL}(\mathbf b)=\mathsf E_{\rm LL}^{-1}M_{\rm LL}(\mathbf b)^{\mathsf T}$ goes to $M_{\rm LL}(\mathbf g)\psi'_{\rm LL}(\mathbf b)$: each column is a right-handed spinor, transformed by the lower block of $\mathsf S_{\rm LL}(\mathbf g)$, which is Lord's $(S_{\rm Lord}^\dagger)^{-1}$. \emph{Proof:} $M_{\rm LL}(\mathbf b\bar{\mathbf g})^{\mathsf T}=M_{\rm LL}(\bar{\mathbf g})^{\mathsf T}M_{\rm LL}(\mathbf b)^{\mathsf T}$, and $\mathsf E_{\rm LL}^{-1}Y^{\mathsf T}\mathsf E_{\rm LL}=Y^{-1}$ for every $2\times2$ matrix $Y$ of determinant 1, applied to $Y=M_{\rm LL}(\bar{\mathbf g})=M_{\rm LL}(\mathbf g)^{-1}$.
 \end{enumerate}
 \textbf{Conclusion.} Lord's group of the local changes of representation of the Pauli algebra is, element by element and in all its actions, the group of the local unit bi-quaternions of PROJECT gq, the ${\rm SL}(2,\mathbb C)$ contained in the Lorentz super-loop. Its gauge field is the spin connection; Lord's reference vectors are the frame field of gq.
 
 \section*{9. What must be remembered (the record of this study)}
 \addcontentsline{toc}{section}{9. What must be remembered (the record of this study)}
 \begin{enumerate}
-\item Conventions: Lord's metric and Dirac matrices are those of gq; Lord's $\gamma^5=-\gamma^{\rm ch}_{\rm LL}$; Lord's $\epsilon_{0123}=+1$ against gq's $\varepsilon_{\rm LC}^{0123}=+1$; Lord's affine connection has the derivative as its second lower index; Lord's curvature has the opposite sign to the Misner-Thorne-Wheeler convention.
-\item Dictionary: Lord's $S=M_{\rm LL}(\tilde{\mathbf g})$ and ${\rm diag}(S,(S^\dagger)^{-1})=\mathsf S_{\rm LL}(\mathbf g)$; Lord's $\Lambda_\nu{}^\mu=[\mathsf L_{\rm LL}(\mathbf h)]_{\mu\nu}$ for $L=M_{\rm LL}(\tilde{\mathbf h})$; a change of representation is the turning of frames by $\tilde{\mathbf g}$.
-\item Corrected equations: [4.14] and [4.31] (sign of the inhomogeneous term; transformed derivative); [4.16] and [4.32] (coefficient $1/(4g)$; three factors $\mathsf L^{-1}$); [4.20] ($C=2ga+\tfrac14{\rm tr}$); [4.23]; [4.38] (index); [4.48] (coefficient $\tfrac14$); [4.51] (sign). Restriction on $\sigma^a(x)$: they must be the matrices of a frame. Slips that change nothing: the parenthesis of [4.12] and the right side of [4.14] ($\gamma^b$, $\Gamma_b$ are meant), the signs of the first line of [4.25], the first term of [4.37] ($d_ah_b{}^\rho$ is meant).
+\item Conventions: Lord's metric and Dirac matrices are those of gq; $\gamma^5_{\rm Lord}=-\gamma^{\rm ch}_{\rm LL}$; $\epsilon^{\rm Lord}_{0123}=+1$ against gq's $\varepsilon_{\rm LC}^{0123}=+1$; Lord's affine connection has the derivative as its second lower index; Lord's curvature has the opposite sign to the Misner-Thorne-Wheeler convention.
+\item Dictionary: $S_{\rm Lord}=M_{\rm LL}(\tilde{\mathbf g})$ and ${\rm diag}(S_{\rm Lord},(S_{\rm Lord}^\dagger)^{-1})=\mathsf S_{\rm LL}(\mathbf g)$; the coefficient that Lord writes $\Lambda_\nu{}^\mu$ is $[\mathsf L_{\rm LL}(\mathbf h)]_{\mu\nu}$ for $L_{\rm Lord}=M_{\rm LL}(\tilde{\mathbf h})$; a change of representation is the turning of frames by $\tilde{\mathbf g}$.
+\item Corrected equations: [4.14] and [4.31] (sign of the inhomogeneous term; transformed derivative); [4.16] and [4.32] (coefficient $1/(4g_{\rm Lord})$; three factors $\mathsf L^{-1}$); [4.20] ($C^{\rm Lord}=2g_{\rm Lord}a^{\rm Lord}+\tfrac14{\rm tr}$); [4.23]; [4.38] (index); [4.48] (coefficient $\tfrac14$); [4.51] (sign). Restriction on the local Pauli matrices $\sigma^I(x)$: they must be the matrices of a frame. Slips that change nothing (in Lord's letters): the parenthesis of [4.12] and the right side of [4.14] ($\gamma^b$, $\Gamma_b$ are meant), the signs of the first line of [4.25], the first term of [4.37] ($d_ah_b{}^\rho$ is meant).
 \item Lord's theory needs zero torsion; a Lagrangian gauge theory of the Poincare group with spinning matter (Sciama, Kibble) has torsion sourced by spin.
 \end{enumerate}
 \section*{10. How the results of this document were obtained}
 \addcontentsline{toc}{section}{10. How the results of this document were obtained}
 {\small
-\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr 0.231\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.769\linewidth-2\tabcolsep\relax}}
+\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr 0.198\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.802\linewidth-2\tabcolsep\relax}}
 \toprule
 \textbf{item} & \textbf{value} \\
 \midrule\endhead
@@ -369,6 +377,7 @@ Two independent programs checked Lord's Sections 1 and 4: (A) Wolfram Language, 
 {}not done & Lord's Sections 2, 3 and 5 were not checked by program; Section 4.6 relies on the flat-\allowbreak{}space equivalence of Lord's Section 2, which was not re-\allowbreak{}derived \\
 {}a second reading of the scan & on 5 December 2026 every equation of Lord's Section 4 that the document reports as failing was read again from images of the pages at 200 dots per inch, and [4.14] and [4.37] at 400 dots per inch. Every transcription was confirmed, with one exception: version 1 had written the right side of the printed [4.14] with $\Gamma_b$, which is what is meant, where the page has $\Gamma_a$. The second reading also found the index misprints in the parenthesis of [4.12] and in the first term of [4.37] \\
 {}version 2 of this document & removes every mention of other documents of the project; prints the programs and their outputs in Appendix A; records the three index misprints found in the second reading; quotes one phrase of the paper instead of four. No corrected equation and no verdict of a program was changed \\
+{}version 3 of this document (5 December 2026) & letters, so that no letter stands for two things in the project (its rule 8). A program listed every letter of the mathematics of this document with its decorations, and the list was read. Changed: Lord's two $2\times2$ matrices are $S_{\rm Lord}$ and $L_{\rm Lord}$ (they were $S$ and $L$); the coefficients of his Lorentz transformation are written as entries of the Lorentz matrix $\mathsf L$ (they were written with the letter $\Lambda$, which is the cosmological constant in the project); the two halves of a Dirac spinor are $\psi_{\rm L}$, $\psi_{\rm R}$ (they were $\phi$, $\chi$); his fifth matrix, his Levi-Civita symbol, his field tensors and his sources carry the label Lord; the coordinate indices are $\mu,\nu,\rho,\kappa,\lambda$ and the frame indices $I,J,K,L$ only, with primes where more are needed (the indices $\alpha,\beta,\sigma$ and $P,Q$ are gone); the Dirac indices are $a_1,a_2,\dots$ and $b$; a second unit bi-quaternion is $\mathbf h$ (it was $\mathbf k$), a general matrix is $X$ (it was a calligraphic S), new coordinates are $x'^\mu$ (they were $y^\mu$), a random frame is $\mathfrak e_I{}^\mu$ (it was $k_I{}^\mu$); the entries of a matrix, a fitted coefficient, the spin and a generic tensor no longer have letters. Formulas that are printed in Lord's paper are still quoted in his letters where a misprint is reported; Section 1 now says so. No corrected equation, no verdict and no number changed \\
 {}written by & the assistant of PROJECT gq (an artificial-\allowbreak{}intelligence model), for Patrick Lee Nash, Ph.D.; 5 December 2026 \\
 \bottomrule
 \end{longtable}}
@@ -851,7 +860,7 @@ Execution record of the program \texttt{lord\_\allowbreak{}part1\_\allowbreak{}w
 program         lord_part1_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/check_lord_part1.wls
-started (UTC)   2026-12-05T07:21:50Z
+started (UTC)   2026-12-05T08:31:29Z
 run time        2 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    30
@@ -1164,7 +1173,7 @@ Execution record of the program \texttt{lord\_\allowbreak{}part2\_\allowbreak{}w
 program         lord_part2_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/check_lord_part2.wls
-started (UTC)   2026-12-05T07:21:52Z
+started (UTC)   2026-12-05T08:31:31Z
 run time        17 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    16
@@ -1316,8 +1325,8 @@ Execution record of the program \texttt{lord\_\allowbreak{}dictionary\_\allowbre
 program         lord_dictionary_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/check_lord_dictionary.wls
-started (UTC)   2026-12-05T07:22:09Z
-run time        1 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T08:31:48Z
+run time        2 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    9
 output sha256   838ae6c5984818a45a9122c4d12e07d53caaeb7092476ede6b8df88c11a9c2ac
@@ -2385,8 +2394,8 @@ Execution record of the program \texttt{lord\_\allowbreak{}check\_\allowbreak{}r
 program         lord_check_rust
 language        Rust
 command         cd code/rust/lord_check && timeout -k 10 360 cargo run --release -q
-started (UTC)   2026-12-05T07:22:10Z
-run time        1 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T08:31:50Z
+run time        0 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    18
 output sha256   f2e53e90c059026d3989b95165b8cce7f1938460d600d9ef09dcb9157f5f3a4f

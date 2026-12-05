@@ -1108,9 +1108,9 @@ if __name__ == "__main__":
 File `code/python/md2tex.py`:
 
 ```
-lines    480
-bytes    21415
-sha256   a2dca0b1dcf7bec5772d623c8c01eac4e1fefdff799f7e3a1e3057a5567ca92e
+lines    484
+bytes    21866
+sha256   ea54a98dbfa1b8e7992e734fcfd41439ab519225a42f142af241d107d478b18e
 ```
 
 ~~~~
@@ -1232,7 +1232,11 @@ def inline(s: str, where: str) -> str:
     which **bold**, *italic* and [text](url) are translated and specials are
     escaped.
     """
-    pieces = re.split(r"(\$[^$]+\$|`[^`]+`)", s)
+    # A displayed formula $$...$$ that stands inside an item of a list reaches this function as part of the
+    # text of the item.  It must be taken as one piece: if only $...$ were looked for, the second dollar sign
+    # of its opening would be paired with the first of its closing, and every formula after it in the same
+    # item would be taken for text and escaped (this happened in one item of one document until 5 December 2026).
+    pieces = re.split(r"(\$\$.+?\$\$|\$[^$]+\$|`[^`]+`)", s)
     out = []
     bold = False        # ** ... ** may enclose mathematics and code, so the state is kept across the pieces
     for p in pieces:

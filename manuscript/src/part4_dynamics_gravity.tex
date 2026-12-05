@@ -62,12 +62,12 @@ antiparticles, with the energy $2(\epsilon_k+\muN)$ and dark fermion number $-2$
 \emph{pair state}: a momentum of the grid on which the momentum integral is evaluated, together with
 the kind of pair. A pair state is either empty or filled; such a two-state system is a spin
 one-half. Following Anderson~\cite{Anderson1958} define for each $\ell$ a \emph{pseudospin}
-$\vec{\mathsf{s}}_\ell=(\mathsf{s}^x_\ell,\mathsf{s}^y_\ell,\mathsf{s}^z_\ell)$, a vector of length
+$\vec{\mathsf{s}}_\ell=(\mathsf{s}_{\ell,1},\mathsf{s}_{\ell,2},\mathsf{s}_{\ell,3})$, a vector of length
 $\tfrac12$, by
 \begin{equation}
 \begin{aligned}
-\mathsf{s}^x_\ell-i\,\mathsf{s}^y_\ell&=\text{the pair amplitude of the state }\ell,\\
-\mathsf{s}^z_\ell&=\begin{cases}(\text{occupation})-\tfrac12&\text{(particles)},\\[2pt]
+\mathsf{s}_{\ell,1}-i\,\mathsf{s}_{\ell,2}&=\text{the pair amplitude of the state }\ell,\\
+\mathsf{s}_{\ell,3}&=\begin{cases}(\text{occupation})-\tfrac12&\text{(particles)},\\[2pt]
 \tfrac12-(\text{occupation})&\text{(antiparticles)},\end{cases}\\
 \xi_\ell&=\begin{cases}\epsilon_k-\muN&\text{(particles)},\\[2pt]
 -(\epsilon_k+\muN)&\text{(antiparticles)}.\end{cases}
@@ -82,11 +82,11 @@ $\sum_\ell\mathsf{w}_\ell(\dots)$ over the pair states is twice the integral $\i
 quantity over both kinds of pairs (the factor two counts the two spin orders of a pair).
 
 \emph{The equations.} In the mean field the energy is
-$\sum_\ell\mathsf{w}_\ell\,2\xi_\ell\mathsf{s}^z_\ell-|\Delta|^2/\Gpair$, the pair field
+$\sum_\ell\mathsf{w}_\ell\,2\xi_\ell\mathsf{s}_{\ell,3}-|\Delta|^2/\Gpair$, the pair field
 $\Delta=\Delta_1+i\Delta_2$ is
 \begin{equation}
-\Delta_1=\Gpair\sum_\ell\mathsf{w}_\ell\,\mathsf{s}^x_\ell,\qquad
-\Delta_2=-\Gpair\sum_\ell\mathsf{w}_\ell\,\mathsf{s}^y_\ell ,
+\Delta_1=\Gpair\sum_\ell\mathsf{w}_\ell\,\mathsf{s}_{\ell,1},\qquad
+\Delta_2=-\Gpair\sum_\ell\mathsf{w}_\ell\,\mathsf{s}_{\ell,2} ,
 \label{eq:Deltasum}
 \end{equation}
 and each pseudospin turns about its own vector $\vec{\mathsf{b}}_\ell$:
@@ -439,10 +439,13 @@ solving a differential equation: the chemical potential labels the epoch,
 \begin{equation}
 \begin{aligned}
 a_{\mathrm{FL}}(\muN)&=\Big(\frac{\nN(\mu_{\mathrm{ref}})}{\nN(\muN)}\Big)^{1/3},\\
-t(\muN)&=\int_{\muN}^{\mu_{\mathrm{ref}}}\frac{d\nN/d\muN'}{3\,\nN}\,\frac{d\muN'}{\sqrt{\kE\rho_{\mathrm{E}}/3}} ,
+t(\muN)&=\int_{\nN(\muN)}^{\nN(\mu_{\mathrm{ref}})}\frac{d\nN}{3\,\nN\sqrt{\kE\rho_{\mathrm{E}}/3}} ,
 \end{aligned}
 \end{equation}
-with $a_{\mathrm{FL}}=1$ and $t=0$ at the benchmark $\mu_{\mathrm{ref}}=\gqnum{muN}{f1}\,\kmax$.
+with $a_{\mathrm{FL}}=1$ and $t=0$ at the benchmark $\mu_{\mathrm{ref}}=\gqnum{muN}{f1}\,\kmax$. (The
+integral is $\int dt$ with $dt=da_{\mathrm{FL}}/(a_{\mathrm{FL}}H_{\mathrm{FL}})$ and
+$da_{\mathrm{FL}}/a_{\mathrm{FL}}=-d\nN/(3\nN)$; the energy density in it is the one that belongs to the
+density $\nN$ of the integration.)
 Table~\ref{tab:flrw} and Fig.~\ref{fig:flrw} give the result. While the universe expands by a factor of
 ten, $w_{\mathrm{E}}$ falls from $\gqnum{flAw}{f2}$ to $\gqnum{flGw}{f3}$ and keeps falling: at low
 density the superfluid is a non-relativistic Fermi gas, with

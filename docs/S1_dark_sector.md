@@ -1,6 +1,6 @@
 # The dark spinor, its gauge group, its potential, and the two symmetry breakings
 Author: PROJECT gq (prepared for Patrick Lee Nash, Ph.D.)
-Date: 5 December 2026, version 5
+Date: 5 December 2026, version 6
 
 ## 0. What this document is
 
@@ -70,6 +70,12 @@ known example is the approximate ${\rm SU}(2)$ of the Standard Model that keeps 
 | $m_{\mathcal Y}$, $m_{\mathcal Z}$, $m_{\mathcal B}$ | masses of $\mathcal Y^{1,2}_\mu$, of the zeugon, of $\mathcal B_\mu$ |
 | $\hat{\mathcal K}$ | the pair operator (Section 6) |
 | $\alpha_{\rm g}$ | the real parameter (or function) of a phase transformation |
+| $\mathbf g$, $\tilde{\mathbf g}$, $\mathbf e_0$; $M_{\rm LL}(\mathbf g)$ | a unit bi-quaternion, its complex conjugate, the identity; the complex $2\times2$ matrix of determinant 1 that belongs to $\mathbf g$ (Section 3) |
+| $\mathsf L_{\rm LL}(\mathbf g)$, $\mathsf S_{\rm LL}(\mathbf g)$ | the Lorentz matrix of $\mathbf g$; its $4\times4$ matrix on Dirac spinors, ${\rm diag}(M_{\rm LL}(\tilde{\mathbf g}),M_{\rm LL}(\mathbf g))$ |
+| $(\mathbf g,\mathsf a,\mathsf U)$ | an element of the gauge group: a unit bi-quaternion, a translation $\mathsf a^\mu$, a unitary matrix $\mathsf U$ of the compact group (Section 3) |
+| $S_{\rm Lord}$ | the complex $2\times2$ matrix of determinant 1 of Lord's changes of representation (Section 3) |
+| $P_\iota$ | the pseudoscalar densities $\bar\Psi_{\rm ds}i\gamma^{\rm ch}_{\rm LL}\tau_\iota\Psi_{\rm ds}$ of the potential (Section 4) |
+| $\zeta$ | a two-component spinor, with the components $\zeta_\uparrow$, $\zeta_\downarrow$ (Section 6) |
 
 ## 2. Item [1]: the dark spinor
 
@@ -109,21 +115,27 @@ $$G_{\rm gq}=G_{\rm cg}\times G_{\rm ncg},\qquad G_{\rm cg}={\rm SU}(2)_{\rm I}\
 $\mathsf U$ a unitary $2\times2$ matrix of determinant 1; ${\rm U}(1)_{\rm N}$ multiplies $\hat\Psi_{\rm ds}$ by a phase
 $e^{i\alpha_{\rm g}}$. Both are compact.
 
-**The non-compact part.** ${\rm ISL}(2,\mathbb C)$ is the set of pairs $(M,\mathsf a)$ of a complex $2\times2$ matrix $M$ of determinant 1
-and a translation $\mathsf a^\mu$, with the product $(M_1,\mathsf a_1)(M_2,\mathsf a_2)=(M_1M_2,\mathsf L(M_1)\mathsf a_2+\mathsf a_1)$, where
-$\mathsf L(M)$ is the Lorentz matrix of $M$, with the entries $\tfrac12{\rm tr}(\sigma_\mu M\sigma_\nu M^\dagger)$ in row $\mu$ and column $\nu$.
-It is the covering group of the Poincare group (it covers the connected Poincare group twice, $M$ and $-M$ giving the same
-Lorentz matrix); it is non-compact (boosts, translations) and has no faithful unitary representation of finite dimension,
-which is what "non-unitary" means here: on the dark spinor a boost acts by the non-unitary matrix
-$\mathsf S_{\rm LL}\otimes1_2$ with $\mathsf S_{\rm LL}={\rm diag}\big((M^\dagger)^{-1},M\big)$.
+**The non-compact part.** An element of ${\rm SL}(2,\mathbb C)$ is written $M_{\rm LL}(\mathbf g)$: the complex $2\times2$ matrix of
+determinant 1 that belongs to a *unit bi-quaternion* $\mathbf g$ (a quaternion with complex coefficients and norm 1; for this
+document it is enough to know that $M_{\rm LL}(\mathbf g)$ runs once over all complex $2\times2$ matrices of determinant 1 as $\mathbf g$
+runs over the unit bi-quaternions, that $M_{\rm LL}(\mathbf g_1\mathbf g_2)=M_{\rm LL}(\mathbf g_1)M_{\rm LL}(\mathbf g_2)$, and that $\tilde{\mathbf g}$ denotes the unit
+bi-quaternion with $M_{\rm LL}(\tilde{\mathbf g})=(M_{\rm LL}(\mathbf g)^\dagger)^{-1}$). ${\rm ISL}(2,\mathbb C)$ is the set of pairs $(\mathbf g,\mathsf a)$ of such an element
+and a translation $\mathsf a^\mu$, with the product $(\mathbf g_1,\mathsf a_1)(\mathbf g_2,\mathsf a_2)=(\mathbf g_1\mathbf g_2,\mathsf L_{\rm LL}(\mathbf g_1)\mathsf a_2+\mathsf a_1)$, where
+$\mathsf L_{\rm LL}(\mathbf g)$ is the Lorentz matrix of $\mathbf g$, with the entries $\tfrac12{\rm tr}(\sigma_\mu M_{\rm LL}(\mathbf g)\sigma_\nu M_{\rm LL}(\mathbf g)^\dagger)$ in row $\mu$ and
+column $\nu$. It is the covering group of the Poincare group (it covers the connected Poincare group twice, $\mathbf g$ and
+$-\mathbf g$ giving the same Lorentz matrix); it is non-compact (boosts, translations) and has no faithful unitary
+representation of finite dimension, which is what "non-unitary" means here: on the dark spinor a boost acts by the
+non-unitary matrix $\mathsf S_{\rm LL}(\mathbf g)\otimes1_2$ with $\mathsf S_{\rm LL}(\mathbf g)={\rm diag}\big(M_{\rm LL}(\tilde{\mathbf g}),M_{\rm LL}(\mathbf g)\big)$.
 
 **The factor that the task calls XXX.** The author of the task splits the gauge group into the Lorentz group and the
 rest: the whole gauge group is ${\rm SL}(2,\mathbb C)$ combined, as a semidirect product, with a group that he calls XXX. For the
 group chosen here this fixes XXX (check X1, with exact numbers). Write an element of $G_{\rm gq}$ as a triple
-$(M,\mathsf a,\mathsf U)$, with $(M,\mathsf a)$ in ${\rm ISL}(2,\mathbb C)$ and $\mathsf U$ a unitary $2\times2$ matrix of the compact group (a matrix of
-${\rm SU}(2)_{\rm I}$ times a phase of ${\rm U}(1)_{\rm N}$); the product is $(M_1,\mathsf a_1,\mathsf U_1)(M_2,\mathsf a_2,\mathsf U_2)=(M_1M_2,\ \mathsf L(M_1)\mathsf a_2+\mathsf a_1,\ \mathsf U_1\mathsf U_2)$.
-Then (a) the triples $(1,\mathsf a,\mathsf U)$ form a normal subgroup; (b) every element is, in exactly one way, a product
-$(1,\mathsf a,\mathsf U)(M,0,1)$; (c) ${\rm SL}(2,\mathbb C)$ acts on that subgroup by $(1,\mathsf a,\mathsf U)\mapsto(1,\mathsf L(M)\mathsf a,\mathsf U)$. Hence
+$(\mathbf g,\mathsf a,\mathsf U)$, with $(\mathbf g,\mathsf a)$ in ${\rm ISL}(2,\mathbb C)$ and $\mathsf U$ a unitary $2\times2$ matrix of the compact group (a matrix of
+${\rm SU}(2)_{\rm I}$ times a phase of ${\rm U}(1)_{\rm N}$); the product is
+$(\mathbf g_1,\mathsf a_1,\mathsf U_1)(\mathbf g_2,\mathsf a_2,\mathsf U_2)=(\mathbf g_1\mathbf g_2,\ \mathsf L_{\rm LL}(\mathbf g_1)\mathsf a_2+\mathsf a_1,\ \mathsf U_1\mathsf U_2)$.
+Write $\mathbf e_0$ for the identity of the unit bi-quaternions. Then (a) the triples $(\mathbf e_0,\mathsf a,\mathsf U)$ form a normal subgroup;
+(b) every element is, in exactly one way, a product $(\mathbf e_0,\mathsf a,\mathsf U)(\mathbf g,0,1)$; (c) ${\rm SL}(2,\mathbb C)$ acts on that subgroup
+by $(\mathbf e_0,\mathsf a,\mathsf U)\mapsto(\mathbf e_0,\mathsf L_{\rm LL}(\mathbf g)\mathsf a,\mathsf U)$. Hence
 $$G_{\rm gq}={\rm SL}(2,\mathbb C)\ltimes G_{\rm XXX},\qquad G_{\rm XXX}=\mathbb R^{3,1}\times{\rm SU}(2)_{\rm I}\times{\rm U}(1)_{\rm N}:$$
 XXX is the group of the translations together with the compact group, and it is the factor on which the other acts.
 (d) ${\rm SL}(2,\mathbb C)$ itself is not a normal subgroup of $G_{\rm gq}$, so the quotient $G_{\rm gq}/{\rm SL}(2,\mathbb C)$ is a set of cosets and not
@@ -132,9 +144,9 @@ translations and the gauge fields $\mathcal Y^\iota_\mu$, $\mathcal B_\mu$ of th
 
 **Its relation to the gauge theory of gravitation of E. A. Lord.** Lord (1971) obtained general relativity by making
 local the group that he calls the *changes of representation of the Pauli algebra*: the replacements
-$\sigma_\mu\mapsto S\sigma_\mu S^\dagger$ of the four Pauli matrices by a complex $2\times2$ matrix $S$ of determinant 1, which act on a
-Dirac spinor by the matrix ${\rm diag}(S,(S^\dagger)^{-1})$. Comparison with $\mathsf S_{\rm LL}$ shows that this is the Lorentz part
-${\rm SL}(2,\mathbb C)$ of $G_{\rm ncg}$, with Lord's $S$ equal to the upper block $(M^\dagger)^{-1}$ of $\mathsf S_{\rm LL}$. The gauge fields of
+$\sigma_\mu\mapsto S_{\rm Lord}\sigma_\mu S_{\rm Lord}^\dagger$ of the four Pauli matrices by a complex $2\times2$ matrix $S_{\rm Lord}$ of determinant 1, which
+act on a Dirac spinor by the matrix ${\rm diag}(S_{\rm Lord},(S_{\rm Lord}^\dagger)^{-1})$. Comparison with $\mathsf S_{\rm LL}(\mathbf g)$ shows that this is the
+Lorentz part ${\rm SL}(2,\mathbb C)$ of $G_{\rm ncg}$, with Lord's matrix $S_{\rm Lord}$ equal to the upper block $M_{\rm LL}(\tilde{\mathbf g})$ of $\mathsf S_{\rm LL}(\mathbf g)$. The gauge fields of
 $G_{\rm ncg}$ are the fields of gravitation: the spin connection for ${\rm SL}(2,\mathbb C)$ and, for the translations, a field that
 together with the spin connection builds the tetrad. In this document space-time is flat: these fields have their trivial
 values (zero spin connection, unit tetrad) and do not appear in the formulas.
@@ -178,8 +190,8 @@ it is attractive in that channel.
 of fermion fields, and a product of four Grassmann fields has no minimum in the ordinary sense. The hat appears for the
 *order parameter*. Introduce an auxiliary isovector field $\Upsilon^\iota$ (a *Hubbard-Stratonovich* field) through the
 replacement, valid inside the functional integral,
-$$+\frac{G_{\rm P}}{2}X_\iota X_\iota\ \longrightarrow\ -\frac{1}{2G_{\rm P}}\Upsilon^\iota\Upsilon^\iota-\Upsilon^\iota X_\iota,\qquad X_\iota=\bar\Psi_{\rm ds}i\gamma^{\rm ch}_{\rm LL}\tau_\iota\Psi_{\rm ds},$$
-(complete the square: the right side equals $-\tfrac1{2G_{\rm P}}(\Upsilon^\iota+G_{\rm P}X_\iota)^2+\tfrac{G_{\rm P}}2X_\iota X_\iota$, and the Gaussian
+$$+\frac{G_{\rm P}}{2}P_\iota P_\iota\ \longrightarrow\ -\frac{1}{2G_{\rm P}}\Upsilon^\iota\Upsilon^\iota-\Upsilon^\iota P_\iota,\qquad P_\iota=\bar\Psi_{\rm ds}i\gamma^{\rm ch}_{\rm LL}\tau_\iota\Psi_{\rm ds},$$
+(complete the square: the right side equals $-\tfrac1{2G_{\rm P}}(\Upsilon^\iota+G_{\rm P}P_\iota)^2+\tfrac{G_{\rm P}}2P_\iota P_\iota$, and the Gaussian
 integral over $\Upsilon^\iota$ gives a constant). The Lagrangian becomes quadratic in the dark spinor, with the mass matrix
 $m_{\rm ds}1_8+i\gamma^{\rm ch}_{\rm LL}\tau_\iota\Upsilon^\iota$. For a constant $\Upsilon^\iota=(0,0,\upsilon)$ the dark spinor can be
 integrated out exactly; the result is a function $V(\upsilon)$, the *effective potential*, and it is this function that has
@@ -203,7 +215,7 @@ using $\int\frac{d^4k}{(2\pi)^4}=\frac{1}{8\pi^2}\int k^3dk$ for a function of $
 $dV/d\upsilon=0$ gives $\upsilon=0$ or
 $$\frac{1}{G_{\rm P}}=\frac{1}{2\pi^2}\Big[\mathsf k_{\max}^2-M^2\ln\Big(1+\frac{\mathsf k_{\max}^2}{M^2}\Big)\Big],\qquad M^2=m_{\rm ds}^2+\upsilon^2 .$$
 *Derivation.* $\frac{d}{d\upsilon}\ln(1+\frac{\upsilon^2}{k^2+m_{\rm ds}^2})=\frac{2\upsilon}{k^2+M^2}$ and
-$\int_0^{K}\frac{k^3dk}{k^2+M^2}=\tfrac12[K^2-M^2\ln(1+K^2/M^2)]$. The right side decreases as $M$ grows, so a solution
+$\int_0^{\mathsf k_{\max}}\frac{k^3dk}{k^2+M^2}=\tfrac12[\mathsf k_{\max}^2-M^2\ln(1+\mathsf k_{\max}^2/M^2)]$. The right side decreases as $M$ grows, so a solution
 $\upsilon_\star>0$ exists exactly when
 $$G_{\rm P}>G_{\rm crit}=\frac{2\pi^2}{\mathsf k_{\max}^2-m_{\rm ds}^2\ln(1+\mathsf k_{\max}^2/m_{\rm ds}^2)}\qquad\Big(=\frac{2\pi^2}{\mathsf k_{\max}^2}\ \text{for}\ m_{\rm ds}=0\Big).$$
 Below $G_{\rm crit}$ the minimum of $V$ is at $\upsilon=0$ and the symmetry is unbroken; above it, $\upsilon=0$ is a maximum and the
@@ -241,13 +253,13 @@ Two generators are broken; their two Goldstone modes (the fluctuations of $\Upsi
 $\mathcal Y^1_\mu$ and $\mathcal Y^2_\mu$, which become massive (Higgs mechanism, here with a composite order parameter). The
 fluctuation of the magnitude $\upsilon$ is a massive scalar, the *amplitude mode* of the first breaking.
 
-**The mass of the two broken gauge fields.** An axial rotation
-$\hat\Psi_{\rm ds}\mapsto\exp(\tfrac i2\theta\,\gamma^{\rm ch}_{\rm LL}\otimes\tau_3)\hat\Psi_{\rm ds}$ with $\tan\theta=\upsilon_\star/m_{\rm ds}$ turns the mass
+**The mass of the two broken gauge fields.** An axial rotation about the third axis of isospin (generated by
+$\tfrac12\gamma^{\rm ch}_{\rm LL}\otimes\tau_3$), by the angle whose cosine is $m_{\rm ds}/m_\star$ and whose sine is $\upsilon_\star/m_\star$, turns the mass
 matrix into the ordinary mass $m_\star1_8$ (check B3) and turns the generator $T^1_{\rm I}$ into
-$\cos\theta\,T^1_{\rm I}\pm\sin\theta\,\tfrac12\gamma^{\rm ch}_{\rm LL}\otimes\tau_2$ (check B3b): a mixture of a vector generator, whose current is
+$(m_{\rm ds}/m_\star)\,T^1_{\rm I}\pm(\upsilon_\star/m_\star)\,\tfrac12\gamma^{\rm ch}_{\rm LL}\otimes\tau_2$ (check B3b): a mixture of a vector generator, whose current is
 conserved for equal masses and gives no mass, and an axial generator, whose current is not conserved by the mass $m_\star$.
 The gauge-boson mass is the coupling times the decay constant of the axial part:
-$$m_{\mathcal Y}=g_{\rm I}\,\sin\theta\,f(m_\star)=g_{\rm I}\frac{\upsilon_\star}{m_\star}f(m_\star),\qquad
+$$m_{\mathcal Y}=g_{\rm I}\frac{\upsilon_\star}{m_\star}f(m_\star),\qquad
 f(M)^2=\frac{M^2}{4\pi^2}\Big[\ln\Big(1+\frac{\mathsf k_{\max}^2}{M^2}\Big)-\frac{\mathsf k_{\max}^2}{\mathsf k_{\max}^2+M^2}\Big].$$
 The formula for $f$ is the standard one-loop expression for the decay constant in the model of Nambu and Jona-Lasinio,
 for one colour and the same cutoff: $f(M)^2=4M^2\int\frac{d^4k}{(2\pi)^4}(k^2+M^2)^{-2}$. It is written here from the
@@ -281,8 +293,9 @@ $$\hat{\mathcal K}=\hat\Psi^{\mathsf T}_{\rm ds}\big(\mathsf{Sing}\otimes\mathsf
 since $\mathsf E_{\rm LL}\tau_3=-\sigma_1$ pairs the member $(+)$ with the member $(-)$ (the two terms of the sum are equal because
 $\mathsf{Sing}$ is antisymmetric and the fields anticommute). It is a Lorentz scalar (spin $S=0$), has $T^3_{\rm I}=0$ and
 $N_{\rm f}=2$ (check P2), and is unchanged by the axial rotation of Section 5.4 (check B4), so pairing in this channel is
-compatible with the first breaking. For two slow particles, whose Dirac spinors have the form $(\phi,\phi)/\sqrt2$ with a
-two-component $\phi$, the pair is $\psi^{(+)\mathsf T}\mathsf{Sing}\,\psi^{(-)}=-(\phi^{(+)}_\uparrow\phi^{(-)}_\downarrow-\phi^{(+)}_\downarrow\phi^{(-)}_\uparrow)$: antisymmetric in the
+compatible with the first breaking. For two slow particles, whose Dirac spinors have the form $(\zeta,\zeta)/\sqrt2$ with a
+two-component spinor $\zeta=(\zeta_\uparrow,\zeta_\downarrow)$, the pair is
+$\psi^{(+)\mathsf T}\mathsf{Sing}\,\psi^{(-)}=-(\zeta^{(+)}_\uparrow\zeta^{(-)}_\downarrow-\zeta^{(+)}_\downarrow\zeta^{(-)}_\uparrow)$: antisymmetric in the
 two spins, the state of total spin zero (check P4).
 
 **Why the zeugon attracts this pair.** The exchange of one massless vector boson between two slow particles with charges
@@ -359,6 +372,7 @@ repulsion at distances below $1/m_{\mathcal Y}$ matters.
 | the checks P0 to P4, B1 to B4 and X1 | the output of the program of Appendix A.2 |
 | added in version 4 (5 December 2026) | the paragraph of Section 3 on the factor that the task calls XXX, and the check of it (called G1 in version 4, X1 from version 5 on). The author of the task defined XXX on 5 December 2026 (the gauge group is ${\rm SL}(2,\mathbb C)$ combined with XXX); versions 1 to 3 of this document did not mention XXX |
 | changed in version 5 (5 December 2026) | the label of the check of the structure of the gauge group, from G1 to X1, in the text and in the program. Reason: another program of the project, which checks the spinor connection in an expanding universe, labels its six checks G1 to G6, so that the label G1 named two different checks. The check itself, its program lines and its result are unchanged |
+| changed in version 6 (5 December 2026) | letters, so that no letter stands for two things in the project (its rule 8): an element of ${\rm SL}(2,\mathbb C)$ is written with a unit bi-quaternion $\mathbf g$ and its matrix $M_{\rm LL}(\mathbf g)$ (it was a matrix $M$, which is also the letter of a mass); Lord's matrix is $S_{\rm Lord}$ (it was $S$); the pseudoscalar densities are $P_\iota$ (they were $X_\iota$; $X$ is the letter for any matrix); a two-component spinor is $\zeta$ (it was $\phi$, the letter of a scalar field); the angle of the axial rotation of Section 5.4 is given by its cosine and sine (it was $\theta$); the upper limit of one integral is written $\mathsf k_{\max}$ (it was $K$, a frame index). The labels of the figure are now typeset with the symbols of the text (they were plain text), and its legend no longer covers a curve. The numbers that stand inside the figure had been typed by hand in the program (they agreed with its output); the program now writes them itself. No statement and no number changed |
 | the figure | drawn by the program of Appendix A.5 |
 | derived by hand in the text, not by a program | the formulas for $V(\upsilon)$, for the gap equation and for $G_{\rm crit}$ (the programs evaluate them by three different numerical methods and agree); the Coulomb law and its signs |
 | taken from the literature, not re-derived | the formula for the decay constant $f$; the absence of anomalies for vector-like gauge couplings. These, and the works listed under References, are quoted from the assistant's knowledge of the literature; of the works listed only Lord's paper was opened during this work |
@@ -665,7 +679,7 @@ Execution record of the program `dark_algebra_wolfram`:
 program         dark_algebra_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/check_dark_sector.wls
-started (UTC)   2026-12-05T07:22:11Z
+started (UTC)   2026-12-05T08:31:50Z
 run time        1 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    12
@@ -900,7 +914,7 @@ Execution record of the program `dark_breaking_rust`:
 program         dark_breaking_rust
 language        Rust
 command         cd code/rust/dark_breaking && timeout -k 10 360 cargo run --release -q
-started (UTC)   2026-12-05T07:22:12Z
+started (UTC)   2026-12-05T08:31:51Z
 run time        0 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    15
@@ -1057,7 +1071,7 @@ Execution record of the program `dark_breaking_python`:
 program         dark_breaking_python
 language        Python
 command         timeout -k 10 360 python3 code/python/dark_breaking.py
-started (UTC)   2026-12-05T07:22:12Z
+started (UTC)   2026-12-05T08:31:51Z
 run time        0 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    11
@@ -1090,9 +1104,9 @@ Section 5.3.
 File `code/wolfram/dark_breaking.wls`:
 
 ```
-lines    56
-bytes    4460
-sha256   33096b10e0907ad28cffe82c8b657b3dc46a4d6532b8eaa222e5d39d959186fd
+lines    60
+bytes    5245
+sha256   62e093da4a394798f46678988e84d39ae5bb7e62be839728a9dceabd8bb60ac2
 ```
 
 ~~~~
@@ -1142,13 +1156,17 @@ Export["reports/dark/first_breaking_wolfram.tsv",
 (* figure *)
 (* the constants V(0) are computed BEFORE the plot: inside Plot the variable u is a number *)
 v0Below = V0[mds, gBelow]; v0Above = V0[mds, gAbove];
+(* the labels of the figure are typeset with the symbols of the project: k_max in sans-serif, italic letters with roman labels *)
+it[s_] := Style[s, Italic]; kmaxS = Subscript[Style["k", FontFamily -> "Helvetica"], "max"];
 fig = Plot[{10^4 (V[u, mds, gBelow] - v0Below), 10^4 (V[u, mds, gAbove] - v0Above)}, {u, 0.001, 0.6},
    PlotStyle -> {Directive[RGBColor[0, 0.447, 0.698], AbsoluteThickness[2]], Directive[RGBColor[0.835, 0.369, 0], AbsoluteThickness[2], Dashed]},
-   Frame -> True, FrameLabel -> {"order parameter  \[Upsilon] / k_max", "10^4 [V(\[Upsilon]) - V(0)] / k_max^4"},
+   Frame -> True, FrameLabel -> {Row[{"order parameter  ", "\[Upsilon]", " / ", kmaxS}], Row[{Superscript["10", "4"], " [", it["V"], "(", "\[Upsilon]", ") \[Minus] ", it["V"], "(0)] / ", Superscript[kmaxS, "4"]}]},
    PlotRange -> {{0, 0.6}, {-8, 12}}, LabelStyle -> Directive[Black, 13], ImageSize -> 520,
-   PlotLegends -> Placed[LineLegend[{"G_P = 15 / k_max^2  (below G_crit = 20.04): symmetric", "G_P = 30 / k_max^2  (above G_crit): broken"}, LabelStyle -> 11], {0.42, 0.85}],
-   Epilog -> {Black, PointSize[0.018], Point[{N[ups], 10^4 N[depth]}], Text[Style["minimum \[Upsilon]* = 0.425 k_max", 11], {N[ups], 10^4 N[depth] - 1.3}]},
-   PlotLabel -> Style["First breaking: SU(2)_I -> U(1)_cust   (m_ds = 0.05 k_max)", 13, Black]];
+   PlotLegends -> Placed[LineLegend[{Row[{Subscript[it["G"], "P"], " = ", ToString[gBelow], " / ", Superscript[kmaxS, "2"], ": symmetric"}],
+      Row[{Subscript[it["G"], "P"], " = ", ToString[gAbove], " / ", Superscript[kmaxS, "2"], ": broken"}]}, LabelStyle -> 11], {0.78, 0.66}],
+   Epilog -> {Black, PointSize[0.018], Point[{N[ups], 10^4 N[depth]}], Text[Style[Row[{"minimum ", Subscript["\[Upsilon]", "\[Star]"], " = ", ToString[NumberForm[N[ups], {3, 3}]], " ", kmaxS}], 11], {N[ups], 10^4 N[depth] - 1.3}],
+     Text[Style[Row[{"critical coupling ", Subscript[it["G"], "crit"], " = ", ToString[NumberForm[N[gcrit], {4, 2}]], " / ", Superscript[kmaxS, "2"]}], 11], {0.468, 2.4}]},
+   PlotLabel -> Style[Row[{"First breaking: ", Subscript["SU(2)", "I"], " \[Rule] ", Subscript["U(1)", "cust"], "   (", Subscript[it["m"], "ds"], " = ", ToString[N[mds]], " ", kmaxS, ")"}], 13, Black]];
 Export["figures/fig_first_breaking.pdf", fig];
 Export["figures/fig_first_breaking.png", fig, ImageResolution -> 200];
 Print["written figures/fig_first_breaking.pdf and .png"];
@@ -1162,7 +1180,7 @@ Execution record of the program `dark_breaking_wolfram`:
 program         dark_breaking_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/dark_breaking.wls
-started (UTC)   2026-12-05T07:22:12Z
+started (UTC)   2026-12-05T08:31:51Z
 run time        7 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    13

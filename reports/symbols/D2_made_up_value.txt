@@ -1,0 +1,17 @@
+The letters of the mathematics of the document provenance/deviations/D2_made_up_value.md
+10 letters; 13 forms at the base level, 2 forms inside subscripts and superscripts.
+Each entry: the form, and in brackets how often it occurs.
+'base': the letter with what stands in front of it and behind it.
+'script': the letter stands inside the subscript or superscript shown.
+
+Greek Delta, base: \Delta_0 [8]   \Delta [2]   \Delta_0^2 [2]
+Greek Delta, script: \varphi_\Delta [2]
+Greek mu, base: \mu_{\rm N} [2]
+Greek varphi, base: \varphi_\Delta [2]
+Greek xi, base: \xi [2]   \xi^2 [1]
+italic d, base: d [2]
+italic E, base: E [1]   E^3 [1]
+italic t, script: \partial_t [1]
+mathsf J, base: \mathsf J [3]
+mathsf W, base: \mathsf W [1]
+mathsf X, base: \mathsf X [12]

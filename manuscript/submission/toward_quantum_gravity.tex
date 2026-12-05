@@ -483,18 +483,20 @@ $\sigma^\mu=\sigma_\mu$ and their \emph{partners} $\bar\sigma^\mu=(\sigma_0,-\si
 which enter the Dirac matrices~\eqref{eq:gamma} as the two off-diagonal blocks,
 $\gamma^\mu=\bigl(\begin{smallmatrix}0&\sigma^\mu\\ \bar\sigma^\mu&0\end{smallmatrix}\bigr)$. (For any
 $2\times2$ matrix $X$ the partner is $\bar X=-\ELL X^{\mathsf{T}}\ELL$.) Lord~\cite{Lord1971}
-observed that this choice of matrices is not unique. For every complex $2\times2$ matrix $S$ of
-determinant one the matrices
+observed that this choice of matrices is not unique. For every complex $2\times2$ matrix $S_{\mathrm{Lord}}$ of
+determinant one (the label marks an object of his paper) the matrices
 \begin{equation}
-\sigma^\mu\longmapsto S\,\sigma^\mu\,S^\dagger,\qquad
-\bar\sigma^\mu\longmapsto(S^\dagger)^{-1}\,\bar\sigma^\mu\,S^{-1}
+\begin{aligned}
+\sigma^\mu&\longmapsto S_{\mathrm{Lord}}\,\sigma^\mu\,S_{\mathrm{Lord}}^\dagger,\\
+\bar\sigma^\mu&\longmapsto(S_{\mathrm{Lord}}^\dagger)^{-1}\,\bar\sigma^\mu\,S_{\mathrm{Lord}}^{-1}
+\end{aligned}
 \label{eq:changerep}
 \end{equation}
 serve equally well, provided that the upper half $\psi_{\mathrm{L}}$ and the lower half
 $\psi_{\mathrm{R}}$ of a Dirac spinor $\psi$ (its left-handed and its right-handed two-component
-spinor) are replaced by $S\psi_{\mathrm{L}}$ and $(S^\dagger)^{-1}\psi_{\mathrm{R}}$, that is, the
-Dirac spinor by $\mathrm{diag}(S,(S^\dagger)^{-1})\,\psi$. He calls the group of these replacements the group of the
-\emph{changes of representation}. His proposal is to let $S$ depend on the point of space-time, as
+spinor) are replaced by $S_{\mathrm{Lord}}\psi_{\mathrm{L}}$ and $(S_{\mathrm{Lord}}^\dagger)^{-1}\psi_{\mathrm{R}}$, that is, the
+Dirac spinor by $\mathrm{diag}(S_{\mathrm{Lord}},(S_{\mathrm{Lord}}^\dagger)^{-1})\,\psi$. He calls the group of these replacements the group of the
+\emph{changes of representation}. His proposal is to let $S_{\mathrm{Lord}}$ depend on the point of space-time, as
 the phase of a charged field does in electrodynamics, and to ask which auxiliary fields are needed to
 keep the equations invariant. He finds a connection for spinors, a connection for vectors and a field
 of frames, and shows that they obey Einstein's equations. Gravitation is the gauge theory of the
@@ -505,25 +507,25 @@ local changes of representation.
 The group of Lord and the group $\SLtwoC$ of Sec.~\ref{sec:algebra} are the same group, with the
 same actions. Put
 \begin{equation}
-S=\MLL(\tilde{\mathbf{g}})
+S_{\mathrm{Lord}}=\MLL(\tilde{\mathbf{g}})
 \end{equation}
 for a unit bi-quaternion $\mathbf{g}$. This map is an isomorphism of groups, because $\MLL$ respects
 products and complex conjugation of a bi-quaternion does too. Then:
 
 (a) \emph{The actions on spinors agree.} By Eq.~\eqref{eq:gtilde},
-$(S^\dagger)^{-1}=\MLL(\mathbf{g})$, so $\mathrm{diag}(S,(S^\dagger)^{-1})=\SLL(\mathbf{g})$, the
+$(S_{\mathrm{Lord}}^\dagger)^{-1}=\MLL(\mathbf{g})$, so $\mathrm{diag}(S_{\mathrm{Lord}},(S_{\mathrm{Lord}}^\dagger)^{-1})=\SLL(\mathbf{g})$, the
 matrix~\eqref{eq:SLL}.
 
 (b) \emph{A change of representation is the turning of a frame.} Since $\sigma_\mu$ is the matrix
 of the point $\mathbf{f}_\mu$ of the canonical frame,
-$S\sigma_\mu S^\dagger=\MLL(\tilde{\mathbf{g}}\,\mathbf{f}_\mu\,\tilde{\mathbf{g}}^\dagger)$: the
+$S_{\mathrm{Lord}}\sigma_\mu S_{\mathrm{Lord}}^\dagger=\MLL(\tilde{\mathbf{g}}\,\mathbf{f}_\mu\,\tilde{\mathbf{g}}^\dagger)$: the
 new Pauli matrices are the matrices of the frame turned by $\tilde{\mathbf{g}}$. A \emph{local}
 change of representation is a field of frames
 $\mathbf{f}_I(x)=\tilde{\mathbf{g}}(x)\,\mathbf{f}_I\,\tilde{\mathbf{g}}(x)^\dagger$, that is, a
 Lorentz rotation of a frame that varies from point to point.
 
 (c) \emph{The spinor charges turn with the lower block.} By Eq.~\eqref{eq:weyltransf} a spinor
-charge of the Lorentz super-loop is multiplied by $\MLL(\mathbf{g})=(S^\dagger)^{-1}$.
+charge of the Lorentz super-loop is multiplied by $\MLL(\mathbf{g})=(S_{\mathrm{Lord}}^\dagger)^{-1}$.
 
 Each of these statements, and their companions (the group property; the partners; the Dirac
 matrices, with the chirality matrix, which is minus his $\gamma^5$; the Lorentz matrix of his
@@ -542,10 +544,10 @@ statements do not hold as printed. The construction itself is sound: with the co
 every later step goes through. Table~\ref{tab:lord} lists the corrections.
 
 \emph{Local Pauli matrices.} The constant matrices are replaced by four fields $\sigma^I(x)$ that
-change by Eq.~\eqref{eq:changerep} with $S(x)$, and the Dirac matrices $\gamma^I(x)$ are built from
+change by Eq.~\eqref{eq:changerep} with $S_{\mathrm{Lord}}(x)$, and the Dirac matrices $\gamma^I(x)$ are built from
 them. For the relation $\gamma^I\gamma^J+\gamma^J\gamma^I=2\eta^{IJ}1_4$ with the constant
 $\eta^{IJ}$ to hold, which the construction uses later, the $\sigma^I(x)$ cannot be arbitrary
-Hermitian matrices: they must be the matrices of a frame of M31 at each point, $\sigma^I(x)=S(x)\sigma_IS(x)^\dagger$
+Hermitian matrices: they must be the matrices of a frame of M31 at each point, $\sigma^I(x)=S_{\mathrm{Lord}}(x)\,\sigma_I\,S_{\mathrm{Lord}}(x)^\dagger$
 up to a constant Lorentz matrix. (\emph{Proof.} $X\bar X=\det X\,1_2$ for every $2\times2$ matrix, and
 for a Hermitian matrix the determinant is the Minkowski interval, Eq.~\eqref{eq:interval}; so
 $\tfrac12(\sigma^I\bar\sigma^J+\sigma^J\bar\sigma^I)$ is the scalar product~\eqref{eq:frame} of the
@@ -560,8 +562,9 @@ D_I\psi=d_I\psi-\Gamma^{\mathrm{Lord}}_I\,\psi
 \end{equation}
 with a $4\times4$ matrix field $\Gamma^{\mathrm{Lord}}_I$. Under a local change of representation
 $\psi\mapsto\mathsf{S}\psi$, with $\mathsf{S}=\SLL(\mathbf{g}(x))$, the requirement that $D_I\psi$
-change like $\psi$ reads $d_I(\mathsf{S}\psi)-\Gamma'_I\mathsf{S}\psi=\mathsf{S}(d_I\psi-\Gamma^{\mathrm{Lord}}_I\psi)$
-for every $\psi$, hence ([4.31], corrected)
+change like $\psi$ reads
+$d_I(\mathsf{S}\psi)-\Gamma^{\mathrm{Lord}\,\prime}_I\mathsf{S}\psi=\mathsf{S}(d_I\psi-\Gamma^{\mathrm{Lord}}_I\psi)$
+for every $\psi$ (the prime marks the transformed field), hence ([4.31], corrected)
 \begin{equation}
 \Gamma^{\mathrm{Lord}}_I\longmapsto\mathsf{S}\,\Gamma^{\mathrm{Lord}}_I\,\mathsf{S}^{-1}+(d_I\mathsf{S})\,\mathsf{S}^{-1}.
 \label{eq:lordgamma}
@@ -835,7 +838,8 @@ D_\mu v^I&=\partial_\mu v^I+\omega^I{}_{J\mu}v^J,\\
 \end{aligned}
 \end{equation}
 (The second line follows from the requirement $D'_\mu v'^I=\mathsf{L}^I{}_JD_\mu v^J$ for every $v$.)
-The scalar product $\eta_{IJ}v^Iw^J$ must keep its ordinary derivative, which requires
+The square $\eta_{IJ}v^Iv^J$ of a vector does not depend on the frame, so its derivative must be the
+ordinary one, $\partial_\mu(\eta_{IJ}v^Iv^J)=2\eta_{IJ}v^ID_\mu v^J$ for every $v$, which requires
 $\omega_{IJ\mu}=-\omega_{JI\mu}$: six fields for each direction, one for each generator of the Lorentz
 group. For spinors the gauge field is a $4\times4$ matrix $\Omega_\mu$, with
 $D_\mu\Psi=\partial_\mu\Psi+\Omega_\mu\Psi$, fixed by the requirement that the constant matrices
@@ -1561,12 +1565,12 @@ antiparticles, with the energy $2(\epsilon_k+\muN)$ and dark fermion number $-2$
 \emph{pair state}: a momentum of the grid on which the momentum integral is evaluated, together with
 the kind of pair. A pair state is either empty or filled; such a two-state system is a spin
 one-half. Following Anderson~\cite{Anderson1958} define for each $\ell$ a \emph{pseudospin}
-$\vec{\mathsf{s}}_\ell=(\mathsf{s}^x_\ell,\mathsf{s}^y_\ell,\mathsf{s}^z_\ell)$, a vector of length
+$\vec{\mathsf{s}}_\ell=(\mathsf{s}_{\ell,1},\mathsf{s}_{\ell,2},\mathsf{s}_{\ell,3})$, a vector of length
 $\tfrac12$, by
 \begin{equation}
 \begin{aligned}
-\mathsf{s}^x_\ell-i\,\mathsf{s}^y_\ell&=\text{the pair amplitude of the state }\ell,\\
-\mathsf{s}^z_\ell&=\begin{cases}(\text{occupation})-\tfrac12&\text{(particles)},\\[2pt]
+\mathsf{s}_{\ell,1}-i\,\mathsf{s}_{\ell,2}&=\text{the pair amplitude of the state }\ell,\\
+\mathsf{s}_{\ell,3}&=\begin{cases}(\text{occupation})-\tfrac12&\text{(particles)},\\[2pt]
 \tfrac12-(\text{occupation})&\text{(antiparticles)},\end{cases}\\
 \xi_\ell&=\begin{cases}\epsilon_k-\muN&\text{(particles)},\\[2pt]
 -(\epsilon_k+\muN)&\text{(antiparticles)}.\end{cases}
@@ -1581,11 +1585,11 @@ $\sum_\ell\mathsf{w}_\ell(\dots)$ over the pair states is twice the integral $\i
 quantity over both kinds of pairs (the factor two counts the two spin orders of a pair).
 
 \emph{The equations.} In the mean field the energy is
-$\sum_\ell\mathsf{w}_\ell\,2\xi_\ell\mathsf{s}^z_\ell-|\Delta|^2/\Gpair$, the pair field
+$\sum_\ell\mathsf{w}_\ell\,2\xi_\ell\mathsf{s}_{\ell,3}-|\Delta|^2/\Gpair$, the pair field
 $\Delta=\Delta_1+i\Delta_2$ is
 \begin{equation}
-\Delta_1=\Gpair\sum_\ell\mathsf{w}_\ell\,\mathsf{s}^x_\ell,\qquad
-\Delta_2=-\Gpair\sum_\ell\mathsf{w}_\ell\,\mathsf{s}^y_\ell ,
+\Delta_1=\Gpair\sum_\ell\mathsf{w}_\ell\,\mathsf{s}_{\ell,1},\qquad
+\Delta_2=-\Gpair\sum_\ell\mathsf{w}_\ell\,\mathsf{s}_{\ell,2} ,
 \label{eq:Deltasum}
 \end{equation}
 and each pseudospin turns about its own vector $\vec{\mathsf{b}}_\ell$:
@@ -1946,10 +1950,13 @@ solving a differential equation: the chemical potential labels the epoch,
 \begin{equation}
 \begin{aligned}
 a_{\mathrm{FL}}(\muN)&=\Big(\frac{\nN(\mu_{\mathrm{ref}})}{\nN(\muN)}\Big)^{1/3},\\
-t(\muN)&=\int_{\muN}^{\mu_{\mathrm{ref}}}\frac{d\nN/d\muN'}{3\,\nN}\,\frac{d\muN'}{\sqrt{\kE\rho_{\mathrm{E}}/3}} ,
+t(\muN)&=\int_{\nN(\muN)}^{\nN(\mu_{\mathrm{ref}})}\frac{d\nN}{3\,\nN\sqrt{\kE\rho_{\mathrm{E}}/3}} ,
 \end{aligned}
 \end{equation}
-with $a_{\mathrm{FL}}=1$ and $t=0$ at the benchmark $\mu_{\mathrm{ref}}=0.6\,\kmax$.
+with $a_{\mathrm{FL}}=1$ and $t=0$ at the benchmark $\mu_{\mathrm{ref}}=0.6\,\kmax$. (The
+integral is $\int dt$ with $dt=da_{\mathrm{FL}}/(a_{\mathrm{FL}}H_{\mathrm{FL}})$ and
+$da_{\mathrm{FL}}/a_{\mathrm{FL}}=-d\nN/(3\nN)$; the energy density in it is the one that belongs to the
+density $\nN$ of the integration.)
 Table~\ref{tab:flrw} and Fig.~\ref{fig:flrw} give the result. While the universe expands by a factor of
 ten, $w_{\mathrm{E}}$ falls from $0.26$ to $0.006$ and keeps falling: at low
 density the superfluid is a non-relativistic Fermi gas, with
@@ -2247,8 +2254,9 @@ only term that breaks it.}
 \emph{The vacuum.} There are now two order parameters, $\Xi^\iota=-\GP\langle S_\iota\rangle$ and
 $\Upsilon^\iota=-\GP\langle P_\iota\rangle$. The mass matrix of the dark spinor is
 $\mds1_8+1_4\otimes\Xi^\iota\tau_\iota+i\gch\otimes\Upsilon^\iota\tau_\iota$, and it has the two squared
-masses $M_\pm^2=\mds^2+\Xi^2+\Upsilon^2\pm2\,|\mds\vec\Xi-\vec\Xi\times\vec\Upsilon|$, where $\Xi^2$
-and $\Upsilon^2$ are the squared lengths of the two isovectors (check A2). For $\mds=0$ the energy is
+masses $M_\pm^2=\mds^2+|\vec\Xi|^2+|\vec\Upsilon|^2\pm2\,|\mds\vec\Xi-\vec\Xi\times\vec\Upsilon|$, where
+$\vec\Xi$ and $\vec\Upsilon$ are the two isovectors with the components $\Xi^\iota$ and $\Upsilon^\iota$
+(check A2). For $\mds=0$ the energy is
 lowest when the two order parameters are parallel, $\Xi^\iota=\upsilon\cos\alpha_{\mathrm{A}}\,n^\iota$ and
 $\Upsilon^\iota=\upsilon\sin\alpha_{\mathrm{A}}\,n^\iota$ with a unit vector $n^\iota$, and then it does not
 depend on the angle $\alpha_{\mathrm{A}}$: this is the flat direction of the axial symmetry. For
@@ -2722,7 +2730,8 @@ $\gamma^\mu\gamma^\nu+\gamma^\nu\gamma^\mu=2\eta^{\mu\nu}$. The \emph{Dirac matr
 Clifford algebra of Minkowski space.
 
 \emph{Change of representation.} The replacement of the Pauli matrices by
-$S\sigma^\mu S^\dagger$ with a complex matrix $S$ of determinant one, together with the corresponding
+$S_{\mathrm{Lord}}\sigma^\mu S_{\mathrm{Lord}}^\dagger$ with a complex matrix $S_{\mathrm{Lord}}$ of
+determinant one, together with the corresponding
 change of the spinors, Eq.~\eqref{eq:changerep}. It leaves all equations unchanged and is the same
 thing as turning a \emph{frame} of M31.
 
@@ -3006,13 +3015,16 @@ $j,k,l$: indices of the directions of space, $1$ to $3$.\\
 $\iota$: index of the directions of dark isospin, $1$ to $3$.\\
 $p$: index of the octonion units, $0$ to $7$.\\
 $a,b$: components of a column or of a matrix.\\
-$s$; $\uparrow$, $\downarrow$: the spin state of a particle; its two values.\\
+$s$; $\uparrow$, $\downarrow$: the spin state of a particle; its two values. ($S=0$: total spin zero.)\\
 $\ell$: label of a pair state of the superfluid.\\
 $(+)$, $(-)$: the two members of the dark spinor.\\
 $\eta_{\mu\nu}$, $\eta_{IJ}$: the Minkowski metric $\mathrm{diag}(1,-1,-1,-1)$.\\
 $\delta_{ab}$: $1$ if $a=b$, otherwise $0$.\\
 $\delta^3(\vec{x})$: the delta function in three dimensions. $\delta$ in front of a symbol: a small
 change of it.\\
+$d$ in front of a variable: its differential; $d^3k$, $d^4x$: elements of volume. $ds^2$: the line
+element $g_{\mu\nu}dx^\mu dx^\nu$ of a space-time (one symbol).\\
+$O(\cdot)$: terms of the order of the argument.\\
 $\sgn(j,k,l)$: the sign of the permutation of $(1,2,3)$.\\
 $\varepsilon_{\mathrm{LC}}^{IJKL}$: the totally antisymmetric symbol, $\varepsilon_{\mathrm{LC}}^{0123}=+1$.\\
 $X^{\mathsf{T}}$, $X^*$, $X^\dagger$: transpose, complex conjugate, Hermitian conjugate.\\
@@ -3060,7 +3072,8 @@ its right-handed (lower) half.\\
 $\zeta$; $\zeta_\uparrow$, $\zeta_\downarrow$: a generic two-component spinor; its components.\\
 $\psi_{\mathrm{rest}}$, $\psi_{\mathrm{boost}}$: the two Dirac spinors of the example of
 Appendix~\ref{app:examples}.\\
-$S$: the complex $2\times2$ matrix of a change of representation, Eq.~\eqref{eq:changerep}.\\
+$S_{\mathrm{Lord}}$: the complex $2\times2$ matrix of a change of representation,
+Eq.~\eqref{eq:changerep} (the letter $S$ of Ref.~\cite{Lord1971}).\\
 $\SLtwoC$; $\ISLtwoC$: the Lorentz group as complex matrices; the same with the translations.\\
 $\SUI$, $\UN$, $\Ucust$: dark isospin; dark fermion number; the custodial group.\\
 $\Ggq$, $G_{\mathrm{cg}}$, $G_{\mathrm{ncg}}$, $\GXXX$: the gauge group; its compact and non-compact
@@ -3149,7 +3162,9 @@ $V^{\mathrm{X}}_{\mathrm{eff}}$, $\mathcal{L}^{\mathrm{X}}$: effective potential
 the method X (HS, CJT, KS).\\
 $\Delta_{\mathrm{KS}}$, $\mu_{\mathrm{KS}}$: the quantities of the Kohn-Sham scheme.\\
 $\xi_\ell$, $E_\ell$, $\mathsf{w}_\ell$, $\vec{\mathsf{s}}_\ell$, $\vec{\mathsf{b}}_\ell$: energy
-variable, quasi-particle energy, weight, pseudospin and its vector for the pair state $\ell$.\\
+variable, quasi-particle energy, weight, pseudospin (components $\mathsf{s}_{\ell,1}$,
+$\mathsf{s}_{\ell,2}$, $\mathsf{s}_{\ell,3}$) and its vector for the pair state $\ell$; $\xi$ and $E$
+without index: the same for one pair state.\\
 $\Delta_1$, $\Delta_2$: real and imaginary part of the pair field.\\
 $\omega_{\mathrm{osc}}$; $\mathsf{K}_{11}$, $\mathsf{K}_{12}$, $\mathsf{K}_{22}$, $\mathsf{J}$,
 $\mathsf{X}$: frequency; the kernels and sums of Eq.~\eqref{eq:kernels}.\\

@@ -1,0 +1,18 @@
+kind	letter	place	form	count
+Greek	delta	base	\delta	2
+Greek	mu	script	G^\mu	1
+Greek	mu	script	h_a{}^\mu	1
+Greek	nu	script	G^\mu{}_\nu	1
+Greek	rho	script	d_\rho	1
+italic	a	script	h_a	1
+italic	d	base	d_\rho	1
+italic	G	base	G^\mu{}_\nu	1
+italic	h	base	\delta h	2
+italic	h	base	h_0	2
+italic	h	base	h_0^{-1}	2
+italic	h	base	h	1
+italic	h	base	h^{-1}	1
+italic	h	base	h_a{}^\mu	1
+italic	n	script	)^n	1
+italic	n	script	\sum_{n=0}	1
+italic	x	base	x	4

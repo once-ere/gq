@@ -116,7 +116,11 @@ def inline(s: str, where: str) -> str:
     which **bold**, *italic* and [text](url) are translated and specials are
     escaped.
     """
-    pieces = re.split(r"(\$[^$]+\$|`[^`]+`)", s)
+    # A displayed formula $$...$$ that stands inside an item of a list reaches this function as part of the
+    # text of the item.  It must be taken as one piece: if only $...$ were looked for, the second dollar sign
+    # of its opening would be paired with the first of its closing, and every formula after it in the same
+    # item would be taken for text and escaped (this happened in one item of one document until 5 December 2026).
+    pieces = re.split(r"(\$\$.+?\$\$|\$[^$]+\$|`[^`]+`)", s)
     out = []
     bold = False        # ** ... ** may enclose mathematics and code, so the state is kept across the pieces
     for p in pieces:

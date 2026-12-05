@@ -46,14 +46,16 @@ ok = Abs[d0 - 0.0943713398] < 10^-7 && Abs[d0cjt - d0] < 10^-5 && Abs[vHS[d0] + 
 Print["AGREES WITH THE RUST PROGRAM: ", ok];
 Export["reports/superfluid/results_wolfram.tsv", Join[{{"quantity", "value"}}, Map[{#[[1]], ToString[#[[2]], InputForm]} &, rows],
    {{"largest difference from the Rust table", ToString[maxDiff, InputForm]}, {"agrees with the Rust values (1 = yes)", If[ok, 1, 0]}}], "TSV"];
+(* the labels of the figure are typeset with the symbols of the project: k_max in sans-serif, italic letters with roman labels *)
+it[s_] := Style[s, Italic]; kmaxS = Subscript[Style["k", FontFamily -> "Helvetica"], "max"];
 fig = ListLinePlot[{Transpose[{tab[[All, 1]], 10^4 tab[[All, 2]]}], Transpose[{tab[[All, 1]], 10^4 tab[[All, 3]]}], Transpose[{tab[[All, 1]], 10^4 tab[[All, 4]]}]},
    PlotStyle -> {Directive[RGBColor[0, 0.447, 0.698], AbsoluteThickness[2]], Directive[RGBColor[0.835, 0.369, 0], AbsoluteThickness[2], Dashed],
      Directive[RGBColor[0, 0.62, 0.451], AbsoluteThickness[2], DotDashed]},
-   Frame -> True, FrameLabel -> {"pair field  |\[CapitalDelta]| / k_max", "10^4 V(|\[CapitalDelta]|) / k_max^4"},
+   Frame -> True, FrameLabel -> {Row[{"pair field  |", "\[CapitalDelta]", "| / ", kmaxS}], Row[{Superscript["10", "4"], " ", Subscript[it["V"], "eff"], "(|", "\[CapitalDelta]", "|) / ", Superscript[kmaxS, "4"]}]},
    PlotRange -> {{0, 0.3}, {-2.5, 6}}, LabelStyle -> Directive[Black, 13], ImageSize -> 520,
-   PlotLegends -> Placed[LineLegend[{"HS (fixed \[Mu]_N)", "CJT (fixed \[Mu]_N)", "KS (fixed density n_N)"}, LabelStyle -> 12], {0.3, 0.8}],
-   Epilog -> {Black, PointSize[0.016], Point[{d0, 10^4 vHS[d0]}], Text[Style["HS and CJT stationary point |\[CapitalDelta]| = 0.0944 k_max", 11], {0.19, -2.1}]},
-   PlotLabel -> Style["Effective potentials of the pair field (G_pair = 12/k_max^2, \[Mu]_N = 0.6 k_max)", 12, Black]];
+   PlotLegends -> Placed[LineLegend[{Row[{"HS (fixed ", Subscript["\[Mu]", "N"], ")"}], Row[{"CJT (fixed ", Subscript["\[Mu]", "N"], ")"}], Row[{"KS (fixed density ", Subscript[it["n"], "N"], ")"}]}, LabelStyle -> 12], {0.3, 0.8}],
+   Epilog -> {Black, PointSize[0.016], Point[{d0, 10^4 vHS[d0]}], Text[Style[Row[{"HS and CJT stationary point |", "\[CapitalDelta]", "| = ", ToString[NumberForm[d0, {3, 4}]], " ", kmaxS}], 11], {0.19, -2.1}]},
+   PlotLabel -> Style[Row[{"Effective potentials of the pair field (", Subscript[it["G"], "pair"], " = 12/", Superscript[kmaxS, "2"], ", ", Subscript["\[Mu]", "N"], " = 0.6 ", kmaxS, ")"}], 12, Black]];
 Export["figures/fig_superfluid_potentials.pdf", fig];
 Export["figures/fig_superfluid_potentials.png", fig, ImageResolution -> 200];
 Print["written figures/fig_superfluid_potentials.pdf and .png"];

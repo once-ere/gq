@@ -1,0 +1,264 @@
+The letters of the mathematics of the document docs/S8_gravity.md
+89 letters; 393 forms at the base level, 329 forms inside subscripts and superscripts.
+Each entry: the form, and in brackets how often it occurs.
+'base': the letter with what stands in front of it and behind it.
+'script': the letter stands inside the subscript or superscript shown.
+
+Greek alpha, base: \alpha_{\mathcal Z} [5]   \alpha_{\rm g} [2]
+Greek alpha, script: e^{i\alpha_{\rm g}(x)} [1]
+Greek Delta, base: \Delta_0 [7]   \Delta_0^2 [2]
+Greek Delta, script: \varphi_\Delta [9]
+Greek delta, base: \delta [6]   \delta^3 [5]
+Greek epsilon, base: \epsilon_k [4]
+Greek eta, base: \eta_{IJ} [7]   \eta^{IJ} [2]   \eta_{IK} [2]   \eta^{IK} [1]   \eta^{JK}
+      [1]
+Greek Gamma, base: \Gamma^\rho{}_{\mu\nu} [4]   \Gamma^{\rm Lord}_\mu [4]   \Gamma^{\rm
+      Lord}_I [3]   \Gamma^\rho{}_{\nu\mu} [2]   \Gamma^\lambda{}_{\nu\mu} [1]
+      \Gamma^\mu{}_{\lambda\mu} [1]   \Gamma^\nu{}_{\lambda\mu} [1]   \Gamma_a [1]
+Greek gamma, base: \gamma^\mu [36]   \gamma^I [21]   \gamma^J [16]   \gamma^{\rm ch} [13]
+      \gamma^K [12]   \gamma^\nu [10]   \gamma^0 [9]   \gamma_I [4]   \gamma^j [3]
+      \gamma^{JK}_{\rm Lord} [3]   \gamma_\mu [3]   \gamma^1 [2]   \gamma^2 [2]   \gamma^3
+      [2]   \gamma^\kappa [2]   \gamma^\rho [2]   \gamma_\nu [2]   \gamma^0_{\rm LL} [1]
+      \gamma^I_{\rm LL} [1]   \gamma^J_{\rm LL} [1]   \gamma^\lambda [1]   \gamma^j_{\rm LL}
+      [1]   \gamma_L [1]
+Greek iota, base: \iota [2]   \iota' [1]   \iota'' [1]
+Greek iota, script: \mathcal Y^\iota [11]   P_\iota [6]   \tau_\iota [5]   T^\iota [4]
+      \sum_\iota [4]   X_\iota [1]   \mathcal Y^{\iota''} [1]   \mathcal Y^{\iota'} [1]
+      \mathcal Y^{\iota\,\mu\nu} [1]
+Greek kappa, base: \kappa_{\rm E} [30]   \kappa [2]
+Greek kappa, script: R_{\kappa\nu} [2]   \gamma^\kappa [2]   R^\rho{}_{\kappa\mu\nu} [1]
+      R^\rho{}_{\kappa\rho\nu} [1]   R_{\mu\nu\rho\kappa} [1]   R_{\rho\kappa\mu\nu} [1]
+      \mathfrak e^J{}_\kappa [1]   \partial_\kappa [1]   g^{\kappa\nu} [1]   g^{\rho\kappa}
+      [1]   g_{\kappa\mu} [1]   g_{\kappa\nu} [1]
+Greek lambda, base: \lambda [2]   \lambda_{\rm gr} [1]
+Greek lambda, script: e^{-\lambda_{\rm gr}} [3]   \Gamma^\lambda [1]
+      \Gamma^\mu{}_{\lambda\mu} [1]   \Gamma^\nu{}_{\lambda\mu} [1]   \gamma^\lambda [1]
+      \mathcal D_\lambda [1]   \partial_\lambda [1]
+Greek mu, base: \mu_{\rm N} [32]   \mu_{\rm c} [10]   \mu [4]   \mu_{\rm ref} [3]   \mu_{\rm
+      N}' [1]   \mu_{\rm N}^2 [1]   \partial\mu_{\rm N} [1]
+Greek mu, script: \partial_\mu [48]   \gamma^\mu [36]   \Omega_\mu [28]   \mathcal D_\mu
+      [23]   g_{\mu\nu} [12]   \mathfrak e^I{}_\mu [10]   D_\mu [9]   \mathfrak b^I{}_\mu
+      [9]   \mathfrak e_I{}^\mu [9]   \Theta_{\mu\nu} [8]   \mathcal A_\mu [8]
+      \omega^I{}_{J\mu} [8]   \mathcal B_\mu [7]   \omega_{IJ\mu} [7]   \omega^K{}_{J\mu}
+      [6]   g^{\mu\nu} [6]   \mathcal B_{\mu\nu} [5]   \mathcal Y^\iota_\mu [5]   \mathcal
+      Y^\iota_{\mu\nu} [5]   \nabla_\mu [5]   R^I{}_{J\mu\nu} [4]   \Gamma^\rho{}_{\mu\nu}
+      [4]   \Gamma^{\rm Lord}_\mu [4]   k_\mu [4]   \Omega'_\mu [3]   \gamma_\mu [3]   u_\mu
+      [3]   v^\mu [3]   R_{IJ\mu\nu} [2]   \Gamma^\rho{}_{\nu\mu} [2]   \delta g^{\mu\nu}
+      [2]   \mathcal A'_\mu [2]   \mathfrak e^J{}_\mu [2]   \mathfrak e_K{}^\mu [2]
+      \omega^{\rm LC}_{IJ\mu} [2]   \omega_{JI\mu} [2]   u^\mu [2]   x^\mu [2]   D'_\mu [1]
+      R^K{}_{J\mu\nu} [1]   R^\rho{}_{\kappa\mu\nu} [1]   R_{\mu\nu\rho\kappa} [1]
+      R_{\mu\nu} [1]   R_{\rho\kappa\mu\nu} [1]   \Gamma^\lambda{}_{\nu\mu} [1]   \Gamma^\mu
+      [1]   \Gamma^\mu{}_{\lambda\mu} [1]   \Gamma^\nu{}_{\lambda\mu} [1]   \int_{n_{\rm
+      N}(\mu_{\rm N})} [1]   \int_{n_{\rm N}(\mu_{\rm N})}^{n_{\rm N}(\mu_{\rm ref})} [1]
+      \mathcal B'_\mu [1]   \mathcal B^{\mu\nu} [1]   \mathcal D'_\mu [1]   \mathcal
+      T^\rho{}_{\mu\nu} [1]   \mathcal T^\rho{}_{\nu\mu} [1]   \mathcal Y^3_\mu [1]
+      \mathcal Y^{\iota'}_\mu [1]   \mathcal Y^{\iota\,\mu\nu} [1]   \mathcal Z_\mu [1]
+      \mathfrak e'^I{}_\mu [1]   \mathfrak e^K{}_\mu [1]   \omega'^I{}_{J\mu} [1]
+      \omega^I{}_{K\mu} [1]   \omega^K{}_{L\mu} [1]   \omega_I{}^K{}_\mu [1]   \partial
+      g^{\mu\nu} [1]   \partial x^\mu [1]   a^{\rm Lord}_{\mu IJ} [1]   g_{\kappa\mu} [1]
+Greek nu, base: \nu [2]
+Greek nu, script: g_{\mu\nu} [12]   \gamma^\nu [10]   \mathcal D_\nu [10]   \Theta_{\mu\nu}
+      [8]   \partial_\nu [7]   g^{\mu\nu} [6]   \mathcal B_{\mu\nu} [5]   \mathcal
+      Y^\iota_{\mu\nu} [5]   R^I{}_{J\mu\nu} [4]   \Gamma^\rho{}_{\mu\nu} [4]   \mathfrak
+      e^I{}_\nu [3]   \mathfrak e^J{}_\nu [3]   D_\nu [2]   R_{IJ\mu\nu} [2]   R_{\kappa\nu}
+      [2]   \Gamma^\rho{}_{\nu\mu} [2]   \delta g^{\mu\nu} [2]   \gamma_\nu [2]
+      \omega^I{}_{J\nu} [2]   R^K{}_{J\mu\nu} [1]   R^\rho{}_{\kappa\mu\nu} [1]
+      R^\rho{}_{\kappa\rho\nu} [1]   R_{\mu\nu\rho\kappa} [1]   R_{\mu\nu} [1]
+      R_{\rho\kappa\mu\nu} [1]   \Gamma^\lambda{}_{\nu\mu} [1]   \Gamma^\nu [1]   \mathcal
+      B^{\mu\nu} [1]   \mathcal B_\nu [1]   \mathcal T^\rho{}_{\mu\nu} [1]   \mathcal
+      T^\rho{}_{\nu\mu} [1]   \mathcal Y^\iota_\nu [1]   \mathcal Y^{\iota''}_\nu [1]
+      \mathcal Y^{\iota\,\mu\nu} [1]   \mathfrak b^I{}_\nu [1]   \omega^I{}_{K\nu} [1]
+      \omega^K{}_{J\nu} [1]   \partial g^{\mu\nu} [1]   g^{\kappa\nu} [1]   g_{\kappa\nu}
+      [1]   u_\nu [1]   x^\nu [1]
+Greek Omega, base: \Omega_\mu [27]   \Omega_K [4]   \Omega'_\mu [3]   \Omega_j [2]
+      \Omega_\mu^\dagger [1]   \Omega_t [1]
+Greek omega, base: \omega^I{}_{J\mu} [8]   \omega [7]   \omega_{IJ\mu} [7]
+      \omega^K{}_{J\mu} [6]   \omega' [3]   \omega_{IJK} [3]   \omega^I{}_{J\nu} [2]
+      \omega^{\rm LC}_{IJ\mu} [2]   \omega_{JI\mu} [2]   \omega'^I{}_{J\mu} [1]
+      \omega^0{}_{jj} [1]   \omega^I{}_{K\mu} [1]   \omega^I{}_{K\nu} [1]
+      \omega^K{}_{J\nu} [1]   \omega^K{}_{L\mu} [1]   \omega^j{}_{0j} [1]
+      \omega_I{}^K{}_\mu [1]
+Greek Phi, base: \Phi_{\rm gr}' [4]   \Phi_{\rm gr} [1]
+Greek Phi, script: e^{-\Phi_{\rm gr}} [2]   e^{\Phi_{\rm gr}(0)} [2]   e^{-\Phi_{\rm gr}(r)}
+      [1]   e^{2\Phi_{\rm gr}(r)} [1]   e^{\Phi_{\rm gr}(r)} [1]   e^{\Phi_{\rm gr}} [1]
+Greek phi, base: \phi_{\rm sph} [3]   \partial\phi_{\rm sph} [1]   \phi [1]   \phi_{\rm
+      sph}^2 [1]
+Greek pi, base: \pi [12]   \pi^2 [2]
+Greek Psi, base: \Psi [66]   \bar\Psi [23]   \partial\bar\Psi [6]   \Psi' [5]   \Psi^\dagger
+      [3]   \delta\bar\Psi [2]   \hat\Psi_{\rm ds} [1]
+Greek Psi, script: \mathcal L_\Psi [4]
+Greek psi, base: \psi [10]   \bar\psi [2]
+Greek rho, base: \rho_{\rm E} [23]   \rho_{\rm vac} [4]   \delta\rho_{\rm vac} [2]
+      \dot\rho_{\rm E} [2]   \rho [2]
+Greek rho, script: \Gamma^\rho [6]   \mathfrak e^I{}_\rho [3]   R^\rho [2]   \gamma^\rho [2]
+      \mathcal T^\rho [2]   R^\rho{}_{\kappa\rho\nu} [1]   R_{\mu\nu\rho\kappa} [1]
+      R_{\rho\kappa\mu\nu} [1]   \mathfrak e_I{}^\rho [1]   g^{\rho\kappa} [1]
+Greek sigma, base: \sigma_j [4]   \vec\sigma_{(+)} [3]   \vec\sigma_{(-)} [3]   \sigma [1]
+      \sigma_0 [1]   \sigma_1 [1]   \sigma_2 [1]   \sigma_3 [1]   \sigma_I [1]   \sigma_J
+      [1]   \vec\sigma [1]   \vec\sigma_{(\pm)} [1]
+Greek tau, base: \tau_\iota [5]   \tau_3 [3]
+Greek Theta, base: \Theta_{\mu\nu} [8]   \Theta_{tt} [1]
+Greek theta, base: \theta_{\rm sph} [7]   \partial\theta_{\rm sph} [1]   \theta [1]
+      \theta_{\rm sph}^2 [1]
+Greek upsilon, base: \upsilon_\star [5]   \upsilon_\star^2 [1]
+Greek varepsilon, base: \varepsilon_{\rm LC}^{IJKL} [4]   \varepsilon_{{\rm LC}\,IJKL} [2]
+      \varepsilon_{\rm LC}^{0123} [1]   \varepsilon_{{\rm LC}\,0123} [1]
+Greek varphi, base: \varphi_\Delta [9]
+Greek xi, base: \xi^\mp_k [3]   \xi^+_k [2]   \xi^-_k [2]
+Greek zeta, base: \zeta [7]   \zeta^\dagger [2]
+sign hbar, base: \hbar [2]
+sign nabla, base: \nabla_\mu [5]
+italic a, base: a_{\rm FL} [16]   \dot a_{\rm FL} [3]   a^{\rm Lord}_{IJK} [3]   \ddot
+      a_{\rm FL} [2]   a_{\rm FL}^3 [2]   a_{\rm FL}^{-2} [2]   a [1]   a^{\rm Lord}_{IKJ}
+      [1]   a^{\rm Lord}_{\mu IJ} [1]   a_{\rm FL}^{-3/2} [1]   a_{\rm FL}^{-3} [1]
+      a_{abc} [1]
+italic a, script: \Gamma_a [1]   a_{abc} [1]
+italic b, base: b [1]
+italic b, script: a_{abc} [1]
+italic c, base: \hat c^{(\pm)}_{\vec k,s} [2]   c [2]   c_{\rm s}^2 [2]   \hat c^{(+)}_{\vec
+      k,\downarrow} [1]   \hat c^{(+)}_{\vec k,\uparrow} [1]   \hat c^{(-)}_{-\vec
+      k,\downarrow} [1]   \hat c^{(-)}_{-\vec k,\uparrow} [1]   c_{\rm s} [1]
+italic c, script: a_{abc} [1]
+italic D, base: D_\mu [9]   D_I [2]   D_\nu [2]   D'_\mu [1]
+italic d, base: d [42]   d^4 [5]   d_I [3]
+italic E, base: E [4]   E^+_k [3]   E^-_k [3]   E^\mp_k [2]
+italic E, script: e^{-iEt} [1]
+italic e, base: e^{-\lambda_{\rm gr}} [3]   e^{-\Phi_{\rm gr}} [2]   e^{\Phi_{\rm gr}(0)}
+      [2]   e^{-0.5\,\mathsf k_{\max}/\mathsf k_{\rm F}} [1]   e^{-\Phi_{\rm gr}(r)} [1]
+      e^{-iEt} [1]   e^{2\Phi_{\rm gr}(r)} [1]   e^{\Phi_{\rm gr}(r)} [1]   e^{\Phi_{\rm
+      gr}} [1]   e^{i\alpha_{\rm g}(x)} [1]
+italic G, base: G_{\rm Newton} [16]   G_{\rm P} [8]   G_{\rm gq} [8]   G_{\rm XXX} [7]
+      G_{\rm pair} [5]   G_{\rm pair}^{\rm torsion} [2]   G^{\rm torsion}_{\rm pair} [1]
+      G_{\rm Newton}^{-1/2} [1]   G_{\rm P}^2 [1]
+italic g, base: g_{\mu\nu} [12]   g_{\rm N} [8]   g^{\mu\nu} [6]   g_{\rm I} [6]   g_{\rm
+      Lord} [4]   \delta g^{\mu\nu} [2]   g_{\rm I}^2 [2]   g_{\rm N}^2 [2]   \partial
+      g^{\mu\nu} [1]   g [1]   g^{\kappa\nu} [1]   g^{\rho\kappa} [1]   g_{\kappa\mu} [1]
+      g_{\kappa\nu} [1]
+italic H, base: H_{\rm FL} [10]   H_{\rm FL}^2 [4]   H_1 [1]   H_2 [1]
+italic I, base: I [4]   I_1 [4]   I_1^2 [4]
+italic I, script: \gamma^I [22]   \mathfrak e^I [16]   \omega^I [12]   \mathfrak b^I [10]
+      \mathfrak e_I [10]   \mathcal X^I [8]   \mathfrak K_{IJK} [8]   \eta_{IJ} [7]
+      \mathsf L^I [7]   \omega_{IJ\mu} [7]   v^I [7]   \mathcal J_{\rm ax}^I [6]   \mathcal
+      D_I [5]   \mathcal J_{{\rm ax}\,I} [5]   R^I [4]   \gamma_I [4]   \mathsf a^I [4]
+      \varepsilon_{\rm LC}^{IJKL} [4]   \Gamma^{\rm Lord}_I [3]   \omega_{IJK} [3]   a^{\rm
+      Lord}_{IJK} [3]   d_I [3]   D_I [2]   R_{IJ\mu\nu} [2]   \eta^{IJ} [2]   \eta_{IK} [2]
+      \mathcal D'_I [2]   \mathcal T_{IJK} [2]   \mathfrak K^I [2]   \omega^{\rm LC}_{IJ\mu}
+      [2]   \omega_{JI\mu} [2]   \varepsilon_{{\rm LC}\,IJKL} [2]   v'^I [2]   )^J{}_I [1]
+      \eta^{IK} [1]   \mathcal J^I [1]   \mathfrak K^I{}_{LI} [1]   \mathfrak K^{IJK} [1]
+      \mathfrak K^{LJ}{}_I [1]   \mathfrak K_{IKJ} [1]   \mathfrak K_{JIK} [1]   \mathfrak
+      e'^I [1]   \omega'^I [1]   \omega_I [1]   \sigma_I [1]   a^{\rm Lord}_{IKJ} [1]
+      a^{\rm Lord}_{\mu IJ} [1]
+italic i, base: i [37]
+italic i, script: e^{-iEt} [1]   e^{i\alpha_{\rm g}(x)} [1]
+italic J, base: J [4]
+italic J, script: \gamma^J [17]   \mathfrak K_{IJK} [8]   \omega^I{}_{J\mu} [8]   \eta_{IJ}
+      [7]   \omega_{IJ\mu} [7]   \mathfrak e^J [6]   \omega^K{}_{J\mu} [6]   v^J [6]
+      \mathsf L^I{}_J [5]   R^I{}_{J\mu\nu} [4]   \varepsilon_{\rm LC}^{IJKL} [4]
+      \gamma^{JK} [3]   \mathcal X^J [3]   \omega_{IJK} [3]   a^{\rm Lord}_{IJK} [3]
+      R_{IJ\mu\nu} [2]   \eta^{IJ} [2]   \mathcal T_{IJK} [2]   \mathfrak K^{LJ} [2]
+      \omega^I{}_{J\nu} [2]   \omega^{\rm LC}_{IJ\mu} [2]   \omega_{JI\mu} [2]
+      \varepsilon_{{\rm LC}\,IJKL} [2]   )^J [1]   )^K{}_J [1]   )^L{}_J [1]
+      R^K{}_{J\mu\nu} [1]   \eta^{JK} [1]   \mathcal D_J [1]   \mathfrak K^I{}_{LJ} [1]
+      \mathfrak K^{IJK} [1]   \mathfrak K^{LJ}{}_J [1]   \mathfrak K_{IKJ} [1]   \mathfrak
+      K_{JIK} [1]   \mathsf a^J [1]   \omega'^I{}_{J\mu} [1]   \omega^K{}_{J\nu} [1]
+      \sigma_J [1]   a^{\rm Lord}_{IKJ} [1]   a^{\rm Lord}_{\mu IJ} [1]
+italic j, base: j [1]
+italic j, script: \gamma^j [4]   \sigma_j [4]   \Omega_j [2]   \omega^0{}_{jj} [2]   \mathbf
+      e_j [1]   \mathfrak e^j [1]   \mathfrak e^j{}_j [1]   \omega^j [1]   \omega^j{}_{0j}
+      [1]   \partial_j [1]   x_j [1]
+italic K, base: K [3]
+italic K, script: \gamma^K [12]   \mathfrak K_{IJK} [8]   \omega^K [8]   \Omega_K [4]
+      \varepsilon_{\rm LC}^{IJKL} [4]   \gamma^{JK} [3]   \omega_{IJK} [3]   a^{\rm
+      Lord}_{IJK} [3]   \eta_{IK} [2]   \mathcal T_{IJK} [2]   \mathfrak e_K [2]   \mathsf
+      L^I{}_K [2]   \varepsilon_{{\rm LC}\,IJKL} [2]   )^K [1]   R^K [1]   \eta^{IK} [1]
+      \eta^{JK} [1]   \mathfrak K^{IJK} [1]   \mathfrak K_{IKJ} [1]   \mathfrak K_{JIK} [1]
+      \mathfrak e^K [1]   \omega^I{}_{K\mu} [1]   \omega^I{}_{K\nu} [1]   \omega_I{}^K [1]
+      a^{\rm Lord}_{IKJ} [1]
+italic k, base: k [6]   k^2 [4]   k_\mu [4]   \vec k [2]
+italic k, script: \int_k [6]   \epsilon_k [4]   E^+_k [3]   E^-_k [3]   \xi^\mp_k [3]
+      E^\mp_k [2]   \hat c^{(\pm)}_{\vec k,s} [2]   \xi^+_k [2]   \xi^-_k [2]   \hat
+      c^{(+)}_{\vec k,\downarrow} [1]   \hat c^{(+)}_{\vec k,\uparrow} [1]   \hat
+      c^{(-)}_{-\vec k,\downarrow} [1]   \hat c^{(-)}_{-\vec k,\uparrow} [1]   \sum_{\vec k}
+      [1]
+italic L, base: L [2]
+italic L, script: \varepsilon_{\rm LC}^{IJKL} [4]   \mathcal J_{\rm ax}^L [2]   \mathcal
+      J_{{\rm ax}\,L} [2]   \mathfrak K^{LJ} [2]   \varepsilon_{{\rm LC}\,IJKL} [2]   )^L
+      [1]   \gamma_L [1]   \mathfrak K^I{}_{LI} [1]   \mathfrak K^I{}_{LJ} [1]
+      \omega^K{}_{L\mu} [1]
+italic M, base: M_{\rm LL} [14]   M_{\rm Pl} [11]   M_{\rm ball} [9]   M_{\rm Pl}^3 [8]
+      M_{\max} [3]   M [2]   M_{\rm Pl}^2 [1]
+italic m, base: m_\star^2 [18]   m_\star [11]   m_{\rm gr} [11]   m_{\rm ds} [8]   m^2 [1]
+      m_{\rm ds}^2 [1]   m_{\rm gr}' [1]
+italic N, base: N [1]
+italic n, base: n_{\rm N} [19]   n [2]
+italic n, script: 1_n [1]   \int_{n_{\rm N}(\mu_{\rm N})} [1]   \int_{n_{\rm N}(\mu_{\rm
+      N})}^{n_{\rm N}(\mu_{\rm ref})} [1]
+italic P, base: P_{\rm E} [28]   P_\iota [3]   P_\iota^2 [3]   \hat P [3]   P_{\rm E}' [1]
+      \hat P^\dagger [1]
+italic R, base: R [16]   R_{\rm ball} [6]   R^I{}_{J\mu\nu} [4]   R_{IJ\mu\nu} [2]
+      R_{\kappa\nu} [2]   R_{\rm ball}^3 [2]   R^K{}_{J\mu\nu} [1]   R^\rho{}_{\kappa\mu\nu}
+      [1]   R^\rho{}_{\kappa\rho\nu} [1]   R_{\mu\nu\rho\kappa} [1]   R_{\mu\nu} [1]
+      R_{\rho\kappa\mu\nu} [1]
+italic r, base: r [28]   \vec r [7]   r^2 [4]   r^3 [2]
+italic r, script: \partial_r [1]   e^{-\Phi_{\rm gr}(r)} [1]   e^{2\Phi_{\rm gr}(r)} [1]
+      e^{\Phi_{\rm gr}(r)} [1]
+italic S, base: S [2]   S_{\rm Lord} [2]
+italic s, base: s^2 [3]   s [1]
+italic s, script: \hat c^{(\pm)}_{\vec k,s} [2]
+italic T, base: T^\iota_{\rm I} [4]   T [1]
+italic t, base: t [10]   t^2 [2]
+italic t, script: \partial_t [4]   \Theta_{tt} [2]   \Omega_t [1]   \mathfrak e^0{}_t [1]
+      e^{-iEt} [1]
+italic u, base: u_\mu [3]   u^\mu [2]   u_\nu [1]
+italic V, base: V_{\rm ds} [9]   \partial V_{\rm ds} [6]   V_{\rm c} [4]   V_{\rm torsion}
+      [2]
+italic v, base: v [7]   v^I [7]   v^J [6]   v^\mu [3]   v'^I [2]
+italic w, base: w_{\rm E} [8]   w [1]
+italic X, base: X [8]   X^\dagger [1]   X_\iota [1]
+italic x, base: x [15]   x^\mu [2]   \partial x^\mu [1]   x^\nu [1]   x_1^2 [1]   x_2^2 [1]
+      x_3^2 [1]   x_j [1]
+italic x, script: e^{i\alpha_{\rm g}(x)} [1]
+italic Y, base: Y [7]
+mathbf e, base: \mathbf e_0 [7]   \mathbf e_1 [1]   \mathbf e_2 [1]   \mathbf e_3 [1]
+      \mathbf e_j [1]
+mathbf g, base: \mathbf g [29]   \tilde{\mathbf g} [6]   \mathbf g_1 [3]   \mathbf g_2 [2]
+mathsf a, base: \mathsf a [5]   \mathsf a^I [4]   \mathsf a_1 [2]   \mathsf a_2 [2]
+      \mathsf a^J [1]
+mathsf C, base: \mathsf C [7]
+mathsf k, base: \mathsf k_{\max}^2 [19]   \mathsf k_{\max} [18]   \mathsf k_{\max}^4 [4]
+      \mathsf k_{\rm F} [2]   \mathsf k_{\max}^6 [1]   \mathsf k_{\rm F}^2 [1]
+mathsf k, script: e^{-0.5\,\mathsf k_{\max}/\mathsf k_{\rm F}} [2]   \int_0^{\mathsf
+      k_{\max}} [1]
+mathsf L, base: \mathsf L [12]   \mathsf L^I{}_J [5]   \mathsf L^{-1} [5]   \mathsf L_{\rm
+      LL} [5]   \mathsf L^I{}_K [2]   \partial\mathsf L [1]
+mathsf M, base: \mathsf M_{\rm op} [4]
+mathsf S, base: \mathsf S [19]   \mathsf S^{-1} [8]   \mathsf S_{\rm LL} [4]
+mathsf U, base: \mathsf U [20]   \mathsf U^{-1} [2]   \mathsf U_1 [2]   \mathsf U_2 [2]
+mathcal A, base: \mathcal A_\mu [8]   \mathcal A'_\mu [2]
+mathcal B, base: \mathcal B_\mu [7]   \mathcal B_{\mu\nu} [5]   \mathcal B [1]   \mathcal
+      B'_\mu [1]   \mathcal B^{\mu\nu} [1]   \mathcal B_\nu [1]
+mathcal D, base: \mathcal D_\mu [23]   \mathcal D_\nu [10]   \mathcal D_I [5]   \mathcal
+      D'_I [2]   \mathcal D'_\mu [1]   \mathcal D_J [1]   \mathcal D_\lambda [1]
+mathcal J, base: \mathcal J_{\rm ax}^I [6]   \mathcal J_{{\rm ax}\,I} [5]   \mathcal J_{\rm
+      ax}^L [2]   \mathcal J_{{\rm ax}\,L} [2]   \mathcal J^I_{\rm ax} [1]
+mathcal L, base: \mathcal L_\Psi [4]   \mathcal L_{\rm dark} [4]   \mathcal L_{\rm torsion}
+      [4]   \mathcal L_{\rm matter} [3]   \mathcal L [1]
+mathcal T, base: \mathcal T_{IJK} [2]   \mathcal T^\rho{}_{\mu\nu} [1]   \mathcal
+      T^\rho{}_{\nu\mu} [1]
+mathcal X, base: \mathcal X^I [8]   \mathcal X^J [3]
+mathcal Y, base: \mathcal Y^\iota_\mu [5]   \mathcal Y^\iota_{\mu\nu} [5]   \mathcal Y [1]
+      \mathcal Y^3_\mu [1]   \mathcal Y^\iota_\nu [1]   \mathcal Y^{\iota''}_\nu [1]
+      \mathcal Y^{\iota'}_\mu [1]   \mathcal Y^{\iota\,\mu\nu} [1]
+mathcal Z, base: \mathcal Z_\mu [1]
+mathcal Z, script: \alpha_{\mathcal Z} [5]
+mathfrak b, base: \mathfrak b^I{}_\mu [9]   \mathfrak b [1]   \mathfrak b^I{}_\nu [1]
+mathfrak e, base: \mathfrak e [14]   \mathfrak e^I{}_\mu [10]   \mathfrak e_I{}^\mu [9]
+      \mathfrak e^I{}_\nu [3]   \mathfrak e^I{}_\rho [3]   \mathfrak e^J{}_\nu [3]
+      \mathfrak e^J{}_\mu [2]   \mathfrak e_K{}^\mu [2]   \mathfrak e'^I{}_\mu [1]
+      \mathfrak e^0{}_t [1]   \mathfrak e^J{}_\kappa [1]   \mathfrak e^K{}_\mu [1]
+      \mathfrak e^j{}_j [1]   \mathfrak e_I{}^\rho [1]
+mathfrak K, base: \mathfrak K_{IJK} [8]   \mathfrak K [1]   \mathfrak K^I{}_{LI} [1]
+      \mathfrak K^I{}_{LJ} [1]   \mathfrak K^{IJK} [1]   \mathfrak K^{LJ}{}_I [1]
+      \mathfrak K^{LJ}{}_J [1]   \mathfrak K_{IKJ} [1]   \mathfrak K_{JIK} [1]
+mathbb C, base: \mathbb C [24]
+mathbb R, base: \mathbb R^{3,1} [3]

@@ -1,0 +1,6 @@
+The letters of the mathematics of the document manuscript/cover_letter_provenance.md
+0 letters; 0 forms at the base level, 0 forms inside subscripts and superscripts.
+Each entry: the form, and in brackets how often it occurs.
+'base': the letter with what stands in front of it and behind it.
+'script': the letter stands inside the subscript or superscript shown.
+

@@ -1,6 +1,6 @@
 # Provenance of the document "The condensation of dark spinor pairs into a spin-zero superfluid, by the methods of Hubbard-Stratonovich, Cornwall-Jackiw-Tomboulis and Kohn-Sham"
 Author: PROJECT gq (prepared for Patrick Lee Nash, Ph.D.)
-Date: 5 December 2026, version 1
+Date: 5 December 2026, version 2
 
 ## 0. What this file is
 
@@ -18,7 +18,7 @@ it speaks of is printed in Section 6.
 |:--|:--|
 | title | The condensation of dark spinor pairs into a spin-zero superfluid, by the methods of Hubbard-Stratonovich, Cornwall-Jackiw-Tomboulis and Kohn-Sham |
 | what it answers | item [4] and the first part of item [5] of the task of PROJECT gq (Section 2 of this file states them) |
-| version described here | version 3, of 5 December 2026 |
+| version described here | version 4, of 5 December 2026 (version 4 changed letters only; see the last part of Section 8 of this file) |
 | author of the task and of its rules | Patrick Lee Nash, Ph.D. |
 | writer of the text and of the programs | the assistant of PROJECT gq, an artificial-intelligence model (Claude, made by Anthropic), working on the author's computer at his request |
 | how the three versions are made | the Markdown file is written by hand; the LaTeX file is made from it by the program `md2tex.py` of the project; the PDF file is made from the LaTeX file by pdfLaTeX, run by `latexmk` |
@@ -31,10 +31,10 @@ although its content stays the same.
 
 <!-- GQ:HASH docs/S4_superfluid.md docs/S4_superfluid.tex reports/superfluid/results_rust.tsv reports/superfluid/recursion_rust.tsv reports/superfluid/potentials_rust.tsv reports/superfluid/results_python.tsv reports/superfluid/results_wolfram.tsv -->
 ```
-docs/S4_superfluid.md   (58864 bytes)
-    sha256 eedc5a36d90deae33ed6a0ff9dc8123ecdaeb4e93d72c2a673808033857fb776
-docs/S4_superfluid.tex   (63949 bytes)
-    sha256 846db35c3a76fd8b30cd4a7ac3b8218feb47e2d0b9e0f986e197f6d4d83693d2
+docs/S4_superfluid.md   (60224 bytes)
+    sha256 55b07bb85d18bb7e40d7f48e8d714bed5d8c45310380a1297371228c65e99ca7
+docs/S4_superfluid.tex   (65310 bytes)
+    sha256 58888f8f5cb6166a521c4742159cbc788d08c58479d17e974e18e5ad6138c817
 reports/superfluid/results_rust.tsv   (1185 bytes)
     sha256 3b9752235ecd2b7a3763552c1e789d41645a7197e7a4b42357db533ba1b64b98
 reports/superfluid/recursion_rust.tsv   (382 bytes)
@@ -184,9 +184,9 @@ here; the execution records of this section were written by it. No program may r
 File `code/scripts/run_all.sh`:
 
 ```
-lines    108
-bytes    7350
-sha256   37fa04e6149ded123e0697d05f178bc979b94662638a73dd815ce29fc0c7706e
+lines    109
+bytes    7379
+sha256   fead699b41f74f72e3913a9d70f7d4bd642444c7f7ca4b37088de5b09b1b2781
 ```
 
 ~~~~
@@ -222,7 +222,8 @@ sha256   37fa04e6149ded123e0697d05f178bc979b94662638a73dd815ce29fc0c7706e
 # programs and writes the registry of the numbers of the manuscript,
 # manuscript_figures reads the result tables and that registry and draws the
 # eleven figures, manuscript_make puts the numbers into the text, and
-# manuscript_symbols lists every letter of that text (for rule 8).
+# manuscript_symbols lists every letter of that text and of the other documents
+# (for rule 8).
 # -----------------------------------------------------------------------------
 set -uo pipefail
 root="$(cd "$(dirname "$0")/../.." && pwd)"; cd "$root"
@@ -693,8 +694,8 @@ Execution record of the program `superfluid_rust`:
 program         superfluid_rust
 language        Rust
 command         cd code/rust/superfluid && timeout -k 10 360 cargo run --release -q
-started (UTC)   2026-12-05T07:22:19Z
-run time        0 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T08:31:58Z
+run time        1 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    33
 output sha256   07b0ee95a1249d1c4acf167e05d5c5550eb97036e01ad16ed8a88a0d62df7d1a
@@ -882,7 +883,7 @@ Execution record of the program `superfluid_python`:
 program         superfluid_python
 language        Python
 command         timeout -k 10 360 python3 code/python/superfluid.py
-started (UTC)   2026-12-05T07:22:19Z
+started (UTC)   2026-12-05T08:31:59Z
 run time        0 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    9
@@ -910,9 +911,9 @@ AGREES WITH THE RUST PROGRAM: True
 File `code/wolfram/superfluid.wls`:
 
 ```
-lines    59
-bytes    5264
-sha256   278d2f09bdf0a1fadf35ea016518127f91e15abb0c81febfbb90ac7bcb89afe4
+lines    61
+bytes    5810
+sha256   51bc23f8db9722b93a3cfb16f338d984e0cb07397243f93b0c73a5ee6659db2e
 ```
 
 ~~~~
@@ -964,14 +965,16 @@ ok = Abs[d0 - 0.0943713398] < 10^-7 && Abs[d0cjt - d0] < 10^-5 && Abs[vHS[d0] + 
 Print["AGREES WITH THE RUST PROGRAM: ", ok];
 Export["reports/superfluid/results_wolfram.tsv", Join[{{"quantity", "value"}}, Map[{#[[1]], ToString[#[[2]], InputForm]} &, rows],
    {{"largest difference from the Rust table", ToString[maxDiff, InputForm]}, {"agrees with the Rust values (1 = yes)", If[ok, 1, 0]}}], "TSV"];
+(* the labels of the figure are typeset with the symbols of the project: k_max in sans-serif, italic letters with roman labels *)
+it[s_] := Style[s, Italic]; kmaxS = Subscript[Style["k", FontFamily -> "Helvetica"], "max"];
 fig = ListLinePlot[{Transpose[{tab[[All, 1]], 10^4 tab[[All, 2]]}], Transpose[{tab[[All, 1]], 10^4 tab[[All, 3]]}], Transpose[{tab[[All, 1]], 10^4 tab[[All, 4]]}]},
    PlotStyle -> {Directive[RGBColor[0, 0.447, 0.698], AbsoluteThickness[2]], Directive[RGBColor[0.835, 0.369, 0], AbsoluteThickness[2], Dashed],
      Directive[RGBColor[0, 0.62, 0.451], AbsoluteThickness[2], DotDashed]},
-   Frame -> True, FrameLabel -> {"pair field  |\[CapitalDelta]| / k_max", "10^4 V(|\[CapitalDelta]|) / k_max^4"},
+   Frame -> True, FrameLabel -> {Row[{"pair field  |", "\[CapitalDelta]", "| / ", kmaxS}], Row[{Superscript["10", "4"], " ", Subscript[it["V"], "eff"], "(|", "\[CapitalDelta]", "|) / ", Superscript[kmaxS, "4"]}]},
    PlotRange -> {{0, 0.3}, {-2.5, 6}}, LabelStyle -> Directive[Black, 13], ImageSize -> 520,
-   PlotLegends -> Placed[LineLegend[{"HS (fixed \[Mu]_N)", "CJT (fixed \[Mu]_N)", "KS (fixed density n_N)"}, LabelStyle -> 12], {0.3, 0.8}],
-   Epilog -> {Black, PointSize[0.016], Point[{d0, 10^4 vHS[d0]}], Text[Style["HS and CJT stationary point |\[CapitalDelta]| = 0.0944 k_max", 11], {0.19, -2.1}]},
-   PlotLabel -> Style["Effective potentials of the pair field (G_pair = 12/k_max^2, \[Mu]_N = 0.6 k_max)", 12, Black]];
+   PlotLegends -> Placed[LineLegend[{Row[{"HS (fixed ", Subscript["\[Mu]", "N"], ")"}], Row[{"CJT (fixed ", Subscript["\[Mu]", "N"], ")"}], Row[{"KS (fixed density ", Subscript[it["n"], "N"], ")"}]}, LabelStyle -> 12], {0.3, 0.8}],
+   Epilog -> {Black, PointSize[0.016], Point[{d0, 10^4 vHS[d0]}], Text[Style[Row[{"HS and CJT stationary point |", "\[CapitalDelta]", "| = ", ToString[NumberForm[d0, {3, 4}]], " ", kmaxS}], 11], {0.19, -2.1}]},
+   PlotLabel -> Style[Row[{"Effective potentials of the pair field (", Subscript[it["G"], "pair"], " = 12/", Superscript[kmaxS, "2"], ", ", Subscript["\[Mu]", "N"], " = 0.6 ", kmaxS, ")"}], 12, Black]];
 Export["figures/fig_superfluid_potentials.pdf", fig];
 Export["figures/fig_superfluid_potentials.png", fig, ImageResolution -> 200];
 Print["written figures/fig_superfluid_potentials.pdf and .png"];
@@ -985,8 +988,8 @@ Execution record of the program `superfluid_wolfram`:
 program         superfluid_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/superfluid.wls
-started (UTC)   2026-12-05T07:22:19Z
-run time        5 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T08:31:59Z
+run time        4 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    11
 output sha256   c9134e1f7cb57cb7571cb96e91d43a65d8c7714c835d0ff19c684234abf42d29
@@ -1346,9 +1349,9 @@ if __name__ == "__main__":
 File `code/python/md2tex.py`:
 
 ```
-lines    480
-bytes    21415
-sha256   a2dca0b1dcf7bec5772d623c8c01eac4e1fefdff799f7e3a1e3057a5567ca92e
+lines    484
+bytes    21866
+sha256   ea54a98dbfa1b8e7992e734fcfd41439ab519225a42f142af241d107d478b18e
 ```
 
 ~~~~
@@ -1470,7 +1473,11 @@ def inline(s: str, where: str) -> str:
     which **bold**, *italic* and [text](url) are translated and specials are
     escaped.
     """
-    pieces = re.split(r"(\$[^$]+\$|`[^`]+`)", s)
+    # A displayed formula $$...$$ that stands inside an item of a list reaches this function as part of the
+    # text of the item.  It must be taken as one piece: if only $...$ were looked for, the second dollar sign
+    # of its opening would be paired with the first of its closing, and every formula after it in the same
+    # item would be taken for text and escaped (this happened in one item of one document until 5 December 2026).
+    pieces = re.split(r"(\$\$.+?\$\$|\$[^$]+\$|`[^`]+`)", s)
     out = []
     bold = False        # ** ... ** may enclose mathematics and code, so the state is kept across the pieces
     for p in pieces:
@@ -1863,7 +1870,627 @@ if __name__ == "__main__":
 | 5 December 2026 | version 1 of the document used the dark spinor, the pairing matrix and the zeugon without defining them | version 2 states in its Section 1 what is taken as given and defines every symbol; it prints the programs and their outputs in an appendix |
 | 5 December 2026 | two rounded numbers in the new paragraph of Section 1 were wrong in the last digit ($1.864106$, $0.342027$) | recomputed with Python and corrected to $1.864110$ and $0.342026$ before the document was committed |
 | 5 December 2026 | the message of the kernel at the writing of the PNG file (Section 6.4) | explained in Section 6.4; the figure was inspected |
-| 5 December 2026 | **an error in a formula of versions 1 and 2.** The pair operator of the model was printed as a sum over the two spin orders with equal signs. With equal signs the sum is not the pair of total spin zero but the member with zero spin component of the pairs of total spin one. The error was found when the pairing by a spin-dependent contact force was worked out for the coupling to gravity | version 3 prints the operator with the relative minus sign, $\hat P=\sum_{\vec{\mathsf k}}(\hat c^{(-)}_{-\vec{\mathsf k},\downarrow}\hat c^{(+)}_{\vec{\mathsf k},\uparrow}-\hat c^{(-)}_{-\vec{\mathsf k},\uparrow}\hat c^{(+)}_{\vec{\mathsf k},\downarrow})$, and explains it. An exact check was added to the algebra program of the project: for slow particles the pairing matrix gives the antisymmetric combination of the two spins, whose total spin is zero. No number changes: the quasi-particle energies and the three effective potentials depend only on the magnitude of the pair field. The comment in the Rust program was corrected in the same way |
+| 5 December 2026 | **an error in a formula of versions 1 and 2.** The pair operator of the model was printed as a sum over the two spin orders with equal signs. With equal signs the sum is not the pair of total spin zero but the member with zero spin component of the pairs of total spin one. The error was found when the pairing by a spin-dependent contact force was worked out for the coupling to gravity | version 3 prints the operator with the relative minus sign, $\hat P=\sum_{\vec k}(\hat c^{(-)}_{-\vec k,\downarrow}\hat c^{(+)}_{\vec k,\uparrow}-\hat c^{(-)}_{-\vec k,\uparrow}\hat c^{(+)}_{\vec k,\downarrow})$, and explains it. An exact check was added to the algebra program of the project: for slow particles the pairing matrix gives the antisymmetric combination of the two spins, whose total spin is zero. No number changes: the quasi-particle energies and the three effective potentials depend only on the magnitude of the pair field. The comment in the Rust program was corrected in the same way |
+
+**The letters of the document (rule 8 of the project), 5 December 2026.** Rule 8 of the project asks that no symbol
+stand for two different objects anywhere in the project. To apply it to this document, a program of the project
+(`manuscript_symbols.py`, printed below) listed every letter of the mathematics of the document: each Greek letter, each
+Latin letter in a special font and each italic Latin letter, with the accents and signs in front of it, its labels, its
+subscripts and its superscripts, and, for a letter that stands inside a subscript or a superscript, the symbol that
+carries it. The list was read letter by letter against the registry of the symbols of the project, and every letter
+that stood for a second thing was changed: the two components of a two-component spinor are $\zeta_\uparrow$, $\zeta_\downarrow$ (they were written with the letter of a scalar field); the chemical potential of the Kohn-Sham scheme is $\mu_{\rm KS}$ in every formula; the pressure is $P_{\rm E}$; the momentum of a particle is the italic $\vec k$ everywhere (the sans-serif letter is kept for the cutoff $\mathsf k_{\max}$ and the Fermi momentum $\mathsf k_{\rm F}$). In the figure of the document the labels are now typeset with the symbols of the text, and the number in one of them is written by the program (it had been typed by hand and agreed with its output). The document says the same in the note of its version 4, in
+the section that says how its results were obtained; that note quotes the former letters, which is why some of them
+still stand in the list below. No statement and no number of the document changed.
+
+**A fault of the first form of that program, said plainly.** The program was first written, on the same day, for the
+manuscript of the project. In that form it listed an italic Latin letter only if no other letter stood directly in front
+of it or behind it, and it did not list the letters inside subscripts and superscripts at all, although its description
+claimed more. The assistant found this when it applied the program to the earlier documents of the project: a letter
+that it had just read in a formula was missing from the list. The program was completed, and all lists were made and
+read again; the list below is that of the completed program.
+
+The list of the letters of the document as it now is (the file `reports/symbols/S4_superfluid.txt`, written by the program):
+
+<!-- GQ:FILE reports/symbols/S4_superfluid.txt -->
+File `reports/symbols/S4_superfluid.txt`:
+
+```
+lines    75
+bytes    4196
+sha256   6d76fca1a73d587656936ebf8ef0b59eba5049c151fa8d5b1cde6905905014c2
+```
+
+~~~~
+The letters of the mathematics of the document docs/S4_superfluid.md
+43 letters; 106 forms at the base level, 35 forms inside subscripts and superscripts.
+Each entry: the form, and in brackets how often it occurs.
+'base': the letter with what stands in front of it and behind it.
+'script': the letter stands inside the subscript or superscript shown.
+
+Greek alpha, base: \alpha_{\rm g} [2]
+Greek chi, base: \chi [9]   \chi^2 [3]   \chi^* [1]   \partial\chi^* [1]
+Greek Delta, base: \Delta [30]   \Delta_0 [18]   \Delta_{\rm KS} [7]   \Delta^* [1]
+Greek Delta, script: \varphi_\Delta [13]   ]_{\mu_{\rm KS}=\mu_{\rm
+      KS}(\vert\Delta\vert;n_{\rm N})} [1]
+Greek epsilon, base: \epsilon_k [3]
+Greek Gamma, base: \Gamma_2 [4]
+Greek mu, base: \mu_{\rm N} [20]   \mu_{\rm KS} [7]   \mu [1]   \mu_{\rm N}^2 [1]
+Greek mu, script: ]_{\mu_{\rm KS}=\mu_{\rm KS}(\vert\Delta\vert;n_{\rm N})} [2]
+Greek phi, base: \phi [1]
+Greek pi, base: \pi^2 [3]   \pi [1]
+Greek Psi, base: \hat\Psi_{\rm ds} [3]   \hat\Psi^{\mathsf T}_{\rm ds} [1]
+Greek psi, base: \psi' [2]   \psi [1]   \psi^{(+)\mathsf T} [1]   \psi^{(-)} [1]
+      \psi^{\mathsf T} [1]
+Greek sigma, base: \sigma_1 [1]
+Greek tau, base: \tau_3 [3]
+Greek varphi, base: \varphi_\Delta [11]
+Greek varphi, script: e^{i\varphi_\Delta(x)} [1]   e^{i\varphi_\Delta} [1]
+Greek xi, base: \xi^-_k [11]   \xi^+_k [8]   \xi [3]   \xi^- [3]   \xi^2 [2]   \xi^\mp_k [1]
+Greek zeta, base: \zeta_\downarrow [2]   \zeta_\uparrow [2]   \zeta^{(+)}_\downarrow [1]
+      \zeta^{(+)}_\uparrow [1]   \zeta^{(-)}_\downarrow [1]   \zeta^{(-)}_\uparrow [1]
+sign hbar, base: \hbar [1]
+sign nabla, base: \nabla [2]   \nabla^2 [1]
+italic c, base: \hat c^{(\pm)}_{\vec k,s} [3]   c_{\rm s} [3]   \hat c [2]   \hat
+      c^{(+)}_{\vec k,\downarrow} [1]   \hat c^{(+)}_{\vec k,\uparrow} [1]   \hat
+      c^{(-)}_{-\vec k,\downarrow} [1]   \hat c^{(-)}_{-\vec k,\uparrow} [1]   \hat
+      c^{(\pm)\dagger}_{\vec k,s} [1]   c [1]   c_{\rm s}^2 [1]
+italic d, base: d [13]   d^3 [1]
+italic E, base: E^-_k [10]   E^+_k [6]   E^- [4]   E [3]   E^3 [2]   E_{\rm xc} [2]
+      E^\mp_k [1]   \partial E_{\rm xc} [1]
+italic e, base: e^{i\varphi_\Delta(x)} [1]   e^{i\varphi_\Delta} [1]
+italic G, base: G_{\rm pair} [24]   G_{\rm P} [4]
+italic g, base: g_{\rm I} [5]   g_{\rm N} [3]
+italic H, base: \hat H [1]
+italic i, script: e^{i\varphi_\Delta(x)} [1]   e^{i\varphi_\Delta} [1]
+italic k, base: \vec k [7]   k [5]   k^2 [2]
+italic k, script: \xi^-_k [11]   E^-_k [10]   \int_k [9]   \xi^+_k [8]   E^+_k [6]
+      \epsilon_k [3]   \hat c^{(\pm)}_{\vec k,s} [3]   \min_k [2]   E^\mp_k [1]   \hat
+      c^{(+)}_{\vec k,\downarrow} [1]   \hat c^{(+)}_{\vec k,\uparrow} [1]   \hat
+      c^{(-)}_{-\vec k,\downarrow} [1]   \hat c^{(-)}_{-\vec k,\uparrow} [1]   \hat
+      c^{(\pm)\dagger}_{\vec k,s} [1]   \sum_{\vec k,s,\pm} [1]   \sum_{\vec k} [1]
+      \xi^\mp_k [1]
+italic M, base: M^2 [6]   M [1]
+italic m, base: m_\star [8]   m_\star^2 [2]
+italic n, base: n_{\rm N} [18]
+italic n, script: ]_{\mu_{\rm KS}=\mu_{\rm KS}(\vert\Delta\vert;n_{\rm N})} [1]
+italic P, base: \hat P [7]   P_{\rm E} [3]   \hat P^\dagger [3]   P [1]
+italic S, base: S [1]
+italic s, base: s [4]
+italic s, script: \hat c^{(\pm)}_{\vec k,s} [3]   \hat c^{(\pm)\dagger}_{\vec k,s} [1]
+      \sum_{\vec k,s,\pm} [1]
+italic t, script: \partial_t [5]
+italic V, base: V^{\rm CJT}_{\rm eff} [8]   V^{\rm HS}_{\rm eff} [7]   V^{\rm KS}_{\rm eff}
+      [3]   V^{\rm X}_{\rm eff} [1]   V_{\rm ds} [1]
+italic X, base: X [1]   X^{\mathsf T} [1]
+italic x, base: x [2]
+italic x, script: e^{i\varphi_\Delta(x)} [1]
+mathsf E, base: \mathsf E_{\rm LL} [5]
+mathsf k, base: \mathsf k_{\max} [8]   \mathsf k_{\max}^2 [8]   \mathsf k_{\rm F} [3]
+      \mathsf k_{\max}^4 [2]
+mathsf k, script: \int_0^{\mathsf k_{\max}} [1]
+mathsf T, script: X^{\mathsf T} [1]   \hat\Psi^{\mathsf T} [1]   \psi^{(+)\mathsf T} [1]
+      \psi^{\mathsf T} [1]
+mathcal G, base: \mathcal G [3]
+mathcal K, base: \hat{\mathcal K} [2]
+mathcal L, base: \mathcal L^{\rm X}_{\rm kin} [2]   \mathcal L^{\rm X}_{\rm pot} [2]
+      \mathcal L^{\rm CJT} [1]   \mathcal L^{\rm HS} [1]   \mathcal L^{\rm KS} [1]
+      \mathcal L^{\rm X} [1]
+word Sing, base: \mathsf{Sing} [5]
+~~~~
+<!-- GQ:END -->
+
+The program that makes the list, and the record of its last execution:
+
+<!-- GQ:FILE code/python/manuscript_symbols.py -->
+File `code/python/manuscript_symbols.py`:
+
+```
+lines    450
+bytes    20109
+sha256   c1285f2bd5fb526fd77a2969fbed2e0aa0a01dce556647e9e718775092b13a4a
+```
+
+~~~~
+#!/usr/bin/env python3
+"""
+manuscript_symbols.py -- PROJECT gq, rule 8: list every letter of the mathematics of the
+manuscript "Toward Quantum Gravity" and of the other documents of the project, with all
+its decorations.
+
+WHY
+    Rule 8 of the project: no symbol may stand for two different objects.  A person
+    cannot find every such place by reading hundreds of pages; but a program can list,
+    for each letter, every form in which a document uses it (the letter with its font,
+    its accents, its labels and its subscripts and superscripts) and how often.  A
+    person then reads that list letter by letter: a letter whose forms belong to two
+    different objects is a collision.  The lists made by this program are the evidence
+    for the paragraphs "collisions found and removed" of the MASTER provenance.
+
+WHAT IT DOES
+    For the manuscript (manuscript/toward_quantum_gravity.tex) and for every Markdown
+    document of the list DOCUMENTS below:
+    1. it collects the mathematics: the displayed equations and the text between $
+       signs.  In the manuscript the comments are removed and the macros of the preamble
+       are replaced by their definitions.  In a Markdown document the program listings
+       (between fences) and the names of files and programs (between backquotes) are
+       left out: they are not mathematics;
+    2. it finds EVERY occurrence of
+         (a) a Greek letter,
+         (b) a Latin letter in a special font (bold, sans-serif, calligraphic, fraktur,
+             blackboard), and a word in such a font (kind "word"),
+         (c) an italic Latin letter,
+         (d) the signs \\hbar and \\nabla (kind "sign"),
+       wherever it stands.  Roman words inside the mathematics (\\mathrm{...},
+       {\\rm ...}, \\text{...}, \\operatorname{...}) are labels: their letters are not
+       counted as letters, but the label stays part of the form of the symbol that
+       carries it, so that g_{\\rm I} and g_{\\rm Lord} are two forms;
+    3. it records each occurrence in one of two ways (the column "place"):
+         base    the letter does not stand inside a subscript or superscript.  Its form
+                 is the letter with the accents and signs in front of it (bar, hat,
+                 tilde, dot, vec, delta, partial, the font) and the primes, subscripts
+                 and superscripts behind it;
+         script  the letter stands inside a subscript or a superscript (it is an index,
+                 or part of an exponent).  Its form is the symbol that carries that
+                 subscript or superscript, together with it;
+    4. it writes for each document a table with the columns
+           kind, letter, place, form, count
+       and the same list as plain text for reading, and prints a summary.
+
+WHAT IT DOES NOT DO
+    It does not decide what is a collision; that needs the meaning of each form, which
+    only a reader of the text knows.  It does not see the letters inside the figures
+    (they were read on the figures themselves), and it does not read the program
+    listings (the programs keep their own names, and say so).  The MASTER provenance is
+    not surveyed, because it must quote the symbols of the input files, which collide;
+    the Markdown form of the manuscript is not surveyed, because it is made by a program
+    from the LaTeX form, which is.
+
+VERSIONS
+    1 (5 December 2026): the manuscript only.  It listed an italic Latin letter only if
+      no other letter stood directly in front of it or behind it and only outside
+      subscripts and superscripts, and it wrote every roman label as the sign @.  So
+      the w of v^Iw^J was not listed, a Latin letter used as an index was not listed,
+      and two labels on one letter could not be told apart.  Its header claimed "every
+      single italic Latin letter that is not inside a subscript or superscript", which
+      was more than it did.  The gap was found on 5 December 2026, when the same method
+      was applied to the earlier documents.
+    2 (5 December 2026): every occurrence, as described above; labels kept; the
+      Markdown documents as well.
+
+USE
+    python3 code/python/manuscript_symbols.py
+    (standard library only; run from any folder, after manuscript_make.py)
+
+OUTPUT
+    reports/manuscript/symbols_used.tsv, .txt      the manuscript
+    reports/symbols/NAME.tsv, .txt                 the document NAME.md
+"""
+from __future__ import annotations
+
+import collections
+import csv
+import re
+import sys
+import textwrap
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+TEX = ROOT / "manuscript" / "toward_quantum_gravity.tex"
+OUT_MANUSCRIPT = ROOT / "reports" / "manuscript" / "symbols_used"
+OUT_DOCUMENTS = ROOT / "reports" / "symbols"
+
+DOCUMENTS = (
+    "docs/S1_dark_sector.md",
+    "docs/S4_superfluid.md",
+    "docs/S5_superfluid_modes.md",
+    "docs/S6_dark_matter_dark_energy.md",
+    "docs/S7_Lord_gauge_theory.md",
+    "docs/S8_gravity.md",
+    "docs/S1_dark_sector_provenance.md",
+    "docs/S4_superfluid_provenance.md",
+    "docs/S5_superfluid_modes_provenance.md",
+    "docs/S6_dark_matter_dark_energy_provenance.md",
+    "docs/S7_Lord_gauge_theory_provenance.md",
+    "docs/S8_gravity_provenance.md",
+    "manuscript/toward_quantum_gravity_provenance.md",
+    "manuscript/cover_letter.md",
+    "manuscript/cover_letter_provenance.md",
+    "manuscript/submission_information.md",
+    "manuscript/submission_information_provenance.md",
+    "TASK_RECORD.md",
+    "HANDOFF.md",
+    "provenance/deviations/D1_wolfram_kernel.md",
+    "provenance/deviations/D2_made_up_value.md",
+    "provenance/timeouts/T1_check_lord_part2.md",
+    "provenance/timeouts/T2_check_gravity_metrics.md",
+    "provenance/timeouts/HANDOFF_T1_check_lord_part2.md",
+    "provenance/timeouts/HANDOFF_T2_check_gravity_metrics.md",
+)
+
+GREEK = ("alpha beta gamma delta epsilon varepsilon zeta eta theta vartheta iota kappa lambda mu nu xi pi varpi rho "
+         "varrho sigma varsigma tau upsilon phi varphi chi psi omega Gamma Delta Theta Lambda Xi Pi Sigma Upsilon Phi "
+         "Psi Omega ell").split()
+SIGNS = ("hbar", "nabla")
+FONTS = ("mathbf", "mathsf", "mathcal", "mathfrak", "mathbb")
+ACCENTS = ("bar", "hat", "tilde", "dot", "ddot", "vec", "widehat", "widetilde", "overline")
+BEFORE = ("delta", "partial")
+ROMAN = ("mathrm", "text", "operatorname", "textrm", "mbox", "textit", "textbf", "emph")
+KINDS = ("Greek", "sign", "italic") + FONTS + ("word",)
+
+TOKEN = re.compile(r"\\[A-Za-z]+|\\.|.", re.S)
+PREFIX = re.compile(r"((?:\\(?:" + "|".join(ACCENTS + BEFORE + FONTS) + r")\s*\{?\s*)+)$")
+OPENER = re.compile(r"\\(?:" + "|".join(ACCENTS + BEFORE + FONTS) + r")\s*$")
+ARGUMENT = re.compile(r"\\(?:" + "|".join(ACCENTS + FONTS + ROMAN + ("sqrt",)) + r")\s*$")
+FONT_WORD = re.compile(r"\\(" + "|".join(FONTS) + r")\s*\{([A-Za-z]{2,})\}")
+
+Forms = dict  # (kind, letter, place) -> Counter of forms
+
+
+def clean(form: str) -> str:
+    return re.sub(r"\s+", " ", form).strip()
+
+
+def decoration(s: str, i: int, match: dict[int, int]) -> str:
+    """The primes, subscripts and superscripts that follow position i."""
+    out = ""
+    while i < len(s):
+        if s.startswith("{}", i) and i + 2 < len(s) and s[i + 2] in "_^":
+            out += "{}"                        # the empty group that keeps the order of indices, as in e^I{}_mu
+            i += 2
+            continue
+        if s[i] not in "_^'":
+            break
+        if s[i] == "'":
+            out += "'"
+            i += 1
+            continue
+        out += s[i]
+        i += 1
+        while i < len(s) and s[i] == " ":
+            i += 1
+        if i < len(s) and s[i] == "{" and i in match:
+            out += s[i: match[i] + 1]
+            i = match[i] + 1
+        elif i < len(s) and s[i] == "\\":
+            m = TOKEN.match(s, i)
+            out += m.group(0)
+            i = m.end()
+        elif i < len(s):
+            out += s[i]
+            i += 1
+    return out
+
+
+def host_start(s: str, op: int, match: dict[int, int]) -> int:
+    """Where the symbol begins that carries the subscript or superscript whose sign _ or ^ is at op."""
+    j = op
+    while j > 0:
+        while j > 0 and s[j - 1] == " ":
+            j -= 1
+        if j == 0:
+            break
+        c = s[j - 1]
+        if c == "'":
+            j -= 1
+            continue
+        if c == "}" and (j - 1) in match:
+            o = match[j - 1]
+            k = o
+            while k > 0 and s[k - 1] == " ":
+                k -= 1
+            if k > 0 and s[k - 1] in "_^" and not (k > 1 and s[k - 2] == "\\"):
+                j = k - 1                      # an earlier subscript or superscript, in braces
+                continue
+            if s[o:j].replace(" ", "") == "{}":
+                j = o                          # an empty group, as in e^I{}_mu
+                continue
+            j = o
+            m = ARGUMENT.search(s[:j])         # the command whose argument this group is, with its accents
+            if m:
+                j = m.start()
+                m = PREFIX.search(s[:j])
+                if m:
+                    j = m.start()
+            break
+        m = re.search(r"\\[A-Za-z]+$", s[:j])
+        t0 = m.start() if m else j - 1
+        k = t0
+        while k > 0 and s[k - 1] == " ":
+            k -= 1
+        if k > 0 and s[k - 1] in "_^" and not (k > 1 and s[k - 2] == "\\"):
+            j = k - 1                          # an earlier subscript or superscript, one sign long
+            continue
+        j = t0
+        m = PREFIX.search(s[:j])
+        if m:
+            j = m.start()
+        break
+    return j
+
+
+def survey_piece(s: str, forms: Forms) -> None:
+    """Record every letter of one piece of mathematics."""
+    n = len(s)
+    toks = [(m.start(), m.group(0)) for m in TOKEN.finditer(s)]
+    # the braces
+    match: dict[int, int] = {}
+    stack: list[int] = []
+    for p, t in toks:
+        if t == "{":
+            stack.append(p)
+        elif t == "}" and stack:
+            o = stack.pop()
+            match[o] = p
+            match[p] = o
+    # roman words: labels, not symbols
+    roman = [False] * n
+    stack = []
+    for idx, (p, t) in enumerate(toks):
+        if t == "{":
+            stack.append(p)
+        elif t == "}" and stack:
+            stack.pop()
+        elif t == "\\rm":
+            end = match.get(stack[-1], n) if stack else n
+            for x in range(p, end):
+                roman[x] = True
+        elif t[0] == "\\" and t[1:] in ROMAN:
+            k = idx + 1
+            while k < len(toks) and toks[k][1].isspace():
+                k += 1
+            if k < len(toks):
+                q, u = toks[k]
+                end = match[q] + 1 if (u == "{" and q in match) else q + len(u)
+                for x in range(p, end):
+                    roman[x] = True
+    # words in a special font, such as \mathsf{Sing}
+    words = []
+    for m in FONT_WORD.finditer(s):
+        if not roman[m.start()]:
+            words.append(m)
+            for x in range(m.start(), m.end()):
+                roman[x] = True
+    # the subscripts and superscripts: script[x] is the place of the sign _ or ^ whose argument contains x
+    args: dict[int, tuple[int, int]] = {}
+    for idx, (p, t) in enumerate(toks):
+        if t not in ("_", "^") or roman[p]:
+            continue
+        k = idx + 1
+        while k < len(toks) and toks[k][1].isspace():
+            k += 1
+        if k == len(toks):
+            continue
+        q, u = toks[k]
+        if u == "{" and q in match:
+            end = match[q] + 1
+        elif u[0] == "\\" and u[1:] in FONTS + ACCENTS + ROMAN:
+            k2 = k + 1
+            while k2 < len(toks) and toks[k2][1].isspace():
+                k2 += 1
+            if k2 < len(toks):
+                q2, u2 = toks[k2]
+                end = match[q2] + 1 if (u2 == "{" and q2 in match) else q2 + len(u2)
+            else:
+                end = q + len(u)
+        else:
+            end = q + len(u)
+        args[p] = (q, end)
+    script = [-1] * n
+    for op, (a, b) in sorted(args.items(), key=lambda kv: kv[1][0] - kv[1][1]):   # the longest first
+        for x in range(a, b):
+            script[x] = op
+    # the occurrences
+    found = [(m.start(), m.end(), "word", m.group(2)) for m in words]
+    for p, t in toks:
+        if roman[p]:
+            continue
+        if t[0] == "\\" and len(t) > 1 and t[1].isalpha():
+            if t[1:] in GREEK:
+                found.append((p, p + len(t), "Greek", t[1:]))
+            elif t[1:] in SIGNS:
+                found.append((p, p + len(t), "sign", t[1:]))
+        elif len(t) == 1 and t.isascii() and t.isalpha():
+            found.append((p, p + 1, "italic", t))
+    for start, end, kind, letter in found:
+        if kind == "word":
+            prefix, symbol = "", clean(s[start:end])
+        else:
+            m = PREFIX.search(s[:start])
+            prefix, symbol = (clean(m.group(1)) if m else ""), s[start:end]
+            if kind == "italic":
+                for font in FONTS:
+                    if "\\" + font in prefix:
+                        kind = font
+                        break
+        op = script[start]
+        if op >= 0:
+            form = clean(s[host_start(s, op, match): args[op][1]])
+            forms[(kind, letter, "script")][form] += 1
+            continue
+        e, closing = end, ""
+        while e < n and s[e] == "}" and e in match and OPENER.search(s[:match[e]]):
+            e += 1
+            closing += "}"
+        gap = " " if (prefix and prefix[-1].isalpha() and symbol[0].isalpha()) else ""
+        forms[(kind, letter, "base")][clean(prefix + gap + symbol + closing + decoration(s, e, match))] += 1
+
+
+def manuscript_pieces() -> list[str]:
+    """The mathematics of the manuscript, piece by piece."""
+    tex = "\n".join(l for l in TEX.read_text(encoding="utf-8").split("\n") if not l.lstrip().startswith("%"))
+    tex = re.sub(r"(?<!\\)%.*", "", tex)
+    preamble, body = tex.split("\\begin{document}")
+    macros = dict(re.findall(r"\\newcommand\{\\([A-Za-z]+)\}\{(.*)\}\s*$", preamble, flags=re.M))
+    pattern = re.compile(r"\\(" + "|".join(sorted(macros, key=len, reverse=True)) + r")(?![A-Za-z])")
+    for _ in range(8):
+        body = pattern.sub(lambda m: macros[m.group(1)], body)
+    display = r"\\begin\{(equation\*?|align\*?|eqnarray\*?)\}(.*?)\\end\{\1\}"
+    pieces = [m.group(2) for m in re.finditer(display, body, flags=re.S)]
+    rest = re.sub(display, " ", body, flags=re.S).replace("\\$", " ")
+    pieces += rest.split("$")[1::2]
+    return [tidy(p) for p in pieces]
+
+
+def markdown_pieces(path: Path) -> tuple[list[str], int]:
+    """The mathematics of a Markdown document, piece by piece, and the number of blocks with an odd number of $."""
+    # The fences are read by the rules of the converter md2tex.py: a listing opens with a line of four or
+    # more tildes and closes with the same line; a code block opens and closes with a line that begins
+    # with three backquotes.  Comment lines (the markers of the filled blocks) are left out.
+    keep, listing, code = [], None, False
+    for line in path.read_text(encoding="utf-8").split("\n"):
+        st = line.strip()
+        if listing is not None:
+            if st == listing:
+                listing = None
+            continue
+        if code:
+            if st.startswith("```"):
+                code = False
+            continue
+        if re.fullmatch(r"~~~~+", st):
+            listing = st
+            continue
+        if st.startswith("```"):
+            code = True
+            continue
+        if re.fullmatch(r"<!--.*-->", st):
+            continue
+        keep.append(line)
+    text = re.sub(r"`[^`\n]*`", " ", "\n".join(keep)).replace("\\$", " ")
+    pieces, odd = [], 0
+    for block in re.split(r"\n\s*\n", text):
+        pieces += [m.group(1) for m in re.finditer(r"\$\$(.*?)\$\$", block, flags=re.S)]
+        rest = re.sub(r"\$\$.*?\$\$", " ", block, flags=re.S)
+        if rest.count("$") % 2:
+            odd += 1
+            continue
+        pieces += rest.split("$")[1::2]
+    return [tidy(p) for p in pieces], odd
+
+
+def tidy(piece: str) -> str:
+    """Remove what is not mathematics from a piece: labels of equations, names of environments, lengths."""
+    piece = re.sub(r"\\(?:label|tag|ref|eqref|cite)\{[^}]*\}", " ", piece)
+    piece = re.sub(r"\\begin\{array\}\{[^}]*\}", " ", piece)
+    piece = re.sub(r"\\(?:begin|end)\{[a-z*]*\}", " ", piece)
+    piece = re.sub(r"\\[hv]space\*?\{[^}]*\}", " ", piece)
+    piece = re.sub(r"\\\\\[[^\]]*\]", r"\\\\ ", piece)          # the length in a line break such as \\[2pt]
+    return re.sub(r"\s+", " ", piece)
+
+
+def write(forms: Forms, out: Path, title: str) -> tuple[int, int, int]:
+    """Write the table and the list for reading; return the numbers of letters, base forms and script forms."""
+    out.parent.mkdir(parents=True, exist_ok=True)
+    keys = sorted(forms, key=lambda k: (KINDS.index(k[0]), k[1].lower(), k[1], k[2]))
+    base = script = 0
+    with out.with_suffix(".tsv").open("w", newline="", encoding="utf-8") as fh:
+        w = csv.writer(fh, delimiter="\t", lineterminator="\n")
+        w.writerow(["kind", "letter", "place", "form", "count"])
+        for key in keys:
+            for form, count in sorted(forms[key].items(), key=lambda kv: (-kv[1], kv[0])):
+                w.writerow(list(key) + [form, count])
+                base += key[2] == "base"
+                script += key[2] == "script"
+    letters = len({k[:2] for k in keys})
+    lines = [title,
+             f"{letters} letters; {base} forms at the base level, {script} forms inside subscripts and superscripts.",
+             "Each entry: the form, and in brackets how often it occurs.",
+             "'base': the letter with what stands in front of it and behind it.",
+             "'script': the letter stands inside the subscript or superscript shown.", ""]
+    for key in keys:
+        entries = "   ".join(f"{form} [{count}]"
+                             for form, count in sorted(forms[key].items(), key=lambda kv: (-kv[1], kv[0])))
+        head = f"{key[0]} {key[1]}, {key[2]}: "
+        lines += textwrap.wrap(head + entries, width=92, subsequent_indent="      ",          # 92: the width of a listing page
+                               break_long_words=False, break_on_hyphens=False)
+    out.with_suffix(".txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return letters, base, script
+
+
+def main() -> int:
+    if not TEX.exists():
+        print(f"manuscript_symbols: {TEX.relative_to(ROOT)} does not exist; run manuscript_make.py first", file=sys.stderr)
+        return 1
+    forms: Forms = collections.defaultdict(collections.Counter)
+    for piece in manuscript_pieces():
+        survey_piece(piece, forms)
+    letters, base, script = write(forms, OUT_MANUSCRIPT, "The letters of the mathematics of the manuscript \"Toward Quantum Gravity\"")
+    print(f"manuscript_symbols: version 2: every letter, also next to another letter and inside subscripts and superscripts")
+    print(f"manuscript_symbols: {'manuscript/toward_quantum_gravity.tex':52s} {letters:4d} letters "
+          f"{base:5d} base forms {script:5d} script forms")
+    status = 0
+    for name in DOCUMENTS:
+        path = ROOT / name
+        if not path.exists():
+            print(f"manuscript_symbols: {name} does not exist", file=sys.stderr)
+            status = 1
+            continue
+        forms = collections.defaultdict(collections.Counter)
+        pieces, odd = markdown_pieces(path)
+        for piece in pieces:
+            survey_piece(piece, forms)
+        letters, base, script = write(forms, OUT_DOCUMENTS / path.stem, f"The letters of the mathematics of the document {name}")
+        print(f"manuscript_symbols: {name:52s} {letters:4d} letters {base:5d} base forms {script:5d} script forms"
+              + (f"   WARNING: {odd} blocks with an odd number of $ signs were left out" if odd else ""))
+        if odd:
+            status = 1
+    print(f"manuscript_symbols: tables and lists: {OUT_MANUSCRIPT.relative_to(ROOT)}.tsv, .txt and "
+          f"{OUT_DOCUMENTS.relative_to(ROOT)}/NAME.tsv, .txt")
+    return status
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+~~~~
+<!-- GQ:END -->
+
+<!-- GQ:RUN manuscript_symbols_python -->
+Execution record of the program `manuscript_symbols_python`:
+
+```
+program         manuscript_symbols_python
+language        Python
+command         timeout -k 10 360 python3 code/python/manuscript_symbols.py
+started (UTC)   2026-12-05T08:33:39Z
+run time        0 s   (limit of the project: 360 s)
+exit code       0   (0 = the program ended without error)
+output lines    28
+output sha256   5ffda4a15747d3f13eea9eb90907720082bfa6b933bfac52f26ebaa16bec42fc
+```
+
+Complete output of this execution (standard output and error output):
+
+~~~~
+manuscript_symbols: version 2: every letter, also next to another letter and inside subscripts and superscripts
+manuscript_symbols: manuscript/toward_quantum_gravity.tex                 137 letters   651 base forms   396 script forms
+manuscript_symbols: docs/S1_dark_sector.md                                 65 letters   170 base forms    73 script forms
+manuscript_symbols: docs/S4_superfluid.md                                  43 letters   106 base forms    35 script forms
+manuscript_symbols: docs/S5_superfluid_modes.md                            50 letters   111 base forms    25 script forms
+manuscript_symbols: docs/S6_dark_matter_dark_energy.md                     83 letters   252 base forms    60 script forms
+manuscript_symbols: docs/S7_Lord_gauge_theory.md                           75 letters   420 base forms   544 script forms
+manuscript_symbols: docs/S8_gravity.md                                     89 letters   393 base forms   329 script forms
+manuscript_symbols: docs/S1_dark_sector_provenance.md                      38 letters    71 base forms    16 script forms
+manuscript_symbols: docs/S4_superfluid_provenance.md                       20 letters    46 base forms    14 script forms
+manuscript_symbols: docs/S5_superfluid_modes_provenance.md                 47 letters   112 base forms    24 script forms
+manuscript_symbols: docs/S6_dark_matter_dark_energy_provenance.md          57 letters   103 base forms    11 script forms
+manuscript_symbols: docs/S7_Lord_gauge_theory_provenance.md                39 letters    93 base forms    73 script forms
+manuscript_symbols: docs/S8_gravity_provenance.md                          64 letters   106 base forms    46 script forms
+manuscript_symbols: manuscript/toward_quantum_gravity_provenance.md        11 letters    14 base forms     1 script forms
+manuscript_symbols: manuscript/cover_letter.md                              0 letters     0 base forms     0 script forms
+manuscript_symbols: manuscript/cover_letter_provenance.md                   0 letters     0 base forms     0 script forms
+manuscript_symbols: manuscript/submission_information.md                    1 letters     1 base forms     0 script forms
+manuscript_symbols: manuscript/submission_information_provenance.md         1 letters     1 base forms     0 script forms
+manuscript_symbols: TASK_RECORD.md                                         51 letters    84 base forms    38 script forms
+manuscript_symbols: HANDOFF.md                                             90 letters   206 base forms   118 script forms
+manuscript_symbols: provenance/deviations/D1_wolfram_kernel.md              0 letters     0 base forms     0 script forms
+manuscript_symbols: provenance/deviations/D2_made_up_value.md              10 letters    13 base forms     2 script forms
+manuscript_symbols: provenance/timeouts/T1_check_lord_part2.md             10 letters    10 base forms     7 script forms
+manuscript_symbols: provenance/timeouts/T2_check_gravity_metrics.md         1 letters     1 base forms     0 script forms
+manuscript_symbols: provenance/timeouts/HANDOFF_T1_check_lord_part2.md      4 letters     6 base forms     2 script forms
+manuscript_symbols: provenance/timeouts/HANDOFF_T2_check_gravity_metrics.md    1 letters     1 base forms     0 script forms
+manuscript_symbols: tables and lists: reports/manuscript/symbols_used.tsv, .txt and reports/symbols/NAME.tsv, .txt
+~~~~
+<!-- GQ:END -->
 
 ## 9. How the document meets the rules of the project
 
@@ -1875,6 +2502,6 @@ if __name__ == "__main__":
 | 3: Markdown, LaTeX and PDF versions | the document and this file each exist as `.md`, `.tex` and `.pdf` |
 | 4 and 10: complete in itself, no reference to other files | version 2 of the document defines every symbol it uses and mentions no other document; literature is cited for credit only |
 | 5: pushed at once | committed and pushed to the repository of the project when made |
-| 8: unique symbols | the symbols are those of the registry of the project; in particular $\mathsf k_{\max}$ is the cutoff (never $\Lambda$) and $\Delta$ is the pair field only |
+| 8: unique symbols | the symbols are those of the registry of the project; in particular $\mathsf k_{\max}$ is the cutoff (never $\Lambda$) and $\Delta$ is the pair field only. On 5 December 2026 every letter of the document was listed by a program and read against the registry; the letters that stood for a second thing were changed (Section 8 of this file, last part) |
 | 9: commented source code, instructions, execution, figures | three programs in three languages (Rust, Python, Wolfram), each printed with its command and its output; one figure, made by a program |
 | not yet met | item [5] asks for more than this document contains (Section 2 of this file) |

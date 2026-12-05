@@ -1,0 +1,142 @@
+kind	letter	place	form	count
+Greek	alpha	base	\alpha_{\rm g}	2
+Greek	chi	base	\chi	9
+Greek	chi	base	\chi^2	3
+Greek	chi	base	\chi^*	1
+Greek	chi	base	\partial\chi^*	1
+Greek	Delta	base	\Delta	30
+Greek	Delta	base	\Delta_0	18
+Greek	Delta	base	\Delta_{\rm KS}	7
+Greek	Delta	base	\Delta^*	1
+Greek	Delta	script	\varphi_\Delta	13
+Greek	Delta	script	]_{\mu_{\rm KS}=\mu_{\rm KS}(\vert\Delta\vert;n_{\rm N})}	1
+Greek	epsilon	base	\epsilon_k	3
+Greek	Gamma	base	\Gamma_2	4
+Greek	mu	base	\mu_{\rm N}	20
+Greek	mu	base	\mu_{\rm KS}	7
+Greek	mu	base	\mu	1
+Greek	mu	base	\mu_{\rm N}^2	1
+Greek	mu	script	]_{\mu_{\rm KS}=\mu_{\rm KS}(\vert\Delta\vert;n_{\rm N})}	2
+Greek	phi	base	\phi	1
+Greek	pi	base	\pi^2	3
+Greek	pi	base	\pi	1
+Greek	Psi	base	\hat\Psi_{\rm ds}	3
+Greek	Psi	base	\hat\Psi^{\mathsf T}_{\rm ds}	1
+Greek	psi	base	\psi'	2
+Greek	psi	base	\psi	1
+Greek	psi	base	\psi^{(+)\mathsf T}	1
+Greek	psi	base	\psi^{(-)}	1
+Greek	psi	base	\psi^{\mathsf T}	1
+Greek	sigma	base	\sigma_1	1
+Greek	tau	base	\tau_3	3
+Greek	varphi	base	\varphi_\Delta	11
+Greek	varphi	script	e^{i\varphi_\Delta(x)}	1
+Greek	varphi	script	e^{i\varphi_\Delta}	1
+Greek	xi	base	\xi^-_k	11
+Greek	xi	base	\xi^+_k	8
+Greek	xi	base	\xi	3
+Greek	xi	base	\xi^-	3
+Greek	xi	base	\xi^2	2
+Greek	xi	base	\xi^\mp_k	1
+Greek	zeta	base	\zeta_\downarrow	2
+Greek	zeta	base	\zeta_\uparrow	2
+Greek	zeta	base	\zeta^{(+)}_\downarrow	1
+Greek	zeta	base	\zeta^{(+)}_\uparrow	1
+Greek	zeta	base	\zeta^{(-)}_\downarrow	1
+Greek	zeta	base	\zeta^{(-)}_\uparrow	1
+sign	hbar	base	\hbar	1
+sign	nabla	base	\nabla	2
+sign	nabla	base	\nabla^2	1
+italic	c	base	\hat c^{(\pm)}_{\vec k,s}	3
+italic	c	base	c_{\rm s}	3
+italic	c	base	\hat c	2
+italic	c	base	\hat c^{(+)}_{\vec k,\downarrow}	1
+italic	c	base	\hat c^{(+)}_{\vec k,\uparrow}	1
+italic	c	base	\hat c^{(-)}_{-\vec k,\downarrow}	1
+italic	c	base	\hat c^{(-)}_{-\vec k,\uparrow}	1
+italic	c	base	\hat c^{(\pm)\dagger}_{\vec k,s}	1
+italic	c	base	c	1
+italic	c	base	c_{\rm s}^2	1
+italic	d	base	d	13
+italic	d	base	d^3	1
+italic	E	base	E^-_k	10
+italic	E	base	E^+_k	6
+italic	E	base	E^-	4
+italic	E	base	E	3
+italic	E	base	E^3	2
+italic	E	base	E_{\rm xc}	2
+italic	E	base	E^\mp_k	1
+italic	E	base	\partial E_{\rm xc}	1
+italic	e	base	e^{i\varphi_\Delta(x)}	1
+italic	e	base	e^{i\varphi_\Delta}	1
+italic	G	base	G_{\rm pair}	24
+italic	G	base	G_{\rm P}	4
+italic	g	base	g_{\rm I}	5
+italic	g	base	g_{\rm N}	3
+italic	H	base	\hat H	1
+italic	i	script	e^{i\varphi_\Delta(x)}	1
+italic	i	script	e^{i\varphi_\Delta}	1
+italic	k	base	\vec k	7
+italic	k	base	k	5
+italic	k	base	k^2	2
+italic	k	script	\xi^-_k	11
+italic	k	script	E^-_k	10
+italic	k	script	\int_k	9
+italic	k	script	\xi^+_k	8
+italic	k	script	E^+_k	6
+italic	k	script	\epsilon_k	3
+italic	k	script	\hat c^{(\pm)}_{\vec k,s}	3
+italic	k	script	\min_k	2
+italic	k	script	E^\mp_k	1
+italic	k	script	\hat c^{(+)}_{\vec k,\downarrow}	1
+italic	k	script	\hat c^{(+)}_{\vec k,\uparrow}	1
+italic	k	script	\hat c^{(-)}_{-\vec k,\downarrow}	1
+italic	k	script	\hat c^{(-)}_{-\vec k,\uparrow}	1
+italic	k	script	\hat c^{(\pm)\dagger}_{\vec k,s}	1
+italic	k	script	\sum_{\vec k,s,\pm}	1
+italic	k	script	\sum_{\vec k}	1
+italic	k	script	\xi^\mp_k	1
+italic	M	base	M^2	6
+italic	M	base	M	1
+italic	m	base	m_\star	8
+italic	m	base	m_\star^2	2
+italic	n	base	n_{\rm N}	18
+italic	n	script	]_{\mu_{\rm KS}=\mu_{\rm KS}(\vert\Delta\vert;n_{\rm N})}	1
+italic	P	base	\hat P	7
+italic	P	base	P_{\rm E}	3
+italic	P	base	\hat P^\dagger	3
+italic	P	base	P	1
+italic	S	base	S	1
+italic	s	base	s	4
+italic	s	script	\hat c^{(\pm)}_{\vec k,s}	3
+italic	s	script	\hat c^{(\pm)\dagger}_{\vec k,s}	1
+italic	s	script	\sum_{\vec k,s,\pm}	1
+italic	t	script	\partial_t	5
+italic	V	base	V^{\rm CJT}_{\rm eff}	8
+italic	V	base	V^{\rm HS}_{\rm eff}	7
+italic	V	base	V^{\rm KS}_{\rm eff}	3
+italic	V	base	V^{\rm X}_{\rm eff}	1
+italic	V	base	V_{\rm ds}	1
+italic	X	base	X	1
+italic	X	base	X^{\mathsf T}	1
+italic	x	base	x	2
+italic	x	script	e^{i\varphi_\Delta(x)}	1
+mathsf	E	base	\mathsf E_{\rm LL}	5
+mathsf	k	base	\mathsf k_{\max}	8
+mathsf	k	base	\mathsf k_{\max}^2	8
+mathsf	k	base	\mathsf k_{\rm F}	3
+mathsf	k	base	\mathsf k_{\max}^4	2
+mathsf	k	script	\int_0^{\mathsf k_{\max}}	1
+mathsf	T	script	X^{\mathsf T}	1
+mathsf	T	script	\hat\Psi^{\mathsf T}	1
+mathsf	T	script	\psi^{(+)\mathsf T}	1
+mathsf	T	script	\psi^{\mathsf T}	1
+mathcal	G	base	\mathcal G	3
+mathcal	K	base	\hat{\mathcal K}	2
+mathcal	L	base	\mathcal L^{\rm X}_{\rm kin}	2
+mathcal	L	base	\mathcal L^{\rm X}_{\rm pot}	2
+mathcal	L	base	\mathcal L^{\rm CJT}	1
+mathcal	L	base	\mathcal L^{\rm HS}	1
+mathcal	L	base	\mathcal L^{\rm KS}	1
+mathcal	L	base	\mathcal L^{\rm X}	1
+word	Sing	base	\mathsf{Sing}	5

@@ -30,7 +30,8 @@
 # programs and writes the registry of the numbers of the manuscript,
 # manuscript_figures reads the result tables and that registry and draws the
 # eleven figures, manuscript_make puts the numbers into the text, and
-# manuscript_symbols lists every letter of that text (for rule 8).
+# manuscript_symbols lists every letter of that text and of the other documents
+# (for rule 8).
 # -----------------------------------------------------------------------------
 set -uo pipefail
 root="$(cd "$(dirname "$0")/../.." && pwd)"; cd "$root"

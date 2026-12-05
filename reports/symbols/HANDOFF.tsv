@@ -1,0 +1,325 @@
+kind	letter	place	form	count
+Greek	beta	script	e^{i\beta_{\rm A}\gamma^{\rm ch}}	1
+Greek	Delta	base	\Delta_0	6
+Greek	Delta	base	\Delta	2
+Greek	Delta	base	\Delta_1	2
+Greek	Delta	base	\Delta_2	2
+Greek	Delta	base	\Delta^2	1
+Greek	Delta	base	\Delta_0^2	1
+Greek	Delta	script	\varphi_\Delta	1
+Greek	delta	base	\delta	1
+Greek	delta	base	\delta^3	1
+Greek	ell	base	\ell	2
+Greek	ell	script	\xi_\ell	2
+Greek	ell	script	\mathsf s_{\ell,1}	1
+Greek	ell	script	\mathsf s_{\ell,2}	1
+Greek	ell	script	\mathsf s_{\ell,3}	1
+Greek	ell	script	\mathsf w_\ell	1
+Greek	epsilon	base	\epsilon_k	4
+Greek	epsilon	base	\epsilon^{\rm Lord}	1
+Greek	eta	base	\eta	1
+Greek	Gamma	base	\Gamma^{\rm Lord}_\mu	1
+Greek	Gamma	base	\Gamma_a	1
+Greek	Gamma	base	\Gamma_{\mu\nu}{}^\rho	1
+Greek	gamma	base	\gamma^{\rm ch}	4
+Greek	gamma	base	\gamma^I	3
+Greek	gamma	base	\gamma^5_{\rm Lord}	2
+Greek	gamma	base	\gamma^J	2
+Greek	gamma	base	\gamma^\mu	2
+Greek	gamma	base	\gamma^{\rm ch}_{\rm LL}	2
+Greek	gamma	base	\gamma	1
+Greek	gamma	base	\gamma^0_{\rm LL}	1
+Greek	gamma	base	\gamma^1_{\rm LL}	1
+Greek	gamma	base	\gamma^2_{\rm LL}	1
+Greek	gamma	base	\gamma^3_{\rm LL}	1
+Greek	gamma	base	\gamma^\mu_{\rm LL}	1
+Greek	gamma	base	\gamma^\nu	1
+Greek	gamma	base	\gamma^e	1
+Greek	gamma	base	\gamma_b	1
+Greek	gamma	base	\gamma_b{}^e	1
+Greek	gamma	script	e^{i\beta_{\rm A}\gamma^{\rm ch}}	1
+Greek	iota	script	\tau_\iota	3
+Greek	iota	script	\mathcal Y^\iota	2
+Greek	iota	script	\sum_\iota	2
+Greek	iota	script	T^\iota	1
+Greek	kappa	base	\kappa_{\rm E}	8
+Greek	kappa	base	\kappa	1
+Greek	Lambda	base	\Lambda	1
+Greek	Lambda	base	\Lambda^{-1}	1
+Greek	Lambda	base	\Lambda_\nu{}^\mu	1
+Greek	lambda	base	\lambda	1
+Greek	mu	base	\mu_{\rm N}	6
+Greek	mu	base	\mu	1
+Greek	mu	script	\mathfrak b^I{}_\mu	4
+Greek	mu	script	\Omega_\mu	3
+Greek	mu	script	\gamma^\mu	3
+Greek	mu	script	\mathcal D_\mu	3
+Greek	mu	script	\mathcal B_\mu	2
+Greek	mu	script	\mathcal Y^\iota_\mu	2
+Greek	mu	script	\mathfrak e^I{}_\mu	2
+Greek	mu	script	\omega^I{}_{J\mu}	2
+Greek	mu	script	\omega_{IJ\mu}	2
+Greek	mu	script	\partial_\mu	2
+Greek	mu	script	\sigma^\mu	2
+Greek	mu	script	\sigma_\mu	2
+Greek	mu	script	]_{\mu\nu}	2
+Greek	mu	script	D_\mu	1
+Greek	mu	script	R_{IJ\mu\nu}	1
+Greek	mu	script	R_{\mu\nu\rho}	1
+Greek	mu	script	R_{\mu\nu}	1
+Greek	mu	script	T_{\mu\nu}	1
+Greek	mu	script	\Gamma^{\rm Lord}_\mu	1
+Greek	mu	script	\Gamma_{\mu\nu}	1
+Greek	mu	script	\Lambda_\nu{}^\mu	1
+Greek	mu	script	\Theta_{\mu\nu}	1
+Greek	mu	script	\bar\sigma^\mu	1
+Greek	mu	script	\mathcal Y^3_\mu	1
+Greek	mu	script	\mathcal Y^{1,2}_\mu	1
+Greek	mu	script	\mathcal Z_\mu	1
+Greek	mu	script	\mathfrak e_I{}^\mu	1
+Greek	mu	script	\nabla_\mu	1
+Greek	mu	script	a^{\rm Lord}_{\mu IJ}	1
+Greek	mu	script	g^{\mu\nu}	1
+Greek	mu	script	g_{\mu\nu}	1
+Greek	mu	script	h_a{}^\mu	1
+Greek	nu	base	\nu	1
+Greek	nu	script	]_{\mu\nu}	2
+Greek	nu	script	R_{IJ\mu\nu}	1
+Greek	nu	script	R_{\mu\nu\rho}	1
+Greek	nu	script	R_{\mu\nu}	1
+Greek	nu	script	T_{\mu\nu}	1
+Greek	nu	script	\Gamma_{\mu\nu}	1
+Greek	nu	script	\Lambda_\nu	1
+Greek	nu	script	\Theta_{\mu\nu}	1
+Greek	nu	script	\gamma^\nu	1
+Greek	nu	script	\mathcal D_\nu	1
+Greek	nu	script	\sigma_\nu	1
+Greek	nu	script	g^{\mu\nu}	1
+Greek	nu	script	g_{\mu\nu}	1
+Greek	Omega	base	\Omega_\mu	3
+Greek	Omega	base	\Omega_{\rm A}	1
+Greek	omega	base	\omega^I{}_{J\mu}	2
+Greek	omega	base	\omega_{IJ\mu}	2
+Greek	omega	base	\omega_{\rm osc}	2
+Greek	omega	base	\omega_{\rm osc}^2	2
+Greek	phi	base	\phi_{\rm sph}	1
+Greek	pi	base	\pi	2
+Greek	pi	base	\pi^2	2
+Greek	Psi	base	\Psi	8
+Greek	Psi	base	\bar\Psi	6
+Greek	Psi	base	\hat\Psi_{\rm ds}	2
+Greek	Psi	base	\hat\Psi^{\mathsf T}_{\rm ds}	1
+Greek	psi	base	\hat\psi^{(+)\mathsf T}_{\rm ds}	1
+Greek	psi	base	\hat\psi^{(-)}_{\rm ds}	1
+Greek	rho	base	\rho_{\rm E}	2
+Greek	rho	base	\rho	1
+Greek	rho	script	R_{\mu\nu\rho}	1
+Greek	rho	script	T_{\mu\nu}{}^\rho	1
+Greek	rho	script	\Gamma_{\mu\nu}{}^\rho	1
+Greek	sigma	base	\sigma_0	3
+Greek	sigma	base	\sigma^\mu	2
+Greek	sigma	base	\sigma_\mu	2
+Greek	sigma	base	\sigma_j	2
+Greek	sigma	base	\bar\sigma^\mu	1
+Greek	sigma	base	\sigma_\nu	1
+Greek	sigma	script	R_{\mu\nu\rho}{}^\sigma	1
+Greek	tau	base	\tau_\iota	3
+Greek	tau	base	\tau_3	2
+Greek	Theta	base	\Theta_{\mu\nu}	1
+Greek	theta	base	\theta_{\rm i}	1
+Greek	theta	base	\theta_{\rm sph}	1
+Greek	upsilon	base	\upsilon_\star	4
+Greek	upsilon	base	\upsilon	3
+Greek	upsilon	base	\upsilon^2	2
+Greek	upsilon	base	\upsilon_\star^2	1
+Greek	varphi	base	\varphi_\Delta	1
+Greek	vartheta	base	\vartheta_{\rm A}	2
+Greek	xi	base	\xi^\mp_k	2
+Greek	xi	base	\xi_\ell	2
+sign	hbar	base	\hbar	1
+sign	nabla	base	\nabla_\mu	1
+italic	a	base	a_{\rm FL}	2
+italic	a	base	\ddot a_{\rm FL}	1
+italic	a	base	a^{\rm Lord}_{\mu IJ}	1
+italic	a	base	a_{abc}	1
+italic	a	base	a_{ab}{}^e	1
+italic	a	script	C_{ba}	2
+italic	a	script	d_a	2
+italic	a	script	)_a	1
+italic	a	script	\Gamma_a	1
+italic	a	script	a_{abc}	1
+italic	a	script	a_{ab}	1
+italic	a	script	h_a	1
+italic	a	script	w_a	1
+italic	b	script	C_{ba}	2
+italic	b	script	\gamma_b	2
+italic	b	script	a_{abc}	1
+italic	b	script	a_{ab}	1
+italic	C	base	C_{ba}{}^e	2
+italic	c	base	\hat c^{(+)}_{\vec k,\downarrow}	1
+italic	c	base	\hat c^{(+)}_{\vec k,\uparrow}	1
+italic	c	base	\hat c^{(-)}_{-\vec k,\downarrow}	1
+italic	c	base	\hat c^{(-)}_{-\vec k,\uparrow}	1
+italic	c	base	c	1
+italic	c	base	c_{\rm s}	1
+italic	c	script	a_{abc}	1
+italic	D	base	D_\mu	1
+italic	d	base	d	5
+italic	d	base	d_a	2
+italic	d	base	d_f	1
+italic	E	base	E^+_k	1
+italic	E	base	E^-_k	1
+italic	E	base	E^\mp_k	1
+italic	e	base	e^{i\beta_{\rm A}\gamma^{\rm ch}}	1
+italic	e	script	C_{ba}{}^e	2
+italic	e	script	\gamma^e	1
+italic	e	script	\gamma_b{}^e	1
+italic	e	script	a_{ab}{}^e	1
+italic	F	base	F_{\rm A}	3
+italic	f	base	f_{\rm A}	4
+italic	f	base	f_{\rm A}^2	1
+italic	f	script	)_a{}^f	1
+italic	f	script	d_f	1
+italic	G	base	G_{\rm P}	5
+italic	G	base	G_{\rm pair}	4
+italic	G	base	G_{\rm crit}	2
+italic	G	base	G_{\rm Newton}	1
+italic	G	base	G_{\rm P}^2	1
+italic	g	base	g_{\rm I}	7
+italic	g	base	g_{\rm N}	6
+italic	g	base	g	5
+italic	g	base	g^{\mu\nu}	1
+italic	g	base	g_{\mu\nu}	1
+italic	g	base	g_{\rm Lord}	1
+italic	H	base	H_0	3
+italic	H	base	H_{\rm FL}	1
+italic	H	base	H_{\rm FL}^2	1
+italic	h	base	h_a{}^\mu	1
+italic	I	base	I	1
+italic	I	base	I_2	1
+italic	I	script	\mathfrak b^I	4
+italic	I	script	\gamma^I	3
+italic	I	script	\mathcal X^I	3
+italic	I	script	\mathfrak e^I	2
+italic	I	script	\omega^I	2
+italic	I	script	\omega_{IJ\mu}	2
+italic	I	script	R_{IJ\mu\nu}	1
+italic	I	script	\mathcal D_I	1
+italic	I	script	\mathcal J^I	1
+italic	I	script	\mathcal J_{\rm ax}^I	1
+italic	I	script	\mathcal J_{{\rm ax}\,I}	1
+italic	I	script	\mathfrak e_I	1
+italic	I	script	a^{\rm Lord}_{\mu IJ}	1
+italic	I	script	v^I	1
+italic	i	base	i	10
+italic	i	script	e^{i\beta_{\rm A}\gamma^{\rm ch}}	1
+italic	J	base	J	1
+italic	J	script	\gamma^J	2
+italic	J	script	\omega^I{}_{J\mu}	2
+italic	J	script	\omega_{IJ\mu}	2
+italic	J	script	R_{IJ\mu\nu}	1
+italic	J	script	\mathcal X^J	1
+italic	J	script	a^{\rm Lord}_{\mu IJ}	1
+italic	J	script	w^J	1
+italic	j	script	\sigma_j	2
+italic	j	script	\mathbf e_j	1
+italic	K	base	K	1
+italic	k	base	k	3
+italic	k	base	k^2	3
+italic	k	base	k^3	1
+italic	k	script	\epsilon_k	4
+italic	k	script	\int_k	3
+italic	k	script	\xi^\mp_k	2
+italic	k	script	E^+_k	1
+italic	k	script	E^-_k	1
+italic	k	script	E^\mp_k	1
+italic	k	script	\hat c^{(+)}_{\vec k,\downarrow}	1
+italic	k	script	\hat c^{(+)}_{\vec k,\uparrow}	1
+italic	k	script	\hat c^{(-)}_{-\vec k,\downarrow}	1
+italic	k	script	\hat c^{(-)}_{-\vec k,\uparrow}	1
+italic	k	script	\sum_{\vec k}	1
+italic	L	base	L	3
+italic	L	base	L_{\rm Lord}	3
+italic	L	base	L^{-1}	1
+italic	M	base	M_{\rm LL}	10
+italic	M	base	\bar M_{\rm Pl}	3
+italic	M	base	M_{\rm Pl}	2
+italic	M	base	M_{\rm Pl}^3	2
+italic	m	base	m_{\rm ds}	8
+italic	m	base	m_\star	4
+italic	m	base	m_{\rm A}	4
+italic	m	base	m_{\rm ds}^2	3
+italic	m	base	m_\star^2	2
+italic	n	base	n_{\rm N}	2
+italic	P	base	P_{\rm E}	3
+italic	P	base	\hat P	2
+italic	P	base	\hat P^\dagger	1
+italic	R	base	R	4
+italic	R	base	R_{IJ\mu\nu}	1
+italic	R	base	R_{\mu\nu\rho}{}^\sigma	1
+italic	R	base	R_{\mu\nu}	1
+italic	r	base	\vec r	1
+italic	S	base	S_{\rm Lord}	6
+italic	S	base	S	2
+italic	S	base	S_{\rm Lord}^\dagger	2
+italic	S	base	S^{-1}	1
+italic	T	base	T^\iota_{\rm I}	1
+italic	T	base	T_{\mu\nu}{}^\rho	1
+italic	t	base	t^{-1/2}	1
+italic	t	script	\partial_t	2
+italic	V	base	V	3
+italic	V	base	V_{\rm A0}	2
+italic	V	base	V^{(2)}_{\rm ds}	1
+italic	V	base	V^{\rm HS}_{\rm eff}	1
+italic	V	base	V_{\rm ds}	1
+italic	v	base	v^I	1
+italic	w	base	w_{\rm E}	2
+italic	w	base	w^J	1
+italic	w	base	w_0	1
+italic	w	base	w_a	1
+mathbf	e	base	\mathbf e_0	1
+mathbf	e	base	\mathbf e_j	1
+mathbf	g	base	\mathbf g	10
+mathbf	g	base	\tilde{\mathbf g}	4
+mathbf	h	base	\mathbf h	1
+mathbf	h	base	\tilde{\mathbf h}	1
+mathsf	D	base	\mathsf D_{\rm F}	1
+mathsf	E	base	\mathsf E_{\rm LL}	4
+mathsf	J	base	\mathsf J	2
+mathsf	k	base	\mathsf k_{\max}	5
+mathsf	k	base	\mathsf k_{\max}^2	2
+mathsf	k	base	\mathsf k_{\max}^4	2
+mathsf	k	base	\mathsf k_{\max}^6	2
+mathsf	L	base	\mathsf L	2
+mathsf	L	base	\mathsf L_{\rm LL}	2
+mathsf	S	base	\mathsf S_{\rm LL}	2
+mathsf	s	base	\mathsf s_{\ell,1}	1
+mathsf	s	base	\mathsf s_{\ell,2}	1
+mathsf	s	base	\mathsf s_{\ell,3}	1
+mathsf	T	script	\hat\Psi^{\mathsf T}	1
+mathsf	T	script	\hat\psi^{(+)\mathsf T}	1
+mathsf	w	base	\mathsf w_\ell	1
+mathsf	X	base	\mathsf X	3
+mathsf	Z	base	\mathsf Z_{\rm amp}	2
+mathcal	B	base	\mathcal B_\mu	2
+mathcal	D	base	\mathcal D_\mu	3
+mathcal	D	base	\mathcal D_I	1
+mathcal	D	base	\mathcal D_\nu	1
+mathcal	J	base	\mathcal J^I_{\rm ax}	1
+mathcal	J	base	\mathcal J_{\rm ax}^I	1
+mathcal	J	base	\mathcal J_{{\rm ax}\,I}	1
+mathcal	K	base	\hat{\mathcal K}	1
+mathcal	X	base	\mathcal X^I	3
+mathcal	X	base	\mathcal X^J	1
+mathcal	Y	base	\mathcal Y^\iota_\mu	2
+mathcal	Y	base	\mathcal Y^3_\mu	1
+mathcal	Y	base	\mathcal Y^\pm	1
+mathcal	Y	base	\mathcal Y^{1,2}_\mu	1
+mathcal	Z	base	\mathcal Z_\mu	1
+mathfrak	b	base	\mathfrak b^I{}_\mu	4
+mathfrak	e	base	\mathfrak e^I{}_\mu	2
+mathfrak	e	base	\mathfrak e	1
+mathfrak	e	base	\mathfrak e_I{}^\mu	1
+mathbb	C	base	\mathbb C	3
+mathbb	R	base	\mathbb R^{3,1}	1
+word	Sing	base	\mathsf{Sing}	3

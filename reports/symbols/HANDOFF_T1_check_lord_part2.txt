@@ -1,0 +1,10 @@
+The letters of the mathematics of the document provenance/timeouts/HANDOFF_T1_check_lord_part2.md
+4 letters; 6 forms at the base level, 2 forms inside subscripts and superscripts.
+Each entry: the form, and in brackets how often it occurs.
+'base': the letter with what stands in front of it and behind it.
+'script': the letter stands inside the subscript or superscript shown.
+
+Greek delta, base: \delta [2]
+italic h, base: \delta h [2]   h_0 [2]   h_0^{-1} [2]   h [1]
+italic n, script: )^n [1]   \sum_{n=0} [1]
+italic x, base: x [2]

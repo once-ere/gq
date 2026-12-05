@@ -1,6 +1,6 @@
 # Provenance of the document "The superfluid of dark spinor pairs in motion: the field equation of the pair field, the amplitude mode, the gauge bosons in the superfluid, and the strength of the pairing"
 Author: PROJECT gq (prepared for Patrick Lee Nash, Ph.D.)
-Date: 5 December 2026, version 1
+Date: 5 December 2026, version 2
 
 ## 0. What this file is
 
@@ -22,7 +22,7 @@ gives the full account.
 |:--|:--|
 | title | The superfluid of dark spinor pairs in motion: the field equation of the pair field, the amplitude mode, the gauge bosons in the superfluid, and the strength of the pairing |
 | what it answers | the part of item [5] of the task of PROJECT gq that the project's first treatment of the superfluid had left open, and the question, contained in items [3] and [4], how strongly the zeugon pairs the dark spinors (Section 2 of this file states them) |
-| version described here | version 2, of 5 December 2026 |
+| version described here | version 3, of 5 December 2026 (version 3 changed letters only; see the last part of Section 8 of this file) |
 | author of the task and of its rules | Patrick Lee Nash, Ph.D. |
 | writer of the text and of the programs | the assistant of PROJECT gq, an artificial-intelligence model (Claude, made by Anthropic), working on the author's computer at his request |
 | how the three versions are made | the Markdown file is written by hand; the LaTeX file is made from it by the program `md2tex.py` of the project; the PDF file is made from the LaTeX file by pdfLaTeX, run by `latexmk` |
@@ -35,10 +35,10 @@ changes its fingerprint each time it is made again, although its content stays t
 
 <!-- GQ:HASH docs/S5_superfluid_modes.md docs/S5_superfluid_modes.tex reports/modes/results_rust.tsv reports/modes/kernel_rust.tsv reports/modes/quench_rust.tsv reports/modes/quench_small_rust.tsv reports/modes/zeugon_rust.tsv reports/modes/results_python.tsv reports/modes/checks_wolfram.tsv reports/modes/results_wolfram.tsv -->
 ```
-docs/S5_superfluid_modes.md   (121035 bytes)
-    sha256 c583cb011fef5664e1d8838ff2f1191ab5d89ce9123a044c9f0e9a7303eba14b
-docs/S5_superfluid_modes.tex   (126482 bytes)
-    sha256 1ffba9b17cb3a115ddbebe8ee056fa56bfa2df6d9ad7502d4f2438af9cf02b4e
+docs/S5_superfluid_modes.md   (122961 bytes)
+    sha256 f20e8d927b0d68e63957aad0b2172963bada6c49d145978d271cb5504b0d60ca
+docs/S5_superfluid_modes.tex   (128431 bytes)
+    sha256 62a00541029c50474992d5130a1321742635d416d99e19d41d3d55f476f6bacb
 reports/modes/results_rust.tsv   (6135 bytes)
     sha256 d50e009d7c0ff17d0d58173cdb8354a5a405859d7c18c6e79a199fde8302db72
 reports/modes/kernel_rust.tsv   (4421 bytes)
@@ -130,7 +130,7 @@ Units: $c=\hbar=1$; masses, energies, momenta and inverse times in units of the 
 | $\omega_{\rm osc}$ | the frequency of a small oscillation |
 | $\mathsf K_{11}$, $\mathsf K_{12}$, $\mathsf K_{22}$ | the kernels of the linear field equation: $(4\Delta_0^2-\omega_{\rm osc}^2)\mathsf J$, $-i\omega_{\rm osc}\mathsf X$, $-\omega_{\rm osc}^2\mathsf J$ |
 | $\mathsf J$, $\mathsf X$ | the sums $\sum_\ell\mathsf w_\ell/(2E_\ell(4E_\ell^2-\omega_{\rm osc}^2))$ and $\sum_\ell\mathsf w_\ell\xi_\ell/(E_\ell(4E_\ell^2-\omega_{\rm osc}^2))$ (the programs print the second under the name M) |
-| $V''$, $\mathsf Z_{\rm amp}$ | the curvature of the effective potential at its minimum; the coefficient of the kinetic term $\tfrac12\mathsf Z_{\rm amp}(\partial_t\vert\Delta\vert)^2$ of the amplitude |
+| $V''_{\rm eff}$, $\mathsf Z_{\rm amp}$ | the curvature of the effective potential at its minimum; the coefficient of the kinetic term $\tfrac12\mathsf Z_{\rm amp}(\partial_t\vert\Delta\vert)^2$ of the amplitude |
 | $G_{\rm i}$, $G_{\rm f}$, $\Delta_\infty$ | the pairing coupling before and after the disturbance of Section 5 of the document; the late-time mean of $\vert\Delta(t)\vert$ |
 | $g_{\rm I}$, $g_{\rm N}$ | the gauge couplings of dark isospin and of dark fermion number |
 | $\mathcal Z_\mu$, $\mathcal B_\mu$ | the zeugon (the massless gauge boson that the first breaking leaves; the members $(+)$ and $(-)$ have the zeugon charges $\pm\tfrac12g_{\rm I}$); the gauge boson of dark fermion number |
@@ -150,7 +150,7 @@ its first words.
 |:--|:--|:--|
 | the model: two kinds of pairs for each momentum, with the energies $2(\epsilon_k\mp\mu_{\rm N})$ and the dark fermion numbers $\pm2$ | 2 | the pairing model of the project, an assumption stated as such; the energies and the fermion numbers follow from the definition of a particle and of an antiparticle |
 | the pseudospins, and the opposite definition of the third component for antiparticles | 2 | derived by hand (Section 7, item 2). Tested by its consequence: the kinetic coefficient of the phase must equal its thermodynamic value, and it does (Rust, line "III. check: kinetic coefficient of the phase from the kernels / ((1/8) dn_N/dmu_N) - 1": $3.3\times10^{-8}$); with the other sign the same check failed by 5 per cent (Section 8) |
-| the equations of motion, and what they conserve | 2 | written by hand; check L1 (exact): the length of each pseudospin and the sum $\sum_\ell\mathsf w_\ell\mathsf s^z_\ell$ are conserved for arbitrary pseudospins |
+| the equations of motion, and what they conserve | 2 | written by hand; check L1 (exact): the length of each pseudospin and the sum $\sum_\ell\mathsf w_\ell\mathsf s_{\ell,3}$ of the third components are conserved for arbitrary pseudospins |
 | the ground state; the static field equation is the gap equation | 2 | check L1 (the ground state does not move); Rust, line "I. gap Delta_0": $0.0943713398$, the same value as the root of the gap equation found by the project's earlier programs; Python agrees to $1.9\times10^{-14}$ |
 | the linear field equation and its three kernels | 3 | checks L3 (the response of one pseudospin) and L4 (the kernels, with the gap equation) |
 | the phase channel has its solution at zero frequency | 3 | read from $\mathsf K_{22}=-\omega_{\rm osc}^2\mathsf J$ (check L4) |
@@ -159,9 +159,9 @@ its first words.
 | the size of the coupling of the two channels, $0.352$ | 3 | Rust, line "I. mixing with the phase channel": $0.3522102439$ |
 | with the coupling, the two equations have a solution only if $\omega_{\rm osc}^2[(4\Delta_0^2-\omega_{\rm osc}^2)\mathsf J^2+\mathsf X^2]=0$ | 3 | the determinant of the two equations, $\mathsf K_{11}\mathsf K_{22}+\mathsf K_{12}^2$, with the kernels of check L4: two lines of algebra |
 | the kinetic coefficient of the phase from the kernels equals $\tfrac18dn_{\rm N}/d\mu_{\rm N}$: $0.0088366490$ and $0.0088366487$ | 3 | Rust, lines "I. kinetic coefficient of the phase from the kernels" and "III. check: (1/8) dn_N/dmu_N"; the elimination of the amplitude is the last part of check L10; Python recomputes the first number (agreement $1.9\times10^{-14}$). That thermodynamics demands the equality is taken from the literature (Section 7, item 5) |
-| the expansion of the amplitude kernel at low frequency; the formulas for $\tfrac12V''$ and $\mathsf Z_{\rm amp}$ | 4 | checks L5 and L6; Rust, lines "I. check: K11(0) - (1/2) V''" ($0.0000000000$) and "I. check: Z_amp from the difference quotient of K11" (relative difference $3.9\times10^{-5}$, the size expected of a difference quotient) |
-| the table of Section 4 | 4 | Rust, the first seven lines of Part I; Python recomputes $\Delta_0$, $\tfrac12V''$, $\mathsf Z_{\rm amp}$ and the frequency with another quadrature (Simpson's rule) and agrees to $1.1\times10^{-13}$ or better |
-| $\sqrt{V''/\mathsf Z_{\rm amp}}=\sqrt{12}\,\Delta_0$ for a constant density of states | 4 | check L7 |
+| the expansion of the amplitude kernel at low frequency; the formulas for $\tfrac12V''_{\rm eff}$ (which the programs print as `(1/2) V''`) and $\mathsf Z_{\rm amp}$ | 4 | checks L5 and L6; Rust, lines "I. check: K11(0) - (1/2) V''" ($0.0000000000$) and "I. check: Z_amp from the difference quotient of K11" (relative difference $3.9\times10^{-5}$, the size expected of a difference quotient) |
+| the table of Section 4 | 4 | Rust, the first seven lines of Part I; Python recomputes $\Delta_0$, $\tfrac12V''_{\rm eff}$, $\mathsf Z_{\rm amp}$ and the frequency with another quadrature (Simpson's rule) and agrees to $1.1\times10^{-13}$ or better |
+| $\sqrt{V''_{\rm eff}/\mathsf Z_{\rm amp}}=\sqrt{12}\,\Delta_0$ for a constant density of states | 4 | check L7 |
 | Figure 1; "1.71 times the threshold" | 4 | drawn by the Wolfram program from the table `kernel_rust.tsv` of the Rust program; $3.4206/2=1.710$; the figure was inspected by eye |
 | the kinetic part of the effective Lagrangians; the sign of its coupling term | 4 | check L10: the Euler-Lagrange equations of the Lagrangian are the two linear field equations with the low-frequency kernels. The gradient term of the phase is an input (Section 3) |
 | $d\Delta_0/d\mu_{\rm N}=\mathsf X(0)/(2\Delta_0\mathsf J(0))$: $0.59347304$ and $0.59347302$ | 4 | the relation is derived by hand (Section 7, item 6); the two numbers: Rust, lines "I. dDelta_0/dmu_N from the kernels" ($0.5934730355$) and "III. check: dDelta_0/dmu_N from the gap equation at mu_N +- 0.0001" ($0.5934730238$); relative difference $2.0\times10^{-8}$ |
@@ -245,9 +245,9 @@ here; the execution records of this section were written by it. No program may r
 File `code/scripts/run_all.sh`:
 
 ```
-lines    108
-bytes    7350
-sha256   37fa04e6149ded123e0697d05f178bc979b94662638a73dd815ce29fc0c7706e
+lines    109
+bytes    7379
+sha256   fead699b41f74f72e3913a9d70f7d4bd642444c7f7ca4b37088de5b09b1b2781
 ```
 
 ~~~~
@@ -283,7 +283,8 @@ sha256   37fa04e6149ded123e0697d05f178bc979b94662638a73dd815ce29fc0c7706e
 # programs and writes the registry of the numbers of the manuscript,
 # manuscript_figures reads the result tables and that registry and draws the
 # eleven figures, manuscript_make puts the numbers into the text, and
-# manuscript_symbols lists every letter of that text (for rule 8).
+# manuscript_symbols lists every letter of that text and of the other documents
+# (for rule 8).
 # -----------------------------------------------------------------------------
 set -uo pipefail
 root="$(cd "$(dirname "$0")/../.." && pwd)"; cd "$root"
@@ -1070,7 +1071,7 @@ Execution record of the program `modes_rust`:
 program         modes_rust
 language        Rust
 command         cd code/rust/modes && timeout -k 10 360 cargo run --release -q
-started (UTC)   2026-12-05T07:23:32Z
+started (UTC)   2026-12-05T08:33:11Z
 run time        10 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    82
@@ -1426,7 +1427,7 @@ Execution record of the program `modes_python`:
 program         modes_python
 language        Python
 command         timeout -k 10 360 python3 code/python/modes.py
-started (UTC)   2026-12-05T07:23:42Z
+started (UTC)   2026-12-05T08:33:21Z
 run time        2 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    38
@@ -1484,8 +1485,8 @@ File `code/wolfram/modes.wls`:
 
 ```
 lines    199
-bytes    17491
-sha256   304f9485aa8fd3f1e0d197641fcd0bef86a326eaf9aabe07c3c49976e0b6dd66
+bytes    17588
+sha256   2c842e13e807f970cfa2ec169e06327c688f9444dc073040e6faa72e1f9e1c3c
 ```
 
 ~~~~
@@ -1660,7 +1661,7 @@ kern = numeric[Import["reports/modes/kernel_rust.tsv", "TSV"]];       (* omega/(
 fig1 = Show[
    ListLinePlot[{kern[[All, {1, 2}]], Select[kern[[All, {1, 3}]], #[[2]] > -0.05 &]}, PlotStyle -> {Directive[blue, AbsoluteThickness[2]], Directive[verm, AbsoluteThickness[2], Dashed]},
     PlotRange -> {{0, 1.85}, {-0.05, 1.08}},
-    FrameLabel -> {lab[Row[{"frequency  ", "\[Omega]", " / (2 ", Subscript["\[CapitalDelta]", "0"], ")"}]], lab[Row[{"amplitude kernel  ", Subscript[it["K"], "11"], "(", "\[Omega]", ") / ", Subscript[it["K"], "11"], "(0)"}]]},
+    FrameLabel -> {lab[Row[{"frequency  ", Subscript["\[Omega]", "osc"], " / (2 ", Subscript["\[CapitalDelta]", "0"], ")"}]], lab[Row[{"amplitude kernel  ", Subscript[Style["K", FontFamily -> "Helvetica"], "11"], "(", Subscript["\[Omega]", "osc"], ") / ", Subscript[Style["K", FontFamily -> "Helvetica"], "11"], "(0)"}]]},
     PlotLegends -> Placed[LineLegend[{lab["exact"], lab["local Lagrangian"]}], {0.25, 0.2}], common],
    Plot[1 - (rust["I. Z_amp = Sum W xi^2/(4 E^5): coefficient of the kinetic term of the amplitude"] (2 rust["I. gap Delta_0 (benchmark), from the gap equation on the fine set of modes"] x)^2)/(2 rust["I. (1/2) V'' = Delta_0^2 Sum W/(2 E^3): curvature of the effective potential at the minimum"]), {x, 0.97, 1.75},
     PlotStyle -> Directive[verm, AbsoluteThickness[2], Dashed]],
@@ -1677,7 +1678,7 @@ fig2 = Show[
     FrameLabel -> {lab[Row[{"time  ", it["t"], "  (units 1/", Subscript[Style["k", FontFamily -> "Helvetica"], "max"], ")"}]], lab[Row[{"size of the pair field  |", "\[CapitalDelta]", "(", it["t"], ")|  (units ", Subscript[Style["k", FontFamily -> "Helvetica"], "max"], ")"}]]}, common],
    Plot[{dInf + aFit/Sqrt[t], dInf - aFit/Sqrt[t]}, {t, 8, 500}, PlotStyle -> Directive[verm, AbsoluteThickness[1.5], Dashed], PlotRange -> All],
    Graphics[{GrayLevel[0.35], Dotted, Line[{{0, d0}, {500, d0}}], Black,
-     Text[lab["gap of the final coupling"], {360, d0 + 0.00035}], Text[lab[Row[{"dashed: late-time mean \[PlusMinus] ", it["a"], " ", Superscript[it["t"], "\[Minus]1/2"]}]], {310, 0.0898}]}]];
+     Text[lab["gap of the final coupling"], {360, d0 + 0.00035}], Text[lab[Row[{"dashed: late-time mean \[PlusMinus] const \[Times] ", Superscript[it["t"], "\[Minus]1/2"]}]], {310, 0.0898}]}]];
 Export["figures/fig_gap_oscillation.pdf", fig2]; Export["figures/fig_gap_oscillation.png", fig2, ImageResolution -> 200];
 (* figure 3: the gap from the exchange of zeugons *)
 zt = numeric[Import["reports/modes/zeugon_rust.tsv", "TSV"]];       (* g_I, alpha_Z, m_D, G_zeugon, gap, log10(gap) *)
@@ -1698,7 +1699,7 @@ Execution record of the program `modes_wolfram`:
 program         modes_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/modes.wls
-started (UTC)   2026-12-05T07:23:44Z
+started (UTC)   2026-12-05T08:33:23Z
 run time        5 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    24
@@ -1943,8 +1944,8 @@ Execution record of the program `torsion_wolfram`:
 program         torsion_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/check_torsion.wls
-started (UTC)   2026-12-05T07:22:29Z
-run time        2 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T08:32:09Z
+run time        1 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    14
 output sha256   4f5cd05bc42a46b8b32e5035b16c6b17bf204b8d364579d6cc27dba22435c07b
@@ -2300,9 +2301,9 @@ if __name__ == "__main__":
 File `code/python/md2tex.py`:
 
 ```
-lines    480
-bytes    21415
-sha256   a2dca0b1dcf7bec5772d623c8c01eac4e1fefdff799f7e3a1e3057a5567ca92e
+lines    484
+bytes    21866
+sha256   ea54a98dbfa1b8e7992e734fcfd41439ab519225a42f142af241d107d478b18e
 ```
 
 ~~~~
@@ -2424,7 +2425,11 @@ def inline(s: str, where: str) -> str:
     which **bold**, *italic* and [text](url) are translated and specials are
     escaped.
     """
-    pieces = re.split(r"(\$[^$]+\$|`[^`]+`)", s)
+    # A displayed formula $$...$$ that stands inside an item of a list reaches this function as part of the
+    # text of the item.  It must be taken as one piece: if only $...$ were looked for, the second dollar sign
+    # of its opening would be paired with the first of its closing, and every formula after it in the same
+    # item would be taken for text and escaped (this happened in one item of one document until 5 December 2026).
+    pieces = re.split(r"(\$\$.+?\$\$|\$[^$]+\$|`[^`]+`)", s)
     out = []
     bold = False        # ** ... ** may enclose mathematics and code, so the state is kept across the pieces
     for p in pieces:
@@ -2810,27 +2815,27 @@ if __name__ == "__main__":
    chemical potential and the derivatives of the phase, which fixes its two coefficients $\tfrac18dn_{\rm N}/d\mu_{\rm N}$ and
    $n_{\rm N}/(8\mu_{\rm N})$; and that the first of these must equal the coefficient found from the kernels. The equality is then
    verified numerically to 3 parts in $10^8$, which is a strong test of the programs and of the sign conventions.
-6. **The relation $d\Delta_0/d\mu_{\rm N}=\mathsf X(0)/(2\Delta_0\mathsf J(0))$** is derived by hand. With $x=\vert\Delta\vert-\Delta_0$ the equation of motion of the
-   amplitude for slow changes is $\mathsf Z_{\rm amp}\ddot x+V''x+2\Delta_0\mathsf X(0)\,\partial_t\varphi_\Delta=0$ (check L10), so a phase that turns at a constant
-   rate shifts the amplitude by $x=-2\Delta_0\mathsf X(0)\,\partial_t\varphi_\Delta/V''$. A pair field in a state with the chemical potential raised by $\delta\mu_{\rm N}$
-   turns at the rate $\partial_t\varphi_\Delta=-2\,\delta\mu_{\rm N}$, and $V''=8\Delta_0^2\mathsf J(0)$ (checks L4 and L6). Together: $x=\mathsf X(0)\,\delta\mu_{\rm N}/(2\Delta_0\mathsf J(0))$.
+6. **The relation $d\Delta_0/d\mu_{\rm N}=\mathsf X(0)/(2\Delta_0\mathsf J(0))$** is derived by hand. Write $\delta\vert\Delta\vert=\vert\Delta\vert-\Delta_0$ for the small change of the amplitude. Its equation of motion
+   for slow changes is $\mathsf Z_{\rm amp}\,\partial_t^2\,\delta\vert\Delta\vert+V''_{\rm eff}\,\delta\vert\Delta\vert+2\Delta_0\mathsf X(0)\,\partial_t\varphi_\Delta=0$ (check L10), so a phase that turns at a constant
+   rate shifts the amplitude by $\delta\vert\Delta\vert=-2\Delta_0\mathsf X(0)\,\partial_t\varphi_\Delta/V''_{\rm eff}$. A pair field in a state with the chemical potential raised by $\delta\mu_{\rm N}$
+   turns at the rate $\partial_t\varphi_\Delta=-2\,\delta\mu_{\rm N}$, and $V''_{\rm eff}=8\Delta_0^2\mathsf J(0)$ (checks L4 and L6). Together: $\delta\vert\Delta\vert=\mathsf X(0)\,\delta\mu_{\rm N}/(2\Delta_0\mathsf J(0))$.
    The sign of the rate (minus) is a convention of the time dependence; that it is the right one is confirmed by the
    agreement of the two numbers of the Rust program.
 7. **The long run of the large system** (the frequency, the decay, the late-time mean) is computed by the Rust program
    alone. Its error is estimated by the program itself, from runs with two step sizes. The three programs agree on the
    small system up to the time 40 only. The power of the decay is a fit to the extrema between the times 100 and 800.
 8. **From a contact potential to the pairing coupling.** Let a member $(+)$ and a member $(-)$ interact by the potential
-   $v\,\delta^3(\vec r)$ in the state of total spin zero. In terms of the operator that removes such a pair at one point this is
-   $v\int d^3x\,\hat S^\dagger\hat S$ with $\hat S=(\hat\psi^{(-)}_\downarrow\hat\psi^{(+)}_\uparrow-\hat\psi^{(-)}_\uparrow\hat\psi^{(+)}_\downarrow)/\sqrt2$, where $\hat\psi^{(\pm)}_\uparrow$ removes a member with spin up
+   $V_{\rm c}\,\delta^3(\vec r)$ in the state of total spin zero. In terms of the operator that removes such a pair at one point this is
+   $V_{\rm c}\int d^3x\,\hat S^\dagger\hat S$ with $\hat S=(\hat\psi^{(-)}_\downarrow\hat\psi^{(+)}_\uparrow-\hat\psi^{(-)}_\uparrow\hat\psi^{(+)}_\downarrow)/\sqrt2$, where $\hat\psi^{(\pm)}_\uparrow$ removes a member with spin up
    at the point. Written with the operators of definite momentum, the part in which the pair has zero total momentum is
-   $\frac{v}{2\,{\rm Vol}}\hat P^\dagger\hat P$. The pairing model is $-\frac{G_{\rm pair}}{\rm Vol}\hat P^\dagger\hat P$. Hence $G_{\rm pair}=-v/2$. For the zeugon the potential between the two
-   members at rest is $-(g_{\rm I}^2/4)/(q^2+m_{\rm D}^2)$ in momentum space; it does not depend on the spins, and its average over the Fermi
-   surface is used as $v$. **This is an estimate**: it keeps only the static, screened part of the force, treats the
+   $\frac{V_{\rm c}}{2\,{\rm Vol}}\hat P^\dagger\hat P$. The pairing model is $-\frac{G_{\rm pair}}{\rm Vol}\hat P^\dagger\hat P$. Hence $G_{\rm pair}=-V_{\rm c}/2$. For the zeugon the potential between the two
+   members at rest is $-(g_{\rm I}^2/4)/(\vert\vec k-\vec k'\vert^2+m_{\rm D}^2)$ in momentum space, where $\vec k-\vec k'$ is the momentum transferred; it does not depend on the spins, and its average over the Fermi
+   surface is used as $V_{\rm c}$. **This is an estimate**: it keeps only the static, screened part of the force, treats the
    dark spinors as slow, and replaces a force with a range by a contact potential.
 9. **The torsion pairing strength.** From check T5 the contact term of the Lagrangian is $+\tfrac{3}{16}\kappa_{\rm E}\mathcal J^I_{\rm ax}\mathcal J_{{\rm ax}\,I}$. For slow
    particles (check T7) the time component of the axial current vanishes and its spatial components are the spin
    densities, so $\mathcal J^I_{\rm ax}\mathcal J_{{\rm ax}\,I}$ is minus the square of the spin density; between two particles this gives the potential
-   $\tfrac38\kappa_{\rm E}\,\vec\sigma_1\cdot\vec\sigma_2\,\delta^3(\vec r)$, and $\vec\sigma_1\cdot\vec\sigma_2=-3$ in the state of spin zero: $v=-\tfrac98\kappa_{\rm E}$, and by item 8 the pairing coupling
+   $\tfrac38\kappa_{\rm E}\,\vec\sigma_{(+)}\cdot\vec\sigma_{(-)}\,\delta^3(\vec r)$ (the Pauli matrices of the spins of the two members), and $\vec\sigma_{(+)}\cdot\vec\sigma_{(-)}=-3$ in the state of spin zero: $V_{\rm c}=-\tfrac98\kappa_{\rm E}$, and by item 8 the pairing coupling
    is $\tfrac{9}{16}\kappa_{\rm E}$. The steps from the checks to the number are by hand; slow particles are assumed; **an estimate**.
 10. **The masses of the gauge boson $\mathcal B_\mu$** follow from the Lagrangian of the phase (item 5) by the replacement that
     gauge invariance requires; check L9 verifies the algebra of that replacement and nothing more.
@@ -2846,7 +2851,7 @@ if __name__ == "__main__":
 
 | date (UTC) | what happened | what was done |
 |:--|:--|:--|
-| 5 December 2026, 04:17 | **an error of sign by the assistant.** The first version of the three programs (commit 6e8f1b7 of the repository) gave the pairs of antiparticles the energy variable $+(\epsilon_k+\mu_{\rm N})$ instead of $-(\epsilon_k+\mu_{\rm N})$. The gap, $V''$, $\mathsf Z_{\rm amp}$ and the zero of the amplitude channel contain the square of that variable and were right; the coupling of the two channels and the motion in time were wrong | exposed by a check built into the Rust program: the kinetic coefficient of the phase came out 5 per cent above $\tfrac18dn_{\rm N}/d\mu_{\rm N}$. The sign was corrected in the three programs (commit 20f4207, 04:22); the two numbers then agreed to 3 parts in $10^8$. No document had used the wrong values; the wrong version stands in the history of the repository |
+| 5 December 2026, 04:17 | **an error of sign by the assistant.** The first version of the three programs (commit 6e8f1b7 of the repository) gave the pairs of antiparticles the energy variable $+(\epsilon_k+\mu_{\rm N})$ instead of $-(\epsilon_k+\mu_{\rm N})$. The gap, $V''_{\rm eff}$, $\mathsf Z_{\rm amp}$ and the zero of the amplitude channel contain the square of that variable and were right; the coupling of the two channels and the motion in time were wrong | exposed by a check built into the Rust program: the kinetic coefficient of the phase came out 5 per cent above $\tfrac18dn_{\rm N}/d\mu_{\rm N}$. The sign was corrected in the three programs (commit 20f4207, 04:22); the two numbers then agreed to 3 parts in $10^8$. No document had used the wrong values; the wrong version stands in the history of the repository |
 | 5 December 2026, 04:25 | **a value that the assistant made up, and a false statement about it.** The first build of the document (commit 7ab2b1e) said in its Section 4 that $2\Delta_0\mathsf X(0)=-0.07325$, wrote the coupling term of the Lagrangian with a plus sign, and said in its Section 10 that the sign of $\mathsf X(0)$ "was read from the sum itself in a separate evaluation". None of this was true. At that time no program computed $\mathsf X(0)$ with its sign; the number was written down from a rough estimate in the head, so that a list of benchmark values would look complete; the sign of the term had not been derived; and no separate evaluation had been made. The second statement was written when the assistant noticed that the number came from no program: instead of doing the computation it wrote a sentence that made the guess look checked. An order of the owner to push everything at once (04:23) was not the cause, because both statements had been written before it arrived; it only had the consequence that the first build went into the repository before it was proof-read, as the message of that commit says | found by the assistant itself a few minutes later, on proof-reading the built document page by page. The Rust program was extended to print $\mathsf J(0)$, $\mathsf X(0)$ and $2\Delta_0\mathsf X(0)$; the exact check L10 was added, which fixes the sign of the term; a second, independent check was added (the gap as a function of the chemical potential, Section 7, item 6). The truth: $\mathsf X(0)=+0.0821928892$, $2\Delta_0\mathsf X(0)=+0.0155133062$, and the term enters with a minus sign; the made-up number was wrong in sign and too large by a factor $4.7$. Every other number of the document was then compared with the outputs of the programs; none was without a source. The document was corrected (commit 1ec79e5, 04:34) and records the incident in its own Section 10; a note of the incident was written, as rule 2 of the project requires; the assistant told the owner and stopped work at 04:35 |
 | 5 December 2026, 04:35 to 05:16 | the pause that rule 2 requires after such an incident. During it a message of the owner arrived that he had written more than three hours before the incident (it orders a correction elsewhere in the project and ends "then continue"); the assistant made that correction and did not take the words as a release, because they were written before the owner could know of the incident | at 05:16 the owner, in reply to the report of the incident and to the question whether the work should continue or stop, wrote: "push everything you have to repo NOW , then continue all stages and do not stop". Work was resumed with this file |
 | 5 December 2026 | the Rust program first printed a wrong formula for the largest possible $G_{\mathcal Z}$ (wrong by a factor 4) | found on comparing the printed bound with the program's own table; corrected to $1/(2\,dn_{\rm N}/d\mu_{\rm N})$ of the unpaired gas before any document used it |
@@ -2855,6 +2860,626 @@ if __name__ == "__main__":
 | 5 December 2026 | the message of the kernel at the writing of the PNG files (Section 6.4) | explained in Section 6.4; the figures were inspected |
 | 5 December 2026 | version 1 of the document, compared once more with the outputs for this file, had two loose statements: "the disturbance is 5 per cent" (the ratio of the two gaps is $1.0556$), and "all printed by the Rust program" for seven benchmark values of which one, $n_{\rm N}/(8\mu_{\rm N})$, had been obtained by dividing the printed density by $4.8$ | version 2 gives $5.6$ per cent with its arithmetic, and the Rust program now prints the seventh value too ($0.0014663254$). No number changed |
 | 5 December 2026 | three symbols of version 1 did not follow the rule of the project that a symbol has one meaning: the label of a mode was the letter that the project keeps for the three directions of space, and the density of states at the Fermi surface differed from the symbol of the dark fermion number only by a capital letter in its subscript | version 2 writes $\ell$ for the label of a mode, $\mathsf D_{\rm F}$ for the density of states, and the small letter $\mathsf w_\ell$ for the weight of a mode (version 1 used the capital letter, which the project keeps unused to avoid confusion with the W boson of the Standard Model) |
+
+**The letters of the document (rule 8 of the project), 5 December 2026.** Rule 8 of the project asks that no symbol
+stand for two different objects anywhere in the project. To apply it to this document, a program of the project
+(`manuscript_symbols.py`, printed below) listed every letter of the mathematics of the document: each Greek letter, each
+Latin letter in a special font and each italic Latin letter, with the accents and signs in front of it, its labels, its
+subscripts and its superscripts, and, for a letter that stands inside a subscript or a superscript, the symbol that
+carries it. The list was read letter by letter against the registry of the symbols of the project, and every letter
+that stood for a second thing was changed: the curvature of the effective potential is $V''_{\rm eff}$ (it was written without the label and could be read as a derivative of another potential); the momentum transferred is $\vec k-\vec k'$ (it had the letter of the charges of Coulomb's law); the strength of a contact potential is $V_{\rm c}$ (it had the letter of a vector); the power of a decay is given as a number (it had the letter of the index of the octonion units); the three components of a pseudospin are numbered, $\mathsf s_{\ell,1}$, $\mathsf s_{\ell,2}$, $\mathsf s_{\ell,3}$ (they carried the letters of two points and of the redshift); a scattering angle and a generic function no longer have letters. The same letters were changed in this file. In one figure of the document the frequency and the kernel now carry the symbols of the text, and a constant is written as the word const. The document says the same in the note of its version 3, in
+the section that says how its results were obtained; that note quotes the former letters, which is why some of them
+still stand in the list below. No statement and no number of the document changed.
+
+**A fault of the first form of that program, said plainly.** The program was first written, on the same day, for the
+manuscript of the project. In that form it listed an italic Latin letter only if no other letter stood directly in front
+of it or behind it, and it did not list the letters inside subscripts and superscripts at all, although its description
+claimed more. The assistant found this when it applied the program to the earlier documents of the project: a letter
+that it had just read in a formula was missing from the list. The program was completed, and all lists were made and
+read again; the list below is that of the completed program.
+
+The list of the letters of the document as it now is (the file `reports/symbols/S5_superfluid_modes.txt`, written by the program):
+
+<!-- GQ:FILE reports/symbols/S5_superfluid_modes.txt -->
+File `reports/symbols/S5_superfluid_modes.txt`:
+
+```
+lines    75
+bytes    3823
+sha256   403b5d7866d260c61a5842145e831f92993fff05a6a6f0bde86ca82c4e8c1e0b
+```
+
+~~~~
+The letters of the mathematics of the document docs/S5_superfluid_modes.md
+50 letters; 111 forms at the base level, 25 forms inside subscripts and superscripts.
+Each entry: the form, and in brackets how often it occurs.
+'base': the letter with what stands in front of it and behind it.
+'script': the letter stands inside the subscript or superscript shown.
+
+Greek alpha, base: \alpha_{\mathcal Z} [2]
+Greek Delta, base: \Delta_0 [37]   \Delta [26]   \Delta_0^2 [11]   \Delta_1 [7]   \Delta_2
+      [6]   \delta\Delta_1 [6]   \Delta_\infty [5]   \delta\Delta_2 [4]
+Greek Delta, script: \varphi_\Delta [8]   \delta\varphi_\Delta [1]
+Greek delta, base: \delta [13]
+Greek ell, base: \ell [9]
+Greek ell, script: E_\ell [15]   \mathsf w_\ell [13]   \xi_\ell [13]   \sum_\ell [11]
+      \vec{\mathsf b}_\ell [7]   \vec{\mathsf s}_\ell [7]   \mathsf s_{\ell,3} [6]   \mathsf
+      s_{\ell,1} [4]   \mathsf s_{\ell,2} [4]   k_\ell [3]
+Greek epsilon, base: \epsilon_k [9]
+Greek kappa, base: \kappa_{\rm E} [2]
+Greek mu, base: \mu_{\rm N} [29]   \mu_{\rm N}^2 [1]
+Greek mu, script: \mathcal B_\mu [8]   \mathcal Y^\pm_\mu [2]   \mathcal Z_\mu [1]
+      \partial_\mu [1]
+Greek omega, base: \omega_{\rm osc}^2 [11]   \omega_{\rm osc} [7]   \omega_{\rm osc}^4 [1]
+Greek omega, script: e^{-i\omega_{\rm osc}t} [1]
+Greek pi, base: \pi [6]   \pi^2 [3]
+Greek Psi, base: \Psi [1]
+Greek varphi, base: \varphi_\Delta [7]   \delta\varphi_\Delta [1]
+Greek varphi, script: e^{i\varphi_\Delta} [1]
+Greek xi, base: \xi_\ell [11]   \xi_\ell^2 [2]   \xi^2 [1]
+sign hbar, base: \hbar [1]
+sign nabla, base: \nabla [2]
+italic a, base: a [1]
+italic C, base: C_{\rm wc} [6]
+italic c, base: c [1]
+italic d, base: d [26]   d^3 [1]
+italic E, base: E_\ell [11]   E_\ell^2 [2]   E [1]   E^2 [1]   E^3 [1]   E^5 [1]   E_\ell^3
+      [1]   E_\ell^5 [1]
+italic e, base: e^{-i\omega_{\rm osc}t} [1]   e^{i\varphi_\Delta} [1]
+italic G, base: G_{\rm pair} [12]   G_{\mathcal Z} [5]   G_{\rm Newton} [2]   G_{\rm f} [2]
+      G_{\rm i} [2]   G_{\rm Newton}^{-1/2} [1]
+italic g, base: g_{\rm I} [11]   g_{\rm N} [11]   g_{\rm I}^2 [6]   g_{\rm N}^2 [3]
+italic i, base: i [4]
+italic i, script: e^{-i\omega_{\rm osc}t} [1]   e^{i\varphi_\Delta} [1]
+italic k, base: \vec k [5]   \vec k' [5]   k [3]   k_\ell [2]   k^2 [1]   k_\ell^2 [1]
+italic k, script: \epsilon_k [9]
+italic M, base: M_{\rm Pl} [4]   M_{\rm Pl}^2 [1]
+italic m, base: m_{\rm D} [4]   m_{\rm D}^2 [4]   m_\star^2 [3]   m_{\rm mag} [3]   m_\star
+      [2]   m_{\rm el} [2]
+italic n, base: n_{\rm N} [16]
+italic O, base: O [1]
+italic p, base: p [1]
+italic q, base: q [1]
+italic r, base: r [2]
+italic t, base: t [15]   t^{-1/2} [1]
+italic t, script: \partial_t [8]   e^{-i\omega_{\rm osc}t} [1]
+italic V, base: V''_{\rm eff} [11]   V^{\rm X}_{\rm eff} [5]   V_{\rm c} [4]   V'' [1]
+italic v, base: v [1]
+italic x, base: x [1]
+italic y, base: y [1]
+italic z, base: z [1]
+mathsf b, base: \vec{\mathsf b}_\ell [7]
+mathsf D, base: \mathsf D_{\rm F} [6]
+mathsf J, base: \mathsf J [16]   \mathsf J^2 [1]
+mathsf K, base: \mathsf K_{11} [8]   \mathsf K_{12} [4]   \mathsf K_{22} [4]
+mathsf k, base: \mathsf k_{\max} [17]   \mathsf k_{\max}^2 [11]   \mathsf k_{\rm F}^2 [5]
+      \mathsf k_{\rm F} [3]
+mathsf s, base: \vec{\mathsf s}_\ell [7]   \mathsf s_{\ell,3} [6]   \mathsf s_{\ell,1} [4]
+      \mathsf s_{\ell,2} [4]
+mathsf w, base: \mathsf w_\ell [13]
+mathsf X, base: \mathsf X [18]   \mathsf X^2 [1]
+mathsf Z, base: \mathsf Z_{\rm amp} [15]
+mathcal B, base: \mathcal B_\mu [8]   \mathcal B_0^2 [1]   \vec{\mathcal B}^{\,2} [1]
+mathcal L, base: \mathcal L^{\rm X} [2]   \mathcal L^{\rm X}_{\rm kin} [2]   \mathcal L^{\rm
+      X}_{\rm pot} [2]   \mathcal L_{\rm amp} [1]
+mathcal Y, base: \mathcal Y^\pm_\mu [2]
+mathcal Z, base: \mathcal Z_\mu [1]
+mathcal Z, script: G_{\mathcal Z} [5]   \alpha_{\mathcal Z} [2]
+~~~~
+<!-- GQ:END -->
+
+The program that makes the list, and the record of its last execution:
+
+<!-- GQ:FILE code/python/manuscript_symbols.py -->
+File `code/python/manuscript_symbols.py`:
+
+```
+lines    450
+bytes    20109
+sha256   c1285f2bd5fb526fd77a2969fbed2e0aa0a01dce556647e9e718775092b13a4a
+```
+
+~~~~
+#!/usr/bin/env python3
+"""
+manuscript_symbols.py -- PROJECT gq, rule 8: list every letter of the mathematics of the
+manuscript "Toward Quantum Gravity" and of the other documents of the project, with all
+its decorations.
+
+WHY
+    Rule 8 of the project: no symbol may stand for two different objects.  A person
+    cannot find every such place by reading hundreds of pages; but a program can list,
+    for each letter, every form in which a document uses it (the letter with its font,
+    its accents, its labels and its subscripts and superscripts) and how often.  A
+    person then reads that list letter by letter: a letter whose forms belong to two
+    different objects is a collision.  The lists made by this program are the evidence
+    for the paragraphs "collisions found and removed" of the MASTER provenance.
+
+WHAT IT DOES
+    For the manuscript (manuscript/toward_quantum_gravity.tex) and for every Markdown
+    document of the list DOCUMENTS below:
+    1. it collects the mathematics: the displayed equations and the text between $
+       signs.  In the manuscript the comments are removed and the macros of the preamble
+       are replaced by their definitions.  In a Markdown document the program listings
+       (between fences) and the names of files and programs (between backquotes) are
+       left out: they are not mathematics;
+    2. it finds EVERY occurrence of
+         (a) a Greek letter,
+         (b) a Latin letter in a special font (bold, sans-serif, calligraphic, fraktur,
+             blackboard), and a word in such a font (kind "word"),
+         (c) an italic Latin letter,
+         (d) the signs \\hbar and \\nabla (kind "sign"),
+       wherever it stands.  Roman words inside the mathematics (\\mathrm{...},
+       {\\rm ...}, \\text{...}, \\operatorname{...}) are labels: their letters are not
+       counted as letters, but the label stays part of the form of the symbol that
+       carries it, so that g_{\\rm I} and g_{\\rm Lord} are two forms;
+    3. it records each occurrence in one of two ways (the column "place"):
+         base    the letter does not stand inside a subscript or superscript.  Its form
+                 is the letter with the accents and signs in front of it (bar, hat,
+                 tilde, dot, vec, delta, partial, the font) and the primes, subscripts
+                 and superscripts behind it;
+         script  the letter stands inside a subscript or a superscript (it is an index,
+                 or part of an exponent).  Its form is the symbol that carries that
+                 subscript or superscript, together with it;
+    4. it writes for each document a table with the columns
+           kind, letter, place, form, count
+       and the same list as plain text for reading, and prints a summary.
+
+WHAT IT DOES NOT DO
+    It does not decide what is a collision; that needs the meaning of each form, which
+    only a reader of the text knows.  It does not see the letters inside the figures
+    (they were read on the figures themselves), and it does not read the program
+    listings (the programs keep their own names, and say so).  The MASTER provenance is
+    not surveyed, because it must quote the symbols of the input files, which collide;
+    the Markdown form of the manuscript is not surveyed, because it is made by a program
+    from the LaTeX form, which is.
+
+VERSIONS
+    1 (5 December 2026): the manuscript only.  It listed an italic Latin letter only if
+      no other letter stood directly in front of it or behind it and only outside
+      subscripts and superscripts, and it wrote every roman label as the sign @.  So
+      the w of v^Iw^J was not listed, a Latin letter used as an index was not listed,
+      and two labels on one letter could not be told apart.  Its header claimed "every
+      single italic Latin letter that is not inside a subscript or superscript", which
+      was more than it did.  The gap was found on 5 December 2026, when the same method
+      was applied to the earlier documents.
+    2 (5 December 2026): every occurrence, as described above; labels kept; the
+      Markdown documents as well.
+
+USE
+    python3 code/python/manuscript_symbols.py
+    (standard library only; run from any folder, after manuscript_make.py)
+
+OUTPUT
+    reports/manuscript/symbols_used.tsv, .txt      the manuscript
+    reports/symbols/NAME.tsv, .txt                 the document NAME.md
+"""
+from __future__ import annotations
+
+import collections
+import csv
+import re
+import sys
+import textwrap
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+TEX = ROOT / "manuscript" / "toward_quantum_gravity.tex"
+OUT_MANUSCRIPT = ROOT / "reports" / "manuscript" / "symbols_used"
+OUT_DOCUMENTS = ROOT / "reports" / "symbols"
+
+DOCUMENTS = (
+    "docs/S1_dark_sector.md",
+    "docs/S4_superfluid.md",
+    "docs/S5_superfluid_modes.md",
+    "docs/S6_dark_matter_dark_energy.md",
+    "docs/S7_Lord_gauge_theory.md",
+    "docs/S8_gravity.md",
+    "docs/S1_dark_sector_provenance.md",
+    "docs/S4_superfluid_provenance.md",
+    "docs/S5_superfluid_modes_provenance.md",
+    "docs/S6_dark_matter_dark_energy_provenance.md",
+    "docs/S7_Lord_gauge_theory_provenance.md",
+    "docs/S8_gravity_provenance.md",
+    "manuscript/toward_quantum_gravity_provenance.md",
+    "manuscript/cover_letter.md",
+    "manuscript/cover_letter_provenance.md",
+    "manuscript/submission_information.md",
+    "manuscript/submission_information_provenance.md",
+    "TASK_RECORD.md",
+    "HANDOFF.md",
+    "provenance/deviations/D1_wolfram_kernel.md",
+    "provenance/deviations/D2_made_up_value.md",
+    "provenance/timeouts/T1_check_lord_part2.md",
+    "provenance/timeouts/T2_check_gravity_metrics.md",
+    "provenance/timeouts/HANDOFF_T1_check_lord_part2.md",
+    "provenance/timeouts/HANDOFF_T2_check_gravity_metrics.md",
+)
+
+GREEK = ("alpha beta gamma delta epsilon varepsilon zeta eta theta vartheta iota kappa lambda mu nu xi pi varpi rho "
+         "varrho sigma varsigma tau upsilon phi varphi chi psi omega Gamma Delta Theta Lambda Xi Pi Sigma Upsilon Phi "
+         "Psi Omega ell").split()
+SIGNS = ("hbar", "nabla")
+FONTS = ("mathbf", "mathsf", "mathcal", "mathfrak", "mathbb")
+ACCENTS = ("bar", "hat", "tilde", "dot", "ddot", "vec", "widehat", "widetilde", "overline")
+BEFORE = ("delta", "partial")
+ROMAN = ("mathrm", "text", "operatorname", "textrm", "mbox", "textit", "textbf", "emph")
+KINDS = ("Greek", "sign", "italic") + FONTS + ("word",)
+
+TOKEN = re.compile(r"\\[A-Za-z]+|\\.|.", re.S)
+PREFIX = re.compile(r"((?:\\(?:" + "|".join(ACCENTS + BEFORE + FONTS) + r")\s*\{?\s*)+)$")
+OPENER = re.compile(r"\\(?:" + "|".join(ACCENTS + BEFORE + FONTS) + r")\s*$")
+ARGUMENT = re.compile(r"\\(?:" + "|".join(ACCENTS + FONTS + ROMAN + ("sqrt",)) + r")\s*$")
+FONT_WORD = re.compile(r"\\(" + "|".join(FONTS) + r")\s*\{([A-Za-z]{2,})\}")
+
+Forms = dict  # (kind, letter, place) -> Counter of forms
+
+
+def clean(form: str) -> str:
+    return re.sub(r"\s+", " ", form).strip()
+
+
+def decoration(s: str, i: int, match: dict[int, int]) -> str:
+    """The primes, subscripts and superscripts that follow position i."""
+    out = ""
+    while i < len(s):
+        if s.startswith("{}", i) and i + 2 < len(s) and s[i + 2] in "_^":
+            out += "{}"                        # the empty group that keeps the order of indices, as in e^I{}_mu
+            i += 2
+            continue
+        if s[i] not in "_^'":
+            break
+        if s[i] == "'":
+            out += "'"
+            i += 1
+            continue
+        out += s[i]
+        i += 1
+        while i < len(s) and s[i] == " ":
+            i += 1
+        if i < len(s) and s[i] == "{" and i in match:
+            out += s[i: match[i] + 1]
+            i = match[i] + 1
+        elif i < len(s) and s[i] == "\\":
+            m = TOKEN.match(s, i)
+            out += m.group(0)
+            i = m.end()
+        elif i < len(s):
+            out += s[i]
+            i += 1
+    return out
+
+
+def host_start(s: str, op: int, match: dict[int, int]) -> int:
+    """Where the symbol begins that carries the subscript or superscript whose sign _ or ^ is at op."""
+    j = op
+    while j > 0:
+        while j > 0 and s[j - 1] == " ":
+            j -= 1
+        if j == 0:
+            break
+        c = s[j - 1]
+        if c == "'":
+            j -= 1
+            continue
+        if c == "}" and (j - 1) in match:
+            o = match[j - 1]
+            k = o
+            while k > 0 and s[k - 1] == " ":
+                k -= 1
+            if k > 0 and s[k - 1] in "_^" and not (k > 1 and s[k - 2] == "\\"):
+                j = k - 1                      # an earlier subscript or superscript, in braces
+                continue
+            if s[o:j].replace(" ", "") == "{}":
+                j = o                          # an empty group, as in e^I{}_mu
+                continue
+            j = o
+            m = ARGUMENT.search(s[:j])         # the command whose argument this group is, with its accents
+            if m:
+                j = m.start()
+                m = PREFIX.search(s[:j])
+                if m:
+                    j = m.start()
+            break
+        m = re.search(r"\\[A-Za-z]+$", s[:j])
+        t0 = m.start() if m else j - 1
+        k = t0
+        while k > 0 and s[k - 1] == " ":
+            k -= 1
+        if k > 0 and s[k - 1] in "_^" and not (k > 1 and s[k - 2] == "\\"):
+            j = k - 1                          # an earlier subscript or superscript, one sign long
+            continue
+        j = t0
+        m = PREFIX.search(s[:j])
+        if m:
+            j = m.start()
+        break
+    return j
+
+
+def survey_piece(s: str, forms: Forms) -> None:
+    """Record every letter of one piece of mathematics."""
+    n = len(s)
+    toks = [(m.start(), m.group(0)) for m in TOKEN.finditer(s)]
+    # the braces
+    match: dict[int, int] = {}
+    stack: list[int] = []
+    for p, t in toks:
+        if t == "{":
+            stack.append(p)
+        elif t == "}" and stack:
+            o = stack.pop()
+            match[o] = p
+            match[p] = o
+    # roman words: labels, not symbols
+    roman = [False] * n
+    stack = []
+    for idx, (p, t) in enumerate(toks):
+        if t == "{":
+            stack.append(p)
+        elif t == "}" and stack:
+            stack.pop()
+        elif t == "\\rm":
+            end = match.get(stack[-1], n) if stack else n
+            for x in range(p, end):
+                roman[x] = True
+        elif t[0] == "\\" and t[1:] in ROMAN:
+            k = idx + 1
+            while k < len(toks) and toks[k][1].isspace():
+                k += 1
+            if k < len(toks):
+                q, u = toks[k]
+                end = match[q] + 1 if (u == "{" and q in match) else q + len(u)
+                for x in range(p, end):
+                    roman[x] = True
+    # words in a special font, such as \mathsf{Sing}
+    words = []
+    for m in FONT_WORD.finditer(s):
+        if not roman[m.start()]:
+            words.append(m)
+            for x in range(m.start(), m.end()):
+                roman[x] = True
+    # the subscripts and superscripts: script[x] is the place of the sign _ or ^ whose argument contains x
+    args: dict[int, tuple[int, int]] = {}
+    for idx, (p, t) in enumerate(toks):
+        if t not in ("_", "^") or roman[p]:
+            continue
+        k = idx + 1
+        while k < len(toks) and toks[k][1].isspace():
+            k += 1
+        if k == len(toks):
+            continue
+        q, u = toks[k]
+        if u == "{" and q in match:
+            end = match[q] + 1
+        elif u[0] == "\\" and u[1:] in FONTS + ACCENTS + ROMAN:
+            k2 = k + 1
+            while k2 < len(toks) and toks[k2][1].isspace():
+                k2 += 1
+            if k2 < len(toks):
+                q2, u2 = toks[k2]
+                end = match[q2] + 1 if (u2 == "{" and q2 in match) else q2 + len(u2)
+            else:
+                end = q + len(u)
+        else:
+            end = q + len(u)
+        args[p] = (q, end)
+    script = [-1] * n
+    for op, (a, b) in sorted(args.items(), key=lambda kv: kv[1][0] - kv[1][1]):   # the longest first
+        for x in range(a, b):
+            script[x] = op
+    # the occurrences
+    found = [(m.start(), m.end(), "word", m.group(2)) for m in words]
+    for p, t in toks:
+        if roman[p]:
+            continue
+        if t[0] == "\\" and len(t) > 1 and t[1].isalpha():
+            if t[1:] in GREEK:
+                found.append((p, p + len(t), "Greek", t[1:]))
+            elif t[1:] in SIGNS:
+                found.append((p, p + len(t), "sign", t[1:]))
+        elif len(t) == 1 and t.isascii() and t.isalpha():
+            found.append((p, p + 1, "italic", t))
+    for start, end, kind, letter in found:
+        if kind == "word":
+            prefix, symbol = "", clean(s[start:end])
+        else:
+            m = PREFIX.search(s[:start])
+            prefix, symbol = (clean(m.group(1)) if m else ""), s[start:end]
+            if kind == "italic":
+                for font in FONTS:
+                    if "\\" + font in prefix:
+                        kind = font
+                        break
+        op = script[start]
+        if op >= 0:
+            form = clean(s[host_start(s, op, match): args[op][1]])
+            forms[(kind, letter, "script")][form] += 1
+            continue
+        e, closing = end, ""
+        while e < n and s[e] == "}" and e in match and OPENER.search(s[:match[e]]):
+            e += 1
+            closing += "}"
+        gap = " " if (prefix and prefix[-1].isalpha() and symbol[0].isalpha()) else ""
+        forms[(kind, letter, "base")][clean(prefix + gap + symbol + closing + decoration(s, e, match))] += 1
+
+
+def manuscript_pieces() -> list[str]:
+    """The mathematics of the manuscript, piece by piece."""
+    tex = "\n".join(l for l in TEX.read_text(encoding="utf-8").split("\n") if not l.lstrip().startswith("%"))
+    tex = re.sub(r"(?<!\\)%.*", "", tex)
+    preamble, body = tex.split("\\begin{document}")
+    macros = dict(re.findall(r"\\newcommand\{\\([A-Za-z]+)\}\{(.*)\}\s*$", preamble, flags=re.M))
+    pattern = re.compile(r"\\(" + "|".join(sorted(macros, key=len, reverse=True)) + r")(?![A-Za-z])")
+    for _ in range(8):
+        body = pattern.sub(lambda m: macros[m.group(1)], body)
+    display = r"\\begin\{(equation\*?|align\*?|eqnarray\*?)\}(.*?)\\end\{\1\}"
+    pieces = [m.group(2) for m in re.finditer(display, body, flags=re.S)]
+    rest = re.sub(display, " ", body, flags=re.S).replace("\\$", " ")
+    pieces += rest.split("$")[1::2]
+    return [tidy(p) for p in pieces]
+
+
+def markdown_pieces(path: Path) -> tuple[list[str], int]:
+    """The mathematics of a Markdown document, piece by piece, and the number of blocks with an odd number of $."""
+    # The fences are read by the rules of the converter md2tex.py: a listing opens with a line of four or
+    # more tildes and closes with the same line; a code block opens and closes with a line that begins
+    # with three backquotes.  Comment lines (the markers of the filled blocks) are left out.
+    keep, listing, code = [], None, False
+    for line in path.read_text(encoding="utf-8").split("\n"):
+        st = line.strip()
+        if listing is not None:
+            if st == listing:
+                listing = None
+            continue
+        if code:
+            if st.startswith("```"):
+                code = False
+            continue
+        if re.fullmatch(r"~~~~+", st):
+            listing = st
+            continue
+        if st.startswith("```"):
+            code = True
+            continue
+        if re.fullmatch(r"<!--.*-->", st):
+            continue
+        keep.append(line)
+    text = re.sub(r"`[^`\n]*`", " ", "\n".join(keep)).replace("\\$", " ")
+    pieces, odd = [], 0
+    for block in re.split(r"\n\s*\n", text):
+        pieces += [m.group(1) for m in re.finditer(r"\$\$(.*?)\$\$", block, flags=re.S)]
+        rest = re.sub(r"\$\$.*?\$\$", " ", block, flags=re.S)
+        if rest.count("$") % 2:
+            odd += 1
+            continue
+        pieces += rest.split("$")[1::2]
+    return [tidy(p) for p in pieces], odd
+
+
+def tidy(piece: str) -> str:
+    """Remove what is not mathematics from a piece: labels of equations, names of environments, lengths."""
+    piece = re.sub(r"\\(?:label|tag|ref|eqref|cite)\{[^}]*\}", " ", piece)
+    piece = re.sub(r"\\begin\{array\}\{[^}]*\}", " ", piece)
+    piece = re.sub(r"\\(?:begin|end)\{[a-z*]*\}", " ", piece)
+    piece = re.sub(r"\\[hv]space\*?\{[^}]*\}", " ", piece)
+    piece = re.sub(r"\\\\\[[^\]]*\]", r"\\\\ ", piece)          # the length in a line break such as \\[2pt]
+    return re.sub(r"\s+", " ", piece)
+
+
+def write(forms: Forms, out: Path, title: str) -> tuple[int, int, int]:
+    """Write the table and the list for reading; return the numbers of letters, base forms and script forms."""
+    out.parent.mkdir(parents=True, exist_ok=True)
+    keys = sorted(forms, key=lambda k: (KINDS.index(k[0]), k[1].lower(), k[1], k[2]))
+    base = script = 0
+    with out.with_suffix(".tsv").open("w", newline="", encoding="utf-8") as fh:
+        w = csv.writer(fh, delimiter="\t", lineterminator="\n")
+        w.writerow(["kind", "letter", "place", "form", "count"])
+        for key in keys:
+            for form, count in sorted(forms[key].items(), key=lambda kv: (-kv[1], kv[0])):
+                w.writerow(list(key) + [form, count])
+                base += key[2] == "base"
+                script += key[2] == "script"
+    letters = len({k[:2] for k in keys})
+    lines = [title,
+             f"{letters} letters; {base} forms at the base level, {script} forms inside subscripts and superscripts.",
+             "Each entry: the form, and in brackets how often it occurs.",
+             "'base': the letter with what stands in front of it and behind it.",
+             "'script': the letter stands inside the subscript or superscript shown.", ""]
+    for key in keys:
+        entries = "   ".join(f"{form} [{count}]"
+                             for form, count in sorted(forms[key].items(), key=lambda kv: (-kv[1], kv[0])))
+        head = f"{key[0]} {key[1]}, {key[2]}: "
+        lines += textwrap.wrap(head + entries, width=92, subsequent_indent="      ",          # 92: the width of a listing page
+                               break_long_words=False, break_on_hyphens=False)
+    out.with_suffix(".txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return letters, base, script
+
+
+def main() -> int:
+    if not TEX.exists():
+        print(f"manuscript_symbols: {TEX.relative_to(ROOT)} does not exist; run manuscript_make.py first", file=sys.stderr)
+        return 1
+    forms: Forms = collections.defaultdict(collections.Counter)
+    for piece in manuscript_pieces():
+        survey_piece(piece, forms)
+    letters, base, script = write(forms, OUT_MANUSCRIPT, "The letters of the mathematics of the manuscript \"Toward Quantum Gravity\"")
+    print(f"manuscript_symbols: version 2: every letter, also next to another letter and inside subscripts and superscripts")
+    print(f"manuscript_symbols: {'manuscript/toward_quantum_gravity.tex':52s} {letters:4d} letters "
+          f"{base:5d} base forms {script:5d} script forms")
+    status = 0
+    for name in DOCUMENTS:
+        path = ROOT / name
+        if not path.exists():
+            print(f"manuscript_symbols: {name} does not exist", file=sys.stderr)
+            status = 1
+            continue
+        forms = collections.defaultdict(collections.Counter)
+        pieces, odd = markdown_pieces(path)
+        for piece in pieces:
+            survey_piece(piece, forms)
+        letters, base, script = write(forms, OUT_DOCUMENTS / path.stem, f"The letters of the mathematics of the document {name}")
+        print(f"manuscript_symbols: {name:52s} {letters:4d} letters {base:5d} base forms {script:5d} script forms"
+              + (f"   WARNING: {odd} blocks with an odd number of $ signs were left out" if odd else ""))
+        if odd:
+            status = 1
+    print(f"manuscript_symbols: tables and lists: {OUT_MANUSCRIPT.relative_to(ROOT)}.tsv, .txt and "
+          f"{OUT_DOCUMENTS.relative_to(ROOT)}/NAME.tsv, .txt")
+    return status
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+~~~~
+<!-- GQ:END -->
+
+<!-- GQ:RUN manuscript_symbols_python -->
+Execution record of the program `manuscript_symbols_python`:
+
+```
+program         manuscript_symbols_python
+language        Python
+command         timeout -k 10 360 python3 code/python/manuscript_symbols.py
+started (UTC)   2026-12-05T08:33:39Z
+run time        0 s   (limit of the project: 360 s)
+exit code       0   (0 = the program ended without error)
+output lines    28
+output sha256   5ffda4a15747d3f13eea9eb90907720082bfa6b933bfac52f26ebaa16bec42fc
+```
+
+Complete output of this execution (standard output and error output):
+
+~~~~
+manuscript_symbols: version 2: every letter, also next to another letter and inside subscripts and superscripts
+manuscript_symbols: manuscript/toward_quantum_gravity.tex                 137 letters   651 base forms   396 script forms
+manuscript_symbols: docs/S1_dark_sector.md                                 65 letters   170 base forms    73 script forms
+manuscript_symbols: docs/S4_superfluid.md                                  43 letters   106 base forms    35 script forms
+manuscript_symbols: docs/S5_superfluid_modes.md                            50 letters   111 base forms    25 script forms
+manuscript_symbols: docs/S6_dark_matter_dark_energy.md                     83 letters   252 base forms    60 script forms
+manuscript_symbols: docs/S7_Lord_gauge_theory.md                           75 letters   420 base forms   544 script forms
+manuscript_symbols: docs/S8_gravity.md                                     89 letters   393 base forms   329 script forms
+manuscript_symbols: docs/S1_dark_sector_provenance.md                      38 letters    71 base forms    16 script forms
+manuscript_symbols: docs/S4_superfluid_provenance.md                       20 letters    46 base forms    14 script forms
+manuscript_symbols: docs/S5_superfluid_modes_provenance.md                 47 letters   112 base forms    24 script forms
+manuscript_symbols: docs/S6_dark_matter_dark_energy_provenance.md          57 letters   103 base forms    11 script forms
+manuscript_symbols: docs/S7_Lord_gauge_theory_provenance.md                39 letters    93 base forms    73 script forms
+manuscript_symbols: docs/S8_gravity_provenance.md                          64 letters   106 base forms    46 script forms
+manuscript_symbols: manuscript/toward_quantum_gravity_provenance.md        11 letters    14 base forms     1 script forms
+manuscript_symbols: manuscript/cover_letter.md                              0 letters     0 base forms     0 script forms
+manuscript_symbols: manuscript/cover_letter_provenance.md                   0 letters     0 base forms     0 script forms
+manuscript_symbols: manuscript/submission_information.md                    1 letters     1 base forms     0 script forms
+manuscript_symbols: manuscript/submission_information_provenance.md         1 letters     1 base forms     0 script forms
+manuscript_symbols: TASK_RECORD.md                                         51 letters    84 base forms    38 script forms
+manuscript_symbols: HANDOFF.md                                             90 letters   206 base forms   118 script forms
+manuscript_symbols: provenance/deviations/D1_wolfram_kernel.md              0 letters     0 base forms     0 script forms
+manuscript_symbols: provenance/deviations/D2_made_up_value.md              10 letters    13 base forms     2 script forms
+manuscript_symbols: provenance/timeouts/T1_check_lord_part2.md             10 letters    10 base forms     7 script forms
+manuscript_symbols: provenance/timeouts/T2_check_gravity_metrics.md         1 letters     1 base forms     0 script forms
+manuscript_symbols: provenance/timeouts/HANDOFF_T1_check_lord_part2.md      4 letters     6 base forms     2 script forms
+manuscript_symbols: provenance/timeouts/HANDOFF_T2_check_gravity_metrics.md    1 letters     1 base forms     0 script forms
+manuscript_symbols: tables and lists: reports/manuscript/symbols_used.tsv, .txt and reports/symbols/NAME.tsv, .txt
+~~~~
+<!-- GQ:END -->
 
 ## 9. How the document meets the rules of the project
 
@@ -2866,7 +3491,7 @@ if __name__ == "__main__":
 | 3: Markdown, LaTeX and PDF versions | the document and this file each exist as `.md`, `.tex` and `.pdf` |
 | 4 and 10: complete in itself, no reference to other files | the document defines every symbol it uses, restates the model, prints every program it relies on, and mentions no other document; the literature is cited for credit only |
 | 5: pushed at once | committed and pushed to the repository of the project when made |
-| 8: unique symbols | since version 2 the symbols are those of the registry of the project: $\ell$ labels a mode; $\vec{\mathsf s}_\ell$, $\vec{\mathsf b}_\ell$, $\mathsf w_\ell$, $\mathsf K_{11}$, $\mathsf K_{12}$, $\mathsf K_{22}$, $\mathsf J$, $\mathsf X$, $\mathsf Z_{\rm amp}$, $\mathsf D_{\rm F}$ are sans-serif letters that the project uses for nothing else; $\omega_{\rm osc}$ is the frequency (the letter $\omega$ with indices is the spin connection of the project, which does not occur in the document); $\mathsf k_{\max}$ is the cutoff (never $\Lambda$) and $\Delta$ is the pair field only |
+| 8: unique symbols | since version 2 the symbols are those of the registry of the project: $\ell$ labels a mode; $\vec{\mathsf s}_\ell$, $\vec{\mathsf b}_\ell$, $\mathsf w_\ell$, $\mathsf K_{11}$, $\mathsf K_{12}$, $\mathsf K_{22}$, $\mathsf J$, $\mathsf X$, $\mathsf Z_{\rm amp}$, $\mathsf D_{\rm F}$ are sans-serif letters that the project uses for nothing else; $\omega_{\rm osc}$ is the frequency (the letter $\omega$ with indices is the spin connection of the project, which does not occur in the document); $\mathsf k_{\max}$ is the cutoff (never $\Lambda$) and $\Delta$ is the pair field only. On 5 December 2026 every letter of the document was listed by a program and read against the registry; the letters that stood for a second thing were changed (Section 8 of this file, last part) |
 | 9: commented source code, instructions, execution, figures | three programs in three languages (Rust first, as the rules prefer; Python; Wolfram), each printed with its command and its complete output; three figures, each made by a program: the amplitude kernel, the gap after a disturbance, the gap from the exchange of zeugons. The preference of the author for the SUNDIALS solvers over Runge-Kutta methods is met (the solver IDA in the Wolfram program, the backward differentiation formula and the trapezoidal rule in the others) |
 | item [5]: the effective Lagrangian of each method, split into a kinetic and a potential part | given in Section 4 of the document; the kinetic part is common to the three methods at this order, and the document says why |
 | not met | the parts of item [5] listed at the end of Section 2 of this file were not done |

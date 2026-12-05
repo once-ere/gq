@@ -1,6 +1,6 @@
 # Handoff of PROJECT gq: how to continue
 Author: PROJECT gq (for Patrick Lee Nash, Ph.D.)
-Date: 5 December 2026, version 4
+Date: 5 December 2026, version 5
 
 ## 1. The first things to know
 
@@ -41,13 +41,13 @@ quote at most a short phrase.
 
 | item of the task | state | files |
 |:--|:--|:--|
-| rule 8: registry of symbols | done (version 7, with the symbols of the manuscript); open: the six earlier documents still use some letters that were changed in the manuscript (Section 5.4) | `docs/MASTER_provenance.*` |
-| [7](i)-(iv): Lord's paper | done, version 2, with its provenance file | `docs/S7_Lord_gauge_theory.*`, `docs/S7_Lord_gauge_theory_provenance.*` |
-| [1]-[3], first part: dark spinor, group, potential, first breaking, the pair | done, version 5, with its provenance file | `docs/S1_dark_sector.*`, `docs/S1_dark_sector_provenance.*` |
-| [4], [5] first part: the superfluid by three methods | done, version 3, with its provenance file | `docs/S4_superfluid.*`, `docs/S4_superfluid_provenance.*` |
-| [7](v)-(vi): coupling to gravity | done, version 2 (with the author's definition of XXX), with its provenance file | `docs/S8_gravity.*`, `docs/S8_gravity_provenance.*` |
-| [3], [6]: dark matter and dark energy | done, version 2, with its provenance file (results: Section 4.6) | `docs/S6_dark_matter_dark_energy.*`, `docs/S6_dark_matter_dark_energy_provenance.*` |
-| [5], rest | done, version 2, with its provenance file (field equation of the pair field in time, amplitude mode, gauge bosons in the superfluid, strength of the pairing; results in Section 4.7) | `docs/S5_superfluid_modes.*`, `docs/S5_superfluid_modes_provenance.*` |
+| rule 8: registry of symbols | done (version 8): the manuscript, the six earlier documents, their provenance files and their figures use the letters of the registry; a program lists every letter of each (Section 5.4) | `docs/MASTER_provenance.*`, `code/python/manuscript_symbols.py`, `reports/symbols/` |
+| [7](i)-(iv): Lord's paper | done, version 3, with its provenance file | `docs/S7_Lord_gauge_theory.*`, `docs/S7_Lord_gauge_theory_provenance.*` |
+| [1]-[3], first part: dark spinor, group, potential, first breaking, the pair | done, version 6, with its provenance file | `docs/S1_dark_sector.*`, `docs/S1_dark_sector_provenance.*` |
+| [4], [5] first part: the superfluid by three methods | done, version 4, with its provenance file | `docs/S4_superfluid.*`, `docs/S4_superfluid_provenance.*` |
+| [7](v)-(vi): coupling to gravity | done, version 3 (with the author's definition of XXX), with its provenance file | `docs/S8_gravity.*`, `docs/S8_gravity_provenance.*` |
+| [3], [6]: dark matter and dark energy | done, version 3, with its provenance file (results: Section 4.6) | `docs/S6_dark_matter_dark_energy.*`, `docs/S6_dark_matter_dark_energy_provenance.*` |
+| [5], rest | done, version 3, with its provenance file (field equation of the pair field in time, amplitude mode, gauge bosons in the superfluid, strength of the pairing; results in Section 4.7) | `docs/S5_superfluid_modes.*`, `docs/S5_superfluid_modes_provenance.*` |
 | [8]: the manuscript | done and pushed (Section 5.3): manuscript, its provenance file, the folder of the files to upload, cover letter and submission information with their provenance files. Not submitted: the author does that | `manuscript/`, `reports/manuscript/` |
 | incidents | two runs exceeded 360 seconds (notes T1, T2, each with a handoff); one deviation from rule 0 (note D1); one value written without a computation, with a false statement about it (note D2), after which the assistant paused as rule 2 requires; the owner ended the pause 41 minutes later (Section 8, item 4) | `provenance/timeouts/`, `provenance/deviations/` |
 
@@ -57,7 +57,11 @@ execution in `reports/runs/`. All documents are rebuilt by `code/scripts/build_a
 ## 3. What must be remembered about Lord's paper
 
 The paper: E. A. Lord, "General relativity from gauge invariance", Proc. Camb. Phil. Soc. 69, 423 (1971). SHA-256 of the
-PDF file in the project folder: c928b11e5721bb37093f9b19b19e8e9d4a743fcd3f8f4779e804845fcaff2275.
+PDF file in the project folder:
+
+```
+c928b11e5721bb37093f9b19b19e8e9d4a743fcd3f8f4779e804845fcaff2275
+```
 
 **Symbols of this section.** $\eta={\rm diag}(1,-1,-1,-1)$; Pauli matrices $\sigma_\mu$ with $\sigma_0=1_2$;
 $\mathsf E_{\rm LL}=\begin{pmatrix}0&1\\-1&0\end{pmatrix}$; Dirac matrices $\gamma^\mu_{\rm LL}$ with the blocks $\sigma^\mu$ (upper right) and
@@ -65,24 +69,24 @@ $\bar\sigma^\mu=(\sigma_0,-\sigma_j)$ (lower left); chirality matrix $\gamma^{\r
 bi-quaternion $\mathbf g$ (a quaternion with complex coefficients and norm 1), its complex conjugate $\tilde{\mathbf g}$, its
 $2\times2$ matrix $M_{\rm LL}(\mathbf g)$ (with $M_{\rm LL}(\mathbf e_0)=\sigma_0$, $M_{\rm LL}(\mathbf e_j)=-i\sigma_j$ for the quaternion units), the spinor
 matrix $\mathsf S_{\rm LL}(\mathbf g)={\rm diag}(M_{\rm LL}(\tilde{\mathbf g}),M_{\rm LL}(\mathbf g))$ and the Lorentz matrix
-$[\mathsf L_{\rm LL}(\mathbf g)]_{\mu\nu}=\tfrac12{\rm tr}(\sigma_\mu M_{\rm LL}(\mathbf g)\sigma_\nu M_{\rm LL}(\mathbf g)^\dagger)$. Lord's symbols: $S$ (a $2\times2$ matrix of determinant 1,
-a change of representation), $L$ and $\Lambda$ (the matrix of a Lorentz rotation of spinors and its Lorentz matrix), $d_a$
+$[\mathsf L_{\rm LL}(\mathbf g)]_{\mu\nu}=\tfrac12{\rm tr}(\sigma_\mu M_{\rm LL}(\mathbf g)\sigma_\nu M_{\rm LL}(\mathbf g)^\dagger)$. Lord's own letters, which this section uses where it names what is printed in his paper: $S$ (a $2\times2$ matrix of determinant 1,
+a change of representation; in the documents it is $S_{\rm Lord}$), $L$ and $\Lambda$ (the matrix of a Lorentz rotation of spinors and its Lorentz matrix; in the documents $L_{\rm Lord}$ and the entries of the Lorentz matrix $\mathsf L$), $d_a$
 (derivations), $\Gamma_a$ (spinor connection), $g$ (coupling), $a_{abc}$ (potentials), $C_{ba}{}^e$ (connection for vectors),
 $h_a{}^\mu$ (frame), $\Gamma_{\mu\nu}{}^\rho$, $T_{\mu\nu}{}^\rho$, $R_{\mu\nu\rho}{}^\sigma$ (affine connection, torsion, curvature).
 
-1. **Idea.** The Pauli matrices may be replaced by $S\sigma^\mu S^\dagger$; Lord makes $S$ depend on the point and finds that the
+1. **Idea.** The Pauli matrices may be replaced by $S_{\rm Lord}\sigma^\mu S_{\rm Lord}^\dagger$; Lord makes $S_{\rm Lord}$ depend on the point and finds that the
    fields needed to keep the equations invariant are a spinor connection, a connection for vectors and a field of
    frames, which obey Einstein's equations. Gravitation is the gauge theory of this local ${\rm SL}(2,\mathbb C)$.
-2. **Conventions.** Lord's metric and Dirac matrices are those of the project; his $\gamma^5=-\gamma^{\rm ch}_{\rm LL}$; his Levi-Civita
+2. **Conventions.** Lord's metric and Dirac matrices are those of the project; his fifth matrix is $\gamma^5_{\rm Lord}=-\gamma^{\rm ch}_{\rm LL}$; his Levi-Civita
    symbol is $+1$ at lower indices $0123$ (the project: $+1$ at upper indices); his affine connection has the derivative
    as its second lower index; his curvature has the opposite sign to the convention of the project.
-3. **Dictionary** (each line proved and checked in exact arithmetic). $S=M_{\rm LL}(\tilde{\mathbf g})$;
-   ${\rm diag}(S,(S^\dagger)^{-1})=\mathsf S_{\rm LL}(\mathbf g)$; his change of representation is the turning of a frame of the space-time M31
-   by $\tilde{\mathbf g}$; his $\Lambda_\nu{}^\mu$ for $L=M_{\rm LL}(\tilde{\mathbf h})$ is $[\mathsf L_{\rm LL}(\mathbf h)]_{\mu\nu}$; on the spinor charges of the
+3. **Dictionary** (each line proved and checked in exact arithmetic). $S_{\rm Lord}=M_{\rm LL}(\tilde{\mathbf g})$;
+   ${\rm diag}(S_{\rm Lord},(S_{\rm Lord}^\dagger)^{-1})=\mathsf S_{\rm LL}(\mathbf g)$; his change of representation is the turning of a frame of the space-time M31
+   by $\tilde{\mathbf g}$; the coefficient that he writes $\Lambda_\nu{}^\mu$, for $L_{\rm Lord}=M_{\rm LL}(\tilde{\mathbf h})$, is $[\mathsf L_{\rm LL}(\mathbf h)]_{\mu\nu}$; on the spinor charges of the
    Lorentz super-loop $\mathbf g$ acts by $M_{\rm LL}(\mathbf g)$, the lower block. His spinor connection is minus the spinor
-   connection of the project, $\Gamma_\mu=-\Omega_\mu$ with $\Omega_\mu=\tfrac14\omega_{IJ\mu}\gamma^I\gamma^J$, and $a_{\mu IJ}=-\omega_{IJ\mu}/(2g)$.
+   connection of the project, $\Gamma^{\rm Lord}_\mu=-\Omega_\mu$ with $\Omega_\mu=\tfrac14\omega_{IJ\mu}\gamma^I\gamma^J$, and $a^{\rm Lord}_{\mu IJ}=-\omega_{IJ\mu}/(2g_{\rm Lord})$.
 4. **Equations of his Section 4 that do not hold as printed** (found by two independent programs; read twice from the
-   scan). (4.14), (4.31): the inhomogeneous term is $+(dS)S^{-1}$, opposite to the printed sign, in (4.14) with the
+   scan; written here in Lord's own letters). (4.14), (4.31): the inhomogeneous term is $+(dS)S^{-1}$, opposite to the printed sign, in (4.14) with the
    transformed derivative. (4.16), (4.32): coefficient $1/(4g)$, printed $1/g$; (4.16) needs three inverse Lorentz
    factors. (4.20): $C_{ba}{}^e=2g\,a_{ab}{}^e+\tfrac14{\rm tr}[(d_a\gamma_b)\gamma^e]$, printed $g$ and $\tfrac12$. (4.21)-(4.23): the extra term is
    $(\Lambda^{-1})_a{}^f\,{\rm tr}[\gamma_b{}^e(d_fL)L^{-1}]$. (4.38): index misprint. (4.48): coefficient $\tfrac14$, printed $\tfrac12$. (4.51):
@@ -110,7 +114,7 @@ the third axis, ${\rm U}(1)_{\rm cust}$, for $G_{\rm P}>G_{\rm crit}$. Benchmark
 $\upsilon_\star=0.425417072572$, $m_\star=\sqrt{m_{\rm ds}^2+\upsilon_\star^2}=0.428345287865$, $V(\upsilon_\star)-V(0)=-5.834\times10^{-4}$. The gauge boson of
 ${\rm U}(1)_{\rm cust}$, the zeugon $\mathcal Z_\mu=\mathcal Y^3_\mu$, stays massless; $\mathcal Y^{1,2}_\mu$ get the mass $0.0684\,g_{\rm I}$ (an estimate).
 
-**4.3 The pair.** $\hat{\mathcal K}=\hat\Psi^{\mathsf T}(\mathsf{Sing}\otimes\mathsf E_{\rm LL}\tau_3)\hat\Psi=-2\hat\psi^{(+)\mathsf T}\mathsf{Sing}\hat\psi^{(-)}$, with the pairing
+**4.3 The pair.** $\hat{\mathcal K}=\hat\Psi^{\mathsf T}_{\rm ds}(\mathsf{Sing}\otimes\mathsf E_{\rm LL}\tau_3)\hat\Psi_{\rm ds}=-2\hat\psi^{(+)\mathsf T}_{\rm ds}\mathsf{Sing}\hat\psi^{(-)}_{\rm ds}$, with the pairing
 matrix $\mathsf{Sing}=-{\rm diag}(\mathsf E_{\rm LL},\mathsf E_{\rm LL})$: spin zero (the spin singlet: the two spin orders with opposite
 signs), third isospin component zero, fermion number two. A spin-zero pair of one doublet is necessarily an isovector;
 the three gauge bosons of unbroken ${\rm SU}(2)_{\rm I}$ together repel it ($+\tfrac14$); the zeugon alone attracts the pair
@@ -118,12 +122,12 @@ $(+)(-)$ ($-\tfrac14$); so the first breaking, which makes the other two bosons 
 long-range force attractive when $g_{\rm N}<g_{\rm I}/2$.
 
 **4.4 The superfluid.** Reduced pairing interaction $-\frac{G_{\rm pair}}{\rm Vol}\hat P^\dagger\hat P$ with
-$\hat P=\sum_k(\hat c^{(-)}_{-k\downarrow}\hat c^{(+)}_{k\uparrow}-\hat c^{(-)}_{-k\uparrow}\hat c^{(+)}_{k\downarrow})$; $\epsilon_k=\sqrt{k^2+m_\star^2}$, $\xi^\mp=\epsilon_k\mp\mu_{\rm N}$,
-$E^\mp=\sqrt{(\xi^\mp)^2+\Delta^2}$, $\int_k=\frac{1}{2\pi^2}\int_0^1k^2dk$. Gap equation $1/G_{\rm pair}=\int_k[1/E^-+1/E^+]$. The methods
+$\hat P=\sum_{\vec k}(\hat c^{(-)}_{-\vec k,\downarrow}\hat c^{(+)}_{\vec k,\uparrow}-\hat c^{(-)}_{-\vec k,\uparrow}\hat c^{(+)}_{\vec k,\downarrow})$; $\epsilon_k=\sqrt{k^2+m_\star^2}$, $\xi^\mp_k=\epsilon_k\mp\mu_{\rm N}$,
+$E^\mp_k=\sqrt{(\xi^\mp_k)^2+\Delta^2}$, $\int_k=\frac{1}{2\pi^2}\int_0^1k^2dk$. Gap equation $1/G_{\rm pair}=\int_k[1/E^-_k+1/E^+_k]$. The methods
 of Hubbard-Stratonovich, Cornwall-Jackiw-Tomboulis and Kohn-Sham give the same state. Benchmark $\mu_{\rm N}=0.6$,
 $G_{\rm pair}=12$: gap $\Delta_0=0.0943713398$, first excited state $2\Delta_0$, condensation energy $-1.1537\times10^{-4}$, density
-$0.0070384$, speed of the phase mode $c_{\rm s}=0.4074$. Equation of state: $P=4\int_k\theta(k_{\rm F}-k)(\mu_{\rm N}-\epsilon_k)-V_{\rm HS}(\Delta_0)$,
-$\rho=\mu_{\rm N}n-P$; $w=P/\rho$ is positive and tends to zero when dilute.
+$0.0070384$, speed of the phase mode $c_{\rm s}=0.4074$. Equation of state: $P_{\rm E}=4\int_k\max(\mu_{\rm N}-\epsilon_k,0)-V^{\rm HS}_{\rm eff}(\Delta_0)$,
+$\rho_{\rm E}=\mu_{\rm N}n_{\rm N}-P_{\rm E}$; $w_{\rm E}=P_{\rm E}/\rho_{\rm E}$ is positive and tends to zero when dilute.
 
 **4.5 Gravity** (all checked by program). Structure of the gauge group, as the author of the task defines it: the
 gauge group is SL(2,C) combined, as a semidirect product, with the group that he calls XXX; for the gauge group of
@@ -131,10 +135,10 @@ the project XXX is the translations together with the compact group (NOT the com
 wrong reading until 5 December 2026). The full covariant derivative with all gauge fields is the derivative with a
 frame index, the inverse tetrad times the derivative below; the gauge field of the translations enters through the
 tetrad. Covariant derivative with a coordinate index:
-$\mathcal D_\mu=\partial_\mu+\Omega_\mu-ig_{\rm I}\mathcal Y^\iota_\mu T^\iota-ig_{\rm N}\mathcal B_\mu$, covariant under the three local groups; commutator with
+$\mathcal D_\mu=\partial_\mu+\Omega_\mu-ig_{\rm I}\mathcal Y^\iota_\mu T^\iota_{\rm I}-ig_{\rm N}\mathcal B_\mu$, covariant under the three local groups; commutator with
 $\tfrac14R_{IJ\mu\nu}\gamma^I\gamma^J$; $(\gamma^\mu\mathcal D_\mu)^2=g^{\mu\nu}\nabla_\mu\mathcal D_\nu-R/4-\tfrac i2\gamma^\mu\gamma^\nu(\ldots)$. Conventions: signature $(+,-,-,-)$; action
-$-\frac{1}{2\kappa_{\rm E}}\int\vert\mathfrak e\vert R$ with $R=-6(\ddot a/a+H^2)$ in the expanding universe; $R_{\mu\nu}-\tfrac12g_{\mu\nu}R=\kappa_{\rm E}\Theta_{\mu\nu}$,
-$\kappa_{\rm E}=8\pi G_{\rm Newton}$. Expanding universe with the superfluid: $w$ falls from $0.26$ to $0.006$ while the scale
+$-\frac{1}{2\kappa_{\rm E}}\int\vert\mathfrak e\vert R$ with $R=-6(\ddot a_{\rm FL}/a_{\rm FL}+H_{\rm FL}^2)$ in the expanding universe (scale factor $a_{\rm FL}$, Hubble rate $H_{\rm FL}$); $R_{\mu\nu}-\tfrac12g_{\mu\nu}R=\kappa_{\rm E}\Theta_{\mu\nu}$,
+$\kappa_{\rm E}=8\pi G_{\rm Newton}$. Expanding universe with the superfluid: $w_{\rm E}$ falls from $0.26$ to $0.006$ while the scale
 factor grows tenfold; cold matter at late times. Static balls: largest mass $1.2407\,M_{\rm Pl}^3/\mathsf k_{\max}^2$ at central
 chemical potential $0.5301$ (unpaired gas: $1.4809$); three programs agree to eight digits. **Torsion:** eliminating it
 leaves $+\tfrac{3}{16}\kappa_{\rm E}\mathcal J_{\rm ax}^I\mathcal J_{{\rm ax}\,I}$ with the axial current $\mathcal J^I_{\rm ax}=\bar\Psi\gamma^I\gamma^{\rm ch}\Psi$ (sign derived by
@@ -151,14 +155,14 @@ mass $1.24\,M_{\rm Pl}^3/\mathsf k_{\max}^2$; all lighter than $10^{-11}$ solar 
 (stable for $g_{\rm I}<12.5$, mass $2g_{\rm I}f_{\rm A}$). The zeugon is dark radiation: its temperature must be below $0.505$ of the
 photon temperature. *Version 2 of the potential* (the change that the task prescribes):
 $V^{(2)}_{\rm ds}=m_{\rm ds}\bar\Psi\Psi-\tfrac12G_{\rm P}\sum_\iota[(\bar\Psi\tau_\iota\Psi)^2+(\bar\Psi\,i\gamma^{\rm ch}\tau_\iota\Psi)^2]$. For $m_{\rm ds}=0$ it has the axial symmetry
-$\Psi\to e^{i\beta\gamma^{\rm ch}}\Psi$; **the two bilinears turn by twice the angle of the spinor** (forgetting this cost a factor two once,
+$\Psi\to e^{i\beta_{\rm A}\gamma^{\rm ch}}\Psi$; **the two bilinears turn by twice the angle of the spinor** (forgetting this cost a factor two once,
 see Section 8 of the provenance file of the document). Its vacuum is the vacuum of version 1; nothing is lost. One-loop
 masses of the collective modes (exact check A8): Goldstone modes 0, amplitude mode $2\upsilon_\star$, **axial mode
 $m_{\rm A}=2m_{\rm ds}$**, two heavy scalars $2m_\star$. Axial angle $\vartheta_{\rm A}$ (twice the angle between the scalar and the pseudoscalar
 order parameter), decay constant $f_{\rm A}=\upsilon_\star\sqrt{I_2}=0.034411\,\mathsf k_{\max}$, potential $\tfrac12V_{\rm A0}(1+\cos\vartheta_{\rm A})$ with
 $V_{\rm A0}=8f_{\rm A}^2m_{\rm ds}^2$. *The axial mode as dark energy:* a thawing field; twenty expansion histories by three programs
-(Rust BDF2, Python trapezoidal rule, Wolfram IDA; agreement $10^{-7}$). With $F=f_{\rm A}/\bar M_{\rm Pl}$ ($\bar M_{\rm Pl}$ the reduced
-Planck mass): $\mathsf k_{\max}/M_{\rm Pl}=5.797F$; the cutoff equals the Planck mass at $F=0.1725$, where $m_{\rm A}\approx6H_0$,
+(Rust BDF2, Python trapezoidal rule, Wolfram IDA; agreement $10^{-7}$). With $F_{\rm A}=f_{\rm A}/\bar M_{\rm Pl}$ ($\bar M_{\rm Pl}$ the reduced
+Planck mass): $\mathsf k_{\max}/M_{\rm Pl}=5.797F_{\rm A}$; the cutoff equals the Planck mass at $F_{\rm A}=0.1725$, where $m_{\rm A}\approx6H_0$,
 $m_{\rm ds}\approx3H_0\approx4.4\times10^{-33}$ eV, and the angle must start within $0.02$ to $0.04$ radian of the top of its potential (chance
 1 per cent); for a present equation of state $-0.82$ the fitted numbers are $(w_0,w_a)=(-0.907,-0.208)$, for $-0.70$
 $(-0.845,-0.347)$; observed (DES and DESI with the microwave background, 2026): $(-0.82\pm0.05,\ -0.63^{+0.21}_{-0.18})$. Compatible, better
@@ -171,8 +175,8 @@ No single choice of parameters gives every identification at once (three picture
 **4.7 The superfluid in motion (item [5], rest; done).** The pairs are described by pseudospins (one for each momentum
 and for each kind of pair, particles and antiparticles; **a pair of antiparticles has the energy variable
 $-(\epsilon_k+\mu_{\rm N})$**, the opposite sign was an error of the first version). Equation of motion: each pseudospin turns about the
-vector $(2\Delta_1,-2\Delta_2,-2\xi)$, and the pair field $\Delta_1+i\Delta_2$ is $G_{\rm pair}$ times the weighted sum of the pair amplitudes. Linear
-form: amplitude kernel $(4\Delta_0^2-\omega^2)\mathsf J$, phase kernel $-\omega^2\mathsf J$, coupling $-i\omega\mathsf X$. The amplitude mode sits exactly at
+vector $(2\Delta_1,-2\Delta_2,-2\xi_\ell)$ (with the energy variable $\xi_\ell$ of its pair state $\ell$), and the pair field $\Delta_1+i\Delta_2$ is $G_{\rm pair}$ times the weighted sum of the pair amplitudes. Linear
+form, for a small oscillation of frequency $\omega_{\rm osc}$: amplitude kernel $(4\Delta_0^2-\omega_{\rm osc}^2)\mathsf J$, phase kernel $-\omega_{\rm osc}^2\mathsf J$, coupling $-i\omega_{\rm osc}\mathsf X$. The amplitude mode sits exactly at
 $2\Delta_0$ (the pair-breaking threshold); a local kinetic term $\tfrac12\mathsf Z_{\rm amp}(\partial_t\vert\Delta\vert)^2$ with $\mathsf Z_{\rm amp}=0.5017$ would put it at
 $3.42\,\Delta_0$ and is valid only for slow changes. Coupling term of the Lagrangian: $-2\Delta_0\mathsf X(0)\,\delta\vert\Delta\vert\,\partial_t\varphi_\Delta$ with
 $\mathsf X(0)=+0.082193$ (computed; a first build of the document had a made-up value here, note D2). Check: the kinetic
@@ -193,8 +197,8 @@ label of a pair state of the superfluid is $\ell$, the weight of a pair state is
 the project) and the density of states at the Fermi surface is $\mathsf D_{\rm F}$; the programs print these under their own names
 (`W`, `N_F`).
 
-**5.3 The manuscript (item [8]). Done.** REVTeX 4.2, class options `aps,prd,twocolumn,superscriptaddress,nofootinbib,floatfix,
-longbibliography`; title "Toward Quantum Gravity"; author Patrick Lee Nash, Ph.D.; affiliation placeholder "PROJECT
+**5.3 The manuscript (item [8]). Done.** REVTeX 4.2, class options `aps`, `prd`, `twocolumn`, `superscriptaddress`, `nofootinbib`, `floatfix`,
+`longbibliography`; title "Toward Quantum Gravity"; author Patrick Lee Nash, Ph.D.; affiliation placeholder "PROJECT
 QuantumGravity"; never his postal or e-mail address. How it is made, and how to change it:
 
 1. The text is in six source parts, `manuscript/src/part1_front_algebra.tex` to `part6_appendices.tex`. They contain
@@ -209,24 +213,37 @@ QuantumGravity"; never his postal or e-mail address. How it is made, and how to 
 4. `build_all.sh` builds the manuscript first and skips its Markdown form, which is not a master.
 5. The figures of the manuscript are `figures/ms_*.pdf`, drawn by `code/wolfram/manuscript_figures.wls` from the
    result tables. Look at each figure as an image after any change.
-6. After a change of the text run `python3 code/python/manuscript_symbols.py` and read its list: no letter may stand
-   for two things (rule 8).
+6. After a change of the text of the manuscript or of any document run `python3 code/python/manuscript_symbols.py`
+   and read the list of the letters of what was changed (`reports/manuscript/symbols_used.txt` for the manuscript,
+   `reports/symbols/NAME.txt` for the document `NAME.md`): no letter may stand for two things (rule 8). The program
+   does not read the letters inside the figures; look at the figures.
 
 What remains is for the author: to read and review everything, to complete his affiliation and the version of the AI
 tool, to decide whether his own papers are listed, to complete the cover letter, and to submit. The file
 `manuscript/submission_information.md` lists these. The assistant never logs in to the journal's server and never
 submits.
 
-**5.4 The next piece of work: rule 8 in the six earlier documents.** The survey of the letters was made for the
-manuscript. The documents on the dark sector, the superfluid, its motion, dark matter and dark energy, Lord's paper and
-gravity still use some of the letters that were changed (the frame index $M$ in the contortion; $\phi$, $\chi$ for
-two-component spinors; the triple $(M,\mathsf a,\mathsf U)$; a step function $\theta$; $V''$; the indices $\alpha\beta$ and
-$PQ$ in the account of Lord's paper; and others of the list at the end of Section 6 of the MASTER provenance). To do,
-one document at a time: list its letters (the survey program reads a LaTeX file; the documents have one each), change
-the letters as in the manuscript, raise the version, add a note to its section on corrections and to its provenance
-file, rebuild, look at the pages, push. Then remove item 6 from Section 8 of the MASTER provenance.
+**5.4 Rule 8 in the six earlier documents. Done (5 December 2026).** The documents on the dark sector, the superfluid,
+its motion, dark matter and dark energy, Lord's paper and gravity, their provenance files and their twelve figures use
+the letters of the registry (MASTER provenance, version 8; each document has a note of its new version, and each
+provenance file prints the list of the letters of its document). Four things to know when a document is changed again:
 
-**5.5 Housekeeping.** Done: MASTER provenance version 7; this file and the task record up to date.
+1. *The list of letters must be complete.* The first form of `manuscript_symbols.py` missed an italic letter that
+   stands next to another letter and the letters inside subscripts and superscripts; six places in the manuscript had
+   escaped it. The program now lists every occurrence. If the program is changed, test it on a formula such as
+   $v^Iw^J$.
+2. *Conventions fixed in this stage.* Indices: $\mu,\nu,\rho,\kappa,\lambda$ and $I,J,K,L$ only, with primes when a
+   formula needs more. Lord's objects carry the label Lord ($S_{\rm Lord}$, $L_{\rm Lord}$, $\gamma^5_{\rm Lord}$,
+   $\epsilon^{\rm Lord}$, and so on); the coefficients of his Lorentz transformation are entries of $\mathsf L$. The
+   components of a pseudospin are $\mathsf s_{\ell,1}$, $\mathsf s_{\ell,2}$, $\mathsf s_{\ell,3}$. A squared length of an
+   order parameter is written with bars. The angles of the static space-time are $\theta_{\rm sph}$, $\phi_{\rm sph}$.
+3. *What may stay in other letters.* A formula that is printed in Lord's paper, where a misprint is reported (the
+   sentence says "Lord prints"); the note in which a document lists its former letters; the names inside programs.
+4. *The converter.* `md2tex.py` once garbled the last formula of an item of a list that contained a displayed formula;
+   it is corrected. A line of a Markdown source must not begin with a number and a full stop unless it is an item of a
+   list (one paragraph of the gravity document was printed as an item for that reason).
+
+**5.5 Housekeeping.** Done: MASTER provenance version 8; this file and the task record up to date.
 
 ## 6. Commands
 
@@ -294,7 +311,7 @@ program: `run_all.sh`, then `build_all.sh`, then commit and push.
 6. Whether he accepts the section "AI use disclosure" of the manuscript as written. The policy of the journal of June
    2026 asks for such a section; the assistant added it and told him on 5 December 2026. The version of the tool is
    left for him to fill in.
-7. Whether the six earlier documents are to be brought into line with the letters of the manuscript before he submits
-   (Section 5.4). The assistant does this next unless he says otherwise.
+7. (Done on 5 December 2026, Section 5.4: the six earlier documents were brought into line with the letters of the
+   manuscript. The author had not answered; the work is within rule 8 of his task.)
 8. Whether he wants a permanent mark (a tag or a release) on the version of the repository that belongs to the
    submitted manuscript. The assistant has not created one.

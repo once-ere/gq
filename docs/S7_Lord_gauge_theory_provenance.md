@@ -1,6 +1,6 @@
 # Provenance of the document "Lord's gauge theory of gravitation, read and understood"
 Author: PROJECT gq (prepared for Patrick Lee Nash, Ph.D.)
-Date: 5 December 2026, version 1
+Date: 5 December 2026, version 2
 
 ## 0. What this file is
 
@@ -18,7 +18,7 @@ every program and output it speaks of is printed in Section 6.
 |:--|:--|
 | title | Lord's gauge theory of gravitation, read and understood |
 | what it answers | item [7], parts (i) to (iv), of the task of PROJECT gq (Section 2 of this file states them) |
-| version described here | version 2, of 5 December 2026 |
+| version described here | version 3, of 5 December 2026 (version 3 changed letters only; see the last part of Section 8 of this file) |
 | author of the task and of its rules | Patrick Lee Nash, Ph.D. |
 | writer of the text and of the programs | the assistant of PROJECT gq, an artificial-intelligence model (Claude, made by Anthropic), working on the author's computer at his request |
 | how the three versions are made | the Markdown file is written by hand; the LaTeX file is made from it by the program `md2tex.py` of the project; the PDF file is made from the LaTeX file by pdfLaTeX, run by `latexmk` |
@@ -30,10 +30,10 @@ each time it is made again, although its content stays the same.
 
 <!-- GQ:HASH docs/S7_Lord_gauge_theory.md docs/S7_Lord_gauge_theory.tex reports/lord/checks_part1_wolfram.tsv reports/lord/checks_part2_wolfram.tsv reports/lord/dictionary_wolfram.tsv reports/lord/checks_rust.tsv -->
 ```
-docs/S7_Lord_gauge_theory.md   (167868 bytes)
-    sha256 ac3808472e4d503e053a64bee410912066240472d0aa62c0b188f5127bc43659
-docs/S7_Lord_gauge_theory.tex   (175388 bytes)
-    sha256 b4831f0c2ea1520b49950fbfc3d3d8712cb3207f2f562e9b11b79d9061bfe282
+docs/S7_Lord_gauge_theory.md   (174565 bytes)
+    sha256 50ade7584709637d5146b9a0131845ebf8828a0d4de2fd54f34479661a4bc065
+docs/S7_Lord_gauge_theory.tex   (182128 bytes)
+    sha256 d18b8014ab012ef20fa229b4600a4889465d081d980f72fd924a5e1f9d8e7dbb
 reports/lord/checks_part1_wolfram.tsv   (5703 bytes)
     sha256 e121fb0d0ca5fc4f2a27272a4602b4f8ee72f066570a9416a96568bf77545213
 reports/lord/checks_part2_wolfram.tsv   (3328 bytes)
@@ -103,10 +103,10 @@ assistant's knowledge of the literature.
 | D0 to D7 | names of the checks of the dictionary made by the Wolfram program of Section 6.4 (exact arithmetic) |
 | $\sigma_0,\sigma_1,\sigma_2,\sigma_3$ | the unit matrix $1_2$ and the Pauli matrices $\begin{pmatrix}0&1\\1&0\end{pmatrix}$, $\begin{pmatrix}0&-i\\i&0\end{pmatrix}$, $\begin{pmatrix}1&0\\0&-1\end{pmatrix}$ |
 | $\eta$ | the Minkowski metric ${\rm diag}(1,-1,-1,-1)$ |
-| $\gamma^\mu$, $\gamma^5$, $C$ | Lord's Dirac matrices, chirality matrix and charge-conjugation matrix |
-| $S$ | a complex $2\times2$ matrix of determinant 1: a change of representation, $\sigma^\mu\mapsto S\sigma^\mu S^\dagger$ (the dagger is the Hermitian conjugate) |
-| $L$, $\Lambda$ | the $2\times2$ matrix of determinant 1 of a Lorentz rotation; its Lorentz matrix |
-| $d_a$ | Lord's four derivations (operators that obey the product rule and need not commute) |
+| $\gamma^\mu$, $\gamma^5$, $C$ | Lord's Dirac matrices, chirality matrix and charge-conjugation matrix, in his letters (in the document: $\gamma^\mu$, $\gamma^5_{\rm Lord}$, $C_{\rm LL}$) |
+| $S$ | in Lord's letters, a complex $2\times2$ matrix of determinant 1: a change of representation, $\sigma^\mu\mapsto S\sigma^\mu S^\dagger$ (the dagger is the Hermitian conjugate). In the document it is $S_{\rm Lord}$ |
+| $L$, $\Lambda$ | in Lord's letters, the $2\times2$ matrix of determinant 1 of a Lorentz rotation and the coefficients of its Lorentz transformation. In the document they are $L_{\rm Lord}$ and the entries of the Lorentz matrix $\mathsf L$ |
+| $d_a$ | Lord's four derivations (operators that obey the product rule and need not commute); in the document $d_I$. This file quotes Lord's equations in his own letters, with his frame indices $a,b,c,e,f$ and his Greek indices, because its tables report what is printed in his paper |
 | $\Gamma_a$, $g$, $a_{abc}$ | Lord's spinor connection, his coupling constant, his potentials, $\Gamma_a=\tfrac12g\,a_{abc}\gamma^{bc}$ with $\gamma^{bc}=\tfrac12(\gamma^b\gamma^c-\gamma^c\gamma^b)$ |
 | $C_{ba}{}^e$ | Lord's connection coefficients for vectors |
 | $h_a{}^\mu$, $\Gamma_{\mu\nu}{}^\rho$, $T_{\mu\nu}{}^\rho$, $R_{\mu\nu\rho}{}^\sigma$ | Lord's reference vectors (the frame), affine connection, torsion and curvature |
@@ -215,9 +215,9 @@ here; the execution records of this section were written by it. No program may r
 File `code/scripts/run_all.sh`:
 
 ```
-lines    108
-bytes    7350
-sha256   37fa04e6149ded123e0697d05f178bc979b94662638a73dd815ce29fc0c7706e
+lines    109
+bytes    7379
+sha256   fead699b41f74f72e3913a9d70f7d4bd642444c7f7ca4b37088de5b09b1b2781
 ```
 
 ~~~~
@@ -253,7 +253,8 @@ sha256   37fa04e6149ded123e0697d05f178bc979b94662638a73dd815ce29fc0c7706e
 # programs and writes the registry of the numbers of the manuscript,
 # manuscript_figures reads the result tables and that registry and draws the
 # eleven figures, manuscript_make puts the numbers into the text, and
-# manuscript_symbols lists every letter of that text (for rule 8).
+# manuscript_symbols lists every letter of that text and of the other documents
+# (for rule 8).
 # -----------------------------------------------------------------------------
 set -uo pipefail
 root="$(cd "$(dirname "$0")/../.." && pwd)"; cd "$root"
@@ -768,7 +769,7 @@ Execution record of the program `lord_part1_wolfram`:
 program         lord_part1_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/check_lord_part1.wls
-started (UTC)   2026-12-05T07:21:50Z
+started (UTC)   2026-12-05T08:31:29Z
 run time        2 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    30
@@ -1087,7 +1088,7 @@ Execution record of the program `lord_part2_wolfram`:
 program         lord_part2_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/check_lord_part2.wls
-started (UTC)   2026-12-05T07:21:52Z
+started (UTC)   2026-12-05T08:31:31Z
 run time        17 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    16
@@ -1245,8 +1246,8 @@ Execution record of the program `lord_dictionary_wolfram`:
 program         lord_dictionary_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/check_lord_dictionary.wls
-started (UTC)   2026-12-05T07:22:09Z
-run time        1 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T08:31:48Z
+run time        2 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    9
 output sha256   838ae6c5984818a45a9122c4d12e07d53caaeb7092476ede6b8df88c11a9c2ac
@@ -2324,8 +2325,8 @@ Execution record of the program `lord_check_rust`:
 program         lord_check_rust
 language        Rust
 command         cd code/rust/lord_check && timeout -k 10 360 cargo run --release -q
-started (UTC)   2026-12-05T07:22:10Z
-run time        1 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T08:31:50Z
+run time        0 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    18
 output sha256   f2e53e90c059026d3989b95165b8cce7f1938460d600d9ef09dcb9157f5f3a4f
@@ -2685,9 +2686,9 @@ if __name__ == "__main__":
 File `code/python/md2tex.py`:
 
 ```
-lines    480
-bytes    21415
-sha256   a2dca0b1dcf7bec5772d623c8c01eac4e1fefdff799f7e3a1e3057a5567ca92e
+lines    484
+bytes    21866
+sha256   ea54a98dbfa1b8e7992e734fcfd41439ab519225a42f142af241d107d478b18e
 ```
 
 ~~~~
@@ -2809,7 +2810,11 @@ def inline(s: str, where: str) -> str:
     which **bold**, *italic* and [text](url) are translated and specials are
     escaped.
     """
-    pieces = re.split(r"(\$[^$]+\$|`[^`]+`)", s)
+    # A displayed formula $$...$$ that stands inside an item of a list reaches this function as part of the
+    # text of the item.  It must be taken as one piece: if only $...$ were looked for, the second dollar sign
+    # of its opening would be paired with the first of its closing, and every formula after it in the same
+    # item would be taken for text and escaped (this happened in one item of one document until 5 December 2026).
+    pieces = re.split(r"(\$\$.+?\$\$|\$[^$]+\$|`[^`]+`)", s)
     out = []
     bold = False        # ** ... ** may enclose mathematics and code, so the state is kept across the pieces
     for p in pieces:
@@ -3211,6 +3216,883 @@ if __name__ == "__main__":
 | 5 December 2026 | version 1 quoted four short phrases of the paper | version 2 keeps one (five words) and paraphrases the others |
 | 5 December 2026 | in the output of `check_lord_part2.wls` the verdict of check S4-30 was longer than its column and ran into the next column | the column was widened; the verdicts did not change |
 
+**The letters of the document (rule 8 of the project), 5 December 2026.** Rule 8 of the project asks that no symbol
+stand for two different objects anywhere in the project. To apply it to this document, a program of the project
+(`manuscript_symbols.py`, printed below) listed every letter of the mathematics of the document: each Greek letter, each
+Latin letter in a special font and each italic Latin letter, with the accents and signs in front of it, its labels, its
+subscripts and its superscripts, and, for a letter that stands inside a subscript or a superscript, the symbol that
+carries it. The list was read letter by letter against the registry of the symbols of the project, and every letter
+that stood for a second thing was changed: Lord's two $2\times2$ matrices are $S_{\rm Lord}$ and $L_{\rm Lord}$; the coefficients of his Lorentz transformation are entries of the Lorentz matrix $\mathsf L$ (they had the letter of the cosmological constant); the two halves of a Dirac spinor are $\psi_{\rm L}$, $\psi_{\rm R}$ (they had the letters of a scalar field and of the anomalous density); his fifth matrix, his Levi-Civita symbol, his field tensors and his sources carry the label Lord; the indices are $\mu,\nu,\rho,\kappa,\lambda$ and $I,J,K,L$ only, with primes where more are needed; the Dirac indices are $a_1,a_2,\dots$ and $b$; some letters used once (a second unit bi-quaternion, a general matrix, new coordinates, a random frame, the entries of a matrix, a fitted coefficient, the spin) were replaced or removed. The document says the same in the note of its version 3, in
+the section that says how its results were obtained; that note quotes the former letters, which is why some of them
+still stand in the list below. Formulas that are printed in Lord's paper are still quoted in his own letters where the document, or this file, reports a misprint; the document says so in its Section 1, and these letters stand in the list as well. No statement and no number of the document changed.
+
+**A fault of the first form of that program, said plainly.** The program was first written, on the same day, for the
+manuscript of the project. In that form it listed an italic Latin letter only if no other letter stood directly in front
+of it or behind it, and it did not list the letters inside subscripts and superscripts at all, although its description
+claimed more. The assistant found this when it applied the program to the earlier documents of the project: a letter
+that it had just read in a formula was missing from the list. The program was completed, and all lists were made and
+read again; the list below is that of the completed program.
+
+The list of the letters of the document as it now is (the file `reports/symbols/S7_Lord_gauge_theory.txt`, written by the program):
+
+<!-- GQ:FILE reports/symbols/S7_Lord_gauge_theory.txt -->
+File `reports/symbols/S7_Lord_gauge_theory.txt`:
+
+```
+lines    332
+bytes    24122
+sha256   bf90b94f9d481d2d6b2e044f607b8fe5ba90c9d6a3cddd1377d00330a1b04114
+```
+
+~~~~
+The letters of the mathematics of the document docs/S7_Lord_gauge_theory.md
+75 letters; 420 forms at the base level, 544 forms inside subscripts and superscripts.
+Each entry: the form, and in brackets how often it occurs.
+'base': the letter with what stands in front of it and behind it.
+'script': the letter stands inside the subscript or superscript shown.
+
+Greek alpha, base: \alpha [1]
+Greek beta, base: \beta [1]
+Greek chi, base: \chi [3]
+Greek delta, base: \delta^K_J [2]   \delta^L_J [2]   \delta_J^{J'} [2]   \delta_J^{K'} [2]
+      \delta_K^{J'} [2]   \delta_K^{K'} [2]   \delta_{jk} [2]   \delta_I^\rho [1]
+      \delta_K^L [1]   \delta_\mu^\nu [1]
+Greek epsilon, base: \epsilon^{\rm Lord}_{\mu\nu\rho\kappa} [5]   \epsilon [3]
+      \epsilon^{\rm Lord}_{0123} [2]   \epsilon^{\rm Lord}_{IJI'J'} [2]   \epsilon^{\rm
+      Lord}_{IJI'L} [1]   \epsilon^{\rm Lord}_{IJKL} [1]   \epsilon^{\rm Lord}_{IJLJ'} [1]
+      \epsilon^{\rm Lord}_{ILI'J'} [1]   \epsilon^{\rm Lord}_{LJI'J'} [1]
+      \epsilon_{\mu\nu\rho\sigma} [1]
+Greek eta, base: \eta_{IJ} [5]   \eta [4]   \eta^{IJ} [4]   \eta^{\mu\nu} [3]
+      \eta_{\mu\nu} [3]   \eta^{\nu\rho} [2]   \eta_{JK} [2]   \eta^{J'K'} [1]
+      \eta^{\mu\kappa} [1]   \eta^{\mu\rho} [1]   \eta^{\nu\kappa} [1]
+Greek Gamma, base: \Gamma^{\rm Lord}_I [15]   \Gamma^\rho{}_{\mu\nu} [7]   \Gamma_a [7]
+      \Gamma^{\rm Lord}_\mu [6]   \Gamma^{\rm Lord}_\nu [4]   \Gamma_b [4]
+      \Gamma^\rho{}_{\mu I} [3]   \Gamma^\rho{}_{\nu\mu} [3]   \Gamma^{{\rm Lord}\,\prime}_I
+      [3]   \Gamma^\kappa{}_{\rho\nu} [2]   \Gamma^{\rm Lord}_J [2]   \Gamma_{\mu\nu}{}^\rho
+      [2]   \Gamma^\kappa{}_{\lambda\mu} [1]   \Gamma^\kappa{}_{\lambda\nu} [1]
+      \Gamma^\kappa{}_{\mu'\nu'} [1]   \Gamma^\kappa{}_{\rho\mu} [1]
+      \Gamma^\lambda{}_{\rho\mu} [1]   \Gamma^\lambda{}_{\rho\nu} [1]
+Greek gamma, base: \gamma^\mu [16]   \gamma_J [15]   \gamma^5_{\rm Lord} [13]   \gamma^I
+      [12]   \gamma^K [6]   \gamma^\nu [6]   \gamma_K [6]   \gamma [5]   \gamma^a [5]
+      \gamma^{\rm ch}_{\rm LL} [5]   \gamma_J{}^K{}_{,\rm Lord} [4]   \gamma_{JK,{\rm Lord}}
+      [4]   \gamma^L [3]   \gamma^\mu_{\rm LL} [3]   \gamma^b [3]   \gamma_{\mu\nu,{\rm
+      Lord}} [3]   \gamma'_{JK,{\rm Lord}} [2]   \gamma^5 [2]   \gamma^J [2]
+      \gamma^\nu_{\rm LL} [2]   \gamma^{\mu\nu}_{\rm Lord} [2]   \gamma^{\rho\kappa}_{\rm
+      Lord} [2]   \gamma^0 [1]   \gamma^0_{\rm LL} [1]   \gamma^1 [1]   \gamma^1_{\rm LL}
+      [1]   \gamma^2 [1]   \gamma^2_{\rm LL} [1]   \gamma^3 [1]   \gamma^3_{\rm LL} [1]
+      \gamma^5_{\rm Lord}{}_{a_1}{}^b [1]   \gamma^\kappa [1]   \gamma^\rho [1]   \gamma^e
+      [1]   \gamma^{IJ}_{\rm Lord} [1]   \gamma^{I}{}_{a_1}{}^b [1]   \gamma^{J'K'}_{\rm
+      Lord} [1]   \gamma^{J'} [1]   \gamma^{JK}_{\rm Lord} [1]   \gamma^{K'} [1]
+      \gamma^{KL}_{\rm Lord} [1]   \gamma^{\mu}{}_{a_1}{}^{b} [1]   \gamma^{bc} [1]
+      \gamma_I [1]   \gamma_b [1]   \gamma_b{}^e [1]
+Greek kappa, base: \kappa [2]
+Greek kappa, script: \Gamma^\kappa [6]   \epsilon^{\rm Lord}_{\mu\nu\rho\kappa} [5]   R^{\rm
+      Lord}{}^\kappa [4]   A^{\rm Lord}_{\mu\nu\rho\kappa} [3]   R^{\rm
+      Lord}_{\mu\nu\rho\kappa} [3]   D_\kappa [2]   G^\rho{}_\kappa [2]   R^{\rm
+      Lord}_{\mu\nu\rho}{}^\kappa [2]   \gamma^{\rho\kappa} [2]   \mathcal T^\kappa [2]
+      \mathcal T_{\nu\kappa\mu} [2]   \sigma^{\rho\kappa} [2]   j^{\rm Lord}_{\nu\rho\kappa}
+      [2]   v_\kappa [2]   C^{\rm Weyl}_{\mu\nu\rho\kappa} [1]   R^{\rm
+      Lord}_{(\lambda\mu\nu)}{}^\kappa [1]   R^{\rm Lord}_{\mu\nu)\rho}{}^\kappa [1]
+      R^{\rm Lord}_{\nu)\mu'\rho}{}^\kappa [1]   Y_{\mu'\nu'}{}^\kappa [1]
+      \eta^{\mu\kappa} [1]   \eta^{\nu\kappa} [1]   \gamma^\kappa [1]   \mathcal
+      T^\lambda{}_{\nu\kappa} [1]   \mathcal T_{\mu\kappa\nu} [1]   \mathcal
+      T_{\mu\nu)}{}^\kappa [1]   \mathcal T_{\nu)\mu'}{}^\kappa [1]   \partial_\kappa [1]
+      \sigma^{\kappa\mu} [1]   \sigma^{\kappa\nu} [1]   \varepsilon_{\rm
+      LC}^{\mu\nu\rho\kappa} [1]   \varepsilon_{{\rm LC}\,\mu\nu\rho\kappa} [1]
+      g^{\rho\kappa} [1]   g_{\kappa\mu} [1]   g_{\lambda\kappa} [1]   g_{\nu\kappa} [1]
+      g_{\rho\kappa} [1]
+Greek Lambda, base: \Lambda_\nu{}^\mu [5]   \Lambda^a{}_b [3]   \Lambda^{-1} [2]   \Lambda
+      [1]   \Lambda_b{}^a [1]
+Greek lambda, base: \lambda [3]
+Greek lambda, script: D_{(\lambda} [2]   \Gamma^\lambda [2]   \mathcal T_{(\lambda\mu} [2]
+      R^{\rm Lord}_{(\lambda\mu\nu)} [1]   R^{\rm Lord}{}^\lambda [1]
+      \Gamma^\kappa{}_{\lambda\mu} [1]   \Gamma^\kappa{}_{\lambda\nu} [1]   \mathcal
+      T^\lambda [1]   g_{\lambda\kappa} [1]   g_{\lambda\mu} [1]
+Greek mu, base: \mu [7]   \mu' [1]
+Greek mu, script: \gamma^\mu [19]   \sigma^\mu [14]   \bar\sigma^\mu [10]   \partial_\mu
+      [10]   \mathfrak e_I{}^\mu [9]   ]_{\mu\nu} [9]   \Gamma^\rho{}_{\mu\nu} [7]
+      \sigma^{\mu\nu} [7]   \Gamma^{\rm Lord}_\mu [6]   \mathfrak e^I{}_\mu [6]   \sigma_\mu
+      [6]   g_{\mu\nu} [6]   D_\mu [5]   Y_{\mu\nu} [5]   \Lambda_\nu{}^\mu [5]
+      \epsilon^{\rm Lord}_{\mu\nu\rho\kappa} [5]   \mathbf f_\mu [5]   ]_{\nu\mu} [5]
+      d_\mu [5]   x^\mu [5]   A^{\rm Lord}_{\mu\nu} [4]   G^\mu [4]   R^{\rm
+      Lord}{}^\kappa{}_{\rho\mu\nu} [4]   ]^{\mu'} [4]   ]^{\mu'}{}_\mu [4]   A^{\rm
+      Lord}_{\mu\nu\rho\kappa} [3]   R^{\rm Lord}_{\mu\nu\rho\kappa} [3]
+      \Gamma^\rho{}_{\mu I} [3]   \Gamma^\rho{}_{\nu\mu} [3]   \eta^{\mu\nu} [3]
+      \eta_{\mu\nu} [3]   \gamma_{\mu\nu,{\rm Lord}} [3]   \mathcal T^\rho{}_{\mu\nu} [3]
+      j^{\rm Lord}_{\mu\nu} [3]   x'^\mu [3]   G^\rho{}_{\mu'} [2]   G^{\rm Lord}{}^\mu [2]
+      R^{\rm Lord}_{\mu\nu\rho} [2]   X_{\mu\nu} [2]   \Gamma_{\mu\nu} [2]   \gamma^{\mu\nu}
+      [2]   \mathcal T^\kappa{}_{\mu\nu} [2]   \mathcal T_{(\lambda\mu} [2]   \mathcal
+      T_{(\lambda\mu}{}^{\mu'} [2]   \mathcal T_{\nu\kappa\mu} [2]   \sigma_{\mu\nu,{\rm
+      Lord}} [2]   \varpi_{\mu\nu} [2]   \varpi_{\rho\mu} [2]   v^\mu [2]
+      A_{\mu\nu\rho\sigma} [1]   A_{\mu\nu} [1]   C^{\rm Weyl}_{\mu\nu\rho\kappa} [1]
+      R^{\rm Lord}_{(\lambda\mu\nu)} [1]   R^{\rm Lord}_{\mu\nu)\rho} [1]   R^{\rm
+      Lord}_{\nu)\mu'\rho} [1]   R^{\rm Lord}{}^\lambda{}_{\rho\mu\nu} [1]   R_{\mu\nu\rho}
+      [1]   T_{\mu\nu} [1]   Y'_{\mu\nu} [1]   Y_{\mu'\nu'} [1]
+      \Gamma^\kappa{}_{\lambda\mu} [1]   \Gamma^\kappa{}_{\mu'\nu'} [1]
+      \Gamma^\kappa{}_{\rho\mu} [1]   \Gamma^\lambda{}_{\rho\mu} [1]   \bar{\mathbf f}_\mu
+      [1]   \delta_\mu [1]   \epsilon_{\mu\nu\rho\sigma} [1]   \eta^{\mu\kappa} [1]
+      \eta^{\mu\rho} [1]   \gamma^{\mu} [1]   \mathcal T_{\mu\kappa\nu} [1]   \mathcal
+      T_{\mu\nu)} [1]   \mathcal T_{\mu\nu} [1]   \mathcal T_{\nu)\mu'} [1]   \mathfrak
+      e^J{}_\mu [1]   \mathfrak e_J{}^\mu [1]   \mathfrak e_{J\mu} [1]   \sigma^{\kappa\mu}
+      [1]   \sigma^{\rho\mu} [1]   \varepsilon_{\rm LC}^{\mu\nu\rho\kappa} [1]
+      \varepsilon_{{\rm LC}\,\mu\nu\rho\kappa} [1]   \varpi_{\mu\rho} [1]   d_{\mu'} [1]
+      f^{\rm Lord}_{\mu\nu} [1]   f_{\mu\nu} [1]   g^{\mu\nu} [1]   g_{\kappa\mu} [1]
+      g_{\lambda\mu} [1]   h_a{}^\mu [1]   j_{\mu\nu} [1]   k_I{}^\mu [1]   v_\mu [1]
+      y^\mu [1]
+Greek nu, base: \nu [7]   \nu' [1]
+Greek nu, script: ]_{\mu\nu} [9]   \gamma^\nu [8]   \Gamma^\rho{}_{\mu\nu} [7]
+      \sigma^{\mu\nu} [7]   \partial_\nu [6]   g_{\mu\nu} [6]   Y_{\mu\nu} [5]   \Lambda_\nu
+      [5]   \epsilon^{\rm Lord}_{\mu\nu\rho\kappa} [5]   ]_{\nu\mu} [5]   A^{\rm
+      Lord}_{\mu\nu} [4]   R^{\rm Lord}{}^\kappa{}_{\rho\mu\nu} [4]   \Gamma^{\rm Lord}_\nu
+      [4]   \sigma^\nu [4]   A^{\rm Lord}_{\mu\nu\rho\kappa} [3]   D_\nu [3]   G^\mu{}_\nu
+      [3]   R^{\rm Lord}_{\mu\nu\rho\kappa} [3]   \Gamma^\rho{}_{\nu\mu} [3]
+      \bar\sigma^\nu [3]   \eta^{\mu\nu} [3]   \eta_{\mu\nu} [3]   \gamma_{\mu\nu,{\rm
+      Lord}} [3]   \mathcal T^\rho{}_{\mu\nu} [3]   ]^{\nu'} [3]   ]^{\nu'}{}_\nu [3]
+      d_\nu [3]   j^{\rm Lord}_{\mu\nu} [3]   G^{\rm Lord}{}^\mu{}_\nu [2]   R^{\rm
+      Lord}_{\mu\nu\rho} [2]   X_{\mu\nu} [2]   \Gamma^\kappa{}_{\rho\nu} [2]
+      \Gamma_{\mu\nu} [2]   \eta^{\nu\rho} [2]   \gamma^{\mu\nu} [2]   \mathcal
+      T^\kappa{}_{\mu\nu} [2]   \mathcal T_{\nu\kappa\mu} [2]   \mathfrak e^I{}_\nu [2]
+      \mathfrak e^J{}_\nu [2]   \mathfrak e_I{}^\nu [2]   \sigma_{\mu\nu,{\rm Lord}} [2]
+      \sum_\nu [2]   \varpi_{\mu\nu} [2]   j^{\rm Lord}_{\nu\rho\kappa} [2]
+      A_{\mu\nu\rho\sigma} [1]   A_{\mu\nu} [1]   C^{\rm Weyl}_{\mu\nu\rho\kappa} [1]
+      G^\rho{}_{\nu'} [1]   R^{\rm Lord}_{(\lambda\mu\nu)} [1]   R^{\rm Lord}_{\mu\nu)\rho}
+      [1]   R^{\rm Lord}_{\nu)\mu'\rho} [1]   R^{\rm Lord}{}^\lambda{}_{\rho\mu\nu} [1]
+      R_{\mu\nu\rho} [1]   T_{\mu\nu} [1]   Y'_{\mu\nu} [1]   Y_{\mu'\nu'} [1]
+      \Gamma^\kappa{}_{\lambda\nu} [1]   \Gamma^\kappa{}_{\mu'\nu'} [1]
+      \Gamma^\lambda{}_{\rho\nu} [1]   \delta_\mu^\nu [1]   \epsilon_{\mu\nu\rho\sigma} [1]
+      \eta^{\nu\kappa} [1]   \mathcal T^\lambda{}_{\nu\kappa} [1]   \mathcal
+      T_{\mu\kappa\nu} [1]   \mathcal T_{\mu\nu)} [1]   \mathcal T_{\mu\nu} [1]   \mathcal
+      T_{\nu)\mu'} [1]   \mathfrak e_J{}^\nu [1]   \partial_{\nu'} [1]   \sigma^{\kappa\nu}
+      [1]   \sigma^{\rho\nu} [1]   \sigma_\nu [1]   \varepsilon_{\rm LC}^{\mu\nu\rho\kappa}
+      [1]   \varepsilon_{{\rm LC}\,\mu\nu\rho\kappa} [1]   d_{\nu'} [1]   f^{\rm
+      Lord}_{\mu\nu} [1]   f_{\mu\nu} [1]   g^{\mu\nu} [1]   g_{\nu\kappa} [1]   j_{\mu\nu}
+      [1]   j_{\nu\rho\sigma} [1]   x^\nu [1]
+Greek phi, base: \phi [3]
+Greek psi, base: \psi [31]   \psi_{\rm L} [6]   \psi_{\rm R} [5]   \psi_{a_1\cdots a_n} [3]
+      \psi'_{\rm LL} [2]   \psi_{ba_2\cdots a_n} [2]   \psi' [1]   \psi_{A_1\cdots A_{2s}}
+      [1]   \psi_{a_1a_2\cdots a_n} [1]   \psi_{a_1a_2a_3a_4} [1]   \psi_{ba_2a_3a_4} [1]
+Greek rho, base: \rho [3]
+Greek rho, script: \Gamma^\rho [13]   G^\rho [5]   Y_{\mu\nu}{}^\rho [5]   \epsilon^{\rm
+      Lord}_{\mu\nu\rho\kappa} [5]   R^{\rm Lord}{}^\kappa{}_{\rho\mu\nu} [4]   h_b{}^\rho
+      [4]   v_\rho [4]   A^{\rm Lord}_{\mu\nu\rho\kappa} [3]   R^{\rm
+      Lord}_{\mu\nu\rho\kappa} [3]   \mathcal T^\rho [3]   \mathfrak e_J{}^\rho [3]
+      \mathfrak e_K{}^\rho [3]   d_\rho [3]   R^{\rm Lord}_{\mu\nu\rho} [2]
+      X_{\mu\nu}{}^\rho [2]   \Gamma^\kappa{}_{\rho\nu} [2]   \Gamma_{\mu\nu}{}^\rho [2]
+      \eta^{\nu\rho} [2]   \gamma^{\rho\kappa} [2]   \mathfrak e_I{}^\rho [2]
+      \sigma^{\rho\kappa} [2]   \varpi_{\rho\mu} [2]   a^{\rm Lord}_I{}^\rho [2]   j^{\rm
+      Lord}_{\nu\rho\kappa} [2]   v^\rho [2]   A_{\mu\nu\rho\sigma} [1]   C^{\rm
+      Weyl}_{\mu\nu\rho\kappa} [1]   G^\mu{}_\rho [1]   R^{\rm Lord}_{\mu\nu)\rho} [1]
+      R^{\rm Lord}_{\nu)\mu'\rho} [1]   R^{\rm Lord}{}^\lambda{}_{\rho\mu\nu} [1]
+      R_{\mu\nu\rho} [1]   T_{\mu\nu}{}^\rho [1]   Y'_{\mu\nu}{}^\rho [1]
+      \Gamma^\kappa{}_{\rho\mu} [1]   \Gamma^\lambda{}_{\rho\mu} [1]
+      \Gamma^\lambda{}_{\rho\nu} [1]   \delta_I^\rho [1]   \epsilon_{\mu\nu\rho\sigma} [1]
+      \eta^{\mu\rho} [1]   \gamma^\rho [1]   \mathcal T_{\mu\nu}{}^\rho [1]
+      \sigma^{\rho\mu} [1]   \sigma^{\rho\nu} [1]   \varepsilon_{\rm LC}^{\mu\nu\rho\kappa}
+      [1]   \varepsilon_{{\rm LC}\,\mu\nu\rho\kappa} [1]   \varpi_{\mu\rho} [1]   a_a{}^\rho
+      [1]   g^{\rho\kappa} [1]   g_{\rho\kappa} [1]   h_a{}^\rho [1]   j_{\nu\rho\sigma} [1]
+Greek sigma, base: \sigma^I [16]   \sigma^\mu [14]   \bar\sigma^\mu [10]
+      \sigma^{\mu\nu}_{\rm Lord} [7]   \sigma_\mu [6]   \bar\sigma^I [4]   \sigma^J [4]
+      \sigma^\nu [4]   \sigma_j [4]   \bar\sigma^\nu [3]   \sigma_0 [3]   \sigma_1 [3]
+      \sigma_2 [3]   \sigma_3 [3]   \bar\sigma^0 [2]   \bar\sigma^J [2]   \bar\sigma^j [2]
+      \sigma [2]   \sigma^0 [2]   \sigma^a [2]   \sigma^j [2]   \sigma^{\rho\kappa}_{\rm
+      Lord} [2]   \sigma_I [2]   \sigma_k [2]   \sigma_{\mu\nu,{\rm Lord}} [2]   \bar\sigma
+      [1]   \bar\sigma^k [1]   \sigma^k [1]   \sigma^{IJ}_{\rm Lord} [1]
+      \sigma^{\kappa\mu}_{\rm Lord} [1]   \sigma^{\kappa\nu}_{\rm Lord} [1]
+      \sigma^{\rho\mu}_{\rm Lord} [1]   \sigma^{\rho\nu}_{\rm Lord} [1]   \sigma_\nu [1]
+Greek sigma, script: A_{\mu\nu\rho\sigma} [1]   R_{\mu\nu\rho}{}^\sigma [1]
+      \epsilon_{\mu\nu\rho\sigma} [1]   j_{\nu\rho\sigma} [1]
+Greek varepsilon, base: \varepsilon_{\rm LC}^{0123} [1]   \varepsilon_{\rm
+      LC}^{\mu\nu\rho\kappa} [1]   \varepsilon_{{\rm LC}\,0123} [1]   \varepsilon_{{\rm
+      LC}\,\mu\nu\rho\kappa} [1]
+Greek varpi, base: \varpi_{\mu\nu} [2]   \varpi_{\rho\mu} [2]   \varpi_{\mu\rho} [1]
+Greek xi, base: \xi_p [3]   \xi_1 [2]   \xi_2 [2]   \xi_3 [2]   \xi_0 [1]   \xi_p^2 [1]
+sign hbar, base: \hbar [1]
+italic A, base: A^{\rm Lord}_{\mu\nu} [4]   A^{\rm Lord}_{\mu\nu\rho\kappa} [3]   A^{\rm
+      Lord}_{IJKL} [2]   A^{\rm Lord}_{JK)LI'} [1]   A_{\mu\nu\rho\sigma} [1]   A_{\mu\nu}
+      [1]
+italic A, script: \psi_{A_1\cdots A_{2s}} [2]
+italic a, base: a^{\rm Lord}_{IJK} [8]   a [3]   a^{\rm Lord}_{IJ}{}^K [3]   a_{abc} [3]
+      a^{\rm Lord} [2]   a^{\rm Lord}_I{}^\rho [2]   a_1 [2]   a^{\rm Lord}_{I'J'K'} [1]
+      a^{\rm Lord}_{IKJ} [1]   a^{\rm Lord}_{IKL} [1]   a_2 [1]   a_a{}^\rho [1]
+      a_{ab}{}^e [1]
+italic a, script: d_a [11]   \Gamma_a [7]   \psi_{a_1\cdots a_n} [6]   \gamma^a [5]
+      \psi_{a_1a_2a_3a_4} [4]   \psi_{ba_2\cdots a_n} [4]   \Lambda^a [3]
+      \psi_{a_1a_2\cdots a_n} [3]   \psi_{ba_2a_3a_4} [3]   a_{abc} [3]   )^b{}_a [2]
+      C_{ba} [2]   D_a [2]   \sigma^a [2]   h_a [2]   C_{abc} [1]   C_{bae} [1]   C_{eab}
+      [1]   X_{ab} [1]   \Lambda_b{}^a [1]   \gamma^5_{\rm Lord}{}_{a_1} [1]
+      \gamma^{I}{}_{a_1} [1]   \gamma^{\mu}{}_{a_1} [1]   a_a [1]   a_{ab} [1]   d'_a [1]
+italic b, base: b [4]
+italic b, script: \Gamma_b [4]   h_b [4]   \Lambda^a{}_b [3]   \gamma^b [3]   a_{abc} [3]
+      )^b [2]   C_{ba} [2]   \gamma_b [2]   \psi_{ba_2\cdots a_n} [2]   C_{abc} [1]
+      C_{bae} [1]   C_{eab} [1]   X_{ab} [1]   \Lambda_b [1]   \gamma^5_{\rm
+      Lord}{}_{a_1}{}^b [1]   \gamma^{I}{}_{a_1}{}^b [1]   \gamma^{\mu}{}_{a_1}{}^{b} [1]
+      \gamma^{bc} [1]   \psi_{ba_2a_3a_4} [1]   a_{ab} [1]   d_b [1]
+italic C, base: C^{\rm Lord} [7]   C^{\rm Lord}_{JI}{}^K [6]   C [4]   C_{\rm LL} [4]
+      C^{\rm Lord}_{LK}{}^L [3]   C^{\rm Lord}_{JIK} [2]   C_{ba}{}^e [2]   C^{\rm
+      Lord}_{I'K}{}^L [1]   C^{\rm Lord}_{IJK} [1]   C^{\rm Lord}_{IK}{}^L [1]   C^{\rm
+      Lord}_{J'K}{}^L [1]   C^{\rm Lord}_{JK}{}^L [1]   C^{\rm Lord}_{KIJ} [1]   C^{\rm
+      Lord}_{KI}{}^J [1]   C^{\rm Weyl}_{\mu\nu\rho\kappa} [1]   C_{\rm LL}^{-1} [1]
+      C_{abc} [1]   C_{bae} [1]   C_{eab} [1]
+italic c, base: c [2]
+italic c, script: a_{abc} [3]   C_{abc} [1]   X_{ab}{}^c [1]   \gamma^{bc} [1]
+italic D, base: D_I [11]   D [6]   D_\mu [5]   D_\nu [3]   D_\kappa [2]   D_a [2]   D_{(I}
+      [2]   D_{(\lambda} [2]   D'_I [1]   D^I [1]   D_J [1]   D_K [1]
+italic d, base: d_I [34]   d_J [13]   d_a [11]   d_{I'} [6]   d'_I [5]   d_K [5]   d_\mu [5]
+      d_\nu [3]   d_\rho [3]   d_{(I} [2]   d [1]   d' [1]   d'_a [1]   d_L [1]   d_b [1]
+      d_{\mu'} [1]   d_{\nu'} [1]
+italic e, base: e [1]
+italic e, script: C_{ba}{}^e [2]   C_{bae} [1]   C_{eab} [1]   \gamma^e [1]   \gamma_b{}^e
+      [1]   a_{ab}{}^e [1]
+italic f, base: f [1]   f^{\rm Lord}_{JK)} [1]   f^{\rm Lord}_{\mu\nu} [1]   f_{\mu\nu} [1]
+italic G, base: G^{-1} [7]   G [3]   G^\mu{}_\nu [3]   G^\rho{}_\kappa [2]   G^\rho{}_{\mu'}
+      [2]   G^{\rm Lord}{}^\mu{}_\nu [2]   G^\mu{}_\rho [1]   G^\rho{}_{\nu'} [1]   G^{\rm
+      Lord} [1]
+italic g, base: g_{\rm Lord} [24]   g_{\mu\nu} [6]   g [4]   g^{\mu\nu} [1]   g^{\rho\kappa}
+      [1]   g_{\kappa\mu} [1]   g_{\lambda\kappa} [1]   g_{\lambda\mu} [1]   g_{\nu\kappa}
+      [1]   g_{\rho\kappa} [1]   g_{\rm Lord}^2 [1]
+italic h, base: h_b{}^\rho [4]   h_a{}^\mu [1]   h_a{}^\rho [1]
+italic I, base: I [2]   I' [1]
+italic I, script: d_I [34]   \sigma^I [16]   \Gamma^{\rm Lord}_I [15]   \mathfrak e_I [13]
+      \gamma^I [12]   D_I [11]   ]_{I'I} [10]   ]_{JI} [9]   \mathfrak e^I [8]   a^{\rm
+      Lord}_{IJK} [8]   C^{\rm Lord}_{JI} [6]   d_{I'} [6]   \eta_{IJ} [5]   \mathbf f_I [5]
+      d'_I [5]   X_{IJ} [4]   \bar\sigma^I [4]   \epsilon^{\rm Lord}_{IJI'J'} [4]
+      \eta^{IJ} [4]   \sum_{I'} [4]   X_{JK}{}^{I'} [3]   \Gamma^\rho{}_{\mu I} [3]
+      \Gamma^{{\rm Lord}\,\prime}_I [3]   a^{\rm Lord}_{IJ} [3]   A^{\rm Lord}_{IJKL} [2]
+      C^{\rm Lord}_{JIK} [2]   D_{(I} [2]   X_{I)I'} [2]   X_{II'} [2]   \epsilon^{\rm
+      Lord}_{IJI'L} [2]   \epsilon^{\rm Lord}_{ILI'J'} [2]   \sigma_I [2]   a^{\rm Lord}_I
+      [2]   d_{(I} [2]   A^{\rm Lord}_{JK)LI'} [1]   C^{\rm Lord}_{I'K} [1]   C^{\rm
+      Lord}_{IJK} [1]   C^{\rm Lord}_{IK} [1]   C^{\rm Lord}_{KIJ} [1]   C^{\rm Lord}_{KI}
+      [1]   D'_I [1]   D^I [1]   X_{(JK}{}^{I'} [1]   X_{KI} [1]   \delta_I [1]
+      \epsilon^{\rm Lord}_{IJKL} [1]   \epsilon^{\rm Lord}_{IJLJ'} [1]   \epsilon^{\rm
+      Lord}_{LJI'J'} [1]   \gamma^{IJ} [1]   \gamma^{I} [1]   \gamma_I [1]   \sigma^{IJ} [1]
+      \sum_{I'J'K'} [1]   a^{\rm Lord}_{I'J'K'} [1]   a^{\rm Lord}_{IKJ} [1]   a^{\rm
+      Lord}_{IKL} [1]   k_I [1]   v_I [1]
+italic i, base: i [10]
+italic J, base: J [4]   J' [1]
+italic J, script: \gamma_J [19]   d_J [13]   ]_{JI} [9]   \sum_J [8]   a^{\rm Lord}_{IJK}
+      [8]   C^{\rm Lord}_{JI} [6]   \eta_{IJ} [5]   \mathfrak e_J [5]   X_{IJ} [4]   X_{JK}
+      [4]   \delta_J [4]   \epsilon^{\rm Lord}_{IJI'J'} [4]   \eta^{IJ} [4]
+      \gamma_{JK,{\rm Lord}} [4]   \sigma^J [4]   \mathfrak e^J [3]   a^{\rm Lord}_{IJ} [3]
+      v_J [3]   A^{\rm Lord}_{IJKL} [2]   C^{\rm Lord}_{JIK} [2]   X_{JK)} [2]   \Gamma^{\rm
+      Lord}_J [2]   \bar\sigma^J [2]   \delta^K_J [2]   \delta^L_J [2]   \delta_J^{J'} [2]
+      \delta_K^{J'} [2]   \epsilon^{\rm Lord}_{IJLJ'} [2]   \epsilon^{\rm Lord}_{LJI'J'} [2]
+      \eta_{JK} [2]   \gamma'_{JK,{\rm Lord}} [2]   \gamma^J [2]   ]_{J'J} [2]   v^J [2]
+      A^{\rm Lord}_{JK)LI'} [1]   C^{\rm Lord}_{IJK} [1]   C^{\rm Lord}_{J'K} [1]   C^{\rm
+      Lord}_{JK} [1]   C^{\rm Lord}_{KIJ} [1]   C^{\rm Lord}_{KI}{}^J [1]   D_J [1]
+      X_{(JK} [1]   \epsilon^{\rm Lord}_{IJI'L} [1]   \epsilon^{\rm Lord}_{IJKL} [1]
+      \epsilon^{\rm Lord}_{ILI'J'} [1]   \eta^{J'K'} [1]   \gamma^{IJ} [1]   \gamma^{J'K'}
+      [1]   \gamma^{J'} [1]   \gamma^{JK} [1]   \mathbf f_J [1]   \mathfrak e_{J\mu} [1]
+      \sigma^{IJ} [1]   \sum_{I'J'K'} [1]   a^{\rm Lord}_{I'J'K'} [1]   a^{\rm Lord}_{IKJ}
+      [1]   f^{\rm Lord}_{JK)} [1]
+italic j, base: j [5]   j^{\rm Lord} [3]   j^{\rm Lord}_{\mu\nu} [3]   j^{\rm
+      Lord}_{\nu\rho\kappa} [2]   j_{\mu\nu} [1]   j_{\nu\rho\sigma} [1]
+italic j, script: \sigma_j [4]   \bar\sigma^j [2]   \delta_{jk} [2]   \mathbf e_j [2]
+      \sigma^j [2]   \mathbf f_j [1]
+italic K, base: K [4]   K' [1]
+italic K, script: a^{\rm Lord}_{IJK} [8]   C^{\rm Lord}_{JI}{}^K [6]   \gamma^K [6]
+      \gamma_K [6]   \delta_K [5]   d_K [5]   X_{JK} [4]   \gamma_J{}^K [4]
+      \gamma_{JK,{\rm Lord}} [4]   C^{\rm Lord}_{LK} [3]   X_{IJ}{}^K [3]   \mathfrak e_K
+      [3]   a^{\rm Lord}_{IJ}{}^K [3]   A^{\rm Lord}_{IJKL} [2]   C^{\rm Lord}_{JIK} [2]
+      X_{JK)} [2]   \delta^K [2]   \delta_J^{K'} [2]   \delta_K^{K'} [2]   \eta_{JK} [2]
+      \gamma'_{JK,{\rm Lord}} [2]   ]_{K'K} [2]   A^{\rm Lord}_{JK)LI'} [1]   C^{\rm
+      Lord}_{I'K} [1]   C^{\rm Lord}_{IJK} [1]   C^{\rm Lord}_{IK} [1]   C^{\rm Lord}_{J'K}
+      [1]   C^{\rm Lord}_{JK} [1]   C^{\rm Lord}_{KIJ} [1]   C^{\rm Lord}_{KI} [1]   D_K [1]
+      X_{(JK} [1]   X_{KI} [1]   \epsilon^{\rm Lord}_{IJKL} [1]   \eta^{J'K'} [1]
+      \gamma^{J'K'} [1]   \gamma^{JK} [1]   \gamma^{K'} [1]   \gamma^{KL} [1]
+      \sum_{I'J'K'} [1]   a^{\rm Lord}_{I'J'K'} [1]   a^{\rm Lord}_{IKJ} [1]   a^{\rm
+      Lord}_{IKL} [1]   f^{\rm Lord}_{JK)} [1]   v^K [1]   v_K [1]
+italic k, base: k [4]   k_I{}^\mu [1]
+italic k, script: \delta_{jk} [2]   \sigma_k [2]   \bar\sigma^k [1]   \mathbf e_k [1]
+      \sigma^k [1]
+italic L, base: L_{\rm Lord} [20]   L [17]   L^{-1} [9]   L_{\rm Lord}^\dagger [5]   L_{{\rm
+      Lord},0} [2]   L^\dagger [1]
+italic L, script: C^{\rm Lord}_{LK} [3]   C^{\rm Lord}_{LK}{}^L [3]   \gamma^L [3]   A^{\rm
+      Lord}_{IJKL} [2]   X_{JK)}{}^L [2]   \delta^L [2]   A^{\rm Lord}_{JK)LI'} [1]   C^{\rm
+      Lord}_{I'K}{}^L [1]   C^{\rm Lord}_{IK}{}^L [1]   C^{\rm Lord}_{J'K}{}^L [1]   C^{\rm
+      Lord}_{JK}{}^L [1]   X_{I)I'}{}^L [1]   X_{II'}{}^L [1]   X_{IJ}{}^L [1]   X_{JK}{}^L
+      [1]   X_{KI}{}^L [1]   \delta_K^L [1]   \epsilon^{\rm Lord}_{IJI'L} [1]
+      \epsilon^{\rm Lord}_{IJKL} [1]   \epsilon^{\rm Lord}_{IJLJ'} [1]   \epsilon^{\rm
+      Lord}_{ILI'J'} [1]   \epsilon^{\rm Lord}_{LJI'J'} [1]   \gamma^{KL} [1]   a^{\rm
+      Lord}_{IKL} [1]   d_L [1]
+italic l, base: l [4]
+italic l, script: \mathbf e_l [1]
+italic M, base: M_{\rm LL} [40]
+italic m, base: m [5]
+italic N, base: N_{\rm LL} [5]
+italic n, base: n [8]
+italic n, script: a_n [6]   1_n [1]
+italic P, base: P [1]
+italic p, script: \xi_p [4]   \mathbf e_p [2]   \sum_p [1]   \sum_{p=0} [1]
+italic Q, base: Q [1]
+italic R, base: R^{\rm Lord}{}^\kappa{}_{\rho\mu\nu} [4]   R^{\rm Lord}_{\mu\nu\rho\kappa}
+      [3]   R^{\rm Lord}_{\mu\nu\rho}{}^\kappa [2]   R [1]   R^{\rm Lord} [1]   R^{\rm
+      Lord}_{(\lambda\mu\nu)}{}^\kappa [1]   R^{\rm Lord}_{\mu\nu)\rho}{}^\kappa [1]
+      R^{\rm Lord}_{\nu)\mu'\rho}{}^\kappa [1]   R^{\rm Lord}{}^\lambda{}_{\rho\mu\nu} [1]
+      R_{\mu\nu\rho}{}^\sigma [1]
+italic S, base: S_{\rm Lord} [35]   S_{\rm Lord}^\dagger [15]   S [6]   S_{\rm Lord}^{-1}
+      [2]   S^\dagger [1]   S_{\rm Lord}^{\mathsf T} [1]
+italic s, base: s [2]
+italic s, script: A_{2s} [1]
+italic T, base: T_{\mu\nu}{}^\rho [1]
+italic v, base: v_\rho [4]   v_J [3]   v^J [2]   v^\mu [2]   v^\rho [2]   v_\kappa [2]   v^K
+      [1]   v_I [1]   v_K [1]   v_\mu [1]
+italic X, base: X [22]   X^{\mathsf T} [5]   X_{IJ}{}^K [3]   X_{JK}{}^{I'} [3]   \bar X [3]
+      X_{JK)}{}^L [2]   X_{\mu\nu}{}^\rho [2]   X^* [1]   X^\dagger [1]   X^{-1} [1]
+      X_{(JK}{}^{I'} [1]   X_{I)I'}{}^L [1]   X_{II'}{}^L [1]   X_{IJ}{}^L [1]   X_{JK}{}^L
+      [1]   X_{KI}{}^L [1]   X_{ab}{}^c [1]
+italic x, base: x [74]   x^\mu [5]   x'^\mu [3]   x^0 [1]   x^1 [1]   x^2 [1]   x^3 [1]
+      x^\nu [1]
+italic Y, base: Y [11]   Y_{\mu\nu}{}^\rho [5]   Y'_{\mu\nu}{}^\rho [1]   Y^{-1} [1]
+      Y^{\mathsf T} [1]   Y_{\mu'\nu'}{}^\kappa [1]
+italic y, base: y^\mu [1]
+mathbf a, base: \mathbf a [3]
+mathbf b, base: \mathbf b [22]   \bar{\mathbf b} [2]   \mathbf b^\dagger [2]   \mathbf b^*
+      [1]
+mathbf c, base: \mathbf c [2]
+mathbf e, base: \mathbf e_0 [6]   \mathbf e_4 [6]   \mathbf e_1 [2]   \mathbf e_2 [2]
+      \mathbf e_3 [2]   \mathbf e_j [2]   \mathbf e_p [2]   \mathbf e_k [1]   \mathbf e_l
+      [1]
+mathbf f, base: \mathbf f_I [5]   \mathbf f_\mu [5]   \mathbf f [2]   \bar{\mathbf f}_\mu
+      [1]   \mathbf f_0 [1]   \mathbf f_J [1]   \mathbf f_j [1]
+mathbf g, base: \mathbf g [43]   \tilde{\mathbf g} [19]   \bar{\mathbf g} [5]
+      \tilde{\mathbf g}^\dagger [2]   \mathbf g^\dagger [1]
+mathbf h, base: \mathbf h [14]   \tilde{\mathbf h} [5]   \mathbf h^\dagger [1]
+mathbf k, base: \mathbf k [1]
+mathbf v, base: \mathbf v [1]
+mathbf x, base: \mathbf x [4]
+mathsf E, base: \mathsf E_{\rm LL} [14]   \mathsf E_{\rm LL}^{-1} [2]
+mathsf L, base: \mathsf L [16]   \mathsf L^{-1} [15]   \mathsf L_{\rm LL} [8]
+mathsf S, base: \mathsf S_{\rm LL} [24]   \mathsf S [19]   \mathsf S^{-1} [7]
+mathsf T, script: )^{\mathsf T} [6]   X^{\mathsf T} [5]   S_{\rm Lord}^{\mathsf T} [1]
+      Y^{\mathsf T} [1]
+mathcal T, base: \mathcal T^\rho{}_{\mu\nu} [3]   \mathcal T^\kappa{}_{\mu\nu} [2]
+      \mathcal T_{(\lambda\mu}{}^{\mu'} [2]   \mathcal T_{\nu\kappa\mu} [2]   \mathcal
+      T^\lambda{}_{\nu\kappa} [1]   \mathcal T_{\mu\kappa\nu} [1]   \mathcal
+      T_{\mu\nu)}{}^\kappa [1]   \mathcal T_{\mu\nu}{}^\rho [1]   \mathcal
+      T_{\nu)\mu'}{}^\kappa [1]
+mathfrak e, base: \mathfrak e_I{}^\mu [9]   \mathfrak e^I{}_\mu [6]   \mathfrak e_J{}^\rho
+      [3]   \mathfrak e_K{}^\rho [3]   \mathfrak e^I{}_\nu [2]   \mathfrak e^J{}_\nu [2]
+      \mathfrak e_I{}^\nu [2]   \mathfrak e_I{}^\rho [2]   \mathfrak e [1]   \mathfrak
+      e^J{}_\mu [1]   \mathfrak e_J{}^\mu [1]   \mathfrak e_J{}^\nu [1]   \mathfrak e_{J\mu}
+      [1]
+mathbb C, base: \mathbb C [7]
+mathbb L, base: \mathbb L_{\rm LL} [1]
+~~~~
+<!-- GQ:END -->
+
+The program that makes the list, and the record of its last execution:
+
+<!-- GQ:FILE code/python/manuscript_symbols.py -->
+File `code/python/manuscript_symbols.py`:
+
+```
+lines    450
+bytes    20109
+sha256   c1285f2bd5fb526fd77a2969fbed2e0aa0a01dce556647e9e718775092b13a4a
+```
+
+~~~~
+#!/usr/bin/env python3
+"""
+manuscript_symbols.py -- PROJECT gq, rule 8: list every letter of the mathematics of the
+manuscript "Toward Quantum Gravity" and of the other documents of the project, with all
+its decorations.
+
+WHY
+    Rule 8 of the project: no symbol may stand for two different objects.  A person
+    cannot find every such place by reading hundreds of pages; but a program can list,
+    for each letter, every form in which a document uses it (the letter with its font,
+    its accents, its labels and its subscripts and superscripts) and how often.  A
+    person then reads that list letter by letter: a letter whose forms belong to two
+    different objects is a collision.  The lists made by this program are the evidence
+    for the paragraphs "collisions found and removed" of the MASTER provenance.
+
+WHAT IT DOES
+    For the manuscript (manuscript/toward_quantum_gravity.tex) and for every Markdown
+    document of the list DOCUMENTS below:
+    1. it collects the mathematics: the displayed equations and the text between $
+       signs.  In the manuscript the comments are removed and the macros of the preamble
+       are replaced by their definitions.  In a Markdown document the program listings
+       (between fences) and the names of files and programs (between backquotes) are
+       left out: they are not mathematics;
+    2. it finds EVERY occurrence of
+         (a) a Greek letter,
+         (b) a Latin letter in a special font (bold, sans-serif, calligraphic, fraktur,
+             blackboard), and a word in such a font (kind "word"),
+         (c) an italic Latin letter,
+         (d) the signs \\hbar and \\nabla (kind "sign"),
+       wherever it stands.  Roman words inside the mathematics (\\mathrm{...},
+       {\\rm ...}, \\text{...}, \\operatorname{...}) are labels: their letters are not
+       counted as letters, but the label stays part of the form of the symbol that
+       carries it, so that g_{\\rm I} and g_{\\rm Lord} are two forms;
+    3. it records each occurrence in one of two ways (the column "place"):
+         base    the letter does not stand inside a subscript or superscript.  Its form
+                 is the letter with the accents and signs in front of it (bar, hat,
+                 tilde, dot, vec, delta, partial, the font) and the primes, subscripts
+                 and superscripts behind it;
+         script  the letter stands inside a subscript or a superscript (it is an index,
+                 or part of an exponent).  Its form is the symbol that carries that
+                 subscript or superscript, together with it;
+    4. it writes for each document a table with the columns
+           kind, letter, place, form, count
+       and the same list as plain text for reading, and prints a summary.
+
+WHAT IT DOES NOT DO
+    It does not decide what is a collision; that needs the meaning of each form, which
+    only a reader of the text knows.  It does not see the letters inside the figures
+    (they were read on the figures themselves), and it does not read the program
+    listings (the programs keep their own names, and say so).  The MASTER provenance is
+    not surveyed, because it must quote the symbols of the input files, which collide;
+    the Markdown form of the manuscript is not surveyed, because it is made by a program
+    from the LaTeX form, which is.
+
+VERSIONS
+    1 (5 December 2026): the manuscript only.  It listed an italic Latin letter only if
+      no other letter stood directly in front of it or behind it and only outside
+      subscripts and superscripts, and it wrote every roman label as the sign @.  So
+      the w of v^Iw^J was not listed, a Latin letter used as an index was not listed,
+      and two labels on one letter could not be told apart.  Its header claimed "every
+      single italic Latin letter that is not inside a subscript or superscript", which
+      was more than it did.  The gap was found on 5 December 2026, when the same method
+      was applied to the earlier documents.
+    2 (5 December 2026): every occurrence, as described above; labels kept; the
+      Markdown documents as well.
+
+USE
+    python3 code/python/manuscript_symbols.py
+    (standard library only; run from any folder, after manuscript_make.py)
+
+OUTPUT
+    reports/manuscript/symbols_used.tsv, .txt      the manuscript
+    reports/symbols/NAME.tsv, .txt                 the document NAME.md
+"""
+from __future__ import annotations
+
+import collections
+import csv
+import re
+import sys
+import textwrap
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+TEX = ROOT / "manuscript" / "toward_quantum_gravity.tex"
+OUT_MANUSCRIPT = ROOT / "reports" / "manuscript" / "symbols_used"
+OUT_DOCUMENTS = ROOT / "reports" / "symbols"
+
+DOCUMENTS = (
+    "docs/S1_dark_sector.md",
+    "docs/S4_superfluid.md",
+    "docs/S5_superfluid_modes.md",
+    "docs/S6_dark_matter_dark_energy.md",
+    "docs/S7_Lord_gauge_theory.md",
+    "docs/S8_gravity.md",
+    "docs/S1_dark_sector_provenance.md",
+    "docs/S4_superfluid_provenance.md",
+    "docs/S5_superfluid_modes_provenance.md",
+    "docs/S6_dark_matter_dark_energy_provenance.md",
+    "docs/S7_Lord_gauge_theory_provenance.md",
+    "docs/S8_gravity_provenance.md",
+    "manuscript/toward_quantum_gravity_provenance.md",
+    "manuscript/cover_letter.md",
+    "manuscript/cover_letter_provenance.md",
+    "manuscript/submission_information.md",
+    "manuscript/submission_information_provenance.md",
+    "TASK_RECORD.md",
+    "HANDOFF.md",
+    "provenance/deviations/D1_wolfram_kernel.md",
+    "provenance/deviations/D2_made_up_value.md",
+    "provenance/timeouts/T1_check_lord_part2.md",
+    "provenance/timeouts/T2_check_gravity_metrics.md",
+    "provenance/timeouts/HANDOFF_T1_check_lord_part2.md",
+    "provenance/timeouts/HANDOFF_T2_check_gravity_metrics.md",
+)
+
+GREEK = ("alpha beta gamma delta epsilon varepsilon zeta eta theta vartheta iota kappa lambda mu nu xi pi varpi rho "
+         "varrho sigma varsigma tau upsilon phi varphi chi psi omega Gamma Delta Theta Lambda Xi Pi Sigma Upsilon Phi "
+         "Psi Omega ell").split()
+SIGNS = ("hbar", "nabla")
+FONTS = ("mathbf", "mathsf", "mathcal", "mathfrak", "mathbb")
+ACCENTS = ("bar", "hat", "tilde", "dot", "ddot", "vec", "widehat", "widetilde", "overline")
+BEFORE = ("delta", "partial")
+ROMAN = ("mathrm", "text", "operatorname", "textrm", "mbox", "textit", "textbf", "emph")
+KINDS = ("Greek", "sign", "italic") + FONTS + ("word",)
+
+TOKEN = re.compile(r"\\[A-Za-z]+|\\.|.", re.S)
+PREFIX = re.compile(r"((?:\\(?:" + "|".join(ACCENTS + BEFORE + FONTS) + r")\s*\{?\s*)+)$")
+OPENER = re.compile(r"\\(?:" + "|".join(ACCENTS + BEFORE + FONTS) + r")\s*$")
+ARGUMENT = re.compile(r"\\(?:" + "|".join(ACCENTS + FONTS + ROMAN + ("sqrt",)) + r")\s*$")
+FONT_WORD = re.compile(r"\\(" + "|".join(FONTS) + r")\s*\{([A-Za-z]{2,})\}")
+
+Forms = dict  # (kind, letter, place) -> Counter of forms
+
+
+def clean(form: str) -> str:
+    return re.sub(r"\s+", " ", form).strip()
+
+
+def decoration(s: str, i: int, match: dict[int, int]) -> str:
+    """The primes, subscripts and superscripts that follow position i."""
+    out = ""
+    while i < len(s):
+        if s.startswith("{}", i) and i + 2 < len(s) and s[i + 2] in "_^":
+            out += "{}"                        # the empty group that keeps the order of indices, as in e^I{}_mu
+            i += 2
+            continue
+        if s[i] not in "_^'":
+            break
+        if s[i] == "'":
+            out += "'"
+            i += 1
+            continue
+        out += s[i]
+        i += 1
+        while i < len(s) and s[i] == " ":
+            i += 1
+        if i < len(s) and s[i] == "{" and i in match:
+            out += s[i: match[i] + 1]
+            i = match[i] + 1
+        elif i < len(s) and s[i] == "\\":
+            m = TOKEN.match(s, i)
+            out += m.group(0)
+            i = m.end()
+        elif i < len(s):
+            out += s[i]
+            i += 1
+    return out
+
+
+def host_start(s: str, op: int, match: dict[int, int]) -> int:
+    """Where the symbol begins that carries the subscript or superscript whose sign _ or ^ is at op."""
+    j = op
+    while j > 0:
+        while j > 0 and s[j - 1] == " ":
+            j -= 1
+        if j == 0:
+            break
+        c = s[j - 1]
+        if c == "'":
+            j -= 1
+            continue
+        if c == "}" and (j - 1) in match:
+            o = match[j - 1]
+            k = o
+            while k > 0 and s[k - 1] == " ":
+                k -= 1
+            if k > 0 and s[k - 1] in "_^" and not (k > 1 and s[k - 2] == "\\"):
+                j = k - 1                      # an earlier subscript or superscript, in braces
+                continue
+            if s[o:j].replace(" ", "") == "{}":
+                j = o                          # an empty group, as in e^I{}_mu
+                continue
+            j = o
+            m = ARGUMENT.search(s[:j])         # the command whose argument this group is, with its accents
+            if m:
+                j = m.start()
+                m = PREFIX.search(s[:j])
+                if m:
+                    j = m.start()
+            break
+        m = re.search(r"\\[A-Za-z]+$", s[:j])
+        t0 = m.start() if m else j - 1
+        k = t0
+        while k > 0 and s[k - 1] == " ":
+            k -= 1
+        if k > 0 and s[k - 1] in "_^" and not (k > 1 and s[k - 2] == "\\"):
+            j = k - 1                          # an earlier subscript or superscript, one sign long
+            continue
+        j = t0
+        m = PREFIX.search(s[:j])
+        if m:
+            j = m.start()
+        break
+    return j
+
+
+def survey_piece(s: str, forms: Forms) -> None:
+    """Record every letter of one piece of mathematics."""
+    n = len(s)
+    toks = [(m.start(), m.group(0)) for m in TOKEN.finditer(s)]
+    # the braces
+    match: dict[int, int] = {}
+    stack: list[int] = []
+    for p, t in toks:
+        if t == "{":
+            stack.append(p)
+        elif t == "}" and stack:
+            o = stack.pop()
+            match[o] = p
+            match[p] = o
+    # roman words: labels, not symbols
+    roman = [False] * n
+    stack = []
+    for idx, (p, t) in enumerate(toks):
+        if t == "{":
+            stack.append(p)
+        elif t == "}" and stack:
+            stack.pop()
+        elif t == "\\rm":
+            end = match.get(stack[-1], n) if stack else n
+            for x in range(p, end):
+                roman[x] = True
+        elif t[0] == "\\" and t[1:] in ROMAN:
+            k = idx + 1
+            while k < len(toks) and toks[k][1].isspace():
+                k += 1
+            if k < len(toks):
+                q, u = toks[k]
+                end = match[q] + 1 if (u == "{" and q in match) else q + len(u)
+                for x in range(p, end):
+                    roman[x] = True
+    # words in a special font, such as \mathsf{Sing}
+    words = []
+    for m in FONT_WORD.finditer(s):
+        if not roman[m.start()]:
+            words.append(m)
+            for x in range(m.start(), m.end()):
+                roman[x] = True
+    # the subscripts and superscripts: script[x] is the place of the sign _ or ^ whose argument contains x
+    args: dict[int, tuple[int, int]] = {}
+    for idx, (p, t) in enumerate(toks):
+        if t not in ("_", "^") or roman[p]:
+            continue
+        k = idx + 1
+        while k < len(toks) and toks[k][1].isspace():
+            k += 1
+        if k == len(toks):
+            continue
+        q, u = toks[k]
+        if u == "{" and q in match:
+            end = match[q] + 1
+        elif u[0] == "\\" and u[1:] in FONTS + ACCENTS + ROMAN:
+            k2 = k + 1
+            while k2 < len(toks) and toks[k2][1].isspace():
+                k2 += 1
+            if k2 < len(toks):
+                q2, u2 = toks[k2]
+                end = match[q2] + 1 if (u2 == "{" and q2 in match) else q2 + len(u2)
+            else:
+                end = q + len(u)
+        else:
+            end = q + len(u)
+        args[p] = (q, end)
+    script = [-1] * n
+    for op, (a, b) in sorted(args.items(), key=lambda kv: kv[1][0] - kv[1][1]):   # the longest first
+        for x in range(a, b):
+            script[x] = op
+    # the occurrences
+    found = [(m.start(), m.end(), "word", m.group(2)) for m in words]
+    for p, t in toks:
+        if roman[p]:
+            continue
+        if t[0] == "\\" and len(t) > 1 and t[1].isalpha():
+            if t[1:] in GREEK:
+                found.append((p, p + len(t), "Greek", t[1:]))
+            elif t[1:] in SIGNS:
+                found.append((p, p + len(t), "sign", t[1:]))
+        elif len(t) == 1 and t.isascii() and t.isalpha():
+            found.append((p, p + 1, "italic", t))
+    for start, end, kind, letter in found:
+        if kind == "word":
+            prefix, symbol = "", clean(s[start:end])
+        else:
+            m = PREFIX.search(s[:start])
+            prefix, symbol = (clean(m.group(1)) if m else ""), s[start:end]
+            if kind == "italic":
+                for font in FONTS:
+                    if "\\" + font in prefix:
+                        kind = font
+                        break
+        op = script[start]
+        if op >= 0:
+            form = clean(s[host_start(s, op, match): args[op][1]])
+            forms[(kind, letter, "script")][form] += 1
+            continue
+        e, closing = end, ""
+        while e < n and s[e] == "}" and e in match and OPENER.search(s[:match[e]]):
+            e += 1
+            closing += "}"
+        gap = " " if (prefix and prefix[-1].isalpha() and symbol[0].isalpha()) else ""
+        forms[(kind, letter, "base")][clean(prefix + gap + symbol + closing + decoration(s, e, match))] += 1
+
+
+def manuscript_pieces() -> list[str]:
+    """The mathematics of the manuscript, piece by piece."""
+    tex = "\n".join(l for l in TEX.read_text(encoding="utf-8").split("\n") if not l.lstrip().startswith("%"))
+    tex = re.sub(r"(?<!\\)%.*", "", tex)
+    preamble, body = tex.split("\\begin{document}")
+    macros = dict(re.findall(r"\\newcommand\{\\([A-Za-z]+)\}\{(.*)\}\s*$", preamble, flags=re.M))
+    pattern = re.compile(r"\\(" + "|".join(sorted(macros, key=len, reverse=True)) + r")(?![A-Za-z])")
+    for _ in range(8):
+        body = pattern.sub(lambda m: macros[m.group(1)], body)
+    display = r"\\begin\{(equation\*?|align\*?|eqnarray\*?)\}(.*?)\\end\{\1\}"
+    pieces = [m.group(2) for m in re.finditer(display, body, flags=re.S)]
+    rest = re.sub(display, " ", body, flags=re.S).replace("\\$", " ")
+    pieces += rest.split("$")[1::2]
+    return [tidy(p) for p in pieces]
+
+
+def markdown_pieces(path: Path) -> tuple[list[str], int]:
+    """The mathematics of a Markdown document, piece by piece, and the number of blocks with an odd number of $."""
+    # The fences are read by the rules of the converter md2tex.py: a listing opens with a line of four or
+    # more tildes and closes with the same line; a code block opens and closes with a line that begins
+    # with three backquotes.  Comment lines (the markers of the filled blocks) are left out.
+    keep, listing, code = [], None, False
+    for line in path.read_text(encoding="utf-8").split("\n"):
+        st = line.strip()
+        if listing is not None:
+            if st == listing:
+                listing = None
+            continue
+        if code:
+            if st.startswith("```"):
+                code = False
+            continue
+        if re.fullmatch(r"~~~~+", st):
+            listing = st
+            continue
+        if st.startswith("```"):
+            code = True
+            continue
+        if re.fullmatch(r"<!--.*-->", st):
+            continue
+        keep.append(line)
+    text = re.sub(r"`[^`\n]*`", " ", "\n".join(keep)).replace("\\$", " ")
+    pieces, odd = [], 0
+    for block in re.split(r"\n\s*\n", text):
+        pieces += [m.group(1) for m in re.finditer(r"\$\$(.*?)\$\$", block, flags=re.S)]
+        rest = re.sub(r"\$\$.*?\$\$", " ", block, flags=re.S)
+        if rest.count("$") % 2:
+            odd += 1
+            continue
+        pieces += rest.split("$")[1::2]
+    return [tidy(p) for p in pieces], odd
+
+
+def tidy(piece: str) -> str:
+    """Remove what is not mathematics from a piece: labels of equations, names of environments, lengths."""
+    piece = re.sub(r"\\(?:label|tag|ref|eqref|cite)\{[^}]*\}", " ", piece)
+    piece = re.sub(r"\\begin\{array\}\{[^}]*\}", " ", piece)
+    piece = re.sub(r"\\(?:begin|end)\{[a-z*]*\}", " ", piece)
+    piece = re.sub(r"\\[hv]space\*?\{[^}]*\}", " ", piece)
+    piece = re.sub(r"\\\\\[[^\]]*\]", r"\\\\ ", piece)          # the length in a line break such as \\[2pt]
+    return re.sub(r"\s+", " ", piece)
+
+
+def write(forms: Forms, out: Path, title: str) -> tuple[int, int, int]:
+    """Write the table and the list for reading; return the numbers of letters, base forms and script forms."""
+    out.parent.mkdir(parents=True, exist_ok=True)
+    keys = sorted(forms, key=lambda k: (KINDS.index(k[0]), k[1].lower(), k[1], k[2]))
+    base = script = 0
+    with out.with_suffix(".tsv").open("w", newline="", encoding="utf-8") as fh:
+        w = csv.writer(fh, delimiter="\t", lineterminator="\n")
+        w.writerow(["kind", "letter", "place", "form", "count"])
+        for key in keys:
+            for form, count in sorted(forms[key].items(), key=lambda kv: (-kv[1], kv[0])):
+                w.writerow(list(key) + [form, count])
+                base += key[2] == "base"
+                script += key[2] == "script"
+    letters = len({k[:2] for k in keys})
+    lines = [title,
+             f"{letters} letters; {base} forms at the base level, {script} forms inside subscripts and superscripts.",
+             "Each entry: the form, and in brackets how often it occurs.",
+             "'base': the letter with what stands in front of it and behind it.",
+             "'script': the letter stands inside the subscript or superscript shown.", ""]
+    for key in keys:
+        entries = "   ".join(f"{form} [{count}]"
+                             for form, count in sorted(forms[key].items(), key=lambda kv: (-kv[1], kv[0])))
+        head = f"{key[0]} {key[1]}, {key[2]}: "
+        lines += textwrap.wrap(head + entries, width=92, subsequent_indent="      ",          # 92: the width of a listing page
+                               break_long_words=False, break_on_hyphens=False)
+    out.with_suffix(".txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return letters, base, script
+
+
+def main() -> int:
+    if not TEX.exists():
+        print(f"manuscript_symbols: {TEX.relative_to(ROOT)} does not exist; run manuscript_make.py first", file=sys.stderr)
+        return 1
+    forms: Forms = collections.defaultdict(collections.Counter)
+    for piece in manuscript_pieces():
+        survey_piece(piece, forms)
+    letters, base, script = write(forms, OUT_MANUSCRIPT, "The letters of the mathematics of the manuscript \"Toward Quantum Gravity\"")
+    print(f"manuscript_symbols: version 2: every letter, also next to another letter and inside subscripts and superscripts")
+    print(f"manuscript_symbols: {'manuscript/toward_quantum_gravity.tex':52s} {letters:4d} letters "
+          f"{base:5d} base forms {script:5d} script forms")
+    status = 0
+    for name in DOCUMENTS:
+        path = ROOT / name
+        if not path.exists():
+            print(f"manuscript_symbols: {name} does not exist", file=sys.stderr)
+            status = 1
+            continue
+        forms = collections.defaultdict(collections.Counter)
+        pieces, odd = markdown_pieces(path)
+        for piece in pieces:
+            survey_piece(piece, forms)
+        letters, base, script = write(forms, OUT_DOCUMENTS / path.stem, f"The letters of the mathematics of the document {name}")
+        print(f"manuscript_symbols: {name:52s} {letters:4d} letters {base:5d} base forms {script:5d} script forms"
+              + (f"   WARNING: {odd} blocks with an odd number of $ signs were left out" if odd else ""))
+        if odd:
+            status = 1
+    print(f"manuscript_symbols: tables and lists: {OUT_MANUSCRIPT.relative_to(ROOT)}.tsv, .txt and "
+          f"{OUT_DOCUMENTS.relative_to(ROOT)}/NAME.tsv, .txt")
+    return status
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+~~~~
+<!-- GQ:END -->
+
+<!-- GQ:RUN manuscript_symbols_python -->
+Execution record of the program `manuscript_symbols_python`:
+
+```
+program         manuscript_symbols_python
+language        Python
+command         timeout -k 10 360 python3 code/python/manuscript_symbols.py
+started (UTC)   2026-12-05T08:33:39Z
+run time        0 s   (limit of the project: 360 s)
+exit code       0   (0 = the program ended without error)
+output lines    28
+output sha256   5ffda4a15747d3f13eea9eb90907720082bfa6b933bfac52f26ebaa16bec42fc
+```
+
+Complete output of this execution (standard output and error output):
+
+~~~~
+manuscript_symbols: version 2: every letter, also next to another letter and inside subscripts and superscripts
+manuscript_symbols: manuscript/toward_quantum_gravity.tex                 137 letters   651 base forms   396 script forms
+manuscript_symbols: docs/S1_dark_sector.md                                 65 letters   170 base forms    73 script forms
+manuscript_symbols: docs/S4_superfluid.md                                  43 letters   106 base forms    35 script forms
+manuscript_symbols: docs/S5_superfluid_modes.md                            50 letters   111 base forms    25 script forms
+manuscript_symbols: docs/S6_dark_matter_dark_energy.md                     83 letters   252 base forms    60 script forms
+manuscript_symbols: docs/S7_Lord_gauge_theory.md                           75 letters   420 base forms   544 script forms
+manuscript_symbols: docs/S8_gravity.md                                     89 letters   393 base forms   329 script forms
+manuscript_symbols: docs/S1_dark_sector_provenance.md                      38 letters    71 base forms    16 script forms
+manuscript_symbols: docs/S4_superfluid_provenance.md                       20 letters    46 base forms    14 script forms
+manuscript_symbols: docs/S5_superfluid_modes_provenance.md                 47 letters   112 base forms    24 script forms
+manuscript_symbols: docs/S6_dark_matter_dark_energy_provenance.md          57 letters   103 base forms    11 script forms
+manuscript_symbols: docs/S7_Lord_gauge_theory_provenance.md                39 letters    93 base forms    73 script forms
+manuscript_symbols: docs/S8_gravity_provenance.md                          64 letters   106 base forms    46 script forms
+manuscript_symbols: manuscript/toward_quantum_gravity_provenance.md        11 letters    14 base forms     1 script forms
+manuscript_symbols: manuscript/cover_letter.md                              0 letters     0 base forms     0 script forms
+manuscript_symbols: manuscript/cover_letter_provenance.md                   0 letters     0 base forms     0 script forms
+manuscript_symbols: manuscript/submission_information.md                    1 letters     1 base forms     0 script forms
+manuscript_symbols: manuscript/submission_information_provenance.md         1 letters     1 base forms     0 script forms
+manuscript_symbols: TASK_RECORD.md                                         51 letters    84 base forms    38 script forms
+manuscript_symbols: HANDOFF.md                                             90 letters   206 base forms   118 script forms
+manuscript_symbols: provenance/deviations/D1_wolfram_kernel.md              0 letters     0 base forms     0 script forms
+manuscript_symbols: provenance/deviations/D2_made_up_value.md              10 letters    13 base forms     2 script forms
+manuscript_symbols: provenance/timeouts/T1_check_lord_part2.md             10 letters    10 base forms     7 script forms
+manuscript_symbols: provenance/timeouts/T2_check_gravity_metrics.md         1 letters     1 base forms     0 script forms
+manuscript_symbols: provenance/timeouts/HANDOFF_T1_check_lord_part2.md      4 letters     6 base forms     2 script forms
+manuscript_symbols: provenance/timeouts/HANDOFF_T2_check_gravity_metrics.md    1 letters     1 base forms     0 script forms
+manuscript_symbols: tables and lists: reports/manuscript/symbols_used.tsv, .txt and reports/symbols/NAME.tsv, .txt
+~~~~
+<!-- GQ:END -->
+
 ## 9. How the document meets the rules of the project
 
 | rule (in brief) | how it is met, or where it is not |
@@ -3221,6 +4103,6 @@ if __name__ == "__main__":
 | 3: Markdown, LaTeX and PDF versions | the document and this file each exist as `.md`, `.tex` and `.pdf` |
 | 4 and 10: complete in itself, no reference to other files | version 2 of the document defines every symbol it uses and mentions no other document of the project; it necessarily names Lord's paper, which is its subject, and derives again every equation it uses |
 | 5: pushed at once | committed and pushed to the repository of the project when made |
-| 8: unique symbols | Lord's symbols that collide with symbols of the project are renamed (the table at the end of Section 1 of the document); the decoration "Lord" marks his objects |
+| 8: unique symbols | Lord's symbols that collide with symbols of the project are renamed (the table at the end of Section 1 of the document); the decoration "Lord" marks his objects. On 5 December 2026 every letter of the document was listed by a program and read against the registry; the letters that stood for a second thing were changed (Section 8 of this file, last part) |
 | 9: commented source code, instructions, execution | four programs in two languages (Wolfram, Rust), each printed with its command and its output; the document has no prediction and therefore no figure |
 | the conditions on the copyrighted paper | met (Section 2 of this file) |

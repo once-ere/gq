@@ -1,0 +1,965 @@
+kind	letter	place	form	count
+Greek	alpha	base	\alpha	1
+Greek	beta	base	\beta	1
+Greek	chi	base	\chi	3
+Greek	delta	base	\delta^K_J	2
+Greek	delta	base	\delta^L_J	2
+Greek	delta	base	\delta_J^{J'}	2
+Greek	delta	base	\delta_J^{K'}	2
+Greek	delta	base	\delta_K^{J'}	2
+Greek	delta	base	\delta_K^{K'}	2
+Greek	delta	base	\delta_{jk}	2
+Greek	delta	base	\delta_I^\rho	1
+Greek	delta	base	\delta_K^L	1
+Greek	delta	base	\delta_\mu^\nu	1
+Greek	epsilon	base	\epsilon^{\rm Lord}_{\mu\nu\rho\kappa}	5
+Greek	epsilon	base	\epsilon	3
+Greek	epsilon	base	\epsilon^{\rm Lord}_{0123}	2
+Greek	epsilon	base	\epsilon^{\rm Lord}_{IJI'J'}	2
+Greek	epsilon	base	\epsilon^{\rm Lord}_{IJI'L}	1
+Greek	epsilon	base	\epsilon^{\rm Lord}_{IJKL}	1
+Greek	epsilon	base	\epsilon^{\rm Lord}_{IJLJ'}	1
+Greek	epsilon	base	\epsilon^{\rm Lord}_{ILI'J'}	1
+Greek	epsilon	base	\epsilon^{\rm Lord}_{LJI'J'}	1
+Greek	epsilon	base	\epsilon_{\mu\nu\rho\sigma}	1
+Greek	eta	base	\eta_{IJ}	5
+Greek	eta	base	\eta	4
+Greek	eta	base	\eta^{IJ}	4
+Greek	eta	base	\eta^{\mu\nu}	3
+Greek	eta	base	\eta_{\mu\nu}	3
+Greek	eta	base	\eta^{\nu\rho}	2
+Greek	eta	base	\eta_{JK}	2
+Greek	eta	base	\eta^{J'K'}	1
+Greek	eta	base	\eta^{\mu\kappa}	1
+Greek	eta	base	\eta^{\mu\rho}	1
+Greek	eta	base	\eta^{\nu\kappa}	1
+Greek	Gamma	base	\Gamma^{\rm Lord}_I	15
+Greek	Gamma	base	\Gamma^\rho{}_{\mu\nu}	7
+Greek	Gamma	base	\Gamma_a	7
+Greek	Gamma	base	\Gamma^{\rm Lord}_\mu	6
+Greek	Gamma	base	\Gamma^{\rm Lord}_\nu	4
+Greek	Gamma	base	\Gamma_b	4
+Greek	Gamma	base	\Gamma^\rho{}_{\mu I}	3
+Greek	Gamma	base	\Gamma^\rho{}_{\nu\mu}	3
+Greek	Gamma	base	\Gamma^{{\rm Lord}\,\prime}_I	3
+Greek	Gamma	base	\Gamma^\kappa{}_{\rho\nu}	2
+Greek	Gamma	base	\Gamma^{\rm Lord}_J	2
+Greek	Gamma	base	\Gamma_{\mu\nu}{}^\rho	2
+Greek	Gamma	base	\Gamma^\kappa{}_{\lambda\mu}	1
+Greek	Gamma	base	\Gamma^\kappa{}_{\lambda\nu}	1
+Greek	Gamma	base	\Gamma^\kappa{}_{\mu'\nu'}	1
+Greek	Gamma	base	\Gamma^\kappa{}_{\rho\mu}	1
+Greek	Gamma	base	\Gamma^\lambda{}_{\rho\mu}	1
+Greek	Gamma	base	\Gamma^\lambda{}_{\rho\nu}	1
+Greek	gamma	base	\gamma^\mu	16
+Greek	gamma	base	\gamma_J	15
+Greek	gamma	base	\gamma^5_{\rm Lord}	13
+Greek	gamma	base	\gamma^I	12
+Greek	gamma	base	\gamma^K	6
+Greek	gamma	base	\gamma^\nu	6
+Greek	gamma	base	\gamma_K	6
+Greek	gamma	base	\gamma	5
+Greek	gamma	base	\gamma^a	5
+Greek	gamma	base	\gamma^{\rm ch}_{\rm LL}	5
+Greek	gamma	base	\gamma_J{}^K{}_{,\rm Lord}	4
+Greek	gamma	base	\gamma_{JK,{\rm Lord}}	4
+Greek	gamma	base	\gamma^L	3
+Greek	gamma	base	\gamma^\mu_{\rm LL}	3
+Greek	gamma	base	\gamma^b	3
+Greek	gamma	base	\gamma_{\mu\nu,{\rm Lord}}	3
+Greek	gamma	base	\gamma'_{JK,{\rm Lord}}	2
+Greek	gamma	base	\gamma^5	2
+Greek	gamma	base	\gamma^J	2
+Greek	gamma	base	\gamma^\nu_{\rm LL}	2
+Greek	gamma	base	\gamma^{\mu\nu}_{\rm Lord}	2
+Greek	gamma	base	\gamma^{\rho\kappa}_{\rm Lord}	2
+Greek	gamma	base	\gamma^0	1
+Greek	gamma	base	\gamma^0_{\rm LL}	1
+Greek	gamma	base	\gamma^1	1
+Greek	gamma	base	\gamma^1_{\rm LL}	1
+Greek	gamma	base	\gamma^2	1
+Greek	gamma	base	\gamma^2_{\rm LL}	1
+Greek	gamma	base	\gamma^3	1
+Greek	gamma	base	\gamma^3_{\rm LL}	1
+Greek	gamma	base	\gamma^5_{\rm Lord}{}_{a_1}{}^b	1
+Greek	gamma	base	\gamma^\kappa	1
+Greek	gamma	base	\gamma^\rho	1
+Greek	gamma	base	\gamma^e	1
+Greek	gamma	base	\gamma^{IJ}_{\rm Lord}	1
+Greek	gamma	base	\gamma^{I}{}_{a_1}{}^b	1
+Greek	gamma	base	\gamma^{J'K'}_{\rm Lord}	1
+Greek	gamma	base	\gamma^{J'}	1
+Greek	gamma	base	\gamma^{JK}_{\rm Lord}	1
+Greek	gamma	base	\gamma^{K'}	1
+Greek	gamma	base	\gamma^{KL}_{\rm Lord}	1
+Greek	gamma	base	\gamma^{\mu}{}_{a_1}{}^{b}	1
+Greek	gamma	base	\gamma^{bc}	1
+Greek	gamma	base	\gamma_I	1
+Greek	gamma	base	\gamma_b	1
+Greek	gamma	base	\gamma_b{}^e	1
+Greek	kappa	base	\kappa	2
+Greek	kappa	script	\Gamma^\kappa	6
+Greek	kappa	script	\epsilon^{\rm Lord}_{\mu\nu\rho\kappa}	5
+Greek	kappa	script	R^{\rm Lord}{}^\kappa	4
+Greek	kappa	script	A^{\rm Lord}_{\mu\nu\rho\kappa}	3
+Greek	kappa	script	R^{\rm Lord}_{\mu\nu\rho\kappa}	3
+Greek	kappa	script	D_\kappa	2
+Greek	kappa	script	G^\rho{}_\kappa	2
+Greek	kappa	script	R^{\rm Lord}_{\mu\nu\rho}{}^\kappa	2
+Greek	kappa	script	\gamma^{\rho\kappa}	2
+Greek	kappa	script	\mathcal T^\kappa	2
+Greek	kappa	script	\mathcal T_{\nu\kappa\mu}	2
+Greek	kappa	script	\sigma^{\rho\kappa}	2
+Greek	kappa	script	j^{\rm Lord}_{\nu\rho\kappa}	2
+Greek	kappa	script	v_\kappa	2
+Greek	kappa	script	C^{\rm Weyl}_{\mu\nu\rho\kappa}	1
+Greek	kappa	script	R^{\rm Lord}_{(\lambda\mu\nu)}{}^\kappa	1
+Greek	kappa	script	R^{\rm Lord}_{\mu\nu)\rho}{}^\kappa	1
+Greek	kappa	script	R^{\rm Lord}_{\nu)\mu'\rho}{}^\kappa	1
+Greek	kappa	script	Y_{\mu'\nu'}{}^\kappa	1
+Greek	kappa	script	\eta^{\mu\kappa}	1
+Greek	kappa	script	\eta^{\nu\kappa}	1
+Greek	kappa	script	\gamma^\kappa	1
+Greek	kappa	script	\mathcal T^\lambda{}_{\nu\kappa}	1
+Greek	kappa	script	\mathcal T_{\mu\kappa\nu}	1
+Greek	kappa	script	\mathcal T_{\mu\nu)}{}^\kappa	1
+Greek	kappa	script	\mathcal T_{\nu)\mu'}{}^\kappa	1
+Greek	kappa	script	\partial_\kappa	1
+Greek	kappa	script	\sigma^{\kappa\mu}	1
+Greek	kappa	script	\sigma^{\kappa\nu}	1
+Greek	kappa	script	\varepsilon_{\rm LC}^{\mu\nu\rho\kappa}	1
+Greek	kappa	script	\varepsilon_{{\rm LC}\,\mu\nu\rho\kappa}	1
+Greek	kappa	script	g^{\rho\kappa}	1
+Greek	kappa	script	g_{\kappa\mu}	1
+Greek	kappa	script	g_{\lambda\kappa}	1
+Greek	kappa	script	g_{\nu\kappa}	1
+Greek	kappa	script	g_{\rho\kappa}	1
+Greek	Lambda	base	\Lambda_\nu{}^\mu	5
+Greek	Lambda	base	\Lambda^a{}_b	3
+Greek	Lambda	base	\Lambda^{-1}	2
+Greek	Lambda	base	\Lambda	1
+Greek	Lambda	base	\Lambda_b{}^a	1
+Greek	lambda	base	\lambda	3
+Greek	lambda	script	D_{(\lambda}	2
+Greek	lambda	script	\Gamma^\lambda	2
+Greek	lambda	script	\mathcal T_{(\lambda\mu}	2
+Greek	lambda	script	R^{\rm Lord}_{(\lambda\mu\nu)}	1
+Greek	lambda	script	R^{\rm Lord}{}^\lambda	1
+Greek	lambda	script	\Gamma^\kappa{}_{\lambda\mu}	1
+Greek	lambda	script	\Gamma^\kappa{}_{\lambda\nu}	1
+Greek	lambda	script	\mathcal T^\lambda	1
+Greek	lambda	script	g_{\lambda\kappa}	1
+Greek	lambda	script	g_{\lambda\mu}	1
+Greek	mu	base	\mu	7
+Greek	mu	base	\mu'	1
+Greek	mu	script	\gamma^\mu	19
+Greek	mu	script	\sigma^\mu	14
+Greek	mu	script	\bar\sigma^\mu	10
+Greek	mu	script	\partial_\mu	10
+Greek	mu	script	\mathfrak e_I{}^\mu	9
+Greek	mu	script	]_{\mu\nu}	9
+Greek	mu	script	\Gamma^\rho{}_{\mu\nu}	7
+Greek	mu	script	\sigma^{\mu\nu}	7
+Greek	mu	script	\Gamma^{\rm Lord}_\mu	6
+Greek	mu	script	\mathfrak e^I{}_\mu	6
+Greek	mu	script	\sigma_\mu	6
+Greek	mu	script	g_{\mu\nu}	6
+Greek	mu	script	D_\mu	5
+Greek	mu	script	Y_{\mu\nu}	5
+Greek	mu	script	\Lambda_\nu{}^\mu	5
+Greek	mu	script	\epsilon^{\rm Lord}_{\mu\nu\rho\kappa}	5
+Greek	mu	script	\mathbf f_\mu	5
+Greek	mu	script	]_{\nu\mu}	5
+Greek	mu	script	d_\mu	5
+Greek	mu	script	x^\mu	5
+Greek	mu	script	A^{\rm Lord}_{\mu\nu}	4
+Greek	mu	script	G^\mu	4
+Greek	mu	script	R^{\rm Lord}{}^\kappa{}_{\rho\mu\nu}	4
+Greek	mu	script	]^{\mu'}	4
+Greek	mu	script	]^{\mu'}{}_\mu	4
+Greek	mu	script	A^{\rm Lord}_{\mu\nu\rho\kappa}	3
+Greek	mu	script	R^{\rm Lord}_{\mu\nu\rho\kappa}	3
+Greek	mu	script	\Gamma^\rho{}_{\mu I}	3
+Greek	mu	script	\Gamma^\rho{}_{\nu\mu}	3
+Greek	mu	script	\eta^{\mu\nu}	3
+Greek	mu	script	\eta_{\mu\nu}	3
+Greek	mu	script	\gamma_{\mu\nu,{\rm Lord}}	3
+Greek	mu	script	\mathcal T^\rho{}_{\mu\nu}	3
+Greek	mu	script	j^{\rm Lord}_{\mu\nu}	3
+Greek	mu	script	x'^\mu	3
+Greek	mu	script	G^\rho{}_{\mu'}	2
+Greek	mu	script	G^{\rm Lord}{}^\mu	2
+Greek	mu	script	R^{\rm Lord}_{\mu\nu\rho}	2
+Greek	mu	script	X_{\mu\nu}	2
+Greek	mu	script	\Gamma_{\mu\nu}	2
+Greek	mu	script	\gamma^{\mu\nu}	2
+Greek	mu	script	\mathcal T^\kappa{}_{\mu\nu}	2
+Greek	mu	script	\mathcal T_{(\lambda\mu}	2
+Greek	mu	script	\mathcal T_{(\lambda\mu}{}^{\mu'}	2
+Greek	mu	script	\mathcal T_{\nu\kappa\mu}	2
+Greek	mu	script	\sigma_{\mu\nu,{\rm Lord}}	2
+Greek	mu	script	\varpi_{\mu\nu}	2
+Greek	mu	script	\varpi_{\rho\mu}	2
+Greek	mu	script	v^\mu	2
+Greek	mu	script	A_{\mu\nu\rho\sigma}	1
+Greek	mu	script	A_{\mu\nu}	1
+Greek	mu	script	C^{\rm Weyl}_{\mu\nu\rho\kappa}	1
+Greek	mu	script	R^{\rm Lord}_{(\lambda\mu\nu)}	1
+Greek	mu	script	R^{\rm Lord}_{\mu\nu)\rho}	1
+Greek	mu	script	R^{\rm Lord}_{\nu)\mu'\rho}	1
+Greek	mu	script	R^{\rm Lord}{}^\lambda{}_{\rho\mu\nu}	1
+Greek	mu	script	R_{\mu\nu\rho}	1
+Greek	mu	script	T_{\mu\nu}	1
+Greek	mu	script	Y'_{\mu\nu}	1
+Greek	mu	script	Y_{\mu'\nu'}	1
+Greek	mu	script	\Gamma^\kappa{}_{\lambda\mu}	1
+Greek	mu	script	\Gamma^\kappa{}_{\mu'\nu'}	1
+Greek	mu	script	\Gamma^\kappa{}_{\rho\mu}	1
+Greek	mu	script	\Gamma^\lambda{}_{\rho\mu}	1
+Greek	mu	script	\bar{\mathbf f}_\mu	1
+Greek	mu	script	\delta_\mu	1
+Greek	mu	script	\epsilon_{\mu\nu\rho\sigma}	1
+Greek	mu	script	\eta^{\mu\kappa}	1
+Greek	mu	script	\eta^{\mu\rho}	1
+Greek	mu	script	\gamma^{\mu}	1
+Greek	mu	script	\mathcal T_{\mu\kappa\nu}	1
+Greek	mu	script	\mathcal T_{\mu\nu)}	1
+Greek	mu	script	\mathcal T_{\mu\nu}	1
+Greek	mu	script	\mathcal T_{\nu)\mu'}	1
+Greek	mu	script	\mathfrak e^J{}_\mu	1
+Greek	mu	script	\mathfrak e_J{}^\mu	1
+Greek	mu	script	\mathfrak e_{J\mu}	1
+Greek	mu	script	\sigma^{\kappa\mu}	1
+Greek	mu	script	\sigma^{\rho\mu}	1
+Greek	mu	script	\varepsilon_{\rm LC}^{\mu\nu\rho\kappa}	1
+Greek	mu	script	\varepsilon_{{\rm LC}\,\mu\nu\rho\kappa}	1
+Greek	mu	script	\varpi_{\mu\rho}	1
+Greek	mu	script	d_{\mu'}	1
+Greek	mu	script	f^{\rm Lord}_{\mu\nu}	1
+Greek	mu	script	f_{\mu\nu}	1
+Greek	mu	script	g^{\mu\nu}	1
+Greek	mu	script	g_{\kappa\mu}	1
+Greek	mu	script	g_{\lambda\mu}	1
+Greek	mu	script	h_a{}^\mu	1
+Greek	mu	script	j_{\mu\nu}	1
+Greek	mu	script	k_I{}^\mu	1
+Greek	mu	script	v_\mu	1
+Greek	mu	script	y^\mu	1
+Greek	nu	base	\nu	7
+Greek	nu	base	\nu'	1
+Greek	nu	script	]_{\mu\nu}	9
+Greek	nu	script	\gamma^\nu	8
+Greek	nu	script	\Gamma^\rho{}_{\mu\nu}	7
+Greek	nu	script	\sigma^{\mu\nu}	7
+Greek	nu	script	\partial_\nu	6
+Greek	nu	script	g_{\mu\nu}	6
+Greek	nu	script	Y_{\mu\nu}	5
+Greek	nu	script	\Lambda_\nu	5
+Greek	nu	script	\epsilon^{\rm Lord}_{\mu\nu\rho\kappa}	5
+Greek	nu	script	]_{\nu\mu}	5
+Greek	nu	script	A^{\rm Lord}_{\mu\nu}	4
+Greek	nu	script	R^{\rm Lord}{}^\kappa{}_{\rho\mu\nu}	4
+Greek	nu	script	\Gamma^{\rm Lord}_\nu	4
+Greek	nu	script	\sigma^\nu	4
+Greek	nu	script	A^{\rm Lord}_{\mu\nu\rho\kappa}	3
+Greek	nu	script	D_\nu	3
+Greek	nu	script	G^\mu{}_\nu	3
+Greek	nu	script	R^{\rm Lord}_{\mu\nu\rho\kappa}	3
+Greek	nu	script	\Gamma^\rho{}_{\nu\mu}	3
+Greek	nu	script	\bar\sigma^\nu	3
+Greek	nu	script	\eta^{\mu\nu}	3
+Greek	nu	script	\eta_{\mu\nu}	3
+Greek	nu	script	\gamma_{\mu\nu,{\rm Lord}}	3
+Greek	nu	script	\mathcal T^\rho{}_{\mu\nu}	3
+Greek	nu	script	]^{\nu'}	3
+Greek	nu	script	]^{\nu'}{}_\nu	3
+Greek	nu	script	d_\nu	3
+Greek	nu	script	j^{\rm Lord}_{\mu\nu}	3
+Greek	nu	script	G^{\rm Lord}{}^\mu{}_\nu	2
+Greek	nu	script	R^{\rm Lord}_{\mu\nu\rho}	2
+Greek	nu	script	X_{\mu\nu}	2
+Greek	nu	script	\Gamma^\kappa{}_{\rho\nu}	2
+Greek	nu	script	\Gamma_{\mu\nu}	2
+Greek	nu	script	\eta^{\nu\rho}	2
+Greek	nu	script	\gamma^{\mu\nu}	2
+Greek	nu	script	\mathcal T^\kappa{}_{\mu\nu}	2
+Greek	nu	script	\mathcal T_{\nu\kappa\mu}	2
+Greek	nu	script	\mathfrak e^I{}_\nu	2
+Greek	nu	script	\mathfrak e^J{}_\nu	2
+Greek	nu	script	\mathfrak e_I{}^\nu	2
+Greek	nu	script	\sigma_{\mu\nu,{\rm Lord}}	2
+Greek	nu	script	\sum_\nu	2
+Greek	nu	script	\varpi_{\mu\nu}	2
+Greek	nu	script	j^{\rm Lord}_{\nu\rho\kappa}	2
+Greek	nu	script	A_{\mu\nu\rho\sigma}	1
+Greek	nu	script	A_{\mu\nu}	1
+Greek	nu	script	C^{\rm Weyl}_{\mu\nu\rho\kappa}	1
+Greek	nu	script	G^\rho{}_{\nu'}	1
+Greek	nu	script	R^{\rm Lord}_{(\lambda\mu\nu)}	1
+Greek	nu	script	R^{\rm Lord}_{\mu\nu)\rho}	1
+Greek	nu	script	R^{\rm Lord}_{\nu)\mu'\rho}	1
+Greek	nu	script	R^{\rm Lord}{}^\lambda{}_{\rho\mu\nu}	1
+Greek	nu	script	R_{\mu\nu\rho}	1
+Greek	nu	script	T_{\mu\nu}	1
+Greek	nu	script	Y'_{\mu\nu}	1
+Greek	nu	script	Y_{\mu'\nu'}	1
+Greek	nu	script	\Gamma^\kappa{}_{\lambda\nu}	1
+Greek	nu	script	\Gamma^\kappa{}_{\mu'\nu'}	1
+Greek	nu	script	\Gamma^\lambda{}_{\rho\nu}	1
+Greek	nu	script	\delta_\mu^\nu	1
+Greek	nu	script	\epsilon_{\mu\nu\rho\sigma}	1
+Greek	nu	script	\eta^{\nu\kappa}	1
+Greek	nu	script	\mathcal T^\lambda{}_{\nu\kappa}	1
+Greek	nu	script	\mathcal T_{\mu\kappa\nu}	1
+Greek	nu	script	\mathcal T_{\mu\nu)}	1
+Greek	nu	script	\mathcal T_{\mu\nu}	1
+Greek	nu	script	\mathcal T_{\nu)\mu'}	1
+Greek	nu	script	\mathfrak e_J{}^\nu	1
+Greek	nu	script	\partial_{\nu'}	1
+Greek	nu	script	\sigma^{\kappa\nu}	1
+Greek	nu	script	\sigma^{\rho\nu}	1
+Greek	nu	script	\sigma_\nu	1
+Greek	nu	script	\varepsilon_{\rm LC}^{\mu\nu\rho\kappa}	1
+Greek	nu	script	\varepsilon_{{\rm LC}\,\mu\nu\rho\kappa}	1
+Greek	nu	script	d_{\nu'}	1
+Greek	nu	script	f^{\rm Lord}_{\mu\nu}	1
+Greek	nu	script	f_{\mu\nu}	1
+Greek	nu	script	g^{\mu\nu}	1
+Greek	nu	script	g_{\nu\kappa}	1
+Greek	nu	script	j_{\mu\nu}	1
+Greek	nu	script	j_{\nu\rho\sigma}	1
+Greek	nu	script	x^\nu	1
+Greek	phi	base	\phi	3
+Greek	psi	base	\psi	31
+Greek	psi	base	\psi_{\rm L}	6
+Greek	psi	base	\psi_{\rm R}	5
+Greek	psi	base	\psi_{a_1\cdots a_n}	3
+Greek	psi	base	\psi'_{\rm LL}	2
+Greek	psi	base	\psi_{ba_2\cdots a_n}	2
+Greek	psi	base	\psi'	1
+Greek	psi	base	\psi_{A_1\cdots A_{2s}}	1
+Greek	psi	base	\psi_{a_1a_2\cdots a_n}	1
+Greek	psi	base	\psi_{a_1a_2a_3a_4}	1
+Greek	psi	base	\psi_{ba_2a_3a_4}	1
+Greek	rho	base	\rho	3
+Greek	rho	script	\Gamma^\rho	13
+Greek	rho	script	G^\rho	5
+Greek	rho	script	Y_{\mu\nu}{}^\rho	5
+Greek	rho	script	\epsilon^{\rm Lord}_{\mu\nu\rho\kappa}	5
+Greek	rho	script	R^{\rm Lord}{}^\kappa{}_{\rho\mu\nu}	4
+Greek	rho	script	h_b{}^\rho	4
+Greek	rho	script	v_\rho	4
+Greek	rho	script	A^{\rm Lord}_{\mu\nu\rho\kappa}	3
+Greek	rho	script	R^{\rm Lord}_{\mu\nu\rho\kappa}	3
+Greek	rho	script	\mathcal T^\rho	3
+Greek	rho	script	\mathfrak e_J{}^\rho	3
+Greek	rho	script	\mathfrak e_K{}^\rho	3
+Greek	rho	script	d_\rho	3
+Greek	rho	script	R^{\rm Lord}_{\mu\nu\rho}	2
+Greek	rho	script	X_{\mu\nu}{}^\rho	2
+Greek	rho	script	\Gamma^\kappa{}_{\rho\nu}	2
+Greek	rho	script	\Gamma_{\mu\nu}{}^\rho	2
+Greek	rho	script	\eta^{\nu\rho}	2
+Greek	rho	script	\gamma^{\rho\kappa}	2
+Greek	rho	script	\mathfrak e_I{}^\rho	2
+Greek	rho	script	\sigma^{\rho\kappa}	2
+Greek	rho	script	\varpi_{\rho\mu}	2
+Greek	rho	script	a^{\rm Lord}_I{}^\rho	2
+Greek	rho	script	j^{\rm Lord}_{\nu\rho\kappa}	2
+Greek	rho	script	v^\rho	2
+Greek	rho	script	A_{\mu\nu\rho\sigma}	1
+Greek	rho	script	C^{\rm Weyl}_{\mu\nu\rho\kappa}	1
+Greek	rho	script	G^\mu{}_\rho	1
+Greek	rho	script	R^{\rm Lord}_{\mu\nu)\rho}	1
+Greek	rho	script	R^{\rm Lord}_{\nu)\mu'\rho}	1
+Greek	rho	script	R^{\rm Lord}{}^\lambda{}_{\rho\mu\nu}	1
+Greek	rho	script	R_{\mu\nu\rho}	1
+Greek	rho	script	T_{\mu\nu}{}^\rho	1
+Greek	rho	script	Y'_{\mu\nu}{}^\rho	1
+Greek	rho	script	\Gamma^\kappa{}_{\rho\mu}	1
+Greek	rho	script	\Gamma^\lambda{}_{\rho\mu}	1
+Greek	rho	script	\Gamma^\lambda{}_{\rho\nu}	1
+Greek	rho	script	\delta_I^\rho	1
+Greek	rho	script	\epsilon_{\mu\nu\rho\sigma}	1
+Greek	rho	script	\eta^{\mu\rho}	1
+Greek	rho	script	\gamma^\rho	1
+Greek	rho	script	\mathcal T_{\mu\nu}{}^\rho	1
+Greek	rho	script	\sigma^{\rho\mu}	1
+Greek	rho	script	\sigma^{\rho\nu}	1
+Greek	rho	script	\varepsilon_{\rm LC}^{\mu\nu\rho\kappa}	1
+Greek	rho	script	\varepsilon_{{\rm LC}\,\mu\nu\rho\kappa}	1
+Greek	rho	script	\varpi_{\mu\rho}	1
+Greek	rho	script	a_a{}^\rho	1
+Greek	rho	script	g^{\rho\kappa}	1
+Greek	rho	script	g_{\rho\kappa}	1
+Greek	rho	script	h_a{}^\rho	1
+Greek	rho	script	j_{\nu\rho\sigma}	1
+Greek	sigma	base	\sigma^I	16
+Greek	sigma	base	\sigma^\mu	14
+Greek	sigma	base	\bar\sigma^\mu	10
+Greek	sigma	base	\sigma^{\mu\nu}_{\rm Lord}	7
+Greek	sigma	base	\sigma_\mu	6
+Greek	sigma	base	\bar\sigma^I	4
+Greek	sigma	base	\sigma^J	4
+Greek	sigma	base	\sigma^\nu	4
+Greek	sigma	base	\sigma_j	4
+Greek	sigma	base	\bar\sigma^\nu	3
+Greek	sigma	base	\sigma_0	3
+Greek	sigma	base	\sigma_1	3
+Greek	sigma	base	\sigma_2	3
+Greek	sigma	base	\sigma_3	3
+Greek	sigma	base	\bar\sigma^0	2
+Greek	sigma	base	\bar\sigma^J	2
+Greek	sigma	base	\bar\sigma^j	2
+Greek	sigma	base	\sigma	2
+Greek	sigma	base	\sigma^0	2
+Greek	sigma	base	\sigma^a	2
+Greek	sigma	base	\sigma^j	2
+Greek	sigma	base	\sigma^{\rho\kappa}_{\rm Lord}	2
+Greek	sigma	base	\sigma_I	2
+Greek	sigma	base	\sigma_k	2
+Greek	sigma	base	\sigma_{\mu\nu,{\rm Lord}}	2
+Greek	sigma	base	\bar\sigma	1
+Greek	sigma	base	\bar\sigma^k	1
+Greek	sigma	base	\sigma^k	1
+Greek	sigma	base	\sigma^{IJ}_{\rm Lord}	1
+Greek	sigma	base	\sigma^{\kappa\mu}_{\rm Lord}	1
+Greek	sigma	base	\sigma^{\kappa\nu}_{\rm Lord}	1
+Greek	sigma	base	\sigma^{\rho\mu}_{\rm Lord}	1
+Greek	sigma	base	\sigma^{\rho\nu}_{\rm Lord}	1
+Greek	sigma	base	\sigma_\nu	1
+Greek	sigma	script	A_{\mu\nu\rho\sigma}	1
+Greek	sigma	script	R_{\mu\nu\rho}{}^\sigma	1
+Greek	sigma	script	\epsilon_{\mu\nu\rho\sigma}	1
+Greek	sigma	script	j_{\nu\rho\sigma}	1
+Greek	varepsilon	base	\varepsilon_{\rm LC}^{0123}	1
+Greek	varepsilon	base	\varepsilon_{\rm LC}^{\mu\nu\rho\kappa}	1
+Greek	varepsilon	base	\varepsilon_{{\rm LC}\,0123}	1
+Greek	varepsilon	base	\varepsilon_{{\rm LC}\,\mu\nu\rho\kappa}	1
+Greek	varpi	base	\varpi_{\mu\nu}	2
+Greek	varpi	base	\varpi_{\rho\mu}	2
+Greek	varpi	base	\varpi_{\mu\rho}	1
+Greek	xi	base	\xi_p	3
+Greek	xi	base	\xi_1	2
+Greek	xi	base	\xi_2	2
+Greek	xi	base	\xi_3	2
+Greek	xi	base	\xi_0	1
+Greek	xi	base	\xi_p^2	1
+sign	hbar	base	\hbar	1
+italic	A	base	A^{\rm Lord}_{\mu\nu}	4
+italic	A	base	A^{\rm Lord}_{\mu\nu\rho\kappa}	3
+italic	A	base	A^{\rm Lord}_{IJKL}	2
+italic	A	base	A^{\rm Lord}_{JK)LI'}	1
+italic	A	base	A_{\mu\nu\rho\sigma}	1
+italic	A	base	A_{\mu\nu}	1
+italic	A	script	\psi_{A_1\cdots A_{2s}}	2
+italic	a	base	a^{\rm Lord}_{IJK}	8
+italic	a	base	a	3
+italic	a	base	a^{\rm Lord}_{IJ}{}^K	3
+italic	a	base	a_{abc}	3
+italic	a	base	a^{\rm Lord}	2
+italic	a	base	a^{\rm Lord}_I{}^\rho	2
+italic	a	base	a_1	2
+italic	a	base	a^{\rm Lord}_{I'J'K'}	1
+italic	a	base	a^{\rm Lord}_{IKJ}	1
+italic	a	base	a^{\rm Lord}_{IKL}	1
+italic	a	base	a_2	1
+italic	a	base	a_a{}^\rho	1
+italic	a	base	a_{ab}{}^e	1
+italic	a	script	d_a	11
+italic	a	script	\Gamma_a	7
+italic	a	script	\psi_{a_1\cdots a_n}	6
+italic	a	script	\gamma^a	5
+italic	a	script	\psi_{a_1a_2a_3a_4}	4
+italic	a	script	\psi_{ba_2\cdots a_n}	4
+italic	a	script	\Lambda^a	3
+italic	a	script	\psi_{a_1a_2\cdots a_n}	3
+italic	a	script	\psi_{ba_2a_3a_4}	3
+italic	a	script	a_{abc}	3
+italic	a	script	)^b{}_a	2
+italic	a	script	C_{ba}	2
+italic	a	script	D_a	2
+italic	a	script	\sigma^a	2
+italic	a	script	h_a	2
+italic	a	script	C_{abc}	1
+italic	a	script	C_{bae}	1
+italic	a	script	C_{eab}	1
+italic	a	script	X_{ab}	1
+italic	a	script	\Lambda_b{}^a	1
+italic	a	script	\gamma^5_{\rm Lord}{}_{a_1}	1
+italic	a	script	\gamma^{I}{}_{a_1}	1
+italic	a	script	\gamma^{\mu}{}_{a_1}	1
+italic	a	script	a_a	1
+italic	a	script	a_{ab}	1
+italic	a	script	d'_a	1
+italic	b	base	b	4
+italic	b	script	\Gamma_b	4
+italic	b	script	h_b	4
+italic	b	script	\Lambda^a{}_b	3
+italic	b	script	\gamma^b	3
+italic	b	script	a_{abc}	3
+italic	b	script	)^b	2
+italic	b	script	C_{ba}	2
+italic	b	script	\gamma_b	2
+italic	b	script	\psi_{ba_2\cdots a_n}	2
+italic	b	script	C_{abc}	1
+italic	b	script	C_{bae}	1
+italic	b	script	C_{eab}	1
+italic	b	script	X_{ab}	1
+italic	b	script	\Lambda_b	1
+italic	b	script	\gamma^5_{\rm Lord}{}_{a_1}{}^b	1
+italic	b	script	\gamma^{I}{}_{a_1}{}^b	1
+italic	b	script	\gamma^{\mu}{}_{a_1}{}^{b}	1
+italic	b	script	\gamma^{bc}	1
+italic	b	script	\psi_{ba_2a_3a_4}	1
+italic	b	script	a_{ab}	1
+italic	b	script	d_b	1
+italic	C	base	C^{\rm Lord}	7
+italic	C	base	C^{\rm Lord}_{JI}{}^K	6
+italic	C	base	C	4
+italic	C	base	C_{\rm LL}	4
+italic	C	base	C^{\rm Lord}_{LK}{}^L	3
+italic	C	base	C^{\rm Lord}_{JIK}	2
+italic	C	base	C_{ba}{}^e	2
+italic	C	base	C^{\rm Lord}_{I'K}{}^L	1
+italic	C	base	C^{\rm Lord}_{IJK}	1
+italic	C	base	C^{\rm Lord}_{IK}{}^L	1
+italic	C	base	C^{\rm Lord}_{J'K}{}^L	1
+italic	C	base	C^{\rm Lord}_{JK}{}^L	1
+italic	C	base	C^{\rm Lord}_{KIJ}	1
+italic	C	base	C^{\rm Lord}_{KI}{}^J	1
+italic	C	base	C^{\rm Weyl}_{\mu\nu\rho\kappa}	1
+italic	C	base	C_{\rm LL}^{-1}	1
+italic	C	base	C_{abc}	1
+italic	C	base	C_{bae}	1
+italic	C	base	C_{eab}	1
+italic	c	base	c	2
+italic	c	script	a_{abc}	3
+italic	c	script	C_{abc}	1
+italic	c	script	X_{ab}{}^c	1
+italic	c	script	\gamma^{bc}	1
+italic	D	base	D_I	11
+italic	D	base	D	6
+italic	D	base	D_\mu	5
+italic	D	base	D_\nu	3
+italic	D	base	D_\kappa	2
+italic	D	base	D_a	2
+italic	D	base	D_{(I}	2
+italic	D	base	D_{(\lambda}	2
+italic	D	base	D'_I	1
+italic	D	base	D^I	1
+italic	D	base	D_J	1
+italic	D	base	D_K	1
+italic	d	base	d_I	34
+italic	d	base	d_J	13
+italic	d	base	d_a	11
+italic	d	base	d_{I'}	6
+italic	d	base	d'_I	5
+italic	d	base	d_K	5
+italic	d	base	d_\mu	5
+italic	d	base	d_\nu	3
+italic	d	base	d_\rho	3
+italic	d	base	d_{(I}	2
+italic	d	base	d	1
+italic	d	base	d'	1
+italic	d	base	d'_a	1
+italic	d	base	d_L	1
+italic	d	base	d_b	1
+italic	d	base	d_{\mu'}	1
+italic	d	base	d_{\nu'}	1
+italic	e	base	e	1
+italic	e	script	C_{ba}{}^e	2
+italic	e	script	C_{bae}	1
+italic	e	script	C_{eab}	1
+italic	e	script	\gamma^e	1
+italic	e	script	\gamma_b{}^e	1
+italic	e	script	a_{ab}{}^e	1
+italic	f	base	f	1
+italic	f	base	f^{\rm Lord}_{JK)}	1
+italic	f	base	f^{\rm Lord}_{\mu\nu}	1
+italic	f	base	f_{\mu\nu}	1
+italic	G	base	G^{-1}	7
+italic	G	base	G	3
+italic	G	base	G^\mu{}_\nu	3
+italic	G	base	G^\rho{}_\kappa	2
+italic	G	base	G^\rho{}_{\mu'}	2
+italic	G	base	G^{\rm Lord}{}^\mu{}_\nu	2
+italic	G	base	G^\mu{}_\rho	1
+italic	G	base	G^\rho{}_{\nu'}	1
+italic	G	base	G^{\rm Lord}	1
+italic	g	base	g_{\rm Lord}	24
+italic	g	base	g_{\mu\nu}	6
+italic	g	base	g	4
+italic	g	base	g^{\mu\nu}	1
+italic	g	base	g^{\rho\kappa}	1
+italic	g	base	g_{\kappa\mu}	1
+italic	g	base	g_{\lambda\kappa}	1
+italic	g	base	g_{\lambda\mu}	1
+italic	g	base	g_{\nu\kappa}	1
+italic	g	base	g_{\rho\kappa}	1
+italic	g	base	g_{\rm Lord}^2	1
+italic	h	base	h_b{}^\rho	4
+italic	h	base	h_a{}^\mu	1
+italic	h	base	h_a{}^\rho	1
+italic	I	base	I	2
+italic	I	base	I'	1
+italic	I	script	d_I	34
+italic	I	script	\sigma^I	16
+italic	I	script	\Gamma^{\rm Lord}_I	15
+italic	I	script	\mathfrak e_I	13
+italic	I	script	\gamma^I	12
+italic	I	script	D_I	11
+italic	I	script	]_{I'I}	10
+italic	I	script	]_{JI}	9
+italic	I	script	\mathfrak e^I	8
+italic	I	script	a^{\rm Lord}_{IJK}	8
+italic	I	script	C^{\rm Lord}_{JI}	6
+italic	I	script	d_{I'}	6
+italic	I	script	\eta_{IJ}	5
+italic	I	script	\mathbf f_I	5
+italic	I	script	d'_I	5
+italic	I	script	X_{IJ}	4
+italic	I	script	\bar\sigma^I	4
+italic	I	script	\epsilon^{\rm Lord}_{IJI'J'}	4
+italic	I	script	\eta^{IJ}	4
+italic	I	script	\sum_{I'}	4
+italic	I	script	X_{JK}{}^{I'}	3
+italic	I	script	\Gamma^\rho{}_{\mu I}	3
+italic	I	script	\Gamma^{{\rm Lord}\,\prime}_I	3
+italic	I	script	a^{\rm Lord}_{IJ}	3
+italic	I	script	A^{\rm Lord}_{IJKL}	2
+italic	I	script	C^{\rm Lord}_{JIK}	2
+italic	I	script	D_{(I}	2
+italic	I	script	X_{I)I'}	2
+italic	I	script	X_{II'}	2
+italic	I	script	\epsilon^{\rm Lord}_{IJI'L}	2
+italic	I	script	\epsilon^{\rm Lord}_{ILI'J'}	2
+italic	I	script	\sigma_I	2
+italic	I	script	a^{\rm Lord}_I	2
+italic	I	script	d_{(I}	2
+italic	I	script	A^{\rm Lord}_{JK)LI'}	1
+italic	I	script	C^{\rm Lord}_{I'K}	1
+italic	I	script	C^{\rm Lord}_{IJK}	1
+italic	I	script	C^{\rm Lord}_{IK}	1
+italic	I	script	C^{\rm Lord}_{KIJ}	1
+italic	I	script	C^{\rm Lord}_{KI}	1
+italic	I	script	D'_I	1
+italic	I	script	D^I	1
+italic	I	script	X_{(JK}{}^{I'}	1
+italic	I	script	X_{KI}	1
+italic	I	script	\delta_I	1
+italic	I	script	\epsilon^{\rm Lord}_{IJKL}	1
+italic	I	script	\epsilon^{\rm Lord}_{IJLJ'}	1
+italic	I	script	\epsilon^{\rm Lord}_{LJI'J'}	1
+italic	I	script	\gamma^{IJ}	1
+italic	I	script	\gamma^{I}	1
+italic	I	script	\gamma_I	1
+italic	I	script	\sigma^{IJ}	1
+italic	I	script	\sum_{I'J'K'}	1
+italic	I	script	a^{\rm Lord}_{I'J'K'}	1
+italic	I	script	a^{\rm Lord}_{IKJ}	1
+italic	I	script	a^{\rm Lord}_{IKL}	1
+italic	I	script	k_I	1
+italic	I	script	v_I	1
+italic	i	base	i	10
+italic	J	base	J	4
+italic	J	base	J'	1
+italic	J	script	\gamma_J	19
+italic	J	script	d_J	13
+italic	J	script	]_{JI}	9
+italic	J	script	\sum_J	8
+italic	J	script	a^{\rm Lord}_{IJK}	8
+italic	J	script	C^{\rm Lord}_{JI}	6
+italic	J	script	\eta_{IJ}	5
+italic	J	script	\mathfrak e_J	5
+italic	J	script	X_{IJ}	4
+italic	J	script	X_{JK}	4
+italic	J	script	\delta_J	4
+italic	J	script	\epsilon^{\rm Lord}_{IJI'J'}	4
+italic	J	script	\eta^{IJ}	4
+italic	J	script	\gamma_{JK,{\rm Lord}}	4
+italic	J	script	\sigma^J	4
+italic	J	script	\mathfrak e^J	3
+italic	J	script	a^{\rm Lord}_{IJ}	3
+italic	J	script	v_J	3
+italic	J	script	A^{\rm Lord}_{IJKL}	2
+italic	J	script	C^{\rm Lord}_{JIK}	2
+italic	J	script	X_{JK)}	2
+italic	J	script	\Gamma^{\rm Lord}_J	2
+italic	J	script	\bar\sigma^J	2
+italic	J	script	\delta^K_J	2
+italic	J	script	\delta^L_J	2
+italic	J	script	\delta_J^{J'}	2
+italic	J	script	\delta_K^{J'}	2
+italic	J	script	\epsilon^{\rm Lord}_{IJLJ'}	2
+italic	J	script	\epsilon^{\rm Lord}_{LJI'J'}	2
+italic	J	script	\eta_{JK}	2
+italic	J	script	\gamma'_{JK,{\rm Lord}}	2
+italic	J	script	\gamma^J	2
+italic	J	script	]_{J'J}	2
+italic	J	script	v^J	2
+italic	J	script	A^{\rm Lord}_{JK)LI'}	1
+italic	J	script	C^{\rm Lord}_{IJK}	1
+italic	J	script	C^{\rm Lord}_{J'K}	1
+italic	J	script	C^{\rm Lord}_{JK}	1
+italic	J	script	C^{\rm Lord}_{KIJ}	1
+italic	J	script	C^{\rm Lord}_{KI}{}^J	1
+italic	J	script	D_J	1
+italic	J	script	X_{(JK}	1
+italic	J	script	\epsilon^{\rm Lord}_{IJI'L}	1
+italic	J	script	\epsilon^{\rm Lord}_{IJKL}	1
+italic	J	script	\epsilon^{\rm Lord}_{ILI'J'}	1
+italic	J	script	\eta^{J'K'}	1
+italic	J	script	\gamma^{IJ}	1
+italic	J	script	\gamma^{J'K'}	1
+italic	J	script	\gamma^{J'}	1
+italic	J	script	\gamma^{JK}	1
+italic	J	script	\mathbf f_J	1
+italic	J	script	\mathfrak e_{J\mu}	1
+italic	J	script	\sigma^{IJ}	1
+italic	J	script	\sum_{I'J'K'}	1
+italic	J	script	a^{\rm Lord}_{I'J'K'}	1
+italic	J	script	a^{\rm Lord}_{IKJ}	1
+italic	J	script	f^{\rm Lord}_{JK)}	1
+italic	j	base	j	5
+italic	j	base	j^{\rm Lord}	3
+italic	j	base	j^{\rm Lord}_{\mu\nu}	3
+italic	j	base	j^{\rm Lord}_{\nu\rho\kappa}	2
+italic	j	base	j_{\mu\nu}	1
+italic	j	base	j_{\nu\rho\sigma}	1
+italic	j	script	\sigma_j	4
+italic	j	script	\bar\sigma^j	2
+italic	j	script	\delta_{jk}	2
+italic	j	script	\mathbf e_j	2
+italic	j	script	\sigma^j	2
+italic	j	script	\mathbf f_j	1
+italic	K	base	K	4
+italic	K	base	K'	1
+italic	K	script	a^{\rm Lord}_{IJK}	8
+italic	K	script	C^{\rm Lord}_{JI}{}^K	6
+italic	K	script	\gamma^K	6
+italic	K	script	\gamma_K	6
+italic	K	script	\delta_K	5
+italic	K	script	d_K	5
+italic	K	script	X_{JK}	4
+italic	K	script	\gamma_J{}^K	4
+italic	K	script	\gamma_{JK,{\rm Lord}}	4
+italic	K	script	C^{\rm Lord}_{LK}	3
+italic	K	script	X_{IJ}{}^K	3
+italic	K	script	\mathfrak e_K	3
+italic	K	script	a^{\rm Lord}_{IJ}{}^K	3
+italic	K	script	A^{\rm Lord}_{IJKL}	2
+italic	K	script	C^{\rm Lord}_{JIK}	2
+italic	K	script	X_{JK)}	2
+italic	K	script	\delta^K	2
+italic	K	script	\delta_J^{K'}	2
+italic	K	script	\delta_K^{K'}	2
+italic	K	script	\eta_{JK}	2
+italic	K	script	\gamma'_{JK,{\rm Lord}}	2
+italic	K	script	]_{K'K}	2
+italic	K	script	A^{\rm Lord}_{JK)LI'}	1
+italic	K	script	C^{\rm Lord}_{I'K}	1
+italic	K	script	C^{\rm Lord}_{IJK}	1
+italic	K	script	C^{\rm Lord}_{IK}	1
+italic	K	script	C^{\rm Lord}_{J'K}	1
+italic	K	script	C^{\rm Lord}_{JK}	1
+italic	K	script	C^{\rm Lord}_{KIJ}	1
+italic	K	script	C^{\rm Lord}_{KI}	1
+italic	K	script	D_K	1
+italic	K	script	X_{(JK}	1
+italic	K	script	X_{KI}	1
+italic	K	script	\epsilon^{\rm Lord}_{IJKL}	1
+italic	K	script	\eta^{J'K'}	1
+italic	K	script	\gamma^{J'K'}	1
+italic	K	script	\gamma^{JK}	1
+italic	K	script	\gamma^{K'}	1
+italic	K	script	\gamma^{KL}	1
+italic	K	script	\sum_{I'J'K'}	1
+italic	K	script	a^{\rm Lord}_{I'J'K'}	1
+italic	K	script	a^{\rm Lord}_{IKJ}	1
+italic	K	script	a^{\rm Lord}_{IKL}	1
+italic	K	script	f^{\rm Lord}_{JK)}	1
+italic	K	script	v^K	1
+italic	K	script	v_K	1
+italic	k	base	k	4
+italic	k	base	k_I{}^\mu	1
+italic	k	script	\delta_{jk}	2
+italic	k	script	\sigma_k	2
+italic	k	script	\bar\sigma^k	1
+italic	k	script	\mathbf e_k	1
+italic	k	script	\sigma^k	1
+italic	L	base	L_{\rm Lord}	20
+italic	L	base	L	17
+italic	L	base	L^{-1}	9
+italic	L	base	L_{\rm Lord}^\dagger	5
+italic	L	base	L_{{\rm Lord},0}	2
+italic	L	base	L^\dagger	1
+italic	L	script	C^{\rm Lord}_{LK}	3
+italic	L	script	C^{\rm Lord}_{LK}{}^L	3
+italic	L	script	\gamma^L	3
+italic	L	script	A^{\rm Lord}_{IJKL}	2
+italic	L	script	X_{JK)}{}^L	2
+italic	L	script	\delta^L	2
+italic	L	script	A^{\rm Lord}_{JK)LI'}	1
+italic	L	script	C^{\rm Lord}_{I'K}{}^L	1
+italic	L	script	C^{\rm Lord}_{IK}{}^L	1
+italic	L	script	C^{\rm Lord}_{J'K}{}^L	1
+italic	L	script	C^{\rm Lord}_{JK}{}^L	1
+italic	L	script	X_{I)I'}{}^L	1
+italic	L	script	X_{II'}{}^L	1
+italic	L	script	X_{IJ}{}^L	1
+italic	L	script	X_{JK}{}^L	1
+italic	L	script	X_{KI}{}^L	1
+italic	L	script	\delta_K^L	1
+italic	L	script	\epsilon^{\rm Lord}_{IJI'L}	1
+italic	L	script	\epsilon^{\rm Lord}_{IJKL}	1
+italic	L	script	\epsilon^{\rm Lord}_{IJLJ'}	1
+italic	L	script	\epsilon^{\rm Lord}_{ILI'J'}	1
+italic	L	script	\epsilon^{\rm Lord}_{LJI'J'}	1
+italic	L	script	\gamma^{KL}	1
+italic	L	script	a^{\rm Lord}_{IKL}	1
+italic	L	script	d_L	1
+italic	l	base	l	4
+italic	l	script	\mathbf e_l	1
+italic	M	base	M_{\rm LL}	40
+italic	m	base	m	5
+italic	N	base	N_{\rm LL}	5
+italic	n	base	n	8
+italic	n	script	a_n	6
+italic	n	script	1_n	1
+italic	P	base	P	1
+italic	p	script	\xi_p	4
+italic	p	script	\mathbf e_p	2
+italic	p	script	\sum_p	1
+italic	p	script	\sum_{p=0}	1
+italic	Q	base	Q	1
+italic	R	base	R^{\rm Lord}{}^\kappa{}_{\rho\mu\nu}	4
+italic	R	base	R^{\rm Lord}_{\mu\nu\rho\kappa}	3
+italic	R	base	R^{\rm Lord}_{\mu\nu\rho}{}^\kappa	2
+italic	R	base	R	1
+italic	R	base	R^{\rm Lord}	1
+italic	R	base	R^{\rm Lord}_{(\lambda\mu\nu)}{}^\kappa	1
+italic	R	base	R^{\rm Lord}_{\mu\nu)\rho}{}^\kappa	1
+italic	R	base	R^{\rm Lord}_{\nu)\mu'\rho}{}^\kappa	1
+italic	R	base	R^{\rm Lord}{}^\lambda{}_{\rho\mu\nu}	1
+italic	R	base	R_{\mu\nu\rho}{}^\sigma	1
+italic	S	base	S_{\rm Lord}	35
+italic	S	base	S_{\rm Lord}^\dagger	15
+italic	S	base	S	6
+italic	S	base	S_{\rm Lord}^{-1}	2
+italic	S	base	S^\dagger	1
+italic	S	base	S_{\rm Lord}^{\mathsf T}	1
+italic	s	base	s	2
+italic	s	script	A_{2s}	1
+italic	T	base	T_{\mu\nu}{}^\rho	1
+italic	v	base	v_\rho	4
+italic	v	base	v_J	3
+italic	v	base	v^J	2
+italic	v	base	v^\mu	2
+italic	v	base	v^\rho	2
+italic	v	base	v_\kappa	2
+italic	v	base	v^K	1
+italic	v	base	v_I	1
+italic	v	base	v_K	1
+italic	v	base	v_\mu	1
+italic	X	base	X	22
+italic	X	base	X^{\mathsf T}	5
+italic	X	base	X_{IJ}{}^K	3
+italic	X	base	X_{JK}{}^{I'}	3
+italic	X	base	\bar X	3
+italic	X	base	X_{JK)}{}^L	2
+italic	X	base	X_{\mu\nu}{}^\rho	2
+italic	X	base	X^*	1
+italic	X	base	X^\dagger	1
+italic	X	base	X^{-1}	1
+italic	X	base	X_{(JK}{}^{I'}	1
+italic	X	base	X_{I)I'}{}^L	1
+italic	X	base	X_{II'}{}^L	1
+italic	X	base	X_{IJ}{}^L	1
+italic	X	base	X_{JK}{}^L	1
+italic	X	base	X_{KI}{}^L	1
+italic	X	base	X_{ab}{}^c	1
+italic	x	base	x	74
+italic	x	base	x^\mu	5
+italic	x	base	x'^\mu	3
+italic	x	base	x^0	1
+italic	x	base	x^1	1
+italic	x	base	x^2	1
+italic	x	base	x^3	1
+italic	x	base	x^\nu	1
+italic	Y	base	Y	11
+italic	Y	base	Y_{\mu\nu}{}^\rho	5
+italic	Y	base	Y'_{\mu\nu}{}^\rho	1
+italic	Y	base	Y^{-1}	1
+italic	Y	base	Y^{\mathsf T}	1
+italic	Y	base	Y_{\mu'\nu'}{}^\kappa	1
+italic	y	base	y^\mu	1
+mathbf	a	base	\mathbf a	3
+mathbf	b	base	\mathbf b	22
+mathbf	b	base	\bar{\mathbf b}	2
+mathbf	b	base	\mathbf b^\dagger	2
+mathbf	b	base	\mathbf b^*	1
+mathbf	c	base	\mathbf c	2
+mathbf	e	base	\mathbf e_0	6
+mathbf	e	base	\mathbf e_4	6
+mathbf	e	base	\mathbf e_1	2
+mathbf	e	base	\mathbf e_2	2
+mathbf	e	base	\mathbf e_3	2
+mathbf	e	base	\mathbf e_j	2
+mathbf	e	base	\mathbf e_p	2
+mathbf	e	base	\mathbf e_k	1
+mathbf	e	base	\mathbf e_l	1
+mathbf	f	base	\mathbf f_I	5
+mathbf	f	base	\mathbf f_\mu	5
+mathbf	f	base	\mathbf f	2
+mathbf	f	base	\bar{\mathbf f}_\mu	1
+mathbf	f	base	\mathbf f_0	1
+mathbf	f	base	\mathbf f_J	1
+mathbf	f	base	\mathbf f_j	1
+mathbf	g	base	\mathbf g	43
+mathbf	g	base	\tilde{\mathbf g}	19
+mathbf	g	base	\bar{\mathbf g}	5
+mathbf	g	base	\tilde{\mathbf g}^\dagger	2
+mathbf	g	base	\mathbf g^\dagger	1
+mathbf	h	base	\mathbf h	14
+mathbf	h	base	\tilde{\mathbf h}	5
+mathbf	h	base	\mathbf h^\dagger	1
+mathbf	k	base	\mathbf k	1
+mathbf	v	base	\mathbf v	1
+mathbf	x	base	\mathbf x	4
+mathsf	E	base	\mathsf E_{\rm LL}	14
+mathsf	E	base	\mathsf E_{\rm LL}^{-1}	2
+mathsf	L	base	\mathsf L	16
+mathsf	L	base	\mathsf L^{-1}	15
+mathsf	L	base	\mathsf L_{\rm LL}	8
+mathsf	S	base	\mathsf S_{\rm LL}	24
+mathsf	S	base	\mathsf S	19
+mathsf	S	base	\mathsf S^{-1}	7
+mathsf	T	script	)^{\mathsf T}	6
+mathsf	T	script	X^{\mathsf T}	5
+mathsf	T	script	S_{\rm Lord}^{\mathsf T}	1
+mathsf	T	script	Y^{\mathsf T}	1
+mathcal	T	base	\mathcal T^\rho{}_{\mu\nu}	3
+mathcal	T	base	\mathcal T^\kappa{}_{\mu\nu}	2
+mathcal	T	base	\mathcal T_{(\lambda\mu}{}^{\mu'}	2
+mathcal	T	base	\mathcal T_{\nu\kappa\mu}	2
+mathcal	T	base	\mathcal T^\lambda{}_{\nu\kappa}	1
+mathcal	T	base	\mathcal T_{\mu\kappa\nu}	1
+mathcal	T	base	\mathcal T_{\mu\nu)}{}^\kappa	1
+mathcal	T	base	\mathcal T_{\mu\nu}{}^\rho	1
+mathcal	T	base	\mathcal T_{\nu)\mu'}{}^\kappa	1
+mathfrak	e	base	\mathfrak e_I{}^\mu	9
+mathfrak	e	base	\mathfrak e^I{}_\mu	6
+mathfrak	e	base	\mathfrak e_J{}^\rho	3
+mathfrak	e	base	\mathfrak e_K{}^\rho	3
+mathfrak	e	base	\mathfrak e^I{}_\nu	2
+mathfrak	e	base	\mathfrak e^J{}_\nu	2
+mathfrak	e	base	\mathfrak e_I{}^\nu	2
+mathfrak	e	base	\mathfrak e_I{}^\rho	2
+mathfrak	e	base	\mathfrak e	1
+mathfrak	e	base	\mathfrak e^J{}_\mu	1
+mathfrak	e	base	\mathfrak e_J{}^\mu	1
+mathfrak	e	base	\mathfrak e_J{}^\nu	1
+mathfrak	e	base	\mathfrak e_{J\mu}	1
+mathbb	C	base	\mathbb C	7
+mathbb	L	base	\mathbb L_{\rm LL}	1

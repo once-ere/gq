@@ -44,13 +44,17 @@ Export["reports/dark/first_breaking_wolfram.tsv",
 (* figure *)
 (* the constants V(0) are computed BEFORE the plot: inside Plot the variable u is a number *)
 v0Below = V0[mds, gBelow]; v0Above = V0[mds, gAbove];
+(* the labels of the figure are typeset with the symbols of the project: k_max in sans-serif, italic letters with roman labels *)
+it[s_] := Style[s, Italic]; kmaxS = Subscript[Style["k", FontFamily -> "Helvetica"], "max"];
 fig = Plot[{10^4 (V[u, mds, gBelow] - v0Below), 10^4 (V[u, mds, gAbove] - v0Above)}, {u, 0.001, 0.6},
    PlotStyle -> {Directive[RGBColor[0, 0.447, 0.698], AbsoluteThickness[2]], Directive[RGBColor[0.835, 0.369, 0], AbsoluteThickness[2], Dashed]},
-   Frame -> True, FrameLabel -> {"order parameter  \[Upsilon] / k_max", "10^4 [V(\[Upsilon]) - V(0)] / k_max^4"},
+   Frame -> True, FrameLabel -> {Row[{"order parameter  ", "\[Upsilon]", " / ", kmaxS}], Row[{Superscript["10", "4"], " [", it["V"], "(", "\[Upsilon]", ") \[Minus] ", it["V"], "(0)] / ", Superscript[kmaxS, "4"]}]},
    PlotRange -> {{0, 0.6}, {-8, 12}}, LabelStyle -> Directive[Black, 13], ImageSize -> 520,
-   PlotLegends -> Placed[LineLegend[{"G_P = 15 / k_max^2  (below G_crit = 20.04): symmetric", "G_P = 30 / k_max^2  (above G_crit): broken"}, LabelStyle -> 11], {0.42, 0.85}],
-   Epilog -> {Black, PointSize[0.018], Point[{N[ups], 10^4 N[depth]}], Text[Style["minimum \[Upsilon]* = 0.425 k_max", 11], {N[ups], 10^4 N[depth] - 1.3}]},
-   PlotLabel -> Style["First breaking: SU(2)_I -> U(1)_cust   (m_ds = 0.05 k_max)", 13, Black]];
+   PlotLegends -> Placed[LineLegend[{Row[{Subscript[it["G"], "P"], " = ", ToString[gBelow], " / ", Superscript[kmaxS, "2"], ": symmetric"}],
+      Row[{Subscript[it["G"], "P"], " = ", ToString[gAbove], " / ", Superscript[kmaxS, "2"], ": broken"}]}, LabelStyle -> 11], {0.78, 0.66}],
+   Epilog -> {Black, PointSize[0.018], Point[{N[ups], 10^4 N[depth]}], Text[Style[Row[{"minimum ", Subscript["\[Upsilon]", "\[Star]"], " = ", ToString[NumberForm[N[ups], {3, 3}]], " ", kmaxS}], 11], {N[ups], 10^4 N[depth] - 1.3}],
+     Text[Style[Row[{"critical coupling ", Subscript[it["G"], "crit"], " = ", ToString[NumberForm[N[gcrit], {4, 2}]], " / ", Superscript[kmaxS, "2"]}], 11], {0.468, 2.4}]},
+   PlotLabel -> Style[Row[{"First breaking: ", Subscript["SU(2)", "I"], " \[Rule] ", Subscript["U(1)", "cust"], "   (", Subscript[it["m"], "ds"], " = ", ToString[N[mds]], " ", kmaxS, ")"}], 13, Black]];
 Export["figures/fig_first_breaking.pdf", fig];
 Export["figures/fig_first_breaking.png", fig, ImageResolution -> 200];
 Print["written figures/fig_first_breaking.pdf and .png"];

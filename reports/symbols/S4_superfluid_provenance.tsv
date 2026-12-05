@@ -1,0 +1,61 @@
+kind	letter	place	form	count
+Greek	chi	base	\chi	3
+Greek	chi	base	\chi^*	1
+Greek	chi	base	\chi^2	1
+Greek	Delta	base	\Delta	4
+Greek	Delta	base	\Delta_0	3
+Greek	Delta	base	\Delta^2	2
+Greek	Delta	base	\Delta_{\rm KS}	2
+Greek	epsilon	base	\epsilon_k	2
+Greek	Lambda	base	\Lambda	1
+Greek	mu	base	\mu_{\rm N}	6
+Greek	mu	base	\mu_{\rm KS}	3
+Greek	mu	base	\mu_{\rm N}^2	1
+Greek	pi	base	\pi^2	1
+Greek	xi	base	\xi^-_k	6
+Greek	xi	base	\xi^+_k	4
+Greek	xi	base	\xi^\mp_k	2
+Greek	zeta	base	\zeta_\downarrow	1
+Greek	zeta	base	\zeta_\uparrow	1
+sign	hbar	base	\hbar	1
+italic	c	base	c_{\rm s}	3
+italic	c	base	c_{\rm s}^2	3
+italic	c	base	\hat c^{(+)}_{\vec k,\downarrow}	1
+italic	c	base	\hat c^{(+)}_{\vec k,\uparrow}	1
+italic	c	base	\hat c^{(-)}_{-\vec k,\downarrow}	1
+italic	c	base	\hat c^{(-)}_{-\vec k,\uparrow}	1
+italic	c	base	c	1
+italic	d	base	d	5
+italic	E	base	E^+_k	5
+italic	E	base	E^-_k	5
+italic	E	base	E^\mp_k	1
+italic	G	base	G_{\rm pair}	6
+italic	k	base	k	2
+italic	k	base	k^2	2
+italic	k	base	\vec k	1
+italic	k	script	\int_k	7
+italic	k	script	\xi^-_k	6
+italic	k	script	E^+_k	5
+italic	k	script	E^-_k	5
+italic	k	script	\xi^+_k	4
+italic	k	script	\epsilon_k	2
+italic	k	script	\xi^\mp_k	2
+italic	k	script	E^\mp_k	1
+italic	k	script	\hat c^{(+)}_{\vec k,\downarrow}	1
+italic	k	script	\hat c^{(+)}_{\vec k,\uparrow}	1
+italic	k	script	\hat c^{(-)}_{-\vec k,\downarrow}	1
+italic	k	script	\hat c^{(-)}_{-\vec k,\uparrow}	1
+italic	k	script	\sum_{\vec k}	1
+italic	M	base	M^2	2
+italic	m	base	m_\star	4
+italic	m	base	m_\star^2	2
+italic	n	base	n_{\rm N}	5
+italic	P	base	P_{\rm E}	1
+italic	P	base	\hat P	1
+italic	V	base	V^{\rm CJT}_{\rm eff}	3
+italic	V	base	V^{\rm HS}_{\rm eff}	3
+italic	V	base	V^{\rm KS}_{\rm eff}	1
+mathsf	k	base	\mathsf k_{\max}	8
+mathsf	k	base	\mathsf k_{\rm F}	3
+mathsf	k	base	\mathsf k_{\max}^2	2
+mathsf	k	script	\int_0^{\mathsf k_{\max}}	1

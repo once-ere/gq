@@ -1,6 +1,6 @@
 # Task record of PROJECT gq
 Author: PROJECT gq (for Patrick Lee Nash, Ph.D.)
-Date: 5 December 2026, version 4
+Date: 5 December 2026, version 5
 
 ## 1. What this file is
 
@@ -39,20 +39,20 @@ article "Toward Quantum Gravity" by Patrick Lee Nash, Ph.D. (REVTeX 4.2), with a
 worked examples, supplementary documents, figures, a Data Availability statement, a cover letter and submission
 information; ask the author once, when the bibliography is written, whether his own papers are listed for credit.
 
-## 3. Status (5 December 2026, 07:30 UTC)
+## 3. Status (5 December 2026, 08:26 UTC)
 
 | item | status | files |
 |:--|:--|:--|
-| rule 8: MASTER provenance | done, version 7: the registry holds the symbols of every stage and of the manuscript; a program listed every letter of the mathematics of the manuscript, and seventeen kinds of places where one letter stood for two things were removed there. **Open:** the six earlier documents still use some of the old letters (Section 7, item 5) | `docs/MASTER_provenance.*` |
-| [7](i) Lord study | done, version 2, with its own provenance file | `docs/S7_Lord_gauge_theory.*`, `docs/S7_Lord_gauge_theory_provenance.*` |
+| rule 8: MASTER provenance | done, version 8: the registry holds the symbols of every stage and of the manuscript. A program lists every letter of the mathematics of the manuscript and of each document; the lists were read. In the manuscript seventeen kinds of places where one letter stood for two things were removed for version 7 and six more for version 8; the six earlier documents, their provenance files and their figures were brought into line for version 8. The first form of the program had a gap (it missed a letter next to another letter and the letters inside subscripts and superscripts); the gap was found and closed on the same day and is recorded in the MASTER provenance and in the provenance files | `docs/MASTER_provenance.*`, `code/python/manuscript_symbols.py`, `reports/symbols/`, `reports/manuscript/symbols_used.*` |
+| [7](i) Lord study | done, version 3 (version 3: unique letters, rule 8), with its own provenance file | `docs/S7_Lord_gauge_theory.*`, `docs/S7_Lord_gauge_theory_provenance.*` |
 | [7](ii) checks of Lord's Section 4 | done: 44 exact Wolfram checks, 17 Rust checks, all verdicts agree; the failing equations were read a second time from the scan | `code/wolfram/check_lord_part1.wls`, `check_lord_part2.wls`, `code/rust/lord_check` |
 | [7](iii) remember | done: Section 5 of this file, the handoff file, the memory note | |
 | [7](iv) dictionary | done, 8 exact checks | `code/wolfram/check_lord_dictionary.wls` |
-| [1]-[3], first part | done, version 5 (the check of the group is now called X1), with its own provenance file: dark spinor, group (with its structure as SL(2,C) combined with the group XXX of the task, check X1), potential, first breaking (three programs agree to 9 digits), zeugon, the pair and why the first breaking is needed for the pairing | `docs/S1_dark_sector.*`, `docs/S1_dark_sector_provenance.*` |
-| [4] and [5], first part | done, version 3, with its own provenance file: superfluid by HS, CJT and KS (gap $0.0943713$), effective potentials, phase-mode Lagrangian | `docs/S4_superfluid.*`, `docs/S4_superfluid_provenance.*` |
-| [7](v), [7](vi) | done, version 2 (with the definition of XXX by the author: the gauge group is SL(2,C) combined with XXX, which for this gauge group is the translations together with the compact group), with its own provenance file: full covariant derivative with all gauge fields and its covariance, field equation, square of the Dirac operator, energy-momentum tensors, Einstein's equations, the expanding universe, static balls, torsion (39 exact checks; Rust, Python and Wolfram agree to 8 digits; three figures) | `docs/S8_gravity.*`, `docs/S8_gravity_provenance.*` |
-| [3] and [6]: dark matter and dark energy | done (version 2, 5 December 2026: one bound is now printed by the program for the cutoff that the text quotes). Version 1 of the potential: three candidates for dark matter (cold gas of dark spinors, dark balls, the massive bosons of dark isospin), each with stated conditions; the zeugon is dark radiation; **no candidate for dark energy** (all vacuum energies negative). As the task prescribes, the potential was changed (version 2, one more quartic term, axial symmetry); its light axial mode, of mass exactly twice the mass parameter in the one-loop approximation, is a candidate for dark energy (compatible with the observations of 2026, with four stated costs: zero of the energy, a mass parameter of $4\times10^{-33}$ eV, a cutoff near the Planck mass, a starting angle near the top of the potential) or, with a larger mass, for dark matter | `docs/S6_dark_matter_dark_energy.*`, `docs/S6_dark_matter_dark_energy_provenance.*` |
-| [5], rest | done, version 2, with its own provenance file (5 December 2026): the field equation of the pair field in time and its linear form; the amplitude mode exactly at twice the gap, and the kinetic term of the amplitude, valid for slow changes only; the motion after a small disturbance (oscillation at twice the gap, decay like the inverse square root of the time); the masses given to the gauge boson of dark fermion number; the pairing strength from zeugon exchange, which for a weak coupling is far below the benchmark. Ten exact checks, three agreeing programs, three figures. One value of its first build was made up and is corrected; the full account is in its provenance file and in note D2 | `docs/S5_superfluid_modes.*`, `docs/S5_superfluid_modes_provenance.*`, `provenance/deviations/D2_made_up_value.*` |
+| [1]-[3], first part | done, version 6 (version 6: unique letters, rule 8; the check of the group is called X1 since version 5), with its own provenance file: dark spinor, group (with its structure as SL(2,C) combined with the group XXX of the task, check X1), potential, first breaking (three programs agree to 9 digits), zeugon, the pair and why the first breaking is needed for the pairing | `docs/S1_dark_sector.*`, `docs/S1_dark_sector_provenance.*` |
+| [4] and [5], first part | done, version 4 (version 4: unique letters, rule 8), with its own provenance file: superfluid by HS, CJT and KS (gap $0.0943713$), effective potentials, phase-mode Lagrangian | `docs/S4_superfluid.*`, `docs/S4_superfluid_provenance.*` |
+| [7](v), [7](vi) | done, version 3 (version 3: unique letters, rule 8, and two faults of the printed form repaired; since version 2 with the definition of XXX by the author: the gauge group is SL(2,C) combined with XXX, which for this gauge group is the translations together with the compact group), with its own provenance file: full covariant derivative with all gauge fields and its covariance, field equation, square of the Dirac operator, energy-momentum tensors, Einstein's equations, the expanding universe, static balls, torsion (39 exact checks; Rust, Python and Wolfram agree to 8 digits; three figures) | `docs/S8_gravity.*`, `docs/S8_gravity_provenance.*` |
+| [3] and [6]: dark matter and dark energy | done (version 3, 5 December 2026: unique letters, rule 8; version 2: one bound is now printed by the program for the cutoff that the text quotes). Version 1 of the potential: three candidates for dark matter (cold gas of dark spinors, dark balls, the massive bosons of dark isospin), each with stated conditions; the zeugon is dark radiation; **no candidate for dark energy** (all vacuum energies negative). As the task prescribes, the potential was changed (version 2, one more quartic term, axial symmetry); its light axial mode, of mass exactly twice the mass parameter in the one-loop approximation, is a candidate for dark energy (compatible with the observations of 2026, with four stated costs: zero of the energy, a mass parameter of $4\times10^{-33}$ eV, a cutoff near the Planck mass, a starting angle near the top of the potential) or, with a larger mass, for dark matter | `docs/S6_dark_matter_dark_energy.*`, `docs/S6_dark_matter_dark_energy_provenance.*` |
+| [5], rest | done, version 3 (version 3: unique letters, rule 8), with its own provenance file (5 December 2026): the field equation of the pair field in time and its linear form; the amplitude mode exactly at twice the gap, and the kinetic term of the amplitude, valid for slow changes only; the motion after a small disturbance (oscillation at twice the gap, decay like the inverse square root of the time); the masses given to the gauge boson of dark fermion number; the pairing strength from zeugon exchange, which for a weak coupling is far below the benchmark. Ten exact checks, three agreeing programs, three figures. One value of its first build was made up and is corrected; the full account is in its provenance file and in note D2 | `docs/S5_superfluid_modes.*`, `docs/S5_superfluid_modes_provenance.*`, `provenance/deviations/D2_made_up_value.*` |
 | [8] | done (5 December 2026), pushed. The manuscript "Toward Quantum Gravity" for Physical Review D: REVTeX 4.2, two columns, table of contents, thirteen sections, a Data Availability statement, an AI use disclosure, four appendices (Definitions, Symbols, Worked examples, The computer checks), eleven figures, eleven tables, 52 references. Every number is put in by a program from the output of a program. With it: its provenance file (all 32 programs with their outputs, every number with its source), the folder of the files to upload, a cover letter and a file of submission information, each with a provenance file. **Not submitted:** the author does that | `manuscript/toward_quantum_gravity.*`, `manuscript/toward_quantum_gravity_provenance.*`, `manuscript/src/`, `manuscript/submission/`, `manuscript/cover_letter.*`, `manuscript/cover_letter_provenance.*`, `manuscript/submission_information.*`, `manuscript/submission_information_provenance.*`, `reports/manuscript/` |
 
 ## 4. Decisions made, and why
@@ -120,8 +120,14 @@ information; ask the author once, when the bibliography is written, whether his 
     of a unit bi-quaternion, a translation and a compact transformation; frame indices are $I,J,K,L$ and coordinate
     indices $\mu,\nu,\rho,\kappa,\lambda$ only; the four-momentum of a fluctuation is sans-serif $\mathsf p$; the
     strength of a contact potential is $V_{\rm c}$; Euler's gamma function is $\Gamma_{\rm Euler}$; the curvature of the
-    effective potential of the pair field is $V''_{\rm eff}$. The full list is at the end of Section 6 of the MASTER
-    provenance.
+    effective potential of the pair field is $V''_{\rm eff}$. Added for version 8 of the MASTER provenance: when a
+    formula needs more indices, primes; Lord's objects carry the label Lord ($S_{\rm Lord}$, $L_{\rm Lord}$, and so on);
+    the components of a pseudospin are numbered; a squared length of an order parameter is written with bars. The
+    full list is at the end of Section 6 of the MASTER provenance.
+17. **The list of letters must be complete, and it was not at first.** The program that lists the letters missed, in
+    its first form, an italic letter next to another letter and the letters inside subscripts and superscripts. Found
+    and closed on 5 December 2026; six places in the manuscript had escaped it. Recorded in the MASTER provenance
+    (end of its Section 6) and in the provenance files.
 
 ## 5. What must be remembered about Lord's paper
 
@@ -132,17 +138,17 @@ norm 1), its complex conjugate $\tilde{\mathbf g}$, its matrix $M_{\rm LL}(\math
 $M_{\rm LL}(\mathbf e_j)=-i\sigma_j$), $\mathsf S_{\rm LL}(\mathbf g)={\rm diag}(M_{\rm LL}(\tilde{\mathbf g}),M_{\rm LL}(\mathbf g))$ and
 $[\mathsf L_{\rm LL}(\mathbf g)]_{\mu\nu}=\tfrac12{\rm tr}(\sigma_\mu M_{\rm LL}(\mathbf g)\sigma_\nu M_{\rm LL}(\mathbf g)^\dagger)$.
 
-1. **Conventions.** Lord's metric and Dirac matrices are those of gq; his $\gamma^5=-\gamma^{\rm ch}_{\rm LL}$; his Levi-Civita symbol
+1. **Conventions.** Lord's metric and Dirac matrices are those of gq; his fifth matrix is $\gamma^5_{\rm Lord}=-\gamma^{\rm ch}_{\rm LL}$; his Levi-Civita symbol
    is $+1$ at lower $0123$; his affine connection $\Gamma_{\mu\nu}{}^\rho$ has the derivative as second lower index; his curvature
    has the opposite sign to Misner, Thorne and Wheeler.
-2. **Dictionary.** Lord's $S=M_{\rm LL}(\tilde{\mathbf g})$; ${\rm diag}(S,(S^\dagger)^{-1})=\mathsf S_{\rm LL}(\mathbf g)$; his change of representation
-   is the turning of a frame of M31 by $\tilde{\mathbf g}$; his $\Lambda_\nu{}^\mu$ for $L=M_{\rm LL}(\tilde{\mathbf h})$ is
+2. **Dictionary.** Lord's matrix $S_{\rm Lord}=M_{\rm LL}(\tilde{\mathbf g})$; ${\rm diag}(S_{\rm Lord},(S_{\rm Lord}^\dagger)^{-1})=\mathsf S_{\rm LL}(\mathbf g)$; his change of representation
+   is the turning of a frame of M31 by $\tilde{\mathbf g}$; the coefficient that he writes $\Lambda_\nu{}^\mu$, for his matrix $L_{\rm Lord}=M_{\rm LL}(\tilde{\mathbf h})$, is
    $[\mathsf L_{\rm LL}(\mathbf h)]_{\mu\nu}$; on the spinor charges of the super-loop $\mathbf g$ acts by $M_{\rm LL}(\mathbf g)$.
-3. **Corrected equations of Section 4.** [4.14], [4.31]: inhomogeneous term $+(d\mathsf S)\mathsf S^{-1}$ (printed with the opposite
+3. **Corrected equations of Section 4** (in Lord's own letters where his print is named). [4.14], [4.31]: inhomogeneous term $+(d\mathsf S)\mathsf S^{-1}$ (printed with the opposite
    sign), with the transformed derivative. [4.16], [4.32]: coefficient $1/(4g)$ (printed $1/g$); [4.16] needs three inverse
    Lorentz factors. [4.20]: $C_{ba}{}^e=2ga_{ab}{}^e+\tfrac14{\rm tr}[(d_a\gamma_b)\gamma^e]$ (printed $g$ and $\tfrac12$). [4.23]: extra term
    $(\Lambda^{-1})_a{}^f{\rm tr}[\gamma_b{}^e(d_fL)L^{-1}]$. [4.38]: index misprint. [4.48]: spinor curvature
-   $\tfrac14R_{\mu\nu\alpha\beta}\gamma^{\alpha\beta}$ (printed $\tfrac12$). [4.51]: right side has the opposite sign. The local Pauli matrices
+   $\tfrac14R^{\rm Lord}_{\mu\nu\rho\kappa}\gamma^{\rho\kappa}_{\rm Lord}$ (printed with $\tfrac12$). [4.51]: right side has the opposite sign. The local Pauli matrices
    must be the matrices of a frame (Lord allows arbitrary Hermitian matrices). Slips that change nothing: indices in the
    parenthesis of [4.12], on the right of [4.14] and in the first term of [4.37]; signs in the first line of [4.25]. All
    else in Sections 1 and 4 holds as printed.
@@ -166,8 +172,5 @@ field (gap). $\mu_{\rm N}$: chemical potential. $\mathsf k_{\max}$: momentum cut
 3. Whether his own published papers are listed in the bibliography. Asked on 5 December 2026, when the bibliography
    was written; not answered yet. Until he answers they are not listed, and the assistant does not search for them.
 4. Whether he accepts the section "AI use disclosure" of the manuscript as written (Section 4, decision 13).
-5. **The next piece of work (rule 8):** the six earlier documents still use some of the letters that were changed in
-   the manuscript (the frame index $M$, $\phi$ and $\chi$ for two-component spinors, the triple with $M$, $V''$, and
-   others). Each defines its letters where it uses them, so nothing in them is wrong, but the rule asks for unique
-   symbols everywhere. To do: the same survey and the same changes in each of the six, with new version numbers and
-   notes; then rebuild and push.
+5. (Done on 5 December 2026: rule 8 in the six earlier documents. They, their provenance files and their figures use
+   the letters of the registry, version 8 of the MASTER provenance. Nothing is open here.)
