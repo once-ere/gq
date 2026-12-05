@@ -1,0 +1,21 @@
+We ask how far a quantized fermion field, the gauge principle and the condensates of that field carry toward a quantum
+theory that contains gravitation, in a setting small enough for every statement to be checked by a computer program.
+Flat space-time is the space M31 of the Hermitian bi-quaternions. Its Lorentz group $\mathrm{SL}(2,\mathbb{C})$ is the
+group of the unit bi-quaternions, which lies inside the Moufang loop of the unit bi-octonions, the Lorentz super-loop;
+the eight remaining directions of that loop turn as an isospin doublet of spinors. The hypothesis that these
+directions are realized as an isodoublet of anticommuting Dirac fields defines the dark spinor, a field without
+charges of the Standard Model. Its gauge group is
+$\mathrm{SL}(2,\mathbb{C})\ltimes[\mathbb{R}^{3,1}\times\mathrm{SU}(2)_{\mathrm{I}}\times\mathrm{U}(1)_{\mathrm{N}}]$.
+Making $\mathrm{SL}(2,\mathbb{C})$ local reproduces E. A. Lord's gauge derivation of general relativity; ten of its
+printed relations are corrected here by exact computer algebra. With a Lagrangian the theory is that of Einstein and
+Cartan, and torsion leaves the contact term
+$+\tfrac{3}{16}\kappa_{\mathrm{E}}\,\mathcal{J}_{\mathrm{ax}}^{I}\,\mathcal{J}_{\mathrm{ax}\,I}$. A quartic
+self-interaction breaks $\mathrm{SU}(2)_{\mathrm{I}}$ to a custodial $\mathrm{U}(1)$ whose massless gauge boson, the
+zeugon, attracts the two members of the doublet into pairs of spin zero. Their condensation into a superfluid is
+treated by the methods of Hubbard and Stratonovich, of Cornwall, Jackiw and Tomboulis, and of Kohn and Sham, which
+agree. We compute the motion of the pair field, the masses given to the gauge bosons, the expanding universe filled
+with the superfluid, and static balls with the largest mass $1.24\,M_{\mathrm{Pl}}^3/\mathsf{k}_{\max}^2$
+($\mathsf{k}_{\max}$: the momentum cutoff). All vacuum energies of the first potential are negative. A second
+potential has a light axial mode of twice the mass parameter of the dark spinor; for a cutoff near the Planck mass it
+acts as thawing dark energy, compatible with the surveys of 2026 at stated costs. The gravitational field itself is
+not quantized here; what is classical and what is quantum is stated for every result.

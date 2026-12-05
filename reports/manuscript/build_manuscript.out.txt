@@ -1,0 +1,32 @@
+684 aliases; table: reports/manuscript/numbers_registry.tsv
+manuscript_make: wrote manuscript/toward_quantum_gravity.tex from 6 source parts
+manuscript_make: 584 numbers put in (506 different aliases); no decimal number is typed by hand
+manuscript_make: table of the numbers: reports/manuscript/numbers_used.tsv
+build_manuscript: manuscript/toward_quantum_gravity.pdf (38 pages, 0 overfull-box warnings)
+tex2md: wrote manuscript/toward_quantum_gravity.md: 13 sections, 4 appendices, 129 displayed equations, 11 figures, 11 tables, 52 references; all 112 labels have the numbers that LaTeX gave them
+manuscript_submission: wrote manuscript/submission/toward_quantum_gravity.tex (list of references put in) and 11 figures:
+    fig01.pdf  <-  figures/ms_first_breaking.pdf
+    fig02.pdf  <-  figures/ms_superfluid_potentials.pdf
+    fig03.pdf  <-  figures/ms_amplitude_kernel.pdf
+    fig04.pdf  <-  figures/ms_gap_oscillation.pdf
+    fig05.pdf  <-  figures/ms_zeugon_pairing.pdf
+    fig06.pdf  <-  figures/ms_flrw_superfluid.pdf
+    fig07.pdf  <-  figures/ms_mass_radius.pdf
+    fig08.pdf  <-  figures/ms_ball_profile.pdf
+    fig09.pdf  <-  figures/ms_dark_energy_w.pdf
+    fig10.pdf  <-  figures/ms_w0_wa.pdf
+    fig11.pdf  <-  figures/ms_axial_start.pdf
+manuscript_submission: table of the files: reports/manuscript/submission_files.tsv
+build_manuscript: manuscript/submission compiles by itself (38 pages, the same as the manuscript); files:
+    fig01.pdf
+    fig02.pdf
+    fig03.pdf
+    fig04.pdf
+    fig05.pdf
+    fig06.pdf
+    fig07.pdf
+    fig08.pdf
+    fig09.pdf
+    fig10.pdf
+    fig11.pdf
+    toward_quantum_gravity.tex

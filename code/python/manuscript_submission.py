@@ -12,6 +12,9 @@ WHY
                                      in (the content of the .bbl file) and with the
                                      figures called fig01.pdf, fig02.pdf, ...
         fig01.pdf ... fig11.pdf      the figures, in the order in which they appear.
+    It also writes reports/manuscript/submission_files.tsv: each file of the folder,
+    what it is made from, its size and its SHA-256 fingerprint; and the same table as
+    submission_files.txt, without tab characters, for printing in a document.
     Nothing else is changed: the text, the equations and the numbers are those of
     manuscript/toward_quantum_gravity.tex.  The script build_manuscript.sh compiles
     the folder by itself afterwards and compares the number of pages.
@@ -25,6 +28,7 @@ USE
 """
 from __future__ import annotations
 
+import hashlib
 import re
 import shutil
 import sys
@@ -36,6 +40,7 @@ TEX = ROOT / "manuscript" / f"{NAME}.tex"
 BBL = ROOT / "manuscript" / f"{NAME}.bbl"
 GRAPHICS = re.compile(r"(\\includegraphics(?:\[[^\]]*\])?)\{(figures/[A-Za-z0-9_]+\.pdf)\}")
 BIBLIOGRAPHY = "\\bibliography{" + NAME + "}"
+TABLE = ROOT / "reports" / "manuscript" / "submission_files.tsv"
 
 
 def main() -> int:
@@ -81,6 +86,19 @@ def main() -> int:
           f"and {len(figures)} figures:")
     for target, source in figures:
         print(f"    {target}  <-  {source}")
+    rows = [(f"{NAME}.tex", f"manuscript/{NAME}.tex, with the list of references of manuscript/{NAME}.bbl put in")]
+    rows += [(target, f"{source} (Figure {n})") for n, (target, source) in enumerate(figures, start=1)]
+    TABLE.parent.mkdir(parents=True, exist_ok=True)
+    lines = []
+    with TABLE.open("w", encoding="utf-8") as fh:
+        fh.write("file of the folder\tmade from\tbytes\tsha256\n")
+        for name, origin in rows:
+            data = (folder / name).read_bytes()
+            digest = hashlib.sha256(data).hexdigest()
+            fh.write(f"{name}\t{origin}\t{len(data)}\t{digest}\n")
+            lines.append(f"{name}\n    made from: {origin}\n    {len(data)} bytes, sha256 {digest}\n")
+    TABLE.with_suffix(".txt").write_text("".join(lines), encoding="utf-8")
+    print(f"manuscript_submission: table of the files: {TABLE.relative_to(ROOT)}")
     return 0
 
 

@@ -32,9 +32,9 @@ fingerprint each time it is made again, although its content stays the same.
 <!-- GQ:HASH docs/S8_gravity.md docs/S8_gravity.tex reports/gravity/flrw_wolfram.tsv reports/gravity/coupling_wolfram.tsv reports/gravity/metrics_wolfram.tsv reports/gravity/torsion_wolfram.tsv reports/gravity/results_rust.tsv reports/gravity/results_python.tsv reports/gravity/results_wolfram.tsv reports/gravity/eos_table_rust.tsv reports/gravity/flrw_superfluid_rust.tsv reports/gravity/tov_sequence_rust.tsv reports/gravity/tov_profile_rust.tsv -->
 ```
 docs/S8_gravity.md   (218791 bytes)
-    sha256 31aeef00a5f1623afef8726cf9d798521a5b55f8ea015815367bac2ff0f2b0e6
+    sha256 f6644b091ebe651371558974c42301ffa543c5645ebc7a4871b874500b3d68b5
 docs/S8_gravity.tex   (229208 bytes)
-    sha256 6418060ce60be7a6618160b6d4858741ed9c39ddba8c348d6ca4df58507146cf
+    sha256 8e1a15e369aa2b08b770908432e742d4c2c530199864f35e96705841805bec0e
 reports/gravity/flrw_wolfram.tsv   (537 bytes)
     sha256 6abe91ebf861b1433ec730073219adc90b1f78637dd25609ebfb5afe84c60c64
 reports/gravity/coupling_wolfram.tsv   (1725 bytes)
@@ -542,7 +542,7 @@ Execution record of the program `gravity_flrw_wolfram`:
 program         gravity_flrw_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/check_gravity_flrw.wls
-started (UTC)   2026-12-05T07:05:39Z
+started (UTC)   2026-12-05T07:22:24Z
 run time        1 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    6
@@ -800,8 +800,8 @@ Execution record of the program `gravity_coupling_wolfram`:
 program         gravity_coupling_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/check_gravity_coupling.wls
-started (UTC)   2026-12-05T07:05:40Z
-run time        3 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T07:22:25Z
+run time        2 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    12
 output sha256   48ddaf11d3ea51329cd6cdce3a0b5a3d616316b36bda5037189b5b6f3080d968
@@ -1008,7 +1008,7 @@ Execution record of the program `gravity_metrics_wolfram`:
 program         gravity_metrics_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/check_gravity_metrics.wls
-started (UTC)   2026-12-05T07:05:43Z
+started (UTC)   2026-12-05T07:22:27Z
 run time        2 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    10
@@ -1227,8 +1227,8 @@ Execution record of the program `torsion_wolfram`:
 program         torsion_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/check_torsion.wls
-started (UTC)   2026-12-05T07:05:45Z
-run time        1 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T07:22:29Z
+run time        2 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    14
 output sha256   4f5cd05bc42a46b8b32e5035b16c6b17bf204b8d364579d6cc27dba22435c07b
@@ -1906,8 +1906,8 @@ Execution record of the program `gravity_rust`:
 program         gravity_rust
 language        Rust
 command         cd code/rust/gravity && timeout -k 10 360 cargo run --release -q
-started (UTC)   2026-12-05T07:05:46Z
-run time        4 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T07:22:31Z
+run time        3 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    85
 output sha256   5e50d9ad1de5f7487d517d4706dc4eb9b8ab694da845a923f98f96060fcdf42b
@@ -2349,8 +2349,8 @@ Execution record of the program `gravity_python`:
 program         gravity_python
 language        Python
 command         timeout -k 10 360 python3 code/python/gravity.py
-started (UTC)   2026-12-05T07:05:50Z
-run time        2 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T07:22:34Z
+run time        3 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    54
 output sha256   09fca6654e49176e0d68f6298db0d2b7c6a5fff72450b106da48f0748a6a44da
@@ -2608,7 +2608,7 @@ Execution record of the program `gravity_wolfram`:
 program         gravity_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/gravity.wls
-started (UTC)   2026-12-05T07:05:52Z
+started (UTC)   2026-12-05T07:22:37Z
 run time        6 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    28

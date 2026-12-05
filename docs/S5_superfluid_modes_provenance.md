@@ -36,9 +36,9 @@ changes its fingerprint each time it is made again, although its content stays t
 <!-- GQ:HASH docs/S5_superfluid_modes.md docs/S5_superfluid_modes.tex reports/modes/results_rust.tsv reports/modes/kernel_rust.tsv reports/modes/quench_rust.tsv reports/modes/quench_small_rust.tsv reports/modes/zeugon_rust.tsv reports/modes/results_python.tsv reports/modes/checks_wolfram.tsv reports/modes/results_wolfram.tsv -->
 ```
 docs/S5_superfluid_modes.md   (121035 bytes)
-    sha256 57b8d08870a615812001612ffb7b48f97bf80abc3e3594bea7e5dcfbab9a97bf
+    sha256 c583cb011fef5664e1d8838ff2f1191ab5d89ce9123a044c9f0e9a7303eba14b
 docs/S5_superfluid_modes.tex   (126482 bytes)
-    sha256 c46b2c9c2c66a531609ad6f9cf0163de3cf5b7e05a91cf9ddb3076170a14dd1d
+    sha256 1ffba9b17cb3a115ddbebe8ee056fa56bfa2df6d9ad7502d4f2438af9cf02b4e
 reports/modes/results_rust.tsv   (6135 bytes)
     sha256 d50e009d7c0ff17d0d58173cdb8354a5a405859d7c18c6e79a199fde8302db72
 reports/modes/kernel_rust.tsv   (4421 bytes)
@@ -1070,7 +1070,7 @@ Execution record of the program `modes_rust`:
 program         modes_rust
 language        Rust
 command         cd code/rust/modes && timeout -k 10 360 cargo run --release -q
-started (UTC)   2026-12-05T07:06:48Z
+started (UTC)   2026-12-05T07:23:32Z
 run time        10 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    82
@@ -1426,7 +1426,7 @@ Execution record of the program `modes_python`:
 program         modes_python
 language        Python
 command         timeout -k 10 360 python3 code/python/modes.py
-started (UTC)   2026-12-05T07:06:58Z
+started (UTC)   2026-12-05T07:23:42Z
 run time        2 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    38
@@ -1698,7 +1698,7 @@ Execution record of the program `modes_wolfram`:
 program         modes_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/modes.wls
-started (UTC)   2026-12-05T07:07:00Z
+started (UTC)   2026-12-05T07:23:44Z
 run time        5 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    24
@@ -1943,8 +1943,8 @@ Execution record of the program `torsion_wolfram`:
 program         torsion_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/check_torsion.wls
-started (UTC)   2026-12-05T07:05:45Z
-run time        1 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T07:22:29Z
+run time        2 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    14
 output sha256   4f5cd05bc42a46b8b32e5035b16c6b17bf204b8d364579d6cc27dba22435c07b

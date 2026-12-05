@@ -14,7 +14,15 @@ WHAT IT DOES
     and writes
         manuscript/toward_quantum_gravity.md     the same text in Markdown, with the
                                                  mathematics in LaTeX notation
-                                                 ($...$ in a line, $$...$$ displayed).
+                                                 ($...$ in a line, $$...$$ displayed),
+        reports/manuscript/abstract.txt          the abstract alone, in the same notation
+                                                 (for the submission form of the journal),
+        reports/manuscript/build_summary.tsv     the counts of the build: pages of the
+                                                 PDF, sections, equations, figures,
+                                                 tables, references, numbers put in by
+                                                 a program, exact checks; and the same
+                                                 as build_summary.txt, without tab
+                                                 characters, for printing in a document.
 
 HOW THE NUMBERS ARE KEPT EQUAL TO THOSE OF THE PDF
     The program counts sections, equations, tables and figures itself, by the rules of
@@ -45,6 +53,10 @@ TEX = ROOT / "manuscript" / f"{NAME}.tex"
 AUX = ROOT / "build" / "latex" / NAME / f"{NAME}.aux"
 BIB = ROOT / "manuscript" / f"{NAME}.bib"
 OUT = ROOT / "manuscript" / f"{NAME}.md"
+LOG = ROOT / "build" / "latex" / NAME / f"{NAME}.log"
+USED = ROOT / "reports" / "manuscript" / "numbers_used.tsv"
+ABSTRACT = ROOT / "reports" / "manuscript" / "abstract.txt"
+SUMMARY = ROOT / "reports" / "manuscript" / "build_summary.tsv"
 WIDTH = 118
 
 ROMAN = ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII", "XIV", "XV",
@@ -470,8 +482,9 @@ class Converter:
 
         i = f.index("\\begin{abstract}") + len("\\begin{abstract}")
         abstract = f[i: f.index("\\end{abstract}")]
+        self.abstract = self.wrap(self.inline(abstract))
         return [f"# {arg('title')}", arg("author"), arg("affiliation"), f"(Dated: {arg('date')})",
-                "## Abstract", self.wrap(self.inline(abstract))]
+                "## Abstract", self.abstract]
 
     def assemble(self) -> str:
         toc = ["## Contents", "\n".join(("- " if level == 1 else "  - ") + text for level, text in self.toc)]
@@ -590,6 +603,32 @@ def format_entry(kind: str, f: dict[str, str]) -> str:
     raise ConversionError(f"a kind of reference that the program does not know: {kind} {sorted(f)}")
 
 
+def write_summary(conv: Converter) -> None:
+    """The counts of the build, each from the file that a program wrote."""
+    pages = re.search(r"Output written on .*?\((\d+) pages", LOG.read_text(encoding="utf-8", errors="replace"), flags=re.S)
+    used = USED.read_text(encoding="utf-8").strip().split("\n")[1:] if USED.exists() else []
+    checks = [r.split("\t")[4] for r in used if r.split("\t")[2] == "nckexact"]
+    rows = [
+        ("pages of the PDF", pages.group(1) if pages else "not found", "the line 'Output written on' of the LaTeX log"),
+        ("sections", str(conv.nmain), "counted by tex2md.py"),
+        ("appendices", str(conv.sec), "counted by tex2md.py"),
+        ("displayed equations", str(conv.neq), "counted by tex2md.py"),
+        ("figures", str(conv.fig), "counted by tex2md.py"),
+        ("tables", str(conv.tab), "counted by tex2md.py"),
+        ("references", str(len(conv.cites)), "the entries \\bibcite of the .aux file"),
+        ("labels compared with the numbers of LaTeX", str(len(conv.used_labels)), "tex2md.py; all agree, or nothing is written"),
+        ("numbers put into the text by a program", str(len(used)), "the rows of reports/manuscript/numbers_used.tsv"),
+        ("exact checks named in the manuscript", checks[0] if checks else "not found", "the alias nckexact of numbers_used.tsv"),
+    ]
+    with SUMMARY.open("w", encoding="utf-8") as fh:
+        fh.write("quantity\tvalue\twhere it comes from\n")
+        for row in rows:
+            fh.write("\t".join(row) + "\n")
+    width = max(len(row[0]) for row in rows)
+    SUMMARY.with_suffix(".txt").write_text(
+        "".join(f"{row[0]:<{width}}  {row[1]:>5}   ({row[2]})\n" for row in rows), encoding="utf-8")
+
+
 def main() -> int:
     for path in (TEX, AUX, BIB):
         if not path.exists():
@@ -602,6 +641,9 @@ def main() -> int:
         print(f"tex2md: {error}\ntex2md: nothing was written", file=sys.stderr)
         return 1
     OUT.write_text(text, encoding="utf-8")
+    ABSTRACT.parent.mkdir(parents=True, exist_ok=True)
+    ABSTRACT.write_text(conv.abstract + "\n", encoding="utf-8")
+    write_summary(conv)
     print(f"tex2md: wrote {OUT.relative_to(ROOT)}: {conv.nmain} sections, {conv.sec} appendices, {conv.neq} displayed "
           f"equations, {conv.fig} figures, {conv.tab} tables, {len(conv.cites)} references; "
           f"all {len(conv.used_labels)} labels have the numbers that LaTeX gave them")

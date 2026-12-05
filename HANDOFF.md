@@ -1,6 +1,6 @@
 # Handoff of PROJECT gq: how to continue
 Author: PROJECT gq (for Patrick Lee Nash, Ph.D.)
-Date: 5 December 2026, version 3
+Date: 5 December 2026, version 4
 
 ## 1. The first things to know
 
@@ -41,17 +41,17 @@ quote at most a short phrase.
 
 | item of the task | state | files |
 |:--|:--|:--|
-| rule 8: registry of symbols | done (version 6) | `docs/MASTER_provenance.*` |
+| rule 8: registry of symbols | done (version 7, with the symbols of the manuscript); open: the six earlier documents still use some letters that were changed in the manuscript (Section 5.4) | `docs/MASTER_provenance.*` |
 | [7](i)-(iv): Lord's paper | done, version 2, with its provenance file | `docs/S7_Lord_gauge_theory.*`, `docs/S7_Lord_gauge_theory_provenance.*` |
-| [1]-[3], first part: dark spinor, group, potential, first breaking, the pair | done, version 4, with its provenance file | `docs/S1_dark_sector.*`, `docs/S1_dark_sector_provenance.*` |
+| [1]-[3], first part: dark spinor, group, potential, first breaking, the pair | done, version 5, with its provenance file | `docs/S1_dark_sector.*`, `docs/S1_dark_sector_provenance.*` |
 | [4], [5] first part: the superfluid by three methods | done, version 3, with its provenance file | `docs/S4_superfluid.*`, `docs/S4_superfluid_provenance.*` |
 | [7](v)-(vi): coupling to gravity | done, version 2 (with the author's definition of XXX), with its provenance file | `docs/S8_gravity.*`, `docs/S8_gravity_provenance.*` |
-| [3], [6]: dark matter and dark energy | done, version 1, with its provenance file (results: Section 4.6) | `docs/S6_dark_matter_dark_energy.*`, `docs/S6_dark_matter_dark_energy_provenance.*` |
+| [3], [6]: dark matter and dark energy | done, version 2, with its provenance file (results: Section 4.6) | `docs/S6_dark_matter_dark_energy.*`, `docs/S6_dark_matter_dark_energy_provenance.*` |
 | [5], rest | done, version 2, with its provenance file (field equation of the pair field in time, amplitude mode, gauge bosons in the superfluid, strength of the pairing; results in Section 4.7) | `docs/S5_superfluid_modes.*`, `docs/S5_superfluid_modes_provenance.*` |
-| [8]: the manuscript | not started (Section 5.3) | |
+| [8]: the manuscript | done and pushed (Section 5.3): manuscript, its provenance file, the folder of the files to upload, cover letter and submission information with their provenance files. Not submitted: the author does that | `manuscript/`, `reports/manuscript/` |
 | incidents | two runs exceeded 360 seconds (notes T1, T2, each with a handoff); one deviation from rule 0 (note D1); one value written without a computation, with a false statement about it (note D2), after which the assistant paused as rule 2 requires; the owner ended the pause 41 minutes later (Section 8, item 4) | `provenance/timeouts/`, `provenance/deviations/` |
 
-All 26 programs of the repository are executed by `code/scripts/run_all.sh` (about two minutes), which records each
+All 32 programs of the repository are executed by `code/scripts/run_all.sh` (about two and a half minutes), which records each
 execution in `reports/runs/`. All documents are rebuilt by `code/scripts/build_all.sh`.
 
 ## 3. What must be remembered about Lord's paper
@@ -193,22 +193,47 @@ label of a pair state of the superfluid is $\ell$, the weight of a pair state is
 the project) and the density of states at the Fermi surface is $\mathsf D_{\rm F}$; the programs print these under their own names
 (`W`, `N_F`).
 
-**5.3 The manuscript (item [8]).** REVTeX 4.2, class options `aps,prd,twocolumn,superscriptaddress,nofootinbib,floatfix,
+**5.3 The manuscript (item [8]). Done.** REVTeX 4.2, class options `aps,prd,twocolumn,superscriptaddress,nofootinbib,floatfix,
 longbibliography`; title "Toward Quantum Gravity"; author Patrick Lee Nash, Ph.D.; affiliation placeholder "PROJECT
-QuantumGravity"; never his postal or e-mail address. Appendices "Definitions" and "Symbols"; worked examples of every
-object; complete in itself; a Supplemental Material sentence and a Data Availability statement are the only places that
-mention other files; cover letter and submission information as `.md`, `.tex`, `.pdf`. Ask the author once, when the
-bibliography is written, whether his own papers are listed. Never log in to the journal's server and never submit.
+QuantumGravity"; never his postal or e-mail address. How it is made, and how to change it:
 
-**5.4 Housekeeping.** Done up to version 6 of the MASTER provenance (the symbols of every finished stage are in its
-registry). Still to do with the manuscript: add the symbols that the manuscript introduces; bring the task record and
-this file up to date; rebuild; push.
+1. The text is in six source parts, `manuscript/src/part1_front_algebra.tex` to `part6_appendices.tex`. They contain
+   no number: a number is named by a placeholder of the form `\gqnum{NAME}{FORMAT}` and a table that a program builds
+   by `\gqtable{NAME}`. The names are defined in `code/python/manuscript_numbers.py`, each with the row of a result
+   table it is read from.
+2. `code/scripts/build_manuscript.sh` reads the numbers, assembles `manuscript/toward_quantum_gravity.tex` (it stops
+   if a decimal number is typed by hand), compiles the PDF with BibTeX, makes the Markdown form with `tex2md.py` (it
+   stops if a label has another number than in the PDF, or if it meets a LaTeX construct that it does not know), and
+   makes and test-compiles the folder `manuscript/submission/`.
+3. Never edit `manuscript/toward_quantum_gravity.tex`, `.md` or the files of `manuscript/submission/` by hand.
+4. `build_all.sh` builds the manuscript first and skips its Markdown form, which is not a master.
+5. The figures of the manuscript are `figures/ms_*.pdf`, drawn by `code/wolfram/manuscript_figures.wls` from the
+   result tables. Look at each figure as an image after any change.
+6. After a change of the text run `python3 code/python/manuscript_symbols.py` and read its list: no letter may stand
+   for two things (rule 8).
+
+What remains is for the author: to read and review everything, to complete his affiliation and the version of the AI
+tool, to decide whether his own papers are listed, to complete the cover letter, and to submit. The file
+`manuscript/submission_information.md` lists these. The assistant never logs in to the journal's server and never
+submits.
+
+**5.4 The next piece of work: rule 8 in the six earlier documents.** The survey of the letters was made for the
+manuscript. The documents on the dark sector, the superfluid, its motion, dark matter and dark energy, Lord's paper and
+gravity still use some of the letters that were changed (the frame index $M$ in the contortion; $\phi$, $\chi$ for
+two-component spinors; the triple $(M,\mathsf a,\mathsf U)$; a step function $\theta$; $V''$; the indices $\alpha\beta$ and
+$PQ$ in the account of Lord's paper; and others of the list at the end of Section 6 of the MASTER provenance). To do,
+one document at a time: list its letters (the survey program reads a LaTeX file; the documents have one each), change
+the letters as in the manuscript, raise the version, add a note to its section on corrections and to its provenance
+file, rebuild, look at the pages, push. Then remove item 6 from Section 8 of the MASTER provenance.
+
+**5.5 Housekeeping.** Done: MASTER provenance version 7; this file and the task record up to date.
 
 ## 6. Commands
 
 ```
 code/scripts/run_all.sh                              # run all programs, record the executions (about 1 minute)
-code/scripts/build_all.sh                            # rebuild every document (.md -> .tex -> .pdf)
+code/scripts/build_all.sh                            # rebuild the manuscript and every document (.md -> .tex -> .pdf)
+code/scripts/build_manuscript.sh                     # the manuscript alone: numbers, .tex, .pdf, .md, folder to upload
 code/scripts/build_doc.sh docs/NAME.md               # one document; fills the program listings first
 code/scripts/wolfram_run.sh code/wolfram/FILE.wls    # the ONLY way to start a Wolfram program
 (cd code/rust/CRATE && cargo run --release)          # each crate has its own [workspace] section
@@ -235,6 +260,13 @@ program: `run_all.sh`, then `build_all.sh`, then commit and push.
    to the internet); the file is written all the same.
 7. Python has no numerical packages installed and nothing may be downloaded without the owner's permission: the Python
    programs use the standard library only.
+8. The site of the journal (`journals.aps.org`) answers automated access with a check. Do not try to pass it; use what a
+   search tool reports and say so. The site of the subject headings (`physh.org`) can be read: each heading has a page
+   that lists the headings below it.
+9. The build tool of Rust refuses the package name `examples`.
+10. A hook of the editor refuses the first writing of every new file once and asks for a few facts; state them and
+    repeat the same call.
+11. BibTeX shortens an initial of two letters ("Sh.") to one; protect it in the entry.
 
 ## 8. Open questions for the author
 
@@ -250,11 +282,19 @@ program: `run_all.sh`, then `build_all.sh`, then commit and push.
 2. Whether the history of the repository should be rewritten to remove the tables and two figure files that were written
    before 5 December 01:10 UTC with the forbidden Wolfram copy (the current files were all made with the licensed one).
    Asked on 5 December 2026.
-3. Whether his own published papers are to be listed in the bibliography of the manuscript (to be asked once, when the
-   bibliography is written).
+3. Whether his own published papers are to be listed in the bibliography of the manuscript. Asked on 5 December 2026,
+   when the bibliography was written; not answered yet. Until he answers they are not listed. Do not search for them
+   on the internet without his word.
 4. (Answered on 5 December 2026.) After the incident of note D2 (04:35 UTC) the assistant paused, as rule 2 of the
    project requires, and asked the owner whether to continue. He answered at 05:16 UTC: "push everything you have to
    repo NOW , then continue all stages and do not stop". The work was resumed. What remains: the manuscript
    (Section 5.3), then the final update of the task record and of this file.
 5. **A lesson about messages.** A message of the owner reaches the assistant only between its working steps. Read the
    thread and the project chat between the parts of a long step, so that no message waits for hours.
+6. Whether he accepts the section "AI use disclosure" of the manuscript as written. The policy of the journal of June
+   2026 asks for such a section; the assistant added it and told him on 5 December 2026. The version of the tool is
+   left for him to fill in.
+7. Whether the six earlier documents are to be brought into line with the letters of the manuscript before he submits
+   (Section 5.4). The assistant does this next unless he says otherwise.
+8. Whether he wants a permanent mark (a tag or a release) on the version of the repository that belongs to the
+   submitted manuscript. The assistant has not created one.

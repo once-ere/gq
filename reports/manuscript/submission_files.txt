@@ -1,0 +1,36 @@
+toward_quantum_gravity.tex
+    made from: manuscript/toward_quantum_gravity.tex, with the list of references of manuscript/toward_quantum_gravity.bbl put in
+    244621 bytes, sha256 660d0ef6c73a9d8d3660e5f6108bfbd06b738ed596cf931055d8290d18b8b44c
+fig01.pdf
+    made from: figures/ms_first_breaking.pdf (Figure 1)
+    24701 bytes, sha256 5ec35a967d8dfbce0ebc1c48466a88d7aab3e0c6f3d3cba547b13fe0f44d93c7
+fig02.pdf
+    made from: figures/ms_superfluid_potentials.pdf (Figure 2)
+    30245 bytes, sha256 a655715dde2a62c6c63c461c8a9fc910c8fd77d6853f38eb8e0c063779ed6d78
+fig03.pdf
+    made from: figures/ms_amplitude_kernel.pdf (Figure 3)
+    20791 bytes, sha256 5d22907f59791dad3e0493b77404fb7f1bb72210a15625c43427513f603b7891
+fig04.pdf
+    made from: figures/ms_gap_oscillation.pdf (Figure 4)
+    41341 bytes, sha256 63a22f6069be837ca85a996d03d64d87ba0d73492ba373c38b9bcfd9436a321f
+fig05.pdf
+    made from: figures/ms_zeugon_pairing.pdf (Figure 5)
+    22870 bytes, sha256 95a4b0fdc832d0bc81c0dcfca481e60a9b173c2a2aa13a775be50ae83f363b7f
+fig06.pdf
+    made from: figures/ms_flrw_superfluid.pdf (Figure 6)
+    19732 bytes, sha256 e5561b69b413f2d505591e4698425bca05e922172bf6d716b9557d4c6df84d9c
+fig07.pdf
+    made from: figures/ms_mass_radius.pdf (Figure 7)
+    27742 bytes, sha256 120e5d53b5e74dcae816d1659aa4266134607fcdd29f19d874c8efd686a4b3b2
+fig08.pdf
+    made from: figures/ms_ball_profile.pdf (Figure 8)
+    21249 bytes, sha256 00b93afd0643e886828f81459c78653c3af879d032c19ffd9ab22002f6ee2a06
+fig09.pdf
+    made from: figures/ms_dark_energy_w.pdf (Figure 9)
+    25665 bytes, sha256 98c68eb5c65e0cef62c996ca64c9a32d22f6009817fe3f04d445c1f7d7ee4e00
+fig10.pdf
+    made from: figures/ms_w0_wa.pdf (Figure 10)
+    27014 bytes, sha256 f2887a39f4015bc38723cbbb44324ab6361a6c732eba3bcbb53633e76fcc0f35
+fig11.pdf
+    made from: figures/ms_axial_start.pdf (Figure 11)
+    24943 bytes, sha256 7f33bc1ce0bc57d9723508f673fafb98ce6b4703713a848372db5161287cd896

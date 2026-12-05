@@ -1,0 +1,11 @@
+quantity	value	where it comes from
+pages of the PDF	38	the line 'Output written on' of the LaTeX log
+sections	13	counted by tex2md.py
+appendices	4	counted by tex2md.py
+displayed equations	129	counted by tex2md.py
+figures	11	counted by tex2md.py
+tables	11	counted by tex2md.py
+references	52	the entries \bibcite of the .aux file
+labels compared with the numbers of LaTeX	112	tex2md.py; all agree, or nothing is written
+numbers put into the text by a program	584	the rows of reports/manuscript/numbers_used.tsv
+exact checks named in the manuscript	134	the alias nckexact of numbers_used.tsv

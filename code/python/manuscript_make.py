@@ -17,7 +17,9 @@ WHAT IT DOES
        the journal asks for;
     5. writes reports/manuscript/numbers_used.tsv: every number of the manuscript,
        in the order in which it appears, with its alias, its format, the text that
-       was put in, the unrounded value, and the place it comes from.
+       was put in, the unrounded value, and the place it comes from; and the same
+       table as reports/manuscript/numbers_used.txt, with " | " between the columns
+       instead of tab characters, for printing in a document.
 
 USE
     python3 code/python/manuscript_make.py
@@ -39,6 +41,8 @@ ROOT = Path(__file__).resolve().parents[2]
 SRC = ROOT / "manuscript" / "src"
 OUT = ROOT / "manuscript" / "toward_quantum_gravity.tex"
 USED = ROOT / "reports" / "manuscript" / "numbers_used.tsv"
+USED_TXT = ROOT / "reports" / "manuscript" / "numbers_used.txt"
+HEAD = ["number", "source part", "alias", "format", "text in the manuscript", "value", "where it comes from"]
 
 NUM = re.compile(r"\\gqnum\{([A-Za-z]+)\}\{(\+?a?[a-z][0-9]+)\}")
 TAB = re.compile(r"^[ \t]*\\gqtable\{([A-Za-z]+)\}[ \t]*$", re.M)
@@ -139,8 +143,9 @@ def main() -> int:
     USED.parent.mkdir(parents=True, exist_ok=True)
     with USED.open("w", newline="", encoding="utf-8") as fh:
         w = csv.writer(fh, delimiter="\t", lineterminator="\n")
-        w.writerow(["number", "source part", "alias", "format", "text in the manuscript", "value", "where it comes from"])
+        w.writerow(HEAD)
         w.writerows(used)
+    USED_TXT.write_text("\n".join(" | ".join(row) for row in [HEAD] + used) + "\n", encoding="utf-8")
     aliases = {u[2] for u in used}
     print(f"manuscript_make: wrote {OUT.relative_to(ROOT)} from {len(parts)} source parts")
     print(f"manuscript_make: {len(used)} numbers put in ({len(aliases)} different aliases); no decimal number is typed by hand")

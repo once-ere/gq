@@ -1,6 +1,6 @@
 # Task record of PROJECT gq
 Author: PROJECT gq (for Patrick Lee Nash, Ph.D.)
-Date: 5 December 2026, version 3
+Date: 5 December 2026, version 4
 
 ## 1. What this file is
 
@@ -39,21 +39,21 @@ article "Toward Quantum Gravity" by Patrick Lee Nash, Ph.D. (REVTeX 4.2), with a
 worked examples, supplementary documents, figures, a Data Availability statement, a cover letter and submission
 information; ask the author once, when the bibliography is written, whether his own papers are listed for credit.
 
-## 3. Status (5 December 2026, 05:50 UTC)
+## 3. Status (5 December 2026, 07:30 UTC)
 
 | item | status | files |
 |:--|:--|:--|
-| rule 8: MASTER provenance | done, version 6: the registry holds the symbols of every stage finished so far (the symbols of the manuscript are added when they are fixed) | `docs/MASTER_provenance.*` |
+| rule 8: MASTER provenance | done, version 7: the registry holds the symbols of every stage and of the manuscript; a program listed every letter of the mathematics of the manuscript, and seventeen kinds of places where one letter stood for two things were removed there. **Open:** the six earlier documents still use some of the old letters (Section 7, item 5) | `docs/MASTER_provenance.*` |
 | [7](i) Lord study | done, version 2, with its own provenance file | `docs/S7_Lord_gauge_theory.*`, `docs/S7_Lord_gauge_theory_provenance.*` |
 | [7](ii) checks of Lord's Section 4 | done: 44 exact Wolfram checks, 17 Rust checks, all verdicts agree; the failing equations were read a second time from the scan | `code/wolfram/check_lord_part1.wls`, `check_lord_part2.wls`, `code/rust/lord_check` |
 | [7](iii) remember | done: Section 5 of this file, the handoff file, the memory note | |
 | [7](iv) dictionary | done, 8 exact checks | `code/wolfram/check_lord_dictionary.wls` |
-| [1]-[3], first part | done, version 4, with its own provenance file: dark spinor, group (with its structure as SL(2,C) combined with the group XXX of the task, check X1), potential, first breaking (three programs agree to 9 digits), zeugon, the pair and why the first breaking is needed for the pairing | `docs/S1_dark_sector.*`, `docs/S1_dark_sector_provenance.*` |
+| [1]-[3], first part | done, version 5 (the check of the group is now called X1), with its own provenance file: dark spinor, group (with its structure as SL(2,C) combined with the group XXX of the task, check X1), potential, first breaking (three programs agree to 9 digits), zeugon, the pair and why the first breaking is needed for the pairing | `docs/S1_dark_sector.*`, `docs/S1_dark_sector_provenance.*` |
 | [4] and [5], first part | done, version 3, with its own provenance file: superfluid by HS, CJT and KS (gap $0.0943713$), effective potentials, phase-mode Lagrangian | `docs/S4_superfluid.*`, `docs/S4_superfluid_provenance.*` |
 | [7](v), [7](vi) | done, version 2 (with the definition of XXX by the author: the gauge group is SL(2,C) combined with XXX, which for this gauge group is the translations together with the compact group), with its own provenance file: full covariant derivative with all gauge fields and its covariance, field equation, square of the Dirac operator, energy-momentum tensors, Einstein's equations, the expanding universe, static balls, torsion (39 exact checks; Rust, Python and Wolfram agree to 8 digits; three figures) | `docs/S8_gravity.*`, `docs/S8_gravity_provenance.*` |
-| [3] and [6]: dark matter and dark energy | done (version 1, 5 December 2026). Version 1 of the potential: three candidates for dark matter (cold gas of dark spinors, dark balls, the massive bosons of dark isospin), each with stated conditions; the zeugon is dark radiation; **no candidate for dark energy** (all vacuum energies negative). As the task prescribes, the potential was changed (version 2, one more quartic term, axial symmetry); its light axial mode, of mass exactly twice the mass parameter in the one-loop approximation, is a candidate for dark energy (compatible with the observations of 2026, with four stated costs: zero of the energy, a mass parameter of $4\times10^{-33}$ eV, a cutoff near the Planck mass, a starting angle near the top of the potential) or, with a larger mass, for dark matter | `docs/S6_dark_matter_dark_energy.*`, `docs/S6_dark_matter_dark_energy_provenance.*` |
+| [3] and [6]: dark matter and dark energy | done (version 2, 5 December 2026: one bound is now printed by the program for the cutoff that the text quotes). Version 1 of the potential: three candidates for dark matter (cold gas of dark spinors, dark balls, the massive bosons of dark isospin), each with stated conditions; the zeugon is dark radiation; **no candidate for dark energy** (all vacuum energies negative). As the task prescribes, the potential was changed (version 2, one more quartic term, axial symmetry); its light axial mode, of mass exactly twice the mass parameter in the one-loop approximation, is a candidate for dark energy (compatible with the observations of 2026, with four stated costs: zero of the energy, a mass parameter of $4\times10^{-33}$ eV, a cutoff near the Planck mass, a starting angle near the top of the potential) or, with a larger mass, for dark matter | `docs/S6_dark_matter_dark_energy.*`, `docs/S6_dark_matter_dark_energy_provenance.*` |
 | [5], rest | done, version 2, with its own provenance file (5 December 2026): the field equation of the pair field in time and its linear form; the amplitude mode exactly at twice the gap, and the kinetic term of the amplitude, valid for slow changes only; the motion after a small disturbance (oscillation at twice the gap, decay like the inverse square root of the time); the masses given to the gauge boson of dark fermion number; the pairing strength from zeugon exchange, which for a weak coupling is far below the benchmark. Ten exact checks, three agreeing programs, three figures. One value of its first build was made up and is corrected; the full account is in its provenance file and in note D2 | `docs/S5_superfluid_modes.*`, `docs/S5_superfluid_modes_provenance.*`, `provenance/deviations/D2_made_up_value.*` |
-| [8] | not started | |
+| [8] | done (5 December 2026), pushed. The manuscript "Toward Quantum Gravity" for Physical Review D: REVTeX 4.2, two columns, table of contents, thirteen sections, a Data Availability statement, an AI use disclosure, four appendices (Definitions, Symbols, Worked examples, The computer checks), eleven figures, eleven tables, 52 references. Every number is put in by a program from the output of a program. With it: its provenance file (all 32 programs with their outputs, every number with its source), the folder of the files to upload, a cover letter and a file of submission information, each with a provenance file. **Not submitted:** the author does that | `manuscript/toward_quantum_gravity.*`, `manuscript/toward_quantum_gravity_provenance.*`, `manuscript/src/`, `manuscript/submission/`, `manuscript/cover_letter.*`, `manuscript/cover_letter_provenance.*`, `manuscript/submission_information.*`, `manuscript/submission_information_provenance.*`, `reports/manuscript/` |
 
 ## 4. Decisions made, and why
 
@@ -100,6 +100,28 @@ information; ask the author once, when the bibliography is written, whether his 
 11. **The author's messages reach the assistant only between its working steps.** A step that ran for hours once
     delayed three of his messages by more than three hours. The assistant now reads the thread and the project chat
     between the parts of a long step.
+12. **The numbers of the manuscript are put in by a program.** The source of the manuscript (six parts in
+    `manuscript/src/`) contains no number. Where a number belongs it names it; `manuscript_numbers.py` reads the value
+    from a result table, and `manuscript_make.py` puts it in and stops if it finds a decimal number typed by hand. To
+    change the text of the manuscript, change a source part and run `code/scripts/build_manuscript.sh`; never edit
+    `manuscript/toward_quantum_gravity.tex` or `.md`, which are made by programs.
+13. **An "AI use disclosure" stands in the manuscript.** The policy of the journal, in its form of June 2026, asks for
+    it (read in summaries of a search tool; the pages of the journal refuse automated access, and the assistant did
+    not try to pass the check). The section says that the text and the programs were drafted by the assistant under the
+    written direction of the author and how the output was verified. It leaves the version of the tool for the author
+    to fill in, and it is his to accept or to change. He was told on 5 December 2026.
+14. **The reference list of the manuscript contains every reference of the supplementary documents** (nine were added),
+    because the journal asks for it; each is cited in the text where it belongs. Every entry was compared with a record
+    on the internet; the provenance file of the manuscript says how.
+15. **Labels of checks are unique.** The check of the structure of the gauge group is X1 (it was G1, which the checks
+    of the expanding universe also use).
+16. **Unique letters (rule 8), as fixed for the manuscript.** Two-component spinors are $\psi_{\rm L}$, $\psi_{\rm R}$ (the
+    halves of a Dirac spinor) and $\zeta$ (generic), never $\phi$ or $\chi$; an element of the gauge group is a triple
+    of a unit bi-quaternion, a translation and a compact transformation; frame indices are $I,J,K,L$ and coordinate
+    indices $\mu,\nu,\rho,\kappa,\lambda$ only; the four-momentum of a fluctuation is sans-serif $\mathsf p$; the
+    strength of a contact potential is $V_{\rm c}$; Euler's gamma function is $\Gamma_{\rm Euler}$; the curvature of the
+    effective potential of the pair field is $V''_{\rm eff}$. The full list is at the end of Section 6 of the MASTER
+    provenance.
 
 ## 5. What must be remembered about Lord's paper
 
@@ -141,4 +163,11 @@ field (gap). $\mu_{\rm N}$: chemical potential. $\mathsf k_{\max}$: momentum cut
    project keeps its own choices.)
 2. Whether the history of the repository should be rewritten to remove the files written before 5 December 01:10 UTC
    with the unlicensed Wolfram copy (asked 5 December 2026).
-3. Whether his own published papers are listed in the bibliography (to be asked when it is written).
+3. Whether his own published papers are listed in the bibliography. Asked on 5 December 2026, when the bibliography
+   was written; not answered yet. Until he answers they are not listed, and the assistant does not search for them.
+4. Whether he accepts the section "AI use disclosure" of the manuscript as written (Section 4, decision 13).
+5. **The next piece of work (rule 8):** the six earlier documents still use some of the letters that were changed in
+   the manuscript (the frame index $M$, $\phi$ and $\chi$ for two-component spinors, the triple with $M$, $V''$, and
+   others). Each defines its letters where it uses them, so nothing in them is wrong, but the rule asks for unique
+   symbols everywhere. To do: the same survey and the same changes in each of the six, with new version numbers and
+   notes; then rebuild and push.
