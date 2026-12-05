@@ -7,7 +7,10 @@ from pathlib import Path
 
 
 WORKTREE = Path(__file__).resolve().parents[1]
-SOURCE = WORKTREE.parents[1]
+# The read-only inputs sit at the top of the primary project folder. When this
+# program runs inside the linked restart worktree the primary folder is two
+# levels up; in the primary checkout itself the two coincide.
+SOURCE = WORKTREE if (WORKTREE / "context_M31.md").is_file() else WORKTREE.parents[1]
 ENTRY = re.compile(r"([0-9a-f]{64})\s+(\d+)\s+([^/]+)")
 LORD = "General relativity from gauge invariance.pdf"
 LORD_SHA = "c928b11e5721bb37093f9b19b19e8e9d4a743fcd3f8f4779e804845fcaff2275"
