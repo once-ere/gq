@@ -81,7 +81,8 @@
 //! gauge coupling), reports/pair/bound_scan_rust.tsv (the binding energy as a function of sigma),
 //! reports/pair/bound_wave_rust.tsv (potential and radial function for the figure),
 //! reports/pair/bound_spin_rust.tsv (spin zero and spin one for each gauge coupling and each radius of the core),
-//! reports/pair/bound_spin1_central_rust.tsv (spin one with the central force only, one row for each gauge coupling).
+//! reports/pair/bound_spin1_central_rust.tsv (spin one with the central force only, one row for each gauge coupling),
+//! reports/pair/bound_core_scan_rust.tsv (the binding energies as functions of the radius of the hard core, for a figure).
 //! The program uses the Rust standard library only.
 
 use std::fs;
@@ -755,6 +756,22 @@ fn main() {
         scan.push((sigma, e0s, e1s));
     }
 
+    // ---------------- spin zero and spin one as functions of the radius of the hard core (for a figure) ----------------
+    let mut core_scan: Vec<Vec<f64>> = Vec::new();
+    for &g in [1.0_f64, 2.0].iter() {
+        let sigma = sigma_g / g;
+        let rb = rb_g2 / (g * g);
+        let nsc = 40;
+        for i in 0..=nsc {
+            let rc = 0.96 * (4.0_f64 / 0.96).powf(i as f64 / nsc as f64); // from 0.96 to 4 cutoff lengths
+            let core = rc / rb;
+            let (e_s0, _, _) = eigen(&Problem { gamma, sigma, core }, 0, h);
+            let (e_s1, _, _) = eigen(&Problem { gamma: gamma1, sigma, core }, 0, h);
+            let (e_t0, _, _) = eigen_coupled(&Coupled { gamma: gamma1, ten, sigma, core, zeugon: 1.0 }, 0, h);
+            core_scan.push(vec![g, rc, e_s0, e_s1, e_t0]);
+        }
+    }
+
     // ---------------- files ----------------
     fs::create_dir_all("../../../reports/pair").expect("create reports/pair");
     let mut out = fs::File::create("../../../reports/pair/bound_rust.tsv").expect("bound_rust.tsv");
@@ -777,6 +794,12 @@ fn main() {
     let mut out = fs::File::create("../../../reports/pair/bound_spin_rust.tsv").expect("bound_spin_rust.tsv");
     writeln!(out, "g_I\tcore_kmax\tcore_rB\teps_spin0\teps_spin1_central\teps_spin1_tensor\teps_spin1_tensor_next").unwrap();
     for r in spin_table.iter() {
+        let s: Vec<String> = r.iter().map(|x| format!("{:.10e}", x)).collect();
+        writeln!(out, "{}", s.join("\t")).unwrap();
+    }
+    let mut out = fs::File::create("../../../reports/pair/bound_core_scan_rust.tsv").expect("bound_core_scan_rust.tsv");
+    writeln!(out, "g_I\tcore_kmax\teps_spin0\teps_spin1_central\teps_spin1_tensor").unwrap();
+    for r in core_scan.iter() {
         let s: Vec<String> = r.iter().map(|x| format!("{:.10e}", x)).collect();
         writeln!(out, "{}", s.join("\t")).unwrap();
     }
@@ -806,7 +829,7 @@ fn main() {
         writeln!(out, "{}", cells.join("\t")).unwrap();
     }
     println!();
-    println!("written reports/pair/bound_rust.tsv, bound_table_rust.tsv, bound_scan_rust.tsv, bound_wave_rust.tsv, bound_spin_rust.tsv, bound_spin1_central_rust.tsv");
+    println!("written reports/pair/bound_rust.tsv, bound_table_rust.tsv, bound_scan_rust.tsv, bound_wave_rust.tsv, bound_spin_rust.tsv, bound_spin1_central_rust.tsv, bound_core_scan_rust.tsv");
     println!("{}", if all_ok { "ALL CHECKS VERIFIED" } else { "SOME CHECK FAILS" });
     if !all_ok {
         std::process::exit(1);

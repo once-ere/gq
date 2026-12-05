@@ -6,33 +6,41 @@
 If[$InstallationDirectory =!= "/Applications/Wolfram.app/Contents",
   Print["STOP: this is not the kernel of /Applications/Wolfram.app. Start the program with code/scripts/wolfram_run.sh"]; Exit[3]];
 (* ===========================================================================
-   pair_bound.wls  --  PROJECT gq: the pair of one member (+) and one member (-)
-   of the dark spinor as a bound state of two slow particles.
-     Part 1: exact checks U1 to U7 of the formulas;
-     Part 2: the binding energy by a third method (the solver IDA), compared
+   pair_bound.wls  --  PROJECT gq: one member (+) and one member (-) of the dark
+   spinor as a bound state of two slow particles held together by the zeugon,
+   in the state of spin zero (the pair of the project) and in the state of spin one.
+     Part 1: exact checks U1 to U9 of the formulas;
+     Part 2: the binding energies by a third method (the solver IDA), compared
              with the Rust program pair_bound;
-     Part 3: the three figures.
+     Part 3: the four figures.
 
    SYMBOLS (registry of the MASTER provenance; names inside this program in brackets)
      m_star [m]      mass of the dark spinor after the first breaking
      alpha_Z [al]    g_I^2/(16 pi): strength of the zeugon force between a member (+) and a member (-)
-     m_Y [mY]        mass of the two heavy gauge bosons of dark isospin
-     gamma [gam]     2 (1 + sin^2 theta_star): strength of the repulsion by the heavy bosons in units of
-                     the zeugon's attraction (check F7 of check_pair_forces.wls)
+     m_Y [mY]        mass of the two heavy gauge bosons of dark isospin;  f: the decay constant, m_Y = g_I sin(theta_star) f
+     gamma [gam]     strength of the central force of the heavy bosons in units of the zeugon's attraction:
+                     2 (1 + sin^2 theta_star) for spin zero (check F7 of check_pair_forces.wls),
+                     (4/3) sin^2 theta_star - 2 cos^2 theta_star for spin one (check W6 of check_pair_spin1.wls)
      r_B [rB]        the Bohr radius of the pair, 2/(alpha_Z m_star)
      E_Ry            the Rydberg energy of the pair, alpha_Z^2 m_star/4 = 1/(m_star r_B^2)
-     rho             r/r_B;   u(rho) = rho x (wave function of the relative motion)
+     rho             r/r_B;   u(rho) = rho x (wave function of the relative motion without orbital angular momentum);
+                     w(rho): the same for the part with orbital angular momentum two (spin one only)
      eps             E_b/E_Ry, the binding energy in units of the Rydberg energy
      sigma [sig]     m_Y r_B
      V_c [vc]        strength of the contact potential; r_c: its scattering length; rho_c = r_c/r_B
+     Ten             the tensor operator 3 (sigma1.n)(sigma2.n) - sigma1.sigma2; V_T(r): the function that multiplies it
 
-   THE EQUATION.  -(1/m_star) Laplace psi + V psi = -E_b psi with
+   THE EQUATIONS.  -(1/m_star) Laplace psi + V psi = -E_b psi.
+     One state (spin zero; or spin one with the central force only):
        V(r) = -(alpha_Z/r)(1 - gamma exp(-m_Y r))     (+ contact terms, replaced by a hard core of radius r_c),
-   that is, in the units of the pair,
        u''(rho) = [ -(2/rho)(1 - gamma exp(-sigma rho)) + eps ] u(rho),   u(rho_c) = 0,  u -> 0 at infinity.
+     Spin one with the tensor force  V_T(r) Ten,
+       V_T(r) = -(2/3) sin^2 theta_star (alpha_Z/r)(1 + 3/(m_Y r) + 3/(m_Y r)^2) exp(-m_Y r):
+       u'' = [ v_C + eps ] u + sqrt8 v_T w ,     w'' = [ 6/rho^2 + v_C - 2 v_T + eps ] w + sqrt8 v_T u ,
+       v_C = -(2/rho)(1 - gamma exp(-sigma rho)),  v_T = -(4/3) sin^2 theta_star (1/rho)(1 + 3/(sigma rho) + 3/(sigma rho)^2) exp(-sigma rho).
 
    CHECKS (exact or with 30 digits)
-     U1  the change to the units of the pair gives the equation above
+     U1  the change to the units of the pair gives the equation for one state
      U2  hydrogen (gamma = 0): u = rho exp(-rho) with eps = 1 and mean radius 3/2;
          u = rho (1 - rho/2) exp(-rho/2) with eps = 1/4
      U3  first order in gamma: the shift of eps is -8 gamma/(2 + sigma)^2
@@ -47,10 +55,18 @@ If[$InstallationDirectory =!= "/Applications/Wolfram.app/Contents",
          D/sqrt(xi^2+D^2) = D/xi + ..., and the energy of a pair state  2 xi (1 - xi/E)/2 ... = D^2/(2 xi) + ...
      U7  the Fourier transform of V(r) is -4 pi alpha_Z [1/p^2 - gamma/(p^2+m_Y^2)], which is the force
          -(g_I^2/4)/p^2 + (g_I^2/2)(1+sin^2 theta_star)/(p^2+m_Y^2) of check F7
+     U8  spin one, from the checks W6, W7 and W8 of check_pair_spin1.wls: the central term of the heavy bosons
+         g_I^2 (sin^2/3 - cos^2/2) exp(-m_Y r)/(4 pi r) is gamma_1 (alpha_Z/r) exp(-m_Y r) with
+         gamma_1 = (4/3) sin^2 - 2 cos^2; the tensor term is V_T(r) Ten with the V_T above; in the units of the pair
+         it is the v_T above; at short distance V_T r^3 -> -[1/(2 f^2)]/(4 pi); the contact term
+         g_I^2 sin^2/(6 m_Y^2) is 1/(6 f^2); and gamma_0 - gamma_1 = 2 + (2/3) sin^2 + 2 cos^2 > 0
+     U9  spin one, the two radial equations: for a wave function  (u(r)/r) e + (w(r)/r) d  with a constant vector e
+         and d = Ten.e/sqrt8:  Laplace[(u/r) e] = (u''/r) e,  Laplace[(w/r) d] = ((w'' - 6 w/r^2)/r) d,
+         Ten.e = sqrt8 d,  Ten.d = sqrt8 e - 2 d;  these give the two coupled equations above
    RUN (after the Rust program, whose tables it reads):
         code/scripts/wolfram_run.sh code/wolfram/pair_bound.wls   (from the top folder of the repository)
    OUTPUT: reports/pair/bound_checks_wolfram.tsv (id, what, verdict), reports/pair/bound_wolfram.tsv (quantity, value),
-           figures/fig_pair_potential, fig_pair_density, fig_pair_binding (each .pdf and .png)
+           figures/fig_pair_potential, fig_pair_density, fig_pair_binding, fig_pair_spin (each .pdf and .png)
    =========================================================================== *)
 
 results = {};
@@ -123,6 +139,35 @@ Module[{al, gam, mY, p, r, gI, s2, ft, yuk},
    ok[Simplify[ft - (-4 Pi al (1/p^2 - gam/(p^2 + mY^2))), p > 0 && mY > 0] === 0 &&
       Simplify[(-4 Pi al (1/p^2 - gam/(p^2 + mY^2)) /. {al -> gI^2/(16 Pi), gam -> 2 (1 + s2)}) - (-(gI^2/4)/p^2 + (gI^2/2) (1 + s2)/(p^2 + mY^2))] === 0]]];
 
+(* ---- U8: the forces in the state of spin one, in the units of the pair ---- *)
+Module[{gI, s, c2, al, mY, r, f, m, rB, eRy, rho, sig, vT, vTal, ok1, ok2, ok3, ok4, ok5, ok6},
+  (* check W7: the tensor term is + gI^2 s^2 (n_a n_b - delta_ab/3)(1 + 3/(mY r) + 3/(mY r)^2) exp(-mY r)/(4 pi r); check W8: n_a n_b - delta_ab/3 = -Ten_ab/6 *)
+  vT = -(gI^2 s^2/6) (1 + 3/(mY r) + 3/(mY r)^2) Exp[-mY r]/(4 Pi r);
+  vTal = -(2/3) s^2 (al/r) (1 + 3/(mY r) + 3/(mY r)^2) Exp[-mY r];
+  ok1 = Simplify[vT - (vTal /. al -> gI^2/(16 Pi))] === 0;
+  rB = 2/(al m); eRy = al^2 m/4;
+  ok2 = Simplify[(vTal /. r -> rB rho)/eRy - ((-(4/3) s^2 (1/rho) (1 + 3/(sig rho) + 3/(sig rho)^2) Exp[-sig rho]) /. sig -> mY rB)] === 0;
+  ok3 = Simplify[gI^2 (s^2/3 - c2/2)/(4 Pi) - ((4/3) s^2 - 2 c2) gI^2/(16 Pi)] === 0;
+  ok4 = Simplify[(Limit[vT r^3, r -> 0] /. mY -> gI s f) + (1/(2 f^2))/(4 Pi)] === 0;
+  ok5 = Simplify[(gI^2 s^2/(6 mY^2) /. mY -> gI s f) - 1/(6 f^2)] === 0;
+  ok6 = Simplify[2 (1 + s^2) - ((4/3) s^2 - 2 c2) - (2 + (2/3) s^2 + 2 c2)] === 0;
+  record["U8", "spin one: the central term of the heavy bosons is gamma_1 (alpha_Z/r) exp(-m_Y r) with gamma_1 = (4/3) sin^2 - 2 cos^2; the tensor term is V_T Ten with V_T = -(2/3) sin^2 (alpha_Z/r)(1 + 3/(m_Y r) + 3/(m_Y r)^2) exp(-m_Y r), in the units of the pair -(4/3) sin^2 (1/rho)(1 + 3/(sigma rho) + 3/(sigma rho)^2) exp(-sigma rho); V_T r^3 -> -[1/(2 f^2)]/(4 pi) at short distance; contact term g_I^2 sin^2/(6 m_Y^2) = 1/(6 f^2); gamma_0 - gamma_1 = 2 + (2/3) sin^2 + 2 cos^2",
+   ok[ok1 && ok2 && ok3 && ok4 && ok5 && ok6]]];
+
+(* ---- U9: the two radial equations of the pair of spin one ---- *)
+Module[{xv = {x1, x2, x3}, ev = {e1, e2, e3}, r, ten, dvec, u, w, lapS, lapD, zero, okA, okB, okC},
+  r = Sqrt[x1^2 + x2^2 + x3^2];
+  ten = Table[2 KroneckerDelta[a, b] - 6 xv[[a]] xv[[b]]/r^2, {a, 3}, {b, 3}];
+  dvec = ten . ev/Sqrt[8];
+  zero[x_] := Union[Flatten[{Simplify[x, Element[{x1, x2, x3, e1, e2, e3}, Reals]]}]] === {0};
+  lapS = Table[Sum[D[(u[r]/r) ev[[a]], {xv[[i]], 2}], {i, 3}], {a, 3}];
+  lapD = Table[Sum[D[(w[r]/r) dvec[[a]], {xv[[i]], 2}], {i, 3}], {a, 3}];
+  okA = zero[lapS - (u''[r]/r) ev];
+  okB = zero[lapD - ((w''[r] - 6 w[r]/r^2)/r) dvec];
+  okC = zero[ten . ev - Sqrt[8] dvec] && zero[ten . dvec - (Sqrt[8] ev - 2 dvec)];
+  record["U9", "spin one, the radial equations: Laplace[(u/r) e] = (u''/r) e; Laplace[(w/r) d] = ((w'' - 6 w/r^2)/r) d for d = Ten.e/sqrt8; Ten.e = sqrt8 d and Ten.d = sqrt8 e - 2 d; hence -u''/m + V_C u + sqrt8 V_T w = E u and -(w'' - 6 w/r^2)/m + (V_C - 2 V_T) w + sqrt8 V_T u = E w",
+   ok[okA && okB && okC]]];
+
 If[! DirectoryQ["reports/pair"], CreateDirectory["reports/pair"]];
 Export["reports/pair/bound_checks_wolfram.tsv", Prepend[results, {"id", "what", "verdict"}], "TSV"];
 
@@ -134,21 +179,28 @@ Export["reports/pair/bound_checks_wolfram.tsv", Prepend[results, {"id", "what", 
 gamma0 = rustB["gamma = 2 (1 + sin^2 theta_star): strength of the heavy-boson term"];
 sigmaG = rustB["sigma times g_I = 32 pi (m_Y/g_I)/m_star: (mass of the heavy bosons) x (Bohr radius) x g_I"];
 vpot[rho_, gam_, sig_] := -(2/rho) (1 - gam Exp[-sig rho]);
+(* One call of the solver IDA from the radius ra to the radius rb.  For some trial values of eps the solver stops
+   with an "error test failure" at one setting of its tolerances and runs through at another one; so a short list
+   of settings is tried in turn, and the first solution that reaches rb is taken.  If none does, the program stops.
+   (The accuracy of the eigenvalues does not rest on these settings: every eigenvalue is compared with the Rust program.) *)
+idaSettings = {{16, 10}, {14, 9}, {15, 10}, {13, 9}, {12, 8}};          (* {AccuracyGoal, PrecisionGoal} *)
+idaSolve[eqs_, vars_, r_, ra_, rb_] := Module[{sol = $Failed, s, k = 1},
+   While[sol === $Failed && k <= Length[idaSettings],
+    s = Quiet[NDSolve[eqs, vars, {r, ra, rb}, Method -> "IDA", AccuracyGoal -> idaSettings[[k, 1]], PrecisionGoal -> idaSettings[[k, 2]], MaxSteps -> 10^6]];
+    If[MatchQ[s, {{__Rule}}] && Abs[(First[vars] /. s[[1]])["Domain"][[1, If[rb > ra, 2, 1]]] - rb] < 10.^-9, sol = s[[1]]];
+    k++];
+   If[sol === $Failed, Print["STOP: the solver IDA did not reach the radius ", rb, " from ", ra, " with any of its settings"]; Exit[1]];
+   sol];
 mismatch[eps_?NumericQ, gam_, sig_, core_, rhoM_] := Module[{r0, u0, v0, a2, a3, so, si, kap, r1, uo, vo, ui, vi, u, v, r},
    If[core > 0, r0 = core; u0 = 0.; v0 = 1.,
     r0 = 10.^-6; a2 = gam - 1.; a3 = (2. (gam - 1.) a2 + eps - 2. gam sig)/6.;
     u0 = r0 + a2 r0^2 + a3 r0^3; v0 = 1. + 2. a2 r0 + 3. a3 r0^2];
-   so = NDSolve[{u'[r] == v[r], v'[r] == (vpot[r, gam, sig] + eps) u[r], u[r0] == u0, v[r0] == v0}, {u, v}, {r, r0, rhoM},
-     Method -> "IDA", AccuracyGoal -> 16, PrecisionGoal -> 10, MaxSteps -> 10^6];
+   so = idaSolve[{u'[r] == v[r], v'[r] == (vpot[r, gam, sig] + eps) u[r], u[r0] == u0, v[r0] == v0}, {u, v}, r, r0, rhoM];
    (* inward: start where the solution has fallen by exp(-22) from its value at rhoM, with the logarithmic
       derivative of the decaying solution of the Coulomb problem, -kappa + 1/(kappa rho) *)
    kap = Sqrt[eps]; r1 = rhoM + 22./kap;
-   si = NDSolve[{u'[r] == v[r], v'[r] == (vpot[r, gam, sig] + eps) u[r], u[r1] == 1., v[r1] == -(kap - 1./(kap r1))}, {u, v}, {r, r1, rhoM},
-     Method -> "IDA", AccuracyGoal -> 16, PrecisionGoal -> 10, MaxSteps -> 10^6];
-   (* the solver must have reached the matching radius in both directions; otherwise the program stops *)
-   If[Abs[(u /. so[[1]])["Domain"][[1, 2]] - rhoM] > 10.^-9 || Abs[(u /. si[[1]])["Domain"][[1, 1]] - rhoM] > 10.^-9,
-    Print["STOP: the solver IDA did not reach the matching radius for eps = ", eps, ", sigma = ", sig]; Exit[1]];
-   {uo, vo} = {u[rhoM], v[rhoM]} /. so[[1]]; {ui, vi} = {u[rhoM], v[rhoM]} /. si[[1]];
+   si = idaSolve[{u'[r] == v[r], v'[r] == (vpot[r, gam, sig] + eps) u[r], u[r1] == 1., v[r1] == -(kap - 1./(kap r1))}, {u, v}, r, r1, rhoM];
+   {uo, vo} = {u[rhoM], v[rhoM]} /. so; {ui, vi} = {u[rhoM], v[rhoM]} /. si;
    (uo vi - vo ui)/Sqrt[(uo^2 + vo^2) (ui^2 + vi^2)]];
 (* the eigenvalue number level (0: ground state): scan downward from eps = 1.3 for the changes of sign *)
 eigen[gam_, sig_, core_, level_] := Module[{rhoM = If[level == 0, 1.2, 5.], grid, vals, pos, e},
@@ -160,7 +212,7 @@ eigen[gam_, sig_, core_, level_] := Module[{rhoM = If[level == 0, 1.2, 5.], grid
 rows = {}; worst = 0.;
 compare[name_, value_, reference_, tol_] := Module[{diff = Abs[value - reference]},
    worst = Max[worst, diff/tol]; AppendTo[rows, {name, value}]; AppendTo[rows, {name <> ": difference from the Rust program", diff}];
-   Print[StringPadRight[name, 62], StringPadRight[ToString[NumberForm[value, {12, 10}]], 16], " difference from the Rust program: ", ToString[diff, InputForm]]];
+   Print[StringPadRight[name, 82], StringPadRight[ToString[NumberForm[value, {12, 10}]], 16], " difference from the Rust program: ", ToString[diff, InputForm]]];
 Print[];
 Print["PART 2. The binding energy with the solver IDA (in units of the Rydberg energy)"];
 hyd0 = eigen[0., 1., 0., 0]; hyd1 = eigen[0., 1., 0., 1];
@@ -174,8 +226,64 @@ Do[Module[{g = gg, sig, tag, core},
    compare[tag <> "next state of the same kind: E_b/E_Ry", eigen[gamma0, sig, 0., 1], rustB[tag <> "next state of the same kind: E_b/E_Ry"], 2.*10^-8];
    compare[tag <> "ground state with the hard core: E_b/E_Ry", eigen[gamma0, sig, core, 0], rustB[tag <> "ground state with the hard core: E_b/E_Ry"], 2.*10^-8]],
   {gg, {0.5, 1, 1.5, 2, 3, 4}}];
+(* ---- the pair of spin one ---- *)
+gamma1 = rustB["spin one: gamma_1 = (4/3) sin^2 theta_star - 2 cos^2 theta_star: strength of the central heavy-boson term"];
+tenS = rustB["spin one: strength (4/3) sin^2 theta_star of the tensor force"];
+Print[];
+Print["Spin one, central force only"];
+Do[Module[{g = gg, sig, tag, core},
+   sig = sigmaG/g; tag = "g_I = " <> ToString[g] <> ": spin one, central force only: ";
+   core = rustB[tag <> "hard core of the contact terms: radius in units of r_B"];
+   compare[tag <> "ground state: E_b/E_Ry", eigen[gamma1, sig, 0., 0], rustB[tag <> "ground state: E_b/E_Ry"], 2.*10^-8];
+   compare[tag <> "next state of the same kind: E_b/E_Ry", eigen[gamma1, sig, 0., 1], rustB[tag <> "next state of the same kind: E_b/E_Ry"], 2.*10^-8];
+   compare[tag <> "ground state with the hard core: E_b/E_Ry", eigen[gamma1, sig, core, 0], rustB[tag <> "ground state with the hard core: E_b/E_Ry"], 2.*10^-8]],
+  {gg, {0.5, 1, 1.5, 2, 3, 4}}];
+(* Two coupled states.  For a trial eps two independent solutions (u, u', w, w') are followed outward from the hard
+   core (where u = w = 0; the slopes are (1, 0) and (0, 1)), and two inward from far outside, where the tensor force
+   has died out and the two states are independent (decaying solutions; an error of the starting slope there dies
+   out on the way in).  At the radius rhoM the four solutions fit together when their determinant vanishes.
+   Near the hard core one of the two outward solutions grows much faster than the other, so that after a long way
+   both would point in almost the same direction and the determinant would lose its accuracy.  The way is therefore
+   divided into pieces, and after each piece the two solutions are replaced by two orthogonal combinations of
+   them (which span the same solutions).  (Without this step the eigenvalues for the smallest hard cores differed
+   from those of the Rust program by up to 3 x 10^-4, and the kernel reported a badly conditioned matrix.) *)
+vten[rho_, sig_] := -tenS (1/rho) (1 + 3/(sig rho) + 3/(sig rho)^2) Exp[-sig rho];
+root8 = Sqrt[8.];
+(* the determinant of a 4x4 matrix as the sum over the 24 permutations (at an eigenvalue the matrix is singular, which
+   is what is looked for; the built-in function, which eliminates, then reports a badly conditioned matrix) *)
+det4[mat_] := Total[(Signature[#] Product[mat[[i, #[[i]]]], {i, 4}]) & /@ Permutations[Range[4]]];
+mismatch2[eps_?NumericQ, sig_, core_, rhoM_] := Module[{eqs, piece, follow, kap, r1, outs, ins, u, p, w, q, r},
+   eqs = {u'[r] == p[r], p'[r] == (vpot[r, gamma1, sig] + eps) u[r] + root8 vten[r, sig] w[r],
+          w'[r] == q[r], q'[r] == (6/r^2 + vpot[r, gamma1, sig] - 2 vten[r, sig] + eps) w[r] + root8 vten[r, sig] u[r]};
+   (* one solution over one piece: from the values c = (u, u', w, w') at ra to the values at rb *)
+   piece[c_, ra_, rb_] := {u[rb], p[rb], w[rb], q[rb]} /. idaSolve[Join[eqs, {u[ra] == c[[1]], p[ra] == c[[2]], w[ra] == c[[3]], q[ra] == c[[4]]}], {u, p, w, q}, r, ra, rb];
+   (* two solutions over n pieces whose end points form a geometric sequence, made orthogonal after each piece *)
+   follow[cols_, ra_, rb_, n_] := Fold[Function[{cc, j}, Orthogonalize[piece[#, ra (rb/ra)^((j - 1)/n), ra (rb/ra)^(j/n)] & /@ cc]], cols, Range[n]];
+   outs = follow[{{0., 1., 0., 0.}, {0., 0., 0., 1.}}, core, rhoM, 14];
+   kap = Sqrt[eps]; r1 = rhoM + 22./kap;
+   ins = follow[{{1., -(kap - 1./(kap r1)), 0., 0.}, {0., 0., 1., -kap}}, r1, rhoM, 4];
+   det4[Transpose[Join[outs, ins]]]];
+eigen2[sig_, core_] := Module[{rhoM = 1.2, grid, vals, pos, e},
+   grid = Table[1.9 0.95^j, {j, 0, 24}];          (* from 1.9 down to 0.55: the ground state lies in this range for the cores used here *)
+   vals = mismatch2[#, sig, core, rhoM] & /@ grid;
+   pos = Flatten[Position[Sign[Most[vals]] Sign[Rest[vals]], -1]];
+   e /. FindRoot[mismatch2[e, sig, core, rhoM], {e, grid[[pos[[1]]]], grid[[pos[[1]] + 1]]}, Method -> "Brent", AccuracyGoal -> 9, PrecisionGoal -> 9]];
+Print[];
+Print["Spin zero and spin one with the same hard core (radius in units of 1/k_max)"];
+worst2 = 0.;
+Do[Module[{g = gg, rc = rr, sig, tag, core, e0, e1, e2},
+   sig = sigmaG/g; tag = "g_I = " <> ToString[g] <> ", hard core " <> ToString[rc] <> "/k_max: ";
+   core = rustB[tag <> "radius of the core in units of r_B"];
+   compare[tag <> "spin zero: E_b/E_Ry", eigen[gamma0, sig, core, 0], rustB[tag <> "spin zero: E_b/E_Ry"], 2.*10^-8];
+   compare[tag <> "spin one, central force only: E_b/E_Ry", eigen[gamma1, sig, core, 0], rustB[tag <> "spin one, central force only: E_b/E_Ry"], 2.*10^-8];
+   e2 = eigen2[sig, core];
+   worst2 = Max[worst2, Abs[e2 - rustB[tag <> "spin one with the tensor force: E_b/E_Ry"]]];
+   compare[tag <> "spin one with the tensor force: E_b/E_Ry", e2, rustB[tag <> "spin one with the tensor force: E_b/E_Ry"], 10.^-6]],
+  {gg, {0.5, 1, 1.5, 2, 3, 4}}, {rr, {1, 1.5, 2, 3}}];
+Print["largest difference of a binding energy of the coupled problem from the Rust program: ", ToString[worst2, InputForm]];
+AppendTo[rows, {"spin one with the tensor force: largest difference of a binding energy from the Rust program", worst2}];
 allok = worst <= 1. && AllTrue[results, #[[3]] === "verified" &];
-Print["ALL EXACT CHECKS VERIFIED AND AGREES WITH THE RUST PROGRAM (to 2 x 10^-8): ", allok];
+Print["ALL EXACT CHECKS VERIFIED AND AGREES WITH THE RUST PROGRAM (one state: to 2 x 10^-8; two coupled states: to 10^-6): ", allok];
 Export["reports/pair/bound_wolfram.tsv", Join[{{"quantity", "value"}}, Map[{#[[1]], ToString[#[[2]], InputForm]} &, rows],
    {{"all exact checks verified and agreement with the Rust values (1 = yes)", If[allok, 1, 0]}}], "TSV"];
 
@@ -214,5 +322,20 @@ fig3 = Show[
    Graphics[{GrayLevel[0.6], AbsoluteThickness[0.8], Dashed, Line[{{0, 1}, {8.2, 1}}], Line[{{0, 0.25}, {8.2, 0.25}}]}],
    Graphics[{Text[lab["circles: ground state with the contact terms"], {3.3, 0.42}, {-1, 0}]}]];
 Export["figures/fig_pair_binding.pdf", fig3]; Export["figures/fig_pair_binding.png", fig3, ImageResolution -> 200];
-Print["written figures/fig_pair_potential, fig_pair_density, fig_pair_binding (.pdf and .png)"];
+(* figure 4: the binding energies of the two spin states as functions of the radius of the hard core *)
+cs = numeric[Import["reports/pair/bound_core_scan_rust.tsv", "TSV"]];          (* g_I, core in units of 1/k_max, eps spin zero, eps spin one central, eps spin one tensor *)
+panel[g_, withLegend_] := Module[{d = Select[cs, Abs[#[[1]] - g] < 10^-9 &], rstar, entries},
+   rstar = rustB["g_I = " <> ToString[g] <> ": spin one: radius of the hard core below which the forces of short range alone bind the pair (units of 1/k_max)"];
+   (* the legend is drawn by hand inside the first panel, so that both panels keep the same size *)
+   entries = {{"spin zero", 1.9}, {"spin one, central force only", 1.77}, {"spin one, with the tensor force", 1.64}};
+   Show[
+    ListLinePlot[{d[[All, {2, 3}]], d[[All, {2, 4}]], d[[All, {2, 5}]]}, PlotStyle -> styles, PlotRange -> {{0.8, 4.05}, {0.7, 2.05}},
+     FrameLabel -> {lab[Row[{"radius of the hard core  (units of 1/", Subscript[it["k"], "max"], ")"}]], lab[Row[{"binding energy  ", eBs, " / ", eRys}]]},
+     PlotLabel -> lab[Row[{gI, " = ", g}]],
+     Frame -> True, LabelStyle -> Directive[Black, 12], ImageSize -> 470, ImagePadding -> {{70, 12}, {56, 26}}, AspectRatio -> 0.72],
+    Graphics[{GrayLevel[0.4], AbsoluteThickness[1], Dotted, Line[{{rstar, 0.7}, {rstar, 2.05}}]}],
+    If[withLegend, Graphics[Table[{styles[[j]], Line[{{1.75, entries[[j, 2]]}, {2.15, entries[[j, 2]]}}], Text[lab[entries[[j, 1]]], {2.25, entries[[j, 2]]}, {-1, 0}]}, {j, 3}]], Graphics[{}]]]];
+fig4 = GraphicsRow[{panel[1, True], panel[2, False]}, ImageSize -> 960, Spacings -> 10];
+Export["figures/fig_pair_spin.pdf", fig4]; Export["figures/fig_pair_spin.png", fig4, ImageResolution -> 200];
+Print["written figures/fig_pair_potential, fig_pair_density, fig_pair_binding, fig_pair_spin (.pdf and .png)"];
 If[! allok, Exit[1]];
