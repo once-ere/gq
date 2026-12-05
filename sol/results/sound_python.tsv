@@ -1,0 +1,11 @@
+id	verdict	detail
+SR2-Q1	verified	The gap-equation evaluator reproduces the saddle gap on the grid to 8.7e-14
+SR2-Q--0.00406651-0.002	verified	Goldstone branch at mu=-0.0040665109, Q=0.002: omega=0.0001237715401, below the continuum edge 0.03299811876; phase speed 0.06188577
+SR2-Q--0.00406651-0.004	verified	Goldstone branch at mu=-0.0040665109, Q=0.004: omega=0.0002475613035, below the continuum edge 0.03299885663; phase speed 0.061890326
+SR2-Q--0.00406651-0.008	verified	Goldstone branch at mu=-0.0040665109, Q=0.008: omega=0.0004952689391, below the continuum edge 0.03300181064; phase speed 0.061908617
+SR2-Q5	verified	At vanishing total momentum the averaged responses reduce to the committed zero-momentum forms within 6.39e-14
+SR2-Q2	verified	Extrapolated sound speed 0.061884251 against the leading projected-action prediction sqrt((e+2mu)/2) = 0.0637692: relative difference 0.0296, at the accuracy expected of leading-order matching at this density
+SR2-Q3	verified	The branch is close to linear on the sampled momenta: the phase speed changes by the relative fraction 0.000369 between Q=0.002 and Q=0.008
+SR2-Q--0.00650642-0.002	verified	Goldstone branch at mu=-0.0065064175, Q=0.002: omega=7.937440803e-05, below the continuum edge 0.02343089108; phase speed 0.039687204
+SR2-Q--0.00650642-0.004	verified	Goldstone branch at mu=-0.0065064175, Q=0.004: omega=0.0001587813668, below the continuum edge 0.02343255656; phase speed 0.039695342
+SR2-Q4	verified	At the thinner condensate the measured speed 0.039684491 against the prediction 0.040331184 differs by the relative fraction 0.016, smaller than at the benchmark: consistent with the leading matching improving toward the dilute limit

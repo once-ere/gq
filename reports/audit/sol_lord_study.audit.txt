@@ -1,0 +1,12 @@
+Independent read-only review of the draft at 63cf6e4.
+Scope: rendered study and its SRD ledger rows, with only the named check descriptions.
+
+Reviewer findings:
+- State the fixed Clifford normalization at the trace projection; frame
+  independence is insufficient.
+- Label the Section 5 description as an attribution to Lord, not independent
+  equation coverage.
+
+Disposition by the author, not a second independent review:
+SR-G4 now explicitly tests the Clifford trace at evidence revision 39150b2.
+The text gives that normalization and clearly labels the Section 5 source reading.

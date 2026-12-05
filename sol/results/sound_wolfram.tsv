@@ -1,0 +1,5 @@
+kernel	/Applications/Wolfram.app/Contents
+id	verdict	detail
+SR2-Y1	verified	Goldstone branch below the continuum at Q=0.002 and 0.004: omega = 0.00012377166490493998, 0.000247561553095218
+SR2-Y2	verified	Extrapolated sound speed 0.06188431384535848 agrees with the independent Python measurement 0.061884 to better than one part in a thousand
+SR2-Y3	verified	The measured speed differs from the leading projected-action prediction 0.0637692729520079 by 0.029559049670646598

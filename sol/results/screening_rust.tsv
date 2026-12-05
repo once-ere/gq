@@ -1,0 +1,4 @@
+id	verdict	detail
+SR2-R1	verified	Screened pairing onset Tc=0.0080904561 below the unscreened value
+SR2-R2	verified	Singlet exceeds triplet entrywise by at least 0.359128, stays positive (minimum 0.655678), triplet root bound 0.670315
+SR2-R3	verified	Halving all grids moves Tc by 8.552e-4 relative; coarse 0.0080835372

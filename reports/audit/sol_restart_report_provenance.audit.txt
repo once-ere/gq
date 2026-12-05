@@ -1,0 +1,9 @@
+Independent read-only review of the provenance draft at 63cf6e4.
+
+Reviewer findings:
+- Say quasifree variational stationarity, not minimization over all trial states.
+- A chosen global U(1) does not by itself establish superfluidity.
+- Describe the check as one projected action, not three independent dynamics.
+
+Disposition by the author, not a second independent review:
+The procedure and its stated scope have been revised accordingly.

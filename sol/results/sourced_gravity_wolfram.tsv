@@ -1,0 +1,8 @@
+kernel	/Applications/Wolfram.app/Contents
+id	verdict	detail
+SR2-G1	verified	Pair-number conservation gives exact continuity, and the acceleration equation a''/a = -(rho+3P)/6 follows from the Friedmann constraint
+SR2-G2	verified	IDA integration of the sourced flat FLRW matches the closed form a^3 = (3A/4)(t+c)^2 - B/A to 1.6432277760713987*^-10
+SR2-G3	verified	The pair-fluid w = B/(A a^3 + B) equals exactly one ninth at twice the unit scale, is 0.8888888888888888 at half the unit scale (above 0.8), and is 0.000999000999000999 at ten times it (below 0.01)
+SR2-G4	verified	Weak-field TOV sphere of the pair fluid matches the exact index-one Lane-Emden radius Sqrt[pi/2] and mass: radius ratio 0.9997211540362528, mass ratio 0.9991597623037995
+SR2-G5	verified	At one hundred times the weak central density the TOV radius 1.2198303956687655 deviates measurably from the Newtonian value while staying outside its own horizon (mass 0.02309456897516506)
+values	{1.2529646557270024, 0.00025045221110642934, 1.2198303956687655, 0.02309456897516506}

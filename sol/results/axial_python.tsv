@@ -1,0 +1,3 @@
+id	verdict	detail
+SR-A4	verified	Independent implicit expansion agrees with IDA at unit scale factor; resolution drift=7.9454794e-09, discrepancy=2.6456155e-09
+SR-A5	verified	The independently integrated canonical scalar satisfies the sampled w >= -1 bound

@@ -1,0 +1,7 @@
+id	verdict	detail
+SR2-V1	verified	Tree deviations scale as 1/m^2: m^2-scaled values 1.9998, 2, 2; relative spread=0.0001
+SR2-V2	verified	Benchmark-mass deviation bound=2.2e-12 from the measured scaling constant
+SR2-V3	verified	Kernel perturbation bound 2.2e-12 versus channel margins 0.186, 0.1278, 0.9744: ordering unchanged
+SR2-V4	verified	Spot deviation at m=1e5 is 1e-10; scaling predicts about 2e-10
+SR2-V5	verified	Channel kernels are positive (minima 1.19772, 0.839708), so the absolute bound converts to the fractional kernel bound 4.99e-12, far below the committed channel margins
+SR2-V6	verified	Spin-flip couplings add at most 8.53e-12 to any weighted channel root, by the symmetric eigenvalue inequality on the magnitude kernel majorant

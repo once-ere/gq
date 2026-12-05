@@ -1,0 +1,53 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,amsfonts,mathrsfs,bm}
+\usepackage{longtable,booktabs,array}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{fancyvrb}
+\usepackage{fvextra}
+\DefineVerbatimEnvironment{GQListing}{Verbatim}{fontsize=\footnotesize,frame=single,numbers=left,numbersep=4pt,xleftmargin=7mm,breaklines=true,breakanywhere=true}
+\setlength{\parskip}{0.5ex}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{3em}
+\setcounter{tocdepth}{2}
+\renewcommand{\arraystretch}{1.25}
+\title{Provenance of the independent Lord and gravity checks}
+\author{PROJECT gq}
+\date{}
+\begin{document}
+\maketitle
+\tableofcontents
+\bigskip
+
+\section*{1. Primary source}
+\addcontentsline{toc}{section}{1. Primary source}
+The local copy of E. A. Lord, \emph{General relativity from gauge invariance}, Proc. Camb. Phil. Soc. 69, 423 (1971), matched the requested SHA-256:
+
+\begin{GQListing}
+c928b11e5721bb37093f9b19b19e8e9d4a743fcd3f8f4779e804845fcaff2275
+\end{GQListing}
+The paper was read in the authorized project folder through its local text layer. The Section 4 pages with ambiguous mathematical extraction were rendered locally for inspection, inside the restart build area. The equation page numbers are the journal's printed pagination. The copy of the paper and the rendered pages are private inputs, not publication assets. The local M31 context supplied the Hermitian-coordinate and spin-matrix conventions, which were checked by new programs. No earlier project's Lord verdicts are used as evidence.
+
+\section*{2. Execution design}
+\addcontentsline{toc}{section}{2. Execution design}
+One Wolfram program uses a symbolic determinant-one two-by-two shear family and explicitly transforms the Clifford basis and connection. It also computes the Einstein tensors from the torsion-free Christoffel construction. A second Wolfram program uses polynomial metric-compatible connections with torsion to test curvature and cyclic identities. The independent Python program uses a different constant metric-compatible family for the curvature and cyclic checks, a separate simple shear for the representation-change sign, and exact rational radial points for the static vacuum check.
+
+To reproduce, start in the project restart root. Use only the launcher that explicitly selects the authorized WolframScript executable and the authorized Mathematica kernel. A successful run prints the installation path and the check IDs; failures give nonzero exit status.
+
+\begin{GQListing}
+timeout -k 5 340 code/scripts/check_wolfram_lock.sh
+timeout -k 5 340 code/scripts/wolfram_run.sh sol/gravity.wls
+timeout -k 5 340 code/scripts/wolfram_run.sh sol/lord_torsion.wls
+timeout -k 5 340 python3 sol/independent.py
+python3 code/python/claims_gate.py sol/sol_lord_study.md
+timeout -k 5 340 code/scripts/build_doc.sh sol/sol_lord_study.md
+\end{GQListing}
+The evidence revision for the revised claims is \texttt{39150b2a9afd835a76e791f5e4d68a6d3b21c16e}. Coverage is the explicitly listed families or counterexamples, not unrelated formulas. NOT COMPUTED: the spin-one and spin-two Bargmann--Wigner equivalences, the complete finite affine and Lorentz transformations and the interacting spinor-condensate source. A checked vacuum metric is not a sourced solution for this project.
+
+\end{document}

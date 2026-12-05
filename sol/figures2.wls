@@ -1,0 +1,50 @@
+If[$InstallationDirectory =!= "/Applications/Wolfram.app/Contents",
+ Print["Unexpected kernel: ", $InstallationDirectory]; Exit[4]];
+Print["kernel\t", $InstallationDirectory];
+
+curve[path_, columns_] := Module[{data = Rest[Import[path, "TSV"]]},
+ If[!MatrixQ[data, NumericQ], Print["Invalid numeric plot data: ", path]; Exit[1]];
+ data[[All, columns]]];
+store[name_, plot_] := If[Export["sol/figures/" <> name <> ".pdf", plot] === $Failed, Exit[1]];
+
+shift = curve["sol/results/screening_curve.tsv", {1, 2}];
+store["screening_shift", ListLinePlot[shift, PlotStyle -> {Black, Thick},
+ Frame -> True, FrameLabel -> {"Momentum transfer / cutoff",
+  "Squared-mass shift / cutoff squared"},
+ PlotLegends -> {"Static RPA shift at the screened onset"},
+ PlotRange -> All, ImageSize -> 440]];
+
+numeric = curve["sol/results/sphere_profile.tsv", {1, 2}];
+analytic = curve["sol/results/sphere_profile.tsv", {1, 4}];
+store["sphere_profile", ListLinePlot[{numeric, analytic},
+ PlotStyle -> {{Black, Thick}, {GrayLevel[0.45], Dashed}},
+ Frame -> True, FrameLabel -> {"Radius (units of the polytropic length)",
+  "Rest-mass density (geometric units)"},
+ PlotLegends -> {"TOV integration of the pair fluid",
+  "Exact index-one Lane-Emden profile"},
+ PlotRange -> All, ImageSize -> 440]];
+
+massCurve = curve["sol/results/maxmass_curve.tsv", {1, 3}];
+store["mass_curve", ListLogLinearPlot[massCurve, Joined -> True,
+ PlotStyle -> {Black, Thick}, Frame -> True,
+ FrameLabel -> {"Central rest-mass density (geometric units)",
+  "Gravitational mass (geometric units)"},
+ PlotLegends -> {"Static pair-fluid spheres; the peak is the stability turning point"},
+ PlotRange -> All, ImageSize -> 440]];
+
+soundData = Rest[Import["sol/results/sound_values.tsv", "TSV"]];
+speeds = Cases[soundData, {name_String, value_} /;
+  StringStartsQ[name, "phase_speed_q_"] :>
+  {ToExpression[StringDrop[name, StringLength["phase_speed_q_"]]], value}];
+predicted = First[Cases[soundData, {"sound_speed_predicted", v_} :> v]];
+If[Length[speeds] < 3, Print["Missing sound branch points"]; Exit[1]];
+branchPoints = ({#[[1]], #[[1]] #[[2]]} &) /@ speeds;
+predictedLine = Table[{q, predicted q}, {q, 0, 1.05 Max[speeds[[All, 1]]], 0.001}];
+store["sound_branch", ListLinePlot[{predictedLine, branchPoints},
+ Joined -> {True, False}, PlotMarkers -> {None, {Automatic, 11}},
+ PlotStyle -> {{GrayLevel[0.45], Dashed}, Black},
+ Frame -> True, FrameLabel -> {"Total pair momentum / cutoff",
+  "Branch frequency (cutoff squared / fermion mass)"},
+ PlotLegends -> {"Leading projected-action slope", "Measured Goldstone branch"},
+ PlotRange -> All, ImageSize -> 440]];
+Exit[0];

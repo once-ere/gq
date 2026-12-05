@@ -1,0 +1,51 @@
+Independent read-only review of the continuation draft at d952207.
+Scope: rendered continuation report, its provenance, the symbol provenance,
+and the SRD2- ledger rows with their check descriptions.
+
+Reviewer findings:
+1. SRD2-REL applied a fractional Perron bound to an absolute amplitude
+   deviation that includes spin-off-diagonal entries; a kernel-entry lower
+   bound or an absolute restatement was required.
+2. SRD2-SCRFORM claimed a compressibility precision that the check did not
+   record.
+3. SRD2-FLRW claimed second-order accuracy without a recorded convergence
+   measurement.
+4. SRD2-EOSW quoted endpoint values absent from the check, and the stiff
+   small-volume regime lies outside the dilute equation of state's validity.
+5. SRD2-NOMODE: a single-signed sampled determinant cannot exclude
+   even-multiplicity or between-sample zeros; record a magnitude floor or
+   state the limitation.
+6. The equal screening of charged and neutral vectors is an assumption and
+   should be labeled as such.
+7. The provenance's byte-for-byte rebuild statement named no artifact.
+The symbol provenance and the remaining ledger rows had no material finding.
+
+Disposition by the author, not a second independent review:
+New checks SR2-V5 and SR2-V6 compute the kernel positivity, the absolute-to-
+fractional conversion and the spin-flip majorant bound (finding 1). The
+polarization, equation-of-state and convergence checks now record the exact
+deviations, endpoints and the step-halving factor (findings 2, 3, 4). Both
+determinant scans record their magnitude floors, which agree across the two
+languages, and the claim states the sampled-window limitation (finding 5).
+The screening assumption and the dilute-validity caveat were added to the
+NOT COMPUTED notes (findings 4, 6). The reproduction pipeline now ends with
+a reproducibility gate that fails unless every tracked result matches the
+committed state, and the provenance points to it (finding 7). The
+strengthened checks were committed at 632ac02 before the revised statements.
+
+Second independent review, of the sound and maximum-mass extension at cd75ad2:
+1. The linearity statement read as absolute while the check recorded a
+   relative fraction; the Bogoliubov prediction formula and the zero-momentum
+   reduction were uncited; the trend wording overreached a two-point check.
+2. The turning-point instability sentence sat inside a claim without a
+   stability computation; the peak pressure ratio is about one third.
+3. The summary row dropped the sampled-window qualifier; the provenance
+   overstated the cross-implementation peak agreement and carried a stale
+   limits list.
+
+Disposition by the author, not a second independent review:
+A new check SR2-Q5 records the zero-momentum reduction, SR2-Q2/Q3/Q4 now
+record the formula and the relative wording explicitly (committed at bf2665b
+before the revised text), the instability sentence was moved outside the
+claim with its applicability added to NOT COMPUTED, the ratio, summary row,
+peak-agreement wording and limits list were corrected.

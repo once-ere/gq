@@ -1,0 +1,10 @@
+Independent read-only review of the symbol provenance draft at 63cf6e4.
+
+Reviewer findings:
+- The spin-frame matrix lifts the inverse-adjoint frame congruence, not the
+  direct point congruence.
+- Distinguish the temperature symbol from torsion and stress.
+
+Disposition by the author, not a second independent review:
+The registry now distinguishes the point and frame actions and records the
+script capital T for temperature.

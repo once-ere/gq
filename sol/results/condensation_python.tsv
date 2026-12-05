@@ -1,0 +1,7 @@
+id	verdict	detail
+SR-C-HS	verified	HS benchmark stationary field minimum=0.015685831928, maximum=0.0159898985843
+SR-C-CJT	verified	CJT benchmark stationary field minimum=0.0156858319272, maximum=0.0159898985834
+SR-C-KS	verified	KS benchmark stationary field minimum=0.015685831928, maximum=0.0159898985843
+SR-C1	verified	HS gap stationarity, CJT leading quasifree variational stationarity and pairing-only KS eigenvectors agree to 8.4275642e-13
+SR-C2	verified	Paired grand potential relative to normal=-9.83919999117e-06; quasifree energy identity=-9.83919999117e-06; density in cutoff units=0.00025085295483
+SR-C3	verified	Minimum quasiparticle energy on grid=0.0164989364317; two-quasiparticle threshold=0.0329978728634; collective spectrum not tested

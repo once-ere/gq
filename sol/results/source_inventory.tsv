@@ -1,0 +1,36 @@
+input	manifest	check
+4+4.nb	sha256 and length	verified
+6dim dirac.pdf	sha256 and length	verified
+7+1.nb	sha256 and length	verified
+A Remarkable Representation.pdf	sha256 and length	verified
+A new spin-half.pdf	sha256 and length	verified
+Bessel product.nb	sha256 and length	verified
+Bryant-octon-17-2-185-txt.pdf	sha256 and length	verified
+Calibrated geometries.pdf	sha256 and length	verified
+Dirac_Einstein-Lovelock_4+4_Nash.nb	sha256 and length	verified
+Dirac_Nash_Identity.nb	sha256 and length	verified
+Einstein-Lovelock-4+4-Nash.nb	sha256 and length	verified
+Einstein-Lovelock-7+1-Nash.nb	sha256 and length	verified
+Einstein-Lovelock-Eternal.nb	sha256 and length	verified
+General relativity from gauge invariance.pdf	sha256 and length	verified
+Generalized _Kronecker_Delta_4+4.nb	sha256 and length	verified
+Identities satisfied.pdf	sha256 and length	verified
+On the structure of the split octonion algebra.pdf	sha256 and length	verified
+Pair_Creation_of_Universes_WaveFunctionOfUniverse-4+4-Einstein-Lovelock-Nash.nb	sha256 and length	verified
+Second gravity.pdf	sha256 and length	verified
+Vector cross products.pdf	sha256 and length	verified
+WaveFunctionUniverse-4+4-Einstein-Lovelock-Nash.nb	sha256 and length	verified
+WaveFunctionUniverse-4+4-Einstein-Lovelock.nb	sha256 and length	verified
+context_M31.md	sha256 and length	verified
+context_M31.pdf	sha256 and length	verified
+context_M31.tex	sha256 and length	verified
+context_M31_provenance.md	sha256 and length	verified
+context_M31_provenance.pdf	sha256 and length	verified
+context_M31_provenance.tex	sha256 and length	verified
+det-g.nb	sha256 and length	verified
+field_equations.nb	sha256 and length	verified
+prompt_gq-00.txt	no archive hash	present, ignored
+prompt_gq-01.txt	no archive hash	present, ignored
+prompt_gq-02.txt	no archive hash	present, ignored
+prompt_gq.txt	sha256 and length	changed since archive hash
+prompt_qg.txt	no archive hash	present, ignored
