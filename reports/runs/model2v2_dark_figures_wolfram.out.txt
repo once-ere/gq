@@ -1,0 +1,18 @@
+MF2 f = 0.06619633373835780976225049638784113218`15. (Rust 0.066196333738), F of the Planck cutoff = 0.16592960182547772412575576428207335433`15., relative difference of f 5.405453862294962*^-12
+MF1 F = 0.050000: w today                                             -0.820000015782322         relative difference: 1.9246733984346065*^-8
+MF1 F = 0.050000: h^2 today                                           1.0000000010988042         relative difference: 1.0988041587722819*^-9
+MF1 F = 0.100000: w today                                             -0.8200000687931186        relative difference: 8.389404704267633*^-8
+MF1 F = 0.100000: h^2 today                                           1.0000000097087314         relative difference: 9.708731374402646*^-9
+MF1 F = 0.165930: w today                                             -0.820000009219457         relative difference: 1.1243240338743021*^-8
+MF1 F = 0.165930: h^2 today                                           1.0000000021939215         relative difference: 2.1939214889243885*^-9
+MF1 F = 0.340000: w today                                             -0.8200000006573236        relative difference: 8.016141084254969*^-10
+MF1 F = 0.340000: h^2 today                                           1.0000000003438294         relative difference: 3.4382940938826323*^-10
+MF1 F = 1.000000: w today                                             -0.8200000000486499        relative difference: 5.932920821294374*^-11
+MF1 F = 1.000000: h^2 today                                           1.0000000000008975         relative difference: 8.975042931069765*^-13
+MF1 verified -- the IDA solution agrees with the Rust program (w today, h^2 today) within 2e-6
+MF2 verified -- f from the closed form equals the Rust value within 1e-10 (the printed precision)
+
+RegisterFormat::interr: An internal error occurred: ImageMetadataTools could not be installed.
+map values: dark energy from 3.678940088984587*^18 GeV; fuzzy 2.2874142836548906*^17 to 1.0816514325401074*^18 GeV; dark spinors from 4.3333333333333335*^-7 GeV; balls from 701831.0519661409 GeV
+written figures/m2_axial_potential, m2_dark_energy_w, m2_w0_wa, m2_axial_start, m2_dark_ball, m2_dark_map (.pdf and .png)
+ALL CHECKS VERIFIED

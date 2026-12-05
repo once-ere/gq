@@ -40,3 +40,7 @@ manuscript_numbers_python	Python	timeout -k 10 360 python3 code/python/manuscrip
 manuscript_figures_wolfram	Wolfram	code/scripts/wolfram_run.sh code/wolfram/manuscript_figures.wls	2026-12-05T13:52:00Z	6	0	6f5abeb8539eb2e6af56af7514ae72dbce8b8455aa308bcdd20f5b558f032940
 manuscript_make_python	Python	timeout -k 10 360 python3 code/python/manuscript_make.py	2026-12-05T13:52:06Z	0	0	b8570d2c4db2ddc8bfd7fec5cbe745ec3f2973bd7085fa1758e5cdd008898169
 manuscript_symbols_python	Python	timeout -k 10 360 python3 code/python/manuscript_symbols.py	2026-12-05T13:52:06Z	1	0	7d7ee563c6c61c16ca3b80f23e7c58f03f3545dea0f659f46e830ecf2e41580a
+model2v2_dark_rust	Rust	cd code/rust/model2_dark && cargo build --release -q && ./target/release/model2_dark	2026-12-05T19:30:24Z	42	0	64684b7c0245ecd25db2934248121b49b639249890b5071db0beab932999075e
+model2v2_dark_python	Python	python3 code/python/model2_dark.py	2026-12-05T19:31:06Z	7	0	62324a9356bf095adfa732a3bf1b9c6424cc020b0abcf2af88022fa5077b8247
+model2v2_dark_algebra_wolfram	Wolfram	code/scripts/wolfram_run.sh code/wolfram/check_model2v2_dark.wls	2026-12-05T19:31:13Z	3	0	e9f8a6fbded07fffcba7b22bcf2a3aae2fc99842ed462c53bd4ffe397aafbafd
+model2v2_dark_figures_wolfram	Wolfram	code/scripts/wolfram_run.sh code/wolfram/model2_dark_figures.wls	2026-12-05T19:31:16Z	5	0	691b299408b5ca1e3a6ef4e0e35eaf754fb002e0eed88e4f009929aa7f50f6a1

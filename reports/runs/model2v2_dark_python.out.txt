@@ -1,0 +1,271 @@
+Q1 m_star = 0.1: chi_5 by Jacobi diagonalization (momentum along axis 1)                                  2.0296515569e-03
+Q1 m_star = 0.1: 2 m^2 J(m)                                                                               2.0296515227e-03
+Q1 m_star = 0.2: chi_5 by Jacobi diagonalization (momentum along axis 1)                                  5.3978158037e-03
+Q1 m_star = 0.2: 2 m^2 J(m)                                                                               5.3978158048e-03
+Q1 m_star = 0.3: chi_5 by Jacobi diagonalization (momentum along axis 1)                                  8.7639091714e-03
+Q1 m_star = 0.3: 2 m^2 J(m)                                                                               8.7639092008e-03
+Q1 m_star = 0.5: chi_5 by Jacobi diagonalization (momentum along axis 1)                                  1.3911608352e-02
+Q1 m_star = 0.5: 2 m^2 J(m)                                                                               1.3911608355e-02
+check Q1 verified -- chi_5 from the numerically diagonalized Hamiltonian against 2 m^2 J(m): largest relative deviation 1.687e-08
+Q2 largest difference of E at fixed m for (phi_+, phi_-) = (Phi/2, Phi/2) and (Phi, 0)                    8.6736173799e-19
+Q2 m_star = 0.3, G_x/G_1 = 1e-3: largest |V - V_0 (1 - cos Phi) - second-order term| / (2 V_0)            2.5134054784e-06
+Q2 at Phi = pi/2: (V - V_0 (1 - cos Phi)) / second-order term                                             9.9973200205e-01
+check Q2 verified -- V(Phi) by numerical inversion of K, Simpson's rule and golden-section search: depends on Phi only (8.7e-19); equals V_0 (1 - cos Phi) plus the second-order term within 2.51e-06 of 2 V_0; first-order deviation / second-order term at pi/2 = 0.99973
+Q3 F = 0.050000, w today -0.95: trapezoidal rule: h^2 today, w today, fitted w0, wa (extrapolated); Rust fit minus this 1.0000000003  -0.9500000053  -0.9917958  -0.0200364  +8.28e-10  -2.03e-09
+Q3 F = 0.050000, w today -0.9: trapezoidal rule: h^2 today, w today, fitted w0, wa (extrapolated); Rust fit minus this 1.0000000006  -0.9000000103  -0.9835158  -0.0402557  +1.64e-09  -4.01e-09
+Q3 F = 0.050000, w today -0.82: trapezoidal rule: h^2 today, w today, fitted w0, wa (extrapolated); Rust fit minus this 1.0000000012  -0.8200000177  -0.9701025  -0.0730060  +2.91e-09  -7.11e-09
+Q3 F = 0.050000, w today -0.7: trapezoidal rule: h^2 today, w today, fitted w0, wa (extrapolated); Rust fit minus this 1.0000000023  -0.7000000274  -0.9495730  -0.1231206  +4.74e-09  -1.16e-08
+Q3 F = 0.100000, w today -0.95: trapezoidal rule: h^2 today, w today, fitted w0, wa (extrapolated); Rust fit minus this 1.0000000025  -0.9500000213  -0.9839683  -0.0379739  +6.22e-09  -1.48e-08
+Q3 F = 0.100000, w today -0.9: trapezoidal rule: h^2 today, w today, fitted w0, wa (extrapolated); Rust fit minus this 1.0000000052  -0.9000000412  -0.9678519  -0.0761469  +1.23e-08  -2.92e-08
+Q3 F = 0.100000, w today -0.82: trapezoidal rule: h^2 today, w today, fitted w0, wa (extrapolated); Rust fit minus this 1.0000000099  -0.8200000698  -0.9418774  -0.1376655  +2.15e-08  -5.12e-08
+Q3 F = 0.100000, w today -0.7: trapezoidal rule: h^2 today, w today, fitted w0, wa (extrapolated); Rust fit minus this 1.0000000176  -0.7000001053  -0.9024386  -0.2310613  +3.45e-08  -8.20e-08
+Q3 F = 0.165930, w today -0.95: trapezoidal rule: h^2 today, w today, fitted w0, wa (extrapolated); Rust fit minus this 1.0000000006  -0.9500000030  -0.9749866  -0.0560785  +1.32e-09  -3.02e-09
+Q3 F = 0.165930, w today -0.9: trapezoidal rule: h^2 today, w today, fitted w0, wa (extrapolated); Rust fit minus this 1.0000000013  -0.9000000057  -0.9499618  -0.1122180  +2.59e-09  -5.94e-09
+Q3 F = 0.165930, w today -0.82: trapezoidal rule: h^2 today, w today, fitted w0, wa (extrapolated); Rust fit minus this 1.0000000023  -0.8200000097  -0.9098811  -0.2022035  +4.54e-09  -1.04e-08
+Q3 F = 0.165930, w today -0.7: trapezoidal rule: h^2 today, w today, fitted w0, wa (extrapolated); Rust fit minus this 1.0000000041  -0.7000000146  -0.8496053  -0.3376778  +7.21e-09  -1.64e-08
+Q3 F = 0.340000, w today -0.95: trapezoidal rule: h^2 today, w today, fitted w0, wa (extrapolated); Rust fit minus this 1.0000000001  -0.9500000002  -0.9612959  -0.0739761  +1.23e-10  -2.48e-10
+Q3 F = 0.340000, w today -0.9: trapezoidal rule: h^2 today, w today, fitted w0, wa (extrapolated); Rust fit minus this 1.0000000002  -0.9000000004  -0.9228349  -0.1477538  +2.52e-10  -5.07e-10
+Q3 F = 0.340000, w today -0.82: trapezoidal rule: h^2 today, w today, fitted w0, wa (extrapolated); Rust fit minus this 1.0000000004  -0.8200000007  -0.8617738  -0.2654143  +4.63e-10  -9.38e-10
+Q3 F = 0.340000, w today -0.7: trapezoidal rule: h^2 today, w today, fitted w0, wa (extrapolated); Rust fit minus this 1.0000000006  -0.7000000011  -0.7711837  -0.4411237  +7.80e-10  -1.59e-09
+Q3 F = 1.000000, w today -0.95: trapezoidal rule: h^2 today, w today, fitted w0, wa (extrapolated); Rust fit minus this 1.0000000000  -0.9500000000  -0.9523180  -0.0758894  -1.11e-11  +1.98e-11
+Q3 F = 1.000000, w today -0.9: trapezoidal rule: h^2 today, w today, fitted w0, wa (extrapolated); Rust fit minus this 1.0000000000  -0.9000000000  -0.9050885  -0.1513410  -1.31e-11  +2.02e-11
+Q3 F = 1.000000, w today -0.82: trapezoidal rule: h^2 today, w today, fitted w0, wa (extrapolated); Rust fit minus this 1.0000000000  -0.8200000000  -0.8304399  -0.2711778  +4.78e-13  -1.48e-11
+Q3 F = 1.000000, w today -0.7: trapezoidal rule: h^2 today, w today, fitted w0, wa (extrapolated); Rust fit minus this 1.0000000001  -0.7000000001  -0.7205044  -0.4489809  +5.25e-11  -1.33e-10
+check Q3 verified -- the 20 solutions of the Rust program integrated again with the implicit trapezoidal rule: h^2 and w today within 1.05e-07; fitted w0, wa within 8.20e-08
+Q7 smallest w over all points of the 20 histories                                                        -1.0000000000e+00
+check Q7 verified -- w >= -1 at every point of the 20 histories: smallest w = -1.000000000000000
+Q5 n = 1: first zero (exact pi)                                                                           3.1415926568e+00
+Q5 n = 1: theta' there (exact -1/pi)                                                                     -3.1830988650e-01
+Q5 n = 3/2: first zero xi_1                                                                               3.6537537325e+00
+Q5 n = 3/2: theta'(xi_1)                                                                                 -2.0330128244e-01
+check Q5 verified -- Lane-Emden integrator on n = 1: zero 3.141592656759 (pi = 3.141592653590), slope -0.318309886505 (-1/pi = -0.318309886184)
+Q4 g = 4: central k_F/m at the largest mass                                                               8.3385298587e-01
+Q4 g = 4: largest mass of a dark ball, units M_Pl^3/m^2                                                   2.7171576944e-01
+Q4 g = 4: its radius, units M_Pl/m^2                                                                      2.3737847400e+00
+Q4 g = 2: central k_F/m at the largest mass                                                               8.3385274272e-01
+Q4 g = 2: largest mass, units M_Pl^3/m^2                                                                  3.8426412625e-01
+Q4 g = 2: its radius, units M_Pl/m^2                                                                      3.3570393604e+00
+Q4 g = 4, h_c = 1e-4: M R^3 / C_LE - 1 (dilute limit)                                                    -8.2844874119e-04
+check Q4 verified -- M_max(g=2)/M_max(g=4) = 1.41421356 against sqrt(2) = 1.41421356; dilute limit M R^3/C_LE - 1 = -8.28e-04; refined maxima not below the scans: True
+Q6 Planck mass M_Pl (GeV)                                                                                 1.2208901282e+19
+Q6 reduced Planck mass Mbar (GeV)                                                                         2.4353234593e+18
+Q6 H_0 (eV)                                                                                               1.4377226622e-33
+Q6 H_0/Mbar                                                                                               5.9036209612e-61
+Q6 critical density rho_crit (eV^4)                                                                       3.6777719498e-11
+Q6 dark-energy density (1 - 0.315) rho_crit, fourth root (meV)                                            2.2403653229e+00
+Q6 cold dark matter fraction Omega_cdm = 0.120/0.674^2                                                    2.6415659203e-01
+Q6 radiation fraction Omega_rad (photons of 2.72548 K and 3.044 neutrino kinds)                           9.2068625774e-05
+Q6 solar mass (eV)                                                                                        1.1154161350e+66
+Q6 benchmark m_star = 0.3: f = m sqrt(J) (cutoff units)                                                   6.6196333738e-02
+Q6 benchmark: F at which the cutoff is the Planck mass, (f/2) sqrt(8 pi)                                  1.6592960183e-01
+Q6 benchmark: largest g_A with M_A = g_A f below 2 m_star                                                 9.0639460846e+00
+
+Picture P (axial mode as dark energy), benchmark m_star = 0.3:
+Q6 P: F = 0.050000, w today -0.95: cutoff k_max (GeV)                                                     3.6789400890e+18
+Q6 P: F = 0.050000, w today -0.95: dark spinor mass m_star k_max (GeV)                                    1.1036820267e+18
+Q6 P: F = 0.050000, w today -0.95: zeugon mass for g_A = 1, f k_max (GeV)                                 2.4353234593e+17
+Q6 P: F = 0.050000, w today -0.95: height V_0 = (v0/2) rho_crit, fourth root (meV)                        1.8858264567e+00
+Q6 P: F = 0.050000, w today -0.95: mass of the axial mode m_5 (eV)                                        2.9206316812e-32
+Q6 P: F = 0.050000, w today -0.95: G_x in units of 1/k_max^2                                              1.9685103813e-118
+Q6 P: F = 0.050000, w today -0.95: chance that a random angle lies within delta of the top, delta/pi      2.0966999116e-08
+Q6 P: F = 0.050000, w today -0.9: cutoff k_max (GeV)                                                      3.6789400890e+18
+Q6 P: F = 0.050000, w today -0.9: dark spinor mass m_star k_max (GeV)                                     1.1036820267e+18
+Q6 P: F = 0.050000, w today -0.9: zeugon mass for g_A = 1, f k_max (GeV)                                  2.4353234593e+17
+Q6 P: F = 0.050000, w today -0.9: height V_0 = (v0/2) rho_crit, fourth root (meV)                         1.8877580876e+00
+Q6 P: F = 0.050000, w today -0.9: mass of the axial mode m_5 (eV)                                         2.9266178862e-32
+Q6 P: F = 0.050000, w today -0.9: G_x in units of 1/k_max^2                                               1.9765880742e-118
+Q6 P: F = 0.050000, w today -0.9: chance that a random angle lies within delta of the top, delta/pi       2.9056902952e-08
+Q6 P: F = 0.050000, w today -0.82: cutoff k_max (GeV)                                                     3.6789400890e+18
+Q6 P: F = 0.050000, w today -0.82: dark spinor mass m_star k_max (GeV)                                    1.1036820267e+18
+Q6 P: F = 0.050000, w today -0.82: zeugon mass for g_A = 1, f k_max (GeV)                                 2.4353234593e+17
+Q6 P: F = 0.050000, w today -0.82: height V_0 = (v0/2) rho_crit, fourth root (meV)                        1.8908930919e+00
+Q6 P: F = 0.050000, w today -0.82: mass of the axial mode m_5 (eV)                                        2.9363464399e-32
+Q6 P: F = 0.050000, w today -0.82: G_x in units of 1/k_max^2                                              1.9897509159e-118
+Q6 P: F = 0.050000, w today -0.82: chance that a random angle lies within delta of the top, delta/pi      3.7726994096e-08
+Q6 P: F = 0.050000, w today -0.7: cutoff k_max (GeV)                                                      3.6789400890e+18
+Q6 P: F = 0.050000, w today -0.7: dark spinor mass m_star k_max (GeV)                                     1.1036820267e+18
+Q6 P: F = 0.050000, w today -0.7: zeugon mass for g_A = 1, f k_max (GeV)                                  2.4353234593e+17
+Q6 P: F = 0.050000, w today -0.7: height V_0 = (v0/2) rho_crit, fourth root (meV)                         1.8957054245e+00
+Q6 P: F = 0.050000, w today -0.7: mass of the axial mode m_5 (eV)                                         2.9513114921e-32
+Q6 P: F = 0.050000, w today -0.7: G_x in units of 1/k_max^2                                               2.0100840785e-118
+Q6 P: F = 0.050000, w today -0.7: chance that a random angle lies within delta of the top, delta/pi       4.6329348151e-08
+Q6 P: F = 0.100000, w today -0.95: cutoff k_max (GeV)                                                     7.3578801780e+18
+Q6 P: F = 0.100000, w today -0.95: dark spinor mass m_star k_max (GeV)                                    2.2073640534e+18
+Q6 P: F = 0.100000, w today -0.95: zeugon mass for g_A = 1, f k_max (GeV)                                 4.8706469187e+17
+Q6 P: F = 0.100000, w today -0.95: height V_0 = (v0/2) rho_crit, fourth root (meV)                        1.8880950049e+00
+Q6 P: F = 0.100000, w today -0.95: mass of the axial mode m_5 (eV)                                        1.4638313174e-32
+Q6 P: F = 0.100000, w today -0.95: G_x in units of 1/k_max^2                                              1.2362497106e-119
+Q6 P: F = 0.100000, w today -0.95: chance that a random angle lies within delta of the top, delta/pi      1.6840973170e-04
+Q6 P: F = 0.100000, w today -0.9: cutoff k_max (GeV)                                                      7.3578801780e+18
+Q6 P: F = 0.100000, w today -0.9: dark spinor mass m_star k_max (GeV)                                     2.2073640534e+18
+Q6 P: F = 0.100000, w today -0.9: zeugon mass for g_A = 1, f k_max (GeV)                                  4.8706469187e+17
+Q6 P: F = 0.100000, w today -0.9: height V_0 = (v0/2) rho_crit, fourth root (meV)                         1.8923067596e+00
+Q6 P: F = 0.100000, w today -0.9: mass of the axial mode m_5 (eV)                                         1.4703693091e-32
+Q6 P: F = 0.100000, w today -0.9: G_x in units of 1/k_max^2                                               1.2473174343e-119
+Q6 P: F = 0.100000, w today -0.9: chance that a random angle lies within delta of the top, delta/pi       2.3304754530e-04
+Q6 P: F = 0.100000, w today -0.82: cutoff k_max (GeV)                                                     7.3578801780e+18
+Q6 P: F = 0.100000, w today -0.82: dark spinor mass m_star k_max (GeV)                                    2.2073640534e+18
+Q6 P: F = 0.100000, w today -0.82: zeugon mass for g_A = 1, f k_max (GeV)                                 4.8706469187e+17
+Q6 P: F = 0.100000, w today -0.82: height V_0 = (v0/2) rho_crit, fourth root (meV)                        1.8991158548e+00
+Q6 P: F = 0.100000, w today -0.82: mass of the axial mode m_5 (eV)                                        1.4809700190e-32
+Q6 P: F = 0.100000, w today -0.82: G_x in units of 1/k_max^2                                              1.2653674767e-119
+Q6 P: F = 0.100000, w today -0.82: chance that a random angle lies within delta of the top, delta/pi      3.0191711777e-04
+Q6 P: F = 0.100000, w today -0.7: cutoff k_max (GeV)                                                      7.3578801780e+18
+Q6 P: F = 0.100000, w today -0.7: dark spinor mass m_star k_max (GeV)                                     2.2073640534e+18
+Q6 P: F = 0.100000, w today -0.7: zeugon mass for g_A = 1, f k_max (GeV)                                  4.8706469187e+17
+Q6 P: F = 0.100000, w today -0.7: height V_0 = (v0/2) rho_crit, fourth root (meV)                         1.9095054744e+00
+Q6 P: F = 0.100000, w today -0.7: mass of the axial mode m_5 (eV)                                         1.4972184261e-32
+Q6 P: F = 0.100000, w today -0.7: G_x in units of 1/k_max^2                                               1.2932856566e-119
+Q6 P: F = 0.100000, w today -0.7: chance that a random angle lies within delta of the top, delta/pi       3.6964821721e-04
+Q6 P: F = 0.165930, w today -0.95: cutoff k_max (GeV)                                                     1.2208901282e+19
+Q6 P: F = 0.165930, w today -0.95: dark spinor mass m_star k_max (GeV)                                    3.6626703846e+18
+Q6 P: F = 0.165930, w today -0.95: zeugon mass for g_A = 1, f k_max (GeV)                                 8.0818450385e+17
+Q6 P: F = 0.165930, w today -0.95: height V_0 = (v0/2) rho_crit, fourth root (meV)                        1.8917561890e+00
+Q6 P: F = 0.165930, w today -0.95: mass of the axial mode m_5 (eV)                                        8.8562486946e-33
+Q6 P: F = 0.165930, w today -0.95: G_x in units of 1/k_max^2                                              1.6435238075e-120
+Q6 P: F = 0.165930, w today -0.95: chance that a random angle lies within delta of the top, delta/pi      5.0012432759e-03
+Q6 P: F = 0.165930, w today -0.9: cutoff k_max (GeV)                                                      1.2208901282e+19
+Q6 P: F = 0.165930, w today -0.9: dark spinor mass m_star k_max (GeV)                                     3.6626703846e+18
+Q6 P: F = 0.165930, w today -0.9: zeugon mass for g_A = 1, f k_max (GeV)                                  8.0818450385e+17
+Q6 P: F = 0.165930, w today -0.9: height V_0 = (v0/2) rho_crit, fourth root (meV)                         1.8996140514e+00
+Q6 P: F = 0.165930, w today -0.9: mass of the axial mode m_5 (eV)                                         8.9299745960e-33
+Q6 P: F = 0.165930, w today -0.9: G_x in units of 1/k_max^2                                               1.6710014978e-120
+Q6 P: F = 0.165930, w today -0.9: chance that a random angle lies within delta of the top, delta/pi       6.9049149135e-03
+Q6 P: F = 0.165930, w today -0.82: cutoff k_max (GeV)                                                     1.2208901282e+19
+Q6 P: F = 0.165930, w today -0.82: dark spinor mass m_star k_max (GeV)                                    3.6626703846e+18
+Q6 P: F = 0.165930, w today -0.82: zeugon mass for g_A = 1, f k_max (GeV)                                 8.0818450385e+17
+Q6 P: F = 0.165930, w today -0.82: height V_0 = (v0/2) rho_crit, fourth root (meV)                        1.9122292724e+00
+Q6 P: F = 0.165930, w today -0.82: mass of the axial mode m_5 (eV)                                        9.0489752598e-33
+Q6 P: F = 0.165930, w today -0.82: G_x in units of 1/k_max^2                                              1.7158337026e-120
+Q6 P: F = 0.165930, w today -0.82: chance that a random angle lies within delta of the top, delta/pi      8.9148523816e-03
+Q6 P: F = 0.165930, w today -0.7: cutoff k_max (GeV)                                                      1.2208901282e+19
+Q6 P: F = 0.165930, w today -0.7: dark spinor mass m_star k_max (GeV)                                     3.6626703846e+18
+Q6 P: F = 0.165930, w today -0.7: zeugon mass for g_A = 1, f k_max (GeV)                                  8.0818450385e+17
+Q6 P: F = 0.165930, w today -0.7: height V_0 = (v0/2) rho_crit, fourth root (meV)                         1.9312764857e+00
+Q6 P: F = 0.165930, w today -0.7: mass of the axial mode m_5 (eV)                                         9.2301419949e-33
+Q6 P: F = 0.165930, w today -0.7: G_x in units of 1/k_max^2                                               1.7852258086e-120
+Q6 P: F = 0.165930, w today -0.7: chance that a random angle lies within delta of the top, delta/pi       1.0865047970e-02
+Q6 P: F = 0.340000, w today -0.95: cutoff k_max (GeV)                                                     2.5016792605e+19
+Q6 P: F = 0.340000, w today -0.95: dark spinor mass m_star k_max (GeV)                                    7.5050377815e+18
+Q6 P: F = 0.340000, w today -0.95: zeugon mass for g_A = 1, f k_max (GeV)                                 1.6560199523e+18
+Q6 P: F = 0.340000, w today -0.95: height V_0 = (v0/2) rho_crit, fourth root (meV)                        1.9063064389e+00
+Q6 P: F = 0.340000, w today -0.95: mass of the axial mode m_5 (eV)                                        4.3888411296e-33
+Q6 P: F = 0.340000, w today -0.95: G_x in units of 1/k_max^2                                              9.6131566815e-122
+Q6 P: F = 0.340000, w today -0.95: chance that a random angle lies within delta of the top, delta/pi      5.9405251777e-02
+Q6 P: F = 0.340000, w today -0.9: cutoff k_max (GeV)                                                      2.5016792605e+19
+Q6 P: F = 0.340000, w today -0.9: dark spinor mass m_star k_max (GeV)                                     7.5050377815e+18
+Q6 P: F = 0.340000, w today -0.9: zeugon mass for g_A = 1, f k_max (GeV)                                  1.6560199523e+18
+Q6 P: F = 0.340000, w today -0.9: height V_0 = (v0/2) rho_crit, fourth root (meV)                         1.9281987422e+00
+Q6 P: F = 0.340000, w today -0.9: mass of the axial mode m_5 (eV)                                         4.4902241474e-33
+Q6 P: F = 0.340000, w today -0.9: G_x in units of 1/k_max^2                                               1.0062417727e-121
+Q6 P: F = 0.340000, w today -0.9: chance that a random angle lies within delta of the top, delta/pi       8.1386379786e-02
+Q6 P: F = 0.340000, w today -0.82: cutoff k_max (GeV)                                                     2.5016792605e+19
+Q6 P: F = 0.340000, w today -0.82: dark spinor mass m_star k_max (GeV)                                    7.5050377815e+18
+Q6 P: F = 0.340000, w today -0.82: zeugon mass for g_A = 1, f k_max (GeV)                                 1.6560199523e+18
+Q6 P: F = 0.340000, w today -0.82: height V_0 = (v0/2) rho_crit, fourth root (meV)                        1.9623044589e+00
+Q6 P: F = 0.340000, w today -0.82: mass of the axial mode m_5 (eV)                                        4.6504739076e-33
+Q6 P: F = 0.340000, w today -0.82: G_x in units of 1/k_max^2                                              1.0793460944e-121
+Q6 P: F = 0.340000, w today -0.82: chance that a random angle lies within delta of the top, delta/pi      1.0391737941e-01
+Q6 P: F = 0.340000, w today -0.7: cutoff k_max (GeV)                                                      2.5016792605e+19
+Q6 P: F = 0.340000, w today -0.7: dark spinor mass m_star k_max (GeV)                                     7.5050377815e+18
+Q6 P: F = 0.340000, w today -0.7: zeugon mass for g_A = 1, f k_max (GeV)                                  1.6560199523e+18
+Q6 P: F = 0.340000, w today -0.7: height V_0 = (v0/2) rho_crit, fourth root (meV)                         2.0116575154e+00
+Q6 P: F = 0.340000, w today -0.7: mass of the axial mode m_5 (eV)                                         4.8873396161e-33
+Q6 P: F = 0.340000, w today -0.7: G_x in units of 1/k_max^2                                               1.1920962939e-121
+Q6 P: F = 0.340000, w today -0.7: chance that a random angle lies within delta of the top, delta/pi       1.2488576582e-01
+Q6 P: F = 1.000000, w today -0.95: cutoff k_max (GeV)                                                     7.3578801780e+19
+Q6 P: F = 1.000000, w today -0.95: dark spinor mass m_star k_max (GeV)                                    2.2073640534e+19
+Q6 P: F = 1.000000, w today -0.95: zeugon mass for g_A = 1, f k_max (GeV)                                 4.8706469187e+18
+Q6 P: F = 1.000000, w today -0.95: height V_0 = (v0/2) rho_crit, fourth root (meV)                        2.0303537234e+00
+Q6 P: F = 1.000000, w today -0.95: mass of the axial mode m_5 (eV)                                        1.6927263712e-33
+Q6 P: F = 1.000000, w today -0.95: G_x in units of 1/k_max^2                                              1.6530944004e-123
+Q6 P: F = 1.000000, w today -0.95: chance that a random angle lies within delta of the top, delta/pi      3.0231238421e-01
+Q6 P: F = 1.000000, w today -0.9: cutoff k_max (GeV)                                                      7.3578801780e+19
+Q6 P: F = 1.000000, w today -0.9: dark spinor mass m_star k_max (GeV)                                     2.2073640534e+19
+Q6 P: F = 1.000000, w today -0.9: zeugon mass for g_A = 1, f k_max (GeV)                                  4.8706469187e+18
+Q6 P: F = 1.000000, w today -0.9: height V_0 = (v0/2) rho_crit, fourth root (meV)                         2.1512335452e+00
+Q6 P: F = 1.000000, w today -0.9: mass of the axial mode m_5 (eV)                                         1.9002838200e-33
+Q6 P: F = 1.000000, w today -0.9: G_x in units of 1/k_max^2                                               2.0833444284e-123
+Q6 P: F = 1.000000, w today -0.9: chance that a random angle lies within delta of the top, delta/pi       3.9017382788e-01
+Q6 P: F = 1.000000, w today -0.82: cutoff k_max (GeV)                                                     7.3578801780e+19
+Q6 P: F = 1.000000, w today -0.82: dark spinor mass m_star k_max (GeV)                                    2.2073640534e+19
+Q6 P: F = 1.000000, w today -0.82: zeugon mass for g_A = 1, f k_max (GeV)                                 4.8706469187e+18
+Q6 P: F = 1.000000, w today -0.82: height V_0 = (v0/2) rho_crit, fourth root (meV)                        2.3116793549e+00
+Q6 P: F = 1.000000, w today -0.82: mass of the axial mode m_5 (eV)                                        2.1943128004e-33
+Q6 P: F = 1.000000, w today -0.82: G_x in units of 1/k_max^2                                              2.7779294216e-123
+Q6 P: F = 1.000000, w today -0.82: chance that a random angle lies within delta of the top, delta/pi      4.6492062041e-01
+Q6 P: F = 1.000000, w today -0.7: cutoff k_max (GeV)                                                      7.3578801780e+19
+Q6 P: F = 1.000000, w today -0.7: dark spinor mass m_star k_max (GeV)                                     2.2073640534e+19
+Q6 P: F = 1.000000, w today -0.7: zeugon mass for g_A = 1, f k_max (GeV)                                  4.8706469187e+18
+Q6 P: F = 1.000000, w today -0.7: height V_0 = (v0/2) rho_crit, fourth root (meV)                         2.5061485650e+00
+Q6 P: F = 1.000000, w today -0.7: mass of the axial mode m_5 (eV)                                         2.5790334362e-33
+Q6 P: F = 1.000000, w today -0.7: G_x in units of 1/k_max^2                                               3.8374089108e-123
+Q6 P: F = 1.000000, w today -0.7: chance that a random angle lies within delta of the top, delta/pi       5.2198646168e-01
+Q6 DeltaNeff allowed at two standard deviations, 2.99 + 2(0.17) - 3.044                                   2.8600000000e-01
+Q6 DeltaNeff per xi^4: massless vector boson of U(1)_V (two states)                                       4.4032046625e+00
+Q6 largest xi = T_dark/T_photon, vector boson alone                                                       5.0483480649e-01
+Q6 largest xi, vector boson and a thermal population of the axial mode (one state)                        4.5616974263e-01
+Q6 coefficient (4 Gamma(5/4)^2/(3 pi)) Omega_rad^(3/4)                                                    3.2772892769e-04
+Q6 F: m_5 = 2e-20 eV: F_Phi theta_i / Mbar for Omega = Omega_cdm                                          1.4700585038e-02
+Q6 F: m_5 = 2e-20 eV: F_Phi theta_i (GeV)                                                                 3.5800679608e+16
+Q6 F: m_5 = 2e-20 eV: cutoff for theta_i = 1, k_max / M_Pl                                                8.8595313169e-02
+Q6 F: m_5 = 2e-20 eV: G_x in units of 1/k_max^2 (theta_i = 1)                                             1.0678614001e-93
+Q6 F: m_5 = 3e-19 eV: F_Phi theta_i / Mbar for Omega = Omega_cdm                                          7.4698486747e-03
+Q6 F: m_5 = 3e-19 eV: F_Phi theta_i (GeV)                                                                 1.8191497715e+16
+Q6 F: m_5 = 3e-19 eV: cutoff for theta_i = 1, k_max / M_Pl                                                4.5018179954e-02
+Q6 F: m_5 = 3e-19 eV: G_x in units of 1/k_max^2 (theta_i = 1)                                             9.3055711923e-91
+Q6 F: m_5 = 1e-17 eV: F_Phi theta_i / Mbar for Omega = Omega_cdm                                          3.1087952349e-03
+Q6 F: m_5 = 1e-17 eV: F_Phi theta_i (GeV)                                                                 7.5709219659e+15
+Q6 F: m_5 = 1e-17 eV: cutoff for theta_i = 1, k_max / M_Pl                                                1.8735627644e-02
+Q6 F: m_5 = 1e-17 eV: G_x in units of 1/k_max^2 (theta_i = 1)                                             5.9695267031e-87
+Q6 Lane-Emden constant C_LE (g = 4): M R^3 = C_LE / (G^3 m^8)                                             2.2967238070e+01
+Q6 smallest dark spinor mass for which a degenerate ball of 1e7 solar masses fits within 300 pc (keV)     3.0025096999e-01
+Q6 dark spinor of 3.000e+02 eV at the mean dark-matter density today: Fermi velocity k_F/m                2.6088598248e-07
+Q6 dark spinor of 3.000e+02 eV: w ~ (k_F/m)^2/5                                                           1.3612299171e-14
+Q6 dark spinor of 1.000e+03 eV at the mean dark-matter density today: Fermi velocity k_F/m                5.2393701866e-08
+Q6 dark spinor of 1.000e+03 eV: w ~ (k_F/m)^2/5                                                           5.4901999904e-16
+Q6 dark spinor of 1.000e+09 eV at the mean dark-matter density today: Fermi velocity k_F/m                5.2393701866e-16
+Q6 dark spinor of 1.000e+09 eV: w ~ (k_F/m)^2/5                                                           5.4901999904e-32
+Q6 dark spinor of 3.663e+27 eV at the mean dark-matter density today: Fermi velocity k_F/m                9.2800140842e-41
+Q6 dark spinor of 3.663e+27 eV: w ~ (k_F/m)^2/5                                                           1.7223732280e-81
+Q6 illustrative small galaxy: mean density (GeV/cm^3)                                                     3.3568575595e+00
+Q6 illustrative small galaxy: velocity sqrt(G M/R) (units of c)                                           3.9939186445e-05
+Q6 largest dimer mass for which a gas of dimers there is degenerate, (rho (2 pi/v)^3)^(1/4) (eV)          5.6293541497e+02
+Q6 dimer, form A, g_A = 4, g_V = 0: binding energy / m_star (N = 128)                                     8.2883652993e-04
+Q6 dimer, form A, g_A = 0.25, g_V = 0.5: binding energy / m_star (N = 128)                                6.3127903640e-06
+Q6 dimer, form A, g_A = 0.5, g_V = 0.5: binding energy / m_star (N = 128)                                 6.3288831380e-06
+Q6 dimer, form A, g_A = 1, g_V = 0.5: binding energy / m_star (N = 128)                                   6.3627683543e-06
+Q6 dimer, form A, g_A = 2, g_V = 0.5: binding energy / m_star (N = 128)                                   6.4913730903e-06
+Q6 dimer, form A, g_A = 4, g_V = 0.5: binding energy / m_star (N = 128)                                   2.1204626521e-03
+Q6 dimer, form B, g_A = 0.25, g_V = 0.5: binding energy / m_star (N = 128)                                6.2693735780e-06
+Q6 dimer, form B, g_A = 0.5, g_V = 0.5: binding energy / m_star (N = 128)                                 6.2791348553e-06
+Q6 dimer, form B, g_A = 1, g_V = 0.5: binding energy / m_star (N = 128)                                   6.2949086447e-06
+Q6 dimer, form B, g_A = 2, g_V = 0.5: binding energy / m_star (N = 128)                                   6.3363963017e-06
+Q6 dimer, form B, g_A = 4, g_V = 0.5: binding energy / m_star (N = 128)                                   6.7016594743e-06
+Q6 dimer, form A, g_A = 0.25, g_V = 1: binding energy / m_star (N = 128)                                  1.0692128654e-04
+Q6 dimer, form A, g_A = 0.5, g_V = 1: binding energy / m_star (N = 128)                                   1.0861979926e-04
+Q6 dimer, form A, g_A = 1, g_V = 1: binding energy / m_star (N = 128)                                     1.1201148776e-04
+Q6 dimer, form A, g_A = 2, g_V = 1: binding energy / m_star (N = 128)                                     1.2664172318e-04
+Q6 dimer, form A, g_A = 4, g_V = 1: binding energy / m_star (N = 128)                                     7.8313675943e-03
+Q6 dimer, form B, g_A = 0.25, g_V = 1: binding energy / m_star (N = 128)                                  1.0355871622e-04
+Q6 dimer, form B, g_A = 0.5, g_V = 1: binding energy / m_star (N = 128)                                   1.0463433912e-04
+Q6 dimer, form B, g_A = 1, g_V = 1: binding energy / m_star (N = 128)                                     1.0618134608e-04
+Q6 dimer, form B, g_A = 2, g_V = 1: binding energy / m_star (N = 128)                                     1.0994053065e-04
+Q6 dimer, form B, g_A = 4, g_V = 1: binding energy / m_star (N = 128)                                     1.6544926402e-04
+Q6 dimer, form A, g_A = 0.25, g_V = 2: binding energy / m_star (N = 128)                                  2.2333692155e-03
+Q6 dimer, form A, g_A = 0.5, g_V = 2: binding energy / m_star (N = 128)                                   2.3821906351e-03
+Q6 dimer, form A, g_A = 1, g_V = 2: binding energy / m_star (N = 128)                                     2.8260589553e-03
+Q6 dimer, form A, g_A = 2, g_V = 2: binding energy / m_star (N = 128)                                     5.3366651123e-03
+Q6 dimer, form A, g_A = 4, g_V = 2: binding energy / m_star (N = 128)                                     4.8629423723e-02
+Q6 dimer, form B, g_A = 0.25, g_V = 2: binding energy / m_star (N = 128)                                  1.8364846257e-03
+Q6 dimer, form B, g_A = 0.5, g_V = 2: binding energy / m_star (N = 128)                                   1.9074854500e-03
+Q6 dimer, form B, g_A = 1, g_V = 2: binding energy / m_star (N = 128)                                     2.0584955119e-03
+Q6 dimer, form B, g_A = 2, g_V = 2: binding energy / m_star (N = 128)                                     2.5299864542e-03
+Q6 dimer, form B, g_A = 4, g_V = 2: binding energy / m_star (N = 128)                                     1.0996059748e-02
+Q6 dark ball, k_max = 1.0e+00 GeV: largest mass (solar masses)                                            4.9256682550e+00
+Q6 dark ball, k_max = 1.0e+00 GeV: its radius (m)                                                         6.3542145744e+04
+Q6 dark ball, k_max = 4.5e+05 GeV: largest mass (solar masses)                                            2.4324287679e-11
+Q6 dark ball, k_max = 4.5e+05 GeV: its radius (m)                                                         3.1378837404e-07
+Q6 dark ball, k_max = 4.5e+08 GeV: largest mass (solar masses)                                            2.4324287679e-17
+Q6 dark ball, k_max = 4.5e+08 GeV: its radius (m)                                                         3.1378837404e-13
+ALL CHECKS VERIFIED
