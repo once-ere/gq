@@ -1,0 +1,15 @@
+[package]
+name = "lord_check"
+version = "1.0.0"
+edition = "2021"
+description = "PROJECT gq, item [7](ii): independent floating-point check of E. A. Lord (1971), Section 4 (standard library only)"
+publish = false
+
+[dependencies]
+
+# This crate is its own workspace, so that cargo does not look for a workspace
+# in the folders above the repository.
+[workspace]
+
+[profile.release]
+opt-level = 3
