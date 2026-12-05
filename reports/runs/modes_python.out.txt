@@ -1,0 +1,36 @@
+I. gap Delta_0                                                                                           0.0943713398
+I. gap Delta_0: relative difference from the Rust program                                                1.887379e-14
+I. (1/2) V''                                                                                             0.0261398669
+I. (1/2) V'': relative difference from the Rust program                                                  1.076916e-13
+I. Z_amp                                                                                                 0.5016961432
+I. Z_amp: relative difference from the Rust program                                                      4.696243e-14
+I. frequency sqrt(V''/Z_amp) in units of Delta_0                                                         3.4206306410
+I. frequency sqrt(V''/Z_amp) in units of Delta_0: relative difference from the Rust program              8.859580e-14
+II. small system: gap for G_i = 11.8                                                                     0.0894041282
+II. small system: gap for G_i = 11.8: relative difference from the Rust program                          2.575717e-14
+II. small system: |Delta| at t = 0                                                                       0.0909194524
+II. small system: |Delta| at t = 0: relative difference from the Rust program                            5.373479e-14
+II. small system: |Delta| at t = 5                                                                       0.0925051358
+II. small system: |Delta| at t = 5: relative difference from the Rust program                            2.738854e-11
+II. small system: |Delta| at t = 10                                                                      0.0936917849
+II. small system: |Delta| at t = 10: relative difference from the Rust program                           1.403100e-11
+II. small system: |Delta| at t = 15                                                                      0.0938312335
+II. small system: |Delta| at t = 15: relative difference from the Rust program                           1.725731e-12
+II. small system: |Delta| at t = 20                                                                      0.0931610096
+II. small system: |Delta| at t = 20: relative difference from the Rust program                           3.934808e-11
+II. small system: |Delta| at t = 25                                                                      0.0924266562
+II. small system: |Delta| at t = 25: relative difference from the Rust program                           3.271416e-11
+II. small system: |Delta| at t = 30                                                                      0.0921612682
+II. small system: |Delta| at t = 30: relative difference from the Rust program                           3.293932e-11
+II. small system: |Delta| at t = 35                                                                      0.0924590467
+II. small system: |Delta| at t = 35: relative difference from the Rust program                           6.848677e-11
+II. small system: |Delta| at t = 40                                                                      0.0930356444
+II. small system: |Delta| at t = 40: relative difference from the Rust program                           5.239920e-12
+II. small system: largest difference between the runs with N and 2N steps, divided by 3                  2.937354e-09
+III. g_I = 3: G_zeugon with the angular average done numerically                                         3.1326819154
+III. g_I = 3: G_zeugon with the angular average done numerically: relative difference from the Rust program 4.896084e-14
+III. C0 from the gap equation at Delta = 1e-3                                                            0.0234797854
+III. C0 from the gap equation at Delta = 5e-4                                                            0.0234799327
+III. C0, extrapolated to Delta = 0 (the error falls like Delta^2)                                        0.0234799818
+III. C0, extrapolated to Delta = 0 (the error falls like Delta^2): relative difference from the Rust program 3.419127e-07
+AGREES WITH THE RUST PROGRAM: True

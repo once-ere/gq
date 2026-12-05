@@ -1,0 +1,23 @@
+L1  verified  the ground state is stationary; the length of each pseudospin and Sum W sz are conserved
+L2  verified  s = (c - beta b x c + beta^2 (b.c) b)/(1 + beta^2 b.b) solves s + beta b x s = c
+L3  verified  linear response: dsx = (2 xi^2 D1 + I om xi D2)/(E (4 E^2 - om^2)), dsy = (2 E D2 - I om (xi/E) D1)/(om^2 - 4 E^2)
+L4  verified  kernels per mode: K11 = (4 d^2 - om^2)/(2E(4E^2 - om^2)), K22 = -om^2/(2E(4E^2 - om^2)), K12 = -I om xi/(E(4E^2 - om^2)) = -K21
+L5  verified  (4 d^2 - om^2)/(2E(4E^2 - om^2)) = d^2/(2 E^3) - om^2 xi^2/(8 E^5) + O(om^4)
+L6  verified  per mode of Sum' = Sum W/2: V'' = 2 d^2/E^3, so (1/2) V'' = d^2 Sum W/(2 E^3) = K11 at om = 0
+L7  verified  constant density of states: Int d^2/(2E^3) dxi = 1, Int xi^2/(4E^5) dxi = 1/(6 d^2), so V''/Zamp = 12 d^2
+L8  verified  Fermi-surface average of 1/(q^2 + m^2) = Log[1 + 4 kF^2/m^2]/(4 kF^2); for large m it tends to 1/m^2
+L9  verified  gauge boson B in the superfluid: mass terms (1/2) gN^2 chi B0^2 - (1/2) gN^2 rho_s B^2 (electric mass^2 gN^2 dn/dmu, magnetic mass^2 gN^2 n/mu)
+II. small system: gap for G_i = 11.8        0.08940412816241289      relative difference from the Rust program: 3.219646771412954*^-14
+II. small system: |Delta| at t = 0          0.09091945236855545      relative difference from the Rust program: 5.995204332975845*^-14
+II. small system: |Delta| at t = 5          0.09250513579053919      relative difference from the Rust program: 2.355760031491627*^-11
+II. small system: |Delta| at t = 10         0.09369178488930352      relative difference from the Rust program: 4.0809577939171504*^-11
+II. small system: |Delta| at t = 15         0.09383123353919559      relative difference from the Rust program: 1.3581913371751853*^-11
+II. small system: |Delta| at t = 20         0.09316100960954267      relative difference from the Rust program: 2.1010304607216312*^-11
+II. small system: |Delta| at t = 25         0.09242665623032462      relative difference from the Rust program: 1.573807750787637*^-11
+II. small system: |Delta| at t = 30         0.09216126824067727      relative difference from the Rust program: 1.4727330466257627*^-11
+II. small system: |Delta| at t = 35         0.09245904665582037      relative difference from the Rust program: 2.3898327761173732*^-11
+II. small system: |Delta| at t = 40         0.09303564439835423      relative difference from the Rust program: 2.64177568709556*^-12
+ALL EXACT CHECKS VERIFIED AND AGREES WITH THE RUST PROGRAM: True
+
+RegisterFormat::interr: An internal error occurred: ImageMetadataTools could not be installed.
+written figures/fig_amplitude_kernel, fig_gap_oscillation, fig_zeugon_pairing (.pdf and .png)

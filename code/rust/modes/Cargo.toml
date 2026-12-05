@@ -1,0 +1,15 @@
+# PROJECT gq, item [5]: the collective modes of the superfluid of pairs of dark
+# spinors, its time evolution, and the pairing strength from zeugon exchange.
+# The program uses the Rust standard library only (no dependency).
+[package]
+name = "modes"
+version = "1.0.0"
+edition = "2021"
+
+[dependencies]
+
+[profile.release]
+opt-level = 3
+
+# its own workspace, so that cargo does not search the folders above the repository
+[workspace]

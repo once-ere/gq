@@ -1,24 +1,27 @@
 name	language	command	started_utc	seconds	exit_code	sha256_stdout
-lord_part1_wolfram	Wolfram	code/scripts/wolfram_run.sh code/wolfram/check_lord_part1.wls	2026-12-05T03:51:49Z	2	0	628b44bb9b1e0a35c50a957a543de8df39443bafc48cd2984b240217b59364cb
-lord_part2_wolfram	Wolfram	code/scripts/wolfram_run.sh code/wolfram/check_lord_part2.wls	2026-12-05T03:51:51Z	18	0	1ba56cdf4d4e9ef7a8b8fa31fa7ccd567d2a963e1515e43aa4f4eee5f6e71326
-lord_dictionary_wolfram	Wolfram	code/scripts/wolfram_run.sh code/wolfram/check_lord_dictionary.wls	2026-12-05T03:52:09Z	2	0	838ae6c5984818a45a9122c4d12e07d53caaeb7092476ede6b8df88c11a9c2ac
-lord_check_rust	Rust	cd code/rust/lord_check && timeout -k 10 360 cargo run --release -q	2026-12-05T03:52:11Z	0	0	f2e53e90c059026d3989b95165b8cce7f1938460d600d9ef09dcb9157f5f3a4f
-dark_algebra_wolfram	Wolfram	code/scripts/wolfram_run.sh code/wolfram/check_dark_sector.wls	2026-12-05T03:52:11Z	2	0	77bf7d15980b5ce27a8216b7fe6a385c7a27c1c52c98abad3ddfbb14b6b92591
-dark_breaking_rust	Rust	cd code/rust/dark_breaking && timeout -k 10 360 cargo run --release -q	2026-12-05T03:52:13Z	0	0	1accc5a24bceeaf460e399abc350a0b7c0bdf13d7b9a49de2d08f14a4088bd51
-dark_breaking_python	Python	timeout -k 10 360 python3 code/python/dark_breaking.py	2026-12-05T03:52:13Z	0	0	1a3a73210a254c27df01d9f094289609e2b0f85addfcfdc47fc91f69b4c6b376
-dark_breaking_wolfram	Wolfram	code/scripts/wolfram_run.sh code/wolfram/dark_breaking.wls	2026-12-05T03:52:13Z	7	0	1dbb0ca8d593874d8ee5669da7bddc1ccecc38c48c69de25e7362186df4c50de
-superfluid_rust	Rust	cd code/rust/superfluid && timeout -k 10 360 cargo run --release -q	2026-12-05T03:52:20Z	1	0	07b0ee95a1249d1c4acf167e05d5c5550eb97036e01ad16ed8a88a0d62df7d1a
-superfluid_python	Python	timeout -k 10 360 python3 code/python/superfluid.py	2026-12-05T03:52:21Z	0	0	6da3fd8a029c1c3eefee23d9e006ac8253d838d3eb717cc9ac3477f346cbecfc
-superfluid_wolfram	Wolfram	code/scripts/wolfram_run.sh code/wolfram/superfluid.wls	2026-12-05T03:52:21Z	5	0	c9134e1f7cb57cb7571cb96e91d43a65d8c7714c835d0ff19c684234abf42d29
-eos_rust	Rust	cd code/rust/eos && timeout -k 10 360 cargo run --release -q	2026-12-05T03:52:26Z	0	0	a77f65e20d60dadfc5fa578d858c1b44ceb121d957278231ac5e60271eca9a75
-gravity_flrw_wolfram	Wolfram	code/scripts/wolfram_run.sh code/wolfram/check_gravity_flrw.wls	2026-12-05T03:52:26Z	2	0	c462aff1e5848f47cfb3f53aceda2c606ceb5a783d3d83ed3a3eec1aeabe1afc
-gravity_coupling_wolfram	Wolfram	code/scripts/wolfram_run.sh code/wolfram/check_gravity_coupling.wls	2026-12-05T03:52:28Z	3	0	dc6c832344200574f69fc20c2fb7f22ad1fa4bebda3c85b2a5b564ae297a0a96
-gravity_metrics_wolfram	Wolfram	code/scripts/wolfram_run.sh code/wolfram/check_gravity_metrics.wls	2026-12-05T03:52:31Z	2	0	d31823aa3190bf8c6eae192ee8c9e7c7715061534ac391901ad97b20ca0a154a
-torsion_wolfram	Wolfram	code/scripts/wolfram_run.sh code/wolfram/check_torsion.wls	2026-12-05T03:52:33Z	2	0	4f5cd05bc42a46b8b32e5035b16c6b17bf204b8d364579d6cc27dba22435c07b
-gravity_rust	Rust	cd code/rust/gravity && timeout -k 10 360 cargo run --release -q	2026-12-05T03:52:35Z	3	0	5e50d9ad1de5f7487d517d4706dc4eb9b8ab694da845a923f98f96060fcdf42b
-gravity_python	Python	timeout -k 10 360 python3 code/python/gravity.py	2026-12-05T03:52:38Z	3	0	09fca6654e49176e0d68f6298db0d2b7c6a5fff72450b106da48f0748a6a44da
-gravity_wolfram	Wolfram	code/scripts/wolfram_run.sh code/wolfram/gravity.wls	2026-12-05T03:52:41Z	7	0	96d70f05b3e6bbe3dda259afde4b217366accdeb9b794e7af96942271a39485c
-axial_wolfram	Wolfram	code/scripts/wolfram_run.sh code/wolfram/check_axial.wls	2026-12-05T03:52:48Z	2	0	33b27303425b6c61fbf86d4ec2d34b1eaf378b28fc2cc6a99e1844c3cc0e6bc5
-darkenergy_rust	Rust	cd code/rust/darkenergy && timeout -k 10 360 cargo run --release -q	2026-12-05T03:52:50Z	43	0	745d0d72cf998ab3a302296f92c69803e4c2665fad2f66a08be7312d88ea6da8
-darkenergy_python	Python	timeout -k 10 360 python3 code/python/darkenergy.py	2026-12-05T03:53:33Z	0	0	28c815856f77e1ad4a8a2a4022d516b563df3b2ed00049ef1aedaddbe0739a45
-darkenergy_wolfram	Wolfram	code/scripts/wolfram_run.sh code/wolfram/darkenergy.wls	2026-12-05T03:53:33Z	5	0	98ff510d69dd3c8634c1cfcc2e5bc19cde0fc1224149479c2398d1a6929dbab0
+lord_part1_wolfram	Wolfram	code/scripts/wolfram_run.sh code/wolfram/check_lord_part1.wls	2026-12-05T04:15:33Z	2	0	628b44bb9b1e0a35c50a957a543de8df39443bafc48cd2984b240217b59364cb
+lord_part2_wolfram	Wolfram	code/scripts/wolfram_run.sh code/wolfram/check_lord_part2.wls	2026-12-05T04:15:35Z	17	0	1ba56cdf4d4e9ef7a8b8fa31fa7ccd567d2a963e1515e43aa4f4eee5f6e71326
+lord_dictionary_wolfram	Wolfram	code/scripts/wolfram_run.sh code/wolfram/check_lord_dictionary.wls	2026-12-05T04:15:52Z	2	0	838ae6c5984818a45a9122c4d12e07d53caaeb7092476ede6b8df88c11a9c2ac
+lord_check_rust	Rust	cd code/rust/lord_check && timeout -k 10 360 cargo run --release -q	2026-12-05T04:15:54Z	0	0	f2e53e90c059026d3989b95165b8cce7f1938460d600d9ef09dcb9157f5f3a4f
+dark_algebra_wolfram	Wolfram	code/scripts/wolfram_run.sh code/wolfram/check_dark_sector.wls	2026-12-05T04:15:54Z	1	0	77bf7d15980b5ce27a8216b7fe6a385c7a27c1c52c98abad3ddfbb14b6b92591
+dark_breaking_rust	Rust	cd code/rust/dark_breaking && timeout -k 10 360 cargo run --release -q	2026-12-05T04:15:55Z	1	0	1accc5a24bceeaf460e399abc350a0b7c0bdf13d7b9a49de2d08f14a4088bd51
+dark_breaking_python	Python	timeout -k 10 360 python3 code/python/dark_breaking.py	2026-12-05T04:15:56Z	0	0	1a3a73210a254c27df01d9f094289609e2b0f85addfcfdc47fc91f69b4c6b376
+dark_breaking_wolfram	Wolfram	code/scripts/wolfram_run.sh code/wolfram/dark_breaking.wls	2026-12-05T04:15:56Z	6	0	1dbb0ca8d593874d8ee5669da7bddc1ccecc38c48c69de25e7362186df4c50de
+superfluid_rust	Rust	cd code/rust/superfluid && timeout -k 10 360 cargo run --release -q	2026-12-05T04:16:02Z	1	0	07b0ee95a1249d1c4acf167e05d5c5550eb97036e01ad16ed8a88a0d62df7d1a
+superfluid_python	Python	timeout -k 10 360 python3 code/python/superfluid.py	2026-12-05T04:16:03Z	0	0	6da3fd8a029c1c3eefee23d9e006ac8253d838d3eb717cc9ac3477f346cbecfc
+superfluid_wolfram	Wolfram	code/scripts/wolfram_run.sh code/wolfram/superfluid.wls	2026-12-05T04:16:03Z	4	0	c9134e1f7cb57cb7571cb96e91d43a65d8c7714c835d0ff19c684234abf42d29
+eos_rust	Rust	cd code/rust/eos && timeout -k 10 360 cargo run --release -q	2026-12-05T04:16:07Z	0	0	a77f65e20d60dadfc5fa578d858c1b44ceb121d957278231ac5e60271eca9a75
+gravity_flrw_wolfram	Wolfram	code/scripts/wolfram_run.sh code/wolfram/check_gravity_flrw.wls	2026-12-05T04:16:07Z	2	0	c462aff1e5848f47cfb3f53aceda2c606ceb5a783d3d83ed3a3eec1aeabe1afc
+gravity_coupling_wolfram	Wolfram	code/scripts/wolfram_run.sh code/wolfram/check_gravity_coupling.wls	2026-12-05T04:16:09Z	2	0	dc6c832344200574f69fc20c2fb7f22ad1fa4bebda3c85b2a5b564ae297a0a96
+gravity_metrics_wolfram	Wolfram	code/scripts/wolfram_run.sh code/wolfram/check_gravity_metrics.wls	2026-12-05T04:16:11Z	2	0	d31823aa3190bf8c6eae192ee8c9e7c7715061534ac391901ad97b20ca0a154a
+torsion_wolfram	Wolfram	code/scripts/wolfram_run.sh code/wolfram/check_torsion.wls	2026-12-05T04:16:13Z	1	0	4f5cd05bc42a46b8b32e5035b16c6b17bf204b8d364579d6cc27dba22435c07b
+gravity_rust	Rust	cd code/rust/gravity && timeout -k 10 360 cargo run --release -q	2026-12-05T04:16:14Z	3	0	5e50d9ad1de5f7487d517d4706dc4eb9b8ab694da845a923f98f96060fcdf42b
+gravity_python	Python	timeout -k 10 360 python3 code/python/gravity.py	2026-12-05T04:16:18Z	2	0	09fca6654e49176e0d68f6298db0d2b7c6a5fff72450b106da48f0748a6a44da
+gravity_wolfram	Wolfram	code/scripts/wolfram_run.sh code/wolfram/gravity.wls	2026-12-05T04:16:20Z	6	0	96d70f05b3e6bbe3dda259afde4b217366accdeb9b794e7af96942271a39485c
+axial_wolfram	Wolfram	code/scripts/wolfram_run.sh code/wolfram/check_axial.wls	2026-12-05T04:16:26Z	2	0	33b27303425b6c61fbf86d4ec2d34b1eaf378b28fc2cc6a99e1844c3cc0e6bc5
+darkenergy_rust	Rust	cd code/rust/darkenergy && timeout -k 10 360 cargo run --release -q	2026-12-05T04:16:28Z	43	0	745d0d72cf998ab3a302296f92c69803e4c2665fad2f66a08be7312d88ea6da8
+darkenergy_python	Python	timeout -k 10 360 python3 code/python/darkenergy.py	2026-12-05T04:17:11Z	0	0	28c815856f77e1ad4a8a2a4022d516b563df3b2ed00049ef1aedaddbe0739a45
+darkenergy_wolfram	Wolfram	code/scripts/wolfram_run.sh code/wolfram/darkenergy.wls	2026-12-05T04:17:11Z	5	0	98ff510d69dd3c8634c1cfcc2e5bc19cde0fc1224149479c2398d1a6929dbab0
+modes_rust	Rust	cd code/rust/modes && timeout -k 10 360 cargo run --release -q	2026-12-05T04:17:16Z	5	0	815a0cc69c14002834bb9a7e0f88a7b4e2d73f462825a9ab4863bbf783ddbc23
+modes_python	Python	timeout -k 10 360 python3 code/python/modes.py	2026-12-05T04:17:21Z	2	0	a9fc6f75167b1c2a2d244c09f9a92d9c3e10ae6ee3b8ced2634483b8b666cb62
+modes_wolfram	Wolfram	code/scripts/wolfram_run.sh code/wolfram/modes.wls	2026-12-05T04:17:23Z	5	0	ac28d80bc51d12df482894cd25c2ec5a1027302f882711a09926e45db5d8d29d

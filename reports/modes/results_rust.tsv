@@ -1,0 +1,75 @@
+quantity	value
+I. gap Delta_0 (benchmark), from the gap equation on the fine set of modes	9.437133982729e-2
+I. check of the quadrature: Delta_0 with half as many modes, difference	1.387778780781e-16
+I. (1/2) V'' = Delta_0^2 Sum W/(2 E^3): curvature of the effective potential at the minimum	2.613986690403e-2
+I. Z_amp = Sum W xi^2/(4 E^5): coefficient of the kinetic term of the amplitude	5.016961431801e-1
+I. frequency sqrt(V''/Z_amp) of the local Lagrangian	3.228094966410e-1
+I. the same in units of Delta_0 (weak-coupling value: sqrt(12) = 3.4641)	3.420630640953e0
+I. exact zero of the amplitude channel: 2 Delta_0	1.887426796546e-1
+I. check: K11(0) - (1/2) V''	0.000000000000e0
+I. check: Z_amp from the difference quotient of K11, relative difference	3.924996079330e-5
+I. mixing with the phase channel at omega = 0: M(0)^2/(4 Delta_0^2 J(0)^2)	4.247417179415e-1
+I. K11/K11(0) / sqrt(1 - x^2) at x = omega/(2 Delta_0) = 0.99	1.416304251994e0
+I. K11/K11(0) / sqrt(1 - x^2) at x = omega/(2 Delta_0) = 0.999	1.494570526253e0
+I. K11/K11(0) / sqrt(1 - x^2) at x = omega/(2 Delta_0) = 0.9999	1.521807792941e0
+I. K11/K11(0) at omega = 0.5 * 2 Delta_0	9.047279728814e-1
+I. K11/K11(0) at omega = 0.9 * 2 Delta_0	5.360857105129e-1
+I. K11/K11(0) at omega = 0.98 * 2 Delta_0	2.734338098775e-1
+II. small system (20 + 20 nodes): gap for G_i = 11.8	8.940412816241e-2
+II. small system: gap for G_f = 12	9.437133982730e-2
+II. small system: |Delta| at t = 0	9.091945236855e-2
+II. small system: |Delta| at t = 5	9.250513578836e-2
+II. small system: |Delta| at t = 10	9.369178488548e-2
+II. small system: |Delta| at t = 15	9.383123354047e-2
+II. small system: |Delta| at t = 20	9.316100961150e-2
+II. small system: |Delta| at t = 25	9.242665622887e-2
+II. small system: |Delta| at t = 30	9.216126823932e-2
+II. small system: |Delta| at t = 35	9.245904665803e-2
+II. small system: |Delta| at t = 40	9.303564439860e-2
+II. small system: largest extrapolation error estimate	7.300724469417e-10
+II. large system (400 + 400 nodes): gap for G_i = 11.8	8.940412816246e-2
+II. large system: gap for G_f = 12	9.437133982729e-2
+II. large system: largest extrapolation error estimate of |Delta(t)|	1.149380597180e-8
+II. large system: late-time mean of |Delta|, Delta_inf	9.286978611870e-2
+II. large system: Delta_inf / (gap of the final coupling) - 1	-1.591111995806e-2
+II. large system: number of maxima used (100 <= t <= 400)	9.000000000000e0
+II. large system: frequency of the oscillation	1.857255599138e-1
+II. large system: frequency / (2 Delta_inf)	9.999245592984e-1
+II. large system: power p of the decay, amplitude ~ t^(-p) (expected 0.5)	4.994330749999e-1
+II. large system: first extremum used, time	1.141662322144e2
+II. large system: last extremum used, time	3.848100923313e2
+III. density n_N of the superfluid (benchmark)	7.038361759118e-3
+III. dn_N/dmu_N	7.069318923827e-2
+III. electric mass of the boson B in the superfluid, m_el/g_N = sqrt(dn_N/dmu_N)	2.658819084448e-1
+III. magnetic mass of the boson B in the superfluid, m_mag/g_N = sqrt(n_N/mu_N)	1.083079079840e-1
+III. penetration depth of the field of B, g_N/m_mag (units 1/k_max)	9.232936159639e0
+III. Fermi momentum k_F	4.201432069710e-1
+III. density of states per mode at the Fermi surface, N_F = k_F mu_N/(2 pi^2)	1.277082210888e-2
+III. unpaired gas: dn_N/dmu_N = 2 k_F mu_N/pi^2	5.108328843550e-2
+III. screening mass of the zeugon in the unpaired gas, m_D/g_I = sqrt(dn/dmu)/2	1.130080621411e-1
+III. constant C0 of the weak-coupling form 1/G = 2 N_F ln(1/Delta) + C0	2.347998983615e-2
+III. check, G = 3: gap from the full gap equation	5.388191758900e-6
+III. check, G = 3: weak-coupling form / full - 1	9.058761814007e-7
+III. check, G = 4: gap from the full gap equation	1.407318280418e-4
+III. check, G = 4: weak-coupling form / full - 1	2.113562933559e-7
+III. check, G = 6: gap from the full gap equation	3.675401887334e-3
+III. check, G = 6: weak-coupling form / full - 1	8.421097284317e-5
+III. g_I = 0.5: G_zeugon	2.391444467899e-1
+III. g_I = 0.5: log10(gap)	-7.070167071226e1
+III. g_I = 1: G_zeugon	7.135319973971e-1
+III. g_I = 1: log10(gap)	-2.343064894408e1
+III. g_I = 1.5: G_zeugon	1.291181816435e0
+III. g_I = 1.5: log10(gap)	-1.276961693542e1
+III. g_I = 2: G_zeugon	1.909215943554e0
+III. g_I = 2: log10(gap)	-8.506713809580e0
+III. g_I = 3: G_zeugon	3.132681915359e0
+III. g_I = 3: log10(gap)	-5.028502161085e0
+III. g_I = 4: G_zeugon	4.232227122980e0
+III. g_I = 4: log10(gap)	-3.618359015324e0
+III. g_I = 6: G_zeugon	5.930313024514e0
+III. g_I = 6: log10(gap)	-2.467991563252e0
+III. g_I = 8: G_zeugon	7.054858664763e0
+III. g_I = 8: log10(gap)	-2.011130218855e0
+III. largest G_zeugon for any g_I (limit of very strong coupling): 1/(2 dn/dmu)	9.787936824609e0
+III. coupling G for which the gap equals the benchmark gap (by definition)	1.200000000000e1
+all checks pass (1 = yes)	1
