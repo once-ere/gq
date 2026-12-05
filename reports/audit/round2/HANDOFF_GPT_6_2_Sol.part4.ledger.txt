@@ -1,0 +1,266 @@
+The rows of the claims ledger (claims/LEDGER.tsv) for the claims that part 4 of 7 of the document HANDOFF_GPT_6_2_Sol.md contains or names: 17 claims.
+Each claim: its name, its status, its text as it stands in the document, its evidence, the commit that holds the evidence,
+and what each cited check tests, in the words of the program that made the check.
+
+----------------------------------------------------------------------------------------------------
+claim    HG-10
+status   COMPUTED
+commit   c67f7e5
+text     The elements $(1,\mathsf t,U)$ form a normal subgroup of this gauge group; every element of the gauge group is uniquely a product $(1,\mathsf t,U)(\mathsf A,0,1)$; and ${\rm SL}(2,\mathbb C)$, the elements $(\mathsf A,0,1)$, is not a normal subgroup.
+evidence chk|X1|reports/dark/algebra_wolfram.tsv
+evidence chk|E11|reports/manuscript/algebra_wolfram.tsv
+evidence chk|E11|reports/manuscript/algebra_rust.tsv
+says     X1 (algebra_wolfram.tsv, Wolfram): gauge group: (1,a,U) is a normal subgroup (translations and compact group = the task's XXX); every element is uniquely (1,a,U)(M,0,1); SL(2,C) Lorentz-transforms the translations; SL(2,C) is not normal: G_gq = SL(2,C) x| XXX
+says     E11 (algebra_wolfram.tsv, Wolfram): gauge group, elements (M, a, U): boost conjugates the translation (1,0,0,0) into (17/8,0,0,15/8) (the translations with the compact group are a normal subgroup); the translation conjugates the boost into (M, (-9/8,0,0,-15/8), 1) (SL(2,C) is not normal); unique factorization (1,a,U)(M,0,1)
+says     E11 (algebra_rust.tsv, Rust): gauge group, elements (M, a, U): boost conjugates the translation (1,0,0,0) into (17/8,0,0,15/8) (the translations with the compact group are a normal subgroup); the translation conjugates the boost into (M, (-9/8,0,0,-15/8), 1) (SL(2,C) is not normal); unique factorization (1,a,U)(M,0,1)
+
+----------------------------------------------------------------------------------------------------
+claim    HG-11
+status   COMPUTED
+commit   c67f7e5
+text     With this mass matrix both members of the doublet have the mass $\sqrt{m_{\rm ds}^2+\upsilon^2}$.
+evidence chk|B1|reports/dark/algebra_wolfram.tsv
+says     B1 (algebra_wolfram.tsv, Wolfram): det(gamma.k - Mop) = (k^2 - m^2 - upsilon^2)^4: both isospin members have mass sqrt(m^2+upsilon^2)
+
+----------------------------------------------------------------------------------------------------
+claim    HG-13
+status   COMPUTED
+commit   c67f7e5
+text     For the benchmark of the model, the rows `m_ds` $=0.05$ and `G_P (broken benchmark)` $=30$ of their tables, the Rust program and the Python program of the first breaking print: the critical coupling $20.0395$; the order parameter at the minimum, $\upsilon_\star=0.4254171$; the mass $m_\star=0.4283453$; and, in the row `V(upsilon_star) - V(0)`, the effective potential at $\upsilon_\star$ minus its value at $\upsilon=0$: $-5.834\times10^{-4}$.
+evidence num|0.05|%.2f|reports/dark/first_breaking_rust.tsv|m_ds|
+evidence num|0.05|%.2f|reports/dark/first_breaking_python.tsv|m_ds|
+evidence num|30|%.0f|reports/dark/first_breaking_rust.tsv|G_P (broken benchmark)|
+evidence num|30|%.0f|reports/dark/first_breaking_python.tsv|G_P (broken benchmark)|
+evidence num|20.0395|%.4f|reports/dark/first_breaking_rust.tsv|G_crit(m_ds)|
+evidence num|20.0395|%.4f|reports/dark/first_breaking_python.tsv|G_crit(m_ds) from the formula|
+evidence num|0.4254171|%.7f|reports/dark/first_breaking_rust.tsv|upsilon_star|
+evidence num|0.4254171|%.7f|reports/dark/first_breaking_python.tsv|upsilon_star (minimum of V)|
+evidence num|0.4283453|%.7f|reports/dark/first_breaking_rust.tsv|m_star = sqrt(m_ds^2+upsilon_star^2)|
+evidence num|0.4283453|%.7f|reports/dark/first_breaking_python.tsv|m_star|
+evidence num|-5.834\times10^{-4}|sci3|reports/dark/first_breaking_rust.tsv|V(upsilon_star) - V(0)|
+evidence num|-5.834\times10^{-4}|sci3|reports/dark/first_breaking_python.tsv|V(upsilon_star) - V(0)|
+says     number 0.05: row 'm_ds' of first_breaking_rust.tsv
+says     number 0.05: row 'm_ds' of first_breaking_python.tsv
+says     number 30: row 'G_P (broken benchmark)' of first_breaking_rust.tsv
+says     number 30: row 'G_P (broken benchmark)' of first_breaking_python.tsv
+says     number 20.0395: row 'G_crit(m_ds)' of first_breaking_rust.tsv
+says     number 20.0395: row 'G_crit(m_ds) from the formula' of first_breaking_python.tsv
+says     number 0.4254171: row 'upsilon_star' of first_breaking_rust.tsv
+says     number 0.4254171: row 'upsilon_star (minimum of V)' of first_breaking_python.tsv
+says     number 0.4283453: row 'm_star = sqrt(m_ds^2+upsilon_star^2)' of first_breaking_rust.tsv
+says     number 0.4283453: row 'm_star' of first_breaking_python.tsv
+says     number -5.834\times10^{-4}: row 'V(upsilon_star) - V(0)' of first_breaking_rust.tsv
+says     number -5.834\times10^{-4}: row 'V(upsilon_star) - V(0)' of first_breaking_python.tsv
+
+----------------------------------------------------------------------------------------------------
+claim    HG-14
+status   COMPUTED
+commit   c67f7e5
+text     The values of these two rows are $0.0688227$ for `f(m_star)` and $0.0683523$ for `m_Y / g_I`.
+evidence num|0.0688227|%.7f|reports/dark/first_breaking_rust.tsv|f(m_star)|
+evidence num|0.0688227|%.7f|reports/dark/first_breaking_python.tsv|f(m_star)|
+evidence num|0.0683523|%.7f|reports/dark/first_breaking_rust.tsv|m_Y / g_I = (upsilon_star/m_star) f|
+evidence num|0.0683523|%.7f|reports/dark/first_breaking_python.tsv|m_Y / g_I|
+says     number 0.0688227: row 'f(m_star)' of first_breaking_rust.tsv
+says     number 0.0688227: row 'f(m_star)' of first_breaking_python.tsv
+says     number 0.0683523: row 'm_Y / g_I = (upsilon_star/m_star) f' of first_breaking_rust.tsv
+says     number 0.0683523: row 'm_Y / g_I' of first_breaking_python.tsv
+
+----------------------------------------------------------------------------------------------------
+claim    HG-15
+status   COMPUTED
+commit   c67f7e5
+text     The pair of the project carries the dark fermion number two; and for slow particles it is the antisymmetric combination of the two spin directions of one member $(+)$ and one member $(-)$, which has total spin zero.
+evidence chk|P2|reports/dark/algebra_wolfram.tsv
+evidence chk|P4|reports/dark/algebra_wolfram.tsv
+says     P2 (algebra_wolfram.tsv, Wolfram): the iota=3 pair has T3 charge 0 and fermion number 2; the iota=1 pair is moved by T3 (isovector)
+says     P4 (algebra_wolfram.tsv, Wolfram): slow particles: psi_+^T Sing psi_- = -(phi_+up phi_-down - phi_+down phi_-up); the antisymmetric spin state has total spin 0, the symmetric one total spin 1: the pair is the spin singlet
+
+----------------------------------------------------------------------------------------------------
+claim    HG-42
+status   COMPUTED
+commit   c67f7e5
+text     Under a rotation $U$ of dark isospin the three matrices $\mathsf E_{\rm LL}\tau_\iota$ turn into each other like the components of a vector, $U^{\mathsf T}(\mathsf E_{\rm LL}\tau_\iota)U=\mathsf R_{\iota\iota'}\mathsf E_{\rm LL}\tau_{\iota'}$ with the rotation matrix $\mathsf R$ that belongs to $U$: the three pairs form an isovector.
+evidence chk|E10|reports/manuscript/algebra_wolfram.tsv
+evidence chk|E10|reports/manuscript/algebra_rust.tsv
+says     E10 (algebra_wolfram.tsv, Wolfram): isospin: M(v) for v = 3/5 e0 + 4/5 e2 is [[3/5,-4/5],[4/5,3/5]], a rotation about the second axis with cos = -7/25, sin = 24/25; E tau_iota symmetric, Sing x E tau_iota antisymmetric, Sing x E symmetric; U^T (E tau_iota) U = R_{iota iota'} E tau_iota'; the exchange operator is +1/4 on the triplet and -3/4 on the singlet, its third term -1/4 on the pair (+)(-)
+says     E10 (algebra_rust.tsv, Rust): isospin: M(v) for v = 3/5 e0 + 4/5 e2 is [[3/5,-4/5],[4/5,3/5]], a rotation about the second axis with cos = -7/25, sin = 24/25; E tau_iota symmetric, Sing x E tau_iota antisymmetric, Sing x E symmetric; U^T (E tau_iota) U = R_{iota iota'} E tau_iota'; the exchange operator is +1/4 on the triplet and -3/4 on the singlet, its third term -1/4 on the pair (+)(-)
+
+----------------------------------------------------------------------------------------------------
+claim    HG-16
+status   COMPUTED
+commit   c67f7e5
+text     In the space of dark isospin the exchange of one gauge boson, summed over the three gauge bosons of dark isospin, gives the factor $+\tfrac14$ in an isovector and $-\tfrac34$ in an isosinglet; the zeugon alone gives $-\tfrac14$ between a member $(+)$ and a member $(-)$ and $+\tfrac14$ between two like members.
+evidence chk|P3|reports/dark/algebra_wolfram.tsv
+evidence chk|E10|reports/manuscript/algebra_wolfram.tsv
+evidence chk|E10|reports/manuscript/algebra_rust.tsv
+says     P3 (algebra_wolfram.tsv, Wolfram): one-boson exchange in isospin space: all three bosons +1/4 (isovector), -3/4 (isosinglet); zeugon alone -1/4 on (+)(-), +1/4 on (+)(+) and (-)(-); Y1 and Y2 give +1/2 on the symmetric (+)(-) state
+says     E10 (algebra_wolfram.tsv, Wolfram): isospin: M(v) for v = 3/5 e0 + 4/5 e2 is [[3/5,-4/5],[4/5,3/5]], a rotation about the second axis with cos = -7/25, sin = 24/25; E tau_iota symmetric, Sing x E tau_iota antisymmetric, Sing x E symmetric; U^T (E tau_iota) U = R_{iota iota'} E tau_iota'; the exchange operator is +1/4 on the triplet and -3/4 on the singlet, its third term -1/4 on the pair (+)(-)
+says     E10 (algebra_rust.tsv, Rust): isospin: M(v) for v = 3/5 e0 + 4/5 e2 is [[3/5,-4/5],[4/5,3/5]], a rotation about the second axis with cos = -7/25, sin = 24/25; E tau_iota symmetric, Sing x E tau_iota antisymmetric, Sing x E symmetric; U^T (E tau_iota) U = R_{iota iota'} E tau_iota'; the exchange operator is +1/4 on the triplet and -3/4 on the singlet, its third term -1/4 on the pair (+)(-)
+
+----------------------------------------------------------------------------------------------------
+claim    HG-17
+status   COMPUTED
+commit   c67f7e5
+text     For this interaction, with the rows `mu_N` $=0.6$ and `G_pair` $=12$ of its table, the Rust program of the superfluid prints the gap $\Delta_0=0.0943713$ in each of the rows `Delta_0 (HS, gap equation)`, `Delta_0 (CJT, minimum of the variational energy)` and `Delta_0 (KS, self-consistent iteration at fixed density)`; the Python program and the Wolfram program print the same value. The three programs print further: the first excited state, $0.1887427$; the row `V_HS(Delta_0)`, $-1.1537\times10^{-4}$; and the density, $0.0070384$. The row `c_s` holds $0.4074$ in the tables of the Rust and of the Python program.
+evidence num|0.6|%.1f|reports/superfluid/results_rust.tsv|mu_N|
+evidence num|12|%.0f|reports/superfluid/results_rust.tsv|G_pair|
+evidence num|0.0943713|%.7f|reports/superfluid/results_rust.tsv|Delta_0 (HS, gap equation)|
+evidence num|0.0943713|%.7f|reports/superfluid/results_rust.tsv|Delta_0 (CJT, minimum of the variational energy)|
+evidence num|0.0943713|%.7f|reports/superfluid/results_rust.tsv|Delta_0 (KS, self-consistent iteration at fixed density)|
+evidence num|0.0943713|%.7f|reports/superfluid/results_python.tsv|Delta_0 (minimum of V_HS)|
+evidence num|0.0943713|%.7f|reports/superfluid/results_wolfram.tsv|Delta_0 (gap equation)|
+evidence num|0.0943713|%.7f|reports/superfluid/results_wolfram.tsv|Delta_0 (minimum of V_CJT)|
+evidence num|0.1887427|%.7f|reports/superfluid/results_rust.tsv|first excited state (one broken pair): 2 min_k E_-|
+evidence num|0.1887427|%.7f|reports/superfluid/results_python.tsv|first excited state 2 Delta_0|
+evidence num|0.1887427|%.7f|reports/superfluid/results_wolfram.tsv|first excited state 2 Delta_0|
+evidence num|-1.1537\times10^{-4}|sci4|reports/superfluid/results_rust.tsv|ground state: V_HS(Delta_0) (condensation energy density)|
+evidence num|-1.1537\times10^{-4}|sci4|reports/superfluid/results_python.tsv|V_HS(Delta_0)|
+evidence num|-1.1537\times10^{-4}|sci4|reports/superfluid/results_wolfram.tsv|V_HS(Delta_0)|
+evidence num|0.0070384|%.7f|reports/superfluid/results_rust.tsv|density n_N in the superfluid|
+evidence num|0.0070384|%.7f|reports/superfluid/results_python.tsv|density n_N|
+evidence num|0.0070384|%.7f|reports/superfluid/results_wolfram.tsv|density n_N|
+evidence num|0.4074|%.4f|reports/superfluid/results_rust.tsv|c_s|
+evidence num|0.4074|%.4f|reports/superfluid/results_python.tsv|c_s|
+says     number 0.6: row 'mu_N' of results_rust.tsv
+says     number 12: row 'G_pair' of results_rust.tsv
+says     number 0.0943713: row 'Delta_0 (HS, gap equation)' of results_rust.tsv
+says     number 0.0943713: row 'Delta_0 (CJT, minimum of the variational energy)' of results_rust.tsv
+says     number 0.0943713: row 'Delta_0 (KS, self-consistent iteration at fixed density)' of results_rust.tsv
+says     number 0.0943713: row 'Delta_0 (minimum of V_HS)' of results_python.tsv
+says     number 0.0943713: row 'Delta_0 (gap equation)' of results_wolfram.tsv
+says     number 0.0943713: row 'Delta_0 (minimum of V_CJT)' of results_wolfram.tsv
+says     number 0.1887427: row 'first excited state (one broken pair): 2 min_k E_-' of results_rust.tsv
+says     number 0.1887427: row 'first excited state 2 Delta_0' of results_python.tsv
+says     number 0.1887427: row 'first excited state 2 Delta_0' of results_wolfram.tsv
+says     number -1.1537\times10^{-4}: row 'ground state: V_HS(Delta_0) (condensation energy density)' of results_rust.tsv
+says     number -1.1537\times10^{-4}: row 'V_HS(Delta_0)' of results_python.tsv
+says     number -1.1537\times10^{-4}: row 'V_HS(Delta_0)' of results_wolfram.tsv
+says     number 0.0070384: row 'density n_N in the superfluid' of results_rust.tsv
+says     number 0.0070384: row 'density n_N' of results_python.tsv
+says     number 0.0070384: row 'density n_N' of results_wolfram.tsv
+says     number 0.4074: row 'c_s' of results_rust.tsv
+says     number 0.4074: row 'c_s' of results_python.tsv
+
+----------------------------------------------------------------------------------------------------
+claim    HG-18
+status   COMPUTED
+commit   c67f7e5
+text     The table of the recursion of the Rust program has one row for each of the values $0.5$, 2, 4, 6, 8, 10 and 12 of `G_pair`, with the gap by the three methods; its last column, `all_three_above_1e-4`, holds 0 in the rows of the values $0.5$ and 2, and 1 in the rows of the values 4 to 12.
+evidence num|0.5|%.1f|reports/superfluid/recursion_rust.tsv|0.5|G_pair
+evidence num|0|%.0f|reports/superfluid/recursion_rust.tsv|0.5|all_three_above_1e-4
+evidence num|0|%.0f|reports/superfluid/recursion_rust.tsv|2|all_three_above_1e-4
+evidence num|1|%.0f|reports/superfluid/recursion_rust.tsv|4|all_three_above_1e-4
+evidence num|1|%.0f|reports/superfluid/recursion_rust.tsv|6|all_three_above_1e-4
+evidence num|1|%.0f|reports/superfluid/recursion_rust.tsv|8|all_three_above_1e-4
+evidence num|1|%.0f|reports/superfluid/recursion_rust.tsv|10|all_three_above_1e-4
+evidence num|1|%.0f|reports/superfluid/recursion_rust.tsv|12|all_three_above_1e-4
+says     number 0.5: row '0.5', column 'G_pair' of recursion_rust.tsv
+says     number 0: row '0.5', column 'all_three_above_1e-4' of recursion_rust.tsv
+says     number 0: row '2', column 'all_three_above_1e-4' of recursion_rust.tsv
+says     number 1: row '4', column 'all_three_above_1e-4' of recursion_rust.tsv
+says     number 1: row '6', column 'all_three_above_1e-4' of recursion_rust.tsv
+says     number 1: row '8', column 'all_three_above_1e-4' of recursion_rust.tsv
+says     number 1: row '10', column 'all_three_above_1e-4' of recursion_rust.tsv
+says     number 1: row '12', column 'all_three_above_1e-4' of recursion_rust.tsv
+
+----------------------------------------------------------------------------------------------------
+claim    HG-19
+status   COMPUTED
+commit   c67f7e5
+text     When the torsion is eliminated from the action of gravitation with the dark spinor, the contact term $+\tfrac{3}{16}\kappa_{\rm E}\,\mathcal J^I_{\rm ax}\mathcal J_{{\rm ax}\,I}$ remains in the Lagrangian.
+evidence chk|T4|reports/gravity/torsion_wolfram.tsv
+evidence chk|T5|reports/gravity/torsion_wolfram.tsv
+says     T4 (torsion_wolfram.tsv, Wolfram): the 24 equations for the contortion have one solution, K_{IJM} = c kappa eps_{IJML} J5^L (totally antisymmetric, proportional to the axial current); expected c = 1/4; c = 1/4
+says     T5 (torsion_wolfram.tsv, Wolfram): after the elimination L = LAMBDA4 J5^L J5_L with LAMBDA4 = + (3/16) kappa; LAMBDA4/kappa = 3/16
+
+----------------------------------------------------------------------------------------------------
+claim    HG-20
+status   COMPUTED
+commit   c67f7e5
+text     The programs of the static balls print, in the rows `maximum mass, paired: M_max` and `maximum mass, paired: central mu_c`, the values $1.2407$ and $0.5301$ (Rust, Python and Wolfram); and the Rust program prints in the row `maximum mass, unpaired: M_max` the value $1.4809$.
+evidence num|1.2407|%.4f|reports/gravity/results_rust.tsv|maximum mass, paired: M_max|
+evidence num|1.2407|%.4f|reports/gravity/results_python.tsv|maximum mass, paired: M_max|
+evidence num|1.2407|%.4f|reports/gravity/results_wolfram.tsv|maximum mass, paired: M_max|
+evidence num|0.5301|%.4f|reports/gravity/results_rust.tsv|maximum mass, paired: central mu_c|
+evidence num|0.5301|%.4f|reports/gravity/results_python.tsv|maximum mass, paired: central mu_c|
+evidence num|0.5301|%.4f|reports/gravity/results_wolfram.tsv|maximum mass, paired: central mu_c|
+evidence num|1.4809|%.4f|reports/gravity/results_rust.tsv|maximum mass, unpaired: M_max|
+says     number 1.2407: row 'maximum mass, paired: M_max' of results_rust.tsv
+says     number 1.2407: row 'maximum mass, paired: M_max' of results_python.tsv
+says     number 1.2407: row 'maximum mass, paired: M_max' of results_wolfram.tsv
+says     number 0.5301: row 'maximum mass, paired: central mu_c' of results_rust.tsv
+says     number 0.5301: row 'maximum mass, paired: central mu_c' of results_python.tsv
+says     number 0.5301: row 'maximum mass, paired: central mu_c' of results_wolfram.tsv
+says     number 1.4809: row 'maximum mass, unpaired: M_max' of results_rust.tsv
+
+----------------------------------------------------------------------------------------------------
+claim    HG-21
+status   COMPUTED
+commit   c67f7e5
+text     For the first potential the programs print two differences of energy densities with the sign minus: the row `V(upsilon_star) - V(0)` of the first breaking, $-5.834\times10^{-4}$, and the row `V_HS(Delta_0)` of the superfluid, $-1.154\times10^{-4}$.
+evidence num|-5.834\times10^{-4}|sci3|reports/dark/first_breaking_rust.tsv|V(upsilon_star) - V(0)|
+evidence num|-5.834\times10^{-4}|sci3|reports/dark/first_breaking_python.tsv|V(upsilon_star) - V(0)|
+evidence num|-1.154\times10^{-4}|sci3|reports/superfluid/results_rust.tsv|ground state: V_HS(Delta_0) (condensation energy density)|
+evidence num|-1.154\times10^{-4}|sci3|reports/superfluid/results_python.tsv|V_HS(Delta_0)|
+says     number -5.834\times10^{-4}: row 'V(upsilon_star) - V(0)' of first_breaking_rust.tsv
+says     number -5.834\times10^{-4}: row 'V(upsilon_star) - V(0)' of first_breaking_python.tsv
+says     number -1.154\times10^{-4}: row 'ground state: V_HS(Delta_0) (condensation energy density)' of results_rust.tsv
+says     number -1.154\times10^{-4}: row 'V_HS(Delta_0)' of results_python.tsv
+
+----------------------------------------------------------------------------------------------------
+claim    HG-23
+status   COMPUTED
+commit   c67f7e5
+text     For the second potential, in the one-loop approximation of check A8, the squared masses of three kinds of collective modes are $4m_{\rm ds}^2$ (the axial mode), $4\upsilon^2$ (the amplitude mode) and, for two heavy scalar modes, four times the squared mass that stands in the propagator of the dark spinor.
+evidence chk|A8|reports/darkenergy/axial_wolfram.tsv
+says     A8 (axial_wolfram.tsv, Wolfram): propagator (kslash + C)/(k^2 - M^2); one-loop traces 4[(k^2 - M^2) + ((k+p)^2 - M^2)] - 4(p^2 - mu^2) with mu^2 = 4 m^2 (axial mode), 4 upsilon^2 (amplitude mode), 0 (two Goldstone modes), 4 M^2 (two heavy scalar modes); axial and amplitude mode do not mix
+
+----------------------------------------------------------------------------------------------------
+claim    HG-24
+status   COMPUTED
+commit   c67f7e5
+text     The programs of the second potential print for the decay constant of the axial angle, in the rows `I.4 decay constant f_A = upsilon_star sqrt(I2) of the angle theta = 2 alpha` (Rust) and `I. decay constant f_A` (Python and Wolfram), the value $0.034411$.
+evidence num|0.034411|%.6f|reports/darkenergy/results_rust.tsv|I.4 decay constant f_A = upsilon_star sqrt(I2) of the angle theta = 2 alpha|
+evidence num|0.034411|%.6f|reports/darkenergy/results_python.tsv|I. decay constant f_A|
+evidence num|0.034411|%.6f|reports/darkenergy/results_wolfram.tsv|I. decay constant f_A|
+says     number 0.034411: row 'I.4 decay constant f_A = upsilon_star sqrt(I2) of the angle theta = 2 alpha' of results_rust.tsv
+says     number 0.034411: row 'I. decay constant f_A' of results_python.tsv
+says     number 0.034411: row 'I. decay constant f_A' of results_wolfram.tsv
+
+----------------------------------------------------------------------------------------------------
+claim    HG-27
+status   COMPUTED
+commit   c67f7e5
+text     The Rust program of the superfluid in motion prints $0.0155133$ in the row `I. coefficient 2 Delta_0 X(0) of the term that couples amplitude and phase` and $0.082193$ in the row `I. X(0) = Sum W xi/(4 E^3) (with its sign)`.
+evidence num|0.0155133|%.7f|reports/modes/results_rust.tsv|I. coefficient 2 Delta_0 X(0) of the term that couples amplitude and phase|
+evidence num|0.082193|%.6f|reports/modes/results_rust.tsv|I. X(0) = Sum W xi/(4 E^3) (with its sign)|
+says     number 0.0155133: row 'I. coefficient 2 Delta_0 X(0) of the term that couples amplitude and phase' of results_rust.tsv
+says     number 0.082193: row 'I. X(0) = Sum W xi/(4 E^3) (with its sign)' of results_rust.tsv
+
+----------------------------------------------------------------------------------------------------
+claim    HG-28
+status   COMPUTED
+commit   c67f7e5
+text     For this pairing strength the Rust program prints $9.79$ in the row `III. largest G_zeugon for any g_I (limit of very strong coupling): 1/(2 dn/dmu)` and $0.714$ in the row `III. g_I = 1: G_zeugon`; its table of the gap that belongs to this strength holds $4\times10^{-24}$ in the row of $g_{\rm I}=1$. For $g_{\rm I}=3$ the Rust program and the Python program both print the strength $3.1327$.
+evidence num|9.79|%.2f|reports/modes/results_rust.tsv|III. largest G_zeugon for any g_I (limit of very strong coupling): 1/(2 dn/dmu)|
+evidence num|0.714|%.3f|reports/modes/results_rust.tsv|III. g_I = 1: G_zeugon|
+evidence num|4\times10^{-24}|sci0|reports/modes/zeugon_rust.tsv|1|gap
+evidence num|3.1327|%.4f|reports/modes/results_rust.tsv|III. g_I = 3: G_zeugon|
+evidence num|3.1327|%.4f|reports/modes/results_python.tsv|III. g_I = 3: G_zeugon with the angular average done numerically|
+says     number 9.79: row 'III. largest G_zeugon for any g_I (limit of very strong coupling): 1/(2 dn/dmu)' of results_rust.tsv
+says     number 0.714: row 'III. g_I = 1: G_zeugon' of results_rust.tsv
+says     number 4\times10^{-24}: row '1', column 'gap' of zeugon_rust.tsv
+says     number 3.1327: row 'III. g_I = 3: G_zeugon' of results_rust.tsv
+says     number 3.1327: row 'III. g_I = 3: G_zeugon with the angular average done numerically' of results_python.tsv
+
+----------------------------------------------------------------------------------------------------
+claim    HG-44
+status   COMPUTED
+commit   c67f7e5
+text     The largest pairing strength that the program prints for the zeugon, $9.79$, is smaller than the strength 12 of the reduced interaction, the row `G_pair` of the table of the superfluid.
+evidence num|9.79|%.2f|reports/modes/results_rust.tsv|III. largest G_zeugon for any g_I (limit of very strong coupling): 1/(2 dn/dmu)|
+evidence num|12|%.0f|reports/superfluid/results_rust.tsv|G_pair|
+says     number 9.79: row 'III. largest G_zeugon for any g_I (limit of very strong coupling): 1/(2 dn/dmu)' of results_rust.tsv
+says     number 12: row 'G_pair' of results_rust.tsv
+

@@ -1,0 +1,24 @@
+The rows of the claims ledger (claims/LEDGER.tsv) for the claims that part 2 of 7 of the document HANDOFF_GPT_6_2_Sol.md contains or names: 2 claims.
+Each claim: its name, its status, its text as it stands in the document, its evidence, the commit that holds the evidence,
+and what each cited check tests, in the words of the program that made the check.
+
+----------------------------------------------------------------------------------------------------
+claim    HG-10
+status   COMPUTED
+commit   c67f7e5
+text     The translations and the compact group together are a normal subgroup of this gauge group, and every element of the gauge group is in exactly one way the product of an element of that subgroup and an element of ${\rm SL}(2,\mathbb C)$; this is the structure that the owner's definition of XXX demands.
+evidence chk|X1|reports/dark/algebra_wolfram.tsv
+evidence chk|C7|reports/gravity/coupling_wolfram.tsv
+says     X1 (algebra_wolfram.tsv, Wolfram): gauge group: (1,a,U) is a normal subgroup (translations and compact group = the task's XXX); every element is uniquely (1,a,U)(M,0,1); SL(2,C) Lorentz-transforms the translations; SL(2,C) is not normal: G_gq = SL(2,C) x| XXX
+says     C7 (coupling_wolfram.tsv, Wolfram): gauge group: (1,a,U) is a normal subgroup (translations and compact group = the task's XXX); every element is uniquely (1,a,U)(M,0,1); SL(2,C) Lorentz-transforms the translations; SL(2,C) is not normal: G_gq = SL(2,C) x| XXX
+
+----------------------------------------------------------------------------------------------------
+claim    HG-15
+status   COMPUTED
+commit   c67f7e5
+text     This pair carries the dark fermion number two, it is unchanged by the rotations about the third axis of dark isospin, and it is one member of an isovector; for slow particles it is the spin singlet of one member $(+)$ and one member $(-)$.
+evidence chk|P2|reports/dark/algebra_wolfram.tsv
+evidence chk|P4|reports/dark/algebra_wolfram.tsv
+says     P2 (algebra_wolfram.tsv, Wolfram): the iota=3 pair has T3 charge 0 and fermion number 2; the iota=1 pair is moved by T3 (isovector)
+says     P4 (algebra_wolfram.tsv, Wolfram): slow particles: psi_+^T Sing psi_- = -(phi_+up phi_-down - phi_+down phi_-up); the antisymmetric spin state has total spin 0, the symmetric one total spin 1: the pair is the spin singlet
+

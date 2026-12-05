@@ -1,0 +1,40 @@
+PROJECT gq: record of a separate reviewer (hard rule E5), taken from the record of the session by
+code/python/audit_extract.py; the brief and the report are unchanged.
+
+reviewer (name given by the application): a2f3a818f4fa92c56
+short description given at the start:      Facts audit handoff A
+started:                                   2026-12-05T15:58:04 UTC
+report arrived:                            2026-12-05T15:59:46 UTC
+seconds from the start to the report:      102
+
+============================== THE BRIEF ==============================
+
+You are a separate reviewer for PROJECT gq. First read the file /Users/nsh/Developer/github/gq/code/audit/brief_facts.txt and follow it exactly, above all its strict limits (work only inside /Users/nsh/Developer/github/gq, read-only commands, never wolframscript).
+TEXT = /Users/nsh/Developer/github/gq/reports/audit/HANDOFF_GPT_6_2_Sol.part2.txt
+SECTIONS = Section 4 only (subsections 4.1 to 4.11); skip Section 3.
+REPORT = /Users/nsh/Developer/github/gq/reports/audit/HANDOFF_GPT_6_2_Sol.factsA.report.txt
+Known, and not to be reported: the text names some files that are being written at this moment and are not yet in the repository: code/python/audit_parts.py and code/python/audit_extract.py exist in the folder but are not yet tracked by git; the note T3 does not exist yet.
+You have 360 seconds from now; a timer will stop you without warning. Write to REPORT early and often, as the brief says.
+
+============================== THE REPORT =============================
+
+done
+
+Report written to /Users/nsh/Developer/github/gq/reports/audit/HANDOFF_GPT_6_2_Sol.factsA.report.txt (ends with END OF REPORT). Section 4 only; read-only commands; nothing outside the gq folder; wolframscript never run.
+
+Two statements the repository does not bear out:
+
+F1. Section 4.8: "The scripts of the repository apply it with `timeout -k 10 360`". Two scripts use plain `timeout 360` without `-k 10`: code/scripts/build_doc.sh:56 and code/scripts/build_rules_file.sh:26 (both for latexmk). wolfram_run.sh, run_all.sh and build_manuscript.sh do use `timeout -k 10 360`. Command: grep -n 'timeout' code/scripts/*.sh
+
+F2. Section 4.11 item 5: "the build scripts refuse to rebuild them". True of build_doc.sh (lines 41-42) and build_all.sh (lines 33, 47-48). code/scripts/build_manuscript.sh does not read claims/LEGACY.txt at all (grep -c LEGACY -> 0); only build_all.sh declines to call it, so started by itself it would rebuild the frozen manuscript.
+
+Observation (not a contradiction), Section 4.10: download/2/HANDOFF_GPT_6_2_Sol.pdf is the copy of 06:45 local (653418 bytes); the file at the top of the folder is of 07:57 (632842 bytes), so the copy of "this file" there is not the present one.
+
+Checked and found correct:
+- 4.1: wolfram_run.sh names /Applications/WolframScript.app and /Applications/Wolfram.app kernel by full path and ends `exec timeout -k 10 360 "$WS" -local "$WK" -file "$1"`; check_wolfram_lock.sh tests the three things stated; run_all.sh line 50 runs it first and stops with "nothing was run" on failure; 19 files code/wolfram/*.wls, all begin with "(*", none with "#!", all have the $InstallationDirectory test on line 6 as first statement; no tracked .wls outside code/wolfram.
+- 4.3: .gitignore ignores itself (line 292) and is not tracked; header is from another project, last block "PROJECT gq (added 2026-12-04)"; no owner input file is tracked (19 tracked top-level files, all project outputs); Lord's PDF present and untracked.
+- 4.6: prompt_gq.txt exists at the top, untracked.
+- 4.10: /download/ ignored (line 340), 0 tracked paths; download/2/ exists with 25 PDFs, 20 of them dated 05:52-06:27 local and 5 later, consistent with "the 20 PDF files".
+- 4.11: claims/LEDGER.tsv (8 columns: claim, document, status, evidence, commit, sha, text, checks_say; 43 rows; 42 COMPUTED, 1 CITED); claims_gate.py exists, build_doc.sh line 47 runs it before building; gate tests G3-G7 match the text (sha of text, merge-base --is-ancestor, numbers vs result table, negation needs two languages, outside-span formula/decimal/denying wordings); claim marks [[c:ID]], [[d]], [[n]] as described; claims/LEGACY.txt lists the stated documents and every listed path exists; handoff_check.py, audit_parts.py, audit_extract.py and reports/audit/ exist.
+
+Not checked (time limit or not allowed): the date 01:10 UTC and note D1; wolframscript's own help text; 4.5 (no numerical Python packages, standard-library-only imports and Cargo.toml dependencies not read); note T1 and incident 18; gate tests G1/G2 seen only in the head comment, not in code; head comments and code of audit_parts.py, audit_extract.py, handoff_check.py; commit messages about the audit; no commit named in Section 4 was verified by git log. Sections 4.2, 4.4, 4.7, 4.9 are rules of conduct, outside the review.

@@ -1,0 +1,98 @@
+PART 4 OF 7 of the document HANDOFF_GPT_6_2_Sol.md, as it is printed (for the separate reviewers of hard rule E5 of PROJECT gq).
+Written by code/python/audit_parts.py. Long records and the rows of inventory tables are left out; each such place is marked.
+==============================================================================================================
+## 7. The model of 5 December, its results, and where it fails the task
+
+This section defines the model that the assistant built and states its results, as far as a check of the repository
+can be named for each statement (rule E1). A statement carries in square brackets the name of its entry in the
+claims ledger and the checks that test it. Results of the stopped model for which this file names no check are left
+out: they stand, with their programs, in the documents of Section 6.3, which were written before the rules E1 to E6
+existed and are frozen. Version 2 of this file printed them without check identifiers; it remains in the history of
+the repository (commit e5059aa).
+
+**7.1 Fields and group.** Units: $c=\hbar=1$; the momentum cutoff is $\mathsf k_{\max}$, and it is 1 in all numbers.
+The dark spinor $\hat\Psi_{\rm ds}$ is a quantized Dirac field with four components that is also a doublet of a
+new charge, the dark isospin; its two members are written $(+)$ and $(-)$; it has eight anticommuting components
+and carries no charge of the Standard Model. The gauge group has the compact part
+${\rm SU}(2)_{\rm I}\times{\rm U}(1)_{\rm N}$ (dark isospin and dark fermion number, with the couplings $g_{\rm I}$ and
+$g_{\rm N}$ and the gauge fields $\mathcal Y^\iota_\mu$, $\iota=1,2,3$, and $\mathcal B_\mu$) and the non-compact part
+${\rm ISL}(2,\mathbb C)$, the local Lorentz group together with the translations (gauge fields: the spin connection
+$\omega^I{}_{J\mu}$ and the translation field $\mathfrak b^I{}_\mu$; the tetrad is
+$\mathfrak e^I{}_\mu=D_\mu\mathcal X^I+\mathfrak b^I{}_\mu$ with the Cartan field $\mathcal X^I$ and the derivative $D_\mu$ that contains the spin connection).
+The translations and the compact group together are a normal subgroup of this gauge group, and every
+element of the gauge group is in exactly one way the product of an element of that subgroup and an element of
+${\rm SL}(2,\mathbb C)$; this is the structure that the owner's definition of XXX demands. [HG-10: checks X1, C7]
+
+**7.2 The potential and the first breaking.** The potential is
+$V_{\rm ds}=m_{\rm ds}\bar\Psi\Psi-\tfrac12G_{\rm P}\sum_\iota(\bar\Psi\,i\gamma^{\rm ch}\tau_\iota\Psi)^2$, with the mass
+parameter $m_{\rm ds}$, the coupling $G_{\rm P}$, the chirality matrix $\gamma^{\rm ch}$ and the Pauli matrices
+$\tau_\iota$ of dark isospin. In the mean-field approximation the order parameter $\upsilon$ gives the mass matrix
+$m_{\rm ds}+i\upsilon\gamma^{\rm ch}\otimes\tau_3$.
+With this mass matrix both members of the doublet have the mass $\sqrt{m_{\rm ds}^2+\upsilon^2}$. [HG-11: check B1]
+The mass matrix commutes with the third generator of dark isospin, so that the rotations about the third
+axis remain a symmetry after the first breaking; they form the group ${\rm U}(1)_{\rm cust}$, and the other two
+generators are broken. [HG-12: check B2] The zeugon is the gauge field of ${\rm U}(1)_{\rm cust}$, $\mathcal Z_\mu=\mathcal Y^3_\mu$;
+the fields $\mathcal Y^1_\mu$ and $\mathcal Y^2_\mu$ are called the heavy bosons.
+For the benchmark $m_{\rm ds}=0.05$, $G_{\rm P}=30$ the critical coupling is $20.0395$, the order parameter at
+the minimum is $\upsilon_\star=0.425417072572$, the mass of the dark spinor after the first breaking is
+$m_\star=0.428345287865$, and the effective potential at its minimum lies $5.834\times10^{-4}$ below its value at
+$\upsilon=0$ (in units of $\mathsf k_{\max}^4$). [HG-13: checks "ALL CHECKS PASS" of dark_breaking_rust, "ALL CHECKS PASS" of dark_breaking_python; numbers from first_breaking_rust.tsv]
+At the benchmark the decay constant of the first breaking is $f=0.068822744$, and the heavy bosons receive
+the mass $m_{\mathcal Y}=0.068352264\,g_{\rm I}$ in an estimate at one loop. [HG-14: check "ALL CHECKS PASS" of dark_breaking_rust; numbers from first_breaking_rust.tsv]
+That the zeugon keeps the mass zero after the first breaking is NOT COMPUTED in two independent languages
+(rule E4). The documents of the stopped model argue it from the conserved current to which the zeugon couples.
+
+**7.3 The pair of the project.** The pair operator is
+$\hat{\mathcal K}=\hat\Psi^{\mathsf T}_{\rm ds}(\mathsf{Sing}\otimes\mathsf E_{\rm LL}\tau_3)\hat\Psi_{\rm ds}$, with the pairing
+matrix $\mathsf{Sing}=-{\rm diag}(\mathsf E_{\rm LL},\mathsf E_{\rm LL})$ and the antisymmetric $2\times2$ matrix
+$\mathsf E_{\rm LL}$ that has the entry $+1$ at the upper right.
+This pair carries the dark fermion number two, it is unchanged by the rotations about the third axis of
+dark isospin, and it is one member of an isovector; for slow particles it is the spin singlet of one member $(+)$
+and one member $(-)$. [HG-15: checks P2, P4]
+In the space of dark isospin the exchange of all three gauge bosons of an unbroken
+${\rm SU}(2)_{\rm I}$ gives the factor $+\tfrac14$ in an isovector and $-\tfrac34$ in an isosinglet; the zeugon alone
+gives $-\tfrac14$ between a member $(+)$ and a member $(-)$ and $+\tfrac14$ between two like members. [HG-16: check P3]
+
+**7.4 The superfluid of the project.** The reduced pairing interaction is
+$-\frac{G_{\rm pair}}{\rm Vol}\hat P^\dagger\hat P$ with
+$\hat P=\sum_{\vec k}(\hat c^{(-)}_{-\vec k,\downarrow}\hat c^{(+)}_{\vec k,\uparrow}-\hat c^{(-)}_{-\vec k,\uparrow}\hat c^{(+)}_{\vec k,\downarrow})$.
+Here $\hat c$ removes a member with the momentum and the spin direction shown, ${\rm Vol}$ is the volume, and
+$G_{\rm pair}$ is a strength that was put in by hand. Further $\epsilon_k=\sqrt{k^2+m_\star^2}$,
+$\xi^\mp_k=\epsilon_k\mp\mu_{\rm N}$ with the chemical potential $\mu_{\rm N}$ of dark fermion number, and
+$E^\mp_k=\sqrt{(\xi^\mp_k)^2+\Delta^2}$ with the pair field $\Delta$, whose value in the ground state is $\Delta_0$.
+For this interaction, with $\mu_{\rm N}=0.6$ and $G_{\rm pair}=12$, the three methods give the gap
+$0.0943713398$ (Hubbard-Stratonovich), $0.0943713427$ (Cornwall-Jackiw-Tomboulis) and $0.0943713398$ (Kohn-Sham); the
+first excited state lies at $0.1887426799$; the condensation energy density lies $1.1537\times10^{-4}$ below that of
+the normal state; the density is $0.0070384$; and the speed of the phase mode is $0.4074$. [HG-17: checks "ALL CHECKS PASS" of superfluid_rust, "AGREES WITH THE RUST PROGRAM" of superfluid_python, "AGREES WITH THE RUST PROGRAM" of superfluid_wolfram; numbers from results_rust.tsv]
+The strength $G_{\rm pair}$ was raised through the values 0.5, 2, 4, 6, 8, 10 and 12, and for 4 and more
+all three methods gave a gap above $10^{-4}$: this is how the recursion of item [5] of the task was carried out,
+on a number that had been put in by hand. [HG-18: check "ALL CHECKS PASS" of superfluid_rust]
+
+**7.5 Gravity (two results).** $\kappa_{\rm E}=8\pi G_{\rm Newton}$ with Newton's constant $G_{\rm Newton}$; $M_{\rm Pl}$ is the Planck mass;
+the axial current is $\mathcal J^I_{\rm ax}=\bar\Psi\gamma^I\gamma^{\rm ch}\Psi$.
+When the torsion is eliminated from the action of gravitation with the dark spinor, the contact term
+$+\tfrac{3}{16}\kappa_{\rm E}\,\mathcal J^I_{\rm ax}\mathcal J_{{\rm ax}\,I}$ remains in the Lagrangian. [HG-19: checks T4, T5]
+Static balls of the superfluid have the largest mass $1.2407\,M_{\rm Pl}^3/\mathsf k_{\max}^2$, at the central
+chemical potential $0.5301$; for the gas of dark spinors that are left unpaired the largest mass is $1.4809$ in the
+same unit. [HG-20: check "AGREES WITH THE RUST PROGRAM" of gravity_python; numbers from results_rust.tsv]
+
+**7.6 Dark matter and dark energy (what was found).**
+For the first potential the two vacuum energies that the programs print lie below zero: by
+$5.834\times10^{-4}$ for the first breaking and by $1.154\times10^{-4}$ for the condensation, each in units of
+$\mathsf k_{\max}^4$. [HG-21: checks "ALL CHECKS PASS" of dark_breaking_rust, "ALL CHECKS PASS" of superfluid_rust; numbers from first_breaking_rust.tsv, results_rust.tsv] The document on dark matter and dark energy concluded from this that the first potential
+offers nothing that could be dark energy, and the assistant then changed the potential.
+The second potential is
+$V^{(2)}_{\rm ds}=m_{\rm ds}\bar\Psi\Psi-\tfrac12G_{\rm P}\sum_\iota[(\bar\Psi\tau_\iota\Psi)^2+(\bar\Psi\,i\gamma^{\rm ch}\tau_\iota\Psi)^2]$.
+In the one-loop approximation its collective modes have the squared masses $4m_{\rm ds}^2$ (the axial
+mode), $4\upsilon^2$ (the amplitude mode), $0$ (two Goldstone modes) and $4(m_{\rm ds}^2+\upsilon^2)$ (two heavy
+scalar modes). [HG-23: check A8]
+The decay constant of the axial angle is $f_{\rm A}=0.034411\,\mathsf k_{\max}$. [HG-24: check A7; numbers from results_rust.tsv]
+The same document examines the axial mode as dark energy and as dark matter, with twenty computed histories of
+the expansion, and names the conditions under which each works. Those statements are left out here (rule E1);
+what matters for the successor is the verdict of Section 7.10.
+
+**7.7 The superfluid in motion, and the strength of the zeugon.**
+In the Lagrangian for slow changes of the pair field, the term that couples its size and its phase has
+the coefficient $0.0155133$, twice $\Delta_0$ times a sum over the pair states whose value is $0.082193$. [HG-27: checks L10, "ALL CHECKS PASS" of modes_rust; numbers from results_rust.tsv]
+The exchange of one zeugon, static and screened, gives a pairing strength of at most $9.79$ for any gauge
+coupling, and $0.714$ for $g_{\rm I}=1$, for which the gap would be $4\times10^{-24}$; these are estimates. [HG-28: checks L8, "ALL CHECKS PASS" of modes_rust; numbers from results_rust.tsv, zeugon_rust.tsv]

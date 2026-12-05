@@ -1,0 +1,13 @@
+The parts of the handoff for the separate reviewers (read by code/python/audit_parts.py).
+A line "PART text" gives the beginning of the line at which a part starts.
+A line "INVENTORY text" gives the beginning of the head row of a table whose rows are left out.
+PART # Handoff of PROJECT gq to GPT 6.2 Sol
+PART ## 3. The instructions of the owner, word for word
+PART ## 5. The computer, the folder, the repository, the tools, the input files
+PART ## 7. The model of 5 December, its results, and where it fails the task
+PART **7.8 The forces between two dark spinors of spin zero
+PART ## 8. What is verified, and what is not
+PART ## 11. What the successor can use, and what it must not trust
+INVENTORY | file (each exists as
+INVENTORY | # | name of the execution record
+INVENTORY | # | file | what it is |

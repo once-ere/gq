@@ -1,0 +1,135 @@
+REPORT OF THE SEPARATE REVIEWER (rule E5) ON PART 7 OF 7 OF HANDOFF_GPT_6_2_Sol.md
+Read: the brief, the TEXT file (Sections 11 to 16) and the LEDGER file (5 claims: HG-16, HG-17, HG-29, HG-30, HG-31). Nothing else.
+
+BLOCK 1: THE LEDGER ENTRIES (categories b and c)
+
+L1. Claim HG-17, phrase "with $\mu_{\rm N}=0.6$ and $G_{\rm pair}=12$". Category (b).
+    The entry has a "par" row for 0.6 only. The number 12 has no evidence row of any kind (no par, no num, no chk).
+L2. Claim HG-17, phrase "the condensation energy density lies $1.1537\times10^{-4}$ below that of the normal state". Category (b).
+    The row is read with the format "abs:sci4", that is, as an absolute value. The direction "below that of the
+    normal state" (a sign) is tested by no check that the entry names.
+L3. Claim HG-17, phrase "the speed of the phase mode is $0.4074$". Category (b).
+    The row is named 'c_s' only. Nothing in the entry says that this row is the speed of the phase mode.
+L4. Claim HG-17, the three checks "ALL CHECKS PASS" (Rust) and "AGREES WITH THE RUST PROGRAM" (Python, Wolfram). Category (b).
+    Under "says" they report only "true"/"True". The entry does not show what they test, so it does not show
+    that they test exactly the seven numbers of the claim; "the three methods give the gap" and "For this
+    interaction" rest on the row names alone. All seven numbers come from the Rust table only.
+L5. Claim HG-29, phrase "the current of the zeugon is unchanged". Category (c).
+    A negative statement ("unchanged" = the same). The entry names F1, B3, B3b: all three are Wolfram. No check in a
+    second language. (B3 and B3b do not test this part at all; only F1 does.)
+L6. Claim HG-29, the second current "$\gamma^\mu(\cos\theta_\star\tau_2/2+\sin\theta_\star\gamma^{\rm ch}\tau_1/2)$". Category (b), minor.
+    Covered by F1 only; B3b tests the rotated T1 only, with "+-" for the sign.
+L7. Claim HG-31, phrase "both couplings are $14.7956$ for slow particles". Category (c), minor.
+    A statement of sameness. The two equal numbers are two rows of one Rust table; the Wolfram checks F3 and F4 test
+    the general formulas and not the equality in the limit of slow particles. "At the benchmark": the entry names
+    no parameter values of the benchmark.
+L8. Claims HG-16 and HG-30: every part is covered by what the checks say (HG-16: P3; HG-30: F3, F4, N2, N3, Q1, Q2).
+
+BLOCK 2: SECTION 11
+
+11.4  "The benchmark strength of the pairing interaction (claim HG-17)". Category (e).
+      HG-17 is a claim about seven results at $G_{\rm pair}=12$. It does not state that 12 is "the benchmark
+      strength", and the ledger entry calls only 0.6 a value "of the benchmark, chosen by the assistant" (see L1).
+      The short form names something that the claim does not assert.
+11.3  "the derivations of the coupling to gravity (Section 7.5), which have to be made again for a new gauge group".
+      Category (a), minor. A statement about the physics (the derivations depend on the gauge group) with no tag.
+
+BLOCK 3: SECTION 12
+
+12.3  "The force that works against the pair of spin zero in the model of 5 December is an exchange force: the two
+      heavy bosons carry the charge of the zeugon and turn a member $(+)$ into a member $(-)$ (claim HG-29)."
+      Category (e). HG-29 says only: mass $m_\star$, current of the zeugon unchanged, the two currents of the heavy
+      bosons as mixtures of a vector and an axial current. It does not say (1) that a force works against the pair
+      of spin zero, (2) that this force is the one of the heavy bosons, (3) that it is "an exchange force",
+      (4) that the heavy bosons "carry the charge of the zeugon", (5) that they turn a member $(+)$ into a member
+      $(-)$. Five parts with no evidence in the entry. The sentence stands before the words NOT COMPUTED and is
+      written as a fact.
+12.2  "which by claim HG-16 the full gauge force attracts". Category (e).
+      HG-16 gives a factor ($-\tfrac34$ in an isosinglet) in the space of dark isospin for an UNBROKEN
+      ${\rm SU}(2)_{\rm I}$. It does not say "attracts", it says nothing about the spin, and "the full gauge force"
+      is more than the three bosons of ${\rm SU}(2)_{\rm I}$ (the text itself lists a second gauge field
+      $\mathcal B_\mu$ with the coupling $g_{\rm N}$). The step from the sign of the factor to attraction has no check.
+12.2  "a pair without orbital angular momentum can be antisymmetric in dark isospin, antisymmetric in the second
+      label and antisymmetric in the spins, that is, of total spin zero and a singlet of dark isospin".
+      Category (d). Marked NOT COMPUTED, but written as a result (a statement of what the statistics allow).
+12.2  "The literature on the pairing of two kinds of quarks by the exchange of gluons describes this pattern".
+      Category (a). An assertion about the literature with no tag, no reference and no page (rule E2: "cited" needs
+      both); the next half-sentence admits that it was not checked.
+12.2  "the dark spinor then has sixteen components". Category (d), minor. A number written as a consequence, no check.
+12.3  "NOT COMPUTED: massive bosons that carry no charge of the custodial ${\rm U}(1)$ leave each member what it is."
+      Category (d). Marked NOT COMPUTED, but it is an assertion in the indicative.
+12.3  "gauge two commuting symmetries of the eight components, the custodial ${\rm U}(1)$ with the generator
+      $\tau_3/2$ and an axial ${\rm U}(1)$ with the generator $\gamma^{\rm ch}\tau_3/2$". Category (d).
+      Asserts that the two commute and that both are symmetries of the eight components; no check.
+12.3  "The condensate of the first breaking would break the second one, so that its gauge boson receives a mass by
+      the Higgs mechanism, and the first one would remain". Category (d). A result (which symmetry breaks, which
+      remains, which boson becomes massive) under the mark NOT COMPUTED.
+12.3  "a mass term of the dark spinor is then excluded by the axial symmetry". Categories (d) and (c).
+      A negative statement ("excluded") in the indicative, with no computation in any language.
+12.3  "The two members carry opposite charges of both." Category (a)/(d). Flat assertion, no tag; it is not clear
+      that the words NOT COMPUTED at the head of the paragraph reach it.
+12.3  "The exchange of an axial vector boson between two particles of opposite axial charge is expected to attract
+      the spin singlet and to repel the spin triplet; a tensor force that grows like the inverse cube of the
+      distance is expected in such a model as well, in states of spin one". Category (d).
+      Signs of forces and a power law written from expectation ("is expected"): the kind of sentence that rule
+      E1 forbids. No check.
+12.3  "the lesson of point 5 of Section 2.2 is that such a force must be treated with the cutoff of the model".
+      Category (a). A statement of physics with no tag; it names a section, not a claim.
+12.4  "The model of 5 December has one such term (first potential) or two (second potential), and the couplings
+      that they provide in the pair channels are known (claims HG-30 and HG-31)." Category (e).
+      HG-30 and HG-31 and their checks (F3, F4, N2, N3, Q1, Q2: all "V_ds") give the couplings of ONE potential,
+      with the one coupling $G_{\rm P}$, in TWO channels (the pair of the project, a pair of two like members).
+      The short form says more: (1) the count "one such term ... or two"; (2) the couplings of the second potential
+      $V^{(2)}_{\rm ds}$; (3) "in the pair channels", that is, all of them.
+12.4  "The potential may contain every term of fourth order that the symmetry allows." Category (a), minor. No tag.
+12.1  item 3: "The zeugon is the boson that brings the pairing about: this is a sentence that a computation
+      supports". Category (d), minor. Meant as a test, but the words say that a computation supports the sentence.
+12.5  "a zeugon that has a mass from the Higgs mechanism, protected by the custodial symmetry". Category (a), minor.
+      Not marked NOT COMPUTED ("Left unexamined" only).
+
+Category (f), Section 12:
+  - "Every statement of physics in this section is marked NOT COMPUTED." and "Nothing in this section is a
+    result." are contradicted by 12.3 (first sentence, a fact with "(claim HG-29)"), by 12.4 ("are known (claims
+    HG-30 and HG-31)"), and by the untagged sentences of 12.2, 12.3, 12.4 and 12.5 listed above.
+  - 12.3: "The condensate of the first breaking would break the second one" (the axial ${\rm U}(1)$) stands next
+    to "a mass term of the dark spinor is then excluded by the axial symmetry": the same symmetry is called broken
+    and is used to exclude a term, with no word on which state of the model each half means.
+
+BLOCK 4: SECTIONS 13 TO 16
+
+13    No finding in physics or mathematics. (The statements are about the repository, the messages and the
+      questions to the owner: outside this audit.)
+14    No finding in physics or mathematics. (14.1 to 14.4 are about programs, commands and letters: outside this
+      audit.)
+15    Table of the symbols, row "${\rm U}(1)_{\rm cust}$": "the rotations about the third axis of dark isospin that
+      remain after the first breaking". Category (d). Presented as a definition, but it asserts which symmetry
+      survives the first breaking. No tag, no claim named.
+15    Row "$\hat\Psi_\star$, $\theta_\star$": "the mixing angle, $\cos\theta_\star=m_{\rm ds}/m_\star$".
+      Category (d), minor. With $m_\star$ defined separately as "mass of the dark spinor after the first breaking",
+      the formula is a relation between two defined quantities, not a bare definition. (Check B3 of HG-29 says
+      "tan theta = upsilon/m"; the cosine form is not what a cited check says.)
+15    Row "$m_{\mathcal Y}$": "mass of the heavy bosons". Category (d), minor. Asserts one common mass of the two.
+15    Row "$\mathsf k_{\max}$": "1 in all numbers". Category (d), minor. A statement about every number, no tag.
+16    "every statement of physics is a claim with an entry in the ledger, or it is marked NOT COMPUTED, or it was
+      left out". Category (f). Contradicted inside this part by the sentences of 12.2, 12.3, 12.4 and 12.5 listed in
+      block 3, and by the short forms of 11.4, 12.2, 12.3 and 12.4 that say more than their claims.
+
+SUMMARY BY CATEGORY
+(a) Findings: 11.3; 12.2 (literature); 12.3 (opposite charges; lesson of point 5); 12.4 (first sentence); 12.5.
+(b) Findings: HG-17 (the number 12; the direction "below"; "phase mode"; three checks that say only "true").
+    HG-29 second current covered by one check only (minor).
+(c) Findings: HG-29 "the current of the zeugon is unchanged" (Wolfram only); 12.3 "is then excluded" (no check at
+    all); HG-31 "both couplings are" (minor).
+(d) Findings: 12.2 (two); 12.3 (five); 12.1 item 3 (minor); Section 15 (four rows).
+(e) Findings: 11.4 (HG-17); 12.2 (HG-16); 12.3 (HG-29); 12.4 (HG-30 and HG-31). Every short form of this part says
+    more than its claim.
+(f) Findings: the head of Section 12 against 12.2 to 12.5; 12.3 (axial symmetry broken and used); Section 16
+    against Section 12.
+
+CLAIMS EXAMINED AND FOUND FULLY COVERED BY THEIR ENTRIES: HG-16, HG-30.
+CLAIMS EXAMINED AND NOT FULLY COVERED: HG-17 (L1 to L4), HG-29 (L5, L6), HG-31 (L7, minor).
+CLAIMS FOR WHICH I HAD NO TIME: none. All five entries and all of Sections 11 to 16 were read once.
+Limit of this report: the claims HG-16, HG-17, HG-29, HG-30 and HG-31 stand, with their tags, in other parts; I
+compared their ledger text with the entries and with the short forms of this part, not with the sections where
+they stand. I did not open any table or output, so I did not test whether a row holds the number that is named.
+END OF REPORT

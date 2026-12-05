@@ -3,7 +3,7 @@
 1. `sed` is GNU sed (`sed -i 's/a/b/' file`); `stat` is GNU stat (`stat -c %s`); `timeout` is the GNU program.
 2. A Wolfram kernel can ignore the plain stop signal: the starting script uses `timeout -k 10 360`.
 3. A broken `Cargo.toml` lies in the folder above the repository; every crate therefore declares `[workspace]`.
-4. The converter `code/python/md2tex.py` accepts only ASCII outside mathematics; headings carry their numbers by hand; a
+4. The converter `code/python/md2tex.py` accepts outside mathematics the ASCII characters and a short list of others; headings carry their numbers by hand; a
    listing is a block fenced by lines of four tildes; the command for a slashed letter is not available (write
    $\gamma\cdot k$); figure captions are not numbered by the converter (write "Figure 1." in the caption).
 5. In the Wolfram Language never give the variable of a sum or table the name of a coordinate or of a function of the

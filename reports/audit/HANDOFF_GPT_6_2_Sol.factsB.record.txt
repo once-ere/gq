@@ -1,0 +1,37 @@
+PROJECT gq: record of a separate reviewer (hard rule E5), taken from the record of the session by
+code/python/audit_extract.py; the brief and the report are unchanged.
+
+reviewer (name given by the application): a46edaf71ef7be989
+short description given at the start:      Facts audit handoff B
+started:                                   2026-12-05T15:58:09 UTC
+report arrived:                            2026-12-05T16:01:37 UTC
+seconds from the start to the report:      208
+
+============================== THE BRIEF ==============================
+
+You are a separate reviewer for PROJECT gq. First read the file /Users/nsh/Developer/github/gq/code/audit/brief_facts.txt and follow it exactly, above all its strict limits (work only inside /Users/nsh/Developer/github/gq, read-only commands, never wolframscript).
+TEXT = /Users/nsh/Developer/github/gq/reports/audit/HANDOFF_GPT_6_2_Sol.part3.txt
+SECTIONS = Sections 5.1, 5.2, 6.1, 6.2 and 6.6 (the three long tables of Sections 6.3 to 6.5 are left out of your copy; a program checks them).
+REPORT = /Users/nsh/Developer/github/gq/reports/audit/HANDOFF_GPT_6_2_Sol.factsB.report.txt
+Known, and not to be reported: the text names some files that are being written at this moment and are not yet in the repository: HANDOFF_GPT_6_2_Sol_INSTRUCTIONS (.md, .tex, .pdf) with its provenance file, HANDOFF_GPT_6_2_Sol_FIRST_MESSAGE.txt, code/scripts/check_turnover.sh, the note T3 with its handoff note in provenance/timeouts/; and the folder reports/audit/ and the files code/python/audit_parts.py, code/python/audit_extract.py exist in the folder but are only partly tracked by git yet. The owner's input files at the top of the folder (PDF files, notebooks, context_M31.*, prompt*.txt) may be listed with ls and fingerprinted with shasum, but do not open or print their contents.
+You have 360 seconds from now; a timer will stop you without warning. Write to REPORT early and often, as the brief says.
+
+============================== THE REPORT =============================
+
+done
+
+Report written and closed with "END OF REPORT": /Users/nsh/Developer/github/gq/reports/audit/HANDOFF_GPT_6_2_Sol.factsB.report.txt (reviewer ran 15:58:34 to 16:01:25 UTC, read-only commands only, nothing outside the gq folder, no wolframscript; the owner's input files were only listed and fingerprinted, not opened).
+
+Findings (Sections 5.1, 5.2, 6.1, 6.2, 6.6):
+
+F1, not borne out. Section 5.2: "Also at the top of the folder, and likewise never committed: ... a folder `download` ...". The history shows that two files of download/ were committed: 7ab2b1e (2026-12-05 04:25:42 UTC) added download/S6_dark_matter_dark_energy.pdf and download/S6_dark_matter_dark_energy_provenance.pdf; 4efec34 (04:26:23 UTC) removed them. They are not in the present tree, but they remain in the history. For the prompt files, the notebooks, context_M31* and .gitignore "never committed" holds (git log --all --diff-filter=A lists none of them).
+
+F2, inconsistent source. Section 5.2: "(docs/MASTER_provenance, version 11, 29 pages)". 29 pages is correct (pdfinfo). docs/MASTER_provenance.md says "version 11" in its date line (line 3) but "**Version.** This is version 10." in line 28.
+
+F3 was raised in BLOCK 2 of the report and withdrawn in BLOCK 3: reports/runs holds RUNS.tsv (41 rows, one per program), TOOLS.tsv and 41 *.out.txt, so "one record and one saved output per program" is correct (the records are rows of one file).
+
+Remarks: R1, Section 6.1 lists "31 documents in three forms each" and beside them "the manuscript", but manuscript/toward_quantum_gravity.md is one of the 31 .md files at c67f7e5 (a reader counts it twice). R2, commit e2fad89 also added 5 files the sentence does not name (reports/handoff/check.out.txt, check_negative_test.out.txt, owner_messages.json; reports/symbols/HANDOFF_GPT_6_2_Sol.tsv/.txt). R3, the rule file came in two commits (d7d6995, 87c6caf), in agreement with the text.
+
+Found correct: repository URL and branch main; 30 input files at the top; provenance/input_files.sha256 (30 files + prompt_gq.txt; fresh shasum agrees for 30 of 30, prompt_gq.txt differs as the text says); MASTER provenance counts 28 items; five prompt*.txt files; c67f7e5 at 13:54:20 UTC with 56 commits and 426 tracked files; e2fad89 at 14:38:54 UTC and what it added; the later commits e5059aa, d7d6995, 87c6caf, fcea655; at c67f7e5: 16 .py, 19 .wls, 11 crates, 6 .sh, 31 documents each in .md/.tex/.pdf, 30 figures in .pdf and .png, 13 ms_ figures; the folders claims/, handoff_parts/, handoff/, audit/ absent at c67f7e5; every row of the folder table of Section 6.2 (apart from the known not-yet-written files); every Rust crate has [workspace]; .gitignore untracked; Section 6.6 (pair_cutoff and its three tables exist, came with e2fad89, not in run_all.sh, named by no file under docs/ or manuscript/; table file times of about 13:54 UTC agree with "in part after the stop order").
+
+Could not check: "public" (no network); the computer name directly (hostname not allowed; only the head line of the fingerprint file says M5MAX); that the MASTER registry covers every symbol and was used in all documents; contents and use of the prompt files; the future commit "that contains this version"; "written during the last hour" and "not confirmed by a second program" of Section 6.6; the left-out tables of Sections 6.3 to 6.5.

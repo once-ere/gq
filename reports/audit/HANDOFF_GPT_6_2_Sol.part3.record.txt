@@ -1,0 +1,37 @@
+PROJECT gq: record of a separate reviewer (hard rule E5), taken from the record of the session by
+code/python/audit_extract.py; the brief and the report are unchanged.
+
+reviewer (name given by the application): a805dc4e5171cddf4
+short description given at the start:      E5 audit handoff part 3
+started:                                   2026-12-05T15:57:50 UTC
+report arrived:                            2026-12-05T15:59:15 UTC
+seconds from the start to the report:      85
+
+============================== THE BRIEF ==============================
+
+You are a separate reviewer for PROJECT gq. First read the file /Users/nsh/Developer/github/gq/code/audit/brief_E5.txt and follow it exactly. Your three files:
+TEXT = /Users/nsh/Developer/github/gq/reports/audit/HANDOFF_GPT_6_2_Sol.part3.txt
+LEDGER = /Users/nsh/Developer/github/gq/reports/audit/HANDOFF_GPT_6_2_Sol.part3.ledger.txt
+REPORT = /Users/nsh/Developer/github/gq/reports/audit/HANDOFF_GPT_6_2_Sol.part3.report.txt
+You have 360 seconds from now; a timer will stop you without warning. Read nothing but the brief, TEXT and LEDGER. Write to REPORT early and often, as the brief says.
+
+============================== THE REPORT =============================
+
+done
+
+REPORT written and closed with the line END OF REPORT: /Users/nsh/Developer/github/gq/reports/audit/HANDOFF_GPT_6_2_Sol.part3.report.txt
+
+Read only the brief, TEXT (Sections 5 and 6) and LEDGER (one claim, HG-01). Findings, all in Section 5.3:
+
+1. Category (d): "a point is a quaternion with complex coefficients that equals its own Hermitian conjugate, which is the same as a Hermitian 2x2 matrix x^mu sigma_mu" — presented as a definition, but "which is the same as" asserts a one-to-one correspondence. No tag; the words of the HG-01 checks do not say this correspondence is tested.
+2. Category (d), also (a): "In the author's context (files 11 and 12) M31 is Minkowski space-time written as the Hermitian bi-quaternions" — an assertion inside a list of definitions, and a statement of what a source says with no page reference and no ledger entry.
+3. Category (a): "The same context builds a "super-loop" with eight "spinor charges"" — a statement about the mathematical content of a source, with a number, no tag, no NOT COMPUTED, no ledger entry. If counted as a statement about files it is outside the audit; read strictly it is an untagged claim.
+4. Category (b), limited: HG-01, part "and is a Lorentz transformation" — covered in substance by E3 ("is the matrix L(g); L^T eta L = eta"), but the ledger entry does not show whether E3 and E2 test the identities for general x and g or only for sample values (one example boost is named). The claim in the text is general.
+
+No finding in (c): HG-01's invariance part ("keeps M31 and the interval") has checks in Wolfram and Rust. No finding in (e): the part has no short forms in round brackets. No finding in (f) for physics or mathematics.
+
+Section 6 (6.1 to 6.6) and Sections 5.1, 5.2 contain only statements about the repository and files, which the brief places outside the audit.
+
+Noted in the report as outside the audit and not examined (table rows are left out of the reviewer's copy): Section 5.2 says the table uses the 28 item numbers but is marked as 20 rows; Section 6.3 describes 31 documents plus later additions but the table is marked as 33 rows. I could not tell whether either agrees.
+
+Claims examined: HG-01, completely — covered by E3 and E2 in two languages, with the reservation of finding 4. Claims with no time: none.

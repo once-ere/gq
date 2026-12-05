@@ -23,7 +23,7 @@ mkdir -p "$out"
 test "$(tail -n 1 "$src")" = "# END OF HARD RULES"
 sed '$s/^# END OF HARD RULES$/**END OF HARD RULES**/' "$src" > "$out/NEW_HARD_RULES.md"
 python3 code/python/md2tex.py "$out/NEW_HARD_RULES.md" "$out/NEW_HARD_RULES.tex"
-( cd "$out" && timeout 360 latexmk -pdf -interaction=nonstopmode -halt-on-error NEW_HARD_RULES.tex > latexmk.stdout 2>&1 )
+( cd "$out" && timeout -k 10 360 latexmk -pdf -interaction=nonstopmode -halt-on-error NEW_HARD_RULES.tex > latexmk.stdout 2>&1 )
 cp "$out/NEW_HARD_RULES.tex" "NEW HARD RULES.tex"
 cp "$out/NEW_HARD_RULES.pdf" "NEW HARD RULES.pdf"
 pages="$(pdfinfo "NEW HARD RULES.pdf" | awk '/^Pages/{print $2}')"

@@ -1,0 +1,83 @@
+PART 5 OF 7 of the document HANDOFF_GPT_6_2_Sol.md, as it is printed (for the separate reviewers of hard rule E5 of PROJECT gq).
+Written by code/python/audit_parts.py. Long records and the rows of inventory tables are left out; each such place is marked.
+==============================================================================================================
+**7.8 The forces between two dark spinors of spin zero (provenance note D3).**
+The field of definite mass, $\hat\Psi_\star$, is defined by
+$\hat\Psi_{\rm ds}=\exp(-\tfrac i2\theta_\star\gamma^{\rm ch}\otimes\tau_3)\hat\Psi_\star$ with the mixing angle
+$\theta_\star$, $\cos\theta_\star=m_{\rm ds}/m_\star$, $\sin\theta_\star=\upsilon_\star/m_\star$.
+In terms of $\hat\Psi_\star$ the dark spinor has the mass $m_\star$, the current of the zeugon is
+unchanged, and the currents of the heavy bosons are mixtures of a vector current and an axial current,
+$\gamma^\mu(\cos\theta_\star\tau_1/2-\sin\theta_\star\gamma^{\rm ch}\tau_2/2)$ and
+$\gamma^\mu(\cos\theta_\star\tau_2/2+\sin\theta_\star\gamma^{\rm ch}\tau_1/2)$. [HG-29: checks F1, B3, B3b]
+Between two pair states with the momenta $\vec k$ and $\vec k'$ the potential provides to the pair of
+the project the pairing coupling
+$G^{\rm ds}_{\rm pair}=\tfrac14G_{\rm P}[(1+2\sin^2\theta_\star)m_\star^2/(\epsilon_k\epsilon_{k'})-1-3\vec k\cdot\vec k'/(\epsilon_k\epsilon_{k'})]$
+and to a pair of two like members
+$G^{\rm ds}_{\rm like}=\tfrac14G_{\rm P}[\sin^2\theta_\star-\cos^2\theta_\star+m_\star^2/(\epsilon_k\epsilon_{k'})]$. [HG-30: checks F3, F4, N2, N3, Q1, Q2]
+At the benchmark both couplings are $14.7956$ for slow particles; at the Fermi surface they are $3.8633$
+for the pair of the project and $11.1181$ for a pair of two like members. [HG-31: checks F3, F4; numbers from forces_rust.tsv]
+For slow particles of spin zero, one member of each kind, dark isospin and the potential give the static
+potential
+$V_{(+)(-)}(r)=-\frac{g_{\rm I}^2}{16\pi r}[1-2(1+\sin^2\theta_\star)e^{-m_{\mathcal Y}r}]+[\frac{1}{2f^2}-G_{\rm P}\sin^2\theta_\star]\delta^3(\vec r)$;
+at the benchmark $2(1+\sin^2\theta_\star)=3.9727$, $1/(2f^2)=105.56$ and $G_{\rm P}\sin^2\theta_\star=29.59$. [HG-32: checks F7, U7, W3; numbers from forces_rust.tsv, spin1_forces_rust.tsv]
+Between two like members the zeugon repels, with the factor $+\tfrac14$ where it has $-\tfrac14$ in the pair
+of the project. [HG-33: checks P3, F5, Q4]
+
+**7.9 Spin one, and the states with orbital angular momentum (provenance note D4).**
+$\alpha_{\mathcal Z}=g_{\rm I}^2/(16\pi)$; $\mathsf{Ten}=3(\vec\sigma_{(+)}\cdot\vec r)(\vec\sigma_{(-)}\cdot\vec r)/r^2-\vec\sigma_{(+)}\cdot\vec\sigma_{(-)}$
+is the tensor operator of the two spins, with the Pauli matrices $\vec\sigma_{(\pm)}$ of the two members; $r_{\rm c}$ is
+the radius of a hard core that stands for the cutoff. States are named as in spectroscopy: ${}^3{\rm P}_0$ has
+total spin one, orbital angular momentum one and total angular momentum zero.
+For two particles at rest the potential and the zeugon act alike in the state of spin zero and in the
+three states of spin one of a member $(+)$ and a member $(-)$. [HG-34: checks W3, W4, J2, H2]
+In the states of spin one the heavy bosons give the central term
+$+(\alpha_{\mathcal Z}/r)(\tfrac43\sin^2\theta_\star-2\cos^2\theta_\star)e^{-m_{\mathcal Y}r}$, the contact term
+$\frac{1}{6f^2}\delta^3(\vec r)$ and the tensor force $V_{\rm ten}(r)\,\mathsf{Ten}$ with
+$V_{\rm ten}=-\tfrac23\sin^2\theta_\star(\alpha_{\mathcal Z}/r)(1+3/(m_{\mathcal Y}r)+3/(m_{\mathcal Y}r)^2)e^{-m_{\mathcal Y}r}$; at the
+benchmark the strength of the central term is $1.2879$ against $3.9727$ for spin zero, the contact term is $35.19$
+against $105.56$, and $V_{\rm ten}r^3$ tends to $-8.4003$ at short distance. [HG-35: checks U8, W6; numbers from forces_rust.tsv, spin1_forces_rust.tsv]
+The difference of the two strengths, $2+\tfrac23\sin^2\theta_\star+2\cos^2\theta_\star$, is a sum of positive
+terms for every mixing angle. [HG-36: check U8]
+In every case that the programs computed (every gauge coupling and every radius of the hard core of their
+tables) the pair of spin one is bound more strongly than the pair of spin zero. [HG-37: checks K6, V6]
+On the states of spin one with orbital angular momentum one the tensor operator has the value $-4$ for
+total angular momentum zero and $+2$ for total angular momentum one. [HG-38: check W11]
+With a hard core, the state ${}^3{\rm P}_0$ and the pair of spin one are bound equally at
+$r_{\rm c}=1.417/\mathsf k_{\max}$ for $g_{\rm I}=0.5$ and at $r_{\rm c}=1.473/\mathsf k_{\max}$ for $g_{\rm I}=4$; for
+$g_{\rm I}=1$ the state ${}^3{\rm P}_0$ is bound by $0.105\,m_\star$ at $r_{\rm c}=1.3/\mathsf k_{\max}$ and by
+$1.50\,m_\star$ at $r_{\rm c}=1.0/\mathsf k_{\max}$. [HG-39: checks V8, V9, K10; numbers from bound_rust.tsv]
+
+**7.10 Where the model fails the task, requirement by requirement.**
+
+| requirement of the task | what the model of 5 December gives | verdict |
+|:--|:--|:--|
+| item [3]: the zeugon must mediate the pairing | the estimate of claim HG-28 for the zeugon, against the benchmark strength 12 that was put in by hand (claim HG-18) | fails |
+| items [3], [4]: the pairs that condense have spin zero | for slow particles the pair of spin one is bound more strongly (claim HG-37), and for a small hard core a state with orbital angular momentum one more strongly still (claim HG-39); at the density of the benchmark the potential favours pairs of two like members (claim HG-31) | fails |
+| item [5]: change the potential until all three methods admit the superfluid of pairs of spin zero | the change was made on the strength of a reduced interaction put in by hand (claim HG-18); none of the three methods was applied to the forces of the model | not done as prescribed |
+| items [3], [6]: a viable identification of dark matter and dark energy with the new fields, or else a new model | first potential: both vacuum energies below zero (claim HG-21); second potential: an axial mode (claim HG-23), which the document examines under conditions that it names; the superfluid itself rests on the strength put in by hand (claim HG-18) | weak, and it rests on the superfluid of the interaction that was put in by hand |
+| item [3]: the custodial ${\rm U}(1)$ protects the mass of the zeugon, which appears by a Higgs mechanism | the zeugon is the gauge boson of the unbroken ${\rm U}(1)$ (claim HG-12); the Higgs mechanism gives masses to the other two bosons (claim HG-14); this reading was never confirmed (Section 3.4) | open |
+| item [8]: the manuscript | it describes this model and calls the pair of the project an assumption | must not be submitted |
+
+**7.11 The reason for the failure: one doublet and the group SU(2).** This subsection is an argument of the
+assistant that joins claims of this section. As a whole it is NOT COMPUTED: the checks of the repository test
+its links one by one, the chain itself is tested by none, and its first link is the rule for identical fermions,
+which the repository tests for the pair of the project only. The links:
+
+1. NOT COMPUTED in this general form (the standard rule for identical fermions): a state of two dark spinors
+   changes its sign when all labels of the two are exchanged, so that without orbital angular momentum total spin
+   zero goes with the three symmetric states of dark isospin (an isovector) and total spin one with the
+   antisymmetric state (an isosinglet). For the pair of the project this is part of claim HG-15.
+2. Claim HG-16 (Section 7.3): the factors of the full gauge force of dark isospin in an isovector and in an
+   isosinglet, and the factors of the zeugon alone.
+3. At the mixing angle zero the strengths of the heavy bosons, in units of the attraction of the
+   zeugon, are $+2$ for spin zero and $-2$ for spin one, which together with the zeugon restores $+\tfrac14$ and
+   $-\tfrac34$ in units of $g_{\rm I}^2/(4\pi r)$. [HG-40: checks U7, U8, P3]
+4. Claim HG-34 (Section 7.9): the potential and the zeugon in the two spin states of particles at rest. Claim HG-36
+   (Section 7.9): the difference of the strengths of the heavy bosons in the two spin states, for every mixing
+   angle.
+
+The conclusion that the assistant draws from these links is NOT COMPUTED as a statement of its own: the
+preference of the forces for the pair of spin one comes from the group ${\rm SU}(2)$ acting on one doublet, and a
+change of the numbers of the potential leaves it in place; a model that is to give the pair of spin zero by its
+own forces needs another group, another content of the dark spinor, or a potential that itself decides the spin
+of the pair (Section 12).

@@ -1,0 +1,22 @@
+PROJECT gq: record of a separate reviewer (hard rule E5), taken from the record of the session by
+code/python/audit_extract.py; the brief and the report are unchanged.
+
+reviewer (name given by the application): aa857e7697e77813e
+short description given at the start:      E5 audit handoff part 6
+started:                                   2026-12-05T15:57:58 UTC
+report arrived:                            2026-12-05T16:00:41 UTC
+seconds from the start to the report:      163
+
+============================== THE BRIEF ==============================
+
+You are a separate reviewer for PROJECT gq. First read the file /Users/nsh/Developer/github/gq/code/audit/brief_E5.txt and follow it exactly. Your three files:
+TEXT = /Users/nsh/Developer/github/gq/reports/audit/HANDOFF_GPT_6_2_Sol.part6.txt
+LEDGER = /Users/nsh/Developer/github/gq/reports/audit/HANDOFF_GPT_6_2_Sol.part6.ledger.txt
+REPORT = /Users/nsh/Developer/github/gq/reports/audit/HANDOFF_GPT_6_2_Sol.part6.report.txt
+You have 360 seconds from now; a timer will stop you without warning. Read nothing but the brief, TEXT and LEDGER. Write to REPORT early and often, as the brief says.
+
+============================== THE REPORT =============================
+
+done
+
+(The report is complete and ends with END OF REPORT: /Users/nsh/Developer/github/gq/reports/audit/HANDOFF_GPT_6_2_Sol.part6.report.txt. Read: only the brief, TEXT and LEDGER. Main findings: (f) heading of 8.3 "none of this is a result" against points 4 to 7, whose claims HG-41/14/28/23 are COMPUTED in the ledger; (b) HG-41, part "a part of first order in the speed that connects even wave functions with odd ones" has no evidence (W11 tests the tensor operator, J4 the first two parts in Python only); (d) 8.3 point 1 prints eight numbers and two "only" statements and then marks them NOT COMPUTED, with "the printed output was not saved"; (a) 8.2 "its general steps hold for any compact gauge group", and Section 9 incidents 9, 10, 13 state physics ("false", "do not give the required superfluid") with no tag or claim name; (b) HG-53 (letter S against tested L for (4.14); plain d_a tested for (4.31)), HG-54 (sign must be corrected too, claim names the coefficient only), HG-55, HG-58, HG-59 (condition C = 2ga left out); (c) HG-23 zero for the Goldstone modes and HG-50 "are those of the project" rest on one Wolfram check each, HG-28 bound "at most 9.79 for any gauge coupling" on one Rust row. Fully covered: HG-56, HG-57, HG-60, HG-52, HG-19, HG-49 (cited, paper not read). No claim left unexamined; no number recomputed.)

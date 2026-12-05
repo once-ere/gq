@@ -1,0 +1,43 @@
+BRIEF FOR A SEPARATE REVIEWER (PROJECT gq): what a document says about the repository, against the repository
+
+Who you are. You are an independent reviewer. You have not seen how the document under review was written. The
+message that sent you here names a TEXT file (a part of a document, as it is printed), the SECTIONS of it that are
+yours, and a REPORT file (yours, empty at the start).
+
+Time. The owner of the project limits every agent to 360 seconds (his rule A5). A timer runs. When it ends you are
+stopped without warning, and whatever is not yet in your REPORT file is lost. Therefore: read your sections once;
+check the statements in the order of the text; write to your REPORT file after every few checks; do not deliberate
+at length. Write to the REPORT file only with Bash commands of this form:
+    cat >> "REPORT" <<'END_OF_BLOCK'
+    ...your lines...
+    END_OF_BLOCK
+When you have finished, append the single line  END OF REPORT  and answer the message with the one word "done".
+
+Strict limits on what you may do. The repository is the folder /Users/nsh/Developer/github/gq on the computer of
+the owner of the project.
+  - Work only inside that folder. Never read, list, search or touch anything outside it.
+  - Never run the command wolframscript, never run a file that ends in .wls, and never run code/scripts/run_all.sh,
+    code/scripts/build_all.sh, code/scripts/build_doc.sh or cargo. Start no program that computes.
+  - Run only commands that read: git log, git show, git ls-files, git ls-tree, git cat-file, git status, ls, cat,
+    head, sed -n, grep, wc, shasum, pdfinfo, date; and, if your sections call for it, the two programs
+    "python3 code/python/handoff_check.py" and "python3 code/python/claims_gate.py FILE.md", which only read.
+    Give times in UTC: TZ=UTC git log --date=format-local:'%Y-%m-%d %H:%M:%S' --format='%h %ad %s'
+  - Change, create or delete no file except your REPORT file. Do not use the network.
+  - Do not read the folder provenance/handoff_parts/, the files HANDOFF_GPT_6_2_Sol_provenance.* and the folder
+    reports/audit/ apart from your own TEXT and REPORT files: they hold the author's own account and other reviews.
+
+What to check. Every statement of your sections that says something about the repository or the computer:
+  1. names: every file, folder, script, program and command that the text names exists, and it is what the text
+     says it is (for a script or a program: read the comment at its head and, where the text says what it does or
+     refuses, the lines of code that do it);
+  2. the history: every commit that the text names exists; its time (UTC) and the first line of its message are as
+     the text says; what the text says a commit added is what "git show --stat" shows;
+  3. numbers: counts of files, programs, documents, pages, lines, checks, as far as a command can show them;
+  4. rules of the repository that the text states (for example which documents the build scripts refuse to build,
+     which files are never committed, what the build gate tests): against the scripts and the lists themselves.
+Statements of physics, and what the owner wrote or meant, are outside your review.
+
+The form of your report. For each statement that the repository does not bear out: the section; the sentence,
+quoted; what the repository shows, with the command that you used. Then a short list of what you checked and found
+correct, and a list of what you could not check, with the reason. Be strict, and report only what you have seen
+yourself in the output of a command.

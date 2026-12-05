@@ -1,0 +1,266 @@
+The rows of the claims ledger (claims/LEDGER.tsv) for the claims that part 5 of 7 of the document HANDOFF_GPT_6_2_Sol.md contains or names: 20 claims.
+Each claim: its name, its status, its text as it stands in the document, its evidence, the commit that holds the evidence,
+and what each cited check tests, in the words of the program that made the check.
+
+----------------------------------------------------------------------------------------------------
+claim    HG-12
+status   COMPUTED
+commit   c67f7e5
+text     The mass matrix commutes with the third generator of dark isospin, so that the rotations about the third axis remain a symmetry after the first breaking; they form the group ${\rm U}(1)_{\rm cust}$, and the other two generators are broken.
+evidence chk|B2|reports/dark/algebra_wolfram.tsv
+says     B2 (algebra_wolfram.tsv, Wolfram): [T3, gammaCh(x)tau3] = 0, [T1, .] != 0, [T2, .] != 0  (SU(2)_I -> U(1)_cust)
+
+----------------------------------------------------------------------------------------------------
+claim    HG-14
+status   COMPUTED
+commit   c67f7e5
+text     At the benchmark the decay constant of the first breaking is $f=0.068822744$, and the heavy bosons receive the mass $m_{\mathcal Y}=0.068352264\,g_{\rm I}$ in an estimate at one loop.
+evidence num|0.068822744|%.9f|reports/dark/first_breaking_rust.tsv|f(m_star)|
+evidence num|0.068352264|%.9f|reports/dark/first_breaking_rust.tsv|m_Y / g_I = (upsilon_star/m_star) f|
+evidence chk|ALL CHECKS PASS|reports/runs/dark_breaking_rust.out.txt|true
+says     number 0.068822744: row 'f(m_star)' of first_breaking_rust.tsv
+says     number 0.068352264: row 'm_Y / g_I = (upsilon_star/m_star) f' of first_breaking_rust.tsv
+says     ALL CHECKS PASS (dark_breaking_rust.out.txt, Rust): true
+
+----------------------------------------------------------------------------------------------------
+claim    HG-15
+status   COMPUTED
+commit   c67f7e5
+text     This pair carries the dark fermion number two, it is unchanged by the rotations about the third axis of dark isospin, and it is one member of an isovector; for slow particles it is the spin singlet of one member $(+)$ and one member $(-)$.
+evidence chk|P2|reports/dark/algebra_wolfram.tsv
+evidence chk|P4|reports/dark/algebra_wolfram.tsv
+says     P2 (algebra_wolfram.tsv, Wolfram): the iota=3 pair has T3 charge 0 and fermion number 2; the iota=1 pair is moved by T3 (isovector)
+says     P4 (algebra_wolfram.tsv, Wolfram): slow particles: psi_+^T Sing psi_- = -(phi_+up phi_-down - phi_+down phi_-up); the antisymmetric spin state has total spin 0, the symmetric one total spin 1: the pair is the spin singlet
+
+----------------------------------------------------------------------------------------------------
+claim    HG-16
+status   COMPUTED
+commit   c67f7e5
+text     In the space of dark isospin the exchange of all three gauge bosons of an unbroken ${\rm SU}(2)_{\rm I}$ gives the factor $+\tfrac14$ in an isovector and $-\tfrac34$ in an isosinglet; the zeugon alone gives $-\tfrac14$ between a member $(+)$ and a member $(-)$ and $+\tfrac14$ between two like members.
+evidence chk|P3|reports/dark/algebra_wolfram.tsv
+says     P3 (algebra_wolfram.tsv, Wolfram): one-boson exchange in isospin space: all three bosons +1/4 (isovector), -3/4 (isosinglet); zeugon alone -1/4 on (+)(-), +1/4 on (+)(+) and (-)(-); Y1 and Y2 give +1/2 on the symmetric (+)(-) state
+
+----------------------------------------------------------------------------------------------------
+claim    HG-18
+status   COMPUTED
+commit   c67f7e5
+text     The strength $G_{\rm pair}$ was raised through the values 0.5, 2, 4, 6, 8, 10 and 12, and for 4 and more all three methods gave a gap above $10^{-4}$: this is how the recursion of item [5] of the task was carried out, on a number that had been put in by hand.
+evidence par|0.5|the first value of the strength, chosen by the assistant
+evidence chk|ALL CHECKS PASS|reports/runs/superfluid_rust.out.txt|true
+says     number 0.5: the first value of the strength, chosen by the assistant
+says     ALL CHECKS PASS (superfluid_rust.out.txt, Rust): true
+
+----------------------------------------------------------------------------------------------------
+claim    HG-21
+status   COMPUTED
+commit   c67f7e5
+text     For the first potential the two vacuum energies that the programs print lie below zero: by $5.834\times10^{-4}$ for the first breaking and by $1.154\times10^{-4}$ for the condensation, each in units of $\mathsf k_{\max}^4$.
+evidence num|5.834\times10^{-4}|abs:sci3|reports/dark/first_breaking_rust.tsv|V(upsilon_star) - V(0)|
+evidence num|1.154\times10^{-4}|abs:sci3|reports/superfluid/results_rust.tsv|ground state: V_HS(Delta_0) (condensation energy density)|
+evidence chk|ALL CHECKS PASS|reports/runs/dark_breaking_rust.out.txt|true
+evidence chk|ALL CHECKS PASS|reports/runs/superfluid_rust.out.txt|true
+says     number 5.834\times10^{-4}: row 'V(upsilon_star) - V(0)' of first_breaking_rust.tsv
+says     number 1.154\times10^{-4}: row 'ground state: V_HS(Delta_0) (condensation energy density)' of results_rust.tsv
+says     ALL CHECKS PASS (dark_breaking_rust.out.txt, Rust): true
+says     ALL CHECKS PASS (superfluid_rust.out.txt, Rust): true
+
+----------------------------------------------------------------------------------------------------
+claim    HG-23
+status   COMPUTED
+commit   c67f7e5
+text     In the one-loop approximation its collective modes have the squared masses $4m_{\rm ds}^2$ (the axial mode), $4\upsilon^2$ (the amplitude mode), $0$ (two Goldstone modes) and $4(m_{\rm ds}^2+\upsilon^2)$ (two heavy scalar modes).
+evidence chk|A8|reports/darkenergy/axial_wolfram.tsv
+says     A8 (axial_wolfram.tsv, Wolfram): propagator (kslash + C)/(k^2 - M^2); one-loop traces 4[(k^2 - M^2) + ((k+p)^2 - M^2)] - 4(p^2 - mu^2) with mu^2 = 4 m^2 (axial mode), 4 upsilon^2 (amplitude mode), 0 (two Goldstone modes), 4 M^2 (two heavy scalar modes); axial and amplitude mode do not mix
+
+----------------------------------------------------------------------------------------------------
+claim    HG-28
+status   COMPUTED
+commit   c67f7e5
+text     The exchange of one zeugon, static and screened, gives a pairing strength of at most $9.79$ for any gauge coupling, and $0.714$ for $g_{\rm I}=1$, for which the gap would be $4\times10^{-24}$; these are estimates.
+evidence num|9.79|%.2f|reports/modes/results_rust.tsv|III. largest G_zeugon for any g_I (limit of very strong coupling): 1/(2 dn/dmu)|
+evidence num|0.714|%.3f|reports/modes/zeugon_rust.tsv|1|G_zeugon
+evidence num|4\times10^{-24}|sci0|reports/modes/zeugon_rust.tsv|1|gap
+evidence chk|L8|reports/modes/checks_wolfram.tsv
+evidence chk|ALL CHECKS PASS|reports/runs/modes_rust.out.txt|true
+says     number 9.79: row 'III. largest G_zeugon for any g_I (limit of very strong coupling): 1/(2 dn/dmu)' of results_rust.tsv
+says     number 0.714: row '1', column 'G_zeugon' of zeugon_rust.tsv
+says     number 4\times10^{-24}: row '1', column 'gap' of zeugon_rust.tsv
+says     L8 (checks_wolfram.tsv, Wolfram): Fermi-surface average of 1/(q^2 + m^2) = Log[1 + 4 kF^2/m^2]/(4 kF^2); for large m it tends to 1/m^2
+says     ALL CHECKS PASS (modes_rust.out.txt, Rust): true
+
+----------------------------------------------------------------------------------------------------
+claim    HG-29
+status   COMPUTED
+commit   c67f7e5
+text     In terms of $\hat\Psi_\star$ the dark spinor has the mass $m_\star$, the current of the zeugon is unchanged, and the currents of the heavy bosons are mixtures of a vector current and an axial current, $\gamma^\mu(\cos\theta_\star\tau_1/2-\sin\theta_\star\gamma^{\rm ch}\tau_2/2)$ and $\gamma^\mu(\cos\theta_\star\tau_2/2+\sin\theta_\star\gamma^{\rm ch}\tau_1/2)$.
+evidence chk|F1|reports/pair/checks_wolfram.tsv
+evidence chk|B3|reports/dark/algebra_wolfram.tsv
+evidence chk|B3b|reports/dark/algebra_wolfram.tsv
+says     F1 (checks_wolfram.tsv, Wolfram): mass basis: R = exp(-i theta gCh tau_3/2) gives the mass m_star; vertices i gCh tau_1, i gCh tau_2 and the zeugon current unchanged; i gCh tau_3 -> c i gCh tau_3 + s; currents of Y^1, Y^2 -> gamma^mu(c tau_1/2 - s gCh tau_2/2), gamma^mu(c tau_2/2 + s gCh tau_1/2); pair matrix unchanged
+says     B3 (algebra_wolfram.tsv, Wolfram): an axial rotation exp(+-i theta gammaCh tau3/2), tan theta = upsilon/m, turns Mop into sqrt(m^2+upsilon^2) 1_8
+says     B3b (algebra_wolfram.tsv, Wolfram): the rotated T1 is cos(theta) T1 +- sin(theta) gammaCh(x)tau2/2: a vector-axial mixture
+
+----------------------------------------------------------------------------------------------------
+claim    HG-30
+status   COMPUTED
+commit   c67f7e5
+text     Between two pair states with the momenta $\vec k$ and $\vec k'$ the potential provides to the pair of the project the pairing coupling $G^{\rm ds}_{\rm pair}=\tfrac14G_{\rm P}[(1+2\sin^2\theta_\star)m_\star^2/(\epsilon_k\epsilon_{k'})-1-3\vec k\cdot\vec k'/(\epsilon_k\epsilon_{k'})]$ and to a pair of two like members $G^{\rm ds}_{\rm like}=\tfrac14G_{\rm P}[\sin^2\theta_\star-\cos^2\theta_\star+m_\star^2/(\epsilon_k\epsilon_{k'})]$.
+evidence chk|F3|reports/pair/checks_wolfram.tsv
+evidence chk|F4|reports/pair/checks_wolfram.tsv
+evidence chk|N2|reports/runs/pair_forces_rust.out.txt
+evidence chk|N3|reports/runs/pair_forces_rust.out.txt
+evidence chk|Q1|reports/runs/pair_forces_python.out.txt
+evidence chk|Q2|reports/runs/pair_forces_python.out.txt
+says     F3 (checks_wolfram.tsv, Wolfram): V_ds between pairs of the project: M = -(GP/2)[(1+2 s^2) m^2/(ek eq) - 1 - 3 k.q/(ek eq)]; so the pairing coupling is G = -M/2 = (GP/4)[(1+2 s^2) m^2/(ek eq) - 1 - 3 k.q/(ek eq)], not zero
+says     F4 (checks_wolfram.tsv, Wolfram): V_ds between pairs of like members: M = -GP[(s^2 - c^2) + m^2/(ek eq)]; pairing coupling G = -M/4 = (GP/4)[(s^2 - c^2) + m^2/(ek eq)]
+says     N2 (pair_forces_rust.out.txt, Rust): verified largest deviation 1.06e-14 V_ds, pair of the project: M/G_P = -(1/2)[(1+2s^2)m^2/(ek eq) - 1 - 3k.q/(ek eq)]
+says     N3 (pair_forces_rust.out.txt, Rust): verified largest deviation 1.55e-15 V_ds, pair of like members: M/G_P = -[(s^2-c^2) + m^2/(ek eq)]
+says     Q1 (pair_forces_python.out.txt, Python): verified largest deviation 1.78e-15 V_ds, pair of the project: M/G_P = -(1/2)[(1+2s^2)m^2/(ek eq) - 1 - 3k.q/(ek eq)]
+says     Q2 (pair_forces_python.out.txt, Python): verified largest deviation 8.88e-16 V_ds, pair of like members: M/G_P = -[(s^2-c^2) + m^2/(ek eq)]
+
+----------------------------------------------------------------------------------------------------
+claim    HG-31
+status   COMPUTED
+commit   c67f7e5
+text     At the benchmark both couplings are $14.7956$ for slow particles; at the Fermi surface they are $3.8633$ for the pair of the project and $11.1181$ for a pair of two like members.
+evidence num|14.7956|%.4f|reports/pair/forces_rust.tsv|V_ds, pair of the project, coupling for slow particles: G_P s^2/2|
+evidence num|14.7956|%.4f|reports/pair/forces_rust.tsv|V_ds, pair of like members, coupling for slow particles|
+evidence num|3.8633|%.4f|reports/pair/forces_rust.tsv|V_ds, pair of the project, coupling at the Fermi surface (k = q = k_F)|
+evidence num|11.1181|%.4f|reports/pair/forces_rust.tsv|V_ds, pair of like members, coupling at the Fermi surface|
+evidence chk|F3|reports/pair/checks_wolfram.tsv
+evidence chk|F4|reports/pair/checks_wolfram.tsv
+says     number 14.7956: row 'V_ds, pair of the project, coupling for slow particles: G_P s^2/2' of forces_rust.tsv
+says     number 14.7956: row 'V_ds, pair of like members, coupling for slow particles' of forces_rust.tsv
+says     number 3.8633: row 'V_ds, pair of the project, coupling at the Fermi surface (k = q = k_F)' of forces_rust.tsv
+says     number 11.1181: row 'V_ds, pair of like members, coupling at the Fermi surface' of forces_rust.tsv
+says     F3 (checks_wolfram.tsv, Wolfram): V_ds between pairs of the project: M = -(GP/2)[(1+2 s^2) m^2/(ek eq) - 1 - 3 k.q/(ek eq)]; so the pairing coupling is G = -M/2 = (GP/4)[(1+2 s^2) m^2/(ek eq) - 1 - 3 k.q/(ek eq)], not zero
+says     F4 (checks_wolfram.tsv, Wolfram): V_ds between pairs of like members: M = -GP[(s^2 - c^2) + m^2/(ek eq)]; pairing coupling G = -M/4 = (GP/4)[(s^2 - c^2) + m^2/(ek eq)]
+
+----------------------------------------------------------------------------------------------------
+claim    HG-32
+status   COMPUTED
+commit   c67f7e5
+text     For slow particles of spin zero, one member of each kind, dark isospin and the potential give the static potential $V_{(+)(-)}(r)=-\frac{g_{\rm I}^2}{16\pi r}[1-2(1+\sin^2\theta_\star)e^{-m_{\mathcal Y}r}]+[\frac{1}{2f^2}-G_{\rm P}\sin^2\theta_\star]\delta^3(\vec r)$; at the benchmark $2(1+\sin^2\theta_\star)=3.9727$, $1/(2f^2)=105.56$ and $G_{\rm P}\sin^2\theta_\star=29.59$.
+evidence chk|F7|reports/pair/checks_wolfram.tsv
+evidence chk|U7|reports/pair/bound_checks_wolfram.tsv
+evidence chk|W3|reports/pair/spin1_checks_wolfram.tsv
+evidence num|3.9727|%.4f|reports/pair/forces_rust.tsv|heavy bosons, slow particles: strength of their Yukawa repulsion in units of the zeugon attraction, 2(1+s^2)|
+evidence num|105.56|%.2f|reports/pair/forces_rust.tsv|heavy bosons, slow particles: contact term g_I^2 s^2/(2 m_Y^2) = 1/(2 f^2)|
+evidence num|29.59|abs:%.2f|reports/pair/spin1_forces_rust.tsv|contact term of V_ds in all four spin states, -G_P s^2|
+says     F7 (checks_wolfram.tsv, Wolfram): slow particles: V_ds gives the same coupling GP s^2/2 in the channel of the project and in the channels of like members; the static force of the gauge bosons in the pair of the project is -(gI^2/4)/p^2 + (gI^2/2)(1 + s^2)/(p^2 + mY^2) + gI^2 s^2/(2 mY^2)
+says     U7 (bound_checks_wolfram.tsv, Wolfram): the Fourier transform of -(alpha_Z/r)(1 - gamma exp(-m_Y r)) is -4 pi alpha_Z [1/p^2 - gamma/(p^2 + m_Y^2)]; with alpha_Z = g_I^2/(16 pi) and gamma = 2 (1 + sin^2 theta_star) it is the force -(g_I^2/4)/p^2 + (g_I^2/2)(1 + sin^2 theta_star)/(p^2 + m_Y^2) of check F7
+says     W3 (spin1_checks_wolfram.tsv, Wolfram): V_ds between a member (+) and a member (-) at rest: M = -GP s^2 delta_ab in the states of spin one, -GP s^2 in the state of spin zero, no element between them: the same attraction of zero range in all four spin states
+says     number 3.9727: row 'heavy bosons, slow particles: strength of their Yukawa repulsion in units of the zeugon attraction, 2(1+s^2)' of forces_rust.tsv
+says     number 105.56: row 'heavy bosons, slow particles: contact term g_I^2 s^2/(2 m_Y^2) = 1/(2 f^2)' of forces_rust.tsv
+says     number 29.59: row 'contact term of V_ds in all four spin states, -G_P s^2' of spin1_forces_rust.tsv
+
+----------------------------------------------------------------------------------------------------
+claim    HG-33
+status   COMPUTED
+commit   c67f7e5
+text     Between two like members the zeugon repels, with the factor $+\tfrac14$ where it has $-\tfrac14$ in the pair of the project.
+evidence chk|P3|reports/dark/algebra_wolfram.tsv
+evidence chk|F5|reports/pair/checks_wolfram.tsv
+evidence chk|Q4|reports/runs/pair_forces_python.out.txt
+says     P3 (algebra_wolfram.tsv, Wolfram): one-boson exchange in isospin space: all three bosons +1/4 (isovector), -3/4 (isosinglet); zeugon alone -1/4 on (+)(-), +1/4 on (+)(+) and (-)(-); Y1 and Y2 give +1/2 on the symmetric (+)(-) state
+says     F5 (checks_wolfram.tsv, Wolfram): zeugon between pairs of the project: no exchange term; density-density factor (1/2)(1 + (k.q + m^2)/(ek eq)); current-current factor, transverse to p = q-k: -[1 - (m^2 + (k.p)(q.p)/p^2)/(ek eq)]; with the charges (+1/2)(-1/2) both parts attract; between two like members the density-density term has the opposite sign (it repels): direct term +(1/8)(1 + (k.q + m^2)/(ek eq)), exchange term +(1/8)(1 + (-k.q + m^2)/(ek eq))
+says     Q4 (pair_forces_python.out.txt, Python): verified largest deviation 1.67e-16 zeugon, pair of like members: density-density factor +(1/4)(1 + m^2/(ek eq))
+
+----------------------------------------------------------------------------------------------------
+claim    HG-34
+status   COMPUTED
+commit   c67f7e5
+text     For two particles at rest the potential and the zeugon act alike in the state of spin zero and in the three states of spin one of a member $(+)$ and a member $(-)$.
+evidence chk|W3|reports/pair/spin1_checks_wolfram.tsv
+evidence chk|W4|reports/pair/spin1_checks_wolfram.tsv
+evidence chk|J2|reports/runs/pair_spin1_python.out.txt
+evidence chk|H2|reports/runs/pair_spin1_rust.out.txt
+says     W3 (spin1_checks_wolfram.tsv, Wolfram): V_ds between a member (+) and a member (-) at rest: M = -GP s^2 delta_ab in the states of spin one, -GP s^2 in the state of spin zero, no element between them: the same attraction of zero range in all four spin states
+says     W4 (spin1_checks_wolfram.tsv, Wolfram): zeugon between a member (+) and a member (-) at rest: density-density -(1/4) delta_ab in the states of spin one, -(1/4) in the state of spin zero; no exchange term: the zeugon attracts equally in all four spin states
+says     J2 (pair_spin1_python.out.txt, Python): verified largest deviation 8.88e-16 particles at rest: V_ds -s^2 and zeugon -1/4 in all four spin states; heavy bosons T = +c^2/2 (spin zero), -c^2/2 (spin one), S_ij as in check W5
+says     H2 (pair_spin1_rust.out.txt, Rust): verified largest deviation 1.22e-15 particles at rest: V_ds -s^2 and zeugon -1/4 in all four spin states; heavy bosons T = +c^2/2 (spin zero), -c^2/2 (spin one), S_ij as in check W5
+
+----------------------------------------------------------------------------------------------------
+claim    HG-35
+status   COMPUTED
+commit   c67f7e5
+text     In the states of spin one the heavy bosons give the central term $+(\alpha_{\mathcal Z}/r)(\tfrac43\sin^2\theta_\star-2\cos^2\theta_\star)e^{-m_{\mathcal Y}r}$, the contact term $\frac{1}{6f^2}\delta^3(\vec r)$ and the tensor force $V_{\rm ten}(r)\,\mathsf{Ten}$ with $V_{\rm ten}=-\tfrac23\sin^2\theta_\star(\alpha_{\mathcal Z}/r)(1+3/(m_{\mathcal Y}r)+3/(m_{\mathcal Y}r)^2)e^{-m_{\mathcal Y}r}$; at the benchmark the strength of the central term is $1.2879$ against $3.9727$ for spin zero, the contact term is $35.19$ against $105.56$, and $V_{\rm ten}r^3$ tends to $-8.4003$ at short distance.
+evidence chk|U8|reports/pair/bound_checks_wolfram.tsv
+evidence chk|W6|reports/pair/spin1_checks_wolfram.tsv
+evidence num|1.2879|%.4f|reports/pair/spin1_forces_rust.tsv|spin one: central Yukawa term of the heavy bosons in units of the zeugon attraction, (4/3) s^2 - 2 c^2|
+evidence num|3.9727|%.4f|reports/pair/forces_rust.tsv|heavy bosons, slow particles: strength of their Yukawa repulsion in units of the zeugon attraction, 2(1+s^2)|
+evidence num|35.19|%.2f|reports/pair/spin1_forces_rust.tsv|spin one: contact term of the heavy bosons, 1/(6 f^2)|
+evidence num|105.56|%.2f|reports/pair/spin1_forces_rust.tsv|spin zero: contact term of the heavy bosons, 1/(2 f^2)|
+evidence num|8.4003|%.4f|reports/pair/spin1_forces_rust.tsv|spin one: coefficient of the tensor force at short distance, 1/(2 f^2)/(4 pi)|
+says     U8 (bound_checks_wolfram.tsv, Wolfram): spin one: the central term of the heavy bosons is gamma_1 (alpha_Z/r) exp(-m_Y r) with gamma_1 = (4/3) sin^2 - 2 cos^2; the tensor term is V_T Ten with V_T = -(2/3) sin^2 (alpha_Z/r)(1 + 3/(m_Y r) + 3/(m_Y r)^2) exp(-m_Y r), in the units of the pair -(4/3) sin^2 (1/rho)(1 + 3/(sigma rho) + 3/(sigma rho)^2) exp(-sigma rho); V_T r^3 -> -[1/(2 f^2)]/(4 pi) at short distance; contact term g_I^2 sin^2/(6 m_Y^2) = 1/(6 f^2); gamma_0 - gamma_1 = 2 + (2/3) sin^2 + 2 cos^2
+says     W6 (spin1_checks_wolfram.tsv, Wolfram): static force of the gauge bosons in the states of spin one: -(gI^2/4) delta_ab/p^2 + gI^2 (s^2/3 - c^2/2) delta_ab/(p^2 + mY^2) + gI^2 s^2 delta_ab/(6 mY^2) - gI^2 s^2 (p_a p_b - p^2 delta_ab/3)/(mY^2 (p^2 + mY^2)); the last term has no trace (tensor force); the same construction gives for spin zero -(gI^2/4)/p^2 + (gI^2/2)(1 + s^2)/(p^2 + mY^2) + gI^2 s^2/(2 mY^2)
+says     number 1.2879: row 'spin one: central Yukawa term of the heavy bosons in units of the zeugon attraction, (4/3) s^2 - 2 c^2' of spin1_forces_rust.tsv
+says     number 3.9727: row 'heavy bosons, slow particles: strength of their Yukawa repulsion in units of the zeugon attraction, 2(1+s^2)' of forces_rust.tsv
+says     number 35.19: row 'spin one: contact term of the heavy bosons, 1/(6 f^2)' of spin1_forces_rust.tsv
+says     number 105.56: row 'spin zero: contact term of the heavy bosons, 1/(2 f^2)' of spin1_forces_rust.tsv
+says     number 8.4003: row 'spin one: coefficient of the tensor force at short distance, 1/(2 f^2)/(4 pi)' of spin1_forces_rust.tsv
+
+----------------------------------------------------------------------------------------------------
+claim    HG-36
+status   COMPUTED
+commit   c67f7e5
+text     The difference of the two strengths, $2+\tfrac23\sin^2\theta_\star+2\cos^2\theta_\star$, is a sum of positive terms for every mixing angle.
+evidence chk|U8|reports/pair/bound_checks_wolfram.tsv
+says     U8 (bound_checks_wolfram.tsv, Wolfram): spin one: the central term of the heavy bosons is gamma_1 (alpha_Z/r) exp(-m_Y r) with gamma_1 = (4/3) sin^2 - 2 cos^2; the tensor term is V_T Ten with V_T = -(2/3) sin^2 (alpha_Z/r)(1 + 3/(m_Y r) + 3/(m_Y r)^2) exp(-m_Y r), in the units of the pair -(4/3) sin^2 (1/rho)(1 + 3/(sigma rho) + 3/(sigma rho)^2) exp(-sigma rho); V_T r^3 -> -[1/(2 f^2)]/(4 pi) at short distance; contact term g_I^2 sin^2/(6 m_Y^2) = 1/(6 f^2); gamma_0 - gamma_1 = 2 + (2/3) sin^2 + 2 cos^2
+
+----------------------------------------------------------------------------------------------------
+claim    HG-37
+status   COMPUTED
+commit   c67f7e5
+text     In every case that the programs computed (every gauge coupling and every radius of the hard core of their tables) the pair of spin one is bound more strongly than the pair of spin zero.
+evidence chk|K6|reports/runs/pair_bound_rust.out.txt
+evidence chk|V6|reports/runs/pair_bound_python.out.txt
+says     K6 (pair_bound_rust.out.txt, Rust): verified for every gauge coupling and every radius of the hard core: spin one (central force only) is bound more strongly than spin zero, and the tensor force increases the binding energy; accuracy of the coupled eigenvalues (difference of two extrapolations, larger outer radius): 4.48e-10
+says     V6 (pair_bound_python.out.txt, Python): verified spin zero and spin one with the same hard core: largest difference from the Rust program 6.06e-09; largest excess over it 2.86e-10; no value falls on the finer grid (largest fall 0.0e+00)
+
+----------------------------------------------------------------------------------------------------
+claim    HG-38
+status   COMPUTED
+commit   c67f7e5
+text     On the states of spin one with orbital angular momentum one the tensor operator has the value $-4$ for total angular momentum zero and $+2$ for total angular momentum one.
+evidence chk|W11|reports/pair/spin1_checks_wolfram.tsv
+says     W11 (spin1_checks_wolfram.tsv, Wolfram): spin one with orbital angular momentum one: the tensor operator is -4 for total angular momentum zero (psi = n), +2 for total angular momentum one (psi = e x n), and for total angular momentum two it couples psi_P = S.n to psi_F = n (n.S.n) - (2/5) S.n: Ten.psi_P = -(2/5) psi_P - 6 psi_F, Ten.psi_F = -(8/5) psi_F - (36/25) psi_P, norms in the ratio 6/25, so that between normalized functions it is {{-2/5, -6 sqrt6/5}, {-6 sqrt6/5, -8/5}} with the eigenvalues 2 and -4; the functions solve Laplace's equation with orbital angular momentum one and three, and Laplace[(f/r) psi] = ((f'' - L(L+1) f/r^2)/r) psi with L(L+1) = 2 and 12
+
+----------------------------------------------------------------------------------------------------
+claim    HG-39
+status   COMPUTED
+commit   c67f7e5
+text     With a hard core, the state ${}^3{\rm P}_0$ and the pair of spin one are bound equally at $r_{\rm c}=1.417/\mathsf k_{\max}$ for $g_{\rm I}=0.5$ and at $r_{\rm c}=1.473/\mathsf k_{\max}$ for $g_{\rm I}=4$; for $g_{\rm I}=1$ the state ${}^3{\rm P}_0$ is bound by $0.105\,m_\star$ at $r_{\rm c}=1.3/\mathsf k_{\max}$ and by $1.50\,m_\star$ at $r_{\rm c}=1.0/\mathsf k_{\max}$.
+evidence num|1.417|%.3f|reports/pair/bound_rust.tsv|g_I = 0.5: radius of the hard core at which the states 3P0 and 3S1-3D1 are bound equally (units of 1/k_max)|
+evidence num|1.473|%.3f|reports/pair/bound_rust.tsv|g_I = 4: radius of the hard core at which the states 3P0 and 3S1-3D1 are bound equally (units of 1/k_max)|
+evidence num|0.105|%.3f|reports/pair/bound_rust.tsv|g_I = 1, hard core 1.3/k_max: state 3P0: E_b divided by m_star|
+evidence num|1.50|%.2f|reports/pair/bound_rust.tsv|g_I = 1, hard core 1/k_max: state 3P0: E_b divided by m_star|
+evidence par|0.5|a gauge coupling of the tables, chosen by the assistant
+evidence par|1.3|a radius of the hard core, chosen by the assistant
+evidence par|1.0|a radius of the hard core, chosen by the assistant
+evidence chk|V8|reports/runs/pair_bound_python.out.txt
+evidence chk|V9|reports/runs/pair_bound_python.out.txt
+evidence chk|K10|reports/runs/pair_bound_rust.out.txt
+says     number 1.417: row 'g_I = 0.5: radius of the hard core at which the states 3P0 and 3S1-3D1 are bound equally (units of 1/k_max)' of bound_rust.tsv
+says     number 1.473: row 'g_I = 4: radius of the hard core at which the states 3P0 and 3S1-3D1 are bound equally (units of 1/k_max)' of bound_rust.tsv
+says     number 0.105: row 'g_I = 1, hard core 1.3/k_max: state 3P0: E_b divided by m_star' of bound_rust.tsv
+says     number 1.50: row 'g_I = 1, hard core 1/k_max: state 3P0: E_b divided by m_star' of bound_rust.tsv
+says     number 0.5: a gauge coupling of the tables, chosen by the assistant
+says     number 1.3: a radius of the hard core, chosen by the assistant
+says     number 1.0: a radius of the hard core, chosen by the assistant
+says     V8 (pair_bound_python.out.txt, Python): verified states with orbital angular momentum: largest difference from the Rust program 7.08e-09; largest excess over it 6.71e-12 (both relative to the larger of the value and 1)
+says     V9 (pair_bound_python.out.txt, Python): verified 3P0 below its critical radius: largest relative difference from the Rust program 4.39e-08; the radius of equal binding lies within one part in a million of that of the Rust program: yes
+says     K10 (pair_bound_rust.out.txt, Rust): verified accuracy of these eigenvalues (difference of two extrapolations and change by a larger outer radius, relative to the eigenvalue where it exceeds 1): 2.04e-10
+
+----------------------------------------------------------------------------------------------------
+claim    HG-40
+status   COMPUTED
+commit   c67f7e5
+text     At the mixing angle zero the strengths of the heavy bosons, in units of the attraction of the zeugon, are $+2$ for spin zero and $-2$ for spin one, which together with the zeugon restores $+\tfrac14$ and $-\tfrac34$ in units of $g_{\rm I}^2/(4\pi r)$.
+evidence chk|U7|reports/pair/bound_checks_wolfram.tsv
+evidence chk|U8|reports/pair/bound_checks_wolfram.tsv
+evidence chk|P3|reports/dark/algebra_wolfram.tsv
+says     U7 (bound_checks_wolfram.tsv, Wolfram): the Fourier transform of -(alpha_Z/r)(1 - gamma exp(-m_Y r)) is -4 pi alpha_Z [1/p^2 - gamma/(p^2 + m_Y^2)]; with alpha_Z = g_I^2/(16 pi) and gamma = 2 (1 + sin^2 theta_star) it is the force -(g_I^2/4)/p^2 + (g_I^2/2)(1 + sin^2 theta_star)/(p^2 + m_Y^2) of check F7
+says     U8 (bound_checks_wolfram.tsv, Wolfram): spin one: the central term of the heavy bosons is gamma_1 (alpha_Z/r) exp(-m_Y r) with gamma_1 = (4/3) sin^2 - 2 cos^2; the tensor term is V_T Ten with V_T = -(2/3) sin^2 (alpha_Z/r)(1 + 3/(m_Y r) + 3/(m_Y r)^2) exp(-m_Y r), in the units of the pair -(4/3) sin^2 (1/rho)(1 + 3/(sigma rho) + 3/(sigma rho)^2) exp(-sigma rho); V_T r^3 -> -[1/(2 f^2)]/(4 pi) at short distance; contact term g_I^2 sin^2/(6 m_Y^2) = 1/(6 f^2); gamma_0 - gamma_1 = 2 + (2/3) sin^2 + 2 cos^2
+says     P3 (algebra_wolfram.tsv, Wolfram): one-boson exchange in isospin space: all three bosons +1/4 (isovector), -3/4 (isosinglet); zeugon alone -1/4 on (+)(-), +1/4 on (+)(+) and (-)(-); Y1 and Y2 give +1/2 on the symmetric (+)(-) state
+

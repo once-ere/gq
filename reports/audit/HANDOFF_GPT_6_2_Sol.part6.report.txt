@@ -1,0 +1,56 @@
+REPORT OF THE SEPARATE REVIEWER (rule E5) ON PART 6 OF 7 (Sections 8, 9, 10). TEXT and LEDGER read once, completely; nothing else read.
+
+BLOCK 1 - SECTION 8
+8.2 "its general steps hold for any compact gauge group" - (a). A statement of mathematics/physics, no tag, no NOT COMPUTED, not a definition.
+8.2 "Three parts of the work do not depend on the choice of the potential or of the compact group" - (a)/(c). A negative statement ("do not depend") with no tag and no check in any language.
+8.3 heading "Not verified: none of this is a result" against point 4 "[HG-41: checks J4, W11]" and points 5, 6, 7 "(claim HG-14)", "(claim HG-28)", "(claim HG-23)" - (f). The ledger gives all four the status COMPUTED; the heading says they are not verified and not results.
+8.3 point 1 "the binding energies 0.003517, 0.002434, 0.001241 and 0.000309 for g_I=0.5, 1, 1.5 and 2 ... bound by 0.61 to 0.66 ... by 0.26 to 0.31" - (d). Eight numbers and two "only" statements are printed in full and then marked NOT COMPUTED; rule E1 allows NOT COMPUTED or leaving out, not the numbers. The same point says "the printed output was not saved", so no output stands behind these numbers.
+8.3 point 1 "the forces of short range bind only the block of total angular momentum one and spin one, and only for g_I<=2" - (c)/(d). Negative statement (nothing else is bound), one unconfirmed program, one language, no check ID.
+8.3 point 1 "If it were confirmed, the deep binding of point 5 of Section 2.2 would be an artefact of the treatment for slow particles." - (a). A physical inference stated after the NOT COMPUTED mark, with no tag; "the deep binding of point 5 of Section 2.2" names no claim.
+8.3 point 2 "the part of the force of the heavy bosons that grows with the square of the transferred momentum is limited by an identity for the divergence of the axial current. NOT COMPUTED." - (d). Written in the indicative as a fact; it also presupposes, without tag, that such a part of the force exists.
+8.3 point 4, claim HG-41, part "and it has a part of first order in the speed that connects even wave functions with odd ones" - (b). J4 tests <q|V|k> = F(k+q) and the signs +F/-F between even and odd combinations. W11 tests the tensor operator for spin one with orbital angular momentum one and three (both odd): it says nothing about a part of first order in the speed, nor about a connection of even with odd functions. This part has no evidence.
+8.3 point 4, claim HG-41, first two parts - (b) partly. Only J4 (Python, numerical, deviation 2.81e-06) tests them; W11 does not. So one language only.
+8.3 point 4 "That part of first order is included in none of the computations of the repository." - (c) if it is inside the audit: a negative statement, no tag. (It may count as a statement about programs.)
+8.3 point 5 "is an estimate from the decay constant in the one-loop approximation" (claim HG-14) - (e). The claim text says "in an estimate at one loop"; "from the decay constant" is not in the claim text (only in the label of a row).
+8.3 point 6 "the dependence on the frequency was left untreated" (claim HG-28) - (e). Not in the claim text, which says only "static and screened".
+8.3 point 7 (claim HG-23) - short form agrees with the claim. But the claim itself: "0 (two Goldstone modes)" is a zero and the entry names one check, A8, in Wolfram only - (c). And "4(m_ds^2+upsilon^2)": A8 says "4 M^2"; the entry does not show M^2 = m_ds^2 + upsilon^2 - (b).
+Claim HG-14, HG-27, HG-28: the check "ALL CHECKS PASS ... (Rust): true" does not say what it tests - (b). For HG-14 nothing in the entry tests "in an estimate at one loop".
+Claim HG-28 "a pairing strength of at most 9.79 for any gauge coupling" - (b)/(c). A bound for all couplings (never more than). L8 tests only the Fermi-surface average of 1/(q^2+m^2); the bound rests on one row of a Rust table. One language.
+Claim HG-27: L10 shows a term "- 2 X x y'"; the claim gives the coefficient as 2 Delta_0 X = 0.0155133. The factor Delta_0 and the sign are not shown by L10 - (b), small.
+8.4: a list of work not done; no finding.
+
+BLOCK 2 - SECTION 9
+9, incident 9 "The sentence that the potential is without influence on the two particles of a pair ... false (point 3 of Section 2.2)" - (a). Asserts that the potential has an influence; no tag, no claim named in round brackets, only a point of another section.
+9, incident 10 "The sentence that the forces select the pair of the project at low density ... false (point 4 of Section 2.2)" - (a). Same: a statement of physics, no tag and no claim name.
+9, incident 13 "its forces do not give the required superfluid" - (a) and (c). A negative statement of physics, no tag, no claim name, no check in any language.
+9, incident 5 "the pair operator printed without the minus sign between the two orders of the spins; the energy variable of a pair of antiparticles with the wrong sign; a factor two from the angle by which the two bilinears turn" - (a). Three signs/factors are implied as correct, none with a check ID. (The first item, the sign of the contact term, is claim HG-19, but the claim is not named here.)
+9, incident 11 "the values with two or three decimals in the text were not affected" - (c) if inside the audit: a negative statement on numbers; check K11 is named but my LEDGER file has no entry for it.
+9, incident 3 "with identical results" - (c) if inside the audit: "the same", no check named.
+9, incident 6 "(the computed number is the first one of claim HG-27)" - (e) none; says no more than the claim.
+The rest of Section 9 is about how the repository was made: outside the audit.
+
+BLOCK 3 - SECTION 10
+Definitions block: no finding of category (d). (Remark: "the space-time M31" and "the Lorentz super-loop" of claim HG-51 are not defined in this part.)
+10.2 claim HG-50 "Lord's Dirac matrices are those of the project" - (c). A statement that two things are the same; one check, D5, Wolfram only.
+10.3 claim HG-51 "the turning of a frame of the space-time M31" - (b). D3 tests "the turning of the canonical frame", one frame, not "a frame". The condition "for S_Lord = M_LL(g~)" and the words "Lorentz super-loop" are not in what D2 and D7 say. Three equalities, Wolfram only.
+10.3 claim HG-52 - covered by C0 (one language, Wolfram; a sign).
+10.4 claim HG-53 "holds with the inhomogeneous term +(dS)S^{-1}, taken with the transformed derivative; the same holds for (4.31)" - (b) and (f). S4-6 and R4 test "+ (d'_a L) L^-1", with L and the transformed d'_a; S4-15 and R5 test "+ (d_a S) S^-1" with the plain d_a. So for (4.14) the letter in the claim (S) is not the letter tested (L), against "in Lord's own letters"; and for (4.31) "the same" (with the transformed derivative) is not what was tested. The entry does not say which check belongs to which equation.
+10.4 claim HG-54 "holds with the coefficient 1/(4g) where 1/g is printed" - (b). S4-16 and R7: correct is -1/(4g) tr[gamma_bc (d_a S) S^-1]; "printed means +1/g". The sign (S d_a S^-1 = -(d_a S) S^-1) must be corrected too; the claim names the coefficient only.
+10.4 claim HG-55 "holds after the same correction of the coefficient, with three inverse Lorentz factors" - (b). S4-9 names more corrections: the term L d_a L^-1 becomes (d_e L) L^-1 with a further factor (L^-1)_a^e. One language (Wolfram), though the evidence says "FAILS as printed".
+10.4 claim HG-58 "holds after the correction of a misprint of its indices" - (b). S4-23 states the misprint and the corrected form "used in all checks"; it does not say that anything was tested to hold. One language.
+10.4 claim HG-59 "holds with the coefficient 1/4 where 1/2 is printed" - (b). S4-31 and R17 find k = 1/4 only "with C = 2 g a", the corrected (4.20); the claim leaves this condition out. Neither check says that 1/2 is printed in (4.48).
+10.4 claim HG-61 - (b), small: neither check says that the random Hermitian set is linearly independent; "those of a frame" is tested as S sigma_std S^dag with S unimodular.
+10.5 "(claim HG-19 of Section 7.5)" - (e) none. Claim HG-19: T5 covers the term and its sign; Wolfram only.
+10.1 claim HG-49: status cited, with reference and pages; I could not read the paper.
+
+SUMMARY BY CATEGORY
+(a) findings: 8.2 (two), 8.3 point 1, Section 9 incidents 5, 9, 10, 13.
+(b) findings: HG-41, HG-14, HG-23, HG-27, HG-28, HG-51, HG-53, HG-54, HG-55, HG-58, HG-59, HG-61.
+(c) findings: HG-23 (zero), HG-50 (the same), HG-28 (bound), 8.2, 8.3 point 1, Section 9 incidents 3, 11, 13.
+(d) findings: 8.3 points 1 and 2.
+(e) findings: 8.3 points 5 and 6.
+(f) findings: heading of 8.3 against points 4 to 7; HG-53 against "in Lord's own letters".
+Examined and fully covered: HG-56, HG-57, HG-60, HG-52, HG-19, HG-49 (cited; paper not read).
+Examined, not fully covered: HG-14, HG-23, HG-27, HG-28, HG-41, HG-50, HG-51, HG-53, HG-54, HG-55, HG-58, HG-59, HG-61.
+No time: none of the 19 claims; no number was recomputed and no table row was opened.
+END OF REPORT

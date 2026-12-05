@@ -8,6 +8,9 @@ code/scripts/build_doc.sh docs/NAME.md               # one document; fills the p
 code/scripts/wolfram_run.sh code/wolfram/FILE.wls    # the ONLY way to start a Wolfram program
 (cd code/rust/CRATE && cargo run --release)          # each crate has its own [workspace] section
 python3 code/python/NAME.py                          # standard library only
+python3 code/python/claims_gate.py NAME.md           # the build gate alone: the claims of NAME.md against the ledger
+python3 code/python/claims_gate.py NAME.md --rows    # the ledger rows of NAME.md with what each cited check tests
+python3 code/python/handoff_check.py                 # the fifteen checks of this file against records and repository
 git add -A && git commit -m "..." && git push origin main
 ```
 

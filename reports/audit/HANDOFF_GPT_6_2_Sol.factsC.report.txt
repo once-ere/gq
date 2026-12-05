@@ -1,0 +1,67 @@
+REPORT factsC: Sections 14 (14.1-14.4) and 16 of HANDOFF_GPT_6_2_Sol.part7.txt, against the repository
+(started; checks follow in the order of the text)
+
+CHECKED AND FOUND CORRECT SO FAR (block 1)
+- S14 intro: code/python/fill_blocks.py, claims_gate.py, md2tex.py, code/scripts/build_doc.sh exist (ls). Head of
+  fill_blocks.py (sed -n 1,22p) says it rewrites the marked blocks from the files of the repository. build_doc.sh
+  (cat) runs fill_blocks.py, then claims_gate.py --render build/claims/NAME.md, then md2tex.py, then latexmk -pdf:
+  as the text says. build_doc.sh refuses a document on claims/LEGACY.txt ("frozen, not built"): agrees with
+  "frozen and are no longer built".
+- S14.1: the five markers GQ:FILE, GQ:RUN, GQ:HASH, GQ:TOOLS, GQ:END are in the head of fill_blocks.py (grep, lines
+  17-30). run_all.sh and build_all.sh exist in code/scripts.
+- S14.2: manuscript/src holds exactly part1_front_algebra.tex ... part6_appendices.tex (ls, 6 files). Line 13 of
+  part1: \documentclass[aps,prd,twocolumn,superscriptaddress,nofootinbib,floatfix,longbibliography]{revtex4-2};
+  title "Toward Quantum Gravity", author "Patrick Lee Nash, Ph.D.", affiliation "PROJECT QuantumGravity"; no
+  \email or \address line in part1 (grep). \gqnum{ and \gqtable{ occur in the parts (grep -c) and are described in
+  the head of code/python/manuscript_numbers.py. build_manuscript.sh head comment: numbers, assembling with
+  refusal of a decimal number typed by hand, latexmk with BibTeX, tex2md.py, folder manuscript/submission/ made
+  and compiled once as a test: as item 2 says. build_all.sh line 33-35 builds the manuscript first (only if it is
+  not on claims/LEGACY.txt), line 40 skips manuscript/toward_quantum_gravity.md: as item 4 says.
+  figures/ms_*.pdf exist (13 files); code/wolfram/manuscript_figures.wls exists; manuscript_symbols.py,
+  reports/manuscript/symbols_used.txt and the folder reports/symbols exist.
+- S14.4 item 2: run_all.sh lines 59, 80, 86 use "timeout -k 10 360" (grep).
+- S16: commit fcea655 exists: 2026-12-05 15:42:55 UTC, "Handoff to GPT 6.2 Sol, version 3 under the hard rules A to
+  E: state before the audit (work in progress)" (git show --stat). Commit e2fad89 (version 1) is of 14:38:54 UTC and
+  e5059aa (version 2) of 14:45:49 UTC (git log): agree with "14:38" and "14:45 UTC".
+
+STATEMENTS THAT THE REPOSITORY DOES NOT BEAR OUT (or bears out only in part)
+1. Section 16: "(`code/python/handoff_check.py`, fourteen checks)". The program in the folder names fourteen checks,
+   H1 to H14 (grep -n 'H14' code/python/handoff_check.py: lines 56 and 604), but the file is modified and not
+   committed (git status --short: " M code/python/handoff_check.py"), and the saved output of the program,
+   reports/handoff/check.out.txt, holds nine lines of checks only, H1 to H9, then "ALL CHECKS VERIFIED"
+   (cat reports/handoff/check.out.txt). So no saved output in the repository shows fourteen checks verified at
+   the moment of this review. The same output says for H6 "60 commits, from the first one to 87c6caf" and for H2
+   "16 later messages", which is the state before version 3/4 (the text speaks of message 17).
+
+CHECKED AND FOUND CORRECT (block 2)
+- S16 "Version 3 was pushed before its audit (commit fcea655)": git branch -r --contains fcea655 gives origin/main.
+- claims/LEGACY.txt has 36 lines; it lists manuscript/toward_quantum_gravity.md (line 25) and the cover letter and
+  submission information (grep -n manuscript claims/LEGACY.txt).
+   Addition to finding 1: reports/handoff/check.out.txt is not modified in the working tree (git status --short
+   reports/handoff/ does not list it), so the nine-check output is the committed one.
+2. Section 14 (first paragraph) and 14.4 item 4: "The converter `code/python/md2tex.py` accepts only ASCII outside
+   mathematics". Borne out only in part: the head of md2tex.py says (line 39) "Non-ASCII characters are allowed
+   only if ..." and line 77 is the comment "# Non-ASCII characters that may appear in ordinary text, and their
+   LaTeX": a listed set of non-ASCII characters is accepted; every other one stops the conversion (line 106,
+   raise ConversionError "non-ASCII character ..."). Command: grep -n -i -E 'ascii|~~~~|slash' code/python/md2tex.py.
+
+CHECKED AND FOUND CORRECT (block 3)
+- S14.2 item 4 / S14 intro: claims/LEGACY.txt line 36 is manuscript/toward_quantum_gravity.tex (grep -n -xF), so
+  build_all.sh line 33 no longer builds the manuscript: agrees with "frozen ... kept for the record".
+- S14.4 item 3: every one of the 12 crates in code/rust (ls) has a line "[workspace]" in its Cargo.toml (grep -c -x -F);
+  no package is named "examples" (grep '^name').
+- S14.4 item 4: md2tex.py line 28 and 308: listing fenced by four tildes.
+- S14.2 item 6: manuscript_symbols.py lines 72-73, 86 name reports/manuscript/symbols_used.tsv/.txt and
+  reports/symbols/NAME.tsv/.txt.
+- S14.4 item 7: the import lines of code/python/*.py name only modules of the standard library and one module of
+  the project, manuscript_numbers (grep -h -E '^(import|from) ' ... | sort | uniq -c).
+
+COULD NOT CHECK (reason)
+- S14.2 item 2 "it stops if a label has another number than in the PDF, or if it meets a LaTeX construct that it does
+  not know" (tex2md.py), item 5 (head of manuscript_figures.wls), S14.3 "twelve figures", "MASTER provenance,
+  version 8", items 1 and 4 of 14.3; md2tex "slashed letter" and figure captions: time ran out (360 s).
+- S14.4 item 1 (GNU sed, stat, timeout), items 5, 6, 8, 9, 10, 11: facts about the computer or past events; not run.
+- S14.4 item 3 "A broken Cargo.toml lies in the folder above the repository": outside the folder; forbidden to read.
+- S16: the start time 14:01 UTC of version 1; "did no other work"; "A program has compared ..." (handoff_check.py
+  was not run by me: time); the 11-line record of 14.1 is left out of my copy.
+END OF REPORT

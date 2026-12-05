@@ -1,0 +1,149 @@
+PART 4 OF 7 of the document HANDOFF_GPT_6_2_Sol.md, as it is printed (for the separate reviewers of hard rule E5 of PROJECT gq).
+Written by code/python/audit_parts.py. Long records and the rows of inventory tables are left out; each such place is marked.
+==============================================================================================================
+## 7. The model of 5 December, its results, and where it fails the task
+
+This section defines the model that the assistant built and states what the programs of the repository show about
+it, as far as a check or a result table can be named for each statement (rule E1). A statement carries in square
+brackets the name of its entry in the claims ledger, the checks that test it, the result tables that hold its
+numbers, and the programming languages of that evidence. Three conventions hold in this section. A number is
+given with the sign that the table holds. A text in code font inside a statement is quoted word for word from the
+evidence: it is the name of a row of a result table, or the words in which a check records what it tests. A
+statement that denies something, or that gives something the value nought, is made only where two programs in
+two languages show it (rule E4); where one check in one language exists, the statement is marked NOT COMPUTED and the
+check is named. Results of the stopped model for which this file names no check are left out: they stand, with
+their programs, in the documents of Section 6.3, which were written before the rules E1 to E6 existed and are
+frozen.
+
+**7.1 Fields and group.** Units: $c=\hbar=1$; the momentum cutoff $\mathsf k_{\max}$ is the unit of all numbers
+of this file.
+The dark spinor $\hat\Psi_{\rm ds}$ is a quantized Dirac field with four components that is also a doublet of a
+new charge, the dark isospin; its two members are written $(+)$ and $(-)$, so that it has eight anticommuting
+components. The model gives it the new charges named here and none of the charges of the Standard Model; this is
+how the model is set up, as item [1] of the task prescribes. The gauge group has the compact part
+${\rm SU}(2)_{\rm I}\times{\rm U}(1)_{\rm N}$ (dark isospin and dark fermion number, with the couplings $g_{\rm I}$ and
+$g_{\rm N}$ and the gauge fields $\mathcal Y^\iota_\mu$, $\iota=1,2,3$, and $\mathcal B_\mu$) and the non-compact part
+that the documents write ${\rm ISL}(2,\mathbb C)$: the pairs of an element of ${\rm SL}(2,\mathbb C)$ and a
+translation (gauge fields: the spin connection $\omega^I{}_{J\mu}$ and the translation field $\mathfrak b^I{}_\mu$;
+the tetrad is $\mathfrak e^I{}_\mu=D_\mu\mathcal X^I+\mathfrak b^I{}_\mu$ with the Cartan field $\mathcal X^I$ and the
+derivative $D_\mu$ that contains the spin connection). An element of the gauge group is written $(\mathsf A,\mathsf t,U)$,
+with $\mathsf A$ in ${\rm SL}(2,\mathbb C)$, a translation $\mathsf t$, and $U$ in the compact part; 1 and 0 stand for the
+unit elements and for the translation nought.
+The elements $(1,\mathsf t,U)$ form a normal subgroup of this gauge group; every element of the gauge
+group is uniquely a product $(1,\mathsf t,U)(\mathsf A,0,1)$; and ${\rm SL}(2,\mathbb C)$, the elements
+$(\mathsf A,0,1)$, is not a normal subgroup. [HG-10: checks X1, E11; in Rust, Wolfram] The assistant took the normal subgroup of this claim to be what the owner's definition of XXX
+names (Section 3.3). That is a reading of his words; no check can test it.
+
+**7.2 The potential and the first breaking.** The potential is
+$V_{\rm ds}=m_{\rm ds}\bar\Psi\Psi-\tfrac12G_{\rm P}\sum_\iota(\bar\Psi\,i\gamma^{\rm ch}\tau_\iota\Psi)^2$, with the mass
+parameter $m_{\rm ds}$, the coupling $G_{\rm P}$, the chirality matrix $\gamma^{\rm ch}$ and the Pauli matrices
+$\tau_\iota$ of dark isospin. The programs of the first breaking work with the mass matrix
+$m_{\rm ds}+i\upsilon\gamma^{\rm ch}\otimes\tau_3$, in which the number $\upsilon$ is called the order parameter; its
+value at the minimum of the effective potential is written $\upsilon_\star$, and
+$m_\star=\sqrt{m_{\rm ds}^2+\upsilon_\star^2}$. That the potential leads to this mass matrix (the documents
+of the stopped model derive it in the mean-field approximation) is NOT COMPUTED by a check with a name.
+With this mass matrix both members of the doublet have the mass $\sqrt{m_{\rm ds}^2+\upsilon^2}$. [HG-11: check B1; in Wolfram]
+NOT COMPUTED to the standard of rule E4: that the term $\gamma^{\rm ch}\otimes\tau_3$ of the mass matrix
+commutes with the third generator of dark isospin and with neither of the other two. One check in one language
+says so: B2 (Wolfram), with the verdict verified.
+The group of the rotations about the third axis of dark isospin is written ${\rm U}(1)_{\rm cust}$. The model
+calls its gauge field the zeugon, $\mathcal Z_\mu=\mathcal Y^3_\mu$, and it calls the fields $\mathcal Y^1_\mu$ and
+$\mathcal Y^2_\mu$ the heavy bosons.
+For the benchmark of the model, the rows `m_ds` $=0.05$ and `G_P (broken benchmark)` $=30$ of their
+tables, the Rust program and the Python program of the first breaking print: the critical coupling $20.0395$; the
+order parameter at the minimum, $\upsilon_\star=0.4254171$; the mass $m_\star=0.4283453$; and, in the row
+`V(upsilon_star) - V(0)`, the effective potential at $\upsilon_\star$ minus its value at $\upsilon=0$:
+$-5.834\times10^{-4}$. [HG-13: numbers from first_breaking_python.tsv, first_breaking_rust.tsv; in Python, Rust]
+The same two programs print two further rows, `f(m_star)` and `m_Y / g_I`. The documents of the stopped model
+call the first number the decay constant $f$ of the first breaking, and the second, multiplied by the gauge
+coupling $g_{\rm I}$, the mass $m_{\mathcal Y}$ of the two heavy bosons.
+The values of these two rows are $0.0688227$ for `f(m_star)` and $0.0683523$ for `m_Y / g_I`. [HG-14: numbers from first_breaking_python.tsv, first_breaking_rust.tsv; in Python, Rust]
+That the two heavy bosons have the mass $m_{\mathcal Y}$, and that the zeugon has none, is NOT COMPUTED by a
+check with a name. The documents of the stopped model obtain the first from a formula at one loop and argue the
+second from the symmetry that remains; the Rust program writes the row `m_Z (zeugon)` with a nought that it sets
+and does not compute.
+
+**7.3 The pair of the project.** The pair operator is
+$\hat{\mathcal K}=\hat\Psi^{\mathsf T}_{\rm ds}(\mathsf{Sing}\otimes\mathsf E_{\rm LL}\tau_3)\hat\Psi_{\rm ds}$, with the pairing
+matrix $\mathsf{Sing}=-{\rm diag}(\mathsf E_{\rm LL},\mathsf E_{\rm LL})$ and the antisymmetric $2\times2$ matrix
+$\mathsf E_{\rm LL}$ that has the entry $+1$ at the upper right. The same operator with $\tau_1$ or $\tau_2$ in the
+place of $\tau_3$ gives two further pairs. Three objects that turn into each other under a rotation of dark isospin
+like the components of a vector are called an isovector; an object that such a rotation leaves as it is, an
+isosinglet.
+The pair of the project carries the dark fermion number two; and for slow particles it is the
+antisymmetric combination of the two spin directions of one member $(+)$ and one member $(-)$, which has total
+spin zero. [HG-15: checks P2, P4; in Wolfram]
+Under a rotation $U$ of dark isospin the three matrices $\mathsf E_{\rm LL}\tau_\iota$ turn into each other
+like the components of a vector, $U^{\mathsf T}(\mathsf E_{\rm LL}\tau_\iota)U=\mathsf R_{\iota\iota'}\mathsf E_{\rm LL}\tau_{\iota'}$
+with the rotation matrix $\mathsf R$ that belongs to $U$: the three pairs form an isovector. [HG-42: check E10; in Rust, Wolfram]
+NOT COMPUTED to the standard of rule E4: that the pair of the project is unchanged by the rotations about
+the third axis of dark isospin, that is, that it carries no charge of the zeugon. One check in one language says
+so: P2 (Wolfram), with the verdict verified.
+In the space of dark isospin the exchange of one gauge boson, summed over the three gauge bosons of
+dark isospin, gives the factor $+\tfrac14$ in an isovector and $-\tfrac34$ in an isosinglet; the zeugon alone
+gives $-\tfrac14$ between a member $(+)$ and a member $(-)$ and $+\tfrac14$ between two like members. [HG-16: checks P3, E10; in Rust, Wolfram]
+
+**7.4 The superfluid of the project.** The reduced pairing interaction is
+$-\frac{G_{\rm pair}}{\rm Vol}\hat P^\dagger\hat P$ with
+$\hat P=\sum_{\vec k}(\hat c^{(-)}_{-\vec k,\downarrow}\hat c^{(+)}_{\vec k,\uparrow}-\hat c^{(-)}_{-\vec k,\uparrow}\hat c^{(+)}_{\vec k,\downarrow})$.
+Here $\hat c$ removes a member with the momentum and the spin direction shown, ${\rm Vol}$ is the volume, and
+$G_{\rm pair}$ is a strength that was put in by hand. Further $\epsilon_k=\sqrt{k^2+m_\star^2}$,
+$\xi^\mp_k=\epsilon_k\mp\mu_{\rm N}$ with the chemical potential $\mu_{\rm N}$ of dark fermion number, and
+$E^\mp_k=\sqrt{(\xi^\mp_k)^2+\Delta^2}$ with the pair field $\Delta$, whose value in the ground state is $\Delta_0$.
+The three methods of item [4] of the task are named HS (Hubbard-Stratonovich), CJT (Cornwall-Jackiw-Tomboulis)
+and KS (Kohn-Sham) in the tables. The row `c_s` holds the square root of the row `c_s^2 = n/(mu dn/dmu)`; the
+documents of the stopped model call it the speed of the phase mode.
+For this interaction, with the rows `mu_N` $=0.6$ and `G_pair` $=12$ of its table, the Rust program of
+the superfluid prints the gap $\Delta_0=0.0943713$ in each of the rows `Delta_0 (HS, gap equation)`,
+`Delta_0 (CJT, minimum of the variational energy)` and
+`Delta_0 (KS, self-consistent iteration at fixed density)`; the Python program and the Wolfram program print the
+same value. The three programs print further: the first excited state, $0.1887427$; the row
+`V_HS(Delta_0)`, $-1.1537\times10^{-4}$; and the density, $0.0070384$. The row `c_s` holds $0.4074$ in the tables
+of the Rust and of the Python program. [HG-17: numbers from results_python.tsv, results_rust.tsv, results_wolfram.tsv; in Python, Rust, Wolfram]
+The table of the recursion of the Rust program has one row for each of the values $0.5$, 2, 4, 6, 8,
+10 and 12 of `G_pair`, with the gap by the three methods; its last column, `all_three_above_1e-4`, holds 0 in the
+rows of the values $0.5$ and 2, and 1 in the rows of the values 4 to 12. [HG-18: numbers from recursion_rust.tsv; in Rust] This is how the recursion of item
+[5] of the task was carried out: on a number that had been put in by hand.
+
+**7.5 Gravity (two results).** $\kappa_{\rm E}=8\pi G_{\rm Newton}$ with Newton's constant $G_{\rm Newton}$; $M_{\rm Pl}$ is the Planck mass;
+the axial current is $\mathcal J^I_{\rm ax}=\bar\Psi\gamma^I\gamma^{\rm ch}\Psi$. The programs of the static balls of
+the superfluid give masses in the unit $M_{\rm Pl}^3/\mathsf k_{\max}^2$.
+When the torsion is eliminated from the action of gravitation with the dark spinor, the contact term
+$+\tfrac{3}{16}\kappa_{\rm E}\,\mathcal J^I_{\rm ax}\mathcal J_{{\rm ax}\,I}$ remains in the Lagrangian. [HG-19: checks T4, T5; in Wolfram]
+The programs of the static balls print, in the rows `maximum mass, paired: M_max` and
+`maximum mass, paired: central mu_c`, the values $1.2407$ and $0.5301$ (Rust, Python and Wolfram); and the Rust
+program prints in the row `maximum mass, unpaired: M_max` the value $1.4809$. [HG-20: numbers from results_python.tsv, results_rust.tsv, results_wolfram.tsv; in Python, Rust, Wolfram]
+
+**7.6 Dark matter and dark energy (what was found).**
+For the first potential the programs print two differences of energy densities with the sign minus:
+the row `V(upsilon_star) - V(0)` of the first breaking, $-5.834\times10^{-4}$, and the row `V_HS(Delta_0)` of the
+superfluid, $-1.154\times10^{-4}$. [HG-21: numbers from first_breaking_python.tsv, first_breaking_rust.tsv, results_python.tsv, results_rust.tsv; in Python, Rust] NOT COMPUTED by a check with a name: the conclusion that the
+assistant drew from these two numbers in the document on dark matter and dark energy, that the first potential
+gives no candidate for dark energy. On that conclusion the assistant changed the potential.
+The second potential is
+$V^{(2)}_{\rm ds}=m_{\rm ds}\bar\Psi\Psi-\tfrac12G_{\rm P}\sum_\iota[(\bar\Psi\tau_\iota\Psi)^2+(\bar\Psi\,i\gamma^{\rm ch}\tau_\iota\Psi)^2]$.
+For the second potential, in the one-loop approximation of check A8, the squared masses of three kinds
+of collective modes are $4m_{\rm ds}^2$ (the axial mode), $4\upsilon^2$ (the amplitude mode) and, for two heavy
+scalar modes, four times the squared mass that stands in the propagator of the dark spinor. [HG-23: check A8; in Wolfram]
+NOT COMPUTED to the standard of rule E4: that two further modes have the squared mass nought (the documents
+call them Goldstone modes), and that the axial mode and the amplitude mode do not mix. One check in one language
+says so: A8 (Wolfram), with the verdict verified.
+The programs of the second potential print for the decay constant of the axial angle, in the rows
+`I.4 decay constant f_A = upsilon_star sqrt(I2) of the angle theta = 2 alpha` (Rust) and `I. decay constant f_A`
+(Python and Wolfram), the value $0.034411$. [HG-24: numbers from results_python.tsv, results_rust.tsv, results_wolfram.tsv; in Python, Rust, Wolfram]
+The same document examines whether the axial mode can be dark energy or dark matter. Its statements on this are
+left out here (rule E1); what matters for the successor is Section 7.10.
+
+**7.7 The superfluid in motion, and the strength of the zeugon.**
+The Rust program of the superfluid in motion prints $0.0155133$ in the row
+`I. coefficient 2 Delta_0 X(0) of the term that couples amplitude and phase` and $0.082193$ in the row
+`I. X(0) = Sum W xi/(4 E^3) (with its sign)`. [HG-27: numbers from results_rust.tsv; in Rust]
+The same program computes a pairing strength from the exchange of one zeugon, in the rows whose names contain
+`G_zeugon`. By its own description it uses a static exchange that is screened in the gas of unpaired dark
+spinors.
+For this pairing strength the Rust program prints $9.79$ in the row
+`III. largest G_zeugon for any g_I (limit of very strong coupling): 1/(2 dn/dmu)` and $0.714$ in the row
+`III. g_I = 1: G_zeugon`; its table of the gap that belongs to this strength holds $4\times10^{-24}$ in the row of
+$g_{\rm I}=1$. For $g_{\rm I}=3$ the Rust program and the Python program both print the strength $3.1327$. [HG-28: numbers from results_python.tsv, results_rust.tsv, zeugon_rust.tsv; in Python, Rust]
+The largest pairing strength that the program prints for the zeugon, $9.79$, is smaller than the
+strength 12 of the reduced interaction, the row `G_pair` of the table of the superfluid. [HG-44: numbers from results_rust.tsv; in Rust]

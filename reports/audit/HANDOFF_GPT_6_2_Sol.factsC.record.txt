@@ -1,0 +1,52 @@
+PROJECT gq: record of a separate reviewer (hard rule E5), taken from the record of the session by
+code/python/audit_extract.py; the brief and the report are unchanged.
+
+reviewer (name given by the application): a9fea0179018477b0
+short description given at the start:      Facts audit handoff C
+started:                                   2026-12-05T15:58:13 UTC
+report arrived:                            2026-12-05T15:59:53 UTC
+seconds from the start to the report:      100
+
+============================== THE BRIEF ==============================
+
+You are a separate reviewer for PROJECT gq. First read the file /Users/nsh/Developer/github/gq/code/audit/brief_facts.txt and follow it exactly, above all its strict limits (work only inside /Users/nsh/Developer/github/gq, read-only commands, never wolframscript).
+TEXT = /Users/nsh/Developer/github/gq/reports/audit/HANDOFF_GPT_6_2_Sol.part7.txt
+SECTIONS = Sections 14 (14.1 to 14.4) and 16 only; skip Sections 11, 12, 13 and 15.
+REPORT = /Users/nsh/Developer/github/gq/reports/audit/HANDOFF_GPT_6_2_Sol.factsC.report.txt
+Known, and not to be reported: the text names some files that are being written at this moment and are not yet in the repository: HANDOFF_GPT_6_2_Sol_INSTRUCTIONS (.md, .tex, .pdf); code/python/audit_parts.py and code/python/audit_extract.py exist in the folder but are not yet tracked by git. Section 16 says that the audit of version 4 was not finished: that is the state at this moment.
+You have 360 seconds from now; a timer will stop you without warning. Write to REPORT early and often, as the brief says.
+
+============================== THE REPORT =============================
+
+done
+
+Report written to /Users/nsh/Developer/github/gq/reports/audit/HANDOFF_GPT_6_2_Sol.factsC.report.txt (ends with END OF REPORT). Sections 14 and 16 of part7 only; read-only commands, nothing outside the gq folder, no wolframscript, no computing program run.
+
+Two statements the repository does not bear out (or only in part):
+
+1. Section 16, "(`code/python/handoff_check.py`, fourteen checks)". The program in the folder does name H1 to H14, but it is modified and not committed, and the saved (committed, unmodified) output reports/handoff/check.out.txt holds only nine checks, H1 to H9, then "ALL CHECKS VERIFIED". That output is also of an older state: H6 says "60 commits, from the first one to 87c6caf", H2 says "16 later messages" (the text speaks of message 17). So no saved output shows fourteen checks verified. I did not run handoff_check.py myself (time).
+
+2. Section 14 intro and 14.4 item 4, "md2tex.py accepts only ASCII outside mathematics". Only partly true: code/python/md2tex.py line 39 says "Non-ASCII characters are allowed only if ..." and line 77 is a table "Non-ASCII characters that may appear in ordinary text, and their LaTeX"; every other non-ASCII character raises ConversionError (line 106).
+
+Found correct:
+- All named files and folders exist (fill_blocks.py, claims_gate.py, md2tex.py, tex2md.py, manuscript_numbers.py, manuscript_symbols.py, handoff_check.py, build_doc.sh, build_all.sh, run_all.sh, build_manuscript.sh, manuscript_figures.wls, manuscript/toward_quantum_gravity.tex/.md, manuscript/submission/, reports/manuscript/symbols_used.txt, reports/symbols/).
+- build_doc.sh does fill_blocks, then claims_gate --render, then md2tex, then latexmk, and refuses documents on claims/LEGACY.txt.
+- The five GQ markers are in fill_blocks.py.
+- manuscript/src has exactly the six parts; the REVTeX class options, title, author and affiliation are as stated; no \email or \address line in part1.
+- \gqnum and \gqtable are used in the parts and described in manuscript_numbers.py.
+- The build_manuscript.sh steps are as item 2 says (per its head comment).
+- build_all.sh builds the manuscript first (line 33, only if not on LEGACY.txt) and skips its .md (line 40); claims/LEGACY.txt line 36 is manuscript/toward_quantum_gravity.tex, so it is frozen.
+- run_all.sh uses `timeout -k 10 360`.
+- All 12 crates in code/rust declare `[workspace]`; none is named `examples`.
+- md2tex.py uses four-tilde listings.
+- The Python import lines name only standard-library modules plus the project's own manuscript_numbers.
+- Commit fcea655 exists (2026-12-05 15:42:55 UTC, "Handoff to GPT 6.2 Sol, version 3 under the hard rules A to E: state before the audit (work in progress)") and is contained in origin/main.
+- Version 1 commit e2fad89 is of 14:38:54 UTC and version 2 commit e5059aa of 14:45:49 UTC.
+
+Not checked (time ran out or outside the limits):
+- tex2md.py stop conditions; the head of manuscript_figures.wls.
+- 14.3 "twelve figures", "MASTER provenance, version 8", and items 1 and 4 of 14.3.
+- md2tex slashed-letter and figure-caption statements.
+- 14.4 items 1, 5, 6, 8, 9, 10, 11 (facts about the computer or past events).
+- The broken Cargo.toml in the folder above the repository (outside the folder, forbidden).
+- The 14:01 UTC start time of version 1 and "did no other work".

@@ -1,0 +1,204 @@
+The rows of the claims ledger (claims/LEDGER.tsv) for the claims that part 4 of 7 of the document HANDOFF_GPT_6_2_Sol.md contains or names: 16 claims.
+Each claim: its name, its status, its text as it stands in the document, its evidence, the commit that holds the evidence,
+and what each cited check tests, in the words of the program that made the check.
+
+----------------------------------------------------------------------------------------------------
+claim    HG-10
+status   COMPUTED
+commit   c67f7e5
+text     The translations and the compact group together are a normal subgroup of this gauge group, and every element of the gauge group is in exactly one way the product of an element of that subgroup and an element of ${\rm SL}(2,\mathbb C)$; this is the structure that the owner's definition of XXX demands.
+evidence chk|X1|reports/dark/algebra_wolfram.tsv
+evidence chk|C7|reports/gravity/coupling_wolfram.tsv
+says     X1 (algebra_wolfram.tsv, Wolfram): gauge group: (1,a,U) is a normal subgroup (translations and compact group = the task's XXX); every element is uniquely (1,a,U)(M,0,1); SL(2,C) Lorentz-transforms the translations; SL(2,C) is not normal: G_gq = SL(2,C) x| XXX
+says     C7 (coupling_wolfram.tsv, Wolfram): gauge group: (1,a,U) is a normal subgroup (translations and compact group = the task's XXX); every element is uniquely (1,a,U)(M,0,1); SL(2,C) Lorentz-transforms the translations; SL(2,C) is not normal: G_gq = SL(2,C) x| XXX
+
+----------------------------------------------------------------------------------------------------
+claim    HG-11
+status   COMPUTED
+commit   c67f7e5
+text     With this mass matrix both members of the doublet have the mass $\sqrt{m_{\rm ds}^2+\upsilon^2}$.
+evidence chk|B1|reports/dark/algebra_wolfram.tsv
+says     B1 (algebra_wolfram.tsv, Wolfram): det(gamma.k - Mop) = (k^2 - m^2 - upsilon^2)^4: both isospin members have mass sqrt(m^2+upsilon^2)
+
+----------------------------------------------------------------------------------------------------
+claim    HG-12
+status   COMPUTED
+commit   c67f7e5
+text     The mass matrix commutes with the third generator of dark isospin, so that the rotations about the third axis remain a symmetry after the first breaking; they form the group ${\rm U}(1)_{\rm cust}$, and the other two generators are broken.
+evidence chk|B2|reports/dark/algebra_wolfram.tsv
+says     B2 (algebra_wolfram.tsv, Wolfram): [T3, gammaCh(x)tau3] = 0, [T1, .] != 0, [T2, .] != 0  (SU(2)_I -> U(1)_cust)
+
+----------------------------------------------------------------------------------------------------
+claim    HG-13
+status   COMPUTED
+commit   c67f7e5
+text     For the benchmark $m_{\rm ds}=0.05$, $G_{\rm P}=30$ the critical coupling is $20.0395$, the order parameter at the minimum is $\upsilon_\star=0.425417072572$, the mass of the dark spinor after the first breaking is $m_\star=0.428345287865$, and the effective potential at its minimum lies $5.834\times10^{-4}$ below its value at $\upsilon=0$ (in units of $\mathsf k_{\max}^4$).
+evidence par|0.05|the mass parameter of the benchmark, chosen by the assistant
+evidence num|20.0395|%.4f|reports/dark/first_breaking_rust.tsv|G_crit(m_ds)|
+evidence num|0.425417072572|%.12f|reports/dark/first_breaking_rust.tsv|upsilon_star|
+evidence num|0.428345287865|%.12f|reports/dark/first_breaking_rust.tsv|m_star = sqrt(m_ds^2+upsilon_star^2)|
+evidence num|5.834\times10^{-4}|abs:sci3|reports/dark/first_breaking_rust.tsv|V(upsilon_star) - V(0)|
+evidence chk|ALL CHECKS PASS|reports/runs/dark_breaking_rust.out.txt|true
+evidence chk|ALL CHECKS PASS|reports/runs/dark_breaking_python.out.txt|True
+says     number 0.05: the mass parameter of the benchmark, chosen by the assistant
+says     number 20.0395: row 'G_crit(m_ds)' of first_breaking_rust.tsv
+says     number 0.425417072572: row 'upsilon_star' of first_breaking_rust.tsv
+says     number 0.428345287865: row 'm_star = sqrt(m_ds^2+upsilon_star^2)' of first_breaking_rust.tsv
+says     number 5.834\times10^{-4}: row 'V(upsilon_star) - V(0)' of first_breaking_rust.tsv
+says     ALL CHECKS PASS (dark_breaking_rust.out.txt, Rust): true
+says     ALL CHECKS PASS (dark_breaking_python.out.txt, Python): True
+
+----------------------------------------------------------------------------------------------------
+claim    HG-14
+status   COMPUTED
+commit   c67f7e5
+text     At the benchmark the decay constant of the first breaking is $f=0.068822744$, and the heavy bosons receive the mass $m_{\mathcal Y}=0.068352264\,g_{\rm I}$ in an estimate at one loop.
+evidence num|0.068822744|%.9f|reports/dark/first_breaking_rust.tsv|f(m_star)|
+evidence num|0.068352264|%.9f|reports/dark/first_breaking_rust.tsv|m_Y / g_I = (upsilon_star/m_star) f|
+evidence chk|ALL CHECKS PASS|reports/runs/dark_breaking_rust.out.txt|true
+says     number 0.068822744: row 'f(m_star)' of first_breaking_rust.tsv
+says     number 0.068352264: row 'm_Y / g_I = (upsilon_star/m_star) f' of first_breaking_rust.tsv
+says     ALL CHECKS PASS (dark_breaking_rust.out.txt, Rust): true
+
+----------------------------------------------------------------------------------------------------
+claim    HG-15
+status   COMPUTED
+commit   c67f7e5
+text     This pair carries the dark fermion number two, it is unchanged by the rotations about the third axis of dark isospin, and it is one member of an isovector; for slow particles it is the spin singlet of one member $(+)$ and one member $(-)$.
+evidence chk|P2|reports/dark/algebra_wolfram.tsv
+evidence chk|P4|reports/dark/algebra_wolfram.tsv
+says     P2 (algebra_wolfram.tsv, Wolfram): the iota=3 pair has T3 charge 0 and fermion number 2; the iota=1 pair is moved by T3 (isovector)
+says     P4 (algebra_wolfram.tsv, Wolfram): slow particles: psi_+^T Sing psi_- = -(phi_+up phi_-down - phi_+down phi_-up); the antisymmetric spin state has total spin 0, the symmetric one total spin 1: the pair is the spin singlet
+
+----------------------------------------------------------------------------------------------------
+claim    HG-16
+status   COMPUTED
+commit   c67f7e5
+text     In the space of dark isospin the exchange of all three gauge bosons of an unbroken ${\rm SU}(2)_{\rm I}$ gives the factor $+\tfrac14$ in an isovector and $-\tfrac34$ in an isosinglet; the zeugon alone gives $-\tfrac14$ between a member $(+)$ and a member $(-)$ and $+\tfrac14$ between two like members.
+evidence chk|P3|reports/dark/algebra_wolfram.tsv
+says     P3 (algebra_wolfram.tsv, Wolfram): one-boson exchange in isospin space: all three bosons +1/4 (isovector), -3/4 (isosinglet); zeugon alone -1/4 on (+)(-), +1/4 on (+)(+) and (-)(-); Y1 and Y2 give +1/2 on the symmetric (+)(-) state
+
+----------------------------------------------------------------------------------------------------
+claim    HG-17
+status   COMPUTED
+commit   c67f7e5
+text     For this interaction, with $\mu_{\rm N}=0.6$ and $G_{\rm pair}=12$, the three methods give the gap $0.0943713398$ (Hubbard-Stratonovich), $0.0943713427$ (Cornwall-Jackiw-Tomboulis) and $0.0943713398$ (Kohn-Sham); the first excited state lies at $0.1887426799$; the condensation energy density lies $1.1537\times10^{-4}$ below that of the normal state; the density is $0.0070384$; and the speed of the phase mode is $0.4074$.
+evidence par|0.6|the chemical potential of the benchmark, chosen by the assistant
+evidence num|0.0943713398|%.10f|reports/superfluid/results_rust.tsv|Delta_0 (HS, gap equation)|
+evidence num|0.0943713427|%.10f|reports/superfluid/results_rust.tsv|Delta_0 (CJT, minimum of the variational energy)|
+evidence num|0.0943713398|%.10f|reports/superfluid/results_rust.tsv|Delta_0 (KS, self-consistent iteration at fixed density)|
+evidence num|0.1887426799|%.10f|reports/superfluid/results_rust.tsv|first excited state (one broken pair): 2 min_k E_-|
+evidence num|1.1537\times10^{-4}|abs:sci4|reports/superfluid/results_rust.tsv|ground state: V_HS(Delta_0) (condensation energy density)|
+evidence num|0.0070384|%.7f|reports/superfluid/results_rust.tsv|density n_N in the superfluid|
+evidence num|0.4074|%.4f|reports/superfluid/results_rust.tsv|c_s|
+evidence chk|ALL CHECKS PASS|reports/runs/superfluid_rust.out.txt|true
+evidence chk|AGREES WITH THE RUST PROGRAM|reports/runs/superfluid_python.out.txt|True
+evidence chk|AGREES WITH THE RUST PROGRAM|reports/runs/superfluid_wolfram.out.txt|True
+says     number 0.6: the chemical potential of the benchmark, chosen by the assistant
+says     number 0.0943713398: row 'Delta_0 (HS, gap equation)' of results_rust.tsv
+says     number 0.0943713427: row 'Delta_0 (CJT, minimum of the variational energy)' of results_rust.tsv
+says     number 0.0943713398: row 'Delta_0 (KS, self-consistent iteration at fixed density)' of results_rust.tsv
+says     number 0.1887426799: row 'first excited state (one broken pair): 2 min_k E_-' of results_rust.tsv
+says     number 1.1537\times10^{-4}: row 'ground state: V_HS(Delta_0) (condensation energy density)' of results_rust.tsv
+says     number 0.0070384: row 'density n_N in the superfluid' of results_rust.tsv
+says     number 0.4074: row 'c_s' of results_rust.tsv
+says     ALL CHECKS PASS (superfluid_rust.out.txt, Rust): true
+says     AGREES WITH THE RUST PROGRAM (superfluid_python.out.txt, Python): True
+says     AGREES WITH THE RUST PROGRAM (superfluid_wolfram.out.txt, Wolfram): True
+
+----------------------------------------------------------------------------------------------------
+claim    HG-18
+status   COMPUTED
+commit   c67f7e5
+text     The strength $G_{\rm pair}$ was raised through the values 0.5, 2, 4, 6, 8, 10 and 12, and for 4 and more all three methods gave a gap above $10^{-4}$: this is how the recursion of item [5] of the task was carried out, on a number that had been put in by hand.
+evidence par|0.5|the first value of the strength, chosen by the assistant
+evidence chk|ALL CHECKS PASS|reports/runs/superfluid_rust.out.txt|true
+says     number 0.5: the first value of the strength, chosen by the assistant
+says     ALL CHECKS PASS (superfluid_rust.out.txt, Rust): true
+
+----------------------------------------------------------------------------------------------------
+claim    HG-19
+status   COMPUTED
+commit   c67f7e5
+text     When the torsion is eliminated from the action of gravitation with the dark spinor, the contact term $+\tfrac{3}{16}\kappa_{\rm E}\,\mathcal J^I_{\rm ax}\mathcal J_{{\rm ax}\,I}$ remains in the Lagrangian.
+evidence chk|T4|reports/gravity/torsion_wolfram.tsv
+evidence chk|T5|reports/gravity/torsion_wolfram.tsv
+says     T4 (torsion_wolfram.tsv, Wolfram): the 24 equations for the contortion have one solution, K_{IJM} = c kappa eps_{IJML} J5^L (totally antisymmetric, proportional to the axial current); expected c = 1/4
+says     T5 (torsion_wolfram.tsv, Wolfram): after the elimination L = LAMBDA4 J5^L J5_L with LAMBDA4 = + (3/16) kappa
+
+----------------------------------------------------------------------------------------------------
+claim    HG-20
+status   COMPUTED
+commit   c67f7e5
+text     Static balls of the superfluid have the largest mass $1.2407\,M_{\rm Pl}^3/\mathsf k_{\max}^2$, at the central chemical potential $0.5301$; for the gas of dark spinors that are left unpaired the largest mass is $1.4809$ in the same unit.
+evidence num|1.2407|%.4f|reports/gravity/results_rust.tsv|maximum mass, paired: M_max|
+evidence num|0.5301|%.4f|reports/gravity/results_rust.tsv|maximum mass, paired: central mu_c|
+evidence num|1.4809|%.4f|reports/gravity/results_rust.tsv|maximum mass, unpaired: M_max|
+evidence chk|AGREES WITH THE RUST PROGRAM|reports/runs/gravity_python.out.txt|True
+says     number 1.2407: row 'maximum mass, paired: M_max' of results_rust.tsv
+says     number 0.5301: row 'maximum mass, paired: central mu_c' of results_rust.tsv
+says     number 1.4809: row 'maximum mass, unpaired: M_max' of results_rust.tsv
+says     AGREES WITH THE RUST PROGRAM (gravity_python.out.txt, Python): True
+
+----------------------------------------------------------------------------------------------------
+claim    HG-21
+status   COMPUTED
+commit   c67f7e5
+text     For the first potential the two vacuum energies that the programs print lie below zero: by $5.834\times10^{-4}$ for the first breaking and by $1.154\times10^{-4}$ for the condensation, each in units of $\mathsf k_{\max}^4$.
+evidence num|5.834\times10^{-4}|abs:sci3|reports/dark/first_breaking_rust.tsv|V(upsilon_star) - V(0)|
+evidence num|1.154\times10^{-4}|abs:sci3|reports/superfluid/results_rust.tsv|ground state: V_HS(Delta_0) (condensation energy density)|
+evidence chk|ALL CHECKS PASS|reports/runs/dark_breaking_rust.out.txt|true
+evidence chk|ALL CHECKS PASS|reports/runs/superfluid_rust.out.txt|true
+says     number 5.834\times10^{-4}: row 'V(upsilon_star) - V(0)' of first_breaking_rust.tsv
+says     number 1.154\times10^{-4}: row 'ground state: V_HS(Delta_0) (condensation energy density)' of results_rust.tsv
+says     ALL CHECKS PASS (dark_breaking_rust.out.txt, Rust): true
+says     ALL CHECKS PASS (superfluid_rust.out.txt, Rust): true
+
+----------------------------------------------------------------------------------------------------
+claim    HG-23
+status   COMPUTED
+commit   c67f7e5
+text     In the one-loop approximation its collective modes have the squared masses $4m_{\rm ds}^2$ (the axial mode), $4\upsilon^2$ (the amplitude mode), $0$ (two Goldstone modes) and $4(m_{\rm ds}^2+\upsilon^2)$ (two heavy scalar modes).
+evidence chk|A8|reports/darkenergy/axial_wolfram.tsv
+says     A8 (axial_wolfram.tsv, Wolfram): propagator (kslash + C)/(k^2 - M^2); one-loop traces 4[(k^2 - M^2) + ((k+p)^2 - M^2)] - 4(p^2 - mu^2) with mu^2 = 4 m^2 (axial mode), 4 upsilon^2 (amplitude mode), 0 (two Goldstone modes), 4 M^2 (two heavy scalar modes); axial and amplitude mode do not mix
+
+----------------------------------------------------------------------------------------------------
+claim    HG-24
+status   COMPUTED
+commit   c67f7e5
+text     The decay constant of the axial angle is $f_{\rm A}=0.034411\,\mathsf k_{\max}$.
+evidence num|0.034411|%.6f|reports/darkenergy/results_rust.tsv|I.4 decay constant f_A = upsilon_star sqrt(I2) of the angle theta = 2 alpha|
+evidence chk|A7|reports/darkenergy/axial_wolfram.tsv
+says     number 0.034411: row 'I.4 decay constant f_A = upsilon_star sqrt(I2) of the angle theta = 2 alpha' of results_rust.tsv
+says     A7 (axial_wolfram.tsv, Wolfram): normalization: kinetic term (F^2/2)(d beta)^2, F^2 = 16 M^2 I2, order parameters turn by alpha = 2 beta; theta = 2 alpha has decay constant f_A = F/4 = M Sqrt[I2]; V0 = 8 I2 m^2 M^2 = 8 f_A^2 m^2; mass of the axial mode = Sqrt[V''(beta)/F^2] = Sqrt[V0/(2 f_A^2)] = 2 m
+
+----------------------------------------------------------------------------------------------------
+claim    HG-27
+status   COMPUTED
+commit   c67f7e5
+text     In the Lagrangian for slow changes of the pair field, the term that couples its size and its phase has the coefficient $0.0155133$, twice $\Delta_0$ times a sum over the pair states whose value is $0.082193$.
+evidence num|0.0155133|%.7f|reports/modes/results_rust.tsv|I. coefficient 2 Delta_0 X(0) of the term that couples amplitude and phase|
+evidence num|0.082193|%.6f|reports/modes/results_rust.tsv|I. X(0) = Sum W xi/(4 E^3) (with its sign)|
+evidence chk|L10|reports/modes/checks_wolfram.tsv
+evidence chk|ALL CHECKS PASS|reports/runs/modes_rust.out.txt|true
+says     number 0.0155133: row 'I. coefficient 2 Delta_0 X(0) of the term that couples amplitude and phase' of results_rust.tsv
+says     number 0.082193: row 'I. X(0) = Sum W xi/(4 E^3) (with its sign)' of results_rust.tsv
+says     L10 (checks_wolfram.tsv, Wolfram): the Lagrangian (1/2) Z x'^2 - (1/2) V2 x^2 + J y'^2 - 2 X x y' gives twice the two linear equations with the low-frequency kernels; without x the coefficient of y'^2 is J + 2 X^2/V2
+says     ALL CHECKS PASS (modes_rust.out.txt, Rust): true
+
+----------------------------------------------------------------------------------------------------
+claim    HG-28
+status   COMPUTED
+commit   c67f7e5
+text     The exchange of one zeugon, static and screened, gives a pairing strength of at most $9.79$ for any gauge coupling, and $0.714$ for $g_{\rm I}=1$, for which the gap would be $4\times10^{-24}$; these are estimates.
+evidence num|9.79|%.2f|reports/modes/results_rust.tsv|III. largest G_zeugon for any g_I (limit of very strong coupling): 1/(2 dn/dmu)|
+evidence num|0.714|%.3f|reports/modes/zeugon_rust.tsv|1|G_zeugon
+evidence num|4\times10^{-24}|sci0|reports/modes/zeugon_rust.tsv|1|gap
+evidence chk|L8|reports/modes/checks_wolfram.tsv
+evidence chk|ALL CHECKS PASS|reports/runs/modes_rust.out.txt|true
+says     number 9.79: row 'III. largest G_zeugon for any g_I (limit of very strong coupling): 1/(2 dn/dmu)' of results_rust.tsv
+says     number 0.714: row '1', column 'G_zeugon' of zeugon_rust.tsv
+says     number 4\times10^{-24}: row '1', column 'gap' of zeugon_rust.tsv
+says     L8 (checks_wolfram.tsv, Wolfram): Fermi-surface average of 1/(q^2 + m^2) = Log[1 + 4 kF^2/m^2]/(4 kF^2); for large m it tends to 1/m^2
+says     ALL CHECKS PASS (modes_rust.out.txt, Rust): true
+

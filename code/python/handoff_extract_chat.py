@@ -26,6 +26,9 @@ USE
 OUTPUT
     A JSON list ordered by time; each entry has "sent" (UTC), "id", "text", and "edited" (the time of
     an edit, if the owner edited the message).
+    A second file next to it, chat_last_read.txt, holds one line: the time (UTC) of the last answer
+    of the tool that reached the end of the chat (the tool marks such an answer with "has_more": false).
+    The handoff prints that time, so that the reader knows up to which moment the chat was read.
 """
 import json
 import sys
@@ -46,6 +49,7 @@ def texts(obj, acc):
 
 
 found = {}
+last_complete = ""                                     # time of the last answer that reached the end of the chat
 with open(src, encoding="utf-8", errors="replace") as f:
     for line in f:
         if "read_project_chat" not in line and '{\\"messages\\":[' not in line:
@@ -66,6 +70,8 @@ with open(src, encoding="utf-8", errors="replace") as f:
                 answer, _ = json.JSONDecoder().raw_decode(s[start:])
             except ValueError:
                 continue
+            if answer.get("has_more") is False and "cursor" in answer and rec.get("timestamp", "") > last_complete:
+                last_complete = rec["timestamp"]
             for m in answer.get("messages", []):
                 if m.get("author") != "user" or m.get("id") != m.get("thread_id"):
                     continue                           # only messages of the chat itself, written by the owner
@@ -78,6 +84,8 @@ with open(src, encoding="utf-8", errors="replace") as f:
                 found[entry["id"]] = entry
 out = sorted(found.values(), key=lambda d: d["sent"])
 json.dump(out, open(dst, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
-print(len(out), "messages of the owner in the chat of the project")
+from pathlib import Path
+Path(dst).with_name("chat_last_read.txt").write_text(last_complete[:19] + "Z\n", encoding="utf-8")
+print(len(out), "messages of the owner in the chat of the project; the chat was last read to its end at", last_complete[:19], "UTC")
 for d in out:
     print(d["sent"], "shortened" if d.get("shortened") else len(d["text"]), repr(d["text"][:60]))

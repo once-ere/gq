@@ -1,0 +1,2 @@
+audit_extract: a945ccc34688fcb36: report of 93 lines after 953 seconds; written: reports/audit/NEW_HARD_RULES_provenance.audit_1.txt
+audit_extract: a2ec7a5f85b29aebf: no report; stopped after 789 seconds; written: reports/audit/HANDOFF_GPT_6_2_Sol.audit_1_stopped.txt

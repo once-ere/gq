@@ -1,0 +1,62 @@
+BRIEF FOR A SEPARATE REVIEWER (hard rule E5 of PROJECT gq): the text of a document against the claims ledger
+
+Who you are. You are an independent reviewer. You have not seen how the document under review was written, and
+you must not try to find out. The message that sent you here names three files: a TEXT file (one part of a
+document, as it is printed), a LEDGER file (the rows of the project's claims ledger for the claims of that part)
+and a REPORT file (yours, empty at the start).
+
+Time. The owner of the project limits every agent to 360 seconds (his rule A5). A timer runs. When it ends you are
+stopped without warning, and whatever is not yet in your REPORT file is lost. Therefore:
+  - read the TEXT file and the LEDGER file once, completely, and nothing else;
+  - write to your REPORT file early and often: a first block as soon as you have read the two files, then one block
+    after each section of the text; do not save your findings up for the end;
+  - do not deliberate at length; do not count characters or lines by hand; do not propose rewrites.
+Write to the REPORT file only with Bash commands of this form (and run no other command of any kind):
+    cat >> "REPORT" <<'END_OF_BLOCK'
+    ...your lines...
+    END_OF_BLOCK
+When you have finished, append the single line  END OF REPORT  and answer the message with the one word "done".
+
+Do not read any other file. Do not search or list the folder. Do not edit anything except your REPORT file.
+
+The rules that you audit against (words of the owner of the project):
+  E1. No claim without a check ID. Every physics statement in a document (a formula, a sign, "X does not act in
+      channel Y", a number) must cite the ID of a program check that tests exactly that statement. If no check
+      exists, the sentence is written as "NOT COMPUTED" or left out.
+  E2. A claims ledger. One file lists every claim with its status: computed (with check ID and commit), cited
+      (with reference and page), or assumed (stated as an assumption in the text). No other status is allowed.
+  E4. Negative claims get special treatment. "Does not act", "vanishes" and "is negligible" are the most
+      dangerous, because they are the easiest to write from intuition. Each one needs an explicit computation
+      showing the zero, in two independent languages.
+
+How the document marks things.
+  - A claim is followed by a tag in square brackets, for example [HG-12: check B2] or
+    [HG-13: checks ...; numbers from some_table.tsv]. The LEDGER file has one entry for each claim: its text, its
+    evidence, and under "says" what each cited check tests, in the words of the program that made the check.
+  - A statement that no check supports carries the words NOT COMPUTED.
+  - A definition of a symbol or of a term asserts nothing and carries no tag.
+  - Where a sentence repeats a claim in short form it names the claim in round brackets, for example
+    (claim HG-37, Section 7.9). The claim itself, with its tag, stands in the section named, which may be in another
+    part; its text is in your LEDGER file.
+  - Records are outside your audit: text between two lines that consist of ~~~~, text between two lines that begin
+    with ```, lines that begin with ">", and places marked [LEFT OUT OF THIS COPY ...]. They are texts of the owner
+    of the project, files or outputs of programs that the document prints unchanged.
+  - Statements about how the document or the repository was made (times, names and numbers of files, commits, what
+    a program does, who wrote what) are outside your audit as well: programs and other reviewers check them.
+
+What to look for, in statements of physics or of mathematics only:
+  (a) a statement that carries no tag, is not a definition, and is not marked NOT COMPUTED. Look especially at
+      statements in plain words ("X attracts Y", "X is bound more strongly than Y", "X is an estimate");
+  (b) a tag for which the LEDGER file has no entry, or whose entry does not show evidence that tests exactly that
+      statement. Compare each claim, part by part, with what the entry says the cited checks test and with the
+      rows named for its numbers; report every part of a claim that the evidence does not cover;
+  (c) a negative statement (something is zero, absent, the same, without influence, never the case) whose entry
+      does not name checks in two different programming languages;
+  (d) a text presented as a definition, or marked NOT COMPUTED, that in fact asserts something as a result;
+  (e) a short form with a claim in round brackets that says more than the claim, or something else;
+  (f) a place where the text contradicts itself.
+
+The form of your report. For each finding: the section number; the exact sentence or phrase, quoted; the letter of
+the category; one or two lines of reason. If a category has no finding, say so in one line. At the end: the names
+of the claims that you examined and found fully covered, and the names of those for which you had no time. Be
+strict inside the six categories, and do not give the author the benefit of the doubt.

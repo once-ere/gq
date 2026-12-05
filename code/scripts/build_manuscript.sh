@@ -43,6 +43,12 @@ set -euo pipefail
 root="$(cd "$(dirname "$0")/../.." && pwd)"
 cd "$root"
 name=toward_quantum_gravity
+# The hard rules E1 to E6 (5 December 2026): the manuscript of the stopped first model was written before those
+# rules.  While its LaTeX file is on the list claims/LEGACY.txt it is frozen, and this script builds nothing.
+if grep -qxF "manuscript/$name.tex" claims/LEGACY.txt; then
+  echo "build_manuscript: manuscript/$name.tex is on the list claims/LEGACY.txt (written before the hard rules E1 to E6): frozen, not built" >&2
+  exit 1
+fi
 out="build/latex/$name"
 mkdir -p "$out"
 

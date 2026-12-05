@@ -1,0 +1,37 @@
+REPORT OF THE SEPARATE REVIEWER (rule E5), part 4 of 7. Read: brief, TEXT, LEDGER, nothing else.
+BLOCK 1 (general, Sections 7.1 to 7.3)
+General: every tag in the text (HG-10..21, 23, 24, 27, 28) has a ledger entry. All entries have status COMPUTED.
+General (b): the checks named "ALL CHECKS PASS" / "AGREES WITH THE RUST PROGRAM" say only "true"; the ledger does not show WHAT they test, so for HG-13, 14, 17, 18, 20, 21 no cited check is shown to test exactly the statement; only the table rows carry the numbers.
+7.1 (b) HG-10: "this is the structure that the owner's definition of XXX demands" - X1/C7 only carry this as a label ("= the task's XXX"); a program cannot test what the owner's definition demands. Also X1 and C7 are the same text in the same language (Wolfram): one check, not two.
+7.1 (d) "it has eight anticommuting components and carries no charge of the Standard Model" - untagged; "carries no charge" is a negative statement given as part of a definition.
+7.2 (a)/(d) "In the mean-field approximation the order parameter $\upsilon$ gives the mass matrix $m_{\rm ds}+i\upsilon\gamma^{\rm ch}\otimes\tau_3$." - a result of an approximation (derived from the potential), no tag, not NOT COMPUTED.
+7.2 (c) HG-12: "The mass matrix commutes with the third generator" (a commutator is zero) and "remain a symmetry" - negative/zero statement; only B2, Wolfram, one language.
+7.2 (b) HG-12: B2 tests the commutator with gammaCh(x)tau3 only; "the rotations ... remain a symmetry after the first breaking" (of the whole theory) and "they form the group U(1)_cust" are not tested beyond that one commutator.
+7.2 (b) HG-13: "$G_{\rm P}=30$" has no evidence line (only 0.05 is listed as a chosen parameter). "lies ... below its value at $\upsilon=0$": the number is taken as an absolute value (abs:sci3) of row 'V(upsilon_star) - V(0)'; the entry does not show the sign, so "below" is not covered.
+7.2 (b) HG-14: "in an estimate at one loop" is not shown by any evidence; one generic check, Rust only.
+7.2 (d) "That the zeugon keeps the mass zero after the first breaking is NOT COMPUTED in two independent languages (rule E4)." - the qualifier suggests it IS computed in one language; the next sentence then supports it.
+7.2 (a) "The documents of the stopped model argue it from the conserved current to which the zeugon couples." - asserts that the zeugon couples to a conserved current; no tag; a zero-mass (negative) statement brought in by attribution.
+7.3 (c) HG-15: "it is unchanged by the rotations about the third axis of dark isospin" (T3 charge 0) - negative/zero statement; P2 and P4 are both Wolfram, one language.
+7.3 (b) HG-15: "it is one member of an isovector" - P2 shows only that the iota=1 pair is moved by T3; the full triplet under all three generators is not shown as tested.
+7.3 HG-16: all four factors are in P3. Covered (one language, positive statements).
+7.1 HG-11 (in 7.2): covered by B1.
+BLOCK 2 (Sections 7.4 to 7.7)
+7.4 (b) HG-18: "raised through the values 0.5, 2, 4, 6, 8, 10 and 12, and for 4 and more all three methods gave a gap above $10^{-4}$" - the entry has one parameter line (0.5) and one generic check (Rust only). No row for the values 2, 4, 6, 8, 10, 12, none for the threshold $10^{-4}$, none for "all three methods". Nothing in the evidence tests this statement. It also implies that for 0.5 and 2 the gap was not above $10^{-4}$: not covered.
+7.4 (b) HG-17: "$G_{\rm pair}=12$" has no evidence line (only 0.6 is listed). "lies $1.1537\times10^{-4}$ below that of the normal state": number is an absolute value (abs:sci4) of row 'V_HS(Delta_0)'; the sign/direction "below" is not shown. "the speed of the phase mode": the row is only 'c_s'.
+7.5 HG-19: T4, T5 cover the term and the factor +3/16. Covered (Wolfram only, positive statement).
+7.5 (b) HG-20: the unit "$M_{\rm Pl}^3/\mathsf k_{\max}^2$" is not shown by the rows; the numbers come from results_rust.tsv, but the only check is the Python comparison; no check of the Rust program is cited; "Static" is not shown.
+7.6 (b) HG-21: "the two vacuum energies ... lie below zero" - the rows are differences ('V(upsilon_star) - V(0)', condensation energy against the normal state), taken as absolute values. Neither "below" nor "zero" as the reference is shown. Rust only.
+7.6 (f)/(e) Section 7.2 says the potential lies "$5.834\times10^{-4}$ below its value at $\upsilon=0$" and 7.4 says "below that of the normal state"; 7.6 turns the same two numbers into vacuum energies that "lie below zero". That is a different and stronger statement about the same rows.
+7.6 (a)/(c) "The document on dark matter and dark energy concluded from this that the first potential offers nothing that could be dark energy" - a negative physics conclusion, no tag, not NOT COMPUTED, brought in by attribution.
+7.6 (c) HG-23: "$0$ (two Goldstone modes)" is a zero statement; also A8 says "axial and amplitude mode do not mix"; only A8, Wolfram, one language.
+7.6 (b) HG-23: text has "$4(m_{\rm ds}^2+\upsilon^2)$", A8 has "4 M^2"; that M^2 = m^2+upsilon^2 is not in the entry.
+7.6 (b) HG-24: A7 tests "f_A = F/4 = M Sqrt[I2]"; the number row is "f_A = upsilon_star sqrt(I2)". M (A8: heavy modes 4 M^2, i.e. m_star) and upsilon_star are different quantities (0.428345 against 0.425417). The check and the number do not test the same formula. Also the sentence does not say that the value holds only at the benchmark.
+7.6 (a) "names the conditions under which each works" - implies the axial mode works as dark energy and as dark matter under some conditions; no tag (the text says the statements are left out, but this one remains).
+7.7 (b) HG-27: L10 has the term "- 2 X x y'"; text gives a positive coefficient 2 Delta_0 X(0) = 0.0155133; the factor Delta_0 and the sign are not in L10. The numbers themselves are in the rows.
+7.7 (b)/(c) HG-28: "of at most $9.79$ for any gauge coupling" is a statement of "never more"; L8 tests only a Fermi-surface average of 1/(q^2+m^2); the bound rests on a row label and a generic Rust check. "static and screened" and "these are estimates" are not shown by the evidence. That zeugon exchange attracts in the pair channel (needed for "pairing strength") has no tag here.
+7.7 (f) none found between 7.3 (zeugon factor -1/4) and 7.7.
+Categories: (a) 7.2, 7.6 (three places); (b) many, see above; (c) HG-12, HG-15, HG-23, HG-28 and the untagged negatives; (d) 7.1, 7.2 (two places); (e) see 7.6 (no round-bracket short form occurs in this part); (f) 7.6 against 7.2/7.4.
+Examined and fully covered: HG-11, HG-16, HG-19.
+Examined, not fully covered: HG-10, HG-12, HG-13, HG-14, HG-15, HG-17, HG-18, HG-20, HG-21, HG-23, HG-24, HG-27, HG-28.
+No time for: none (all 16 claims examined once; arithmetic of rows not re-done, rows themselves not seen).
+END OF REPORT

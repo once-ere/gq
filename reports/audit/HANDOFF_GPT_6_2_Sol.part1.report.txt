@@ -1,0 +1,83 @@
+REPORT OF THE SEPARATE REVIEWER (rule E5), part 1 of 7 of HANDOFF_GPT_6_2_Sol.md
+Read: the brief, TEXT, LEDGER (13 claims: HG-16, 17, 18, 28, 30, 31, 33, 34, 35, 36, 37, 38, 39). Nothing else.
+
+BLOCK 1: Sections 0 and 1
+- Sec. 0: no finding. "[HG-16: check P3]" is an example of a tag; the entry HG-16 exists and P3 covers its text.
+- Sec. 1.2 point 2: "The forces of the model that it had built did not give the superfluid of pairs of spin zero that
+  the task requires." (a) A negative statement of physics in plain words; no tag, no claim in round brackets (only
+  "(Section 2)"), not marked NOT COMPUTED.
+- Sec. 1.2 point 4: "The model of 5 December fails the task (Section 7.10)." (a) A result stated without a tag and
+  without the name of a claim; a section number is not a claim.
+
+BLOCK 2: Section 2.2 (the short forms and the ledger entries)
+- Sec. 2.2, opening: "a first symmetry breaking leaves one gauge boson of dark isospin, the zeugon, as it was, and
+  gives a mass to the other two" (d) Presented as a description ("What is needed here"), but it asserts a result
+  (which bosons stay massless); no tag, no claim named.
+- Sec. 2.2 point 2, heading: "The zeugon alone gives far too little." (e) HG-28 says "at most 9.79 for any gauge
+  coupling" and "these are estimates"; "far too little" is stronger, and the words "estimate" are dropped.
+- Sec. 2.2 point 2: "the estimate stays below the benchmark strength for every gauge coupling (claim HG-28, Section
+  7.7)" (e) HG-28 contains no comparison with the benchmark strength; the comparison (9.79 against 12) is added here.
+- HG-28 (b): no cited check tests "at most ... for any gauge coupling" (that the strength never exceeds the limit of
+  strong coupling); L8 tests only the Fermi-surface average of 1/(q^2+m^2); "ALL CHECKS PASS" does not say what it
+  tests; "static and screened" is covered by no check. (c): the bound is a never-statement; neither of the two checks
+  named (Wolfram L8, Rust "ALL CHECKS PASS") shows it.
+- Sec. 2.2 point 1: "its last value became the benchmark (claims HG-17 and HG-18, Section 7.4)" (e) minor: neither
+  claim says that the value 12 "became the benchmark"; "reduced ... of the kind of Bardeen, Cooper and Schrieffer"
+  is in neither claim text.
+- HG-18 (b): the only check is "ALL CHECKS PASS (Rust): true", which does not say what it tests. Not covered: the
+  values 2, 4, 6, 8, 10, 12 (only 0.5 has an evidence line), the threshold 10^-4, "for 4 and more all three methods
+  gave a gap above". (c): the claim implies that for 0.5 and 2 the gap is NOT above 10^-4; one language only (Rust).
+- HG-17 (b): G_pair = 12 has no evidence line; "lies ... below that of the normal state" (the sign) is not shown,
+  the row is read with "abs"; the three checks ("ALL CHECKS PASS", "AGREES WITH THE RUST PROGRAM") do not say what
+  they test. The seven numbers each have a named row.
+
+BLOCK 3: Section 2.2 points 3 to 5, the Conclusion, Sections 2.3 to 2.7
+- Sec. 2.2 point 3, heading: "At the density of the benchmark the potential favours another pair" (e) HG-31 gives two
+  couplings of the potential (3.8633 against 11.1181); "favours another pair" is acceptable only for the potential
+  alone; see the Conclusion below.
+- HG-31 (c), weak: "both couplings are 14.7956 for slow particles" is a statement that two things are the same; the
+  entry names checks in one language only (F3, F4, Wolfram); the equal numbers are two rows of one Rust table.
+- Sec. 2.2 point 4, heading: "At low density the pair of spin one is bound more strongly" (e) HG-34 to HG-37 do not
+  speak of density at all, and HG-37 is limited to "every case that the programs computed (every gauge coupling and
+  every radius of the hard core of their tables)"; the heading drops the limit and adds "at low density".
+- HG-36 (b): "is a sum of positive terms for every mixing angle": U8 tests the identity gamma_0 - gamma_1 =
+  2 + (2/3) sin^2 + 2 cos^2 only, not the positivity; and the terms with sin^2 and cos^2 are zero at some angles,
+  so "positive terms" is not exact. (c): a for-every-angle statement with one check in one language (Wolfram).
+- HG-37 (b), partial: K6 (Rust) tests the order of the two binding energies; V6 (Python) tests only the agreement of
+  its eigenvalues with the Rust program, not the order. Two languages are named, so no finding under (c).
+- Sec. 2.2 point 5: "below a certain radius a state of spin one with orbital angular momentum one is bound more
+  strongly than the pair of spin one (claims HG-38 and HG-39, Section 7.9)" (e) HG-39 gives two radii of equal binding
+  (g_I = 0.5 and 4) and two binding energies of 3P0 (g_I = 1); it does not say on which side of the radius 3P0 is
+  bound more strongly, and gives no binding energy of the pair of spin one to compare with. HG-38 is about the
+  tensor operator only.
+- Sec. 2.2 point 5, heading: "With orbital angular momentum the answer depends on the cutoff" (e) general statement;
+  the claims cover one state (3P0), a hard core, and three gauge couplings.
+- HG-39 (b), minor: g_I = 4 and g_I = 1 have no evidence line of their own (they stand only in the names of rows).
+- Sec. 2.2 Conclusion: "In each of the three regimes that were examined (points 3, 4 and 5) the forces of the model
+  favour another pair than the pair of spin zero" (a) and (e): no tag and no claim named. For point 3 it says more
+  than the claims: HG-30/31 are about the potential alone, and HG-33 says that the zeugon REPELS the pair of two
+  like members; no claim gives the sum of the forces for that pair at the benchmark density.
+- Sec. 2.2 Conclusion: "by point 2 the zeugon alone stays below the strength of the benchmark" (e) stated as a fact;
+  HG-28 says "these are estimates".
+- Sec. 2.2 Conclusion: "The numbers of the superfluid are the numbers of an interaction that was put in by hand."
+  (a) no tag, no claim named (HG-17/18 would be the claims).
+- Sec. 2.5 item 1: "when the first potential offered nothing that could be dark energy" (a) a negative statement of
+  physics; no tag, no claim named (only "Section 7.6"); as a negative it would need two languages (c).
+- Sec. 2.1, 2.3, 2.4, 2.6, 2.7: no finding (texts of the owner, records, statements about the task and the conduct).
+
+CATEGORIES
+(a) Sec. 1.2 point 2; Sec. 1.2 point 4; Sec. 2.2 Conclusion (two sentences); Sec. 2.5 item 1.
+(b) HG-17, HG-18, HG-28, HG-36; partial: HG-37; minor: HG-39.
+(c) HG-18, HG-28, HG-36; weak: HG-31.
+(d) Sec. 2.2 opening (symmetry breaking and the masses of the bosons).
+(e) Sec. 2.2 point 1 (minor), point 2 (heading and sentence), headings of points 3, 4, 5, the sentence of point 5,
+    Conclusion (two sentences).
+(f) Sec. 0 says "the short form asserts nothing beyond it", and Sec. 2.2 says "Every statement of physics below is a
+    claim of Section 7"; the headings of points 2, 4, 5 and the Conclusion assert more than the claims (see (e)).
+    No other contradiction found.
+
+CLAIMS EXAMINED AND FOUND FULLY COVERED: HG-16, HG-30 (the factors -1/2 and -1/4 from M to G stand in the Wolfram
+checks F3, F4 only), HG-33, HG-34 (three languages), HG-35 (formulas by U8, W6; five numbers by named rows), HG-38.
+CLAIMS WITH FINDINGS: HG-17, HG-18, HG-28, HG-31 (weak), HG-36, HG-37 (partial), HG-39 (minor).
+CLAIMS FOR WHICH I HAD NO TIME: none.
+END OF REPORT

@@ -1,0 +1,45 @@
+PROJECT gq: record of a separate reviewer (hard rule E5), taken from the record of the session by
+code/python/audit_extract.py; the brief and the report are unchanged.
+
+reviewer (name given by the application): a1265c125a25b37f2
+short description given at the start:      E5 audit handoff part 2
+started:                                   2026-12-05T15:57:47 UTC
+report arrived:                            2026-12-05T15:59:51 UTC
+seconds from the start to the report:      124
+
+============================== THE BRIEF ==============================
+
+You are a separate reviewer for PROJECT gq. First read the file /Users/nsh/Developer/github/gq/code/audit/brief_E5.txt and follow it exactly. Your three files:
+TEXT = /Users/nsh/Developer/github/gq/reports/audit/HANDOFF_GPT_6_2_Sol.part2.txt
+LEDGER = /Users/nsh/Developer/github/gq/reports/audit/HANDOFF_GPT_6_2_Sol.part2.ledger.txt
+REPORT = /Users/nsh/Developer/github/gq/reports/audit/HANDOFF_GPT_6_2_Sol.part2.report.txt
+You have 360 seconds from now; a timer will stop you without warning. Read nothing but the brief, TEXT and LEDGER. Write to REPORT early and often, as the brief says.
+
+============================== THE REPORT =============================
+
+done
+
+The report is complete and ends with END OF REPORT: /Users/nsh/Developer/github/gq/reports/audit/HANDOFF_GPT_6_2_Sol.part2.report.txt
+
+I read only the brief, TEXT and LEDGER, and ran only the three append commands the brief allows.
+
+Neither of the two claims in the ledger (HG-10, HG-15) is fully covered. The report holds 16 findings, 4 on the ledger entries (L1–L4) and 12 on the text (F1–F12):
+
+- **(c) one language only:** both entries cite Wolfram checks only. This affects HG-10 "in exactly one way", HG-15 "unchanged by the rotations about the third axis", and Section 3.4 item 2 "was not a singlet of dark isospin". Counting "in exactly one way" as a negative statement is my strict reading.
+- **(b) evidence does not cover the claim:**
+  - HG-10, "this is the structure that the owner's definition of XXX demands": no check can test this. Its own checks say SL(2,C) is not normal, while the owner's message 2 writes a quotient by SL(2,C).
+  - HG-15, "one member of an isovector": check P2 tests only the T3 charge of the iota=3 pair and that the iota=1 pair is moved by T3.
+- **(a) physics without a tag:**
+  - Section 3.4 item 3: the half-sentence after "(claim HG-15)" about the condensate, the superfluid and the mass of the gauge boson of dark fermion number.
+  - Section 3.4 item 1: "therefore keeps the mass nought", the Standard Model custodial symmetry sentence, and "a force of long range, or a force of the range of the inverse mass".
+  - Section 3.4 item 4: the semidirect-product sentence, which names no claim.
+  - Section 3.4 item 5: "all of which gravitate because the dark spinor does".
+  - Section 3.3 item 2: the rewording of the owner's definition of XXX.
+  - Section 3.3 item 1: the C.4 reason, which I marked borderline.
+- **(d) definition that asserts a result:** "ISL(2,C) (the covering group of the Poincare group)".
+- **(e) short form says more than the claim:**
+  - Section 3.3 item 2: "this makes XXX the translations together with the compact group" goes beyond HG-10.
+  - Section 3.4 item 3: "neutral under the zeugon" is not what HG-15 says.
+- **(f) contradiction:** none found.
+
+Sections 3.1, 3.2 and 4 have no findings. No claim was left unexamined for lack of time.

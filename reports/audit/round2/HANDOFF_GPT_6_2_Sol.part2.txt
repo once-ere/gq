@@ -1,0 +1,369 @@
+PART 2 OF 7 of the document HANDOFF_GPT_6_2_Sol.md, as it is printed (for the separate reviewers of hard rule E5 of PROJECT gq).
+Written by code/python/audit_parts.py. Long records and the rows of inventory tables are left out; each such place is marked.
+==============================================================================================================
+## 3. The instructions of the owner, word for word
+
+### 3.1 The task
+
+The owner gave the task as the first message of the thread, on 4 December 2026 at 23:33:31 UTC. The HARD RULES at
+its head are the rules in their first form, numbered 0 to 10; the rules in force now are printed in Section 1.1. It is printed here
+from the record of the assistant's session, complete and unchanged, with three exceptions that the printing system of
+the project forces (it cannot set these characters inside a listing): the multiplication sign, which stands six times
+between the factors of the two products of groups in item [3], is printed as the letter x; the Greek word after
+"from the Greek" in item [3], which the owner wrote in six Greek letters (zeta, epsilon, upsilon with a circumflex, gamma, omicron, final sigma),
+is printed as the words in square brackets; and the one dash of typographic length, in "Kohn-Sham potential" in item
+[5], is printed as a hyphen. The words in square brackets at the very beginning were added by the application in
+which the owner wrote: they say that the work is done on his computer, in the folder named. The numbers at the left
+margin count the lines of the message; a line that is too long for the page is continued on the next one.
+
+[LEFT OUT OF THIS COPY: a record of 301 lines that the document prints here unchanged (a text of the owner, a file of the repository or the output of a program). A record is not a statement of the document.]
+
+### 3.2 The later messages of the owner, in order
+
+These are all messages of the owner that reached the assistant after the task and before this file was finished,
+from the record of its session, each complete and unchanged. A message "written in the project chat" was passed on to the assistant by the coordinator.
+Message 3 was sent three times within 80 seconds (01:31:46, 01:32:56 and 01:33:05 UTC); it is printed once. The
+number 6 at the beginning of message 2 refers to the sixth of a list of questions that the assistant had asked about
+the task (it had read the placeholder XXX as the compact group). In message 13 "the other thread" is the assistant,
+which the owner names by its model. Message 15 is the owner's list of his rules with the numbers 0 to 16. Two
+later messages of his in the chat (G and H below) repeat that list word for word; there it is printed once, in
+message 15, and the place where it stands in G and H is marked by a line in square brackets. Message 17 is the
+order by which this file was checked and by which instructions for its use were written for the owner.
+
+**Message 1: 5 December 2026, 00:39:58 UTC, written in the project chat.**
+
+~~~~
+push everything you have to repo NOW , then continue all stages and do not stop
+~~~~
+
+**Message 2: 5 December 2026, 01:10:24 UTC, written in the thread.**
+
+~~~~
+6. XXX is not the compact gauge group cg. XXX is  cg  \rtimes ncg /  SL(2,C) , i.e.,   cg  \rtimes ncg =  SL(2,C)   \rtimes XXX;
+
+fix this before doing anything else, then continue using you own choices for you other questions
+~~~~
+
+**Message 3: 5 December 2026, 01:31:46 UTC, written in the thread.**
+
+~~~~
+"I found and corrected a deviation from your rule 0. Until today my Wolfram programs were started by the wolframscript of /Applications/WolframScript.app, which is right, but they ran on the kernel of a second Wolfram installation in your Documents folder instead of /Applications/Wolfram.app"
+'Wolfram installation in your Documents folder.' WHAT? This is not a licensed app, and is not meant to be used. Why are you raping my computer and going where you have no authority to be. Who gave you permission to use any folder other that your workspace?
+~~~~
+
+**Message 4: 5 December 2026, 01:44:26 UTC, written in the project chat and in the thread (01:44:30 UTC there).**
+
+~~~~
+the Documents kernel is off limits, not licensed, not to be read or used by you, EVER. Is this clear? If not then prepare a handoff for GPT, and QUIT NOW.
+~~~~
+
+**Message 5: 5 December 2026, 02:41:03 UTC, written in the project chat.**
+
+~~~~
+push everything you have to repo NOW , then continue all stages and do not stop
+~~~~
+
+**Message 6: 5 December 2026, 04:23:29 UTC, written in the project chat.**
+
+~~~~
+push everything you have to repo NOW , then continue all stages and do not stop
+~~~~
+
+**Message 7: 5 December 2026, 05:16:52 UTC, written in the project chat.**
+
+~~~~
+push everything you have to repo NOW , then continue all stages and do not stop
+~~~~
+
+**Message 8: 5 December 2026, 08:55:24 UTC, written in the project chat.**
+
+~~~~
+push everything you have to repo NOW , then continue all stages and do not stop
+~~~~
+
+**Message 9: 5 December 2026, 13:45:09 UTC, written in the thread and shown in the project chat (13:45:11 UTC there).**
+
+[LEFT OUT OF THIS COPY: a record of 14 lines that the document prints here unchanged (a text of the owner, a file of the repository or the output of a program). A record is not a statement of the document.]
+
+**Message 10: 5 December 2026, 13:56:15 UTC, written in the project chat.**
+
+~~~~
+status
+~~~~
+
+**Message 11: 5 December 2026, 13:59:31 UTC, written in the thread.**
+
+~~~~
+ARE you an idiot? you say 'The stages have not stopped yet, and the handoff has not been started'. I repeat: DO THIS NOW: PAUSE and/or STOP your stages. PREPARE A complete, precise, correct HANDOFF, in entirety,  to GPT 6.2 Sol , who will be told  to start from scratch and follow instructions and re-do , correctly, your entire task. DO THIS NOW!
+Can you understand this, and act correctly? If not, how should i re-phrase it so you are able to understand.
+~~~~
+
+**Message 12: 5 December 2026, 14:09:19 UTC, written in the project chat.**
+
+[LEFT OUT OF THIS COPY: a record of 12 lines that the document prints here unchanged (a text of the owner, a file of the repository or the output of a program). A record is not a statement of the document.]
+
+**Message 13: 5 December 2026, 14:26:45 UTC, written in the project chat.**
+
+~~~~
+tell the other thread (fable 5.2 Max) to copy each and every one of the PDF downloadable files that it has listed, for the USER, to "/Users/nsh/Developer/github/gq/download/2/", and to do so in the future for other downloadable files. 
+Apparently, neither of you perceive how disorganized and error prone your method of offering downloadable files is; but i suppose that this is the best that you can do, right?
+~~~~
+
+**Message 14: 5 December 2026, 14:54:54 UTC, written in the project chat.**
+
+~~~~
+please add these six rules to the project instructions, and revise the handoff to GPT so that these rules are included
+~~~~
+
+**Message 15: 5 December 2026, 14:58:02 UTC, written in the project chat.**
+
+[LEFT OUT OF THIS COPY: a record of 101 lines that the document prints here unchanged (a text of the owner, a file of the repository or the output of a program). A record is not a statement of the document.]
+
+**Message 16: 5 December 2026, 15:12:21 UTC, written in the project chat.**
+
+~~~~
+We immediately adopt your refactored set of HARD RULES,
+but remove the part
+'Each rule ends with the old rule numbers it comes from'
+because this part may be difficult to parse and interpret. FOR MY RECORDS, create a markdown file named "NEW HARD RULES.md" that contains your refactored set of HARD RULES, write this file to the workspace folder and push it to the repo.
+~~~~
+
+**Message 17: 5 December 2026, 15:33:33 UTC, written in the project chat.**
+
+~~~~
+Check and verify the handoff for GPT 6.2 Sol; fix all problems.
+Create a correct, precise , well organized set of instructions, in entirety, for  employing this handoff for GPT 6.2 Sol when  turning this project over to GPT 6; create markdown, tex and pdf instructions , and write these files to the workspace folder and push them to the repo.
+~~~~
+
+**Messages of the owner that did not reach the assistant.** The owner also writes to the coordinator, in the chat
+of the project. The coordinator passed the messages above on to the assistant, but not the eight that follow.
+They are printed from the chat itself, which the assistant read in full on 5 December 2026 at 14:40 UTC and read
+to its end again before this version was built (the last time at 15:40 UTC), each complete and unchanged. Version 1 of this file did not contain the first six of them (incident 15 of Section 9). Chat message A was
+written before the task, and the owner edited it at 23:22:09 UTC; the task repeats it in its rule 0, and the rules A3 and A4 hold it now. The chat also holds
+message 3 twice (01:32:54 and 01:33:02 UTC) and message 11 once (13:59:24 UTC).
+
+**Chat message A: 4 December 2026, 23:20:39 UTC.**
+
+~~~~
+you must use the local apps  "/Applications/WolframScript.app" and "/Applications/Wolfram.app",
+when called upon to create or use any Wolfram app.
+You have full permissions to
+use this computer for all Wolfram app calculations, rust calculations, and python calculations,
+and you must use this computer for all Wolfram app calculations, rust calculations, and python calculations.
+~~~~
+
+**Chat message B: 5 December 2026, 01:42:07 UTC.**
+
+~~~~
+status
+~~~~
+
+**Chat message C: 5 December 2026, 02:40:42 UTC.**
+
+~~~~
+status
+~~~~
+
+**Chat message D: 5 December 2026, 13:35:19 UTC.**
+
+~~~~
+status
+~~~~
+
+**Chat message E: 5 December 2026, 14:01:09 UTC.**
+
+~~~~
+thread is 'pontificating'. has it started the required task?
+~~~~
+
+**Chat message F: 5 December 2026, 14:34:23 UTC.**
+
+~~~~
+Tell me precisely how to eliminate all possible future claude-fable errors like this one (this message is from claude-fable, in its own words):
+"I report a fault of mine. S4 and the manuscript say that the potential of the dark spinor does not act in the pair channel. I wrote that without computing it, and it is false. ".
+Do you understand that any primere AI model cannot make an error like: 'I wrote that without computing it, and it is false.'.
+This statement is simply astounding.
+~~~~
+
+**Chat message G: 5 December 2026, 15:00:17 UTC.**
+
+~~~~
+show me your shorter version; is it equivalent to [here the text of the HARD RULES 0 to 16 follows, exactly as in message 15 from its second line to its last line]
+???
+~~~~
+
+**Chat message H: 5 December 2026, 15:03:00 UTC.**
+
+~~~~
+refine and refactor the following HARD RULES, such that the new rules are equivalent to the old:
+[here the text of the HARD RULES 0 to 16 follows, exactly as in message 15 from its second line to its last line]
+~~~~
+
+To chat message F the coordinator answered with six rules against statements that are written without a
+computation. With message 14 the owner adopted them. With message 15 he wrote all his rules as one list, numbered
+0 to 16. With chat message H he asked the coordinator for a new form of that list, equivalent to the old one;
+the coordinator answered with a set in five sections, A to E. With message 16 the owner adopted that set; it is
+printed in Section 1.1.
+
+### 3.3 What the task leaves undefined, and what the owner answered
+
+1. **PART B.2, C.4, D.13, E.10 and F.** The task refers to these parts of a text that is not among the files of the
+   project. The assistant asked on 4 December 2026. The owner answered in message 2: continue with your own choices.
+   The choices of the assistant were: B.2, the project chooses the symbol of the dark spinor itself
+   ($\hat\Psi_{\rm ds}$); C.4, set aside: the assistant checked the equations of Lord's Section 4 with programs of its own (Section 10); D.13,
+   the project's own analysis of torsion; E.10, a task record and a handoff file; F, the project's own list of
+   supplementary documents. The successor makes its own choices; these are reported, not prescribed.
+2. **XXX.** Item [7](v) asks for "the gauge fields of XXX". The assistant first read XXX as the compact group cg.
+   That was wrong. The owner defined XXX in message 2 (Section 3.2). The assistant read his definition in this
+   way: XXX is what remains of the gauge group beside ${\rm SL}(2,\mathbb C)$, and the two together make up the
+   gauge group as a semidirect product. For the model of 5 December it took XXX to be the translations together
+   with the compact group, on the ground of claim HG-10 (Section 7.1): that set is a normal subgroup, every
+   element of the gauge group is uniquely a product of one of its elements and an element of
+   ${\rm SL}(2,\mathbb C)$, and ${\rm SL}(2,\mathbb C)$ is not a normal subgroup. Whether this reading is the one
+   that the owner means was not asked (Section 3.4, point 7). For a new gauge group XXX has to be worked out
+   again from his definition.
+3. **Lord's paper.** Item [7] names the file by a path in the folder `/Users/nsh/Developer/github/qg`, which belongs
+   to an earlier project and lies outside the folder of this project (Section 4.2). A file of the same name lies at
+   the top of the folder of this project, and its SHA-256 is the value that the task states; the assistant used that
+   copy.
+
+### 3.4 Places where the assistant chose a reading, which the successor should decide afresh
+
+The owner has not ruled on these readings. They are listed so that the successor decides each of them knowingly, and
+asks the owner where the task does not settle it. This section reports readings of the owner's words; it states no
+result.
+
+1. **"protects the mass" of the zeugon.** Item [3] says that the custodial ${\rm U}(1)$ "protects the mass of a new,
+   undiscovered, spin-1 vector gauge boson that appears via a 'Higgs Mechanism' after spontaneous symmetry breaking".
+   Reading A, which the assistant took: the zeugon is the gauge boson of the custodial ${\rm U}(1)$, that symmetry
+   stays unbroken, and "protects the mass" means that the zeugon stays without a mass. Reading B: the zeugon is one
+   of the bosons that receive a mass by the Higgs mechanism, and the custodial symmetry is to protect that mass.
+   What either reading implies for the range of the force of the zeugon is NOT COMPUTED in this file.
+2. **"singlet (S = 0)".** The assistant read "S = 0" as total spin zero of the pair, and "singlet" as the spin singlet.
+   Under dark isospin the pair of the project is one of three pairs that form an isovector (claim HG-42,
+   Section 7.3). Whether "singlet" also demands a singlet of the gauge group was not asked.
+3. **"superfluid or a superconductor".** The pair of the project carries the dark fermion number two (claim HG-15).
+   The documents of the stopped model call its condensate a superfluid with respect to the zeugon and a
+   superconductor with respect to the gauge field of dark fermion number. Neither of the two properties is
+   tested by a check with a name: NOT COMPUTED. The assistant treated both names as allowed by the task.
+4. **The group.** Item [2] calls the gauge group both "cg \rtimes ncg" and "the direct product" of cg and ncg. The
+   assistant took the direct product of a compact group with the group of the pairs of an element of
+   ${\rm SL}(2,\mathbb C)$ and a translation; the structure of that gauge group is claim HG-10 (Section 7.1). The
+   example that the task itself names, the group of twistors SU(2,2), was not examined.
+5. **The incomplete sentence** "that have acquired a gravitational interactionn via", which stands in items [3] and
+   [6] and in message 9. The assistant read it together with the bracket before it: it took the fields in question
+   to be the superfluid, the Goldstone bosons and the zeugon, and it assumed that all of them gravitate because the
+   dark spinor does. That assumption is NOT COMPUTED.
+6. **The title.** Item [8] names the manuscript 'Quantum Gravity' in its first paragraph and prescribes the title
+   "Toward Quantum Gravity" in its list of requirements. The assistant used the second.
+7. **The definition of XXX** (Section 3.3, point 2). In message 2 the owner writes XXX as the gauge group divided
+   by ${\rm SL}(2,\mathbb C)$, and the gauge group as ${\rm SL}(2,\mathbb C)$, the sign "\rtimes" and XXX, in this
+   order. In the reading of the assistant the normal subgroup is XXX, and ${\rm SL}(2,\mathbb C)$ is not a normal
+   subgroup (claim HG-10). Whether this is what his two formulas mean was not asked.
+
+## 4. Rules of conduct on the owner's computer
+
+These rules come from the task, from the later messages of the owner, and from the faults of the assistant. They hold
+for every agent that works on this computer for this project.
+
+**4.1 The Wolfram applications.** Rule A4 prescribes `/Applications/WolframScript.app` and `/Applications/Wolfram.app`.
+The computer holds a second copy of the Wolfram application, inside the Documents folder of the home folder. It is
+not licensed, and the owner has put it off limits (messages 3 and 4): it must never be started, read, listed or
+probed, for any reason. The plain command `wolframscript` starts exactly that copy, because without the name of a
+kernel the program chooses one by itself (its help text says that it uses "the most recent version of the Wolfram
+Language found on the local system"). Until 5 December 2026, 01:10 UTC, all Wolfram runs of the assistant had used
+the forbidden copy without its knowing (provenance note D1, Section 9). Therefore:
+
+1. Never type the bare command `wolframscript`. In this repository every Wolfram program is started with
+   `code/scripts/wolfram_run.sh FILE.wls`, which names the program and the kernel of `/Applications` by their full
+   paths and applies the time limit of rule A5.
+2. `code/scripts/check_wolfram_lock.sh` tests that no script of the repository can start another kernel; the script
+   `code/scripts/run_all.sh` runs it first and runs nothing if it fails. Run it after any change of a script.
+3. No Wolfram program of the repository has a first line that begins with the two characters number sign and
+   exclamation mark, and every one begins with a test of `$InstallationDirectory` that stops it on any kernel other
+   than the one of `/Applications/Wolfram.app`.
+4. A successor that builds its own tools must build the same three safeguards before its first Wolfram run, and must
+   verify which kernel really runs (the program prints `$InstallationDirectory`), not only which command was typed.
+
+**4.2 The boundary of the workspace.** The working folder is `/Users/nsh/Developer/github/gq` (rule A1). The owner
+asked in message 3 who had given permission to use any other folder; the answer is: nobody. Do not list, read or
+search any other folder of the computer without his explicit permission. This includes the Documents folder, the
+Library folder, and the folder `qg` of the earlier project that lies next to the folder of this project. Temporary
+files belong in the scratch folder of the agent's own session.
+
+**4.3 The input files.** The input files of the owner at the top of the folder (Section 5.2) are read-only and are
+never committed. A list of ignored files in the folder enforces it: the file `.gitignore`, which the owner brought
+from another project and which the assistant extended. That file ignores itself and is therefore not part of the
+repository: a fresh copy of the repository has no such protection, and there the command `git add -A` must not be
+used before one has been made. E. A. Lord's paper is copyrighted: in the
+words of the task, "never commit it, never copy long passages of it; quote at most a short phrase". The scan of
+Dirac's paper of 1963 carries a cover sheet with a private postal address, which must not be copied anywhere. The
+task forbids writing the author's postal address or his e-mail address anywhere.
+
+**4.4 The journal.** In the words of the task: "Never log in to the APS server and never submit anything: the author
+does that himself." The site of the journal answers automated access with a check; do not try to pass it.
+
+**4.5 Nothing is downloaded or installed without the owner's permission.** The Python on this computer has no
+numerical packages. The programs of the repository use the standard library of Python and the standard library of
+Rust only.
+
+**4.6 Standing preferences of the owner** (from the longer form of the task in the file `prompt_gq.txt` at the top of
+the folder): for differential equations the solvers of the SUNDIALS family (in the Wolfram Language, the method IDA
+of the function NDSolve), never the classical Runge-Kutta method of fourth order; the letter $\Lambda$ is the
+cosmological constant only, and the momentum cutoff has another symbol (in this project $\mathsf k_{\max}$).
+
+**4.7 The repository.** Push after every object (rule A2). Never rewrite the history unless the owner says so
+(Section 13, question 2).
+
+**4.8 The time limit** of rule A5 is 360 seconds for every stage. The scripts of the repository apply it to every program and to every LaTeX run with
+`timeout -k 10 360`, because a Wolfram kernel once ignored the plain stop signal (provenance note T1). The limit holds for agents as
+well, that is, for sessions of an AI system that an agent starts for a part of its work, such as the reviewers of
+Section 4.11: each is given a piece of work that fits into the limit, and a timer after which it is stopped
+(incident 18 of Section 9).
+
+**4.9 Orders.** Read the thread and the chat of the project between working steps, and keep the steps short. A stop
+order is carried out before anything else (Section 2.6).
+
+**4.10 Files for the owner.** By message 13 every file that is offered to the owner for download is also copied
+into the folder `download/2/` inside the folder of the project, now and in future. The folder `download/` is his own;
+it is not part of the repository. On 5 December 2026 the assistant copied there the 20 PDF files that it had offered
+until then, and it copies this file and its provenance file there as well.
+
+**4.11 The rules E1 to E6 as they are carried out in this repository.** The assistant has turned these rules into
+programs and files, as follows. The successor may use them or build its own; what counts is the rules.
+
+1. *Claims.* In the Markdown master of a document a statement of physics is enclosed in marks that give it a name;
+   a definition, and a statement marked NOT COMPUTED, have marks of their own. The printed text shows the name of
+   the claim and its checks in square brackets after the statement.
+2. *The ledger* is the file `claims/LEDGER.tsv`: one row for each claim, with its status (COMPUTED, CITED or
+   ASSUMED), its evidence (the names of the checks with the files in which their verdicts stand; the rows of the
+   result tables from which its numbers are read; or a reference with a page), the commit that holds the evidence,
+   a fingerprint of the text of the claim, and, for the reader, what each cited check tests.
+3. *The build gate* is the program `code/python/claims_gate.py`, which the script `code/scripts/build_doc.sh` runs
+   before it builds a document. It stops the build when a claim has no row; when the text of a claim was changed
+   after its row was written; when a cited check is not recorded with its verdict at the cited commit; when the
+   cited commit is not an ancestor of the commit at which the document is built (rule E6); when a number in a claim
+   differs from the entry of the result table; when a claim that contains a negation cites checks in fewer than two
+   programming languages (rule E4); and when the text outside the marks contains a formula with a relation sign, a
+   number with a decimal point, or one of a list of wordings that deny something.
+4. *The audit* (rule E5). After a document is built, separate reviewers read it: fresh sessions of an AI system
+   that have seen nothing of the author's work. A reviewer receives only printed text of the document and the rows
+   of the ledger for the claims that this text names, and looks for statements without a check. Rule A5 limits
+   every agent to 360 seconds. A document is therefore cut into parts that can be read in that time; the records
+   that it prints (texts of the owner, outputs of programs, lists) are left out of the text for the reviewers; and
+   a timer of 360 seconds runs for each reviewer, after which the assistant stops it. The program
+   `code/python/audit_parts.py` writes the parts; the program `code/python/audit_extract.py` takes each brief and
+   each report from the record of the session; both are kept in the folder `reports/audit/`. What a document says
+   about the repository itself is tested by a program where that is possible (for this file:
+   `code/python/handoff_check.py`) and is read against the repository by further reviewers. A document is pushed as
+   soon as it is built (rule A2), and the message of its commit says whether its audit is finished; the findings
+   are settled in the next commit.
+5. *Frozen documents.* The documents of the stopped model, the manuscript, the earlier handoff file, the task record
+   and the provenance notes D1 to D5, T1 and T2 were written before these rules. They are listed in the file
+   `claims/LEGACY.txt`. The scripts `build_doc.sh` and `build_manuscript.sh` refuse to build a file of that list,
+   and `build_all.sh` passes over it. Nothing in them may be taken over without a check of the successor's own.
+6. *What the gate cannot do.* It finds formulas, numbers and certain wordings, and it tests that numbers and
+   quoted texts stand in the evidence. A statement of physics in plain words outside the marks escapes it, and it
+   cannot tell whether the words of a claim say exactly what the cited check tests. Both are the work of the
+   reviewers of point 4. In their first reading of this file the gate had passed, and they found the evidence
+   wanting for more than half of the claims (Section 16).

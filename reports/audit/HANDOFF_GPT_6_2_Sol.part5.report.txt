@@ -1,0 +1,105 @@
+REPORT OF THE SEPARATE REVIEWER (rule E5), part 5 of 7, HANDOFF_GPT_6_2_Sol. Read: brief, TEXT, LEDGER, nothing else.
+
+BLOCK 1 - Section 7.8
+7.8 | "the current of the zeugon is unchanged" [HG-29] | (c) | Negative statement ("unchanged" = the same). The entry
+    names F1, B3, B3b: all three are Wolfram. No second language.
+7.8 | "at the Fermi surface they are $3.8633$ for the pair of the project" [HG-31] | (b) | The formula of HG-30 holds a
+    term -3 k.k'/(eps eps') that depends on the angle between the two momenta. Neither the claim nor the row label
+    ("k = q = k_F") says which value of k.k' was taken. Against 11.1181 (which fixes m^2/eps^2 near 0.51) the number
+    3.8633 fits only if that term is dropped (k.k' = 0 or an average over angles); with k = k' as vectors it would not.
+    F3, F4 test the general formulae, not this evaluation. The numbers come from one Rust table only.
+7.8 | "At the benchmark both couplings are $14.7956$ for slow particles" [HG-31] | (c) | A statement of equality. The
+    check that tests it (F7: "the same coupling GP s^2/2 in the channel of the project and in the channels of like
+    members") is not cited in HG-31; the two equal numbers are rows of one Rust table. Weak rather than absent.
+7.8 | "+[\frac{1}{2f^2}-G_{\rm P}\sin^2\theta_\star]\delta^3(\vec r)" [HG-32] | (b) | F7 gives the contact term as
+    gI^2 s^2/(2 mY^2); the identity with 1/(2 f^2) for spin zero stands only in a row label of a Rust table, in no
+    cited check (U8 has it for spin one only). U7 transforms the Coulomb and Yukawa part only. W3 gives a matrix
+    element M = -GP s^2; that this is the coefficient of delta^3 in V(r) with that normalisation is tested by no
+    cited check.
+7.8 | HG-30, HG-33: fully covered (three languages; two languages).
+
+BLOCK 2 - Section 7.9
+7.9 | "is a sum of positive terms for every mixing angle" [HG-36] | (b) | U8 tests only the identity
+    gamma_0 - gamma_1 = 2 + (2/3) sin^2 + 2 cos^2. Its words do not say that it tests the sign, nor "for every mixing
+    angle". Also inexact: at the angle zero the term (2/3) sin^2 is zero, at a right angle 2 cos^2 is zero; the terms
+    are not all positive.
+7.9 | same phrase [HG-36] | (c) | "for every mixing angle" is a universal statement (the difference is never negative).
+    One check, one language (Wolfram).
+7.9 | "$V_{\rm ten}r^3$ tends to $-8.4003$ at short distance" [HG-35] | (b) | The row named for the number is a positive
+    "coefficient ... 1/(2 f^2)/(4 pi)" with the format %.4f (not "abs:" as for 29.59 in HG-32); the text prints a minus
+    sign. The sign rests on U8 alone (Wolfram); the entry does not show that the row holds -8.4003.
+7.9 | "the pair of spin one is bound more strongly than the pair of spin zero" [HG-37] | (b), weak | K6 (Rust) tests the
+    ordering. V6 (Python) tests only that its numbers agree with the Rust program; its words do not state the
+    ordering. For a statement "in every case" the second language covers it only indirectly.
+7.9 | "$r_{\rm c}$ is the radius of a hard core that stands for the cutoff" | (d) | Presented as a definition, but
+    "stands for the cutoff" is a modelling assumption; the ledger has no entry with the status "assumed" for it.
+7.9 | HG-34 (three languages), HG-38, HG-39 (rows for all four numbers; Python and Rust): fully covered. HG-35: covered
+    except the sign noted above.
+
+BLOCK 3 - Section 7.10 (table)
+7.10 | "the benchmark strength 12 that was put in by hand (claim HG-18)" | (e) | HG-18 lists 12 as the last of seven
+     values tried. It does not call 12 the benchmark strength. The only "par" evidence is 0.5.
+7.10 | "for slow particles the pair of spin one is bound more strongly (claim HG-37)" | (e) | HG-37 is limited to "every
+     case that the programs computed (every gauge coupling and every radius of the hard core of their tables)". The
+     short form drops that limit and states it in general.
+7.10 | "for a small hard core a state with orbital angular momentum one more strongly still (claim HG-39)" | (e) |
+     HG-39 gives two radii of equal binding and two binding energies of 3P0 for g_I = 1. It does not say that 3P0 is
+     bound more strongly than the pair of spin one below those radii, and gives no energy of the pair of spin one to
+     compare with.
+7.10 | "at the density of the benchmark the potential favours pairs of two like members (claim HG-31)" | (e) | HG-31
+     gives two numbers at the Fermi surface. "favours" is a conclusion that the claim does not draw (and see the
+     finding on k.k' in block 1).
+7.10 | "the zeugon is the gauge boson of the unbroken ${\rm U}(1)$ (claim HG-12)" | (e) | HG-12 is about the mass
+     matrix commuting with the third generator; it names neither the zeugon nor a gauge boson. B2 tests commutators.
+7.10 | "the Higgs mechanism gives masses to the other two bosons (claim HG-14)" | (e) | HG-14 gives f and m_Y "in an
+     estimate at one loop". It does not name a Higgs mechanism, and the short form drops "estimate". Evidence of HG-14
+     is two rows and "ALL CHECKS PASS", no check of the mechanism.
+7.10 | heading "Where the model fails the task" and the verdicts "fails", "fails", "weak, and it rests on ..." | (a) |
+     Judgements in plain words with no tag and no NOT COMPUTED. The first two rest on short forms that say more than
+     their claims (above).
+7.10 | "none of the three methods was applied to the forces of the model" | (a), doubtful | A negative statement with
+     no tag; perhaps a statement about how the work was done, then outside this audit.
+7.10 | Short forms of HG-21, HG-23, HG-28 say no more than their claims. (That "its" in HG-23 means the second potential
+     cannot be seen from the ledger.)
+
+BLOCK 4 - Section 7.11
+7.11 | "At the mixing angle zero the strengths of the heavy bosons ... are $+2$ for spin zero and $-2$ for spin one,
+     which together with the zeugon restores $+\tfrac14$ and $-\tfrac34$" [HG-40] | (b) | No cited check says that it
+     evaluates at the angle zero. U7 and U8 give gamma_0 and gamma_1 for a general angle; P3 is isospin algebra.
+     "restores" needs three things that none of them tests: the sums -(1-2)/4 and -(1+2)/4; the factor
+     exp(-m_Y r) = 1, that is m_Y = 0 at the angle zero; and that spin zero is the isovector and spin one the
+     isosinglet. The last is link 1, which the text itself marks NOT COMPUTED. A claim with the status COMPUTED rests on
+     a link that is NOT COMPUTED.
+7.11 | "For the pair of the project this is part of claim HG-15." | (e) | HG-15 says the pair is one member of an
+     isovector and the spin singlet. It does not state the change of sign under exchange of all labels, nor that the
+     one follows from the other. P2 and P4 do not say that they test an exchange.
+7.11 | "(the standard rule for identical fermions): a state of two dark spinors changes its sign when all labels of the
+     two are exchanged, so that ..." | (d) | Marked NOT COMPUTED but written in the indicative as a fact and used as the
+     first link. Called "standard" with no reference and page; by rule E2 it is neither computed, cited nor assumed.
+7.11 | heading "The reason for the failure: one doublet and the group SU(2)." | (d) | The heading states as a result
+     what the text below marks NOT COMPUTED.
+7.11 | "the preference of the forces for the pair of spin one comes from the group ${\rm SU}(2)$ acting on one doublet,
+     and a change of the numbers of the potential leaves it in place; a model that is to give the pair of spin zero by
+     its own forces needs another group, ..." | (d) | Marked NOT COMPUTED, yet asserted: "comes from", "leaves it in
+     place" (a negative statement, no check in any language), "needs". "the preference of the forces for the pair of
+     spin one" is taken as a fact in general; HG-37 covers only the computed cases.
+7.11 | "the checks of the repository test its links one by one" against "1. NOT COMPUTED in this general form" | (f) |
+     The first link is, by the text's own words, not tested in the form in which the chain uses it. Link 3 (HG-40) is
+     not tested as stated either (above).
+7.11 | Links 2 and 4 (HG-16, HG-34, HG-36) name their claims without saying more. No finding.
+
+SUMMARY BY CATEGORY
+(a) 7.10 verdicts and heading; one doubtful negative in 7.10.
+(b) HG-31 (Fermi surface, k.k'), HG-32 (contact terms), HG-35 (sign of 8.4003), HG-36 (sign for every angle),
+    HG-37 (weak), HG-40 (the main one).
+(c) HG-29 ("unchanged", Wolfram only), HG-36 (Wolfram only), HG-31 (equality, weak).
+(d) 7.9 r_c "stands for the cutoff"; 7.11 heading, link 1, conclusion.
+(e) 7.10: HG-18, HG-37, HG-39, HG-31, HG-12, HG-14; 7.11: HG-15.
+(f) 7.11 "links one by one" against link 1. No other contradiction found; the numbers of 7.8 and 7.9 agree with
+    each other (29.59 = 2 x 14.7956; 35.19 = 105.56/3; 8.4003 = 105.56/(4 pi); 1.2879 and 3.9727 give one sin^2).
+
+Examined and fully covered: HG-30, HG-33, HG-34, HG-38, HG-39.
+Covered with the findings above: HG-29, HG-31, HG-32, HG-35, HG-36, HG-37, HG-40.
+Named only (short forms compared with the ledger text): HG-12, HG-14, HG-15, HG-16, HG-18, HG-21, HG-23, HG-28.
+No claim was left out for lack of time.
+END OF REPORT

@@ -1,0 +1,53 @@
+PROJECT gq: record of a separate reviewer (hard rule E5), taken from the record of the session by
+code/python/audit_extract.py; the brief and the report are unchanged.
+
+reviewer (name given by the application): ac2e330c7995674dd
+short description given at the start:      E5 audit handoff part 7
+started:                                   2026-12-05T15:58:00 UTC
+report arrived:                            2026-12-05T16:00:27 UTC
+seconds from the start to the report:      147
+
+============================== THE BRIEF ==============================
+
+You are a separate reviewer for PROJECT gq. First read the file /Users/nsh/Developer/github/gq/code/audit/brief_E5.txt and follow it exactly. Your three files:
+TEXT = /Users/nsh/Developer/github/gq/reports/audit/HANDOFF_GPT_6_2_Sol.part7.txt
+LEDGER = /Users/nsh/Developer/github/gq/reports/audit/HANDOFF_GPT_6_2_Sol.part7.ledger.txt
+REPORT = /Users/nsh/Developer/github/gq/reports/audit/HANDOFF_GPT_6_2_Sol.part7.report.txt
+You have 360 seconds from now; a timer will stop you without warning. Read nothing but the brief, TEXT and LEDGER. Write to REPORT early and often, as the brief says.
+
+============================== THE REPORT =============================
+
+done
+
+The report is complete and ends with the line END OF REPORT: /Users/nsh/Developer/github/gq/reports/audit/HANDOFF_GPT_6_2_Sol.part7.report.txt
+
+I read only the brief, TEXT and LEDGER, and ran only the three append commands.
+
+Main findings (all are in the report with section, quote, category and reason):
+
+- **(e) Every short form in this part says more than its claim.**
+  - 12.3 "(claim HG-29)": the sentence says the heavy-boson force works against the pair of spin zero, is an exchange force, carries the charge of the zeugon and turns (+) into (-). HG-29 states none of these.
+  - 12.2 "by claim HG-16 the full gauge force attracts": HG-16 gives only an isospin factor for an unbroken SU(2)_I. It does not say "attracts", says nothing about spin, and does not cover the second gauge field.
+  - 12.4 "(claims HG-30 and HG-31)": the claims cover one potential in two channels. The short form adds the count of terms, the second potential and "the pair channels".
+  - 11.4 "(claim HG-17)": HG-17 does not state that 12 is "the benchmark strength".
+- **(b) HG-17 is not fully covered.**
+  - G_pair = 12 has no evidence row.
+  - The direction "below that of the normal state" is not tested, because the row is read as an absolute value.
+  - The row `c_s` is not identified as the phase mode.
+  - The three checks say only "true", so the entry does not show what they test.
+- **(c) Negative statements without two languages.**
+  - HG-29 "the current of the zeugon is unchanged" has Wolfram checks only.
+  - 12.3 "a mass term of the dark spinor is then excluded by the axial symmetry" has no check at all.
+  - HG-31 "both couplings are 14.7956" is a minor case.
+- **(d) Results written under NOT COMPUTED or as definitions.**
+  - 12.2 has two such sentences and 12.3 has five, including the "is expected to attract / repel" sentence and the inverse-cube tensor force.
+  - Section 15 has four table rows that assert something, chiefly U(1)_cust "that remain after the first breaking".
+- **(a) Untagged statements:** 12.2 (the literature sentence, with no reference or page), 12.3 (two sentences), 12.4 (first sentence), 12.5, and 11.3 (minor).
+- **(f) Contradictions.**
+  - The head of Section 12 ("Every statement of physics in this section is marked NOT COMPUTED", "Nothing in this section is a result") is contradicted by 12.2 to 12.5.
+  - The Section 16 sentence "every statement of physics is a claim ... or NOT COMPUTED ... or left out" is contradicted by Section 12.
+  - 12.3 calls the axial symmetry broken and also uses it to exclude a mass term.
+
+Fully covered: HG-16 and HG-30. Not fully covered: HG-17, HG-29, and HG-31 (minor). No claim was left for lack of time.
+
+Limits: I compared the ledger text of the five claims with their entries and with the short forms in this part, not with the sections in other parts where the claims stand. I opened no table or output, so I did not test whether a named row holds the stated number.

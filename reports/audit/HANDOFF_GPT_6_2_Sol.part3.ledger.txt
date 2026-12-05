@@ -1,0 +1,18 @@
+The rows of the claims ledger (claims/LEDGER.tsv) for the claims that part 3 of 7 of the document HANDOFF_GPT_6_2_Sol.md contains or names: 1 claims.
+Each claim: its name, its status, its text as it stands in the document, its evidence, the commit that holds the evidence,
+and what each cited check tests, in the words of the program that made the check.
+
+----------------------------------------------------------------------------------------------------
+claim    HG-01
+status   COMPUTED
+commit   c67f7e5
+text     The determinant of the matrix of a point is the interval $\eta_{\mu\nu}x^\mu x^\nu$ of the point; a unit bi-quaternion $\mathbf g$ maps the points by $x\to\mathbf g\,x\,\mathbf g^\dagger$, which keeps M31 and the interval and is a Lorentz transformation; and the matrix of a unit bi-quaternion has the determinant one.
+evidence chk|E3|reports/manuscript/algebra_wolfram.tsv
+evidence chk|E2|reports/manuscript/algebra_wolfram.tsv
+evidence chk|E3|reports/manuscript/algebra_rust.tsv
+evidence chk|E2|reports/manuscript/algebra_rust.tsv
+says     E3 (algebra_wolfram.tsv, Wolfram): M31: N(x) = interval = det M(x); x -> g x g^dagger keeps M31 and the interval and is the matrix L(g); L^T eta L = eta; L(gh) = L(g)L(h); L(-g) = L(g); example boost with 17/8, 15/8 maps (5,1,2,2) to (115/8,1,2,109/8), interval 16; frames stay frames
+says     E2 (algebra_wolfram.tsv, Wolfram): unit bi-quaternions: N = 1, inverse = conjugate, det M = 1, M(g~) = (M(g)^dagger)^-1; real ones are unitary; example g = 5/4 e0 + 3/4 i e3 has M(g) = diag(2, 1/2), M(g~) = diag(1/2, 2)
+says     E3 (algebra_rust.tsv, Rust): M31: N(x) = interval = det M(x); x -> g x g^dagger keeps M31 and the interval and is the matrix L(g); L^T eta L = eta; L(gh) = L(g)L(h); L(-g) = L(g); example boost with 17/8, 15/8 maps (5,1,2,2) to (115/8,1,2,109/8), interval 16; frames stay frames
+says     E2 (algebra_rust.tsv, Rust): unit bi-quaternions: N = 1, inverse = conjugate, det M = 1, M(g~) = (M(g)^dagger)^-1; real ones are unitary; example g = 5/4 e0 + 3/4 i e3 has M(g) = diag(2, 1/2), M(g~) = diag(1/2, 2)
+

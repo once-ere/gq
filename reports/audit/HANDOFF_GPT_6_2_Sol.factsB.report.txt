@@ -1,0 +1,76 @@
+REPORT factsB: Sections 5.1, 5.2, 6.1, 6.2, 6.6 of HANDOFF_GPT_6_2_Sol (part 3). Reviewer started 2026-12-05 15:58:34 UTC (date -u).
+(Blocks are appended as the checks are made; a later block may add findings.)
+
+BLOCK 1: CHECKED AND FOUND CORRECT SO FAR
+- 5.1 repository URL https://github.com/once-ere/gq.git and branch main: cat .git/config ; git status -sb ("## main...origin/main").
+- 5.2 "30 files at the top of the folder": ls -la shows 12 .pdf (10 papers + context_M31.pdf + context_M31_provenance.pdf), 14 .nb, and context_M31.md/.tex, context_M31_provenance.md/.tex = 30; none of them is tracked (git ls-tree --name-only HEAD).
+- 5.2 provenance/input_files.sha256: 32 lines = 1 comment line + 30 input files + prompt_gq.txt (wc -l; sed -n). Its head line says "computed 2026-12-04T23:46Z on M5MAX". The size it records for prompt_gq.txt is 77909 bytes; ls -la shows 116798 bytes now, changed on 5 December: "the owner has changed that file since" holds.
+- 5.2 "five text files whose names begin with prompt": ls shows prompt_gq-00.txt, prompt_gq-01.txt, prompt_gq-02.txt, prompt_gq.txt, prompt_qg.txt = 5; folder download/ exists; .gitignore has prompt*.txt and /download/.
+- 6.1 c67f7e5 = 2026-12-05 13:54:20 UTC; 56 commits (git log --oneline c67f7e5 | wc -l); 426 tracked files (git ls-tree -r --name-only c67f7e5 | wc -l).
+- 6.1 e2fad89 = 2026-12-05 14:38:54 UTC, parent c67f7e5; git show --stat: HANDOFF_GPT_6_2_Sol.{md,tex,pdf} new, its provenance file new, code/python/handoff_check.py, handoff_extract_owner.py, handoff_fragments.py new, HANDOFF.* and TASK_RECORD.* changed, code/rust/pair_cutoff (3 files) and reports/pair/cutoff_rust.tsv, cutoff_kernel_rust.tsv, cutoff_table_rust.tsv new. (It also added reports/handoff/check.out.txt, check_negative_test.out.txt, owner_messages.json and reports/symbols/HANDOFF_GPT_6_2_Sol.tsv/.txt, which the sentence does not name; 26 files in all.)
+- 6.1 at c67f7e5: 16 files .py, 19 files .wls, 11 Cargo.toml (crates), 6 files .sh, 31 files .md, 30 figures/*.pdf and 30 figures/*.png, 13 figures ms_*.pdf (git ls-tree -r --name-only c67f7e5 | grep -c ...).
+- 6.2 top: HANDOFF.*, TASK_RECORD.*, HANDOFF_GPT_6_2_Sol.* and its provenance file, "NEW HARD RULES".{md,tex,pdf}, NEW_HARD_RULES_provenance.{md,tex,pdf}, LICENSE are tracked at HEAD; .gitignore is not tracked (it names itself in a line ".gitignore"); /download/ is in .gitignore.
+
+BLOCK 2: STATEMENTS THAT THE REPOSITORY DOES NOT BEAR OUT (first findings; see also BLOCK 3)
+F1. Section 5.2: "Also at the top of the folder, and likewise never committed: five text files whose names begin with `prompt` (...), and a folder `download` with the owner's own copies of files that were sent to him".
+    For the folder download the history says otherwise. Command: git log --all --oneline -- 'prompt*' '*.nb' 'context_M31*' 'download' gives two commits:
+      7ab2b1e "gq: everything pushed at the owner's request (5 December 2026, 04:25 UTC): ..."
+      4efec34 "gq: two copies of project documents in the folder download/ (the owner's own downloads, taken into the last commit by 'add everything') removed from the repository again; ..."
+    So files of download/ were committed once (7ab2b1e) and removed again (4efec34). "never committed" is not true of the folder download; "not in the repository now" would be (git ls-files has no path under download/). Details in BLOCK 3.
+F2. Section 5.2: "(`docs/MASTER_provenance`, version 11, 29 pages)". pdfinfo docs/MASTER_provenance.pdf: Pages 29 (correct). The date line of docs/MASTER_provenance.md (line 3) says "version 11", but line 28 of the same file says "**Version.** This is version 10." (grep -n -i version docs/MASTER_provenance.md). The document that the text cites carries two version numbers; the text agrees with one of them.
+F3. Section 6.2, row reports/: "the execution records in `reports/runs/` (one record and one saved output per program)". ls reports/runs | wc -l gives 43 files: 41 files *.out.txt and 2 files .tsv. There is one saved output per program (41), but not one record file per program. See BLOCK 3 for the names.
+
+REMARKS (not errors of fact, but the wording can mislead)
+R1. Section 6.1: "31 documents in three forms each, ..., the manuscript with its folder of files to upload". At c67f7e5 there are exactly 31 files .md, each with .tex and .pdf (loop over git ls-tree with git cat-file -e: no form missing); manuscript/toward_quantum_gravity.md is one of these 31. The sentence lists the manuscript beside the 31, so a reader counts it twice.
+R2. Section 6.1: commit e2fad89 also added 5 files that the sentence does not name (reports/handoff/check.out.txt, check_negative_test.out.txt, owner_messages.json; reports/symbols/HANDOFF_GPT_6_2_Sol.tsv and .txt).
+R3. Section 6.1: "the rule file of Section 1.1 with its provenance file": two commits, d7d6995 (NEW HARD RULES.md and code/python/rules_file.py) and 87c6caf (.tex, .pdf, NEW_HARD_RULES_provenance.*, claims/, code/python/claims_gate.py, code/scripts/build_rules_file.sh, changes of build_all.sh and build_doc.sh). Agrees with the text.
+
+BLOCK 2b: MORE THAT WAS CHECKED AND FOUND CORRECT
+- 5.2 "counts them as 28 items": docs/MASTER_provenance.md line 360 "The input files are the 28 files ..."; its table ends with rows 27 context_M31.pdf "PDF version of file 11" and 28 context_M31_provenance.pdf "PDF version of file 12".
+- 6.1 later commits (git show --stat): e5059aa 14:45:49 version 2 + provenance/deviations/D5_messages_not_all.{md,tex,pdf}; 87c6caf 15:16:53 build gate (claims/LEDGER.tsv, LEGACY.txt, RECORDS.txt, claims_gate.py); fcea655 15:42:55 "version 3 ... state before the audit". 61 commits at HEAD = 56 + 5.
+- 6.2 "claims/, handoff_parts/, handoff/, audit/ were added after the stop": git ls-tree -r --name-only c67f7e5 has 0 paths under claims/, provenance/handoff_parts/, reports/handoff/, reports/audit/.
+- 6.2 docs/: 15 names x 3 forms: MASTER_provenance; S1, S4, S5, S6, S7, S8, S9 each with a _provenance file (ls docs).
+- 6.2 manuscript/: toward_quantum_gravity.{tex,pdf,md,bib}, its provenance file, src/ with 6 parts (part1..part6 .tex), cover_letter and submission_information each with a provenance file, submission/ (toward_quantum_gravity.tex, fig01..fig13.pdf).
+- 6.2 "every Rust crate declares its own workspace": grep -c '^\[workspace\]' code/rust/*/Cargo.toml gives 1 for each of the 12 crates (11 + pair_cutoff).
+- 6.2 code/scripts: run_all.sh, build_all.sh, build_doc.sh, build_manuscript.sh, build_rules_file.sh, wolfram_run.sh, check_wolfram_lock.sh exist (check_turnover.sh: known, not yet there).
+- 6.2 claims/: LEDGER.tsv, LEGACY.txt, RECORDS.txt exist. figures/: 30 .pdf, 30 .png, 13 ms_*.pdf and 13 ms_*.png, nothing else.
+- 6.2 provenance/: deviations D1..D5 (3 forms each), timeouts T1, T2 with HANDOFF_T1, HANDOFF_T2 (T3: known, not yet there), input_files.sha256, handoff_parts/.
+- 6.2 reports/: folders audit, dark, darkenergy, eos, gravity, handoff, lord, manuscript, modes, pair, runs, superfluid, symbols.
+- 6.6 code/rust/pair_cutoff (Cargo.toml, Cargo.lock, src/main.rs) and reports/pair/cutoff_rust.tsv, cutoff_kernel_rust.tsv, cutoff_table_rust.tsv exist and came in with e2fad89; grep 'pair_cutoff\|cutoff' code/scripts/run_all.sh finds nothing; no file under docs/ or manuscript/ names pair_cutoff or its tables (grep -rl). TASK_RECORD.md and HANDOFF_GPT_6_2_Sol.md name it.
+
+BLOCK 3: DETAILS, ONE CORRECTION OF BLOCK 2, AND WHAT COULD NOT BE CHECKED
+F1 (details). TZ=UTC git log -1 ... and git show --stat --format= COMMIT -- download:
+      7ab2b1e 2026-12-05 04:25:42 UTC added download/S6_dark_matter_dark_energy.pdf (859279 bytes) and download/S6_dark_matter_dark_energy_provenance.pdf (669985 bytes);
+      4efec34 2026-12-05 04:26:23 UTC removed both.
+    git log --all --format= --name-only --diff-filter=A | grep -E '^(download/|prompt|context_M31|[^/]*\.nb$|\.gitignore)' lists only these two files. So: no file prompt*, no notebook, no context_M31* file and no .gitignore was ever added by a commit (the statement holds for them); two files of the folder download were in the history for 41 seconds and are still in it (commit 7ab2b1e). The sentence of Section 5.2 "likewise never committed ... a folder `download`" is therefore not borne out; Section 6.2 ("not in the repository: ... his folder `download/`") is true of the present tree only.
+F3 IS WITHDRAWN. ls reports/runs: RUNS.tsv, TOOLS.tsv and 41 files NAME.out.txt. RUNS.tsv has 42 lines = 1 head line + 41 rows (name, language, command, started_utc, seconds, exit_code, sha256_stdout): one record (a row) and one saved output per program. The statement of Section 6.2 is correct; a reader should only know that the records are rows of one file, and that the folder also holds TOOLS.tsv (10 lines), which the row does not name.
+F2 stands (two version numbers, 11 and 10, inside docs/MASTER_provenance.md).
+
+MORE THAT WAS CHECKED AND FOUND CORRECT
+- 5.2 fingerprints: shasum -a 256 of each file named in provenance/input_files.sha256, compared with the recorded value: 30 of 30 input files are the same; prompt_gq.txt differs, as the text says ("the owner has changed that file since").
+- 5.1 "The tools, as recorded by the last run of the programs": reports/runs/TOOLS.tsv exists (head line "tool version path"; first row: operating system macOS 27.2.1, Darwin 27.2.0, arm64, which agrees with "Apple silicon"). The first row of RUNS.tsv started 2026-12-05T13:47:00Z.
+- 5.2 "Rule C6": "NEW HARD RULES.md" line 69 begins "C6. Symbols. Be alert and critically aware that many of the original files that" (only the start of the line was read).
+- 6.2 ".gitignore ... not in the repository": git ls-files .gitignore gives nothing; the file lists itself.
+- 6.6 "No document uses it": TASK_RECORD.md names pair_cutoff once (line 46, the row "stopped by the owner (5 December 2026, 13:45 UTC)"), as a record of the stop, not as a use of its output.
+- 6.6 times: ls -la reports/pair shows the three tables last written "Dec 5 05:54" local time of the computer; HANDOFF.md shows "Dec 5 06:32" local and was committed at 14:38:54 UTC, so local time is 8 hours behind UTC and the tables were written at about 13:54 UTC, after the stop of 13:45 UTC that TASK_RECORD.md names. This agrees with "in part after the stop order" (the zone is inferred, see the last line of this report).
+
+WHAT I COULD NOT CHECK, AND WHY
+- 5.1 "public": no network allowed. 5.1 name of the computer "M5MAX": hostname is not among the allowed commands; only the head line of provenance/input_files.sha256 ("on M5MAX") was seen.
+- 5.2 "identifies the symbols of every one of these files and lists every collision; its registry of unique symbols was used in all documents": no command shows this in the time given.
+- 5.2 what the prompt files hold and which of them the assistant used: I may not open them. The 20 rows of the table of input files are not in my copy.
+- 6.1 "The commit that contains this version also holds the note T3 ..., the briefs and reports of the reviewers, and the instructions for the owner": that commit does not exist yet (HEAD is fcea655; git status shows changed and untracked files).
+- 6.1 "the outputs and execution records of the programs under reports/" at c67f7e5: only the present folder was listed, not the tree of c67f7e5.
+- 6.6 "written ... during the last hour", "its output is not confirmed by a second program": not shown by a read-only command in the time given.
+- The tables of Sections 6.3 to 6.5 are not in my copy (a program checks them). Section 5.3 is not among my sections.
+
+BLOCK 4: LAST CHECKS
+- Zone of the computer: the command date prints "Sat Dec  5 08:01:07 PST 2026" beside "16:01:07 UTC": local time is 8 hours behind UTC, as inferred in BLOCK 3 for the times of the three tables of Section 6.6 (about 13:54 UTC).
+- 6.1 "the outputs and execution records of the programs under reports/" at the stop: git ls-tree -r --name-only c67f7e5 has 176 paths under reports/, 43 of them under reports/runs/ (the same number as now); 14 paths under manuscript/submission/ ("its folder of files to upload"); 0 paths that name pair_cutoff or its tables (they came with e2fad89, as Sections 6.1 and 6.6 say). This item of "could not check" in BLOCK 3 is thereby checked and correct.
+- 5.2 head line of provenance/input_files.sha256 (sed -n '1p'): "# SHA-256 of the input files of PROJECT gq (read-only inputs, never committed), computed 2026-12-04T23:46Z on M5MAX with: shasum -a 256".
+
+SUMMARY
+Not borne out: F1 (Section 5.2: the folder download was not "never committed": two of its files were added by 7ab2b1e and removed by 4efec34, both on 5 December 2026).
+Inconsistent source: F2 (Section 5.2: docs/MASTER_provenance.md says "version 11" in line 3 and "This is version 10" in line 28; 29 pages is correct).
+Withdrawn: F3. Remarks: R1 (the manuscript is one of the 31 documents and is listed beside them), R2, R3.
+Everything else of Sections 5.1, 5.2, 6.1, 6.2 and 6.6 that a read-only command could show was found as the text says; the list of what could not be checked is in BLOCK 3.
+END OF REPORT

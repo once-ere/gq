@@ -1,0 +1,88 @@
+The rows of the claims ledger (claims/LEDGER.tsv) for the claims that part 7 of 7 of the document HANDOFF_GPT_6_2_Sol.md contains or names: 5 claims.
+Each claim: its name, its status, its text as it stands in the document, its evidence, the commit that holds the evidence,
+and what each cited check tests, in the words of the program that made the check.
+
+----------------------------------------------------------------------------------------------------
+claim    HG-16
+status   COMPUTED
+commit   c67f7e5
+text     In the space of dark isospin the exchange of all three gauge bosons of an unbroken ${\rm SU}(2)_{\rm I}$ gives the factor $+\tfrac14$ in an isovector and $-\tfrac34$ in an isosinglet; the zeugon alone gives $-\tfrac14$ between a member $(+)$ and a member $(-)$ and $+\tfrac14$ between two like members.
+evidence chk|P3|reports/dark/algebra_wolfram.tsv
+says     P3 (algebra_wolfram.tsv, Wolfram): one-boson exchange in isospin space: all three bosons +1/4 (isovector), -3/4 (isosinglet); zeugon alone -1/4 on (+)(-), +1/4 on (+)(+) and (-)(-); Y1 and Y2 give +1/2 on the symmetric (+)(-) state
+
+----------------------------------------------------------------------------------------------------
+claim    HG-17
+status   COMPUTED
+commit   c67f7e5
+text     For this interaction, with $\mu_{\rm N}=0.6$ and $G_{\rm pair}=12$, the three methods give the gap $0.0943713398$ (Hubbard-Stratonovich), $0.0943713427$ (Cornwall-Jackiw-Tomboulis) and $0.0943713398$ (Kohn-Sham); the first excited state lies at $0.1887426799$; the condensation energy density lies $1.1537\times10^{-4}$ below that of the normal state; the density is $0.0070384$; and the speed of the phase mode is $0.4074$.
+evidence par|0.6|the chemical potential of the benchmark, chosen by the assistant
+evidence num|0.0943713398|%.10f|reports/superfluid/results_rust.tsv|Delta_0 (HS, gap equation)|
+evidence num|0.0943713427|%.10f|reports/superfluid/results_rust.tsv|Delta_0 (CJT, minimum of the variational energy)|
+evidence num|0.0943713398|%.10f|reports/superfluid/results_rust.tsv|Delta_0 (KS, self-consistent iteration at fixed density)|
+evidence num|0.1887426799|%.10f|reports/superfluid/results_rust.tsv|first excited state (one broken pair): 2 min_k E_-|
+evidence num|1.1537\times10^{-4}|abs:sci4|reports/superfluid/results_rust.tsv|ground state: V_HS(Delta_0) (condensation energy density)|
+evidence num|0.0070384|%.7f|reports/superfluid/results_rust.tsv|density n_N in the superfluid|
+evidence num|0.4074|%.4f|reports/superfluid/results_rust.tsv|c_s|
+evidence chk|ALL CHECKS PASS|reports/runs/superfluid_rust.out.txt|true
+evidence chk|AGREES WITH THE RUST PROGRAM|reports/runs/superfluid_python.out.txt|True
+evidence chk|AGREES WITH THE RUST PROGRAM|reports/runs/superfluid_wolfram.out.txt|True
+says     number 0.6: the chemical potential of the benchmark, chosen by the assistant
+says     number 0.0943713398: row 'Delta_0 (HS, gap equation)' of results_rust.tsv
+says     number 0.0943713427: row 'Delta_0 (CJT, minimum of the variational energy)' of results_rust.tsv
+says     number 0.0943713398: row 'Delta_0 (KS, self-consistent iteration at fixed density)' of results_rust.tsv
+says     number 0.1887426799: row 'first excited state (one broken pair): 2 min_k E_-' of results_rust.tsv
+says     number 1.1537\times10^{-4}: row 'ground state: V_HS(Delta_0) (condensation energy density)' of results_rust.tsv
+says     number 0.0070384: row 'density n_N in the superfluid' of results_rust.tsv
+says     number 0.4074: row 'c_s' of results_rust.tsv
+says     ALL CHECKS PASS (superfluid_rust.out.txt, Rust): true
+says     AGREES WITH THE RUST PROGRAM (superfluid_python.out.txt, Python): True
+says     AGREES WITH THE RUST PROGRAM (superfluid_wolfram.out.txt, Wolfram): True
+
+----------------------------------------------------------------------------------------------------
+claim    HG-29
+status   COMPUTED
+commit   c67f7e5
+text     In terms of $\hat\Psi_\star$ the dark spinor has the mass $m_\star$, the current of the zeugon is unchanged, and the currents of the heavy bosons are mixtures of a vector current and an axial current, $\gamma^\mu(\cos\theta_\star\tau_1/2-\sin\theta_\star\gamma^{\rm ch}\tau_2/2)$ and $\gamma^\mu(\cos\theta_\star\tau_2/2+\sin\theta_\star\gamma^{\rm ch}\tau_1/2)$.
+evidence chk|F1|reports/pair/checks_wolfram.tsv
+evidence chk|B3|reports/dark/algebra_wolfram.tsv
+evidence chk|B3b|reports/dark/algebra_wolfram.tsv
+says     F1 (checks_wolfram.tsv, Wolfram): mass basis: R = exp(-i theta gCh tau_3/2) gives the mass m_star; vertices i gCh tau_1, i gCh tau_2 and the zeugon current unchanged; i gCh tau_3 -> c i gCh tau_3 + s; currents of Y^1, Y^2 -> gamma^mu(c tau_1/2 - s gCh tau_2/2), gamma^mu(c tau_2/2 + s gCh tau_1/2); pair matrix unchanged
+says     B3 (algebra_wolfram.tsv, Wolfram): an axial rotation exp(+-i theta gammaCh tau3/2), tan theta = upsilon/m, turns Mop into sqrt(m^2+upsilon^2) 1_8
+says     B3b (algebra_wolfram.tsv, Wolfram): the rotated T1 is cos(theta) T1 +- sin(theta) gammaCh(x)tau2/2: a vector-axial mixture
+
+----------------------------------------------------------------------------------------------------
+claim    HG-30
+status   COMPUTED
+commit   c67f7e5
+text     Between two pair states with the momenta $\vec k$ and $\vec k'$ the potential provides to the pair of the project the pairing coupling $G^{\rm ds}_{\rm pair}=\tfrac14G_{\rm P}[(1+2\sin^2\theta_\star)m_\star^2/(\epsilon_k\epsilon_{k'})-1-3\vec k\cdot\vec k'/(\epsilon_k\epsilon_{k'})]$ and to a pair of two like members $G^{\rm ds}_{\rm like}=\tfrac14G_{\rm P}[\sin^2\theta_\star-\cos^2\theta_\star+m_\star^2/(\epsilon_k\epsilon_{k'})]$.
+evidence chk|F3|reports/pair/checks_wolfram.tsv
+evidence chk|F4|reports/pair/checks_wolfram.tsv
+evidence chk|N2|reports/runs/pair_forces_rust.out.txt
+evidence chk|N3|reports/runs/pair_forces_rust.out.txt
+evidence chk|Q1|reports/runs/pair_forces_python.out.txt
+evidence chk|Q2|reports/runs/pair_forces_python.out.txt
+says     F3 (checks_wolfram.tsv, Wolfram): V_ds between pairs of the project: M = -(GP/2)[(1+2 s^2) m^2/(ek eq) - 1 - 3 k.q/(ek eq)]; so the pairing coupling is G = -M/2 = (GP/4)[(1+2 s^2) m^2/(ek eq) - 1 - 3 k.q/(ek eq)], not zero
+says     F4 (checks_wolfram.tsv, Wolfram): V_ds between pairs of like members: M = -GP[(s^2 - c^2) + m^2/(ek eq)]; pairing coupling G = -M/4 = (GP/4)[(s^2 - c^2) + m^2/(ek eq)]
+says     N2 (pair_forces_rust.out.txt, Rust): verified largest deviation 1.06e-14 V_ds, pair of the project: M/G_P = -(1/2)[(1+2s^2)m^2/(ek eq) - 1 - 3k.q/(ek eq)]
+says     N3 (pair_forces_rust.out.txt, Rust): verified largest deviation 1.55e-15 V_ds, pair of like members: M/G_P = -[(s^2-c^2) + m^2/(ek eq)]
+says     Q1 (pair_forces_python.out.txt, Python): verified largest deviation 1.78e-15 V_ds, pair of the project: M/G_P = -(1/2)[(1+2s^2)m^2/(ek eq) - 1 - 3k.q/(ek eq)]
+says     Q2 (pair_forces_python.out.txt, Python): verified largest deviation 8.88e-16 V_ds, pair of like members: M/G_P = -[(s^2-c^2) + m^2/(ek eq)]
+
+----------------------------------------------------------------------------------------------------
+claim    HG-31
+status   COMPUTED
+commit   c67f7e5
+text     At the benchmark both couplings are $14.7956$ for slow particles; at the Fermi surface they are $3.8633$ for the pair of the project and $11.1181$ for a pair of two like members.
+evidence num|14.7956|%.4f|reports/pair/forces_rust.tsv|V_ds, pair of the project, coupling for slow particles: G_P s^2/2|
+evidence num|14.7956|%.4f|reports/pair/forces_rust.tsv|V_ds, pair of like members, coupling for slow particles|
+evidence num|3.8633|%.4f|reports/pair/forces_rust.tsv|V_ds, pair of the project, coupling at the Fermi surface (k = q = k_F)|
+evidence num|11.1181|%.4f|reports/pair/forces_rust.tsv|V_ds, pair of like members, coupling at the Fermi surface|
+evidence chk|F3|reports/pair/checks_wolfram.tsv
+evidence chk|F4|reports/pair/checks_wolfram.tsv
+says     number 14.7956: row 'V_ds, pair of the project, coupling for slow particles: G_P s^2/2' of forces_rust.tsv
+says     number 14.7956: row 'V_ds, pair of like members, coupling for slow particles' of forces_rust.tsv
+says     number 3.8633: row 'V_ds, pair of the project, coupling at the Fermi surface (k = q = k_F)' of forces_rust.tsv
+says     number 11.1181: row 'V_ds, pair of like members, coupling at the Fermi surface' of forces_rust.tsv
+says     F3 (checks_wolfram.tsv, Wolfram): V_ds between pairs of the project: M = -(GP/2)[(1+2 s^2) m^2/(ek eq) - 1 - 3 k.q/(ek eq)]; so the pairing coupling is G = -M/2 = (GP/4)[(1+2 s^2) m^2/(ek eq) - 1 - 3 k.q/(ek eq)], not zero
+says     F4 (checks_wolfram.tsv, Wolfram): V_ds between pairs of like members: M = -GP[(s^2 - c^2) + m^2/(ek eq)]; pairing coupling G = -M/4 = (GP/4)[(s^2 - c^2) + m^2/(ek eq)]
+

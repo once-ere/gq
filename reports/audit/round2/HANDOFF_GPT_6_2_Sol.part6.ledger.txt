@@ -1,0 +1,229 @@
+The rows of the claims ledger (claims/LEDGER.tsv) for the claims that part 6 of 7 of the document HANDOFF_GPT_6_2_Sol.md contains or names: 22 claims.
+Each claim: its name, its status, its text as it stands in the document, its evidence, the commit that holds the evidence,
+and what each cited check tests, in the words of the program that made the check.
+
+----------------------------------------------------------------------------------------------------
+claim    HG-14
+status   COMPUTED
+commit   c67f7e5
+text     The values of these two rows are $0.0688227$ for `f(m_star)` and $0.0683523$ for `m_Y / g_I`.
+evidence num|0.0688227|%.7f|reports/dark/first_breaking_rust.tsv|f(m_star)|
+evidence num|0.0688227|%.7f|reports/dark/first_breaking_python.tsv|f(m_star)|
+evidence num|0.0683523|%.7f|reports/dark/first_breaking_rust.tsv|m_Y / g_I = (upsilon_star/m_star) f|
+evidence num|0.0683523|%.7f|reports/dark/first_breaking_python.tsv|m_Y / g_I|
+says     number 0.0688227: row 'f(m_star)' of first_breaking_rust.tsv
+says     number 0.0688227: row 'f(m_star)' of first_breaking_python.tsv
+says     number 0.0683523: row 'm_Y / g_I = (upsilon_star/m_star) f' of first_breaking_rust.tsv
+says     number 0.0683523: row 'm_Y / g_I' of first_breaking_python.tsv
+
+----------------------------------------------------------------------------------------------------
+claim    HG-19
+status   COMPUTED
+commit   c67f7e5
+text     When the torsion is eliminated from the action of gravitation with the dark spinor, the contact term $+\tfrac{3}{16}\kappa_{\rm E}\,\mathcal J^I_{\rm ax}\mathcal J_{{\rm ax}\,I}$ remains in the Lagrangian.
+evidence chk|T4|reports/gravity/torsion_wolfram.tsv
+evidence chk|T5|reports/gravity/torsion_wolfram.tsv
+says     T4 (torsion_wolfram.tsv, Wolfram): the 24 equations for the contortion have one solution, K_{IJM} = c kappa eps_{IJML} J5^L (totally antisymmetric, proportional to the axial current); expected c = 1/4; c = 1/4
+says     T5 (torsion_wolfram.tsv, Wolfram): after the elimination L = LAMBDA4 J5^L J5_L with LAMBDA4 = + (3/16) kappa; LAMBDA4/kappa = 3/16
+
+----------------------------------------------------------------------------------------------------
+claim    HG-23
+status   COMPUTED
+commit   c67f7e5
+text     For the second potential, in the one-loop approximation of check A8, the squared masses of three kinds of collective modes are $4m_{\rm ds}^2$ (the axial mode), $4\upsilon^2$ (the amplitude mode) and, for two heavy scalar modes, four times the squared mass that stands in the propagator of the dark spinor.
+evidence chk|A8|reports/darkenergy/axial_wolfram.tsv
+says     A8 (axial_wolfram.tsv, Wolfram): propagator (kslash + C)/(k^2 - M^2); one-loop traces 4[(k^2 - M^2) + ((k+p)^2 - M^2)] - 4(p^2 - mu^2) with mu^2 = 4 m^2 (axial mode), 4 upsilon^2 (amplitude mode), 0 (two Goldstone modes), 4 M^2 (two heavy scalar modes); axial and amplitude mode do not mix
+
+----------------------------------------------------------------------------------------------------
+claim    HG-27
+status   COMPUTED
+commit   c67f7e5
+text     The Rust program of the superfluid in motion prints $0.0155133$ in the row `I. coefficient 2 Delta_0 X(0) of the term that couples amplitude and phase` and $0.082193$ in the row `I. X(0) = Sum W xi/(4 E^3) (with its sign)`.
+evidence num|0.0155133|%.7f|reports/modes/results_rust.tsv|I. coefficient 2 Delta_0 X(0) of the term that couples amplitude and phase|
+evidence num|0.082193|%.6f|reports/modes/results_rust.tsv|I. X(0) = Sum W xi/(4 E^3) (with its sign)|
+says     number 0.0155133: row 'I. coefficient 2 Delta_0 X(0) of the term that couples amplitude and phase' of results_rust.tsv
+says     number 0.082193: row 'I. X(0) = Sum W xi/(4 E^3) (with its sign)' of results_rust.tsv
+
+----------------------------------------------------------------------------------------------------
+claim    HG-28
+status   COMPUTED
+commit   c67f7e5
+text     For this pairing strength the Rust program prints $9.79$ in the row `III. largest G_zeugon for any g_I (limit of very strong coupling): 1/(2 dn/dmu)` and $0.714$ in the row `III. g_I = 1: G_zeugon`; its table of the gap that belongs to this strength holds $4\times10^{-24}$ in the row of $g_{\rm I}=1$. For $g_{\rm I}=3$ the Rust program and the Python program both print the strength $3.1327$.
+evidence num|9.79|%.2f|reports/modes/results_rust.tsv|III. largest G_zeugon for any g_I (limit of very strong coupling): 1/(2 dn/dmu)|
+evidence num|0.714|%.3f|reports/modes/results_rust.tsv|III. g_I = 1: G_zeugon|
+evidence num|4\times10^{-24}|sci0|reports/modes/zeugon_rust.tsv|1|gap
+evidence num|3.1327|%.4f|reports/modes/results_rust.tsv|III. g_I = 3: G_zeugon|
+evidence num|3.1327|%.4f|reports/modes/results_python.tsv|III. g_I = 3: G_zeugon with the angular average done numerically|
+says     number 9.79: row 'III. largest G_zeugon for any g_I (limit of very strong coupling): 1/(2 dn/dmu)' of results_rust.tsv
+says     number 0.714: row 'III. g_I = 1: G_zeugon' of results_rust.tsv
+says     number 4\times10^{-24}: row '1', column 'gap' of zeugon_rust.tsv
+says     number 3.1327: row 'III. g_I = 3: G_zeugon' of results_rust.tsv
+says     number 3.1327: row 'III. g_I = 3: G_zeugon with the angular average done numerically' of results_python.tsv
+
+----------------------------------------------------------------------------------------------------
+claim    HG-30
+status   COMPUTED
+commit   c67f7e5
+text     Between two pair states with the momenta $\vec k$ and $\vec k'$ the potential provides to the pair of the project the pairing coupling $G^{\rm ds}_{\rm pair}=\tfrac14G_{\rm P}[(1+2\sin^2\theta_\star)m_\star^2/(\epsilon_k\epsilon_{k'})-1-3\vec k\cdot\vec k'/(\epsilon_k\epsilon_{k'})]$ and to a pair of two like members $G^{\rm ds}_{\rm like}=\tfrac14G_{\rm P}[\sin^2\theta_\star-\cos^2\theta_\star+m_\star^2/(\epsilon_k\epsilon_{k'})]$.
+evidence chk|F3|reports/pair/checks_wolfram.tsv
+evidence chk|F4|reports/pair/checks_wolfram.tsv
+evidence chk|N2|reports/runs/pair_forces_rust.out.txt
+evidence chk|N3|reports/runs/pair_forces_rust.out.txt
+evidence chk|Q1|reports/runs/pair_forces_python.out.txt
+evidence chk|Q2|reports/runs/pair_forces_python.out.txt
+says     F3 (checks_wolfram.tsv, Wolfram): V_ds between pairs of the project: M = -(GP/2)[(1+2 s^2) m^2/(ek eq) - 1 - 3 k.q/(ek eq)]; so the pairing coupling is G = -M/2 = (GP/4)[(1+2 s^2) m^2/(ek eq) - 1 - 3 k.q/(ek eq)], not zero
+says     F4 (checks_wolfram.tsv, Wolfram): V_ds between pairs of like members: M = -GP[(s^2 - c^2) + m^2/(ek eq)]; pairing coupling G = -M/4 = (GP/4)[(s^2 - c^2) + m^2/(ek eq)]
+says     N2 (pair_forces_rust.out.txt, Rust): verified largest deviation 1.06e-14 V_ds, pair of the project: M/G_P = -(1/2)[(1+2s^2)m^2/(ek eq) - 1 - 3k.q/(ek eq)]
+says     N3 (pair_forces_rust.out.txt, Rust): verified largest deviation 1.55e-15 V_ds, pair of like members: M/G_P = -[(s^2-c^2) + m^2/(ek eq)]
+says     Q1 (pair_forces_python.out.txt, Python): verified largest deviation 1.78e-15 V_ds, pair of the project: M/G_P = -(1/2)[(1+2s^2)m^2/(ek eq) - 1 - 3k.q/(ek eq)]
+says     Q2 (pair_forces_python.out.txt, Python): verified largest deviation 8.88e-16 V_ds, pair of like members: M/G_P = -[(s^2-c^2) + m^2/(ek eq)]
+
+----------------------------------------------------------------------------------------------------
+claim    HG-37
+status   COMPUTED
+commit   c67f7e5
+text     For every gauge coupling and every radius of the hard core of its tables the Rust program of the bound pairs finds the pair of spin one, with the central force alone, bound more strongly than the pair of spin zero, and it finds that the tensor force increases the binding energy; the Python program reproduces the binding energies of the Rust program for spin zero and for spin one with the same hard core.
+evidence chk|K6|reports/runs/pair_bound_rust.out.txt
+evidence chk|V6|reports/runs/pair_bound_python.out.txt
+says     K6 (pair_bound_rust.out.txt, Rust): verified for every gauge coupling and every radius of the hard core: spin one (central force only) is bound more strongly than spin zero, and the tensor force increases the binding energy; accuracy of the coupled eigenvalues (difference of two extrapolations, larger outer radius): 4.48e-10
+says     V6 (pair_bound_python.out.txt, Python): verified spin zero and spin one with the same hard core: largest difference from the Rust program 6.06e-09; largest excess over it 2.86e-10; no value falls on the finer grid (largest fall 0.0e+00)
+
+----------------------------------------------------------------------------------------------------
+claim    HG-41
+status   COMPUTED
+commit   c67f7e5
+text     For slow particles the Python program finds that the force of the heavy bosons between two pair states with the relative momenta $\vec k$ and $\vec k'$ is a function of $\vec k+\vec k'$, and that it enters with the sign plus between two even combinations of the relative momentum and with the sign minus between two odd ones.
+evidence chk|J4|reports/runs/pair_spin1_python.out.txt
+says     J4 (pair_spin1_python.out.txt, Python): verified largest deviation 2.81e-06 slow particles, heavy bosons with the momentum they carry: <q|V|k> = F(k+q); between even combinations the force +F, between odd combinations the force -F (the opposite sign); the zeugon has the same sign in both (deviation at the lower speed)
+
+----------------------------------------------------------------------------------------------------
+claim    HG-49
+status   CITED
+commit   
+text     Lord replaces the Pauli matrices by matrices that depend on the point, a change of representation made local, and identifies the fields that are then needed with the gravitational fields of Einstein.
+evidence cite|E. A. Lord, Proc. Camb. Phil. Soc. 69, 423 (1971)|433 and 434
+
+----------------------------------------------------------------------------------------------------
+claim    HG-50
+status   COMPUTED
+commit   c67f7e5
+text     $\gamma^\mu_{\rm Lord}=\gamma^\mu_{\rm LL}$ and $\gamma^5_{\rm Lord}=-\gamma^{\rm ch}_{\rm LL}$.
+evidence chk|D5|reports/lord/dictionary_wolfram.tsv
+says     D5 (dictionary_wolfram.tsv, Wolfram): Lord's gamma^mu = gq gamma^mu_LL; Lord's gamma^5 = -gamma^ch_LL; exact
+
+----------------------------------------------------------------------------------------------------
+claim    HG-51
+status   COMPUTED
+commit   c67f7e5
+text     ${\rm diag}(S_{\rm Lord},(S_{\rm Lord}^\dagger)^{-1})=\mathsf S_{\rm LL}(\mathbf g)$ for $S_{\rm Lord}=M_{\rm LL}(\tilde{\mathbf g})$; Lord's change of the Pauli matrices, $\sigma^\mu\to S_{\rm Lord}\sigma^\mu S_{\rm Lord}^\dagger$, is the turning of the canonical frame of M31 by $\tilde{\mathbf g}$; and on the spinor charges $\mathbf g$ acts by the matrix $M_{\rm LL}(\mathbf g)$, which is the right-handed block of $\mathsf S_{\rm LL}(\mathbf g)$ and equals Lord's $(S_{\rm Lord}^\dagger)^{-1}$.
+evidence chk|D2|reports/lord/dictionary_wolfram.tsv
+evidence chk|D3|reports/lord/dictionary_wolfram.tsv
+evidence chk|D7|reports/lord/dictionary_wolfram.tsv
+says     D2 (dictionary_wolfram.tsv, Wolfram): Lord's diag(S, (S^dag)^-1) = S_LL(g); with S = M(g~)
+says     D3 (dictionary_wolfram.tsv, Wolfram): Lord's sigma^mu -> S sigma^mu S^dag is the turning of the canonical frame by g~; M(f_mu) = sigma_mu checked too
+says     D7 (dictionary_wolfram.tsv, Wolfram): spinor charges: psi'(b gbar) = M(g) psi'(b), the right-handed block of S_LL(g) = Lord's (S^dag)^-1; exact, random b
+
+----------------------------------------------------------------------------------------------------
+claim    HG-52
+status   COMPUTED
+commit   c67f7e5
+text     His spinor connection is minus the spinor connection of the project, $\Gamma^{\rm Lord}_\mu=-\Omega_\mu$, with his potentials $a^{\rm Lord}_{\mu IJ}=-\omega_{IJ\mu}/(2g_{\rm Lord})$.
+evidence chk|C0|reports/gravity/coupling_wolfram.tsv
+says     C0 (coupling_wolfram.tsv, Wolfram): Lord's Gamma_mu = (1/2) g a_{mu IJ} gamma^{IJ} with a_{mu IJ} = -omega_{IJ mu}/(2g) equals -Omega_mu (gq's derivative is Lord's D_mu)
+
+----------------------------------------------------------------------------------------------------
+claim    HG-53
+status   COMPUTED
+commit   c67f7e5
+text     The transformation law (4.14) of the spinor connection fails as printed and holds with the term `+ (d'_a L) L^-1`; the printed term has the opposite sign and the derivation $d_a$ in the place of the transformed one.
+evidence chk|S4-6|reports/lord/checks_part1_wolfram.tsv|FAILS as printed; holds after correction
+evidence chk|R4|reports/lord/checks_rust.tsv|FAILS as printed; holds after correction
+says     S4-6 (checks_part1_wolfram.tsv, Wolfram): (4.14); transformation law of Gamma_a that makes D_a psi covariant; variants: printed, old d_a -> False; printed, d_a read as new d'_a -> False; corrected: + (d'_a L) L^-1 -> True; corrected sign, old d_a -> False. L (d_a L^-1) = -(d_a L) L^-1: the printed term has the opposite sign and must use the transformed d'_a
+says     R4 (checks_rust.tsv, Rust): (4.14); printed (old d_a) 9.11e1; printed (new d'_a) 1.80e2; corrected +(d'_a L)L^-1 2.06e-11
+
+----------------------------------------------------------------------------------------------------
+claim    HG-62
+status   COMPUTED
+commit   c67f7e5
+text     The covariance (4.30), (4.31) under a change of representation fails with the printed term `+ S d_a S^-1` and holds with `+ (d_a S) S^-1`.
+evidence chk|S4-15|reports/lord/checks_part1_wolfram.tsv|FAILS as printed; holds after correction
+evidence chk|R5|reports/lord/checks_rust.tsv|FAILS as printed; holds after correction
+says     S4-15 (checks_part1_wolfram.tsv, Wolfram): (4.30),(4.31); gauge (change-of-representation) covariance: D'_a psi' = S D_a psi; variants: printed: + S d_a S^-1 -> False; corrected: + (d_a S) S^-1 -> True
+says     R5 (checks_rust.tsv, Rust): (4.31); printed +S d_a S^-1 7.37e0; corrected +(d_a S)S^-1 1.07e-14
+
+----------------------------------------------------------------------------------------------------
+claim    HG-54
+status   COMPUTED
+commit   c67f7e5
+text     Equation (4.32) fails as printed; the checks give `a_abc -> a_abc - (1/(4g)) tr[gamma_bc (d_a S) S^-1]`, with the transformed `gamma_bc`, where $1/g$ and `S d_a S^-1` are printed.
+evidence chk|S4-16|reports/lord/checks_part1_wolfram.tsv|FAILS as printed; holds after correction
+evidence chk|R7|reports/lord/checks_rust.tsv|FAILS as printed; holds after correction
+says     S4-16 (checks_part1_wolfram.tsv, Wolfram): (4.32); a_abc -> a_abc - (1/g) tr[gamma_bc S d_a S^-1]; correct: a_abc -> a_abc - (1/(4g)) tr[gamma_bc (d_a S) S^-1] (transformed gamma_bc); printed has 1/g and S d_a S^-1 = -(d_a S) S^-1
+says     R7 (checks_rust.tsv, Rust): (4.32); fitted coefficient of tr[gamma_bc (d_a S)S^-1] = -0.1923076923 +8.8e-17i (fit residual 1.1e-15); printed means +1/g = 0.7692307692; correct -1/(4g) = -0.1923076923
+
+----------------------------------------------------------------------------------------------------
+claim    HG-55
+status   COMPUTED
+commit   c67f7e5
+text     Equation (4.16) fails as printed; the Wolfram check gives `a_abc -> (L^-1)_a^e (L^-1)_b^f (L^-1)_c^h a_efh - (1/(4g)) (L^-1)_a^e tr[gamma_bc (d_e L) L^-1]`, where two inverse factors, the coefficient $-1/g$ and the term `L d_a L^-1` are printed.
+evidence chk|S4-9|reports/lord/checks_part1_wolfram.tsv|FAILS as printed; holds after correction
+says     S4-9 (checks_part1_wolfram.tsv, Wolfram): (4.16); transformation law of a_{abc} under the Lorentz rotation (4.12); printed: two factors Lambda^-1 for three indices (c on the left, g on the right), coefficient -1/g, term L d_a L^-1. Correct: a_abc -> (L^-1)_a^e (L^-1)_b^f (L^-1)_c^h a_efh - (1/(4g)) (L^-1)_a^e tr[gamma_bc (d_e L) L^-1]
+
+----------------------------------------------------------------------------------------------------
+claim    HG-56
+status   COMPUTED
+commit   c67f7e5
+text     Equation (4.20) fails as printed and holds in the form $C_{ba}{}^e=2g\,a_{ab}{}^e+\tfrac14{\rm tr}[(d_a\gamma_b)\gamma^e]$; printed are $g$ and $\tfrac12$.
+evidence chk|S4-11|reports/lord/checks_part1_wolfram.tsv|FAILS as printed; holds after correction
+evidence chk|R9|reports/lord/checks_rust.tsv|FAILS as printed; holds after correction
+says     S4-11 (checks_part1_wolfram.tsv, Wolfram): (4.20); C_ba^e = g a_ab^e + (1/2) tr[(d_a gamma_b) gamma^e]; correct, from (4.15) and (4.19): C_ba^e = 2 g a_ab^e + (1/4) tr[(d_a gamma_b) gamma^e] (each printed term is off by a factor 2)
+says     R9 (checks_rust.tsv, Rust): (4.20); printed g a + (1/2)tr 2.71e0; corrected 2 g a + (1/4)tr 1.90e-15
+
+----------------------------------------------------------------------------------------------------
+claim    HG-57
+status   COMPUTED
+commit   c67f7e5
+text     The extra term of (4.21) to (4.23) fails as printed and holds as $(\Lambda^{-1})_a{}^f\,{\rm tr}[\gamma_b{}^e(d_fL)L^{-1}]$.
+evidence chk|S4-13|reports/lord/checks_part1_wolfram.tsv|FAILS as printed; holds after correction
+evidence chk|R11|reports/lord/checks_rust.tsv|FAILS as printed; holds after correction
+says     S4-13 (checks_part1_wolfram.tsv, Wolfram): (4.21)-(4.23); the extra (non-tensor) term of (1/2) tr[(d_a gamma_b) gamma^e] under the Lorentz rotation; exact extra term: (Lambda^-1)_a^f tr[gamma_b^e (d_f L) L^-1]; printed +(1/2) tr[gamma_b^e L d_a L^-1] = -(1/2) tr[gamma_b^e (d_a L) L^-1] has the factor -1/2 and the old d_a
+says     R11 (checks_rust.tsv, Rust): (4.23); printed +(1/2)tr[gamma_b^e L d_a L^-1] 8.69e1; corrected (L^-1)_a^f tr[gamma_b^e (d_f L)L^-1] 9.58e-14
+
+----------------------------------------------------------------------------------------------------
+claim    HG-58
+status   COMPUTED
+commit   c67f7e5
+text     Equation (4.38) is printed with the free index $\mu$ on its left side and $\rho$ on its right side; the checks of the project use the form `D_a v^rho = d_a v^rho + Gamma_{mu a}^rho v^mu`.
+evidence chk|S4-23|reports/lord/checks_part2_wolfram.tsv|FAILS as printed; holds after correction
+says     S4-23 (checks_part2_wolfram.tsv, Wolfram): (4.38); D_a v^mu = d_a v^rho + Gamma_{mu a}^rho v^mu; index typo: free index mu on the left, rho on the right. Correct: D_a v^rho = d_a v^rho + Gamma_{mu a}^rho v^mu (the form used in all checks)
+
+----------------------------------------------------------------------------------------------------
+claim    HG-59
+status   COMPUTED
+commit   c67f7e5
+text     With the corrected equation (4.20), `C = 2 g a`, the spinor curvature of (4.47), (4.48) is `k R_{mu nu alpha beta} gamma^{alpha beta}` with $k=\tfrac14$, where (4.48) is printed with $\tfrac12$; with the printed `C = g a` the checks find no such $k$.
+evidence chk|S4-31|reports/lord/checks_part2_wolfram.tsv|FAILS as printed; holds after correction
+evidence chk|R17|reports/lord/checks_rust.tsv|FAILS as printed; holds after correction
+says     S4-31 (checks_part2_wolfram.tsv, Wolfram): (4.47),(4.48); (1/2) R_mu nu alpha beta gamma^{alpha beta} = d_nu Gamma_mu - d_mu Gamma_nu + [Gamma_mu, Gamma_nu]; with C = 2 g a (correct, S4-11) the spinor curvature is k R_{mu nu alpha beta} gamma^{alpha beta} with k = 1/4; with the printed C = g a: no such k exists. The commutator (4.47) with its torsion term follows from the definitions as in S4-28
+says     R17 (checks_rust.tsv, Rust): (4.48); with C = 2 g a: best k = 0.2500000000 (relative residual 2.5e-12); with the printed C = g a: best k = 0.492588, relative residual 7.10e-2 (no exact k)
+
+----------------------------------------------------------------------------------------------------
+claim    HG-60
+status   COMPUTED
+commit   c67f7e5
+text     Equation (4.51) fails as printed and holds with the opposite sign of its right side.
+evidence chk|S4-30|reports/lord/checks_part2_wolfram.tsv|FAILS as printed; holds after correction (sign)
+evidence chk|R14|reports/lord/checks_rust.tsv|FAILS as printed; holds after correction
+says     S4-30 (checks_part2_wolfram.tsv, Wolfram): (4.51); R_(lambda mu nu)^sigma = -D_(lambda T_mu nu)^sigma - T_(lambda mu^alpha T_nu) alpha^sigma; cyclic sums; arbitrary connection; exact at x = 0
+says     R14 (checks_rust.tsv, Rust): (4.51); printed sign 2.00e0; opposite sign 8.71e-15
+
+----------------------------------------------------------------------------------------------------
+claim    HG-61
+status   COMPUTED
+commit   c67f7e5
+text     The text at (4.2) allows any linearly independent set of Hermitian matrices as local Pauli matrices. For a random Hermitian set the Clifford relation with the constant $\eta$ fails; for $\sigma^a=S\sigma^a_{\rm std}S^\dagger$ with a matrix $S$ of determinant one it holds.
+evidence chk|S4-2|reports/lord/checks_part1_wolfram.tsv|FAILS as stated; holds after restriction
+evidence chk|R1|reports/lord/checks_rust.tsv|FAILS as stated; holds after restriction
+says     S4-2 (checks_part1_wolfram.tsv, Wolfram): (4.2) text; claim: sigma^a(x) may be ANY linearly independent Hermitian set; is (1.10) with constant eta kept?; random Hermitian set: Clifford relation with eta fails; for sigma^a = S sigma^a_std S^dag (S unimodular) it holds. Needed restriction: (sigma^a sigmabar^b + sigma^b sigmabar^a)/2 = eta^{ab}
+says     R1 (checks_rust.tsv, Rust): (4.2) text; random Hermitian set: Clifford residual 1.03e0; sigma = S sigma_std S^dag: 2.22e-16
+

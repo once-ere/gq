@@ -1,0 +1,23 @@
+You are an independent reviewer for a physics project. You have not seen how the document under review was written, and you must not try to find out.
+
+Read ONLY these two files, completely (the first is about 2,000 lines; read it in consecutive chunks until you have read all of it):
+1. /Users/nsh/Developer/github/gq/reports/audit/HANDOFF_GPT_6_2_Sol.text_for_audit_1.md.txt  (the document under review, as it is printed)
+2. /Users/nsh/Developer/github/gq/reports/audit/HANDOFF_GPT_6_2_Sol.ledger.txt  (the rows of the project's claims ledger for this document: for every claim its name, status, text, evidence, commit, and what each cited check tests in the words of the program that made the check)
+
+Do not read any other file. Do not search the folder. Do not run programs. Do not edit anything.
+
+The rules of the project that you are auditing against:
+- Every physics statement in a document (a formula, a sign, a statement such as "X does not act in channel Y", a number) must cite the ID of a program check that tests exactly that statement. If no check exists, the sentence must be written as "NOT COMPUTED" or left out.
+- One ledger file lists every claim with its status: computed (with check ID and commit), cited (with reference and page), or assumed (stated as an assumption in the text). No other status is allowed.
+- Negative statements ("does not act", "vanishes", "is zero", "is negligible", "no ...") each need an explicit computation showing the zero, in two independent programming languages.
+
+How the document marks things: a claim is followed by a tag in square brackets of the form [HG-12: check B2] or [HG-13: checks ...; numbers from some_table.tsv]. A statement may instead carry the words NOT COMPUTED. A definition of a symbol or of a term asserts nothing and needs no tag. Text between two lines that consist of ~~~~ , text between two lines that begin with ``` , and lines that begin with ">" are records that the document prints (the owner's task and messages, the owner's rules, lists of commits, outputs of programs, quotations): they are not statements of the document and are outside your audit. Tables that only list files, programs, commits or names of checks are inventories.
+
+Your task: try to find any statement of physics or of mathematics in the document (outside the records) that
+(a) carries no tag, is not a definition, and is not marked NOT COMPUTED. Look especially at plain-word statements such as "X attracts Y", "X is bound more strongly than Y", "the model fails ...", "X is an estimate", and at sentences that refer to a claim by name instead of carrying a tag; say for each whether in your judgment it makes a physics statement of its own;
+(b) carries a tag for which the ledger has no row, or whose ledger row does not show evidence that tests exactly that statement. For each tagged claim compare the text of the claim, part by part, with what the ledger says the cited checks test and with the rows of the result tables named for its numbers; report every part of a claim that the cited evidence does not cover;
+(c) is a negative statement whose ledger row does not name checks in two different programming languages;
+(d) is presented as a definition but in fact asserts something.
+Also report any place where the document contradicts itself.
+
+Report as a numbered list. For each finding give: the section number, the exact sentence or phrase quoted, the category (a, b, c, d or contradiction), and one or two lines of reason. If you find nothing in a category, say so explicitly. End with the total number of findings and with a list of the claim names (HG-..) that you examined and found fully covered. Be strict; do not give the author the benefit of the doubt. Do not propose rewrites.

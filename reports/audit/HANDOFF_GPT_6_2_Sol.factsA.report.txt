@@ -1,0 +1,79 @@
+REPORT factsA -- Section 4 (4.1 to 4.11) of HANDOFF_GPT_6_2_Sol.part2.txt against the repository. Read-only review.
+
+CHECKED AND FOUND CORRECT (so far)
+- 4.1 item 1: code/scripts/wolfram_run.sh exists; it sets WS=/Applications/WolframScript.app/Contents/MacOS/wolframscript and
+  WK=/Applications/Wolfram.app/Contents/MacOS/WolframKernel and ends with: exec timeout -k 10 360 "$WS" -local "$WK" -file "$1"
+  (cat code/scripts/wolfram_run.sh). Full paths of program and kernel, and the time limit: as the text says.
+- 4.1: the quoted help text "the most recent version of the Wolfram Language found on the local system" stands in the head
+  comments of wolfram_run.sh and check_wolfram_lock.sh (not checked against the program itself: not allowed to run it).
+- 4.1 item 2: code/scripts/check_wolfram_lock.sh exists; its head comment and code test (1) no "#!" at the start of
+  code/wolfram/*.wls, (2) the $InstallationDirectory test in each, (3) every wolframscript line in code/scripts/*.sh names
+  the kernel with -local (cat code/scripts/check_wolfram_lock.sh).
+
+NOT BORNE OUT BY THE REPOSITORY
+F1. Section 4.8: "The scripts of the repository apply it with `timeout -k 10 360`, because a Wolfram kernel once ignored
+    the plain stop signal".  Two scripts apply the limit with the plain form "timeout 360", without "-k 10":
+      code/scripts/build_doc.sh:56          ... timeout 360 latexmk -pdf ...
+      code/scripts/build_rules_file.sh:26   ... timeout 360 latexmk -pdf ...
+    wolfram_run.sh, run_all.sh and build_manuscript.sh do use "timeout -k 10 360".
+    Command: grep -n 'timeout' code/scripts/*.sh
+
+CHECKED AND FOUND CORRECT (continued)
+- 4.1 item 2: code/scripts/run_all.sh line 50 runs check_wolfram_lock.sh before anything else and stops with
+  "run_all: stopped, nothing was run" / exit 1 if it fails (grep -n check_wolfram_lock code/scripts/run_all.sh).
+- 4.1 item 3: 19 files code/wolfram/*.wls; all 19 begin with the two characters "(*", none with "#!"; all 19 contain
+  the line  If[$InstallationDirectory =!= "/Applications/Wolfram.app/Contents" ...  (head -c 2; grep -L). No tracked
+  .wls file lies outside code/wolfram (git ls-files | grep wls).
+- 4.1 item 3 "every one begins with a test of $InstallationDirectory": in all 19 files the test is on line 6, after a
+  comment of 5 lines; it is the first statement of the program (sed -n 1,8p code/wolfram/gravity.wls; grep -n in all 19).
+- 4.3: the file .gitignore exists at the top; its line 292 is ".gitignore" (it ignores itself); git ls-files lists no
+  .gitignore (count 0), so it is not part of the repository. Its head names another project ("Pre-Universe_with_Claude")
+  and its last block is "PROJECT gq (added 2026-12-04)" with /*.pdf, /*.nb, /context_M31*: as the text says
+  (cat .gitignore; git check-ignore -v .gitignore).
+- 4.10: .gitignore line 340 "/download/"; git ls-files has 0 paths under download/; the folder download/2/ exists.
+  It holds 25 PDF files; 20 of them have file times 05:52 to 06:27 (local, 5 Dec) and 5 are later (D5, this handoff
+  file, its provenance file, NEW HARD RULES, NEW_HARD_RULES_provenance), which agrees with "the 20 PDF files that it
+  had offered until then" (ls -la download/2).
+  Observation, not a contradiction: the copy download/2/HANDOFF_GPT_6_2_Sol.pdf is of 06:45 (653418 bytes) while the
+  file at the top of the folder is of 07:57 (632842 bytes); the copy of "this file" there is not the present one.
+- 4.3: no input file of the owner is tracked: the 19 tracked files at the top are HANDOFF*, TASK_RECORD*, NEW HARD RULES*,
+  NEW_HARD_RULES_provenance*, HANDOFF_GPT_6_2_Sol*, LICENSE (git ls-files | grep -v /). Lord's paper
+  "General relativity from gauge invariance.pdf" lies at the top and is not tracked.
+- 4.6: prompt_gq.txt exists at the top of the folder (ls -la); not tracked (ignored by "prompt*.txt").
+- 4.11 item 2: claims/LEDGER.tsv exists; header: claim, document, status, evidence, commit, sha, text, checks_say
+  (8 columns in all 44 lines); 43 rows, all for HANDOFF_GPT_6_2_Sol.md (head -1; awk).
+- 4.11 item 5: claims/LEGACY.txt exists and lists HANDOFF.md, TASK_RECORD.md, the docs/ S1..S9 and MASTER documents,
+  the manuscript files, provenance/deviations/D1..D5 and provenance/timeouts/T1, T2 (cat claims/LEGACY.txt).
+  code/scripts/build_doc.sh lines 41-42 refuse a document on that list ("frozen, not built"); build_all.sh lines 33
+  and 47-48 skip them.
+- 4.11 item 3: build_doc.sh line 47 runs "python3 code/python/claims_gate.py $src --render ..." before the build.
+
+NOT BORNE OUT (continued)
+F2. Section 4.11 item 5: "They are listed in the file `claims/LEGACY.txt`, and the build scripts refuse to rebuild
+    them."  True of build_doc.sh and build_all.sh. The script code/scripts/build_manuscript.sh, which builds the
+    manuscript, does not read claims/LEGACY.txt at all (grep -n LEGACY code/scripts/build_manuscript.sh gives no
+    line); only build_all.sh (line 33) declines to call it. Started by itself it would rebuild the frozen manuscript.
+    (grep -c LEGACY code/scripts/build_manuscript.sh  ->  0)
+
+CHECKED AND FOUND CORRECT (continued)
+- 4.11 item 2: statuses in the ledger: 42 COMPUTED, 1 CITED, 0 ASSUMED (awk on column 3); the gate's head comment
+  allows COMPUTED, CITED or ASSUMED. Column "sha" = first 16 hex digits of SHA-256 of the claim text (line 54, 124-125).
+- 4.11 item 5: every path listed in claims/LEGACY.txt exists (loop with [ -e ]).
+- 4.11 item 3: code/python/claims_gate.py exists; its head comment lists the tests G3 (sha of the text), G4 (commit is
+  an ancestor; code line 308: git merge-base --is-ancestor commit HEAD), G5 (numbers against the result table),
+  G6 (negation -> two languages; code lines 310-358), G7 (outside the spans: formula with relation sign, number with
+  decimal point, wordings "does not act", "vanishes", "is zero", "negligible", ...). As the text says.
+- 4.11 item 1: marks [[c:ID]]..[[/c]], [[d]]..[[/d]], [[n]]..NOT COMPUTED..[[/n]] in the head comment of the gate.
+- 4.11 item 4: code/python/handoff_check.py, audit_parts.py and audit_extract.py exist in code/python (ls); the folder
+  reports/audit/ exists.
+
+COULD NOT CHECK (time limit of 360 s, or not allowed)
+- 4.1: the date "5 December 2026, 01:10 UTC" and note D1; the help text of wolframscript itself (may not run it).
+- 4.5: that Python has no numerical packages; that the Python and Rust programs use only the standard libraries
+  (imports and Cargo.toml not read: no time).
+- 4.8: note T1 as the reason for "-k 10"; incident 18.
+- 4.11 item 3: the tests G1/G2 ("a claim has no row", "check not recorded with its verdict at the cited commit") were
+  seen only in the head comment, not in the code lines; item 4: the head comments and code of audit_parts.py,
+  audit_extract.py, handoff_check.py were not read; commit messages about the audit were not read.
+- 4.2, 4.4, 4.7, 4.9: rules of conduct and words of the owner; outside this review.
+END OF REPORT

@@ -1,0 +1,104 @@
+REPORT OF THE SEPARATE REVIEWER (rule E5), part 2 of 7 of HANDOFF_GPT_6_2_Sol.md
+Read: the brief, the TEXT file and the LEDGER file, each once and completely. Nothing else was read.
+The ledger has two entries: HG-10 and HG-15. Both are COMPUTED and both cite Wolfram checks only.
+
+FIRST BLOCK: the two ledger entries themselves (they are named from Sections 3.3 and 3.4)
+
+L1. Claim HG-10, category (c). "every element of the gauge group is in exactly one way the product of ..."
+    "In exactly one way" denies a second factorisation (never the case that there are two). The entry names X1 and
+    C7, and both are Wolfram (algebra_wolfram.tsv, coupling_wolfram.tsv). One language only; the two checks also
+    carry word for word the same description, so they do not look independent.
+L2. Claim HG-10, category (b). "this is the structure that the owner's definition of XXX demands."
+    No check can test what the owner's definition demands; the checks only add in brackets "= the task's XXX".
+    The checks say "SL(2,C) is not normal". The owner's message 2 writes XXX as the quotient
+    "cg \rtimes ncg / SL(2,C)", and a quotient by a subgroup that is not normal is not a group. This part of the
+    claim is an interpretation and is not covered by the evidence.
+L3. Claim HG-15, category (c). "it is unchanged by the rotations about the third axis of dark isospin"
+    "Unchanged" is a statement of the kind "the same / charge zero". The entry names P2 and P4, both Wolfram
+    (algebra_wolfram.tsv). One language only.
+L4. Claim HG-15, category (b). "it is one member of an isovector"
+    P2 tests that the iota=3 pair has T3 charge 0 and that the iota=1 pair "is moved by T3". Nothing is said about
+    the iota=2 pair, about the other two generators, or about the three pairs closing as a triplet. The word
+    "(isovector)" in the description is a label, not a test.
+    The parts "dark fermion number two" (P2) and "spin singlet of one member (+) and one member (-)" for slow
+    particles (P4) are covered.
+
+SECTIONS 3.1 AND 3.2
+No statement of physics or mathematics outside the records. No finding in any category.
+
+SECTION 3.3
+F1. 3.3 item 2, category (e). "For the gauge group of the model of 5 December this makes XXX the translations
+    together with the compact group (claim HG-10, Section 7.1)."
+    The short form says that XXX IS that subgroup. The claim says only that this subgroup is normal, that the
+    factorisation is unique, and that this is the structure demanded. That no other subgroup fits is not claimed.
+F2. 3.3 item 2, category (a). "XXX is the gauge group with ${\rm SL}(2,\mathbb C)$ taken out, that is, the gauge
+    group is ${\rm SL}(2,\mathbb C)$ combined, as a semidirect product, with XXX."
+    Given as the owner's definition, but it is a rewording that settles which factor is normal; the owner wrote a
+    quotient and "SL(2,C) \rtimes XXX". The equivalence "that is" is a mathematical statement without a tag.
+F3. 3.3 item 1, category (a), borderline. "C.4, not needed, because the equations of Lord's Section 4 are checked
+    independently". No check is named. It may count as a statement about the repository; I report it because it
+    is given as the reason for leaving a part of the task out.
+
+SECTION 3.4
+F4. 3.4 item 3, category (a). "its condensate was a superfluid with respect to the zeugon and gave a mass to the
+    gauge boson of dark fermion number."
+    The bracket "(claim HG-15)" stands before the semicolon. HG-15 says nothing of a condensate, of a superfluid or
+    of a mass of a gauge boson. This half of the sentence is a statement of physics with no tag and no NOT COMPUTED.
+F5. 3.4 item 3, category (e). "The pair of the project was neutral under the zeugon and carried twice the dark
+    fermion number (claim HG-15)"
+    HG-15 says "unchanged by the rotations about the third axis of dark isospin". That the zeugon is the gauge
+    boson of exactly these rotations is not in the claim, and it is not stated in this part. The short form says
+    something else than the claim. "Neutral" is also a negative statement, and HG-15 has one language (see L3).
+F6. 3.4 item 2, categories (a) and (c). "The pair of the project was not a singlet of dark isospin (it was the
+    member with third component zero of an isovector, Section 7.3)."
+    A negative statement. It names a section but no claim, and it carries no tag. If HG-15 is meant: its checks
+    are in one language, and "member of an isovector" is not covered (see L4).
+F7. 3.4 item 1, category (a). "the zeugon is the gauge boson of the unbroken custodial ${\rm U}(1)$ and therefore
+    keeps the mass nought."
+    It is given as a reading, but "therefore keeps the mass nought" asserts a result (unbroken symmetry, mass
+    zero). No tag. It is a statement of a zero, so rule E4 applies as well. Category (d) fits too.
+F8. 3.4 item 1, category (a). "in the way in which the custodial symmetry of the Standard Model protects the ratio
+    of the masses of its two heavy gauge bosons."
+    A statement of physics about the Standard Model. No tag, and no reference with a page.
+F9. 3.4 item 1, category (a). "The two readings lead to different models (a force of long range, or a force of the
+    range of the inverse mass)."
+    Two statements of physics in plain words (no mass, long range; a mass, range of the inverse mass). No tag.
+F10. 3.4 item 4, category (a). "with the owner's definition of XXX this is ${\rm SL}(2,\mathbb C)$ combined, as a
+    semidirect product, with the translations and the compact group."
+    A mathematical statement about the group. It is the content of HG-10, but no claim is named and no tag stands.
+F11. 3.4 item 4, category (d). "the group ${\rm ISL}(2,\mathbb C)$ (the covering group of the Poincare group)"
+    Looks like an explanation of a symbol, but it asserts a mathematical fact (that this group covers the Poincare
+    group). No tag.
+F12. 3.4 item 5, category (a). "the fields in question are the superfluid, the Goldstone bosons and the zeugon, all
+    of which gravitate because the dark spinor does."
+    Given as a reading of an incomplete sentence, but "all of which gravitate because the dark spinor does" is a
+    statement of physics with a reason. No tag, no NOT COMPUTED. It also presupposes Goldstone bosons, for which
+    this part names no claim.
+
+SECTION 4 (4.1 to 4.11)
+Rules of conduct and statements about programs, files and the repository: outside the audit. 4.6 gives
+preferences of the owner and the meaning of two symbols (Lambda, k_max): definitions, no finding.
+No statement of physics or mathematics found in Section 4. No finding in any category.
+
+SUMMARY BY CATEGORY
+(a) statements without tag: F2, F3 (borderline), F4, F6, F7, F8, F9, F10, F12.
+(b) evidence does not cover the claim: L2 (HG-10, "the structure that the owner's definition demands"),
+    L4 (HG-15, "one member of an isovector").
+(c) negative statements with one language only: L1 (HG-10, "in exactly one way"), L3 (HG-15, "unchanged"),
+    F6 ("was not a singlet of dark isospin"), and F5 in so far as "neutral" rests on HG-15.
+    Both entries of the ledger cite Wolfram checks only; no second language is named anywhere in the LEDGER file.
+(d) a definition or reading that asserts a result: F11; F7 and F12 fit here as well.
+(e) short forms that say more than the claim, or something else: F1 (HG-10), F5 (HG-15).
+(f) contradiction inside the text: none found in the statements of physics or mathematics of this part.
+    A remark, not a finding: HG-10 calls its result the structure that the owner's definition demands, while its
+    own checks say that SL(2,C) is not normal and the owner's message 2 writes a quotient by SL(2,C) (see L2).
+
+CLAIMS EXAMINED
+Fully covered: none.
+HG-10: not fully covered (L1, L2; short form F1). Covered parts: the subgroup is normal; every element is a
+       product of an element of it and an element of SL(2,C).
+HG-15: not fully covered (L3, L4; short form F5). Covered parts: dark fermion number two (P2); spin singlet for
+       slow particles (P4); T3 charge 0, but in one language only.
+No time: none. Both claims of the LEDGER file and all sections of the TEXT file were examined.
+I did not see the records that are marked [LEFT OUT OF THIS COPY]; they are outside the audit.
+END OF REPORT

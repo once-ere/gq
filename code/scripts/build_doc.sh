@@ -16,7 +16,8 @@
 #      which each claim is followed by its name and its checks);
 #   1. python3 code/python/md2tex.py build/claims/NAME.md NAME.tex   (Markdown -> LaTeX)
 #   2. latexmk -pdf in build/latex/NAME/ (auxiliary files stay out of docs/),
-#      with a time limit of 360 seconds (HARD RULE 0 of the project);
+#      with a time limit of 360 seconds (hard rule A5 of the project; the kill
+#      signal follows 10 seconds after the stop signal);
 #   3. copies the PDF next to NAME.md, as NAME.pdf;
 #   4. checks the LaTeX log: it fails if there is an error, an undefined
 #      reference, or an undefined control sequence, and reports the number of
@@ -53,7 +54,7 @@ for src in "$@"; do
   dir="$(dirname "$base")"
   out="build/latex/$name"
   mkdir -p "$out"
-  if ! TEXINPUTS="$root:$root/$dir:" timeout 360 latexmk -pdf -interaction=nonstopmode -halt-on-error \
+  if ! TEXINPUTS="$root:$root/$dir:" timeout -k 10 360 latexmk -pdf -interaction=nonstopmode -halt-on-error \
         -output-directory="$out" "$base.tex" > "$out/latexmk.stdout" 2>&1; then
     echo "build_doc: LaTeX FAILED for $src (log: $out/$name.log)" >&2
     grep -n -A3 "^!" "$out/$name.log" | head -40 >&2 || true
