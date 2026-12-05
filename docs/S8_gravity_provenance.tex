@@ -48,9 +48,9 @@ The files of the document and the tables written by its programs, as they were w
 
 \begin{Verbatim}[fontsize=\small,frame=single,breaklines=true,breakanywhere=true]
 docs/S8_gravity.md   (218791 bytes)
-    sha256 7f0d6a1ec6511ac2b729dc03f5692e890419bc0894701314ce0a51f9902166cf
+    sha256 31aeef00a5f1623afef8726cf9d798521a5b55f8ea015815367bac2ff0f2b0e6
 docs/S8_gravity.tex   (229208 bytes)
-    sha256 42346f1db4014f55c113567d6aa674f73aaa5522f3f67dca45aa49ef11dd4391
+    sha256 6418060ce60be7a6618160b6d4858741ed9c39ddba8c348d6ca4df58507146cf
 reports/gravity/flrw_wolfram.tsv   (537 bytes)
     sha256 6abe91ebf861b1433ec730073219adc90b1f78637dd25609ebfb5afe84c60c64
 reports/gravity/coupling_wolfram.tsv   (1725 bytes)
@@ -223,9 +223,9 @@ All programs of the project are executed together, and their executions recorded
 File \texttt{code/\allowbreak{}scripts/\allowbreak{}run\_\allowbreak{}all.sh}:
 
 \begin{Verbatim}[fontsize=\small,frame=single,breaklines=true,breakanywhere=true]
-lines    97
-bytes    6361
-sha256   9de3a223404cd5705109a8cfae76dc05c11f5b5ddad220314b876eef645c7390
+lines    108
+bytes    7350
+sha256   37fa04e6149ded123e0697d05f178bc979b94662638a73dd815ce29fc0c7706e
 \end{Verbatim}
 \begin{GQListing}
 #!/usr/bin/env bash
@@ -251,11 +251,16 @@ sha256   9de3a223404cd5705109a8cfae76dc05c11f5b5ddad220314b876eef645c7390
 # and the files they are run from, as found at the time of the run.
 #
 # USE (from any folder):   code/scripts/run_all.sh
-# The order matters in four places: superfluid_wolfram reads the table written
+# The order matters in five places: superfluid_wolfram reads the table written
 # by superfluid_rust; gravity_python and gravity_wolfram read the results
 # written by gravity_rust; darkenergy_python and darkenergy_wolfram read the
 # results written by darkenergy_rust; modes_python and modes_wolfram read the
-# results written by modes_rust.
+# results written by modes_rust; and the four programs of the manuscript come
+# last, in this order: manuscript_numbers reads the result tables of all other
+# programs and writes the registry of the numbers of the manuscript,
+# manuscript_figures reads the result tables and that registry and draws the
+# eleven figures, manuscript_make puts the numbers into the text, and
+# manuscript_symbols lists every letter of that text (for rule 8).
 # -----------------------------------------------------------------------------
 set -uo pipefail
 root="$(cd "$(dirname "$0")/../.." && pwd)"; cd "$root"
@@ -293,7 +298,7 @@ run() {
   return 0
 }
 # compile the Rust programs (not timed as runs)
-for c in lord_check dark_breaking superfluid eos gravity darkenergy modes; do
+for c in lord_check dark_breaking superfluid eos gravity darkenergy modes algebra_check; do
   (cd "code/rust/$c" && timeout -k 10 360 cargo build --release -q) || { echo "build failed: $c"; fail=1; }
 done
 W="code/scripts/wolfram_run.sh"
@@ -323,6 +328,12 @@ run darkenergy_wolfram      Wolfram "$W code/wolfram/darkenergy.wls"
 run modes_rust              Rust    "cd code/rust/modes && timeout -k 10 360 cargo run --release -q"
 run modes_python            Python  "timeout -k 10 360 python3 code/python/modes.py"
 run modes_wolfram           Wolfram "$W code/wolfram/modes.wls"
+run manuscript_algebra_rust Rust    "cd code/rust/algebra_check && timeout -k 10 360 cargo run --release -q"
+run manuscript_algebra_wolfram Wolfram "$W code/wolfram/check_manuscript_algebra.wls"
+run manuscript_numbers_python Python "timeout -k 10 360 python3 code/python/manuscript_numbers.py"
+run manuscript_figures_wolfram Wolfram "$W code/wolfram/manuscript_figures.wls"
+run manuscript_make_python  Python  "timeout -k 10 360 python3 code/python/manuscript_make.py"
+run manuscript_symbols_python Python "timeout -k 10 360 python3 code/python/manuscript_symbols.py"
 echo "table: $tsv"
 exit $fail
 \end{GQListing}
@@ -513,8 +524,8 @@ Execution record of the program \texttt{gravity\_\allowbreak{}flrw\_\allowbreak{
 program         gravity_flrw_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/check_gravity_flrw.wls
-started (UTC)   2026-12-05T05:29:28Z
-run time        2 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T07:05:39Z
+run time        1 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    6
 output sha256   c462aff1e5848f47cfb3f53aceda2c606ceb5a783d3d83ed3a3eec1aeabe1afc
@@ -763,7 +774,7 @@ Execution record of the program \texttt{gravity\_\allowbreak{}coupling\_\allowbr
 program         gravity_coupling_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/check_gravity_coupling.wls
-started (UTC)   2026-12-05T05:29:30Z
+started (UTC)   2026-12-05T07:05:40Z
 run time        3 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    12
@@ -963,7 +974,7 @@ Execution record of the program \texttt{gravity\_\allowbreak{}metrics\_\allowbre
 program         gravity_metrics_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/check_gravity_metrics.wls
-started (UTC)   2026-12-05T05:29:33Z
+started (UTC)   2026-12-05T07:05:43Z
 run time        2 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    10
@@ -1174,8 +1185,8 @@ Execution record of the program \texttt{torsion\_\allowbreak{}wolfram}:
 program         torsion_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/check_torsion.wls
-started (UTC)   2026-12-05T05:29:35Z
-run time        2 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T07:05:45Z
+run time        1 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    14
 output sha256   4f5cd05bc42a46b8b32e5035b16c6b17bf204b8d364579d6cc27dba22435c07b
@@ -1841,8 +1852,8 @@ Execution record of the program \texttt{gravity\_\allowbreak{}rust}:
 program         gravity_rust
 language        Rust
 command         cd code/rust/gravity && timeout -k 10 360 cargo run --release -q
-started (UTC)   2026-12-05T05:29:37Z
-run time        3 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T07:05:46Z
+run time        4 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    85
 output sha256   5e50d9ad1de5f7487d517d4706dc4eb9b8ab694da845a923f98f96060fcdf42b
@@ -2276,8 +2287,8 @@ Execution record of the program \texttt{gravity\_\allowbreak{}python}:
 program         gravity_python
 language        Python
 command         timeout -k 10 360 python3 code/python/gravity.py
-started (UTC)   2026-12-05T05:29:40Z
-run time        3 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T07:05:50Z
+run time        2 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    54
 output sha256   09fca6654e49176e0d68f6298db0d2b7c6a5fff72450b106da48f0748a6a44da
@@ -2527,8 +2538,8 @@ Execution record of the program \texttt{gravity\_\allowbreak{}wolfram}:
 program         gravity_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/gravity.wls
-started (UTC)   2026-12-05T05:29:43Z
-run time        7 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T07:05:52Z
+run time        6 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    28
 output sha256   96d70f05b3e6bbe3dda259afde4b217366accdeb9b794e7af96942271a39485c

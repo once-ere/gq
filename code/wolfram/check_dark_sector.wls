@@ -50,7 +50,7 @@ If[$InstallationDirectory =!= "/Applications/Wolfram.app/Contents",
          antisymmetric spin state (up down - down up) has total spin 0 (sigma_1.sigma_2 = -3, (S_1 + S_2)^2 = 0);
          the symmetric state (up down + down up) has total spin 1 (sigma_1.sigma_2 = +1, (S_1 + S_2)^2 = 2).
          So the pair operator contains the two spin orders with OPPOSITE signs: it is the spin singlet.
-     G1  the structure of the gauge group, and the factor that the task calls XXX.  An element of
+     X1  the structure of the gauge group, and the factor that the task calls XXX.  An element of
          G_gq = [SU(2)_I x U(1)_N] x ISL(2,C) is a triple (M, a, U): M a complex 2x2 matrix of determinant 1,
          a a translation (four real numbers), U a unitary 2x2 matrix (an SU(2) matrix times a phase), with
          the product (M1, a1, U1)(M2, a2, U2) = (M1 M2, L(M1) a2 + a1, U1 U2), L(M) the Lorentz matrix of M.
@@ -138,7 +138,7 @@ Module[{m, u, k0, k1, k2, k3, Mop, Dk, det, A, th, R, newM, t1, P, Msq},
   record["B4", "the iota=3 pair is invariant under the axial rotation (pairing compatible with the first breaking)",
    If[zeroQ[Simplify[Transpose[R] . P . R - P]], "verified", "FAILS"]]];
 
-(* ---- G1: the gauge group as SL(2,C) x| XXX ---- *)
+(* ---- X1: the gauge group as SL(2,C) x| XXX ---- *)
 Module[{sig = Join[{s0}, s], eta = DiagonalMatrix[{1, -1, -1, -1}], lor, elem, slc, uni, m1, m2, a1, a2, u1, u2, g1, g2, nn, hh, conj, l1},
   lor[m_] := Table[(1/2) Tr[sig[[mu]] . m . sig[[nu]] . ConjugateTranspose[m]], {mu, 4}, {nu, 4}];       (* the Lorentz matrix of M *)
   (* the triple (M, a, U) as a 9x9 matrix: the 5x5 matrix of x -> L(M) x + a, then M, then U *)
@@ -151,7 +151,7 @@ Module[{sig = Join[{s0}, s], eta = DiagonalMatrix[{1, -1, -1, -1}], lor, elem, s
   g1 = elem[m1, a1, u1]; g2 = elem[m2, a2, u2]; l1 = lor[m1];
   nn = elem[s0, a2, u2]; hh = elem[m1, {0, 0, 0, 0}, s0];
   conj = g1 . nn . Inverse[g1];
-  record["G1", "gauge group: (1,a,U) is a normal subgroup (translations and compact group = the task's XXX); every element is uniquely (1,a,U)(M,0,1); SL(2,C) Lorentz-transforms the translations; SL(2,C) is not normal: G_gq = SL(2,C) x| XXX",
+  record["X1", "gauge group: (1,a,U) is a normal subgroup (translations and compact group = the task's XXX); every element is uniquely (1,a,U)(M,0,1); SL(2,C) Lorentz-transforms the translations; SL(2,C) is not normal: G_gq = SL(2,C) x| XXX",
    If[zeroQ[Det[m1] - 1] && zeroQ[Det[m2] - 1] && zeroQ[ConjugateTranspose[u1] . u1 - s0] && zeroQ[ConjugateTranspose[u2] . u2 - s0] &&
       zeroQ[Im[l1]] && zeroQ[Transpose[l1] . eta . l1 - eta] &&                                        (* L(M) is a real Lorentz matrix *)
       zeroQ[g1 . g2 - elem[m1 . m2, l1 . a2 + a1, u1 . u2]] &&                                         (* the product law *)

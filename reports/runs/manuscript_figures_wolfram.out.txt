@@ -1,0 +1,14 @@
+
+RegisterFormat::interr: An internal error occurred: ImageMetadataTools could not be installed.
+written figures/ms_first_breaking.pdf and .png
+written figures/ms_superfluid_potentials.pdf and .png
+written figures/ms_amplitude_kernel.pdf and .png
+written figures/ms_gap_oscillation.pdf and .png
+written figures/ms_zeugon_pairing.pdf and .png
+written figures/ms_flrw_superfluid.pdf and .png
+written figures/ms_mass_radius.pdf and .png
+written figures/ms_ball_profile.pdf and .png
+written figures/ms_dark_energy_w.pdf and .png
+written figures/ms_w0_wa.pdf and .png
+written figures/ms_axial_start.pdf and .png
+ALL ELEVEN FIGURES WRITTEN

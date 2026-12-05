@@ -1,0 +1,593 @@
+% =============================================================================
+%  Toward Quantum Gravity -- source, part 2: Section III (gravitation as the
+%  gauge theory of the local SL(2,C)), Section IV (the dark spinor and its gauge
+%  group), Section V (the coupling to gravity).
+% =============================================================================
+
+% =============================================================================
+\section{Gravitation as the gauge theory of the local $\SLtwoC$}
+\label{sec:lord}
+% =============================================================================
+
+\subsection{Changes of representation}
+
+The wave equations of free particles with spin can be written with the Pauli matrices
+$\sigma^\mu=\sigma_\mu$ and their \emph{partners} $\bar\sigma^\mu=(\sigma_0,-\sigma_1,-\sigma_2,-\sigma_3)$,
+which enter the Dirac matrices~\eqref{eq:gamma} as the two off-diagonal blocks,
+$\gamma^\mu=\bigl(\begin{smallmatrix}0&\sigma^\mu\\ \bar\sigma^\mu&0\end{smallmatrix}\bigr)$. (For any
+$2\times2$ matrix $X$ the partner is $\bar X=-\ELL X^{\mathsf{T}}\ELL$.) Lord~\cite{Lord1971}
+observed that this choice of matrices is not unique. For every complex $2\times2$ matrix $S$ of
+determinant one the matrices
+\begin{equation}
+\sigma^\mu\longmapsto S\,\sigma^\mu\,S^\dagger,\qquad
+\bar\sigma^\mu\longmapsto(S^\dagger)^{-1}\,\bar\sigma^\mu\,S^{-1}
+\label{eq:changerep}
+\end{equation}
+serve equally well, provided that the upper half $\psi_{\mathrm{L}}$ and the lower half
+$\psi_{\mathrm{R}}$ of a Dirac spinor $\psi$ (its left-handed and its right-handed two-component
+spinor) are replaced by $S\psi_{\mathrm{L}}$ and $(S^\dagger)^{-1}\psi_{\mathrm{R}}$, that is, the
+Dirac spinor by $\mathrm{diag}(S,(S^\dagger)^{-1})\,\psi$. He calls the group of these replacements the group of the
+\emph{changes of representation}. His proposal is to let $S$ depend on the point of space-time, as
+the phase of a charged field does in electrodynamics, and to ask which auxiliary fields are needed to
+keep the equations invariant. He finds a connection for spinors, a connection for vectors and a field
+of frames, and shows that they obey Einstein's equations. Gravitation is the gauge theory of the
+local changes of representation.
+
+\subsection{The dictionary}
+
+The group of Lord and the group $\SLtwoC$ of Sec.~\ref{sec:algebra} are the same group, with the
+same actions. Put
+\begin{equation}
+S=\MLL(\tilde{\mathbf{g}})
+\end{equation}
+for a unit bi-quaternion $\mathbf{g}$. This map is an isomorphism of groups, because $\MLL$ respects
+products and complex conjugation of a bi-quaternion does too. Then:
+
+(a) \emph{The actions on spinors agree.} By Eq.~\eqref{eq:gtilde},
+$(S^\dagger)^{-1}=\MLL(\mathbf{g})$, so $\mathrm{diag}(S,(S^\dagger)^{-1})=\SLL(\mathbf{g})$, the
+matrix~\eqref{eq:SLL}.
+
+(b) \emph{A change of representation is the turning of a frame.} Since $\sigma_\mu$ is the matrix
+of the point $\mathbf{f}_\mu$ of the canonical frame,
+$S\sigma_\mu S^\dagger=\MLL(\tilde{\mathbf{g}}\,\mathbf{f}_\mu\,\tilde{\mathbf{g}}^\dagger)$: the
+new Pauli matrices are the matrices of the frame turned by $\tilde{\mathbf{g}}$. A \emph{local}
+change of representation is a field of frames
+$\mathbf{f}_I(x)=\tilde{\mathbf{g}}(x)\,\mathbf{f}_I\,\tilde{\mathbf{g}}(x)^\dagger$, that is, a
+Lorentz rotation of a frame that varies from point to point.
+
+(c) \emph{The spinor charges turn with the lower block.} By Eq.~\eqref{eq:weyltransf} a spinor
+charge of the Lorentz super-loop is multiplied by $\MLL(\mathbf{g})=(S^\dagger)^{-1}$.
+
+Each of these statements, and their companions (the group property; the partners; the Dirac
+matrices, with the chirality matrix, which is minus his $\gamma^5$; the Lorentz matrix of his
+Eq.~(1.8)), was verified in exact arithmetic (checks D0 to D7). \emph{Lord's group of the local changes of
+representation is, element by element, the local group of the unit bi-quaternions, the $\SLtwoC$
+inside the Lorentz super-loop.}
+
+\subsection{The gauge fields, with the relations that had to be corrected}
+
+We restate the construction in our symbols; an equation number in square brackets is the number of
+the equation in Ref.~\cite{Lord1971}, and objects of that paper carry the decoration ``Lord''. We
+checked every equation of Sections~1 and~4 of Ref.~\cite{Lord1971} against its own definitions with
+two independent programs, one in exact rational arithmetic ($\gqnum{ncklord}{i0}$ checks) and one in
+floating-point arithmetic ($\gqnum{ncklordrust}{i0}$ checks); the two agree on every verdict. Ten
+statements do not hold as printed. The construction itself is sound: with the corrected relations
+every later step goes through. Table~\ref{tab:lord} lists the corrections.
+
+\emph{Local Pauli matrices.} The constant matrices are replaced by four fields $\sigma^I(x)$ that
+change by Eq.~\eqref{eq:changerep} with $S(x)$, and the Dirac matrices $\gamma^I(x)$ are built from
+them. For the relation $\gamma^I\gamma^J+\gamma^J\gamma^I=2\eta^{IJ}1_4$ with the constant
+$\eta^{IJ}$ to hold, which the construction uses later, the $\sigma^I(x)$ cannot be arbitrary
+Hermitian matrices: they must be the matrices of a frame of M31 at each point, $\sigma^I(x)=S(x)\sigma_IS(x)^\dagger$
+up to a constant Lorentz matrix. (\emph{Proof.} $X\bar X=\det X\,1_2$ for every $2\times2$ matrix, and
+for a Hermitian matrix the determinant is the Minkowski interval, Eq.~\eqref{eq:interval}; so
+$\tfrac12(\sigma^I\bar\sigma^J+\sigma^J\bar\sigma^I)$ is the scalar product~\eqref{eq:frame} of the
+two points.)
+
+\emph{Derivations.} The derivative $\partial_\mu$ of the free equations is replaced by four
+operators $d_I$ that obey the product rule and need not commute, $[d_I,d_J]=X_{IJ}{}^K d_K$.
+
+\emph{The spinor connection.} The \emph{generalized derivative} of a spinor is [4.13]
+\begin{equation}
+D_I\psi=d_I\psi-\Gamma^{\mathrm{Lord}}_I\,\psi
+\end{equation}
+with a $4\times4$ matrix field $\Gamma^{\mathrm{Lord}}_I$. Under a local change of representation
+$\psi\mapsto\mathsf{S}\psi$, with $\mathsf{S}=\SLL(\mathbf{g}(x))$, the requirement that $D_I\psi$
+change like $\psi$ reads $d_I(\mathsf{S}\psi)-\Gamma'_I\mathsf{S}\psi=\mathsf{S}(d_I\psi-\Gamma^{\mathrm{Lord}}_I\psi)$
+for every $\psi$, hence ([4.31], corrected)
+\begin{equation}
+\Gamma^{\mathrm{Lord}}_I\longmapsto\mathsf{S}\,\Gamma^{\mathrm{Lord}}_I\,\mathsf{S}^{-1}+(d_I\mathsf{S})\,\mathsf{S}^{-1}.
+\label{eq:lordgamma}
+\end{equation}
+The connection lies in the span of the matrices
+$\gamma^{JK}_{\mathrm{Lord}}=\tfrac12(\gamma^J\gamma^K-\gamma^K\gamma^J)$ [4.15],
+\begin{equation}
+\begin{aligned}
+\Gamma^{\mathrm{Lord}}_I&=\tfrac12\,g_{\mathrm{Lord}}\,a^{\mathrm{Lord}}_{IJK}\,\gamma^{JK}_{\mathrm{Lord}},\\
+a^{\mathrm{Lord}}_{IJK}&=-\frac{1}{4g_{\mathrm{Lord}}}\tr\!\big(\gamma_{JK,\mathrm{Lord}}\,\Gamma^{\mathrm{Lord}}_I\big),
+\end{aligned}
+\end{equation}
+with a coupling constant $g_{\mathrm{Lord}}$ and potentials
+$a^{\mathrm{Lord}}_{IJK}=-a^{\mathrm{Lord}}_{IKJ}$ (the second line, the inversion of the first, uses
+$\tr(\gamma_{IJ,\mathrm{Lord}}\gamma^{KL}_{\mathrm{Lord}})=-4(\delta^K_I\delta^L_J-\delta^L_I\delta^K_J)$).
+
+\emph{The connection for vectors.} For a vector with frame components $v_J$ the generalized
+derivative is $D_Iv_J=d_Iv_J-C^{\mathrm{Lord}}_{JI}{}^Kv_K$ [4.17], and the coefficients are fixed by
+demanding that the Dirac matrices be constant under $D$, $D_I\gamma_J=0$ [4.19]. With
+$[\gamma^{KL}_{\mathrm{Lord}},\gamma_J]=2(\delta^L_J\gamma^K-\delta^K_J\gamma^L)$ this gives
+([4.20], corrected)
+\begin{equation}
+C^{\mathrm{Lord}}_{JI}{}^K=2\,g_{\mathrm{Lord}}\,a^{\mathrm{Lord}}_{IJ}{}^K+\tfrac14\tr\!\big[(d_I\gamma_J)\gamma^K\big].
+\end{equation}
+
+\emph{Frames, metric, affine connection.} Four linearly independent vector fields
+$\mathfrak{e}_I{}^\mu(x)$, the \emph{frame} or \emph{tetrad}, with the inverse $\mathfrak{e}^I{}_\mu$,
+define the metric $g_{\mu\nu}=\eta_{IJ}\,\mathfrak{e}^I{}_\mu\mathfrak{e}^J{}_\nu$ [4.34]. Demanding that
+the generalized derivative annihilate the frame defines the \emph{affine connection}
+$\Gamma^\rho{}_{\mu\nu}$ [4.37]; its antisymmetric part
+$\mathcal{T}^\rho{}_{\mu\nu}=\Gamma^\rho{}_{\mu\nu}-\Gamma^\rho{}_{\nu\mu}$ is the \emph{torsion}, and if
+the torsion vanishes its symmetric part is the Christoffel symbol of the metric [4.43].
+
+\emph{Curvature.} The commutator of two generalized derivatives of a spinor is the matrix
+([4.48], corrected)
+\begin{equation}
+\begin{aligned}
+&\partial_\nu\Gamma^{\mathrm{Lord}}_\mu-\partial_\mu\Gamma^{\mathrm{Lord}}_\nu+[\Gamma^{\mathrm{Lord}}_\mu,\Gamma^{\mathrm{Lord}}_\nu]\\
+&\qquad=\tfrac14\,R^{\mathrm{Lord}}_{\mu\nu\rho\kappa}\,\gamma^{\rho\kappa}_{\mathrm{Lord}},
+\end{aligned}
+\label{eq:lordcurv}
+\end{equation}
+where $R^{\mathrm{Lord}}$ is the curvature tensor of the affine connection in the sign and index
+convention of Ref.~\cite{Lord1971}. The coefficient $\tfrac14$ is the familiar one: on Dirac spinors
+the generators of the Lorentz group are $\tfrac14\gamma^{\rho\kappa}_{\mathrm{Lord}}$.
+
+\begin{table*}
+\caption{\label{tab:lord}The ten statements of Sections~1 and~4 of Ref.~\cite{Lord1971} that do not
+follow from the definitions of that paper as printed, and their corrected forms. $\mathsf{S}$ is the
+$4\times4$ matrix of the transformation, $\mathsf{L}$ its Lorentz matrix, and a prime marks a
+transformed quantity. Each line was established by two independent programs. Four further slips of
+a sign or of an index that change no result (in [4.12], [4.14], [4.25] and [4.37]) are not listed.}
+\begin{ruledtabular}
+\begin{tabular}{p{0.11\textwidth}p{0.38\textwidth}p{0.45\textwidth}}
+Equation & As printed & Correct form \\
+\hline
+Text at [4.2] & the local $\sigma^I(x)$ may be any four linearly independent Hermitian matrices &
+they must be the matrices of a frame, $\tfrac12(\sigma^I\bar\sigma^J+\sigma^J\bar\sigma^I)=\eta^{IJ}1_2$ \\
+{[4.14]} & inhomogeneous term $\mathsf{S}\,d_I\mathsf{S}^{-1}$ &
+$+\sum_J[\mathsf{L}^{-1}]_{JI}\,(d_J\mathsf{S})\mathsf{S}^{-1}$ (opposite sign; transformed derivative) \\
+{[4.16]} & coefficient $1/g_{\mathrm{Lord}}$; two Lorentz factors &
+coefficient $1/(4g_{\mathrm{Lord}})$; three factors $\mathsf{L}^{-1}$; sign as in [4.14] \\
+{[4.20]} & $C^{\mathrm{Lord}}=g_{\mathrm{Lord}}a^{\mathrm{Lord}}+\tfrac12\tr[(d\gamma)\gamma]$ &
+$C^{\mathrm{Lord}}=2g_{\mathrm{Lord}}a^{\mathrm{Lord}}+\tfrac14\tr[(d\gamma)\gamma]$ \\
+{[4.21]--[4.23]} & extra term $+\tfrac12\tr[\gamma_J{}^K\mathsf{S}\,d_I\mathsf{S}^{-1}]$ &
+$\sum_{I'}[\mathsf{L}^{-1}]_{I'I}\tr[\gamma_J{}^K(d_{I'}\mathsf{S})\mathsf{S}^{-1}]$ for $\tfrac12\tr[(d_I\gamma_J)\gamma^K]$ \\
+{[4.31]} & inhomogeneous term $\mathsf{S}\,d_I\mathsf{S}^{-1}$ & $+(d_I\mathsf{S})\mathsf{S}^{-1}$, Eq.~\eqref{eq:lordgamma} \\
+{[4.32]} & coefficient $1/g_{\mathrm{Lord}}$ & coefficient $1/(4g_{\mathrm{Lord}})$; sign as in [4.31] \\
+{[4.38]} & free index $\mu$ on the left, $\rho$ on the right &
+$D_Iv^\rho=d_Iv^\rho+\Gamma^\rho{}_{\mu I}v^\mu$ \\
+{[4.48]} & coefficient $\tfrac12$ & coefficient $\tfrac14$, Eq.~\eqref{eq:lordcurv} \\
+{[4.51]} & cyclic identity with torsion & the whole right side has the opposite sign \\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+\subsection{From the gauge fields to Einstein's equations, and the role of torsion}
+
+In the last part of his paper Lord lets the coupling constant tend to zero together with a change of
+the frame; the gauge fields then become the potentials of a free field of spin two in flat
+space-time, in the formulation of Bargmann and Wigner~\cite{BargmannWigner1948}, and with the coupling they obey Einstein's equations. We use the logic of this result
+and not its numerical factors, which inherit the factors of two of [4.20] and [4.48] and which we did
+not check by program. Two features of the construction matter for what follows. It has no Lagrangian,
+and it requires the torsion to vanish. In the gauge theories with a Lagrangian, due to
+Utiyama~\cite{Utiyama1956}, Kibble~\cite{Kibble1961} and Sciama~\cite{Sciama1962}, the connection is
+an independent field, and matter with spin is a source of torsion. The dark spinor has spin.
+Section~\ref{sec:coupling} therefore builds its coupling to gravitation from the tetrad and the
+connection directly, with a Lagrangian, and determines the torsion.
+
+\subsection{What is established in this section}
+
+By exact computation: the identity of the two groups and of their actions (checks D0 to D7); the
+verdict on each equation of Sections~1 and~4 of Ref.~\cite{Lord1971} (checks S1-1 to S4-32, R1 to
+R17). Not checked by us: Sections 2, 3 and 5 of that paper.
+
+% =============================================================================
+\section{The dark spinor and its gauge group}
+\label{sec:group}
+% =============================================================================
+
+\subsection{The dark spinor}
+
+Section~\ref{sec:algebra} ended with a doublet, under a group $\mathrm{SU}(2)$, of spinors of the
+Lorentz group. A fermion with a mass needs spinors of both kinds, left-handed and right-handed. We
+therefore take as the matter field of the theory a doublet of Dirac fields.
+
+\emph{Definition.} The \emph{dark spinor} $\Psi(x)$ is a quantized field with eight components,
+\begin{equation}
+\Psi=\psi^{(+)}\otimes\begin{pmatrix}1\\0\end{pmatrix}+\psi^{(-)}\otimes\begin{pmatrix}0\\1\end{pmatrix},
+\label{eq:darkspinor}
+\end{equation}
+where each of the two \emph{members} $\psi^{(+)}$ and $\psi^{(-)}$ is a four-component Dirac field.
+Its components are anticommuting operators: at equal times
+\begin{equation}
+\begin{aligned}
+\{\Psi_a(t,\vec{x}),\Psi^\dagger_b(t,\vec{y})\}&=\delta_{ab}\,\delta^3(\vec{x}-\vec{y}),\\
+\{\Psi_a(t,\vec{x}),\Psi_b(t,\vec{y})\}&=0,
+\end{aligned}
+\end{equation}
+with $a,b=1,\dots,8$ and $\{X,Y\}=XY+YX$. The Dirac adjoint is
+$\bar\Psi=\Psi^\dagger(\gamma^0\otimes1_2)$. The Lorentz group acts on $\Psi$ by
+$\SLL(\mathbf{g})\otimes1_2$ and the group $\mathrm{SU}(2)$ by $1_4\otimes\mathsf{U}$, with
+$\mathsf{U}$ a unitary $2\times2$ matrix of determinant one. In the language of nuclear physics,
+where the proton and the neutron are the two members of a doublet of a group $\mathrm{SU}(2)$ called
+isospin, $\Psi$ is an \emph{isodoublet of Dirac spinors}; we call its group \emph{dark isospin},
+$\SUI$. It has nothing to do with the weak isospin of the Standard Model; the name only says that
+the group is an $\mathrm{SU}(2)$ acting on a doublet.
+
+\emph{The hypothesis.} The doublet structure of $\Psi$ is the one that the Lorentz super-loop
+provides: the right-handed halves of $\psi^{(+)}$ and $\psi^{(-)}$ transform as the two columns of
+the spinor charges, Eq.~\eqref{eq:weyltransf}, and the left-handed halves as their complex
+conjugates. That nature realizes the spinor charges in this way, as a quantized fermion field, is a
+hypothesis. It cannot be derived: the spinor charges have commuting coordinates and admit no
+operator realization as generators (Sec.~\ref{sec:algebra}), so the step to anticommuting fields is
+an independent assumption.
+
+\emph{No charge of the Standard Model.} By definition $\Psi$ is a singlet of the gauge group
+$\mathrm{SU}(3)\times\mathrm{SU}(2)\times\mathrm{U}(1)$ of the Standard Model: no electric charge, no
+weak isospin, no hypercharge, no colour, and no term of the Lagrangian couples it to a field of the
+Standard Model. It interacts through gravitation and through the gauge fields introduced next.
+
+\subsection{The gauge group}
+
+A \emph{gauge group} is a group of transformations of the fields whose parameters may depend on the
+point of space-time; invariance under it requires one vector field, a \emph{gauge field}, for each
+generator. The gauge group of the dark spinor has a compact and a non-compact part. (A group is
+\emph{compact} if its parameters range over a bounded closed set, as the angles of rotations do, and
+non-compact otherwise, as the rapidities of boosts do.)
+
+\emph{The compact part} is
+\begin{equation}
+G_{\mathrm{cg}}=\SUI\times\UN ,
+\end{equation}
+dark isospin, acting by $\Psi\mapsto(1_4\otimes\mathsf{U})\Psi$, and \emph{dark fermion number},
+acting by a phase, $\Psi\mapsto e^{i\alpha_{\mathrm{g}}}\Psi$. Their gauge fields are
+$\mathcal{Y}^\iota_\mu$ ($\iota=1,2,3$) and $\mathcal{B}_\mu$, with the coupling constants $\gI$ and
+$\gN$; the generators of dark isospin are $T^\iota_{\mathrm{I}}=1_4\otimes\tfrac12\tau_\iota$, where
+$\tau_\iota$ denotes the Pauli matrices acting on the doublet index.
+
+\emph{The non-compact part} is
+\begin{equation}
+G_{\mathrm{ncg}}=\ISLtwoC=\SLtwoC\ltimes\mathbb{R}^{3,1},
+\end{equation}
+the Lorentz group $\SLtwoC$ of Sec.~\ref{sec:algebra} together with the translations of M31. Its
+elements are the pairs $(\mathbf{g},\mathsf{a})$ of a unit bi-quaternion $\mathbf{g}$, which stands
+for the matrix $\MLL(\mathbf{g})$ of $\SLtwoC$, and a translation $\mathsf{a}^\mu$, with the product
+\begin{equation}
+(\mathbf{g}_1,\mathsf{a}_1)(\mathbf{g}_2,\mathsf{a}_2)=(\mathbf{g}_1\mathbf{g}_2,\ \LLL(\mathbf{g}_1)\mathsf{a}_2+\mathsf{a}_1),
+\end{equation}
+where $\LLL(\mathbf{g})$ is the Lorentz matrix~\eqref{eq:LLL}. It is the covering group of the
+Poincar\'e group; it is non-compact, and it has no faithful unitary representation of finite
+dimension (on $\Psi$ a boost acts by the non-unitary matrix $\SLL\otimes1_2$).
+
+\emph{The structure of the whole group.} An element of
+\begin{equation}
+\Ggq=G_{\mathrm{cg}}\times G_{\mathrm{ncg}}
+\end{equation}
+is a triple $(\mathbf{g},\mathsf{a},\mathsf{U})$, with $\mathsf{U}$ now a unitary matrix of
+$\SUI\times\UN$, and the product is
+\begin{equation}
+\begin{aligned}
+&(\mathbf{g}_1,\mathsf{a}_1,\mathsf{U}_1)(\mathbf{g}_2,\mathsf{a}_2,\mathsf{U}_2)\\
+&\qquad=(\mathbf{g}_1\mathbf{g}_2,\ \LLL(\mathbf{g}_1)\mathsf{a}_2+\mathsf{a}_1,\ \mathsf{U}_1\mathsf{U}_2).
+\end{aligned}
+\end{equation}
+Three statements follow (check X1, with exact group elements):
+(a)~the triples $(\mathbf{e}_0,\mathsf{a},\mathsf{U})$ form a \emph{normal} subgroup (conjugation by
+any element of $\Ggq$ leads back into it);
+(b)~every element is, in exactly one way, a product
+$(\mathbf{e}_0,\mathsf{a},\mathsf{U})(\mathbf{g},0,1)$;
+(c)~the Lorentz transformations act on that subgroup by
+$(\mathbf{e}_0,\mathsf{a},\mathsf{U})\mapsto(\mathbf{e}_0,\LLL(\mathbf{g})\mathsf{a},\mathsf{U})$.
+These are the defining properties of a \emph{semidirect product}:
+\begin{equation}
+\begin{aligned}
+\Ggq&=\SLtwoC\ltimes\GXXX,\\
+\GXXX&=\mathbb{R}^{3,1}\times\SUI\times\UN .
+\end{aligned}
+\label{eq:GXXX}
+\end{equation}
+\emph{The gauge group is the Lorentz group $\SLtwoC$ combined, as a semidirect product, with the
+group $\GXXX$ of the translations together with the compact group;} $\GXXX$ is the factor on which the
+other acts. The Lorentz group itself is not a normal subgroup (a Lorentz transformation conjugated by
+a translation contains a translation), so the quotient $\Ggq/\SLtwoC$ is a set of cosets and not a
+group; each coset contains exactly one element of $\GXXX$. The gauge fields of $\GXXX$ are three: the
+gauge field $\mathfrak{b}^I{}_\mu$ of the translations (Sec.~\ref{sec:coupling}) and the fields
+$\mathcal{Y}^\iota_\mu$, $\mathcal{B}_\mu$ of the compact group. The gauge field of $\SLtwoC$ is the
+connection of Sec.~\ref{sec:lord}.
+
+\emph{Why this group.} $\ISLtwoC$ is the smallest group that contains the covering of the Poincar\'e
+group, and its gauge theory is the theory of Einstein and Cartan~\cite{HehlRMP1976}, in which the
+coupling of a Dirac field is known completely. The smallest non-abelian compact group with a doublet is $\mathrm{SU}(2)$,
+and the phase group $\mathrm{U}(1)$ is the symmetry whose spontaneous breaking defines a superfluid.
+
+\subsection{The Lagrangian in flat space-time}
+
+In flat space-time the gravitational gauge fields have their trivial values, and
+\begin{equation}
+\begin{aligned}
+\mathcal{L}&=\bar\Psi\,i\gamma^\mu\mathcal{D}_\mu\Psi-\Vds
+-\tfrac14\mathcal{Y}^\iota_{\mu\nu}\mathcal{Y}^{\iota\,\mu\nu}-\tfrac14\mathcal{B}_{\mu\nu}\mathcal{B}^{\mu\nu},\\
+\mathcal{D}_\mu&=\partial_\mu-i\gI\,\mathcal{Y}^\iota_\mu T^\iota_{\mathrm{I}}-i\gN\,\mathcal{B}_\mu ,
+\end{aligned}
+\label{eq:Lflat}
+\end{equation}
+with $\gamma^\mu$ standing for $\gamma^\mu\otimes1_2$, the field strengths
+$\mathcal{Y}^\iota_{\mu\nu}=\partial_\mu\mathcal{Y}^\iota_\nu-\partial_\nu\mathcal{Y}^\iota_\mu+\gI\,\sgn(\iota,\iota',\iota'')\mathcal{Y}^{\iota'}_\mu\mathcal{Y}^{\iota''}_\nu$
+and $\mathcal{B}_{\mu\nu}=\partial_\mu\mathcal{B}_\nu-\partial_\nu\mathcal{B}_\mu$, and a
+self-interaction potential $\Vds$ that is specified in Sec.~\ref{sec:breaking}. Both handednesses
+of $\Psi$ couple in the same way, so the gauge symmetries have no anomaly (a standard result for such
+couplings, not re-derived here). Table~\ref{tab:charges} lists the charges.
+
+\begin{table}
+\caption{\label{tab:charges}Charges of the two members of the dark spinor and of the pair of
+Sec.~\ref{sec:superfluid}: third component of dark isospin, dark fermion number, electric charge.}
+\begin{ruledtabular}
+\begin{tabular}{lccc}
+Object & $T^3_{\mathrm{I}}$ & $N_{\mathrm{f}}$ & Electric charge \\
+\hline
+$\psi^{(+)}$ & $+\tfrac12$ & $+1$ & $0$ \\
+$\psi^{(-)}$ & $-\tfrac12$ & $+1$ & $0$ \\
+pair $\hat{\mathcal{K}}$ & $0$ & $+2$ & $0$ \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+% =============================================================================
+\section{The coupling to gravitation}
+\label{sec:coupling}
+% =============================================================================
+
+\subsection{Local frames, the spin connection and the spinor connection}
+
+In a curved space-time one chooses at each point four orthonormal vectors, the tetrad
+$\mathfrak{e}_I{}^\mu$, with the inverse $\mathfrak{e}^I{}_\mu$ and
+$g_{\mu\nu}=\eta_{IJ}\,\mathfrak{e}^I{}_\mu\mathfrak{e}^J{}_\nu$. A vector with the coordinate components
+$v^\mu$ has the frame components $v^I=\mathfrak{e}^I{}_\mu v^\mu$. The frame at each point may be turned
+by a Lorentz matrix $\mathsf{L}(x)$ without changing the metric, $v'^I=\mathsf{L}^I{}_J(x)\,v^J$; the
+dark spinor is a spinor with respect to these frames and changes to
+$\Psi'=(\mathsf{S}(x)\otimes1_2)\Psi$ with $\mathsf{S}^{-1}\gamma^I\mathsf{S}=\mathsf{L}^I{}_J\gamma^J$
+[Eq.~\eqref{eq:gammacov}; from here on the Dirac matrices carry a frame index, $\gamma^I$, and
+$\gamma^\mu=\mathfrak{e}_I{}^\mu\gamma^I$ depends on the point]. This is the local group $\SLtwoC$ of
+Sec.~\ref{sec:lord}.
+
+The derivative of a frame vector is not a frame vector. As in every gauge theory a gauge field
+repairs this, the \emph{spin connection} $\omega^I{}_{J\mu}$:
+\begin{equation}
+\begin{aligned}
+D_\mu v^I&=\partial_\mu v^I+\omega^I{}_{J\mu}v^J,\\
+\omega'^I{}_{J\mu}&=\mathsf{L}^I{}_K\,\omega^K{}_{L\mu}\,(\mathsf{L}^{-1})^L{}_J-(\partial_\mu\mathsf{L}^I{}_K)(\mathsf{L}^{-1})^K{}_J .
+\end{aligned}
+\end{equation}
+(The second line follows from the requirement $D'_\mu v'^I=\mathsf{L}^I{}_JD_\mu v^J$ for every $v$.)
+The scalar product $\eta_{IJ}v^Iw^J$ must keep its ordinary derivative, which requires
+$\omega_{IJ\mu}=-\omega_{JI\mu}$: six fields for each direction, one for each generator of the Lorentz
+group. For spinors the gauge field is a $4\times4$ matrix $\Omega_\mu$, with
+$D_\mu\Psi=\partial_\mu\Psi+\Omega_\mu\Psi$, fixed by the requirement that the constant matrices
+$\gamma^K$ be covariantly constant, $[\Omega_\mu,\gamma^K]=-\omega^K{}_{J\mu}\gamma^J$. The solution is
+the \emph{spinor connection}
+\begin{equation}
+\Omega_\mu=\tfrac14\,\omega_{IJ\mu}\,\gamma^I\gamma^J,\qquad
+\Omega'_\mu=\mathsf{S}\,\Omega_\mu\,\mathsf{S}^{-1}-(\partial_\mu\mathsf{S})\,\mathsf{S}^{-1}
+\label{eq:Omega}
+\end{equation}
+(\emph{proof of the first:} $[\gamma^I\gamma^J,\gamma^K]=2\eta^{JK}\gamma^I-2\eta^{IK}\gamma^J$ and the
+antisymmetry of $\omega$; checks C1, C2). The second relation is exactly what makes $D_\mu\Psi$
+transform like $\Psi$.
+
+\emph{This is Lord's connection.} With the identification
+$a^{\mathrm{Lord}}_{\mu IJ}=-\omega_{IJ\mu}/(2g_{\mathrm{Lord}})$ the matrix of Sec.~\ref{sec:lord} is
+$\Gamma^{\mathrm{Lord}}_\mu=-\Omega_\mu$, the derivative $\partial_\mu+\Omega_\mu$ is the generalized
+derivative [4.13], and the second relation of Eq.~\eqref{eq:Omega} is the corrected law
+\eqref{eq:lordgamma} (check C0).
+
+\subsection{The covariant derivative with all gauge fields}
+
+With the compact gauge fields collected in the $2\times2$ matrix
+$\mathcal{A}_\mu=\gI\,\mathcal{Y}^\iota_\mu\tfrac12\tau_\iota+\gN\,\mathcal{B}_\mu1_2$, the covariant
+derivative of the dark spinor with a coordinate index is
+\begin{equation}
+\mathcal{D}_\mu\Psi=\big(\partial_\mu+\Omega_\mu\otimes1_2-i\,1_4\otimes\mathcal{A}_\mu\big)\Psi .
+\label{eq:Dmu}
+\end{equation}
+Under a simultaneous local transformation of the three groups,
+$\Psi'=(\mathsf{S}\otimes\mathsf{U})\Psi$ with
+$\mathcal{A}'_\mu=\mathsf{U}\mathcal{A}_\mu\mathsf{U}^{-1}-i(\partial_\mu\mathsf{U})\mathsf{U}^{-1}$,
+it transforms like the field, $\mathcal{D}'_\mu\Psi'=(\mathsf{S}\otimes\mathsf{U})\mathcal{D}_\mu\Psi$
+(check C3).
+
+\emph{The translations and the tetrad.} The gauge field of the four translations is a field
+$\mathfrak{b}^I{}_\mu$. A translation moves the origin of the local frame; to keep track of it one
+needs at each point a frame vector $\mathcal{X}^I(x)$, the \emph{Cartan field}, which shifts under a
+translation. The tetrad is the combination
+\begin{equation}
+\mathfrak{e}^I{}_\mu=\partial_\mu\mathcal{X}^I+\omega^I{}_{J\mu}\mathcal{X}^J+\mathfrak{b}^I{}_\mu .
+\label{eq:tetrad}
+\end{equation}
+It has three properties (check C6). (a)~It does not change under a local translation
+$\mathcal{X}^I\mapsto\mathcal{X}^I+\mathsf{a}^I(x)$,
+$\mathfrak{b}^I{}_\mu\mapsto\mathfrak{b}^I{}_\mu-(\partial_\mu\mathsf{a}^I+\omega^I{}_{J\mu}\mathsf{a}^J)$.
+(b)~Under a local Lorentz transformation it turns as a frame vector. (c)~Its covariant curl is
+\begin{equation}
+D_\mu\mathfrak{e}^I{}_\nu-D_\nu\mathfrak{e}^I{}_\mu=R^I{}_{J\mu\nu}\mathcal{X}^J+D_\mu\mathfrak{b}^I{}_\nu-D_\nu\mathfrak{b}^I{}_\mu ,
+\end{equation}
+with the curvature $R^I{}_{J\mu\nu}$ of Eq.~\eqref{eq:curvature} below; the left side is the torsion
+with one frame index, so \emph{the torsion is the field strength of the translations}. The
+translations may be used to set $\mathcal{X}^I=0$ everywhere; then the tetrad is the translation gauge
+field itself, and the only gauge freedom left is the local Lorentz group. In this sense a tetrad that
+is not zero \emph{breaks} the local translations and leaves $\SLtwoC$: the Cartan field plays the
+part of the Goldstone field in a Higgs mechanism (Sec.~\ref{sec:breaking} explains these terms).
+
+\emph{The full covariant derivative.} The derivative~\eqref{eq:Dmu} contains the gauge field of
+$\SLtwoC$ and those of the compact group. The gauge field of the translations enters through the
+tetrad: the derivative with a frame index is
+\begin{equation}
+\mathcal{D}_I\Psi=\mathfrak{e}_I{}^\mu\,\mathcal{D}_\mu\Psi ,
+\label{eq:DI}
+\end{equation}
+with the inverse of the tetrad~\eqref{eq:tetrad}. It contains every gauge field of the theory: the
+connection of $\SLtwoC$ (in $\Omega_\mu$ and in the tetrad) and the three gauge fields of $\GXXX$
+($\mathfrak{b}$ in the tetrad, $\mathcal{Y}$ and $\mathcal{B}$ in $\mathcal{A}_\mu$). Its covariance
+under the whole local gauge group (check C8, in exact arithmetic with random fields): under a local
+translation it does not change; under a simultaneous local transformation of $\SLtwoC$, $\SUI$ and
+$\UN$ it transforms as a spinor, an isospinor and a frame covector,
+\begin{equation}
+\mathcal{D}'_I\Psi'=(\mathsf{L}^{-1})^J{}_I\,(\mathsf{S}\otimes\mathsf{U})\,\mathcal{D}_J\Psi ,
+\end{equation}
+and the Dirac operator is covariant,
+$\gamma^I\mathcal{D}'_I\Psi'=(\mathsf{S}\otimes\mathsf{U})\gamma^I\mathcal{D}_I\Psi$.
+
+\emph{The commutator.}
+\begin{equation}
+\begin{aligned}
+{}[\mathcal{D}_\mu,\mathcal{D}_\nu]\Psi&=\Big(\tfrac14R_{IJ\mu\nu}\,\gamma^I\gamma^J\otimes1_2\\
+&\qquad-i\gI\,\mathcal{Y}^\iota_{\mu\nu}T^\iota_{\mathrm{I}}-i\gN\,\mathcal{B}_{\mu\nu}\Big)\Psi ,\\
+R^I{}_{J\mu\nu}&=\partial_\mu\omega^I{}_{J\nu}-\partial_\nu\omega^I{}_{J\mu}\\
+&\quad+\omega^I{}_{K\mu}\omega^K{}_{J\nu}-\omega^I{}_{K\nu}\omega^K{}_{J\mu}
+\end{aligned}
+\label{eq:curvature}
+\end{equation}
+(check C4, for an arbitrary spin connection). Each gauge group contributes its field strength; for
+$\SLtwoC$ it is the \emph{curvature}. The Riemann tensor is
+$R^\rho{}_{\kappa\mu\nu}=\mathfrak{e}_I{}^\rho\mathfrak{e}^J{}_\kappa R^I{}_{J\mu\nu}$, the Ricci tensor
+$R_{\kappa\nu}=R^\rho{}_{\kappa\rho\nu}$ and the scalar curvature $R=g^{\kappa\nu}R_{\kappa\nu}$.
+
+\subsection{The field equation and the square of the Dirac operator}
+
+The action of the dark sector in a gravitational field is
+$\int d^4x\,|\mathfrak{e}|\,\mathcal{L}_{\mathrm{dark}}$, with $|\mathfrak{e}|=\det(\mathfrak{e}^I{}_\mu)$ and
+\begin{equation}
+\begin{aligned}
+\mathcal{L}_{\mathrm{dark}}={}&\frac{i}{2}\Big[\bar\Psi\gamma^\mu\mathcal{D}_\mu\Psi-(\mathcal{D}_\mu\bar\Psi)\gamma^\mu\Psi\Big]-\Vds\\
+&-\tfrac14\mathcal{Y}^\iota_{\mu\nu}\mathcal{Y}^{\iota\,\mu\nu}-\tfrac14\mathcal{B}_{\mu\nu}\mathcal{B}^{\mu\nu},
+\end{aligned}
+\label{eq:Ldark}
+\end{equation}
+where $\mathcal{D}_\mu\bar\Psi=\partial_\mu\bar\Psi-\bar\Psi(\Omega_\mu\otimes1_2)+i\bar\Psi(1_4\otimes\mathcal{A}_\mu)$.
+Gravity enters in exactly three places: the factor $|\mathfrak{e}|$, the tetrad in $\gamma^\mu$ and in
+the raised indices, and the spin connection in $\mathcal{D}_\mu$. There is no other coupling: the
+dark spinor feels gravity as every other field does. Varying $\bar\Psi$, for zero torsion,
+\begin{equation}
+i\gamma^\mu\mathcal{D}_\mu\Psi-\frac{\partial\Vds}{\partial\bar\Psi}=0 .
+\label{eq:fieldeq}
+\end{equation}
+For zero torsion the square of the Dirac operator is
+\begin{equation}
+\begin{aligned}
+(\gamma^\mu\mathcal{D}_\mu)^2\Psi={}&g^{\mu\nu}\nabla_\mu\mathcal{D}_\nu\Psi-\frac{R}{4}\Psi\\
+&-\frac{i}{2}\gamma^\mu\gamma^\nu\big(\gI\mathcal{Y}^\iota_{\mu\nu}T^\iota_{\mathrm{I}}+\gN\mathcal{B}_{\mu\nu}\big)\Psi ,
+\end{aligned}
+\label{eq:square}
+\end{equation}
+where $\nabla_\mu\mathcal{D}_\nu\Psi=\mathcal{D}_\mu(\mathcal{D}_\nu\Psi)-\Gamma^\lambda{}_{\nu\mu}\mathcal{D}_\lambda\Psi$
+is the second covariant derivative. (\emph{Derivation.} Split
+$\gamma^\mu\gamma^\nu=g^{\mu\nu}+\tfrac12[\gamma^\mu,\gamma^\nu]$; the antisymmetric part picks out the
+commutator~\eqref{eq:curvature}, whose gravitational part is
+$\tfrac18R_{\rho\kappa\mu\nu}\gamma^\mu\gamma^\nu\gamma^\rho\gamma^\kappa$, and for any tensor with the
+symmetries of a Riemann tensor $\gamma^\mu\gamma^\nu\gamma^\rho\gamma^\kappa R_{\mu\nu\rho\kappa}=-2R$;
+check C5, and directly in two space-times, checks M2A and M2B.) A dark spinor of mass $m$ in a
+gravitational field alone therefore obeys the Klein-Gordon equation with one extra term,
+$(g^{\mu\nu}\nabla_\mu\mathcal{D}_\nu+m^2-\tfrac14R)\psi=0$. The term $-R/4$ has no free coefficient.
+
+\subsection{The energy-momentum tensor and Einstein's equations}
+
+The energy-momentum tensor is the response of the matter action to a change of the metric. For the
+dark spinor, with zero torsion,
+\begin{equation}
+\begin{aligned}
+\Theta_{\mu\nu}={}&\frac{i}{4}\Big[\bar\Psi\gamma_\mu\mathcal{D}_\nu\Psi+\bar\Psi\gamma_\nu\mathcal{D}_\mu\Psi\\
+&\quad-(\mathcal{D}_\mu\bar\Psi)\gamma_\nu\Psi-(\mathcal{D}_\nu\bar\Psi)\gamma_\mu\Psi\Big]
+-g_{\mu\nu}\,\mathcal{L}_\Psi ,
+\end{aligned}
+\label{eq:Theta}
+\end{equation}
+where $\mathcal{L}_\Psi$ is the first line of Eq.~\eqref{eq:Ldark}. (We write $\Theta_{\mu\nu}$ because
+the letter $T$ denotes the generators of dark isospin.) This is the standard symmetric tensor of a
+Dirac field with the potential added; we verified it for a field that depends on time only, in the
+expanding universe of Sec.~\ref{sec:gravitating} (checks M4, M4b). The action of gravity and matter,
+and the field equations that follow, are
+\begin{equation}
+\begin{aligned}
+\text{action}&=\int d^4x\,|\mathfrak{e}|\Big[-\frac{1}{2\kE}R+\mathcal{L}_{\mathrm{matter}}\Big],\\
+R_{\mu\nu}-\tfrac12g_{\mu\nu}R&=\kE\,\Theta_{\mu\nu} ,
+\end{aligned}
+\label{eq:einstein}
+\end{equation}
+with $\kE=8\pi\GN$ and Newton's constant $\GN$; the Planck mass is $\MPl=\GN^{-1/2}$ and the reduced
+Planck mass $\MPlbar=\kE^{-1/2}$. The signs are those of the convention of Landau and
+Lifshitz~\cite{LandauLifshitz} for the signature $(+,-,-,-)$; we anchored them by program: the
+curvature of the expanding universe of Sec.~\ref{sec:gravitating} is
+$R=-6(\ddot a_{\mathrm{FL}}/a_{\mathrm{FL}}+H_{\mathrm{FL}}^2)$, and the action gives
+$3H_{\mathrm{FL}}^2=\kE\rho_{\mathrm{E}}$ with a positive energy density (checks T0a, T0b, M1A). In
+this paper the gravitational field is an ordinary field, and $\Theta_{\mu\nu}$ stands for the
+expectation value of the operator~\eqref{eq:Theta} in the quantum state of the dark sector. This
+is \emph{semi-classical gravity}.
+
+\subsection{Torsion}
+\label{sec:torsion}
+
+In a gauge theory with a Lagrangian the spin connection is an independent field and is determined by
+its own field equation. Write it as the connection $\omega^{\mathrm{LC}}_{IJ\mu}(\mathfrak{e})$ that
+the tetrad alone determines when the torsion vanishes, plus a remainder, the \emph{contortion}
+$\mathfrak{K}_{IJK}=-\mathfrak{K}_{JIK}$:
+\begin{equation}
+\omega_{IJ\mu}=\omega^{\mathrm{LC}}_{IJ\mu}(\mathfrak{e})+\mathfrak{K}_{IJK}\,\mathfrak{e}^K{}_\mu .
+\end{equation}
+Three facts, each verified by exact computer algebra, determine it.
+
+(i)~\emph{A Dirac field feels only the totally antisymmetric part of the spin connection.} The part
+of~\eqref{eq:Ldark} that contains $\omega$ is $\tfrac{i}{2}\bar\Psi\{\gamma^K,\Omega_K\}\Psi$, and
+$\tfrac{i}{2}\{\gamma^K,\Omega_K\}=-\tfrac14\varepsilon_{\mathrm{LC}}^{IJKL}\omega_{IJK}\gamma_L\gch$,
+where $\varepsilon_{\mathrm{LC}}^{IJKL}$ is the totally antisymmetric symbol with
+$\varepsilon_{\mathrm{LC}}^{0123}=+1$ (checks T1, T2). Hence the Lagrangian contains
+\begin{equation}
+-\tfrac14\,\varepsilon_{\mathrm{LC}}^{IJKL}\,\mathfrak{K}_{IJK}\,\mathcal{J}_{\mathrm{ax}\,L},\qquad
+\Jax^I=\bar\Psi\,(\gamma^I\gch\otimes1_2)\,\Psi :
+\end{equation}
+the source of torsion is the \emph{axial current} $\Jax^I$ of the dark spinor.
+
+(ii)~\emph{The curvature contains the contortion quadratically and without derivatives}, apart from
+a total derivative; for a totally antisymmetric contortion the scalar curvature changes by
+$-\mathfrak{K}_{IJK}\mathfrak{K}^{IJK}$ (checks T3a, T3b).
+
+(iii)~\emph{The field equation of the contortion is therefore algebraic.} The $24$ equations have
+exactly one solution (checks T4, T5b):
+\begin{equation}
+\mathfrak{K}_{IJK}=\frac{\kE}{4}\,\varepsilon_{\mathrm{LC}\,IJKL}\,\Jax^L .
+\end{equation}
+The torsion is totally antisymmetric, it is proportional to the axial current, and it vanishes where
+there is no dark spinor: it does not propagate.
+
+Putting the solution back into the Lagrangian leaves Einstein's theory without torsion plus one new
+term (check T5):
+\begin{equation}
+\mathcal{L}_{\mathrm{torsion}}=+\frac{3}{16}\,\kE\,\JaxJax .
+\label{eq:contact}
+\end{equation}
+It is a \emph{contact interaction}, four fields at one point, with a coupling fixed by Newton's
+constant; the field equation~\eqref{eq:fieldeq} acquires the term
+$+\tfrac38\kE\,\Jax^I(\gamma_I\gch\otimes1_2)\Psi$. The coefficient $\tfrac{3}{16}$ is that of Hehl
+and Datta~\cite{HehlDatta1971}. \emph{The sign was derived here by program for the conventions of
+this paper}; in the literature it depends on conventions. In units of the cutoff the coupling is
+$\tfrac{3}{16}\kE\kmax^2=\tfrac{3\pi}{2}(\kmax/\MPl)^2=\gqnum{torsioncoef}{f2}\,(\kmax/\MPl)^2$: it is
+negligible unless the cutoff of the dark sector is of the order of the Planck mass. Its consequences
+for the vacuum energy and for the pairing are worked out in Secs.~\ref{sec:zeugon}
+and~\ref{sec:dark}.
+
+\subsection{What is established in this section}
+
+By exact or symbolic computation ($\gqnum{nckgravity}{i0}$ checks): the spinor connection and its
+law; its identity with Lord's connection; the covariance of the derivative under the three local
+groups; the tetrad as the gauge field of the translations; the semidirect-product structure
+\eqref{eq:GXXX}; the covariance of the full derivative~\eqref{eq:DI}; the commutator; the square of
+the Dirac operator; the elimination of torsion, with the coefficient and the sign of the contact
+term. Taken from the literature: the general formula~\eqref{eq:Theta}, verified here only for a
+homogeneous field.

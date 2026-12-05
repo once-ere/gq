@@ -822,8 +822,8 @@ Execution record of the program `gravity_flrw_wolfram`:
 program         gravity_flrw_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/check_gravity_flrw.wls
-started (UTC)   2026-12-05T05:29:28Z
-run time        2 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T07:05:39Z
+run time        1 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    6
 output sha256   c462aff1e5848f47cfb3f53aceda2c606ceb5a783d3d83ed3a3eec1aeabe1afc
@@ -1080,7 +1080,7 @@ Execution record of the program `gravity_coupling_wolfram`:
 program         gravity_coupling_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/check_gravity_coupling.wls
-started (UTC)   2026-12-05T05:29:30Z
+started (UTC)   2026-12-05T07:05:40Z
 run time        3 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    12
@@ -1288,7 +1288,7 @@ Execution record of the program `gravity_metrics_wolfram`:
 program         gravity_metrics_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/check_gravity_metrics.wls
-started (UTC)   2026-12-05T05:29:33Z
+started (UTC)   2026-12-05T07:05:43Z
 run time        2 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    10
@@ -1507,8 +1507,8 @@ Execution record of the program `torsion_wolfram`:
 program         torsion_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/check_torsion.wls
-started (UTC)   2026-12-05T05:29:35Z
-run time        2 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T07:05:45Z
+run time        1 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    14
 output sha256   4f5cd05bc42a46b8b32e5035b16c6b17bf204b8d364579d6cc27dba22435c07b
@@ -2188,8 +2188,8 @@ Execution record of the program `gravity_rust`:
 program         gravity_rust
 language        Rust
 command         cd code/rust/gravity && timeout -k 10 360 cargo run --release -q
-started (UTC)   2026-12-05T05:29:37Z
-run time        3 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T07:05:46Z
+run time        4 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    85
 output sha256   5e50d9ad1de5f7487d517d4706dc4eb9b8ab694da845a923f98f96060fcdf42b
@@ -2631,8 +2631,8 @@ Execution record of the program `gravity_python`:
 program         gravity_python
 language        Python
 command         timeout -k 10 360 python3 code/python/gravity.py
-started (UTC)   2026-12-05T05:29:40Z
-run time        3 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T07:05:50Z
+run time        2 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    54
 output sha256   09fca6654e49176e0d68f6298db0d2b7c6a5fff72450b106da48f0748a6a44da
@@ -2890,8 +2890,8 @@ Execution record of the program `gravity_wolfram`:
 program         gravity_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/gravity.wls
-started (UTC)   2026-12-05T05:29:43Z
-run time        7 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T07:05:52Z
+run time        6 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    28
 output sha256   96d70f05b3e6bbe3dda259afde4b217366accdeb9b794e7af96942271a39485c

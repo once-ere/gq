@@ -1,0 +1,575 @@
+% =============================================================================
+%  Toward Quantum Gravity -- source, part 4: Section VIII (the effective
+%  Lagrangians and the motion of the pair field), Section IX (the gauge bosons
+%  in the superfluid and the strength of the pairing), Section X (the
+%  gravitating condensate).
+% =============================================================================
+
+% =============================================================================
+\section{The effective Lagrangians and the motion of the pair field}
+\label{sec:dynamics}
+% =============================================================================
+
+\subsection{The effective Lagrangians and their kinetic and potential parts}
+
+Write the pair field as $\Delta(x)=|\Delta(x)|\,e^{i\varphi_\Delta(x)}$. For each of the three methods X
+(HS, CJT, KS) the effective Lagrangian of the superfluid, to second order in slow changes, is
+\begin{equation}
+\mathcal{L}^{\mathrm{X}}=\mathcal{L}^{\mathrm{X}}_{\mathrm{kin}}+\mathcal{L}^{\mathrm{X}}_{\mathrm{pot}},\qquad
+\mathcal{L}^{\mathrm{X}}_{\mathrm{pot}}=-V^{\mathrm{X}}_{\mathrm{eff}}(|\Delta|),
+\end{equation}
+\begin{equation}
+\begin{aligned}
+\mathcal{L}^{\mathrm{X}}_{\mathrm{kin}}={}&\tfrac12\,\mathsf{Z}_{\mathrm{amp}}\,(\partial_t|\Delta|)^2
++\Delta_0^2\,\mathsf{J}(0)\,(\partial_t\varphi_\Delta)^2\\
+&-2\Delta_0\,\mathsf{X}(0)\,\delta|\Delta|\,\partial_t\varphi_\Delta
+-\frac{\nN}{2\muN}\Big(\frac{\nabla\varphi_\Delta}{2}\Big)^2 ,
+\end{aligned}
+\label{eq:Lkin}
+\end{equation}
+with $\delta|\Delta|=|\Delta|-\Delta_0$ and three numbers $\mathsf{Z}_{\mathrm{amp}}$,
+$\mathsf{J}(0)$, $\mathsf{X}(0)$ that are defined and computed below. The \emph{potential part} is
+the effective potential of Sec.~\ref{sec:superfluid}; it differs between the methods away from its
+minimum and agrees at it. The \emph{kinetic part} is the same for the three methods, because at this
+order they are formulations of one mean-field theory. The rest of this section derives
+Eq.~\eqref{eq:Lkin} and shows where it fails.
+
+\emph{The phase.} A pair has dark fermion number two, so a rotation of the phase,
+$\varphi_\Delta\to\varphi_\Delta+2\alpha_{\mathrm{g}}$, is a transformation of $\UN$, and a phase that
+changes in time acts like a shift of the chemical potential,
+$\muN\to\muN-\tfrac12\partial_t\varphi_\Delta$. Lorentz invariance then fixes the Lagrangian of a slowly
+varying phase to be the pressure $P_{\mathrm{E}}$ of the superfluid evaluated at the invariant
+$[(\muN-\tfrac12\partial_t\varphi_\Delta)^2-(\tfrac12\nabla\varphi_\Delta)^2]^{1/2}$~\cite{Son2002}.
+Expanding to second order with $dP_{\mathrm{E}}/d\muN=\nN$, and with the amplitude at its
+equilibrium value for the given phase, gives
+\begin{equation}
+\mathcal{L}_{\mathrm{phase}}=\frac12\frac{d\nN}{d\muN}\Big(\frac{\partial_t\varphi_\Delta}{2}\Big)^2-\frac{\nN}{2\muN}\Big(\frac{\nabla\varphi_\Delta}{2}\Big)^2 .
+\label{eq:Lphase}
+\end{equation}
+Its field equation is a wave equation for the \emph{phase mode}, the Goldstone mode of the second
+symmetry breaking and the sound wave of the superfluid, with the speed
+\begin{equation}
+c_{\mathrm{s}}^2=\frac{\nN}{\muN\,d\nN/d\muN}=\gqnum{cstwo}{f4},\qquad c_{\mathrm{s}}=\gqnum{cs}{f3}
+\end{equation}
+in units of the speed of light. The two coefficients are
+$\tfrac18d\nN/d\muN=\gqnum{stiffT}{e3}\,\kmax^2$ and $\nN/(8\muN)=\gqnum{stiffX}{e3}\,\kmax^2$.
+
+\subsection{The field equation of the pair field in time}
+
+\emph{Pair states and pseudospins.} For each momentum there are two kinds of pairs: a pair of
+particles, with the energy $2(\epsilon_k-\muN)$ and dark fermion number $+2$, and a pair of
+antiparticles, with the energy $2(\epsilon_k+\muN)$ and dark fermion number $-2$. Let $\ell$ label a
+\emph{pair state}: a momentum of the grid on which the momentum integral is evaluated, together with
+the kind of pair. A pair state is either empty or filled; such a two-state system is a spin
+one-half. Following Anderson~\cite{Anderson1958} define for each $\ell$ a \emph{pseudospin}
+$\vec{\mathsf{s}}_\ell=(\mathsf{s}^x_\ell,\mathsf{s}^y_\ell,\mathsf{s}^z_\ell)$, a vector of length
+$\tfrac12$, by
+\begin{equation}
+\begin{aligned}
+\mathsf{s}^x_\ell-i\,\mathsf{s}^y_\ell&=\text{the pair amplitude of the state }\ell,\\
+\mathsf{s}^z_\ell&=\begin{cases}(\text{occupation})-\tfrac12&\text{(particles)},\\[2pt]
+\tfrac12-(\text{occupation})&\text{(antiparticles)},\end{cases}\\
+\xi_\ell&=\begin{cases}\epsilon_k-\muN&\text{(particles)},\\[2pt]
+-(\epsilon_k+\muN)&\text{(antiparticles)}.\end{cases}
+\end{aligned}
+\label{eq:pseudospin}
+\end{equation}
+The opposite definition for antiparticles is forced by the dark fermion number: creating a pair of
+antiparticles lowers it by two, exactly as removing a pair of particles does, so only with this
+definition do both kinds of pairs enter the pair field in the same way. Let $\mathsf{w}_\ell$ be
+the weight of the state $\ell$ in a sum over pair states, chosen so that a sum
+$\sum_\ell\mathsf{w}_\ell(\dots)$ over the pair states is twice the integral $\int_k$ of the same
+quantity over both kinds of pairs (the factor two counts the two spin orders of a pair).
+
+\emph{The equations.} In the mean field the energy is
+$\sum_\ell\mathsf{w}_\ell\,2\xi_\ell\mathsf{s}^z_\ell-|\Delta|^2/\Gpair$, the pair field
+$\Delta=\Delta_1+i\Delta_2$ is
+\begin{equation}
+\Delta_1=\Gpair\sum_\ell\mathsf{w}_\ell\,\mathsf{s}^x_\ell,\qquad
+\Delta_2=-\Gpair\sum_\ell\mathsf{w}_\ell\,\mathsf{s}^y_\ell ,
+\label{eq:Deltasum}
+\end{equation}
+and each pseudospin turns about its own vector $\vec{\mathsf{b}}_\ell$:
+\begin{equation}
+\frac{d\vec{\mathsf{s}}_\ell}{dt}=\vec{\mathsf{s}}_\ell\times\vec{\mathsf{b}}_\ell,\qquad
+\vec{\mathsf{b}}_\ell=(2\Delta_1,\,-2\Delta_2,\,-2\xi_\ell) .
+\label{eq:eom}
+\end{equation}
+Equations~\eqref{eq:Deltasum} and~\eqref{eq:eom} are a closed system: \emph{the field equation of a
+uniform pair field in time}, exact in the mean field. It is not a differential equation for
+$\Delta(t)$ alone; the pair field at one time depends on the whole earlier history of all the pairs,
+which the pseudospins carry. It conserves the length of every pseudospin and the dark fermion number
+(check L1).
+
+\emph{The static case.} The pseudospins do not move if each is parallel to its vector,
+$\vec{\mathsf{s}}_\ell=(\Delta_0/(2E_\ell),0,-\xi_\ell/(2E_\ell))$ with
+$E_\ell=\sqrt{\xi_\ell^2+\Delta_0^2}$, and then Eq.~\eqref{eq:Deltasum} reads
+$1/\Gpair=\sum_\ell\mathsf{w}_\ell/(2E_\ell)$, which is the gap equation~\eqref{eq:gap}. \emph{The static
+field equation is the gap equation}, the condition
+$dV^{\mathrm{X}}_{\mathrm{eff}}/d|\Delta|=0$ of each of the three methods.
+
+\subsection{The linear field equation, and the amplitude mode}
+
+Let the pair field differ from its ground-state value by a small amount,
+$\Delta=\Delta_0+\delta\Delta_1+i\,\delta\Delta_2$, oscillating with the frequency $\omega_{\mathrm{osc}}$.
+To first order $\delta\Delta_1$ is a change of the size of the pair field (the \emph{amplitude
+channel}) and $\delta\Delta_2=\Delta_0\,\delta\varphi_\Delta$ a change of its phase (the \emph{phase
+channel}). Linearizing Eq.~\eqref{eq:eom} and using the gap equation (checks L3, L4) gives
+\begin{equation}
+\begin{aligned}
+\mathsf{K}_{11}\,\delta\Delta_1+\mathsf{K}_{12}\,\delta\Delta_2&=0,\\
+-\mathsf{K}_{12}\,\delta\Delta_1+\mathsf{K}_{22}\,\delta\Delta_2&=0,
+\end{aligned}
+\end{equation}
+\begin{equation}
+\mathsf{K}_{11}=(4\Delta_0^2-\omega_{\mathrm{osc}}^2)\,\mathsf{J},\quad
+\mathsf{K}_{22}=-\omega_{\mathrm{osc}}^2\,\mathsf{J},\quad
+\mathsf{K}_{12}=-i\,\omega_{\mathrm{osc}}\,\mathsf{X},
+\label{eq:kernels}
+\end{equation}
+\begin{equation}
+\begin{aligned}
+\mathsf{J}(\omega_{\mathrm{osc}})&=\sum_\ell\frac{\mathsf{w}_\ell}{2E_\ell\,(4E_\ell^2-\omega_{\mathrm{osc}}^2)},\\
+\mathsf{X}(\omega_{\mathrm{osc}})&=\sum_\ell\frac{\mathsf{w}_\ell\,\xi_\ell}{E_\ell\,(4E_\ell^2-\omega_{\mathrm{osc}}^2)} .
+\end{aligned}
+\end{equation}
+A \emph{collective mode} is a frequency at which these equations have a solution. Three things can
+be read off.
+
+(i)~The phase channel alone has its solution at $\omega_{\mathrm{osc}}=0$: a uniform rotation of
+the phase costs nothing. This is the Goldstone mode.
+
+(ii)~The amplitude channel alone has its zero \emph{exactly at} $\omega_{\mathrm{osc}}=2\Delta_0$,
+because $\mathsf{J}$ is positive below that frequency. Twice the gap is the \emph{pair-breaking
+threshold}, the smallest energy at which a disturbance can break a pair: the \emph{amplitude mode}~\cite{LittlewoodVarma1982} of
+the superfluid, the oscillation of the size of its pair field, sits at the edge of the continuum of
+broken pairs. It is not a sharp oscillation; $\mathsf{K}_{11}$ vanishes at the threshold like a square
+root (numerically $\mathsf{K}_{11}(\omega_{\mathrm{osc}})/\mathsf{K}_{11}(0)$ divided by
+$[1-\omega_{\mathrm{osc}}^2/(4\Delta_0^2)]^{1/2}$ is $\gqnum{sqrtA}{f2}$, $\gqnum{sqrtB}{f2}$,
+$\gqnum{sqrtC}{f2}$ at $\gqnum{thrA}{f2}$, $\gqnum{thrB}{f3}$, $\gqnum{thrC}{f4}$ of the threshold).
+
+(iii)~The two channels are coupled by $\mathsf{X}$, which would vanish if the pair states were
+distributed symmetrically about the Fermi surface. Here they are not:
+$\mathsf{X}(0)^2/(4\Delta_0^2\mathsf{J}(0)^2)=\gqnum{mixing}{f3}$. With the coupling the two equations
+have a solution only if
+$\omega_{\mathrm{osc}}^2[(4\Delta_0^2-\omega_{\mathrm{osc}}^2)\mathsf{J}^2+\mathsf{X}^2]=0$, and the
+bracket is positive below the threshold: the only true mode below $2\Delta_0$ is the phase mode.
+
+\emph{A check of the whole construction.} Eliminating the amplitude at low frequency gives the
+kinetic coefficient of the phase, $\Delta_0^2\mathsf{J}(0)+\mathsf{X}(0)^2/(4\mathsf{J}(0))$ per unit of
+$(\partial_t\varphi_\Delta)^2$; by Eq.~\eqref{eq:Lphase} it must equal $\tfrac18d\nN/d\muN$. Computed
+independently, the two are $\gqnum{phasekin}{f10}$ and $\gqnum{stiffT}{f10}$; they agree to
+$\gqnum{phasekinrel}{e1}$. (With the opposite sign for antiparticles in
+Eq.~\eqref{eq:pseudospin} the two numbers do not agree; this check exposed that error in a first
+version of our programs.)
+
+\emph{The kinetic term of the amplitude.} At low frequency
+$\mathsf{K}_{11}=\tfrac12V''_{\mathrm{eff}}-\tfrac12\mathsf{Z}_{\mathrm{amp}}\,\omega_{\mathrm{osc}}^2+\dots$ with
+\begin{equation}
+\tfrac12V''_{\mathrm{eff}}=\Delta_0^2\sum_\ell\frac{\mathsf{w}_\ell}{2E_\ell^3},\qquad
+\mathsf{Z}_{\mathrm{amp}}=\sum_\ell\frac{\mathsf{w}_\ell\,\xi_\ell^2}{4E_\ell^5},
+\end{equation}
+where $V''_{\mathrm{eff}}$ is the curvature (the second derivative with respect to $|\Delta|$) of
+the effective potential at its minimum, the same for the three
+methods (checks L5, L6). For a slowly changing amplitude this is the field equation of the local
+Lagrangian $\tfrac12\mathsf{Z}_{\mathrm{amp}}(\partial_t|\Delta|)^2-V^{\mathrm{X}}_{\mathrm{eff}}(|\Delta|)$,
+which gives the first term of Eq.~\eqref{eq:Lkin}; the second and third terms are the low-frequency
+forms of $\mathsf{K}_{22}$ and $\mathsf{K}_{12}$, and the Euler-Lagrange equations of
+Eq.~\eqref{eq:Lkin} are the linear field equations with the low-frequency kernels (check L10, which
+also fixes the sign of the third term). For the benchmark,
+\begin{equation}
+\begin{aligned}
+\tfrac12V''_{\mathrm{eff}}&=\gqnum{halfVpp}{f6}\,\kmax^2,&\mathsf{Z}_{\mathrm{amp}}&=\gqnum{Zamp}{f4},\\
+\mathsf{J}(0)&=\gqnum{Jzero}{f5},&\mathsf{X}(0)&=\gqnum{Xzero}{+f6}\,\kmax .
+\end{aligned}
+\end{equation}
+The third term of Eq.~\eqref{eq:Lkin} says that a phase that turns in time changes the size of the
+pair field, which is the statement that the gap depends on the chemical potential:
+$d\Delta_0/d\muN=\mathsf{X}(0)/(2\Delta_0\mathsf{J}(0))$. Computed from the kernels and, independently,
+from the gap equation at two neighbouring chemical potentials, this derivative is
+$\gqnum{dgapdmuK}{f8}$ and $\gqnum{dgapdmuG}{f8}$.
+
+\emph{A local Lagrangian gives the wrong amplitude mode.} The local Lagrangian would let the
+amplitude oscillate at the frequency $\sqrt{V''_{\mathrm{eff}}/\mathsf{Z}_{\mathrm{amp}}}=\gqnum{freqlocalgap}{f2}\,\Delta_0$;
+the exact kernel has its zero at $2\Delta_0$ (Fig.~\ref{fig:kernel}). This is not a defect of the
+numbers: for a constant density of states the two sums can be done by hand, and the ratio is
+$\sqrt{12}$ for every weak coupling (check L7). The kernel is not a smooth function of the frequency
+near the threshold, so a power series in the frequency, which is what a local Lagrangian is, cannot
+reach it. \emph{The kinetic term of the amplitude in Eq.~\eqref{eq:Lkin} is correct for changes that
+are slow compared with $1/\Delta_0$, and for nothing else.} The reduced pairing interaction contains
+only pairs of zero total momentum, so it defines no gradient term of the amplitude; none is given.
+
+\begin{figure}
+\includegraphics[width=\columnwidth]{figures/ms_amplitude_kernel.pdf}
+\caption{\label{fig:kernel}The kernel $\mathsf{K}_{11}$ of the amplitude channel as a function of the
+frequency, in units of its value at zero frequency. Solid: the exact kernel~\eqref{eq:kernels}; it
+falls to zero at twice the gap (the dot), the pair-breaking threshold. Dashed: the kernel of the
+local Lagrangian; it agrees at low frequency and reaches zero only at $\gqnum{localoverexact}{f2}$
+times the threshold.}
+\end{figure}
+
+\subsection{The motion after a small disturbance}
+
+The field equation~\eqref{eq:eom} can be solved directly. At $t=0$ the system is in the ground state
+that belongs to the coupling $\gqnum{Gi}{f1}/\kmax^2$, and from then on it moves with the benchmark
+coupling; the gap that belongs to the new coupling is $\gqnum{gapratio}{p1}$ per cent larger than
+the gap at the start. We use $800$ momenta and two kinds of pairs each, and integrate with the
+second-order backward differentiation formula; the step is solved exactly for each pseudospin and by
+Newton's method for the pair field; every run is made with two step sizes and extrapolated, with an
+estimated error of $\gqnum{quencherr}{e1}\,\kmax$ in $|\Delta(t)|$. A smaller system is integrated by three
+programs with three different methods (backward differentiation, the trapezoidal rule, and the
+solver IDA of the SUNDIALS library~\cite{SUNDIALS2005}); they agree to $\gqnum{smallmax}{e1}$.
+
+The result (Fig.~\ref{fig:quench}): the pair field does not settle at the gap of the new coupling.
+It oscillates about the slightly smaller value $\Delta_\infty=\gqnum{gapinf}{f6}\,\kmax$
+($\gqnum{gapinfrel}{ap2}$ per cent below the new gap); the frequency of the oscillation is
+$\gqnum{freqBrel}{f5}$ times $2\Delta_\infty$ at late times; and the oscillation dies away like a power
+of the time, $t^{-\gqnum{decaypower}{f4}}$, not exponentially. The frequency is the
+pair-breaking threshold, the place of the amplitude mode found above, and not the frequency of the
+local Lagrangian; the decay like $t^{-1/2}$ is the mark of the square-root singularity at the
+threshold: the pairs near the Fermi surface, each oscillating at its own frequency $2E_\ell$, slowly
+fall out of step. These features are known for superconductors after a sudden small
+change~\cite{VolkovKogan1974,BarankovLevitovSpivak2004,YuzbashyanTsyplyatyevAltshuler2006}; here
+they are established for the present model by direct computation.
+
+\begin{figure}
+\includegraphics[width=\columnwidth]{figures/ms_gap_oscillation.pdf}
+\caption{\label{fig:quench}The size of the pair field after the pairing coupling is changed from
+$\gqnum{Gi}{f1}$ to $\gqnum{Gf}{i0}$ (units of $1/\kmax^2$) at time zero. The pair field oscillates
+about a value slightly below the gap of the new coupling (dotted line), at twice that value, and the
+oscillation dies away like $t^{-1/2}$ (dashed lines). The fine ripples at the very beginning are the
+pairs of antiparticles, which respond at a much higher frequency.}
+\end{figure}
+
+\subsection{What is established in this section}
+
+By exact computation (checks L1 to L10): the conservation laws; the linear response and the three
+kernels; the expansions that give $V''_{\mathrm{eff}}$ and $\mathsf{Z}_{\mathrm{amp}}$; the Lagrangian~\eqref{eq:Lkin}
+with its signs. By agreeing programs: the benchmark numbers; the equality of the kinetic coefficient
+of the phase with its thermodynamic value; the motion of the small system. By one program with its
+own estimate of the error: the long run of Fig.~\ref{fig:quench}. Taken from the literature: the
+form~\eqref{eq:Lphase} of the Lagrangian of the phase. Not done: a pair field that varies in space;
+damping by collisions and by temperature.
+
+% =============================================================================
+\section{The gauge bosons in the superfluid, and the strength of the pairing}
+\label{sec:zeugon}
+% =============================================================================
+
+\subsection{The masses that the condensate gives to the gauge bosons}
+
+\emph{The boson of dark fermion number.} A pair has the charge $2\gN$ of the gauge field
+$\mathcal{B}_\mu$, so the phase of the pair field and the gauge field can enter only in the
+combination $\tfrac12\partial_\mu\varphi_\Delta-\gN\mathcal{B}_\mu$. Putting this into
+Eq.~\eqref{eq:Lphase} and choosing the gauge in which the phase is zero leaves (check L9)
+\begin{equation}
+\tfrac12\,\gN^2\,\frac{d\nN}{d\muN}\,\mathcal{B}_0^2-\tfrac12\,\gN^2\,\frac{\nN}{\muN}\,\vec{\mathcal{B}}^{\,2} :
+\end{equation}
+the condensate gives the gauge boson a mass, and the phase mode is absorbed, as in the Higgs
+mechanism. Because the superfluid singles out a rest frame, the mass is different for the electric
+and for the magnetic part of the field:
+\begin{equation}
+\begin{aligned}
+m_{\mathrm{el}}&=\gN\Big(\frac{d\nN}{d\muN}\Big)^{1/2}=\gqnum{mel}{f4}\,\gN\kmax,\\
+m_{\mathrm{mag}}&=\gN\Big(\frac{\nN}{\muN}\Big)^{1/2}=\gqnum{mmag}{f4}\,\gN\kmax .
+\end{aligned}
+\end{equation}
+The magnetic mass is the \emph{Meissner effect}: a magnetic field of $\mathcal{B}_\mu$ enters the
+superfluid only to the depth $1/m_{\mathrm{mag}}$. If $\gN\ne0$ the condensate is a superconductor
+for the charge of dark fermion number; in the limit $\gN\to0$ it is a superfluid with a massless
+phase mode. Section~\ref{sec:dark} shows that $\gN$ must be extremely small.
+
+\emph{The zeugon.} The pair is made of a member $(+)$ and a member $(-)$ and has no zeugon charge.
+The condensate therefore gives the zeugon no mass: it stays massless at both stages of the symmetry
+breaking,
+\begin{equation}
+\SUI\times\UN\ \longrightarrow\ \Ucust\times\UN\ \longrightarrow\ \Ucust ,
+\end{equation}
+the first arrow by the order parameter $\Upsilon^\iota$ and the second by the pair field. In the
+unpaired gas the zeugon force is \emph{screened} (weakened at long range by the charges of the
+medium) at the distance $1/m_{\mathrm{D}}$, with
+\begin{equation}
+\begin{aligned}
+m_{\mathrm{D}}^2&=\frac{\gI^2}{4}\Big(\frac{d\nN}{d\muN}\Big)_{\mathrm{unpaired}}=\frac{\gI^2}{4}\,\frac{2\kF\muN}{\pi^2},\\
+m_{\mathrm{D}}&=\gqnum{mD}{f4}\,\gI\,\kmax .
+\end{aligned}
+\end{equation}
+
+\subsection{How strong is the pairing that the zeugon provides?}
+
+So far $\Gpair$ was a parameter. Here is what the exchange of one zeugon provides, in the simplest
+approximation. Between a member $(+)$ and a member $(-)$ at rest it gives the attractive potential
+$-(\gI^2/4)/(|\vec{k}-\vec{k}'|^2+m_{\mathrm{D}}^2)$ in momentum space ($\vec{k}-\vec{k}'$: the
+momentum transferred). For two
+particles on the Fermi surface the average over the scattering angle is
+$\ln(1+4\kF^2/m_{\mathrm{D}}^2)/(4\kF^2)$ (check L8). A contact potential $V_{\mathrm{c}}\,\delta^3(\vec{r})$ in the
+state of spin zero corresponds to the pairing coupling $-V_{\mathrm{c}}/2$ in Eq.~\eqref{eq:BCS}: written with
+the operator that removes a singlet pair at one point, the potential is $V_{\mathrm{c}}\int d^3x\,\hat S^\dagger\hat S$
+with $\hat S=(\hat\psi^{(-)}_\downarrow\hat\psi^{(+)}_\uparrow-\hat\psi^{(-)}_\uparrow\hat\psi^{(+)}_\downarrow)/\sqrt2$,
+and its part with zero total momentum of the pair is $\frac{V_{\mathrm{c}}}{2\Vol}\hat P^\dagger\hat P$. Therefore
+\begin{equation}
+\begin{aligned}
+G_{\mathcal{Z}}&=\frac{\gI^2}{32\,\kF^2}\,\ln\!\Big(1+\frac{4\kF^2}{m_{\mathrm{D}}^2}\Big),\\
+G_{\mathcal{Z}}&\le\frac{1}{2\,(d\nN/d\muN)_{\mathrm{unpaired}}}=\frac{\gqnum{GZmax}{f2}}{\kmax^2}
+\end{aligned}
+\label{eq:GZ}
+\end{equation}
+for every $\gI$; the bound exists because a larger coupling also screens more strongly. For a small
+coupling the gap equation~\eqref{eq:gap} takes the form
+\begin{equation}
+\frac{1}{\Gpair}=2\,\mathsf{D}_{\mathrm{F}}\,\ln\frac{\kmax}{\Delta_0}+C_{\mathrm{wc}},\qquad
+\mathsf{D}_{\mathrm{F}}=\frac{\kF\muN}{2\pi^2},
+\label{eq:weak}
+\end{equation}
+with the density of states $\mathsf{D}_{\mathrm{F}}=\gqnum{DF}{f6}\,\kmax^2$ of one fermion mode at the
+Fermi surface and the constant $C_{\mathrm{wc}}=\gqnum{Cwc}{f6}\,\kmax^2$ (it reproduces the full gap
+equation to $\gqnum{wcthree}{e1}$ at $\Gpair\kmax^2=3$). Table~\ref{tab:zeugon} and
+Fig.~\ref{fig:zeugon} give the result.
+
+\begin{table}
+\caption{\label{tab:zeugon}The pairing coupling $G_{\mathcal{Z}}$ that the exchange of one zeugon
+provides, Eq.~\eqref{eq:GZ}, and the gap that belongs to it, Eq.~\eqref{eq:weak}, at the benchmark
+density; $\alpha_{\mathcal{Z}}=\gI^2/(16\pi)$ is the strength of the zeugon force in the place where
+electrodynamics has the fine-structure constant.}
+\begin{ruledtabular}
+\begin{tabular}{lllll}
+$\gI$ & $\alpha_{\mathcal{Z}}$ & $m_{\mathrm{D}}/\kmax$ & $G_{\mathcal{Z}}\kmax^2$ & Gap$/\kmax$ \\
+\hline
+\gqtable{zeugon}
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\begin{figure}
+\includegraphics[width=\columnwidth]{figures/ms_zeugon_pairing.pdf}
+\caption{\label{fig:zeugon}The gap of the superfluid that the exchange of one zeugon provides, as a
+function of the gauge coupling of dark isospin (logarithmic scale, benchmark density), compared with
+the benchmark gap. For a weak coupling the gap is smaller than the benchmark by many powers of ten.}
+\end{figure}
+
+\emph{What this means.} The zeugon does what is asked of it: it attracts the two members of the
+doublet, and any attraction at a Fermi surface produces pairs and a gap. But in this approximation
+the gap is exponentially small for a weak coupling, $\gqnum{zgonegap}{e1}\,\kmax$ for $\gI=1$. The
+benchmark coupling $\Gpair\kmax^2=\gqnum{Gpair}{i0}$ is not reached by the exchange of one zeugon for
+any $\gI$ (the bound is $\gqnum{GZmax}{f2}$), and it is about $\gqnum{GZratio}{i0}$ times the value for
+$\gI=1$. \emph{The benchmark is a model of a strongly paired superfluid, not a consequence of weak
+zeugon exchange.} The estimate keeps only the static, screened part of the force, treats the dark
+spinors as slow (at the benchmark density their Fermi velocity is $\gqnum{vFermi}{f2}$), and replaces
+a force with a range by a contact coupling. The exchange of zeugons with magnetic polarization is not
+cut off by static screening, and in the analogous problem of dense quark matter this long-range part
+is known to raise the gap from the form $\exp(-\mathrm{const}/\gI^2)$ to the form $\exp(-\mathrm{const}'/\gI)$~\cite{Son1999}; so the
+true gap for a weak coupling is probably much larger than Table~\ref{tab:zeugon} says, though still
+small. A computation with the full zeugon propagator in the gap equation has not been done.
+
+\emph{Gravitation contributes to the pairing.} For slow particles the time component of the axial
+current vanishes and its space components are the spin density (check T7). The contact
+term~\eqref{eq:contact} then gives, between a member $(+)$ and a member $(-)$, the potential
+$+\tfrac38\kE\,\vec\sigma_{(+)}\cdot\vec\sigma_{(-)}\,\delta^3(\vec{r})$. The product of the two spins
+is $-3$ in the singlet and $+1$ in the triplet, so in the pair of spin zero torsion gives the
+\emph{attractive} contact potential $-\tfrac98\kE\,\delta^3(\vec{r})$, that is, the pairing coupling
+\begin{equation}
+\begin{aligned}
+G^{\mathrm{torsion}}_{\mathrm{pair}}&=\frac{9}{16}\,\kE=\frac{9\pi}{2\,\MPl^2},\\
+G^{\mathrm{torsion}}_{\mathrm{pair}}\,\kmax^2&=\gqnum{torsionpair}{f1}\,\Big(\frac{\kmax}{\MPl}\Big)^2 .
+\end{aligned}
+\label{eq:torsionpair}
+\end{equation}
+It is negligible for a low cutoff and reaches the benchmark value $\gqnum{Gpair}{i0}$ for
+$\kmax=\gqnum{torsioncut}{f2}\,\MPl$. This is an estimate (slow particles; a factor of order one is
+uncertain). Newtonian attraction also helps, in the proportion $(m_\star/\MPl)^2$ to the zeugon
+force, but it acts in every channel alike and does not select the pair of spin zero.
+
+\subsection{What is established in this section}
+
+By exact computation: the mass terms of $\mathcal{B}_\mu$ (check L9), the angular average (check
+L8), the spin structure of the torsion term (checks T5, T7). By the programs: the numbers of
+Table~\ref{tab:zeugon}. \emph{Estimates, not results:} the pairing strength from zeugon exchange and
+from torsion, and the gaps that follow. Argued, not computed: that the static screening of the
+zeugon disappears in the superfluid, where the two members of a pair cannot move apart without
+breaking the pair.
+
+% =============================================================================
+\section{The gravitating condensate}
+\label{sec:gravitating}
+% =============================================================================
+
+\subsection{The equation of state}
+
+The superfluid at zero temperature is a \emph{perfect fluid}: its energy-momentum tensor is
+$\Theta_{\mu\nu}=(\rho_{\mathrm{E}}+P_{\mathrm{E}})u_\mu u_\nu-P_{\mathrm{E}}g_{\mu\nu}$, with an energy
+density $\rho_{\mathrm{E}}$, a pressure $P_{\mathrm{E}}$ and a four-velocity $u^\mu$. (This follows from
+the Lagrangian of the phase in a curved space-time, the pressure evaluated at the local chemical
+potential $\tfrac12(g^{\mu\nu}\partial_\mu\varphi_\Delta\partial_\nu\varphi_\Delta)^{1/2}$, by varying the
+metric.) The \emph{equation of state} is the relation between pressure and energy density,
+\begin{equation}
+\begin{aligned}
+P_{\mathrm{E}}&=4\int_k\max(\muN-\epsilon_k,\,0)-V^{\mathrm{HS}}_{\mathrm{eff}}(\Delta_0),\\
+\nN&=\frac{dP_{\mathrm{E}}}{d\muN},\qquad\rho_{\mathrm{E}}=\muN\nN-P_{\mathrm{E}},\qquad
+w_{\mathrm{E}}=\frac{P_{\mathrm{E}}}{\rho_{\mathrm{E}}},
+\end{aligned}
+\label{eq:eos}
+\end{equation}
+with the gap $\Delta_0(\muN)$ from Eq.~\eqref{eq:gap} and the
+potential~\eqref{eq:VHS}. The first term of $P_{\mathrm{E}}$ is the pressure of the unpaired gas of
+the four fermion modes (two members, two spin states); the second is the condensation energy. The
+ratio $w_{\mathrm{E}}$ is positive and tends to zero when the fluid is dilute.
+
+\subsection{The expanding universe}
+
+The spatially flat universe of Friedmann, Lema\^{\i}tre, Robertson and Walker has the line element
+$ds^2=dt^2-a_{\mathrm{FL}}(t)^2(dx_1^2+dx_2^2+dx_3^2)$ with the \emph{scale factor}
+$a_{\mathrm{FL}}$, to which all distances are proportional, and the Hubble rate
+$H_{\mathrm{FL}}=\dot a_{\mathrm{FL}}/a_{\mathrm{FL}}$. With the tetrad $\mathfrak{e}^0{}_t=1$,
+$\mathfrak{e}^j{}_j=a_{\mathrm{FL}}$ the spinor connection~\eqref{eq:Omega} is $\Omega_t=0$,
+$\Omega_j=\tfrac12\dot a_{\mathrm{FL}}\gamma^0\gamma^j$, and the Dirac operator is
+\begin{equation}
+\gamma^\mu(\partial_\mu+\Omega_\mu)=\gamma^0\Big(\partial_t+\tfrac32H_{\mathrm{FL}}\Big)+\frac{1}{a_{\mathrm{FL}}}\gamma^j\partial_j
+\end{equation}
+(checks G1 to G4). The term $\tfrac32H_{\mathrm{FL}}$ dilutes the field: $\Psi\propto a_{\mathrm{FL}}^{-3/2}$,
+so that the number of dark spinors in a volume that expands with the universe is constant. Einstein's
+equations~\eqref{eq:einstein} become (check M3)
+\begin{equation}
+3H_{\mathrm{FL}}^2=\kE\,\rho_{\mathrm{E}},\qquad
+\dot\rho_{\mathrm{E}}=-3H_{\mathrm{FL}}(\rho_{\mathrm{E}}+P_{\mathrm{E}}) .
+\label{eq:friedmann}
+\end{equation}
+At zero temperature the dark fermion number in a comoving volume is conserved,
+$\nN a_{\mathrm{FL}}^3=$ constant. With Eq.~\eqref{eq:friedmann} this determines the history without
+solving a differential equation: the chemical potential labels the epoch,
+\begin{equation}
+\begin{aligned}
+a_{\mathrm{FL}}(\muN)&=\Big(\frac{\nN(\mu_{\mathrm{ref}})}{\nN(\muN)}\Big)^{1/3},\\
+t(\muN)&=\int_{\muN}^{\mu_{\mathrm{ref}}}\frac{d\nN/d\muN'}{3\,\nN}\,\frac{d\muN'}{\sqrt{\kE\rho_{\mathrm{E}}/3}} ,
+\end{aligned}
+\end{equation}
+with $a_{\mathrm{FL}}=1$ and $t=0$ at the benchmark $\mu_{\mathrm{ref}}=\gqnum{muN}{f1}\,\kmax$.
+Table~\ref{tab:flrw} and Fig.~\ref{fig:flrw} give the result. While the universe expands by a factor of
+ten, $w_{\mathrm{E}}$ falls from $\gqnum{flAw}{f2}$ to $\gqnum{flGw}{f3}$ and keeps falling: at low
+density the superfluid is a non-relativistic Fermi gas, with
+$w_{\mathrm{E}}\approx\kF^2/(5m_\star^2)\propto a_{\mathrm{FL}}^{-2}$. At late times the expansion is
+that of a universe filled with cold matter (between the two latest epochs of the table the time
+elapsed is $\gqnum{fllate}{f4}$ times the value for exact cold matter). The expansion always
+decelerates: \emph{the superfluid is a candidate for dark matter, not for dark energy.} The gap falls
+with the density, but at zero temperature it never vanishes.
+
+\begin{table}
+\caption{\label{tab:flrw}The universe filled with the superfluid of pairs of dark spinors. $\muN$
+and $\Delta_0$ in units of $\kmax$; the time $t$ in units of $1/(\sqrt{\kE}\,\kmax^2)$ and the Hubble
+rate in units of $\sqrt{\kE}\,\kmax^2$ (for $\kmax=1$~GeV the unit of time is
+$\gqnum{unittime}{e3}$~s); $c_{\mathrm{s}}$ is the speed of sound.}
+\begin{ruledtabular}
+\begin{tabular}{lllllll}
+$\muN$ & $a_{\mathrm{FL}}$ & $t$ & $H_{\mathrm{FL}}$ & $\Delta_0$ & $w_{\mathrm{E}}$ & $c_{\mathrm{s}}^2$ \\
+\hline
+\gqtable{flrw}
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\begin{figure}
+\includegraphics[width=\columnwidth]{figures/ms_flrw_superfluid.pdf}
+\caption{\label{fig:flrw}The equation of state $w_{\mathrm{E}}$ (solid line) and the squared speed
+of sound (dashed line) of the superfluid of pairs of dark spinors as the universe expands; the scale
+factor is one at the benchmark chemical potential. Dots: values computed independently by a second
+program. Both fall toward zero: the superfluid becomes cold, pressureless matter.}
+\end{figure}
+
+\subsection{A static example: balls held together by their own gravity}
+
+For a static, spherically symmetric space-time,
+\begin{equation}
+\begin{aligned}
+ds^2={}&e^{2\Phi_{\mathrm{gr}}(r)}dt^2-\frac{dr^2}{1-2\GN m_{\mathrm{gr}}(r)/r}\\
+&-r^2\,(\text{line element of the unit sphere}),
+\end{aligned}
+\end{equation}
+Einstein's equations for a perfect fluid at rest are the equations of \emph{hydrostatic equilibrium}
+of Tolman, Oppenheimer and Volkoff~\cite{Tolman1939,OppenheimerVolkoff1939,MTW1973} (check M6),
+\begin{equation}
+\begin{aligned}
+m_{\mathrm{gr}}'&=4\pi r^2\rho_{\mathrm{E}},\qquad
+\Phi_{\mathrm{gr}}'=\frac{\GN\,(m_{\mathrm{gr}}+4\pi r^3P_{\mathrm{E}})}{r\,(r-2\GN m_{\mathrm{gr}})},\\
+P_{\mathrm{E}}'&=-(\rho_{\mathrm{E}}+P_{\mathrm{E}})\,\Phi_{\mathrm{gr}}'
+\end{aligned}
+\end{equation}
+(a prime is $d/dr$; $m_{\mathrm{gr}}(r)$ is the mass inside the radius $r$). At zero temperature
+$dP_{\mathrm{E}}=\nN d\muN$ and $\rho_{\mathrm{E}}+P_{\mathrm{E}}=\muN\nN$, so the last equation is
+$\muN'=-\muN\Phi_{\mathrm{gr}}'$:
+\begin{equation}
+\muN(r)\,e^{\Phi_{\mathrm{gr}}(r)}=\text{constant} .
+\end{equation}
+The local chemical potential is the redshifted value of one constant. It is largest at the centre
+and falls to $m_\star$ at the surface, where the density vanishes; the gap follows it,
+$\Delta_0(r)=\Delta_0(\muN(r))$. In the units $M_{\mathrm{Pl}}/\kmax^2$ for lengths and
+$M_{\mathrm{Pl}}^3/\kmax^2$ for masses the equations contain no parameter: one family of solutions,
+labelled by the central chemical potential $\mu_{\mathrm{c}}$, serves for every cutoff
+(Table~\ref{tab:tov}, Figs.~\ref{fig:massradius} and~\ref{fig:profile}).
+
+\begin{table*}
+\caption{\label{tab:tov}Static balls of the superfluid of pairs of dark spinors. $\mu_{\mathrm{c}}$:
+central chemical potential, in units of $\kmax$; $\rho_{\mathrm{E}}(0)$: central energy density, in
+$\kmax^4$; radius $R_{\mathrm{ball}}$ in $\MPl/\kmax^2$; masses in $\MPl^3/\kmax^2$;
+$e^{\Phi_{\mathrm{gr}}(0)}$: the redshift factor between the centre and infinity. ``Unpaired'': the
+same particles without the pairing interaction.}
+\begin{ruledtabular}
+\begin{tabular}{lllllll}
+$\mu_{\mathrm{c}}$ & $\rho_{\mathrm{E}}(0)$ & $R_{\mathrm{ball}}$ & $M_{\mathrm{ball}}$ &
+$2\GN M_{\mathrm{ball}}/R_{\mathrm{ball}}$ & $e^{\Phi_{\mathrm{gr}}(0)}$ & $M_{\mathrm{ball}}$, unpaired \\
+\hline
+\gqtable{tov}
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+\begin{figure}
+\includegraphics[width=\columnwidth]{figures/ms_mass_radius.pdf}
+\caption{\label{fig:massradius}Mass against radius for balls of the superfluid of pairs of dark
+spinors (solid line) and of the unpaired gas of the same particles (dashed line), each in
+hydrostatic equilibrium. The open circles mark the largest masses. Dots: three balls computed
+independently with the solver IDA.}
+\end{figure}
+
+\begin{figure}
+\includegraphics[width=\columnwidth]{figures/ms_ball_profile.pdf}
+\caption{\label{fig:profile}The inside of the ball with the central chemical potential
+$\gqnum{muN}{f1}\,\kmax$: the gap (solid), the energy density (dashed) and the mass enclosed
+(dash-dotted), each as a fraction of its central or total value. The gap is largest at the centre and
+vanishes at the surface.}
+\end{figure}
+
+\emph{Results.} (i)~There is a largest mass,
+\begin{equation}
+M_{\max}=\gqnum{Mmax}{f4}\,\frac{\MPl^3}{\kmax^2},\qquad
+R_{\mathrm{ball}}=\gqnum{MmaxR}{f3}\,\frac{\MPl}{\kmax^2},
+\label{eq:Mmax}
+\end{equation}
+reached at the central chemical potential $\mu_{\mathrm{c}}=\gqnum{Mmaxmu}{f4}\,\kmax$, where the
+ratio $2\GN M_{\mathrm{ball}}/R_{\mathrm{ball}}$ is $\gqnum{Mmaxcompact}{f3}$; balls of higher central
+density are unstable by the standard criterion for such sequences, which we quote and do not prove. For
+$\kmax=1$~GeV the largest mass is $\gqnum{MmaxGeVsolar}{f2}$ solar masses and its radius
+$\gqnum{MmaxGeVkm}{f1}$~km; both scale as $1/\kmax^2$.
+(ii)~The pairing lowers the largest mass: for the unpaired gas it is $\gqnum{Mmaxunp}{f4}$ in the
+same units, and with the pairing it is $\gqnum{pairingeffect}{ap1}$ per cent smaller. At a given
+chemical potential the condensate holds more particles and more energy, and the pressure does not
+grow in proportion.
+(iii)~The gap is a function of position: in the ball of Fig.~\ref{fig:profile} it has half its
+central value at $\gqnum{halfgapr}{f3}$ of the radius, and the redshift factor between the centre and
+infinity is $\gqnum{ballredshift}{f3}$.
+
+\emph{Checks of the numerical work.} Three programs with different methods (backward
+differentiation, the trapezoidal rule, the solver IDA; no Runge-Kutta method) agree on the radii and
+masses to $\gqnum{ballagree}{e1}$. In the dilute limit the unpaired balls obey the classical
+law $M_{\mathrm{ball}}R_{\mathrm{ball}}^3=$ constant of a cold non-relativistic Fermi gas, with the
+constant given by the Lane-Emden function of index $\tfrac32$, which the program computes itself; the
+relative difference is $\gqnum{LEdiffA}{p2}$ per cent and halves when the ball is half as
+relativistic (ratio found: $\gqnum{LEratio}{f3}$). For the unpaired gas the largest mass,
+$\gqnum{Mmaxgrav}{f4}\,\MPl^3/m_\star^2$, agrees with the classical value of Oppenheimer and Volkoff
+for one kind of fermion, divided by $\sqrt2$ for the four modes, to $\gqnum{OVcheck}{e1}$.
+
+\subsection{What is established in this section}
+
+By exact computation: the Dirac operators, the curvature and Einstein's equations in the two
+space-times (checks G1 to G6, M1A to M6). By three agreeing programs: the expansion history, the
+balls, the largest mass, the two classical limits. Taken from the literature: the perfect-fluid form
+of the energy-momentum tensor of the condensate; the stability criterion. Not done: temperature;
+the creation of particles by the expansion; perturbations and the growth of structure; rotation.

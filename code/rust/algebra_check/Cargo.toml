@@ -1,0 +1,22 @@
+# -----------------------------------------------------------------------------
+# PROJECT gq, item [8]: exact checks of the algebra and of the worked examples of
+# the manuscript "Toward Quantum Gravity" (checks E1 to E12).
+# The program uses the Rust standard library only (no dependency).
+#
+# Build and run (from this folder):   cargo run --release
+# -----------------------------------------------------------------------------
+[package]
+name = "algebra_check"
+version = "1.0.0"
+edition = "2021"
+
+[dependencies]
+
+# The arithmetic is exact (rational numbers with 128-bit integers).  Overflow
+# checks stay switched on in the release build, so that an overflow stops the
+# program instead of giving a wrong number.
+[profile.release]
+overflow-checks = true
+
+# its own workspace, so that cargo does not search the folders above the repository
+[workspace]

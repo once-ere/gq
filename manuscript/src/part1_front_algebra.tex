@@ -1,0 +1,484 @@
+% =============================================================================
+%  Toward Quantum Gravity -- source, part 1: preamble, title, abstract,
+%  Section I (introduction) and Section II (the algebraic setting).
+%
+%  THIS FILE IS A SOURCE PART, NOT THE MANUSCRIPT.  The manuscript
+%  manuscript/toward_quantum_gravity.tex is made from the parts
+%  manuscript/src/part*.tex by the program code/python/manuscript_make.py, which
+%  replaces every placeholder \gqnum{ALIAS}{FORMAT} by a number read from the
+%  result tables of the programs of the repository, and every \gqtable{NAME} by
+%  the rows of a table made from those result tables.  No decimal number is typed
+%  by hand in the parts.
+% =============================================================================
+\documentclass[aps,prd,twocolumn,superscriptaddress,nofootinbib,floatfix,longbibliography]{revtex4-2}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage[hidelinks]{hyperref}
+
+% ---- abbreviations (all without arguments) ------------------------------------
+\newcommand{\kmax}{\mathsf{k}_{\max}}
+\newcommand{\kF}{\mathsf{k}_{\mathrm{F}}}
+\newcommand{\LL}{\mathrm{LL}}
+\newcommand{\MLL}{M_{\LL}}
+\newcommand{\NLL}{N_{\LL}}
+\newcommand{\ELL}{\mathsf{E}_{\LL}}
+\newcommand{\SLL}{\mathsf{S}_{\LL}}
+\newcommand{\LLL}{\mathsf{L}_{\LL}}
+\newcommand{\loopLL}{\mathbb{L}_{\LL}}
+\newcommand{\BLL}{\mathbb{B}_{\LL}}
+\newcommand{\gch}{\gamma^{\mathrm{ch}}}
+\newcommand{\Sing}{\mathsf{Sing}}
+\newcommand{\MPl}{M_{\mathrm{Pl}}}
+\newcommand{\MPlbar}{\bar{M}_{\mathrm{Pl}}}
+\newcommand{\kE}{\kappa_{\mathrm{E}}}
+\newcommand{\GN}{G_{\mathrm{Newton}}}
+\newcommand{\SLtwoC}{\mathrm{SL}(2,\mathbb{C})}
+\newcommand{\ISLtwoC}{\mathrm{ISL}(2,\mathbb{C})}
+\newcommand{\SUI}{\mathrm{SU}(2)_{\mathrm{I}}}
+\newcommand{\UN}{\mathrm{U}(1)_{\mathrm{N}}}
+\newcommand{\Ucust}{\mathrm{U}(1)_{\mathrm{cust}}}
+\newcommand{\GXXX}{G_{\mathrm{XXX}}}
+\newcommand{\Ggq}{G_{\mathrm{gq}}}
+\newcommand{\Jax}{\mathcal{J}_{\mathrm{ax}}}
+\newcommand{\JaxJax}{\mathcal{J}_{\mathrm{ax}}^{I}\,\mathcal{J}_{\mathrm{ax}\,I}}
+\newcommand{\mLL}{\mathfrak{m}_{\LL}}
+\newcommand{\lLL}{\mathfrak{l}_{\LL}}
+\newcommand{\sLL}{\mathfrak{s}_{\LL}}
+\newcommand{\muN}{\mu_{\mathrm{N}}}
+\newcommand{\nN}{n_{\mathrm{N}}}
+\newcommand{\mds}{m_{\mathrm{ds}}}
+\newcommand{\GP}{G_{\mathrm{P}}}
+\newcommand{\Gpair}{G_{\mathrm{pair}}}
+\newcommand{\gI}{g_{\mathrm{I}}}
+\newcommand{\gN}{g_{\mathrm{N}}}
+\newcommand{\Vds}{V_{\mathrm{ds}}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Vol}{\mathrm{Vol}}
+
+\begin{document}
+
+\title{Toward Quantum Gravity}
+
+\author{Patrick Lee Nash, Ph.D.}
+\affiliation{PROJECT QuantumGravity}
+
+\date{5 December 2026}
+
+\begin{abstract}
+We ask how far a quantized fermion field, the gauge principle and the condensates of that field
+carry toward a quantum theory that contains gravitation, in a setting small enough for every
+statement to be checked by a computer program. Flat space-time is the space M31 of the Hermitian
+bi-quaternions. Its Lorentz group $\SLtwoC$ is the group of the unit bi-quaternions, which lies inside
+the Moufang loop of the unit bi-octonions, the Lorentz super-loop; the eight remaining directions of
+that loop turn as an isospin doublet of spinors. The hypothesis that these directions are realized as
+an isodoublet of anticommuting Dirac fields defines the dark spinor, a field without charges of the
+Standard Model. Its gauge group is $\SLtwoC\ltimes[\mathbb{R}^{3,1}\times\SUI\times\UN]$. Making
+$\SLtwoC$ local reproduces E.~A.~Lord's gauge derivation of general relativity; ten of its printed
+relations are corrected here by exact computer algebra. With a Lagrangian the theory is that of
+Einstein and Cartan, and torsion leaves the contact term $+\tfrac{3}{16}\kE\,\JaxJax$. A quartic
+self-interaction breaks $\SUI$ to a custodial $\mathrm{U}(1)$ whose massless gauge boson, the zeugon,
+attracts the two members of the doublet into pairs of spin zero. Their condensation into a superfluid
+is treated by the methods of Hubbard and Stratonovich, of Cornwall, Jackiw and Tomboulis, and of Kohn
+and Sham, which agree. We compute the motion of the pair field, the masses given to the gauge bosons,
+the expanding universe filled with the superfluid, and static balls with the largest mass
+$\gqnum{Mmax}{f2}\,\MPl^3/\kmax^2$ ($\kmax$: the momentum cutoff). All vacuum energies of the first
+potential are negative. A second potential has a light axial mode of twice the mass parameter of the
+dark spinor; for a cutoff near the Planck mass it acts as thawing dark energy, compatible with the
+surveys of 2026 at stated costs. The gravitational field itself is not quantized here; what is
+classical and what is quantum is stated for every result.
+\end{abstract}
+
+\maketitle
+\tableofcontents
+
+% =============================================================================
+\section{Introduction}
+\label{sec:intro}
+% =============================================================================
+
+General relativity is a classical theory of a gauge field, and matter is described by quantized
+fields. A quantum theory of gravitation must contain at least three things: the gauge structure of
+classical gravitation, that is, the local Lorentz group and the local translations; quantized matter
+coupled to that structure without freedom of choice; and a clear statement of which of its
+consequences are quantum effects. This paper does not quantize the gravitational field. It takes
+the steps that can be taken before that, and it takes them in a setting that is small enough for
+every equation to be verified by exact computer algebra and every number to be produced by
+independent programs.
+
+\emph{The setting.} Flat space-time is described as the real four-dimensional space M31 of the
+Hermitian bi-quaternions (Sec.~\ref{sec:algebra}). The group of the unit bi-quaternions is
+$\SLtwoC$, the double cover of the Lorentz group. This group lies inside a larger object, the set of
+the bi-octonions of norm one. That set is not a group, because the product of octonions is not
+associative; it is a \emph{Moufang loop} (a set with a product, an identity and unique division, in
+which a weak form of associativity survives). Following the author's terminology we call it the
+\emph{Lorentz super-loop}. Its tangent space at the identity consists of the six generators of the
+Lorentz group and of eight further directions, the \emph{spinor charges}, which turn under the
+Lorentz group as two-component spinors and form a doublet of a second group, $\mathrm{SU}(2)$.
+Section~\ref{sec:algebra} proves these statements.
+
+\emph{The hypothesis.} The spinor charges are directions of a loop; their coordinates are ordinary
+commuting numbers. We adopt as a physical hypothesis, and not as a theorem, that nature realizes
+this doublet of spinors as a quantized fermion field: an isospin doublet of Dirac fields with
+anticommuting components. We call this field the \emph{dark spinor}, because by definition it
+carries no charge of the Standard Model of particle physics: it interacts through gravitation and
+through the gauge fields of its own doublet structure, and through nothing else. The rest of the
+paper works out the consequences.
+
+\emph{What is done.}
+(i)~Section~\ref{sec:lord} shows that the gauge theory of the local group $\SLtwoC$ is the
+gauge derivation of general relativity given by Lord~\cite{Lord1971}, identifies his group with the
+unit bi-quaternions element by element, and corrects ten relations of his paper that do not follow
+from his definitions as printed.
+(ii)~Section~\ref{sec:group} defines the dark spinor and its gauge group, the semidirect product of
+$\SLtwoC$ with the group $\GXXX=\mathbb{R}^{3,1}\times\SUI\times\UN$ of the translations, a new
+\emph{dark isospin} and a \emph{dark fermion number}.
+(iii)~Section~\ref{sec:coupling} gives the covariant derivative with all gauge fields, the field
+equation in a curved space-time, the square of its Dirac operator, the energy-momentum tensor, the
+equations of Einstein and Cartan, and the contact interaction that torsion leaves behind, with its
+sign derived by computer algebra.
+(iv)~Section~\ref{sec:breaking} shows that a quartic self-interaction of the dark spinor breaks
+dark isospin spontaneously to a subgroup $\Ucust$, whose gauge boson, the \emph{zeugon}, stays
+massless.
+(v)~Sections~\ref{sec:superfluid} to~\ref{sec:zeugon} show that the zeugon attracts exactly the
+pair of spin zero made of the two members of the doublet, treat the condensation of these pairs into
+a superfluid by three methods, derive the field equation of the pair field in time, and compute how
+strong the pairing by zeugon exchange is; the answer for a weak gauge coupling is: far weaker than
+the benchmark coupling used in our numerical work, and we say so.
+(vi)~Section~\ref{sec:gravitating} solves Einstein's equations for the superfluid in the expanding
+universe and for static balls.
+(vii)~Section~\ref{sec:dark} examines every field of the model as a candidate for dark matter and
+for dark energy.
+(viii)~Section~\ref{sec:classical} states what is classical and what is quantum in each result, and
+what a quantum theory of gravitation would have to add.
+
+\emph{What is not claimed.} The condensates are treated in the mean-field approximation with a sharp
+momentum cutoff $\kmax$; the benchmark values of the couplings are choices, not predictions; the
+identification of the dark energy has four costs that are stated without softening in
+Sec.~\ref{sec:dark}; and the gravitational field is an ordinary, unquantized field throughout.
+Each section ends by saying which of its statements are proved by exact computation, which rest on
+agreeing numerical programs, which are estimates, and which are taken from the literature.
+
+\emph{How to read this paper.} It is written to be read without any other source. Every technical
+term is set in italics and explained where it first occurs, and again in Appendix~\ref{app:definitions};
+every symbol is listed in Appendix~\ref{app:symbols}; Appendix~\ref{app:examples} gives a worked
+example of every kind of object that is used, from a Moufang loop to the superfluid of the eight
+spinor charges; Appendix~\ref{app:checks} lists the computer checks, which are quoted in the text by
+their labels (for example ``check E4''). Every number in the paper is the output of a program. The
+derivations that are too long for an article, written out step by step, and the complete outputs of
+the programs are given as Supplemental Material~\cite{supplement}.
+
+% =============================================================================
+\section{The algebraic setting}
+\label{sec:algebra}
+% =============================================================================
+
+\subsection{Conventions}
+
+We use units in which the speed of light and the reduced Planck constant are one, $c=\hbar=1$.
+Greek indices $\mu,\nu,\rho,\kappa,\lambda$ run over $0,1,2,3$ and label the coordinates $x^\mu$ of
+space-time, with $t=x^0$ the time; capital Latin indices $I,J,K,L$ run over $0,1,2,3$ and label the four
+vectors of a local frame; $j,k,l$ run over $1,2,3$ and label the directions of space; $\iota$ runs
+over $1,2,3$ and labels the directions of dark isospin; $p$ runs over $0,\dots,7$. An index that
+appears twice in a term is summed. The Minkowski metric is
+\begin{equation}
+\eta_{\mu\nu}=\eta^{\mu\nu}=\mathrm{diag}(1,-1,-1,-1).
+\end{equation}
+The symbol $\sgn(j,k,l)$ is $+1$ for an even permutation of $(1,2,3)$, $-1$ for an odd one and $0$
+if two arguments are equal. For a matrix $X$ we write $X^{\mathsf{T}}$ for the transpose, $X^*$ for the
+complex conjugate, $X^\dagger$ for the Hermitian conjugate, and $1_n$ for the $n\times n$ unit matrix;
+$X\otimes Y$ is the Kronecker product, with the index of $X$ running slower. The Pauli matrices are
+\begin{equation}
+\begin{aligned}
+\sigma_0&=1_2,&
+\sigma_1&=\begin{pmatrix}0&1\\1&0\end{pmatrix},\\
+\sigma_2&=\begin{pmatrix}0&-i\\i&0\end{pmatrix},&
+\sigma_3&=\begin{pmatrix}1&0\\0&-1\end{pmatrix},
+\end{aligned}
+\end{equation}
+and $\ELL=i\sigma_2$ is the antisymmetric $2\times2$ matrix with the entry $+1$ in its upper right
+corner. Several symbols carry the roman subscript LL; it is part of the symbol.
+
+\subsection{Quaternions, bi-quaternions and $\SLtwoC$}
+
+The \emph{quaternions} are the real algebra with the four basis elements (\emph{units})
+$\mathbf{e}_0,\mathbf{e}_1,\mathbf{e}_2,\mathbf{e}_3$, where $\mathbf{e}_0$ is the identity and
+\begin{equation}
+\mathbf{e}_j\mathbf{e}_k=-\delta_{jk}\,\mathbf{e}_0+\sgn(j,k,l)\,\mathbf{e}_l .
+\label{eq:quat}
+\end{equation}
+The product is associative but not commutative. A \emph{bi-quaternion} is a quaternion with complex
+coefficients, $\mathbf{b}=\sum_{p=0}^{3}\xi_p\,\mathbf{e}_p$ with complex numbers $\xi_p$; the
+imaginary unit $i$ commutes with every $\mathbf{e}_p$. A bi-quaternion has three conjugates: the
+\emph{conjugate} $\bar{\mathbf{b}}$ changes the signs of $\xi_1,\xi_2,\xi_3$; the \emph{complex
+conjugate} $\mathbf{b}^*$ replaces every $\xi_p$ by $\xi_p^*$; the \emph{Hermitian conjugate} is
+$\mathbf{b}^\dagger=(\bar{\mathbf{b}})^*$. The \emph{norm} is
+\begin{equation}
+\NLL(\mathbf{b})=\xi_0^2+\xi_1^2+\xi_2^2+\xi_3^2 ,
+\end{equation}
+the sum of the squares, not of the squared moduli; it is a complex number, and
+$\mathbf{b}\bar{\mathbf{b}}=\NLL(\mathbf{b})\,\mathbf{e}_0$. The bi-quaternions are the complex
+$2\times2$ matrices in disguise: the linear map
+\begin{equation}
+\MLL(\mathbf{b})=\xi_0\sigma_0-i\,(\xi_1\sigma_1+\xi_2\sigma_2+\xi_3\sigma_3)
+\label{eq:MLL}
+\end{equation}
+is one-to-one onto the complex $2\times2$ matrices and obeys
+\begin{equation}
+\begin{aligned}
+\MLL(\mathbf{b}\mathbf{c})&=\MLL(\mathbf{b})\MLL(\mathbf{c}),&\det\MLL(\mathbf{b})&=\NLL(\mathbf{b}),\\
+\MLL(\mathbf{b}^\dagger)&=\MLL(\mathbf{b})^\dagger .
+\end{aligned}
+\label{eq:MLLprop}
+\end{equation}
+(\emph{Proof.} Both sides of the first relation are bilinear, so it suffices to compare them on the
+units, where $\MLL(\mathbf{e}_j)\MLL(\mathbf{e}_k)=-\sigma_j\sigma_k$ reproduces Eq.~\eqref{eq:quat}
+because $\sigma_j\sigma_k=\delta_{jk}\sigma_0+i\,\sgn(j,k,l)\sigma_l$; the determinant of the matrix
+\eqref{eq:MLL} is the sum of the four squares; the Pauli matrices are Hermitian. Check~E1.)
+
+A \emph{unit bi-quaternion} is a bi-quaternion $\mathbf{g}$ with $\NLL(\mathbf{g})=1$. By
+Eq.~\eqref{eq:MLLprop} the unit bi-quaternions form a group, and $\MLL$ maps it one-to-one onto
+$\SLtwoC$, the group of the complex $2\times2$ matrices of determinant one. The inverse of
+$\mathbf{g}$ is $\bar{\mathbf{g}}$. For a unit bi-quaternion the complex conjugate is also written
+$\tilde{\mathbf{g}}=\mathbf{g}^*$, and
+\begin{equation}
+\MLL(\tilde{\mathbf{g}})=\big(\MLL(\mathbf{g})^\dagger\big)^{-1}.
+\label{eq:gtilde}
+\end{equation}
+The unit bi-quaternions with real coefficients, the unit real quaternions $\mathbf{v}$, are mapped
+onto the unitary subgroup $\mathrm{SU}(2)$.
+
+\subsection{The space-time M31 and its Lorentz group}
+
+A bi-quaternion is \emph{Hermitian} if $\mathbf{x}^\dagger=\mathbf{x}$. \emph{M31 is the real
+four-dimensional vector space of the Hermitian bi-quaternions,}
+\begin{equation}
+\mathbf{x}=x^0\,\mathbf{e}_0+i\,(x^1\mathbf{e}_1+x^2\mathbf{e}_2+x^3\mathbf{e}_3),
+\qquad x^\mu\ \text{real}.
+\end{equation}
+Its elements are the points (events) of flat space-time and the $x^\mu$ are their coordinates. The
+matrix of a point is the Hermitian matrix $\MLL(\mathbf{x})=x^\mu\sigma_\mu$, and on M31 the norm is
+the Minkowski interval,
+\begin{equation}
+\begin{aligned}
+\NLL(\mathbf{x})&=\det\big(x^\mu\sigma_\mu\big)\\
+&=(x^0)^2-(x^1)^2-(x^2)^2-(x^3)^2\\
+&=\eta_{\mu\nu}x^\mu x^\nu .
+\end{aligned}
+\label{eq:interval}
+\end{equation}
+The name M31 is the author's.
+
+A unit bi-quaternion acts on M31 by
+\begin{equation}
+\mathbf{x}\longmapsto\mathbf{g}\,\mathbf{x}\,\mathbf{g}^\dagger .
+\label{eq:lorentzaction}
+\end{equation}
+The image is again Hermitian, and its norm is that of $\mathbf{x}$ because $\NLL$ is multiplicative
+and $\NLL(\mathbf{g})=1$: the map preserves the interval, so it is a Lorentz transformation. In
+coordinates it is the real $4\times4$ matrix with the entries
+\begin{equation}
+\big[\LLL(\mathbf{g})\big]_{\mu\nu}=\tfrac12\tr\!\big(\sigma_\mu\,\MLL(\mathbf{g})\,\sigma_\nu\,\MLL(\mathbf{g})^\dagger\big)
+\label{eq:LLL}
+\end{equation}
+in row $\mu$ and column $\nu$ (the brackets mark an entry; no index is moved with $\eta$). The map
+$\mathbf{g}\mapsto\LLL(\mathbf{g})$ respects products and is two-to-one onto the group of the
+Lorentz transformations that preserve the direction of time and the orientation of space:
+$\mathbf{g}$ and $-\mathbf{g}$ give the same Lorentz transformation. In this sense $\SLtwoC$ is the
+\emph{double cover} of the Lorentz group. In particular the rotation by the angle $2\pi$ about any
+axis is the element $\mathbf{g}=-\mathbf{e}_0$, which moves no point of M31 (checks E2 and E3; a
+worked example of a boost is in Appendix~\ref{app:examples}).
+
+A \emph{frame} of M31 is a set of four points $\mathbf{f}_0,\dots,\mathbf{f}_3$ whose scalar
+products are those of an orthonormal basis,
+\begin{equation}
+\tfrac12\big[\NLL(\mathbf{f}_\mu+\mathbf{f}_\nu)-\NLL(\mathbf{f}_\mu)-\NLL(\mathbf{f}_\nu)\big]=\eta_{\mu\nu} .
+\label{eq:frame}
+\end{equation}
+The \emph{canonical frame} is $\mathbf{f}_0=\mathbf{e}_0$, $\mathbf{f}_j=i\mathbf{e}_j$, for which
+$\MLL(\mathbf{f}_\mu)=\sigma_\mu$: the Pauli matrices are the matrices of a frame. A unit
+bi-quaternion turns a frame by
+$\mathbf{f}_\mu\mapsto\tilde{\mathbf{g}}\,\mathbf{f}_\mu\,\tilde{\mathbf{g}}^\dagger$. This remark
+is the bridge to gravitation in Sec.~\ref{sec:lord}.
+
+\subsection{Octonions and bi-octonions}
+
+The \emph{octonions} are the pairs of quaternions, written $\mathbf{a}+\mathbf{b}\,\mathbf{e}_4$ with a
+new unit $\mathbf{e}_4$, with the product (the rule of Cayley and Dickson)
+\begin{equation}
+(\mathbf{a}+\mathbf{b}\,\mathbf{e}_4)(\mathbf{c}+\mathbf{d}\,\mathbf{e}_4)
+=(\mathbf{a}\mathbf{c}-\bar{\mathbf{d}}\mathbf{b})+(\mathbf{d}\mathbf{a}+\mathbf{b}\bar{\mathbf{c}})\,\mathbf{e}_4 .
+\label{eq:CD}
+\end{equation}
+There are eight units, $\mathbf{e}_0,\dots,\mathbf{e}_3$, $\mathbf{e}_4$, and
+$\mathbf{e}_5=\mathbf{e}_1\mathbf{e}_4$, $\mathbf{e}_6=\mathbf{e}_2\mathbf{e}_4$,
+$\mathbf{e}_7=\mathbf{e}_3\mathbf{e}_4$. The \emph{bi-octonions} $\BLL$ are the octonions with complex
+coefficients: the pairs $\mathbf{a}+\mathbf{b}\,\mathbf{e}_4$ of bi-quaternions with the same rule.
+The conjugate is $\overline{\mathbf{a}+\mathbf{b}\mathbf{e}_4}=\bar{\mathbf{a}}-\mathbf{b}\mathbf{e}_4$,
+and the norm is again the sum of the squares of the eight complex coefficients,
+$\NLL(\mathbf{w})=\NLL(\mathbf{a})+\NLL(\mathbf{b})$, with
+$\mathbf{w}\bar{\mathbf{w}}=\NLL(\mathbf{w})\mathbf{e}_0$.
+
+Three facts about this product are used below; all are classical~\cite{Schafer1966,Baez2002}, and we
+verified each in exact arithmetic (check~E4).
+First, the product is \emph{not associative}:
+$(\mathbf{e}_1\mathbf{e}_2)\mathbf{e}_4=\mathbf{e}_7$ but
+$\mathbf{e}_1(\mathbf{e}_2\mathbf{e}_4)=-\mathbf{e}_7$. Of the $512$ ordered triples of units exactly
+$168$ fail to associate.
+Second, it is \emph{alternative}: the subalgebra generated by any two elements is associative, so
+that products of two elements and their conjugates may be bracketed at will.
+Third, it obeys the \emph{Moufang identities}, for all $\mathbf{x},\mathbf{y},\mathbf{z}$,
+\begin{equation}
+\begin{aligned}
+\mathbf{z}(\mathbf{x}(\mathbf{z}\mathbf{y}))&=((\mathbf{z}\mathbf{x})\mathbf{z})\mathbf{y},\\
+((\mathbf{y}\mathbf{z})\mathbf{x})\mathbf{z}&=\mathbf{y}(\mathbf{z}(\mathbf{x}\mathbf{z})),\\
+(\mathbf{z}\mathbf{x})(\mathbf{y}\mathbf{z})&=(\mathbf{z}(\mathbf{x}\mathbf{y}))\mathbf{z},
+\end{aligned}
+\label{eq:moufang}
+\end{equation}
+and the norm is multiplicative, $\NLL(\mathbf{x}\mathbf{y})=\NLL(\mathbf{x})\NLL(\mathbf{y})$.
+
+\subsection{Moufang loops and the Lorentz super-loop}
+
+A \emph{loop} is a set with a product and an identity element in which each of the equations
+$\mathbf{a}\mathbf{x}=\mathbf{b}$ and $\mathbf{y}\mathbf{a}=\mathbf{b}$ has exactly one solution. A
+loop whose product is associative is a group. A \emph{Moufang loop} is a loop in which the
+identities~\eqref{eq:moufang} hold; in it every element has a two-sided inverse, and any two elements
+generate a group.
+
+\emph{The Lorentz super-loop} is the set of the bi-octonions of norm one,
+\begin{equation}
+\loopLL=\{\mathbf{w}\in\BLL:\ \NLL(\mathbf{w})=1\},
+\end{equation}
+with the product~\eqref{eq:CD}. It is a Moufang loop: products of elements of norm one have norm
+one, the inverse of $\mathbf{w}$ is $\bar{\mathbf{w}}$, and the unique solutions of the two equations
+are $\bar{\mathbf{a}}\mathbf{b}$ and $\mathbf{b}\bar{\mathbf{a}}$ (alternativity). It is not a group,
+since it contains $\mathbf{e}_1,\mathbf{e}_2,\mathbf{e}_4$. It contains the group $\SLtwoC$ of the
+unit bi-quaternions (the elements with $\mathbf{b}=0$). It is a smooth manifold of real dimension
+$14$ (check~E5).
+
+\emph{Tangent space.} Near the identity an element of $\loopLL$ is $\mathbf{e}_0$ plus a small
+imaginary bi-octonion (one with $\xi_0=0$). The tangent space at the identity is therefore the space
+of the imaginary bi-octonions, of real dimension $14$. We call it $\mLL$. It splits as
+\begin{equation}
+\mLL=\lLL\oplus\sLL ,
+\label{eq:split}
+\end{equation}
+where the \emph{Lorentz part} $\lLL$ is the set of the imaginary bi-quaternions $\mathbf{u}$ (real
+dimension $6$) and the set $\sLL$ of the \emph{spinor charges} consists of the elements
+$\mathbf{b}\,\mathbf{e}_4$ with $\mathbf{b}$ a bi-quaternion (real dimension $8$).
+The Lorentz part is spanned by the generators of rotations $\tfrac12\mathbf{e}_j$ and of boosts
+$\tfrac12 i\,\mathbf{e}_j$; it is the Lie algebra of $\SLtwoC$. The spinor charges have the real
+basis $\mathbf{e}_4,\mathbf{e}_5,\mathbf{e}_6,\mathbf{e}_7,i\mathbf{e}_4,i\mathbf{e}_5,i\mathbf{e}_6,i\mathbf{e}_7$:
+these are \emph{the eight spinor charges}. With the commutator
+$[\mathbf{x},\mathbf{y}]=\mathbf{x}\mathbf{y}-\mathbf{y}\mathbf{x}$ as bracket, Eq.~\eqref{eq:CD} gives
+\begin{equation}
+[\mathbf{u},\mathbf{b}\,\mathbf{e}_4]=2\,(\mathbf{b}\mathbf{u})\,\mathbf{e}_4,\qquad
+[\mathbf{b}\,\mathbf{e}_4,\mathbf{b}'\mathbf{e}_4]=\bar{\mathbf{b}}\mathbf{b}'-\bar{\mathbf{b}}'\mathbf{b} :
+\label{eq:brackets}
+\end{equation}
+the bracket of a Lorentz generator with a spinor charge is a spinor charge, and the bracket of two
+spinor charges is a Lorentz generator (for example $[\mathbf{e}_4,\mathbf{e}_5]=2\mathbf{e}_1$). This
+is the structure that the supersymmetry algebras have, but with one decisive difference: the bracket
+is antisymmetric on the spinor charges, and it does not obey the Jacobi identity,
+\begin{equation}
+[[\mathbf{e}_1,\mathbf{e}_2],\mathbf{e}_4]+[[\mathbf{e}_2,\mathbf{e}_4],\mathbf{e}_1]+[[\mathbf{e}_4,\mathbf{e}_1],\mathbf{e}_2]=12\,\mathbf{e}_7 .
+\label{eq:jacobi}
+\end{equation}
+The tangent algebra of a Moufang loop is a \emph{Malcev algebra}~\cite{Malcev1955}, which is to a
+Moufang loop what a Lie algebra is to a Lie group. The left sides of Eq.~\eqref{eq:jacobi} formed
+with all triples of units span the whole tangent space (check~E6). It follows that the tangent algebra
+has no realization by linear operators with the commutator as bracket other than zero: commutators of
+operators always obey the Jacobi identity, so a realization would have to vanish on every such left
+side, hence everywhere. \emph{The spinor charges cannot be quantized as generators of a symmetry.}
+
+\emph{The action of the Lorentz group on the spinor charges.} The name super-loop is the author's:
+a \emph{super-loop} is a smooth Moufang loop that contains a Lie group and whose remaining directions
+at the identity turn under that group as spin one-half; it is a \emph{Lorentz} super-loop if the
+group is $\SLtwoC$. (The name is chosen by analogy with the supergroups of supersymmetry; a
+super-loop has no anticommuting coordinates and is not a supergroup.) To make ``turn under the
+group'' precise we use automorphisms. For a unit bi-quaternion $\mathbf{g}$ and a unit real
+quaternion $\mathbf{v}$ define
+\begin{equation}
+\varphi^{\LL}_{\mathbf{g},\mathbf{v}}(\mathbf{a}+\mathbf{b}\,\mathbf{e}_4)
+=\mathbf{g}\,\mathbf{a}\,\bar{\mathbf{g}}+(\mathbf{v}\,\mathbf{b}\,\bar{\mathbf{g}})\,\mathbf{e}_4 .
+\label{eq:auto}
+\end{equation}
+Inserting the images into Eq.~\eqref{eq:CD} and using only
+$\bar{\mathbf{g}}\mathbf{g}=\bar{\mathbf{v}}\mathbf{v}=\mathbf{e}_0$ and the associativity of the
+bi-quaternions shows that $\varphi^{\LL}_{\mathbf{g},\mathbf{v}}$ respects the product: it is an
+\emph{automorphism} of the bi-octonions. It preserves the norm, maps $\loopLL$ onto itself, acts on the
+unit bi-quaternions as the conjugation $\mathbf{h}\mapsto\mathbf{g}\mathbf{h}\mathbf{g}^{-1}$ of the
+group, and obeys
+$\varphi^{\LL}_{\mathbf{g},\mathbf{v}}\varphi^{\LL}_{\mathbf{h},\mathbf{v}'}=\varphi^{\LL}_{\mathbf{g}\mathbf{h},\mathbf{v}\mathbf{v}'}$
+(check~E7). On a spinor charge it acts by
+$\mathbf{b}\mapsto\mathbf{v}\,\mathbf{b}\,\bar{\mathbf{g}}$. To read this action, arrange the four
+complex coefficients of $\mathbf{b}$ in the $2\times2$ matrix
+\begin{equation}
+\psi'_{\LL}(\mathbf{b})=\ELL^{-1}\,\MLL(\mathbf{b})^{\mathsf{T}} .
+\label{eq:weyl}
+\end{equation}
+Then
+\begin{equation}
+\begin{aligned}
+\psi'_{\LL}(\mathbf{b}\bar{\mathbf{g}})&=\MLL(\mathbf{g})\,\psi'_{\LL}(\mathbf{b}),\\
+\psi'_{\LL}(\mathbf{v}\mathbf{b})&=\psi'_{\LL}(\mathbf{b})\,\MLL(\mathbf{v})^{\mathsf{T}}
+\end{aligned}
+\label{eq:weyltransf}
+\end{equation}
+(\emph{proof:} $\ELL^{-1}Y^{\mathsf{T}}\ELL=Y^{-1}$ for every $2\times2$ matrix $Y$ of determinant
+one, applied to $Y=\MLL(\bar{\mathbf{g}})=\MLL(\mathbf{g})^{-1}$; check~E8). The Lorentz group
+multiplies $\psi'_{\LL}$ from the left by $\MLL(\mathbf{g})$: each of its two columns is a
+two-component spinor. The second group, $\mathrm{SU}(2)$, mixes the two columns: they form a
+doublet. The rotation by $2\pi$, $\mathbf{g}=-\mathbf{e}_0$, leaves every bi-quaternion fixed and
+multiplies every spinor charge by $-1$, the mark of spin one-half. In words:
+
+\emph{The eight spinor charges of the Lorentz super-loop are a doublet, under a group
+$\mathrm{SU}(2)$, of two-component spinors of the Lorentz group.}
+
+A two-component spinor on which the boosts act as in $\MLL(\mathbf{g})$ is called
+\emph{right-handed}; the complex-conjugate construction, which carries the action of
+$\mathbf{g}$ into that of $\tilde{\mathbf{g}}$, gives \emph{left-handed} spinors. A \emph{Dirac
+spinor} is a column $\psi$ of four complex numbers, a left-handed spinor on top of a right-handed one,
+on which the Lorentz group acts by
+\begin{equation}
+\SLL(\mathbf{g})=\mathrm{diag}\big(\MLL(\tilde{\mathbf{g}}),\,\MLL(\mathbf{g})\big).
+\label{eq:SLL}
+\end{equation}
+The \emph{Dirac matrices} in the corresponding (chiral) basis are
+\begin{equation}
+\gamma^0=\begin{pmatrix}0&\sigma_0\\ \sigma_0&0\end{pmatrix},\qquad
+\gamma^j=\begin{pmatrix}0&\sigma_j\\ -\sigma_j&0\end{pmatrix}.
+\label{eq:gamma}
+\end{equation}
+They obey the relation $\gamma^\mu\gamma^\nu+\gamma^\nu\gamma^\mu=2\eta^{\mu\nu}1_4$ that defines a
+\emph{Clifford algebra}, and they are invariant under simultaneous Lorentz transformations of their
+vector and spinor indices,
+\begin{equation}
+\SLL(\mathbf{g})^{-1}\,\gamma^\mu\,\SLL(\mathbf{g})=\big[\LLL(\mathbf{g})\big]_{\mu\nu}\,\gamma^\nu
+\label{eq:gammacov}
+\end{equation}
+(check~E9). The \emph{chirality matrix} is
+\begin{equation}
+\gch=i\gamma^0\gamma^1\gamma^2\gamma^3=\mathrm{diag}(-1,-1,+1,+1);
+\end{equation}
+it is $-1$ on the left-handed and $+1$ on the right-handed part. We write $\gch$ and not $\gamma^5$
+because the literature uses $\gamma^5$ with both signs. Two further matrices are needed: the
+charge-conjugation matrix $C_{\LL}=i\gamma^2\gamma^0=\mathrm{diag}(\ELL,-\ELL)$ and the
+\emph{pairing matrix}
+\begin{equation}
+\Sing=C_{\LL}\,\gch=-\mathrm{diag}(\ELL,\ELL),
+\label{eq:Sing}
+\end{equation}
+which is antisymmetric and Lorentz invariant, $\SLL(\mathbf{g})^{\mathsf{T}}\,\Sing\,\SLL(\mathbf{g})=\Sing$:
+for two Dirac spinors $\psi$, $\psi'$ the number $\psi^{\mathsf{T}}\Sing\,\psi'$ does not change
+under Lorentz transformations.
+
+\subsection{What is established in this section}
+
+Everything in this section is mathematics. The statements about quaternions, octonions and Moufang
+loops are classical; the Lorentz super-loop, the automorphisms~\eqref{eq:auto} and the reading
+\eqref{eq:weyltransf} of the spinor charges are the author's constructions. Each statement was
+verified in exact rational arithmetic by two independent programs (checks E1 to E10 of
+Appendix~\ref{app:checks}). What is \emph{not} established here is any connection with physics. That
+connection is the hypothesis of Sec.~\ref{sec:group}.

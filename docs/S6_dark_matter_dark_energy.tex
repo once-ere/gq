@@ -19,7 +19,7 @@
 \renewcommand{\arraystretch}{1.25}
 \title{Dark matter and dark energy from the dark spinor: every field of the model examined, the changed potential, and its light axial mode}
 \author{PROJECT gq (prepared for Patrick Lee Nash, Ph.D.)}
-\date{5 December 2026, version 1}
+\date{5 December 2026, version 2}
 \begin{document}
 \maketitle
 \tableofcontents
@@ -574,6 +574,7 @@ No single choice of the parameters makes every identification at once. The model
 {}derived by hand in the text & Section 5.4 from the trace of check A8 to the Lagrangian of a mode; the starting velocity of Section 6.1; the formula for $\Omega_{\rm A}$ from the solution of check A9; the torsion vacuum energy from checks T5 and T6 \\
 {}a correction of the assistant's own error (5 December 2026) & the first version of the computation (committed to the repository of the project as commit 7154be2) took the angle between the two order parameters for the angle of the axial transformation of the spinor. The order parameters turn by twice that angle. In consequence the first version used a decay constant twice too large ($0.0688$ instead of $0.0344\,\mathsf k_{\max}$), stated $m_{\rm A}=m_{\rm ds}$ instead of $m_{\rm A}=2m_{\rm ds}$, and assigned to each expansion history half the true cutoff; its exact check A7 "verified" the wrong statement, because it tested the algebra that followed from the wrong premise. The error was found while this document was being written, by deriving the kinetic term a second way; check A7 was corrected and check A8, which needs no premise of that kind, was added. The expansion histories themselves were not affected. No document had used the wrong values \\
 {}an error found by the comparison of the programs & for the smallest decay constant the first search found, for one of the four cases, a field that had already passed the bottom of its potential and was swinging back (it also has the wanted $w_{\rm de}$ at one moment). The search now starts from very small displacements and takes the first solution; the program checks that $0<\vartheta_{\rm A}<\pi$ today \\
+{}a correction of version 2 (5 December 2026) & Section 4.3 quotes the bound $g_{\rm N}<5.6\times10^{-14}$ for the cutoff $4.5\times10^5$ GeV. The Python program of version 1 did not print this bound: it printed the bounds for the cutoffs $1.4\times10^5$ GeV (a value left over from before the correction of the factor two) and $4.5\times10^8$ GeV, and the number of the text had been obtained by dividing the latter by 1000 (the bound is proportional to the cutoff). The program now prints the bound for $4.5\times10^5$ GeV itself, $5.597\times10^{-14}$. Found on 5 December 2026 when every number of the project was traced to a line of a program output for the manuscript. The number of the document did not change \\
 {}numerical accuracy & for the smallest decay constant the Wolfram solver first disagreed with the other two programs in the fifth digit, because its error test was absolute while the angle starts at $10^{-7}$; with a relative test the three programs agree. For that case the Rust program uses four times as many steps \\
 {}a message in the output of the Wolfram program & the line "RegisterFormat::interr ... ImageMetadataTools could not be installed" is printed by the Wolfram kernel when it writes the image files; the files are written, and the four figures were looked at one by one \\
 {}observational values & looked up on the internet on 5 December 2026; the abstracts of the works marked "abstract" in the references were read, the works themselves were not \\
@@ -868,7 +869,7 @@ Execution record of the program \texttt{axial\_\allowbreak{}wolfram}:
 program         axial_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/check_axial.wls
-started (UTC)   2026-12-05T05:29:50Z
+started (UTC)   2026-12-05T07:05:58Z
 run time        2 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    11
@@ -1421,8 +1422,8 @@ Execution record of the program \texttt{darkenergy\_\allowbreak{}rust}:
 program         darkenergy_rust
 language        Rust
 command         cd code/rust/darkenergy && timeout -k 10 360 cargo run --release -q
-started (UTC)   2026-12-05T05:29:53Z
-run time        42 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T07:06:00Z
+run time        43 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    64
 output sha256   745d0d72cf998ab3a302296f92c69803e4c2665fad2f66a08be7312d88ea6da8
@@ -1502,7 +1503,7 @@ File \texttt{code/\allowbreak{}python/\allowbreak{}darkenergy.py}:
 \begin{Verbatim}[fontsize=\small,frame=single,breaklines=true,breakanywhere=true]
 lines    339
 bytes    19014
-sha256   6f58c647925a15c933e6b64e19144ee93a1638329090521eb8a2cacbb8c79c85
+sha256   59e68caf597d19601e0eba2605ffee36d4ddebd55243c91f7871267021ff07aa
 \end{Verbatim}
 \begin{GQListing}
 #!/usr/bin/env python3
@@ -1789,7 +1790,7 @@ def main():
         add(f"III. m_A = {label}: mass parameter m_ds = m_A/2 over the cutoff (theta_i = 1)", 0.5 * m_a / (f_theta * m_bar / f_a))
     # The repulsion of two dark spinors by the gauge boson of dark fermion number, g_N^2/(4 pi r), against their
     # gravitational attraction, m_star^2/(M_Pl^2 r): gravity wins if g_N < sqrt(4 pi) m_star/M_Pl, m_star = 0.428345 k_max.
-    for label, kmax_ev in (("1 keV", 1.0e3), ("1 GeV", 1.0e9), ("1.4e5 GeV", 1.4e14), ("4.5e8 GeV", 4.5e17), ("M_Pl", m_pl)):
+    for label, kmax_ev in (("1 keV", 1.0e3), ("1 GeV", 1.0e9), ("4.5e5 GeV", 4.5e14), ("4.5e8 GeV", 4.5e17), ("M_Pl", m_pl)):
         add(f"III. k_max = {label}: largest g_N for which gravity wins over the number repulsion", math.sqrt(4.0 * math.pi) * 0.428345 * kmax_ev / m_pl)
     # The degenerate gas of dark spinors in a dwarf galaxy.  A cold, non-relativistic Fermi gas of particles of mass m
     # with g = 4 modes has the pressure P = K rho^(5/3), K = (1/5)(6 pi^2/g)^(2/3)/m^(8/3); a ball of it held together
@@ -1851,11 +1852,11 @@ Execution record of the program \texttt{darkenergy\_\allowbreak{}python}:
 program         darkenergy_python
 language        Python
 command         timeout -k 10 360 python3 code/python/darkenergy.py
-started (UTC)   2026-12-05T05:30:35Z
+started (UTC)   2026-12-05T07:06:43Z
 run time        0 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    117
-output sha256   28c815856f77e1ad4a8a2a4022d516b563df3b2ed00049ef1aedaddbe0739a45
+output sha256   0ad186784e8c9ea37de16815157840d4ccd16bdd7591935775512a8036e55040
 \end{Verbatim}
 Complete output of this execution (standard output and error output):
 
@@ -1949,7 +1950,7 @@ III. m_A = 1e-17 eV: cutoff k_max / M_Pl for theta_i = 1                        
 III. m_A = 1e-17 eV: mass parameter m_ds = m_A/2 over the cutoff (theta_i = 1)                                         2.272626e-44
 III. k_max = 1 keV: largest g_N for which gravity wins over the number repulsion                                       1.243719e-25
 III. k_max = 1 GeV: largest g_N for which gravity wins over the number repulsion                                       1.243719e-19
-III. k_max = 1.4e5 GeV: largest g_N for which gravity wins over the number repulsion                                   1.741206e-14
+III. k_max = 4.5e5 GeV: largest g_N for which gravity wins over the number repulsion                                   5.596733e-14
 III. k_max = 4.5e8 GeV: largest g_N for which gravity wins over the number repulsion                                   5.596733e-11
 III. k_max = M_Pl: largest g_N for which gravity wins over the number repulsion                                        1.51844349
 III. Lane-Emden function of index 3/2: first zero xi_1                                                                 3.65375374
@@ -1983,9 +1984,9 @@ AGREES WITH THE RUST PROGRAM: True
 File \texttt{code/\allowbreak{}wolfram/\allowbreak{}darkenergy.wls}:
 
 \begin{Verbatim}[fontsize=\small,frame=single,breaklines=true,breakanywhere=true]
-lines    136
-bytes    12863
-sha256   d5538da7b42edfdd847ee2118b917a1408aa6564f2b33bf2aefd5a66034d9ec8
+lines    140
+bytes    13281
+sha256   50e35b308f726b780dafcc13d643b311b7be1ab9512623f9ae23d16c4de8436a
 \end{Verbatim}
 \begin{GQListing}
 (* ::Package:: *)
@@ -2016,7 +2017,8 @@ If[$InstallationDirectory =!= "/Applications/Wolfram.app/Contents",
    METHOD: NDSolve with Method -> "IDA" (the backward differentiation solver of the SUNDIALS library), from
    redshift 99 to today, for the displacement and the height that the Rust program found for a present equation
    of state -0.82; the present equation of state and the present Hubble rate are compared with the Rust program.
-   OUTPUT: reports/darkenergy/results_wolfram.tsv; figures/fig_axial_potential, fig_dark_energy_w,
+   OUTPUT: reports/darkenergy/results_wolfram.tsv; reports/darkenergy/wz_points_wolfram.tsv (the points of the
+           curves of the equation of state: F, z, w_de); figures/fig_axial_potential, fig_dark_energy_w,
            fig_w0_wa, fig_axial_start (each .pdf and .png)
    RUN (after the Rust program, whose tables it reads):
         code/scripts/wolfram_run.sh code/wolfram/darkenergy.wls   (from the top folder of the repository)
@@ -2063,6 +2065,9 @@ Do[Module[{c = SelectFirst[table, Abs[#[[1]] - ff] < 10^-9 && Abs[#[[2]] + 0.82]
    compare["II. F = " <> ToString[ff] <> ": w_0", wOf[ff, c[[4]], 0., th[0.], y[0.]], c[[5]], 2.*10^-6];
    compare["II. F = " <> ToString[ff] <> ": h^2 today", h2of[ff, c[[4]], 0., th[0.], y[0.]], 1., 2.*10^-6];
    AppendTo[curvesOwn, Table[{zz, wOf[ff, c[[4]], -Log[1 + zz], th[-Log[1 + zz]], y[-Log[1 + zz]]]}, {zz, {0., 0.5, 1., 2.}}]]], {ff, fs}];
+(* the points of the curves, for the figures (also read by the figure program of the manuscript) *)
+Export["reports/darkenergy/wz_points_wolfram.tsv", Join[{{"F", "z", "w_de"}},
+   Flatten[Table[{fs[[ii]], pt[[1]], ToString[pt[[2]], InputForm]}, {ii, Length[fs]}, {pt, curvesOwn[[ii]]}], 1]], "TSV"];
 ok = worst <= 1.;
 Print["AGREES WITH THE RUST PROGRAM: ", ok];
 Export["reports/darkenergy/results_wolfram.tsv", Join[{{"quantity", "value"}}, Map[{#[[1]], ToString[#[[2]], InputForm]} &, rows],
@@ -2131,7 +2136,7 @@ Execution record of the program \texttt{darkenergy\_\allowbreak{}wolfram}:
 program         darkenergy_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/darkenergy.wls
-started (UTC)   2026-12-05T05:30:35Z
+started (UTC)   2026-12-05T07:06:43Z
 run time        5 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    17
@@ -2315,7 +2320,7 @@ Execution record of the program \texttt{eos\_\allowbreak{}rust}:
 program         eos_rust
 language        Rust
 command         cd code/rust/eos && timeout -k 10 360 cargo run --release -q
-started (UTC)   2026-12-05T05:29:28Z
+started (UTC)   2026-12-05T07:05:39Z
 run time        0 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    13
@@ -2983,8 +2988,8 @@ Execution record of the program \texttt{gravity\_\allowbreak{}rust}:
 program         gravity_rust
 language        Rust
 command         cd code/rust/gravity && timeout -k 10 360 cargo run --release -q
-started (UTC)   2026-12-05T05:29:37Z
-run time        3 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T07:05:46Z
+run time        4 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    85
 output sha256   5e50d9ad1de5f7487d517d4706dc4eb9b8ab694da845a923f98f96060fcdf42b
@@ -3269,8 +3274,8 @@ Execution record of the program \texttt{torsion\_\allowbreak{}wolfram}:
 program         torsion_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/check_torsion.wls
-started (UTC)   2026-12-05T05:29:35Z
-run time        2 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T07:05:45Z
+run time        1 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    14
 output sha256   4f5cd05bc42a46b8b32e5035b16c6b17bf204b8d364579d6cc27dba22435c07b

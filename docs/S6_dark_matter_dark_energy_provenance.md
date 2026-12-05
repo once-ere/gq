@@ -1,6 +1,6 @@
 # Provenance of the document "Dark matter and dark energy from the dark spinor: every field of the model examined, the changed potential, and its light axial mode"
 Author: PROJECT gq (prepared for Patrick Lee Nash, Ph.D.)
-Date: 5 December 2026, version 1
+Date: 5 December 2026, version 2
 
 ## 0. What this file is
 
@@ -18,7 +18,7 @@ it uses is defined in Section 4, and every program and output it speaks of is pr
 |:--|:--|
 | title | Dark matter and dark energy from the dark spinor: every field of the model examined, the changed potential, and its light axial mode |
 | what it answers | items [3] and [6] of the task of PROJECT gq, as far as they concern dark matter and dark energy (Section 2 of this file states them) |
-| version described here | version 1, of 5 December 2026 |
+| version described here | version 2, of 5 December 2026 |
 | what it replaces | a preliminary document of four pages on the same question, written on 4 December 2026 before the gravity part of the project existed; it was removed from the repository when this document was finished |
 | author of the task and of its rules | Patrick Lee Nash, Ph.D. |
 | writer of the text and of the programs | the assistant of PROJECT gq, an artificial-intelligence model (Claude, made by Anthropic), working on the author's computer at his request |
@@ -32,10 +32,10 @@ made and so changes its fingerprint each time it is made again, although its con
 
 <!-- GQ:HASH docs/S6_dark_matter_dark_energy.md docs/S6_dark_matter_dark_energy.tex reports/darkenergy/axial_wolfram.tsv reports/darkenergy/results_rust.tsv reports/darkenergy/alpha_curve_rust.tsv reports/darkenergy/quintessence_rust.tsv reports/darkenergy/wz_curves_rust.tsv reports/darkenergy/results_python.tsv reports/darkenergy/results_wolfram.tsv reports/eos/eos_rust.tsv reports/gravity/results_rust.tsv reports/gravity/torsion_wolfram.tsv -->
 ```
-docs/S6_dark_matter_dark_energy.md   (254511 bytes)
-    sha256 7f07c81a760afcd84fa7165bddf28ec6171cfb3d104697f87e2c9d249450ea5e
-docs/S6_dark_matter_dark_energy.tex   (268123 bytes)
-    sha256 a722a64edc6ea2cc5d641f06f2a0b5ed31bbfca4da96a87059b1999366e579d8
+docs/S6_dark_matter_dark_energy.md   (255648 bytes)
+    sha256 28ffcbec08ab40873bfe900d05a1f4842cf13c484a3507d02f678b6d5f6018b7
+docs/S6_dark_matter_dark_energy.tex   (269261 bytes)
+    sha256 79df6217a71eb7d87119448e7bcf0e1beb6cb19e7021cb19496e204fa23aaab8
 reports/darkenergy/axial_wolfram.tsv   (2021 bytes)
     sha256 f2c78d6100ec167c7dc2525b841fba9af034880f6ad79dd6e562ad3a806c78d3
 reports/darkenergy/results_rust.tsv   (9224 bytes)
@@ -47,7 +47,7 @@ reports/darkenergy/quintessence_rust.tsv   (1764 bytes)
 reports/darkenergy/wz_curves_rust.tsv   (17838 bytes)
     sha256 28af4f0b54d6977c3fd23471e8cff1793b7a060c1e8297d3aa4aae729d9987f8
 reports/darkenergy/results_python.tsv   (9773 bytes)
-    sha256 5c93aa46d469eef24bb0c25f6a72c798a162ea177b3a7c18d08721d71d919526
+    sha256 808d5458ef8bed889e23afcc87267c8d5a0cc9119f97f678ff6bad59071d78ff
 reports/darkenergy/results_wolfram.tsv   (1918 bytes)
     sha256 71327327c08caa2bdbdae0d08f656479975e4d171d74d0a775e55a07d9cf4ff6
 reports/eos/eos_rust.tsv   (767 bytes)
@@ -236,9 +236,9 @@ here; the execution records of this section were written by it. No program may r
 File `code/scripts/run_all.sh`:
 
 ```
-lines    97
-bytes    6361
-sha256   9de3a223404cd5705109a8cfae76dc05c11f5b5ddad220314b876eef645c7390
+lines    108
+bytes    7350
+sha256   37fa04e6149ded123e0697d05f178bc979b94662638a73dd815ce29fc0c7706e
 ```
 
 ~~~~
@@ -265,11 +265,16 @@ sha256   9de3a223404cd5705109a8cfae76dc05c11f5b5ddad220314b876eef645c7390
 # and the files they are run from, as found at the time of the run.
 #
 # USE (from any folder):   code/scripts/run_all.sh
-# The order matters in four places: superfluid_wolfram reads the table written
+# The order matters in five places: superfluid_wolfram reads the table written
 # by superfluid_rust; gravity_python and gravity_wolfram read the results
 # written by gravity_rust; darkenergy_python and darkenergy_wolfram read the
 # results written by darkenergy_rust; modes_python and modes_wolfram read the
-# results written by modes_rust.
+# results written by modes_rust; and the four programs of the manuscript come
+# last, in this order: manuscript_numbers reads the result tables of all other
+# programs and writes the registry of the numbers of the manuscript,
+# manuscript_figures reads the result tables and that registry and draws the
+# eleven figures, manuscript_make puts the numbers into the text, and
+# manuscript_symbols lists every letter of that text (for rule 8).
 # -----------------------------------------------------------------------------
 set -uo pipefail
 root="$(cd "$(dirname "$0")/../.." && pwd)"; cd "$root"
@@ -307,7 +312,7 @@ run() {
   return 0
 }
 # compile the Rust programs (not timed as runs)
-for c in lord_check dark_breaking superfluid eos gravity darkenergy modes; do
+for c in lord_check dark_breaking superfluid eos gravity darkenergy modes algebra_check; do
   (cd "code/rust/$c" && timeout -k 10 360 cargo build --release -q) || { echo "build failed: $c"; fail=1; }
 done
 W="code/scripts/wolfram_run.sh"
@@ -337,6 +342,12 @@ run darkenergy_wolfram      Wolfram "$W code/wolfram/darkenergy.wls"
 run modes_rust              Rust    "cd code/rust/modes && timeout -k 10 360 cargo run --release -q"
 run modes_python            Python  "timeout -k 10 360 python3 code/python/modes.py"
 run modes_wolfram           Wolfram "$W code/wolfram/modes.wls"
+run manuscript_algebra_rust Rust    "cd code/rust/algebra_check && timeout -k 10 360 cargo run --release -q"
+run manuscript_algebra_wolfram Wolfram "$W code/wolfram/check_manuscript_algebra.wls"
+run manuscript_numbers_python Python "timeout -k 10 360 python3 code/python/manuscript_numbers.py"
+run manuscript_figures_wolfram Wolfram "$W code/wolfram/manuscript_figures.wls"
+run manuscript_make_python  Python  "timeout -k 10 360 python3 code/python/manuscript_make.py"
+run manuscript_symbols_python Python "timeout -k 10 360 python3 code/python/manuscript_symbols.py"
 echo "table: $tsv"
 exit $fail
 ~~~~
@@ -657,7 +668,7 @@ Execution record of the program `axial_wolfram`:
 program         axial_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/check_axial.wls
-started (UTC)   2026-12-05T05:29:50Z
+started (UTC)   2026-12-05T07:05:58Z
 run time        2 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    11
@@ -1220,8 +1231,8 @@ Execution record of the program `darkenergy_rust`:
 program         darkenergy_rust
 language        Rust
 command         cd code/rust/darkenergy && timeout -k 10 360 cargo run --release -q
-started (UTC)   2026-12-05T05:29:53Z
-run time        42 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T07:06:00Z
+run time        43 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    64
 output sha256   745d0d72cf998ab3a302296f92c69803e4c2665fad2f66a08be7312d88ea6da8
@@ -1305,7 +1316,7 @@ File `code/python/darkenergy.py`:
 ```
 lines    339
 bytes    19014
-sha256   6f58c647925a15c933e6b64e19144ee93a1638329090521eb8a2cacbb8c79c85
+sha256   59e68caf597d19601e0eba2605ffee36d4ddebd55243c91f7871267021ff07aa
 ```
 
 ~~~~
@@ -1593,7 +1604,7 @@ def main():
         add(f"III. m_A = {label}: mass parameter m_ds = m_A/2 over the cutoff (theta_i = 1)", 0.5 * m_a / (f_theta * m_bar / f_a))
     # The repulsion of two dark spinors by the gauge boson of dark fermion number, g_N^2/(4 pi r), against their
     # gravitational attraction, m_star^2/(M_Pl^2 r): gravity wins if g_N < sqrt(4 pi) m_star/M_Pl, m_star = 0.428345 k_max.
-    for label, kmax_ev in (("1 keV", 1.0e3), ("1 GeV", 1.0e9), ("1.4e5 GeV", 1.4e14), ("4.5e8 GeV", 4.5e17), ("M_Pl", m_pl)):
+    for label, kmax_ev in (("1 keV", 1.0e3), ("1 GeV", 1.0e9), ("4.5e5 GeV", 4.5e14), ("4.5e8 GeV", 4.5e17), ("M_Pl", m_pl)):
         add(f"III. k_max = {label}: largest g_N for which gravity wins over the number repulsion", math.sqrt(4.0 * math.pi) * 0.428345 * kmax_ev / m_pl)
     # The degenerate gas of dark spinors in a dwarf galaxy.  A cold, non-relativistic Fermi gas of particles of mass m
     # with g = 4 modes has the pressure P = K rho^(5/3), K = (1/5)(6 pi^2/g)^(2/3)/m^(8/3); a ball of it held together
@@ -1658,11 +1669,11 @@ Execution record of the program `darkenergy_python`:
 program         darkenergy_python
 language        Python
 command         timeout -k 10 360 python3 code/python/darkenergy.py
-started (UTC)   2026-12-05T05:30:35Z
+started (UTC)   2026-12-05T07:06:43Z
 run time        0 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    117
-output sha256   28c815856f77e1ad4a8a2a4022d516b563df3b2ed00049ef1aedaddbe0739a45
+output sha256   0ad186784e8c9ea37de16815157840d4ccd16bdd7591935775512a8036e55040
 ```
 
 Complete output of this execution (standard output and error output):
@@ -1757,7 +1768,7 @@ III. m_A = 1e-17 eV: cutoff k_max / M_Pl for theta_i = 1                        
 III. m_A = 1e-17 eV: mass parameter m_ds = m_A/2 over the cutoff (theta_i = 1)                                         2.272626e-44
 III. k_max = 1 keV: largest g_N for which gravity wins over the number repulsion                                       1.243719e-25
 III. k_max = 1 GeV: largest g_N for which gravity wins over the number repulsion                                       1.243719e-19
-III. k_max = 1.4e5 GeV: largest g_N for which gravity wins over the number repulsion                                   1.741206e-14
+III. k_max = 4.5e5 GeV: largest g_N for which gravity wins over the number repulsion                                   5.596733e-14
 III. k_max = 4.5e8 GeV: largest g_N for which gravity wins over the number repulsion                                   5.596733e-11
 III. k_max = M_Pl: largest g_N for which gravity wins over the number repulsion                                        1.51844349
 III. Lane-Emden function of index 3/2: first zero xi_1                                                                 3.65375374
@@ -1794,9 +1805,9 @@ AGREES WITH THE RUST PROGRAM: True
 File `code/wolfram/darkenergy.wls`:
 
 ```
-lines    136
-bytes    12863
-sha256   d5538da7b42edfdd847ee2118b917a1408aa6564f2b33bf2aefd5a66034d9ec8
+lines    140
+bytes    13281
+sha256   50e35b308f726b780dafcc13d643b311b7be1ab9512623f9ae23d16c4de8436a
 ```
 
 ~~~~
@@ -1828,7 +1839,8 @@ If[$InstallationDirectory =!= "/Applications/Wolfram.app/Contents",
    METHOD: NDSolve with Method -> "IDA" (the backward differentiation solver of the SUNDIALS library), from
    redshift 99 to today, for the displacement and the height that the Rust program found for a present equation
    of state -0.82; the present equation of state and the present Hubble rate are compared with the Rust program.
-   OUTPUT: reports/darkenergy/results_wolfram.tsv; figures/fig_axial_potential, fig_dark_energy_w,
+   OUTPUT: reports/darkenergy/results_wolfram.tsv; reports/darkenergy/wz_points_wolfram.tsv (the points of the
+           curves of the equation of state: F, z, w_de); figures/fig_axial_potential, fig_dark_energy_w,
            fig_w0_wa, fig_axial_start (each .pdf and .png)
    RUN (after the Rust program, whose tables it reads):
         code/scripts/wolfram_run.sh code/wolfram/darkenergy.wls   (from the top folder of the repository)
@@ -1875,6 +1887,9 @@ Do[Module[{c = SelectFirst[table, Abs[#[[1]] - ff] < 10^-9 && Abs[#[[2]] + 0.82]
    compare["II. F = " <> ToString[ff] <> ": w_0", wOf[ff, c[[4]], 0., th[0.], y[0.]], c[[5]], 2.*10^-6];
    compare["II. F = " <> ToString[ff] <> ": h^2 today", h2of[ff, c[[4]], 0., th[0.], y[0.]], 1., 2.*10^-6];
    AppendTo[curvesOwn, Table[{zz, wOf[ff, c[[4]], -Log[1 + zz], th[-Log[1 + zz]], y[-Log[1 + zz]]]}, {zz, {0., 0.5, 1., 2.}}]]], {ff, fs}];
+(* the points of the curves, for the figures (also read by the figure program of the manuscript) *)
+Export["reports/darkenergy/wz_points_wolfram.tsv", Join[{{"F", "z", "w_de"}},
+   Flatten[Table[{fs[[ii]], pt[[1]], ToString[pt[[2]], InputForm]}, {ii, Length[fs]}, {pt, curvesOwn[[ii]]}], 1]], "TSV"];
 ok = worst <= 1.;
 Print["AGREES WITH THE RUST PROGRAM: ", ok];
 Export["reports/darkenergy/results_wolfram.tsv", Join[{{"quantity", "value"}}, Map[{#[[1]], ToString[#[[2]], InputForm]} &, rows],
@@ -1946,7 +1961,7 @@ Execution record of the program `darkenergy_wolfram`:
 program         darkenergy_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/darkenergy.wls
-started (UTC)   2026-12-05T05:30:35Z
+started (UTC)   2026-12-05T07:06:43Z
 run time        5 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    17
@@ -2148,7 +2163,7 @@ Execution record of the program `eos_rust`:
 program         eos_rust
 language        Rust
 command         cd code/rust/eos && timeout -k 10 360 cargo run --release -q
-started (UTC)   2026-12-05T05:29:28Z
+started (UTC)   2026-12-05T07:05:39Z
 run time        0 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    13
@@ -2826,8 +2841,8 @@ Execution record of the program `gravity_rust`:
 program         gravity_rust
 language        Rust
 command         cd code/rust/gravity && timeout -k 10 360 cargo run --release -q
-started (UTC)   2026-12-05T05:29:37Z
-run time        3 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T07:05:46Z
+run time        4 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    85
 output sha256   5e50d9ad1de5f7487d517d4706dc4eb9b8ab694da845a923f98f96060fcdf42b
@@ -3120,8 +3135,8 @@ Execution record of the program `torsion_wolfram`:
 program         torsion_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/check_torsion.wls
-started (UTC)   2026-12-05T05:29:35Z
-run time        2 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T07:05:45Z
+run time        1 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    14
 output sha256   4f5cd05bc42a46b8b32e5035b16c6b17bf204b8d364579d6cc27dba22435c07b
@@ -3519,6 +3534,7 @@ if __name__ == "__main__":
 | 5 December 2026 | the mass of the axial mode from the curvature of the potential was first computed with one second difference, whose own error ($7\times10^{-5}$) was larger than the effect to be shown | two second differences with different steps are now combined |
 | 5 December 2026 | the Python program first read the Lane-Emden constant and the largest mass of a ball from the output file of another program of the project | it now computes the Lane-Emden function itself; the largest mass and its radius are typed in its source with a comment that says where they come from |
 | 5 December 2026 | the converter from Markdown to LaTeX printed the two asterisks of a bold passage literally when the passage contained mathematics | the converter was changed; the document was inspected page by page after the change |
+| 5 December 2026 | version 1 of the document quoted, in its Section 4.3, the bound $g_{\rm N}<5.6\times10^{-14}$ for the cutoff $4.5\times10^5$ GeV and named the Python program as its source (Section 5 of this file, version 1). The program did not print that bound: it printed the bounds for $1.4\times10^5$ GeV (a value left over from before the correction of the factor two) and for $4.5\times10^8$ GeV, and the number had been obtained by dividing the latter by 1000 | the program now prints the bound for $4.5\times10^5$ GeV, $5.597\times10^{-14}$; the number of the document is unchanged (version 2). All other numbers of the document were compared with the outputs once more on the same day (the 140 entries of the table of Section 6.2 by a short script, the others by reading): each is a line of an output, or arithmetic on such lines, as Section 5 of this file says for each |
 | 5 December 2026 | the registry of symbols of the project (its master provenance, version 3) calls the reduced Planck mass $M_{\rm Pl}$, while the gravity part of the project and this document use $M_{\rm Pl}$ for $G_{\rm Newton}^{-1/2}$ | this document defines both, $M_{\rm Pl}$ and $\bar M_{\rm Pl}$, in its own table of symbols; the registry is to be corrected in its next version |
 
 ## 9. How the document meets the rules of the project

@@ -12,15 +12,26 @@
 # records and outputs of the last execution of the programs), and after any
 # change of a document or of a program.
 #
+# THE MANUSCRIPT.  The manuscript "Toward Quantum Gravity" is the one document
+# whose master is a LaTeX file and not a Markdown file: its Markdown form
+# manuscript/toward_quantum_gravity.md is made FROM the LaTeX file.  So it is
+# not given to build_doc.sh (which would overwrite the LaTeX file); it is built
+# first, by code/scripts/build_manuscript.sh, so that the provenance file of
+# the manuscript, built later, prints its current fingerprints.
+#
 # USE (from any folder):   code/scripts/build_all.sh
 # Each document is limited to 360 seconds by build_doc.sh.
 # -----------------------------------------------------------------------------
 set -uo pipefail
 cd "$(dirname "$0")/../.."
 status=0
+if [ -d manuscript/src ]; then
+  code/scripts/build_manuscript.sh || status=1
+fi
 first=(); second=()
 while IFS= read -r f; do
   case "$f" in
+    manuscript/toward_quantum_gravity.md) ;;       # made from the LaTeX file, see above
     *_provenance.md|provenance/*) second+=("$f") ;;
     *) first+=("$f") ;;
   esac

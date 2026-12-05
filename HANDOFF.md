@@ -245,7 +245,7 @@ program: `run_all.sh`, then `build_all.sh`, then commit and push.
    group is ${\rm SL}(2,\mathbb C)$ combined, as a semidirect product, with XXX. For the gauge group of the project XXX is the
    translations together with the compact group, $\mathbb R^{3,1}\times{\rm SU}(2)_{\rm I}\times{\rm U}(1)_{\rm N}$; its gauge fields are the translation
    field $\mathfrak b^I{}_\mu$ and the compact fields; the full covariant derivative with all gauge fields is
-   $\mathcal D_I=\mathfrak e_I{}^\mu\mathcal D_\mu$ with the tetrad $\mathfrak e^I{}_\mu=\partial_\mu\mathcal X^I+\omega^I{}_{J\mu}\mathcal X^J+\mathfrak b^I{}_\mu$ (exact checks G1, C7, C8). The manuscript must
+   $\mathcal D_I=\mathfrak e_I{}^\mu\mathcal D_\mu$ with the tetrad $\mathfrak e^I{}_\mu=\partial_\mu\mathcal X^I+\omega^I{}_{J\mu}\mathcal X^J+\mathfrak b^I{}_\mu$ (exact checks X1, C7, C8). The manuscript must
    use this meaning.
 2. Whether the history of the repository should be rewritten to remove the tables and two figure files that were written
    before 5 December 01:10 UTC with the forbidden Wolfram copy (the current files were all made with the licensed one).

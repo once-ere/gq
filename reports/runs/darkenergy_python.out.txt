@@ -87,7 +87,7 @@ III. m_A = 1e-17 eV: cutoff k_max / M_Pl for theta_i = 1                        
 III. m_A = 1e-17 eV: mass parameter m_ds = m_A/2 over the cutoff (theta_i = 1)                                         2.272626e-44
 III. k_max = 1 keV: largest g_N for which gravity wins over the number repulsion                                       1.243719e-25
 III. k_max = 1 GeV: largest g_N for which gravity wins over the number repulsion                                       1.243719e-19
-III. k_max = 1.4e5 GeV: largest g_N for which gravity wins over the number repulsion                                   1.741206e-14
+III. k_max = 4.5e5 GeV: largest g_N for which gravity wins over the number repulsion                                   5.596733e-14
 III. k_max = 4.5e8 GeV: largest g_N for which gravity wins over the number repulsion                                   5.596733e-11
 III. k_max = M_Pl: largest g_N for which gravity wins over the number repulsion                                        1.51844349
 III. Lane-Emden function of index 3/2: first zero xi_1                                                                 3.65375374

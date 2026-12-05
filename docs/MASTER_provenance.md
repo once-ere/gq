@@ -1,6 +1,6 @@
 # MASTER provenance of PROJECT gq: the symbols of the input files, their identification, and the unique symbols of gq
 Author: PROJECT gq (prepared for Patrick Lee Nash, Ph.D.)
-Date: 5 December 2026, version 6 (version 6 adds the symbols of the motion of the superfluid in time and removes three collisions of the project with itself; version 5 puts in the author's definition of the group XXX of the task; version 1 of 4 December 2026; versions 2 and 3 added the symbols of the study of Lord's paper, of the dark sector and of the superfluid; version 4 adds the symbols of the gravity stage and of the dark energy stage, separates the Planck mass from the reduced Planck mass, and no longer mentions other documents)
+Date: 5 December 2026, version 7 (version 7 adds the symbols of the manuscript "Toward Quantum Gravity" and removes the collisions that a survey of every letter of the manuscript found; version 6 adds the symbols of the motion of the superfluid in time and removes three collisions of the project with itself; version 5 puts in the author's definition of the group XXX of the task; version 1 of 4 December 2026; versions 2 and 3 added the symbols of the study of Lord's paper, of the dark sector and of the superfluid; version 4 adds the symbols of the gravity stage and of the dark energy stage, separates the Planck mass from the reduced Planck mass, and no longer mentions other documents)
 
 ## 0. What this file is, and how to read it
 
@@ -25,7 +25,7 @@ ambiguity, and that the solution be proved by a MASTER provenance. This file is 
 input file (for example "in the notebook `4+4.nb`, $\tau[A]$ is a real $8\times8$ matrix"), the description says what the
 symbol means there; it does not ask the reader to open that file.
 
-**Version.** This is version 6. The registry of Section 2 contains every symbol that gq has fixed so far. Each later stage
+**Version.** This is version 7. The registry of Section 2 contains every symbol that gq has fixed so far. Each later stage
 of the project that needs a new symbol adds it here first, checks it against Section 6, and raises the version number.
 A symbol that is not in this registry may not be used in a gq document.
 
@@ -73,7 +73,7 @@ $\varepsilon_{{\rm LC}\,0123}=-1$. (Lord 1971 uses a symbol with the *lower* val
 **The cutoff and the cosmological constant** are different symbols: the cosmological constant is $\Lambda$; a momentum
 cutoff is $\mathsf k_{\max}$. The letter $\Lambda$ never denotes a cutoff or a Lorentz matrix in gq.
 
-## 2. The registry of the unique symbols of PROJECT gq (version 6)
+## 2. The registry of the unique symbols of PROJECT gq (version 7)
 
 Each row gives the symbol and its one meaning in gq. Symbols marked "context" in a heading are taken over, with the
 same meaning, from the author's context file on M31 (Section 5.11); they are defined here again, because this file
@@ -134,7 +134,7 @@ must be complete in itself.
 | $\mathsf S_{\rm LL}(\mathbf g)$ | the $4\times4$ spinor matrix ${\rm diag}(M_{\rm LL}(\tilde{\mathbf g}),M_{\rm LL}(\mathbf g))$ acting on Dirac spinors |
 | $\mathfrak s_{\rm LL}$ | the spinor charges: the bi-octonions $\mathbf b\,\mathbf e_4$ with $\mathbf b\in\mathbb H_{\mathbb C}$ (eight real directions) |
 | ${\rm SL}(2,\mathbb C)$, ${\rm SU}(2)$, ${\rm SO}_0(3,1)$ | the $2\times2$ complex matrices of determinant 1; its unitary subgroup; the proper orthochronous Lorentz group |
-| $\phi$ | a classical scalar field |
+| $\phi$ | a classical scalar field; in the results of gq only as $\delta\phi$, the fluctuation of one component of an order parameter. Never a two-component spinor (those are $\psi_{\rm L}$, $\psi_{\rm R}$, $\zeta$ of Section 2.7) (version 7) |
 | $\Phi$ | a state (vector) of a Hilbert space; never a field |
 
 ### 2.4 Space-time and gravitation (new in gq)
@@ -166,7 +166,7 @@ must be complete in itself.
 | $\mathsf S(x)$, $\mathsf L(x)$, $\mathsf U(x)$ | a local Lorentz transformation of spinors and its Lorentz matrix, $\mathsf S^{-1}\gamma^I\mathsf S=\mathsf L^I{}_J\gamma^J$; a local transformation of the compact group (version 4) |
 | $\mathcal A_\mu$ | the $2\times2$ matrix $g_{\rm I}\mathcal Y^\iota_\mu\tfrac12\tau_\iota+g_{\rm N}\mathcal B_\mu1_2$ of the compact gauge fields (version 4) |
 | $R^I{}_{J\mu\nu}$ | the curvature of the spin connection (version 4) |
-| $\mathfrak K_{IJM}$ | the contortion: the difference between the spin connection and the torsion-free one (fraktur K; the calligraphic $\hat{\mathcal K}$ is the pair operator) (version 4) |
+| $\mathfrak K_{IJK}$ | the contortion: the difference between the spin connection and the torsion-free one (fraktur K; the calligraphic $\hat{\mathcal K}$ is the pair operator) (version 4). Until version 6 this row wrote the third index with the letter $M$, which is not a frame index of Section 2.1 (version 7) |
 | $\mathcal J^I_{\rm ax}$ | the axial current $\bar\Psi(\gamma^I\gamma^{\rm ch}\otimes1_2)\Psi$ of the dark spinor (version 4) |
 | $r$, $\Phi_{\rm gr}(r)$, $m_{\rm gr}(r)$ | the radial coordinate of a static, spherically symmetric space-time, and the two functions of its metric: the gravitational potential and the mass inside the radius $r$ (version 4) |
 | $R_{\rm ball}$, $M_{\rm ball}$, $\mu_{\rm c}$ | radius, mass and central chemical potential of a static ball of the superfluid (version 4) |
@@ -257,8 +257,59 @@ must be complete in itself.
 | $\varpi_{\mu\nu}$ | the small antisymmetric parameters of an infinitesimal Lorentz transformation (version 2) |
 | $\sigma^I(x)$, $\gamma^I(x)$ | Lord's local Pauli and Dirac matrices: the matrices of a frame of M31 (version 2) |
 
-Symbols that a later stage will need (the symbols of the manuscript) are added to this registry, by the rule of
-Section 7, when they are fixed.
+Symbols that a later stage will need are added to this registry, by the rule of Section 7, when they are fixed.
+
+### 2.7 Symbols of the manuscript "Toward Quantum Gravity": new symbols and short forms (version 7)
+
+The manuscript of the project uses the symbols of Sections 2.1 to 2.6 and the following ones. Some are short forms
+of symbols of the registry, used where no confusion is possible; some are letters for generic objects (any mass,
+any vector) that earlier versions of this file had left unregistered.
+
+| symbol | the one meaning in gq |
+|:--|:--|
+| $\Psi$, $\bar\Psi$ | short forms of $\hat\Psi_{\rm ds}$ and of its Dirac adjoint, used in the manuscript, where no other capital psi occurs |
+| $\psi^{(+)}$, $\psi^{(-)}$ | the two members of the dark spinor, each a Dirac field: $\Psi=\psi^{(+)}\otimes(1,0)^{\mathsf T}+\psi^{(-)}\otimes(0,1)^{\mathsf T}$ |
+| $\gamma^\mu$, $\gamma^{\rm ch}$ in flat space-time | short forms of $\gamma^\mu_{\rm LL}$ and $\gamma^{\rm ch}_{\rm LL}$ in the manuscript, which uses no other Dirac matrices |
+| $\psi_{\rm L}$, $\psi_{\rm R}$ | the upper (left-handed) and the lower (right-handed) two-component half of a Dirac spinor $\psi$ |
+| $\zeta$; $\zeta_\uparrow$, $\zeta_\downarrow$ | a generic two-component spinor; its two components |
+| $\psi_{\rm rest}$, $\psi_{\rm boost}$ | the Dirac spinor of a particle at rest with its spin up, and the same after a boost (a worked example) |
+| $S$ (italic) | Lord's complex $2\times2$ matrix of determinant one of a change of representation, $S=M_{\rm LL}(\tilde{\mathbf g})$ (the sans-serif $\mathsf S$ is the $4\times4$ matrix on Dirac spinors) |
+| $\bar X$ | the partner $-\mathsf E_{\rm LL}X^{\mathsf T}\mathsf E_{\rm LL}$ of a $2\times2$ matrix $X$ |
+| $\mathbf a,\mathbf b,\mathbf c,\mathbf d$ (bold) | generic bi-quaternions; $\bar{\mathbf b}$, $\mathbf b^*$, $\mathbf b^\dagger$: the conjugate (the signs of the three imaginary units changed), the complex conjugate (of the coefficients), the Hermitian conjugate (both) |
+| $\xi_p$ ($\xi_0,\dots,\xi_3$) | the coefficients of a bi-quaternion $\mathbf b=\sum_p\xi_p\mathbf e_p$ (complex; real for a quaternion), in the notation of the author's context. The letter $\xi$ has three meanings in gq, told apart by the index: $\xi_p$, with an index of the octonion units; $\xi^\mp_k$ and $\xi_\ell$ (and $\xi$ without index in a formula about one pair state), the energy variable of the superfluid; $\xi_{\mathcal Z}$, the temperature ratio |
+| $\mathbf w,\mathbf x,\mathbf y,\mathbf z$ (bold) | generic bi-octonions, or elements of a loop; $\mathbf x$ also a point of M31 (a Hermitian bi-quaternion) |
+| $\mathbf u$ (bold) | an imaginary bi-quaternion ($\xi_0=0$), a generator of the Lorentz group |
+| $\mathbf f_\mu$ (bold) | the four points of a frame of M31; the canonical frame is $\mathbf f_0=\mathbf e_0$, $\mathbf f_j=i\,\mathbf e_j$ |
+| $\mathfrak m_{\rm LL}$, $\mathfrak l_{\rm LL}$ | the tangent space of $\mathbb L_{\rm LL}$ at the identity (the imaginary bi-octonions); its Lorentz part (the imaginary bi-quaternions): $\mathfrak m_{\rm LL}=\mathfrak l_{\rm LL}\oplus\mathfrak s_{\rm LL}$ |
+| $\psi'_{\rm LL}(\mathbf b)$ | the $2\times2$ matrix $\mathsf E_{\rm LL}^{-1}M_{\rm LL}(\mathbf b)^{\mathsf T}$ of the coefficients of the spinor charge $\mathbf b\,\mathbf e_4$ (the author's context) |
+| $(\mathbf g,\mathsf a,\mathsf U)$; $\mathsf a^\mu$ | an element of $G_{\rm gq}$: a unit bi-quaternion, a translation (sans-serif a, a real four-vector) and a compact transformation, with the product $(\mathbf g_1,\mathsf a_1,\mathsf U_1)(\mathbf g_2,\mathsf a_2,\mathsf U_2)=(\mathbf g_1\mathbf g_2,\ \mathsf L_{\rm LL}(\mathbf g_1)\mathsf a_2+\mathsf a_1,\ \mathsf U_1\mathsf U_2)$ |
+| $D_\mu$ (italic) | the covariant derivative that contains the gravitational connection only: $\partial_\mu$ plus the spin connection on frame indices, $\partial_\mu+\Omega_\mu$ on spinors (the calligraphic $\mathcal D_\mu$ contains all gauge fields). With a frame index, $D_I$, where Lord's paper is discussed: his generalized derivative, which is the same derivative |
+| $\nabla_\mu$ | the covariant derivative that acts also on the coordinate index of $\mathcal D_\nu\Psi$: $\nabla_\mu\mathcal D_\nu\Psi=\mathcal D_\mu\mathcal D_\nu\Psi-\Gamma^\lambda{}_{\nu\mu}\mathcal D_\lambda\Psi$ |
+| $\omega^{\rm LC}_{IJ\mu}$ | the spin connection that the tetrad alone determines when the torsion vanishes |
+| $v^\mu$, $v^I$ | the components of any vector, with a coordinate index or a frame index |
+| $u^\mu$ | the four-velocity of a fluid, $u^\mu u_\mu=1$ |
+| $\mu_{\rm ref}$ | the chemical potential at which the scale factor $a_{\rm FL}$ is set to one |
+| $w$ (without label) | the ratio of pressure to energy density of any component of the universe |
+| $M_{\max}$ | the largest mass of a ball |
+| $k$, $\vec k$, $k_\mu$ | a momentum: its magnitude, the three-vector, a four-momentum (which of them is said where it is used). As one of the subscripts $j,k,l$ the same letter is an index of the directions of space; the two uses never meet in one formula |
+| $\mathsf p_\mu$ | the four-momentum of a fluctuation of an order parameter (sans-serif; the italic $p$ is the index of the octonion units) |
+| $m$, $M$ (without label) | a mass that is not specified further: $m$ of a particle, $M$ the argument of the loop integrals $I_1$, $I_2$ |
+| $M_\pm$ | the two masses of the dark spinor for general order parameters of version 2 of the potential |
+| $n^\iota$ | a unit vector in isospin space |
+| $V(\upsilon)$; $V_2(\alpha_{\rm A})$ | the effective potential of version 1 as a function of the magnitude of its order parameter; the effective potential of version 2 as a function of the angle |
+| $V''_{\rm eff}$ | the second derivative of $V^{\rm X}_{\rm eff}$ with respect to $\vert\Delta\vert$ at its minimum (written $V''$ until version 6) |
+| $V_{(+)(-)}(r)$; $q_1$, $q_2$ | the potential energy of a member $(+)$ and a member $(-)$ at the distance $r$; the charges of two particles in Coulomb's law |
+| $V_{\rm c}$ | the strength of a contact potential $V_{\rm c}\,\delta^3(\vec r)$ |
+| $\hat\psi^{(\pm)}_s$; $\hat S$ | the operator that removes a slow dark spinor of the member $(\pm)$ with the spin $s$ at a point; the operator $(\hat\psi^{(-)}_\downarrow\hat\psi^{(+)}_\uparrow-\hat\psi^{(-)}_\uparrow\hat\psi^{(+)}_\downarrow)/\sqrt2$ that removes a pair of spin zero at a point |
+| $\hat H$; ${\rm Vol}$; $\int_k$ | the Hamiltonian of the pairing model; the volume; the momentum integral $\frac{1}{2\pi^2}\int_0^{\mathsf k_{\max}}k^2\,dk$ |
+| $\mathsf P$ | an $8\times8$ pair matrix, in $\Psi^{\mathsf T}\mathsf P\,\Psi$ |
+| $G^{\rm torsion}_{\rm pair}$ | the pairing coupling $\tfrac{9}{16}\kappa_{\rm E}$ that the contact interaction of torsion provides |
+| $V_{\rm A}$; $\rho_{\rm mat}$; $\delta\rho_{\rm vac}$ | the potential $\tfrac12V_{\rm A0}(1+\cos\vartheta_{\rm A})$ of the axial angle; the energy density of matter; the shift of the vacuum energy by torsion |
+| $\mathsf c$ | the ratio $-w_a/(1+w_0)$ (sans-serif; the italic $c$ is the speed of light) |
+| $\Gamma_{\rm Euler}$ | Euler's gamma function (with the roman label, because $\Gamma$ with indices is a connection) |
+| $\delta^3(\vec x)$; $\delta$ in front of a symbol | the delta function in three dimensions; a small change of that symbol |
+| $\mathcal L$ with a label | a Lagrangian: $\mathcal L_{\rm dark}$, $\mathcal L_\Psi$, $\mathcal L_{\rm matter}$, $\mathcal L_{\rm torsion}$, $\mathcal L^{(2)}$, $\mathcal L_{\rm phase}$, $\mathcal L_{\rm A}$, $\mathcal L^{\rm X}_{\rm kin}$, $\mathcal L^{\rm X}_{\rm pot}$ |
+| X1; G1 to G6 | labels of exact checks, not symbols of the theory: X1 is the check of the structure of the gauge group, G1 to G6 are the six checks of the spinor connection in an expanding universe. Until version 6 the first was also called G1 |
 
 ## 3. The input files
 
@@ -581,6 +632,49 @@ subscript; it is now $\mathsf D_{\rm F}$. The weight of a pair state had been wr
 last row of the table above; it is now $\mathsf w_\ell$. The programs keep their own names for these quantities (`N_F`, `W`),
 and the documents say so where they quote a line of a program.
 
+**Collisions inside gq itself, found and removed in version 7.** For the manuscript of the project a program
+(`code/python/manuscript_symbols.py`) lists every letter of its mathematics with its font, its accents and its
+subscripts and superscripts. The list was read letter by letter. Seventeen kinds of places were found where one
+letter stood for two things. Each was removed in the manuscript, and the list was made again: it now has 134 letters
+in 585 forms, and it was read again.
+
+1. $\phi$ and $\chi$ for two-component spinors (in the account of Lord's changes of representation and in the pair of
+   spin zero), against the scalar field $\phi$ of Section 2.3 and the anomalous density $\chi$. The spinors are now
+   $\psi_{\rm L}$, $\psi_{\rm R}$ and $\zeta$.
+2. $\theta$ for the polar angle of the static metric, for a step function and for an angle of rotation in isospin space,
+   against $\theta_{\rm i}$. The line element of the unit sphere is now written in words, the step function as
+   $\max(\mu_{\rm N}-\epsilon_k,0)$, and the rotation is given by its cosine and sine.
+3. The coordinate indices $\alpha$, $\beta$ and $\sigma$ and the frame indices $P$, $Q$ and $M$, which are not index
+   letters of Section 2.1 ($\sigma$ is the Pauli matrices by rule 5 of Section 7, $M$ is a mass, $P$ is a density). The
+   indices are now $\rho$, $\kappa$ and $I$, $J$, $K$, $L$ only.
+4. $M$ for an element of ${\rm SL}(2,\mathbb C)$ in the triples that describe the gauge group, against the mass $M$. The
+   element is now the unit bi-quaternion $\mathbf g$.
+5. $S$ for the action, against Lord's matrix $S$. The action no longer has a letter.
+6. $p$ for the four-momentum of a fluctuation and for the power of a decay, against the index $p$ of the octonion
+   units. The first is now $\mathsf p$; the power is written as a number.
+7. $q$ for the momentum transferred and $q_p$ for the coefficients of a quaternion, against the charges $q_1$, $q_2$.
+   They are now $\vec k-\vec k'$ and $\xi_p$.
+8. $v$ for the strength of a contact potential, against the components $v^\mu$ of a vector. It is now $V_{\rm c}$.
+9. $u$ for a Dirac spinor, against the four-velocity $u^\mu$. The spinors are now $\psi_{\rm rest}$, $\psi_{\rm boost}$.
+10. $c$ and $g$ in two exponentials quoted from the literature, against the speed of light and the couplings. They are
+    now written with the word "const" and with $g_{\rm I}$.
+11. Sans-serif $\mathsf a$ and $\mathsf b$ as abbreviations in the mass formula of version 2 of the potential, against the
+    translation $\mathsf a$ and the vector $\vec{\mathsf b}_\ell$. The formula is written out.
+12. $\Gamma$ for Euler's gamma function, against the connections. It is now $\Gamma_{\rm Euler}$.
+13. $V''$, which could be read as a derivative of $V(\upsilon)$. It is now $V''_{\rm eff}$.
+14. $\mu$ as the variable of integration in the time of the expanding universe, against the coordinate index. It is now
+    $\mu'_{\rm N}$.
+15. $F$ for a generic function, against $F_{\rm A}$. The sentence no longer needs a letter.
+16. $G$, $N$, $H$, $g$, $n$, $h$ for a generic group, its subgroups and their elements in two definitions, against the
+    couplings, the norm and the Hubble rate. The two definitions are now given in words.
+17. The label G1 of an exact check, which two programs used for two different checks. The check of the structure of the
+    gauge group is now X1.
+
+One letter of a figure was changed for the same reason (an amplitude written $a$ in a label is now the word "const").
+Three uses of one letter with different indices were kept, because the index tells them apart and each is fixed by an
+input file or by long use: $\xi$ (row $\xi_p$ of Section 2.7), $k$ (row $k$ of Section 2.7), and the bare letters $m$,
+$M$, $w$ for a mass or an equation of state that is not specified further.
+
 ## 7. Promulgation: the rules that every later file of gq follows
 
 1. Every gq document uses only the symbols of the registry of Section 2, with their registry meaning, and defines each
@@ -603,7 +697,10 @@ and the documents say so where they quote a line of a program.
    cell (Section 4, limit a). If gq ever uses a formula of these notebooks, the cell is read and recorded here.
 2. The scans of files 2 to 5 were read by optical character recognition, which loses most Greek letters and many
    formulas; their identifications rest on the pages read directly and on the recognized prose.
-3. The journal volumes of files 4 and 5 are to be confirmed when the bibliography is written.
+3. The journal volumes of files 4 and 5 (two papers of the author) are not confirmed. The bibliography of the
+   manuscript was written on 5 December 2026; whether it lists the author's own papers is his decision, he was asked
+   on that day, and until he answers they are not listed. The project does not search for them on the internet
+   without his word.
 4. The references PART B.2, PART C.4, PART D.13, PART E.10 and PART F, and the placeholder "XXX", that appear in the
    author's task statement are not defined in any input file (all text files were searched). gq works with these
    readings until the author defines them: B.2 = the symbol of the dark spinor is chosen by gq (it is
@@ -620,6 +717,15 @@ and the documents say so where they quote a line of a program.
    dark sector found that they meet the requirements of items [1] to [3] of the task (a compact part whose breaking
    leaves a massless gauge boson that attracts the two members of the doublet; a non-compact, non-unitary part that
    contains the Poincare group).
+6. **The documents of the project that were written before version 7 still use some of the letters that version 7
+   removed from the manuscript.** The survey of version 7 was made for the manuscript only. A search of the six earlier
+   documents (on the dark sector, on the superfluid, on its motion, on dark matter and dark energy, on Lord's paper and
+   on gravity) for the same letters finds them there too: the frame index $M$ in the contortion, $\phi$ and $\chi$ for
+   two-component spinors, the triple $(M,\mathsf a,\mathsf U)$, the step function $\theta$, $V''$, the indices
+   $\alpha\beta$ and $PQ$ in the account of Lord's paper, and others of the list at the end of Section 6. Each of those
+   documents defines these letters where it uses them, so that none of its statements is wrong; but rule 8 of the
+   project asks for unique symbols everywhere. This is **not yet done**; it is the next piece of work after the
+   manuscript.
 
 ## 9. Record of how this file was made
 
@@ -632,6 +738,7 @@ and the documents say so where they quote a line of a program.
 | occurrence lists | `python3 code/python/audit_symbols.py` (Python 3.15.2, standard library), output in `build/symbol_audit/` (not committed, because it quotes the input files) |
 | fingerprints | `shasum -a 256`, in `provenance/input_files.sha256` |
 | this document | written by hand in Markdown; converted by `code/python/md2tex.py` and compiled by `code/scripts/build_doc.sh` (latexmk 4.88, pdfTeX of TeX Live 2026) |
+| version 7 | 5 December 2026: the symbols of the manuscript added (Section 2.7); every letter of the mathematics of the manuscript listed by the program `manuscript_symbols.py` and read; seventeen kinds of collision of the project with itself found and removed in the manuscript (end of Section 6); one open point added (Section 8, item 6) |
 | version 6 | 5 December 2026: the symbols of the motion of the superfluid in time added (Section 2.5); three collisions of the project with itself found in doing so and removed (end of Section 6) |
 | version 5 | 5 December 2026: the author's definition of XXX put in (Section 2.5, Section 8 item 4); the earlier reading "XXX = the compact group" was wrong and is withdrawn |
 | version 4 | 5 December 2026: the registry was compared, symbol by symbol, with the tables of symbols of the gravity stage and of the dark energy stage; four collisions of the project with itself were found and removed (end of Section 6) |

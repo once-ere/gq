@@ -48,9 +48,9 @@ The files of the document and the tables written by its programs, as they were w
 
 \begin{Verbatim}[fontsize=\small,frame=single,breaklines=true,breakanywhere=true]
 docs/S7_Lord_gauge_theory.md   (167868 bytes)
-    sha256 2f9e323546b1a52f226f9660517ae2b7470c7e7628e3131563878f8bb0d087cd
+    sha256 c9e4ae664274ac0be616b71f5244b4fb73dc58d8600367a9bd227185b431a0ef
 docs/S7_Lord_gauge_theory.tex   (175388 bytes)
-    sha256 46777b071e7b986f23cdbb9d1827283689fd64f2d3a0ffd159c7900d57e62306
+    sha256 259dc43d9ca401c46c2eb5307d065b4e5dd2e8a7e9578c8ee46cd8c8782f199a
 reports/lord/checks_part1_wolfram.tsv   (5703 bytes)
     sha256 e121fb0d0ca5fc4f2a27272a4602b4f8ee72f066570a9416a96568bf77545213
 reports/lord/checks_part2_wolfram.tsv   (3328 bytes)
@@ -219,9 +219,9 @@ All programs of the project are executed together, and their executions recorded
 File \texttt{code/\allowbreak{}scripts/\allowbreak{}run\_\allowbreak{}all.sh}:
 
 \begin{Verbatim}[fontsize=\small,frame=single,breaklines=true,breakanywhere=true]
-lines    97
-bytes    6361
-sha256   9de3a223404cd5705109a8cfae76dc05c11f5b5ddad220314b876eef645c7390
+lines    108
+bytes    7350
+sha256   37fa04e6149ded123e0697d05f178bc979b94662638a73dd815ce29fc0c7706e
 \end{Verbatim}
 \begin{GQListing}
 #!/usr/bin/env bash
@@ -247,11 +247,16 @@ sha256   9de3a223404cd5705109a8cfae76dc05c11f5b5ddad220314b876eef645c7390
 # and the files they are run from, as found at the time of the run.
 #
 # USE (from any folder):   code/scripts/run_all.sh
-# The order matters in four places: superfluid_wolfram reads the table written
+# The order matters in five places: superfluid_wolfram reads the table written
 # by superfluid_rust; gravity_python and gravity_wolfram read the results
 # written by gravity_rust; darkenergy_python and darkenergy_wolfram read the
 # results written by darkenergy_rust; modes_python and modes_wolfram read the
-# results written by modes_rust.
+# results written by modes_rust; and the four programs of the manuscript come
+# last, in this order: manuscript_numbers reads the result tables of all other
+# programs and writes the registry of the numbers of the manuscript,
+# manuscript_figures reads the result tables and that registry and draws the
+# eleven figures, manuscript_make puts the numbers into the text, and
+# manuscript_symbols lists every letter of that text (for rule 8).
 # -----------------------------------------------------------------------------
 set -uo pipefail
 root="$(cd "$(dirname "$0")/../.." && pwd)"; cd "$root"
@@ -289,7 +294,7 @@ run() {
   return 0
 }
 # compile the Rust programs (not timed as runs)
-for c in lord_check dark_breaking superfluid eos gravity darkenergy modes; do
+for c in lord_check dark_breaking superfluid eos gravity darkenergy modes algebra_check; do
   (cd "code/rust/$c" && timeout -k 10 360 cargo build --release -q) || { echo "build failed: $c"; fail=1; }
 done
 W="code/scripts/wolfram_run.sh"
@@ -319,6 +324,12 @@ run darkenergy_wolfram      Wolfram "$W code/wolfram/darkenergy.wls"
 run modes_rust              Rust    "cd code/rust/modes && timeout -k 10 360 cargo run --release -q"
 run modes_python            Python  "timeout -k 10 360 python3 code/python/modes.py"
 run modes_wolfram           Wolfram "$W code/wolfram/modes.wls"
+run manuscript_algebra_rust Rust    "cd code/rust/algebra_check && timeout -k 10 360 cargo run --release -q"
+run manuscript_algebra_wolfram Wolfram "$W code/wolfram/check_manuscript_algebra.wls"
+run manuscript_numbers_python Python "timeout -k 10 360 python3 code/python/manuscript_numbers.py"
+run manuscript_figures_wolfram Wolfram "$W code/wolfram/manuscript_figures.wls"
+run manuscript_make_python  Python  "timeout -k 10 360 python3 code/python/manuscript_make.py"
+run manuscript_symbols_python Python "timeout -k 10 360 python3 code/python/manuscript_symbols.py"
 echo "table: $tsv"
 exit $fail
 \end{GQListing}
@@ -747,7 +758,7 @@ Execution record of the program \texttt{lord\_\allowbreak{}part1\_\allowbreak{}w
 program         lord_part1_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/check_lord_part1.wls
-started (UTC)   2026-12-05T05:28:51Z
+started (UTC)   2026-12-05T07:05:05Z
 run time        2 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    30
@@ -1058,8 +1069,8 @@ Execution record of the program \texttt{lord\_\allowbreak{}part2\_\allowbreak{}w
 program         lord_part2_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/check_lord_part2.wls
-started (UTC)   2026-12-05T05:28:53Z
-run time        18 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T07:05:07Z
+run time        16 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    16
 output sha256   1ba56cdf4d4e9ef7a8b8fa31fa7ccd567d2a963e1515e43aa4f4eee5f6e71326
@@ -1208,8 +1219,8 @@ Execution record of the program \texttt{lord\_\allowbreak{}dictionary\_\allowbre
 program         lord_dictionary_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/check_lord_dictionary.wls
-started (UTC)   2026-12-05T05:29:11Z
-run time        2 s   (limit of the project: 360 s)
+started (UTC)   2026-12-05T07:05:24Z
+run time        1 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    9
 output sha256   838ae6c5984818a45a9122c4d12e07d53caaeb7092476ede6b8df88c11a9c2ac
@@ -2275,7 +2286,7 @@ Execution record of the program \texttt{lord\_\allowbreak{}check\_\allowbreak{}r
 program         lord_check_rust
 language        Rust
 command         cd code/rust/lord_check && timeout -k 10 360 cargo run --release -q
-started (UTC)   2026-12-05T05:29:13Z
+started (UTC)   2026-12-05T07:05:25Z
 run time        0 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    18

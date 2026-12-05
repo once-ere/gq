@@ -1,0 +1,543 @@
+% =============================================================================
+%  Toward Quantum Gravity -- source, part 5: Section XI (dark matter and dark
+%  energy), Section XII (what is classical and what is quantum), Section XIII
+%  (conclusions), and the statement on the availability of the data.
+% =============================================================================
+
+% =============================================================================
+\section{Dark matter and dark energy}
+\label{sec:dark}
+% =============================================================================
+
+\subsection{What a candidate must do}
+
+\emph{Dark matter} is matter that is known only by its gravity; today its pressure is negligible
+(it is ``cold''), and its density is the fraction $\Omega_{\mathrm{cdm}}$ of the critical density
+$\rho_{\mathrm{crit}}=3H_0^2\MPlbar^2$, where $H_0$ is the Hubble rate today. \emph{Dark energy} is
+whatever makes the expansion of the universe accelerate; a component does so only if its equation of
+state $w=P_{\mathrm{E}}/\rho_{\mathrm{E}}$ is below $-\tfrac13$, and the observed one is close to $-1$. A
+\emph{cosmological constant} is an energy density of the vacuum that does not change; its equation of
+state is exactly $-1$. A candidate for dark matter must be cold, stable, able to clump into
+galaxies, nearly free of collisions, and present in the right amount; a candidate for dark energy
+must have $w$ close to $-1$ today and the right energy density. We use the values of the Planck
+analysis~\cite{Planck2018}: $H_0=\gqnum{Hzerokm}{f1}$~km\,s$^{-1}$\,Mpc$^{-1}=\gqnum{HzeroeV}{e4}$~eV,
+a matter density $\Omega_{\mathrm{mat}}=\gqnum{Omegamat}{f3}$ of which
+$\Omega_{\mathrm{cdm}}=\gqnum{Omegacdm}{f3}$ is cold dark matter. Then
+$\rho_{\mathrm{crit}}=\gqnum{rhocrit}{e3}$~eV$^4$, the density of the dark energy is
+$(\gqnum{rhoDEmeV}{f2}~\mathrm{meV})^4$ and that of the dark matter
+$(\gqnum{rhoDMmeV}{f2}~\mathrm{meV})^4$.
+
+\subsection{Version 1 of the potential: no dark energy}
+
+A constant energy density of the vacuum acts as dark energy only if it is positive. The model with
+the potential~\eqref{eq:Vds} has three vacuum energies that can be computed, and all three are
+negative: the energy of the first breaking, $\gqnum{Vfirst}{e3}\,\kmax^4$
+[Eq.~\eqref{eq:benchfirst}]; the condensation energy of the pairs,
+$\gqnum{VHS}{e3}\,\kmax^4$ at the benchmark density, present only inside matter; and the energy that
+torsion contributes. For the last, the vacuum expectation value of the contact
+term~\eqref{eq:contact} is needed; by Wick's theorem and an exact trace (check T6),
+$\langle\JaxJax\rangle=+32\,m_\star^2I_1(m_\star)^2$, and with the gap
+equation~\eqref{eq:gapfirst} the energy density of the vacuum is shifted by
+\begin{equation}
+\begin{aligned}
+\delta\rho_{\mathrm{vac}}&=-\frac{3}{16}\kE\cdot32\,m_\star^2I_1^2=-\frac{3}{32}\,\kE\,\frac{m_\star^2}{\GP^2}\\
+&=-\gqnum{torsionvac}{e2}\,\kE\,\kmax^6
+\end{aligned}
+\end{equation}
+for the benchmark (first order in $\kE$; an estimate, dependent on the cutoff).
+
+The zero from which an energy density of the vacuum is counted is not fixed by a theory of this kind:
+a constant may be added to $\Vds$. To choose it positive and of the observed size would be to put the
+cosmological constant in by hand; that is not an identification of dark energy with a field of the
+model. We therefore do what is usually done: we set the energy density of the true vacuum to zero
+and ask whether a field of the model, displaced from its vacuum value, can be the dark energy. With
+version~1 no field can: the gas of dark spinors and the superfluid have $w_{\mathrm{E}}>0$
+(Sec.~\ref{sec:gravitating}), the gauge bosons are radiation or massive particles, and no collective
+mode is light. \emph{Version~1 has no candidate for dark energy.}
+
+\subsection{Version 1: candidates for dark matter}
+
+\emph{(a) The cold gas of dark spinors.} As the universe expands, the equation of state of the gas
+of dark spinors, paired or not, tends to zero like $\kF^2/(5m_\star^2)$ (Table~\ref{tab:flrw}). At
+the density of the dark matter today it is utterly negligible: for $m_\star=1$~keV the Fermi velocity
+is $\gqnum{coldBv}{e1}$ and $w_{\mathrm{E}}=\gqnum{coldBw}{e1}$. Four conditions limit this
+candidate.
+
+\emph{The phase-space bound.} Fermions cannot be packed more densely than the Pauli principle
+allows~\cite{TremaineGunn1979}. The smallest galaxies that are dominated by dark matter hold about
+$\gqnum{galmass}{t1}$ solar masses within about $\gqnum{galradius}{i0}$~pc (round numbers chosen by us). A cold gas of the four
+fermion modes of mass $m$, held together by its own gravity, obeys
+$M_{\mathrm{ball}}R_{\mathrm{ball}}^3=C_{\mathrm{LE}}/(\GN^3m^8)$ with $C_{\mathrm{LE}}=\gqnum{CLE}{f3}$
+(from the Lane-Emden function of index $\tfrac32$); it fits into such a galaxy only if
+$m_\star\ge\gqnum{mphase}{i0}$~eV. This estimate agrees in order of magnitude with the published
+bound from observed galaxies, $\gqnum{alveybound}{f2}$~keV~\cite{Alvey2021}.
+
+\emph{The gap at cosmic density.} In the pairing model the gap falls very fast when the density
+falls (Table~\ref{tab:flrw}), and at the density of the dark matter today it is zero for every
+practical purpose. \emph{At cosmic densities the dark matter of this model is a cold gas of unpaired
+dark spinors, not a superfluid.} The superfluid exists where the density is of the order $\kmax^3$:
+in the early universe, if the dark sector was ever that dense, and inside the balls of
+Sec.~\ref{sec:gravitating}.
+
+\emph{Collisions.} The two members are oppositely charged under the massless zeugon. Dark matter
+with such a long-range force has been studied~\cite{Ackerman2009,Agrawal2017}; the allowed strength
+$\alpha_{\mathcal{Z}}$ grows with the mass, so heavy dark spinors are safe and light ones need a small
+$\gI$. We have not derived a bound of our own.
+
+\emph{The charge of dark fermion number.} A gas with a net density of dark fermion number carries
+a net charge of the gauge field $\mathcal{B}_\mu$. Two dark spinors repel each other with the potential
+$\gN^2/(4\pi r)$ and attract each other by gravity with $-m_\star^2/(\MPl^2r)$; gravity wins only if
+\begin{equation}
+\gN<\sqrt{4\pi}\,\frac{m_\star}{\MPl} ,
+\label{eq:gNbound}
+\end{equation}
+which is $\gqnum{gNGeV}{e1}$ for $\kmax=1$~GeV and $\gqnum{gNPlanck}{f1}$ for $\kmax=\MPl$. Moreover a
+homogeneous and isotropic universe cannot carry a net charge of a massless gauge field at all,
+because Gauss's law would demand an electric field, which would have to point in some direction. So
+wherever a net density of dark spinors is considered, $\gN$ must be zero or below the
+bound~\eqref{eq:gNbound}: \emph{dark fermion number must be, in effect, a global symmetry.} The
+condensate of pairs is then a true superfluid.
+
+The amount of dark spinors in the universe is not fixed by the model. For dark matter heavier than
+about one hundredth of the Planck mass that interacts through gravity alone, production by gravity
+after inflation is reported to be excluded~\cite{Garny2016}.
+
+\emph{(b) Dark balls.} The balls of Sec.~\ref{sec:gravitating} are a candidate of the kind called
+compact objects. For $\kmax=1$~GeV the largest has $\gqnum{ballAM}{f2}$ solar masses and a radius of
+$\gqnum{ballAkm}{f1}$~km; for $\kmax=\gqnum{cutball}{e2}$~GeV, $\gqnum{ballBM}{e2}$ solar masses and
+$\gqnum{ballBR}{e2}$~m. Compact objects heavier than about $\gqnum{lenslimit}{t1}$ solar masses are excluded as
+the main part of the dark matter by gravitational microlensing, while lighter ones are
+not~\cite{MonteroCamacho2019}; all balls are lighter than that if $\kmax\ge\gqnum{cutball}{e2}$~GeV, which
+requires $\gN<\gqnum{gNball}{e1}$. A process that forms the balls in the early universe has not been
+studied.
+
+\emph{(c) The zeugon} is massless: a gas of zeugons is radiation and can be neither dark matter nor
+dark energy. It is \emph{dark radiation}. A gas of zeugons with the temperature
+$\xi_{\mathcal{Z}}$ times that of the photons adds
+$\Delta N_{\mathrm{eff}}=\tfrac87(\tfrac{11}{4})^{4/3}\xi_{\mathcal{Z}}^4=\gqnum{dNeffcoef}{f3}\,\xi_{\mathcal{Z}}^4$
+to the effective number of kinds of neutrinos. With the measured
+$\gqnum{Neffobs}{f2}\pm\gqnum{Nefferr}{f2}$~\cite{Planck2018} against the standard
+$\gqnum{Neffstd}{f3}$, two standard deviations allow $\xi_{\mathcal{Z}}\le\gqnum{ximax}{f3}$: the dark
+sector must be colder than about half the temperature of the photons.
+
+\emph{(d) The heavy gauge bosons} $\mathcal{Y}^\pm_\mu$ have the mass~\eqref{eq:mY} and the zeugon
+charges $\pm\gI$. A boson $\mathcal{Y}^+$ could decay only into a dark spinor $(+)$ and the
+antiparticle of a dark spinor $(-)$, which needs $m_{\mathcal{Y}}>2m_\star$, that is
+$\gI>\gqnum{gIdecay}{f1}$. For every weak coupling these bosons are stable, and a population of them is
+a further candidate for dark matter; its amount, fixed by annihilation into zeugons in the early
+universe, has not been computed.
+
+\subsection{Version 2 of the potential and its axial mode}
+
+Since version~1 has no candidate for dark energy, we change the potential. Version~2 adds the
+square of the scalar partner of each pseudoscalar density, with the same coupling:
+\begin{equation}
+\begin{aligned}
+\Vds^{(2)}&=\mds\bar\Psi\Psi-\frac{\GP}{2}\sum_{\iota=1}^{3}\big(S_\iota^2+P_\iota^2\big),\\
+S_\iota&=\bar\Psi\,(1_4\otimes\tau_\iota)\,\Psi .
+\end{aligned}
+\label{eq:Vtwo}
+\end{equation}
+The gauge group is not changed, and no new parameter appears. The reason for this choice is one
+transformation, the \emph{axial transformation}
+\begin{equation}
+\Psi\to\exp(i\beta_{\mathrm{A}}\gch\otimes1_2)\,\Psi .
+\end{equation}
+It leaves the kinetic term and the couplings to the gauge fields unchanged and turns each pair
+$(S_\iota,P_\iota)$ like a vector in a plane,
+\begin{equation}
+\begin{aligned}
+S_\iota&\to\cos(2\beta_{\mathrm{A}})\,S_\iota+\sin(2\beta_{\mathrm{A}})\,P_\iota,\\
+P_\iota&\to\cos(2\beta_{\mathrm{A}})\,P_\iota-\sin(2\beta_{\mathrm{A}})\,S_\iota
+\end{aligned}
+\end{equation}
+(check A1), \emph{by twice the angle of the spinor}. So $S_\iota^2+P_\iota^2$ is invariant, and the mass
+term is not: \emph{for $\mds=0$ the theory has an exact axial symmetry, and the mass parameter is the
+only term that breaks it.}
+
+\emph{The vacuum.} There are now two order parameters, $\Xi^\iota=-\GP\langle S_\iota\rangle$ and
+$\Upsilon^\iota=-\GP\langle P_\iota\rangle$. The mass matrix of the dark spinor is
+$\mds1_8+1_4\otimes\Xi^\iota\tau_\iota+i\gch\otimes\Upsilon^\iota\tau_\iota$, and it has the two squared
+masses $M_\pm^2=\mds^2+\Xi^2+\Upsilon^2\pm2\,|\mds\vec\Xi-\vec\Xi\times\vec\Upsilon|$, where $\Xi^2$
+and $\Upsilon^2$ are the squared lengths of the two isovectors (check A2). For $\mds=0$ the energy is
+lowest when the two order parameters are parallel, $\Xi^\iota=\upsilon\cos\alpha_{\mathrm{A}}\,n^\iota$ and
+$\Upsilon^\iota=\upsilon\sin\alpha_{\mathrm{A}}\,n^\iota$ with a unit vector $n^\iota$, and then it does not
+depend on the angle $\alpha_{\mathrm{A}}$: this is the flat direction of the axial symmetry. For
+$\mds>0$ the energy depends on the angle at the second order in $\mds$ (checks A3 to A5):
+\begin{equation}
+V_2(\alpha_{\mathrm{A}})=V_2(\tfrac{\pi}{2})+8\,I_2(\upsilon_\star)\,\mds^2\upsilon_\star^2\cos^2\alpha_{\mathrm{A}}+O(\mds^4) .
+\label{eq:Vangle}
+\end{equation}
+The full one-loop potential confirms this formula (for $\mds=\gqnum{mds}{f2}\,\kmax$ the two differ
+by $\gqnum{barArel}{ap1}$ per cent, and the difference falls like $\mds^2$). The minimum is at
+$\alpha_{\mathrm{A}}=\tfrac{\pi}{2}$, where $\Xi^\iota=0$: \emph{the vacuum of version~2 is the vacuum of
+version~1}, with the same $\upsilon_\star$ and the same energy. The breaking of $\SUI$ to $\Ucust$,
+the masses, the zeugon and its charges are unchanged, and so are all results for the pairing, the
+superfluid and the balls. What is new is that the angle can be displaced from $\tfrac{\pi}{2}$ at a
+cost in energy proportional to $\mds^2$.
+
+\emph{The collective modes.} The computation of Sec.~\ref{sec:modes1}, applied to the fluctuations
+of both order parameters, gives in addition to the modes of version~1 a fluctuation $\delta\Xi^3$
+($\mathsf{\Gamma}=1_4\otimes\tau_3$) with $m_{\mathrm{mode}}=2\mds$, and two fluctuations
+$\delta\Xi^{1,2}$ with $m_{\mathrm{mode}}=2m_\star$ (check A8). The first is new and light. We call it
+the \emph{axial mode}: \emph{in the one-loop approximation its mass is exactly twice the mass
+parameter of the dark spinor},
+\begin{equation}
+m_{\mathrm{A}}=2\,\mds .
+\end{equation}
+It vanishes with $\mds$, as the mass of a Goldstone mode of a slightly broken symmetry (a
+\emph{pseudo-Goldstone mode}) must. Near the vacuum $\delta\Xi^3=-\upsilon_\star\,\delta\alpha_{\mathrm{A}}$,
+so by Eq.~\eqref{eq:modeL} the kinetic term of the angle is
+$\tfrac12(4I_2\upsilon_\star^2)\,\partial_\mu\alpha_{\mathrm{A}}\partial^\mu\alpha_{\mathrm{A}}$. In terms of the
+\emph{axial angle} $\vartheta_{\mathrm{A}}=2\alpha_{\mathrm{A}}$, in which the potential has the period
+$2\pi$, the field $\mathfrak{a}=f_{\mathrm{A}}\vartheta_{\mathrm{A}}$ has the standard kinetic term, with the
+\emph{decay constant}
+\begin{equation}
+f_{\mathrm{A}}=\upsilon_\star\sqrt{I_2(m_\star)}=\gqnum{fA}{f6}\,\kmax\qquad(\mds\ll\upsilon_\star),
+\label{eq:fA}
+\end{equation}
+and the Lagrangian of the axial mode is
+\begin{equation}
+\mathcal{L}_{\mathrm{A}}=\tfrac12\,\partial_\mu\mathfrak{a}\,\partial^\mu\mathfrak{a}
+-\tfrac12V_{\mathrm{A}0}\Big[1+\cos\frac{\mathfrak{a}}{f_{\mathrm{A}}}\Big],\qquad
+V_{\mathrm{A}0}=8f_{\mathrm{A}}^2\mds^2 ,
+\label{eq:LA}
+\end{equation}
+where the constant is chosen so that the energy of the true vacuum ($\vartheta_{\mathrm{A}}=\pi$) is
+zero. The top of the potential is at $\vartheta_{\mathrm{A}}=0$.
+
+\subsection{The axial mode as dark energy}
+
+A field that sits away from the bottom of its potential has potential energy; if it moves slowly its
+pressure is nearly minus its energy density, and it acts like a cosmological constant that slowly
+changes~\cite{Frieman1995}. For the homogeneous axial angle in a spatially flat universe that also
+contains matter,
+\begin{equation}
+\begin{aligned}
+&\ddot\vartheta_{\mathrm{A}}+3H_{\mathrm{FL}}\dot\vartheta_{\mathrm{A}}-\frac{V_{\mathrm{A}0}}{2f_{\mathrm{A}}^2}\sin\vartheta_{\mathrm{A}}=0,\\
+&3\MPlbar^2H_{\mathrm{FL}}^2=\rho_{\mathrm{mat}}+\tfrac12f_{\mathrm{A}}^2\dot\vartheta_{\mathrm{A}}^2+V_{\mathrm{A}} ,
+\end{aligned}
+\label{eq:quint}
+\end{equation}
+with $V_{\mathrm{A}}=\tfrac12V_{\mathrm{A}0}(1+\cos\vartheta_{\mathrm{A}})$, and the equation of state of the
+field is
+$w_{\mathrm{de}}=(\tfrac12f_{\mathrm{A}}^2\dot\vartheta_{\mathrm{A}}^2-V_{\mathrm{A}})/(\tfrac12f_{\mathrm{A}}^2\dot\vartheta_{\mathrm{A}}^2+V_{\mathrm{A}})$.
+Only two numbers of the model enter: the decay constant in units of the reduced Planck mass,
+\begin{equation}
+F_{\mathrm{A}}=\frac{f_{\mathrm{A}}}{\MPlbar},\qquad\text{so that}\qquad\frac{\kmax}{\MPl}=\gqnum{kmaxperF}{f3}\,F_{\mathrm{A}}
+\end{equation}
+by Eq.~\eqref{eq:fA}, and the height of the potential in units of the critical density,
+$\mathsf{v}_0=V_{\mathrm{A}0}/\rho_{\mathrm{crit}}$; the mass follows from
+$m_{\mathrm{A}}/H_0=\sqrt{3\mathsf{v}_0/2}/F_{\mathrm{A}}$. The computation starts at redshift
+$\gqnum{zstart}{i0}$ with the angle at a small distance $\delta_{\mathrm{A}}$ from the top of its potential
+and with the velocity that the equations themselves give to a field held almost fixed by the
+expansion. Two conditions fix the two unknowns: the Hubble rate today must be $H_0$, which fixes
+$\mathsf{v}_0$, and $w_{\mathrm{de}}$ today must have a chosen value, which fixes $\delta_{\mathrm{A}}$. Only
+fields on their first way down are accepted. Three programs solve the equations with three methods
+(backward differentiation, the trapezoidal rule, the solver IDA) and agree to
+$\gqnum{pywmax}{e1}$ in $w_{\mathrm{de}}$ today. Radiation is left out.
+
+Table~\ref{tab:quint} and Fig.~\ref{fig:wz} give the result. The axial mode behaves as dark energy of
+the \emph{thawing} kind~\cite{CaldwellLinder2005}: $w_{\mathrm{de}}=-1$ in the past, rising today. Its mass
+must be a few times the present Hubble rate; for a cutoff at the Planck mass,
+$m_{\mathrm{A}}\approx\gqnum{qCcm}{f1}\,H_0$, that is
+$\mds\approx\gqnum{mdsCH}{f1}\,H_0=\gqnum{mdsCeV}{e1}$~eV. The smaller the decay constant, that is,
+the lower the cutoff, the closer to the top of its potential the angle must have started.
+
+\begin{table*}
+\caption{\label{tab:quint}Expansion histories with the axial mode as dark energy. $F_{\mathrm{A}}$:
+decay constant in units of the reduced Planck mass; $\kmax/\MPl$: the cutoff that belongs to it;
+$w_{\mathrm{de}}$ today: the chosen present equation of state; $\delta_{\mathrm{A}}$: the displacement of the
+axial angle from the top of its potential at redshift $\gqnum{zstart}{i0}$ (radian);
+$\mathsf{v}_0$: the height of the potential in units of the critical density; $w_0$, $w_a$: the
+straight line $w_0+w_a(1-a_{\mathrm{FL}})$ closest to the computed $w_{\mathrm{de}}$ on
+$\gqnum{fitamin}{f1}\le a_{\mathrm{FL}}\le1$ (least squares); $\vartheta_{\mathrm{A}}$ today (radian); $m_{\mathrm{A}}/H_0$: the
+mass of the axial mode in units of the Hubble rate today.}
+\begin{ruledtabular}
+\begin{tabular}{lllllllll}
+$F_{\mathrm{A}}$ & $\kmax/\MPl$ & $w_{\mathrm{de}}$ today & $\delta_{\mathrm{A}}$ & $\mathsf{v}_0$ & $w_0$ & $w_a$ &
+$\vartheta_{\mathrm{A}}$ today & $m_{\mathrm{A}}/H_0$ \\
+\hline
+\gqtable{quint}
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+\begin{figure}
+\includegraphics[width=\columnwidth]{figures/ms_dark_energy_w.pdf}
+\caption{\label{fig:wz}The equation of state of the axial mode as a function of the redshift, for
+five values of its decay constant and the present value $\gqnum{wtargetC}{f2}$. Lines: the first
+program; dots: the program with the solver IDA. The field is held fixed by the expansion at early
+times (equation of state $-1$) and has begun to move only recently; the smaller the decay constant,
+the later and the faster.}
+\end{figure}
+
+\emph{Comparison with observations.} The surveys describe the dark energy by the straight line
+$w_0+w_a(1-a_{\mathrm{FL}})$~\cite{ChevallierPolarski2001,Linder2003}. The combined analysis of the Dark
+Energy Survey with the baryon acoustic oscillations of the Dark Energy Spectroscopic
+Instrument~\cite{DES2026} reports $w_0=\gqnum{obsAwz}{f2}^{+\gqnum{obsAwzup}{f2}}_{-\gqnum{obsAwzdown}{f2}}$,
+$w_a=\gqnum{obsAwa}{f2}^{+\gqnum{obsAwaup}{f2}}_{-\gqnum{obsAwadown}{f2}}$, and, with the cosmic
+microwave background added, $w_0=\gqnum{obsBwz}{f2}\pm\gqnum{obsBwzerr}{f2}$,
+$w_a=\gqnum{obsBwa}{f2}^{+\gqnum{obsBwaup}{f2}}_{-\gqnum{obsBwadown}{f2}}$, a preference of
+$\gqnum{obsBsig}{f1}$ standard deviations over a cosmological constant. Figure~\ref{fig:w0wa} shows
+both with the predictions. (i)~The axial mode lies on the same side of the cosmological constant as
+the observations, $w_0>-1$ and $w_a<0$. (ii)~It predicts a relation between the two numbers,
+$w_a=-\mathsf{c}\,(1+w_0)$ with $\mathsf{c}$ between $\gqnum{slopeC}{f1}$ and $\gqnum{slopeA}{f1}$
+for a cutoff up to the Planck mass; the central values of the observations have the ratios
+$\gqnum{obsAratio}{f1}$ and $\gqnum{obsBratio}{f1}$. (iii)~For a cutoff at the Planck mass and a present
+equation of state of $\gqnum{wtargetD}{f2}$ the model gives
+$(w_0,w_a)=(\gqnum{qCdwz}{f3},\gqnum{qCdwa}{f3})$, which is $\gqnum{sigwzC}{af1}$ and
+$\gqnum{sigwaC}{af1}$ standard deviations from the second result. \emph{The axial mode is compatible
+with the present data and fits them better than a cosmological constant, but it does not reach their
+central values}; it changes more gently. These comparisons ignore the correlation of the two errors
+and are not a fit to the data of the surveys, which has not been made. (iv)~A sharp difference: the
+straight line of the central values gives $w_0+w_a=\gqnum{obsBpast}{f2}$ in the distant past, below
+$-1$. The axial mode can never have $w_{\mathrm{de}}<-1$, because its kinetic energy is positive. If
+future data establish that the equation of state was below $-1$, the axial mode alone is excluded.
+
+\begin{figure}
+\includegraphics[width=\columnwidth]{figures/ms_w0_wa.pdf}
+\caption{\label{fig:w0wa}The plane of the two numbers that describe the dark energy. Lines with
+markers: the axial mode, for five values of its decay constant; along each line the present equation
+of state is $\gqnum{wtargetA}{f2}$, $\gqnum{wtargetB}{f2}$, $\gqnum{wtargetC}{f2}$,
+$\gqnum{wtargetD}{f2}$ (from the upper left to the lower right). Crosses: the two observational
+results quoted in the text, with their ranges of one standard deviation (grey: the two surveys
+alone; black: with the cosmic microwave background added). Large dot: a cosmological constant.}
+\end{figure}
+
+\emph{What this identification costs.} Stated without softening:
+(1)~\emph{The zero of the energy.} The energy of the true vacuum was set to zero. The model does not
+explain this; it is the cosmological-constant problem.
+(2)~\emph{An extremely small mass parameter:} $\mds$ is $\gqnum{mdskC}{e1}$ of the cutoff. A small
+$\mds$ is at least protected in version~2, because for $\mds=0$ the theory has one symmetry more;
+its value is not explained.
+(3)~\emph{A cutoff near the Planck mass.} The decay constant must be a good fraction of the reduced
+Planck mass, which by Eq.~\eqref{eq:fA} means a cutoff between about $\gqnum{cutA}{f1}$ and $1$ Planck
+masses. At such a cutoff the description of the dark spinor by a four-fermion interaction, and
+Einstein's equations themselves, are at the limit of what can be trusted.
+(4)~\emph{A starting angle near the top.} For a cutoff at the Planck mass the angle must have started
+within $\gqnum{qCadelta}{f2}$ to $\gqnum{qCddelta}{f2}$ radian of the top of its potential; an angle
+chosen at random does so with a chance of about one per cent ($\gqnum{chanceC}{f3}$ for the present
+value $\gqnum{wtargetC}{f2}$). For a cutoff of $\gqnum{cutB}{f2}\,\MPl$ the chance is
+$\gqnum{chanceB}{e1}$ (Fig.~\ref{fig:start}). The model contains nothing that would put the angle there.
+
+\begin{figure}
+\includegraphics[width=\columnwidth]{figures/ms_axial_start.pdf}
+\caption{\label{fig:start}How close to the top of its potential the axial angle must have started,
+as a function of the cutoff of the dark sector, for four present values of the equation of state. The
+vertical dashed line marks a cutoff equal to the Planck mass.}
+\end{figure}
+
+\emph{A coincidence worth recording.} For a cutoff at the Planck mass the torsion pairing
+coupling~\eqref{eq:torsionpair} is close to the benchmark value $\gqnum{Gpair}{i0}$ used for the
+superfluid. The same choice of the cutoff that lets the axial mode be the dark energy makes
+gravitation itself, through torsion, strong enough to pair the dark spinors at high density.
+
+\subsection{The axial mode as dark matter instead}
+
+If the mass of the axial mode is much larger than the Hubble rate today, the field fell from its
+starting value long ago and now oscillates about the bottom of its potential. An oscillating field
+of mass $m_{\mathrm{A}}$ behaves as cold matter~\cite{PreskillWiseWilczek1983,AbbottSikivie1983,DineFischler1983};
+for the radiation era the exact solution is a Bessel function whose energy density falls like
+$a_{\mathrm{FL}}^{-3}$ at late times (check A9). With a starting displacement $\theta_{\mathrm{i}}$ of the
+angle from the bottom, the density today in units of the critical density is
+\begin{equation}
+\begin{aligned}
+\Omega_{\mathrm{A}}&=\frac{4\,\Gamma_{\mathrm{Euler}}(\tfrac54)^2}{3\pi}\,\Omega_{\mathrm{rad}}^{3/4}\Big(\frac{m_{\mathrm{A}}}{H_0}\Big)^{1/2}\Big(\frac{f_{\mathrm{A}}\theta_{\mathrm{i}}}{\MPlbar}\Big)^2\\
+&=\gqnum{OmegaAcoef}{e3}\,\Big(\frac{m_{\mathrm{A}}}{H_0}\Big)^{1/2}\Big(\frac{f_{\mathrm{A}}\theta_{\mathrm{i}}}{\MPlbar}\Big)^2 ,
+\end{aligned}
+\end{equation}
+where $\Gamma_{\mathrm{Euler}}$ is Euler's gamma function and $\Omega_{\mathrm{rad}}=\gqnum{Omegarad}{e3}$ the present density
+of radiation. Dark matter of this kind~\cite{Hui2017} is limited from below in mass by the observed
+small structures; published lower limits are $\gqnum{fuzzyA}{e1}$~eV~\cite{RogersPeiris2021} and
+$\gqnum{fuzzyB}{e1}$~eV~\cite{DalalKravtsov2022}. Setting $\Omega_{\mathrm{A}}=\Omega_{\mathrm{cdm}}$, the first of
+these masses needs $f_{\mathrm{A}}\theta_{\mathrm{i}}=\gqnum{fuzzyAF}{f4}\,\MPlbar$, that is, for
+$\theta_{\mathrm{i}}=1$, a cutoff of $\gqnum{fuzzyAcut}{f3}\,\MPl$; the second needs
+$\gqnum{fuzzyBF}{f4}\,\MPlbar$ and $\gqnum{fuzzyBcut}{f3}\,\MPl$. Above these limits the axial mode is a
+viable candidate for dark matter, with a starting angle of ordinary size and a cutoff of a few per
+cent of the Planck mass. One field cannot do both: \emph{the axial mode is either the dark energy or
+the dark matter, not both.}
+
+\subsection{Three consistent pictures}
+
+No single choice of the parameters makes every identification at once (Table~\ref{tab:ident}).
+
+\emph{Picture P (cutoff at about the Planck mass).} Dark energy: the axial mode, at the four costs
+above. Dark radiation: zeugons. Dark matter: the particles of the model are then extremely heavy
+(the dark spinor has $m_\star\approx\gqnum{mstarPlanckGeV}{e1}$~GeV), stable and perfectly cold, but
+their amount is not explained, and production by gravity alone is reported to be
+excluded~\cite{Garny2016}; the dark-matter half of this picture is not established.
+
+\emph{Picture L (a low cutoff).} Dark matter: the cold gas of dark spinors, or dark balls, or the
+bosons $\mathcal{Y}^\pm$. Dark energy: not explained by a field of the model; a cosmological constant
+has to be put in by hand.
+
+\emph{Picture F (cutoff of a few per cent of the Planck mass).} Dark matter: the oscillating axial
+mode. Dark energy: not explained.
+
+\begin{table*}
+\caption{\label{tab:ident}Every field of the model as a candidate for dark matter and for dark
+energy. $w_{\mathrm{E}}$: equation of state; $\xi_{\mathcal{Z}}$: temperature of the zeugons in units of
+that of the photons.}
+\begin{ruledtabular}
+\begin{tabular}{p{0.24\textwidth}p{0.17\textwidth}p{0.17\textwidth}p{0.36\textwidth}}
+Field & Dark matter? & Dark energy? & Conditions, and what is missing \\
+\hline
+Vacuum energies (first breaking, pairing, torsion) & no & no: all negative & the zero of the energy is not fixed by the model \\
+Cold gas of dark spinors & yes, a candidate & no ($w_{\mathrm{E}}>0$) & $m_\star\ge\gqnum{mphase}{i0}$~eV; $\gN$ below Eq.~\eqref{eq:gNbound}; the amount is not explained \\
+Superfluid of pairs at cosmic density & not realized: the gap is negligible & no ($w_{\mathrm{E}}>0$) & exists at densities of order $\kmax^3$ only \\
+Dark balls & yes, a candidate & no & $\kmax\ge\gqnum{cutball}{e2}$~GeV; $\gN$ tiny; formation not studied \\
+Zeugon & no: radiation & no: radiation & dark radiation, $\xi_{\mathcal{Z}}\le\gqnum{ximax}{f3}$ \\
+Bosons $\mathcal{Y}^\pm$ & yes, a candidate & no & stable for $\gI<\gqnum{gIdecay}{f1}$; the amount is not computed \\
+Boson $\mathcal{B}$ & no & no & must decouple ($\gN\to0$) \\
+Goldstone and amplitude modes of the first breaking & no & no & absorbed by $\mathcal{Y}^\pm$; the amplitude mode has the mass $2\upsilon_\star$ \\
+Sound wave of the superfluid & no & no & exists only inside the superfluid \\
+Axial mode (version~2), $m_{\mathrm{A}}$ a few $H_0$ & no & yes, a candidate & the four costs of this section \\
+Axial mode (version~2), $m_{\mathrm{A}}\ge\gqnum{fuzzyA}{e1}$~eV & yes, a candidate & no & $f_{\mathrm{A}}\theta_{\mathrm{i}}$ between $\gqnum{fuzzyBGeV}{e1}$ and $\gqnum{fuzzyAGeV}{e1}$~GeV for the two published limits; fluctuations of the angle not examined \\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+\subsection{What is established in this section}
+
+By exact or symbolic computation: the axial symmetry of version~2 and its breaking by $\mds$ alone
+(A1); the mass spectrum (A2, A3); the potential of the angle (A4, A5); the masses and kinetic terms
+of all collective modes, in particular $m_{\mathrm{A}}=2\mds$ (A6 to A8); the oscillating field as cold
+matter (A9); the vacuum expectation value in the torsion energy (T6). By agreeing numerical programs:
+the energies of the two versions, the expansion histories of Table~\ref{tab:quint}, the equation of
+state, the balls. Assumed: the one-loop approximation with a sharp cutoff; that the energy of the
+true vacuum is zero; a universe of matter and the axial mode only. Taken from the literature, from
+abstracts and summaries: the observational values and limits; we have not checked whether the
+assumptions of the cited analyses hold for the particles of this model. Not done: the amount of dark
+matter for any candidate; perturbations and the growth of structure; a fit to the data of the surveys;
+whether the axial symmetry survives the effects that perturbation theory does not see: the instantons
+of the gauge group $\SUI$, which break such a symmetry by an amount that is exponentially small in
+$1/\gI^2$~\cite{tHooft1976}, and gravitation.
+
+% =============================================================================
+\section{What is classical and what is quantum}
+\label{sec:classical}
+% =============================================================================
+
+The title of this paper says ``toward''. Table~\ref{tab:classical} states, for each object and
+result, whether it is classical or quantum in the treatment given here.
+
+\begin{table*}
+\caption{\label{tab:classical}What is classical and what is quantum in this paper.}
+\begin{ruledtabular}
+\begin{tabular}{p{0.42\textwidth}p{0.52\textwidth}}
+Object or statement & Classical or quantum \\
+\hline
+The tetrad, the spin connection, the metric & classical fields (semi-classical gravity); nothing here quantizes them \\
+The covariant derivative, its covariance, the commutator, the square of the Dirac operator & identities that hold for classical and for quantized fields alike \\
+The dark spinor & a quantized field with anticommuting components \\
+The source of gravitation & the expectation value of the energy-momentum tensor in the quantum state \\
+The pressure that holds a ball up & quantum: the Pauli principle, which exists only because the components anticommute \\
+The two order parameters, the gap, the condensates, the superfluid & quantum \\
+The torsion and the contact term $\tfrac{3}{16}\kE\,\JaxJax$ & classical in origin: the torsion is an auxiliary field eliminated by its field equation; no loop of gravitons is involved \\
+The shift of the vacuum energy by torsion, and all vacuum energies & quantum (expectation values in the vacuum; they depend on the cutoff) \\
+The redshift of the chemical potential and of the gap inside a ball & classical gravitation acting on a quantum fluid \\
+The axial mode as dark energy & a classical field equation for a collective mode whose mass, decay constant and potential are quantum (one-loop) results \\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+\emph{What a quantum theory of gravitation would add.} The quantization of the tetrad and of the
+spin connection; with it the \emph{graviton}, the quantum of the gravitational field, a massless
+particle of spin two (Lord's construction contains its classical counterpart, the free field of spin
+two in flat space-time, but not its quantization); the exchange of gravitons between dark spinors
+beyond the Newtonian limit; and a prediction of the vacuum energy. None of these is contained in this
+paper.
+
+\emph{What the present results contribute toward it.} First, the gauge structure of gravitation and
+the matter field are tied to one algebraic object: the group $\SLtwoC$ whose local form is
+gravitation, and the doublet of spinors that becomes the matter field, are the two parts of the
+tangent space of the Lorentz super-loop. Second, the coupling of that matter field to gravitation is
+fixed completely by the gauge principle, including a term that is absent from Einstein's theory, the
+contact interaction of torsion, whose sign and size are computed. Third, the Planck mass enters the
+physics of the matter sector at three places that are independent of each other: the torsion pairing
+strength equals the strength needed for a strongly paired superfluid at a cutoff of
+$\gqnum{torsioncut}{f2}\,\MPl$; the axial mode can be the dark energy only for a cutoff between about
+$\gqnum{cutA}{f1}$ and $1$ Planck masses; and the largest mass of a self-gravitating ball of the
+superfluid is $\gqnum{Mmax}{f2}\,\MPl^3/\kmax^2$. Whether this is a hint or an accident cannot be
+decided at the level of this paper.
+
+\emph{Predictions, and how the model can fail.}
+(1)~The dark spinor couples to gravitation through the tetrad and the spin connection and in no
+other way; the square of its Dirac operator contains $-R/4$ with no free coefficient.
+(2)~If the dark energy is the axial mode, its equation of state is above $-1$ today and was $-1$ in
+the past, and $w_a=-\mathsf{c}\,(1+w_0)$ with $\mathsf{c}$ between $\gqnum{slopeC}{f1}$ and
+$\gqnum{slopeA}{f1}$; data that require $w_{\mathrm{de}}<-1$ in the past exclude it. The acceleration of
+the expansion is then temporary.
+(3)~A dark sector with zeugons adds radiation, $\Delta N_{\mathrm{eff}}=\gqnum{dNeffcoef}{f2}\,\xi_{\mathcal{Z}}^4$.
+(4)~Dark balls have masses up to $\gqnum{Mmax}{f2}\,\MPl^3/\kmax^2$ and nothing above; the pairing
+lowers this limit by $\gqnum{pairingeffect}{ap0}$ per cent.
+(5)~Dark matter made of dark spinors or of the bosons $\mathcal{Y}^\pm$ interacts with itself through
+the zeugon, a long-range force, and with ordinary matter through gravitation only.
+(6)~In a superfluid of dark spinors a sudden small change is followed by an oscillation of the gap
+at twice its value, decaying like $t^{-1/2}$.
+
+% =============================================================================
+\section{Conclusions}
+\label{sec:conclusions}
+% =============================================================================
+
+Starting from the bi-quaternions and the bi-octonions we have followed one line of argument. The
+unit bi-quaternions are the Lorentz group $\SLtwoC$ of the space-time M31; made local, this group
+gives gravitation, by the construction of Lord, which we have checked equation by equation and
+corrected in ten places. The unit bi-octonions extend the group to a Moufang loop whose additional
+directions are a doublet of spinors; taking this doublet as a quantized fermion field defines the
+dark spinor and its gauge group $\SLtwoC\ltimes[\mathbb{R}^{3,1}\times\SUI\times\UN]$. A quartic
+self-interaction breaks the symmetry twice: first dark isospin to a custodial $\mathrm{U}(1)$, which
+creates the massless zeugon and with it the attraction between the two members of the doublet;
+then, by the condensation of the pairs of spin zero that the zeugon binds, dark fermion number. The
+resulting superfluid has been treated by three methods that agree, its field equation in time has
+been derived and solved, and its coupling to gravitation has been worked out in the expanding
+universe and in static balls. With the gauge principle applied to the spin connection as an
+independent field, torsion appears and leaves a contact interaction with the strength of Newton's
+constant.
+
+The model contains candidates for dark matter, each with stated conditions. With its first
+potential it contains no candidate for dark energy; with a second potential that has an axial
+symmetry, a light collective mode can play that part, compatibly with the surveys of 2026, at four
+stated costs, the heaviest of which is the unexplained zero of the vacuum energy.
+
+Three limitations should be kept in mind. The condensates are computed in the mean field with a
+sharp cutoff. The pairing strength used in the numerical work is a benchmark that the exchange of
+one zeugon does not reach at weak coupling. And gravitation is not quantized: this paper prepares
+the ground on the side of the matter field and of the gauge structure, and it states precisely where
+that ground ends.
+
+% =============================================================================
+\section*{Data availability}
+% =============================================================================
+
+The data that support the findings of this article are openly available in a public
+repository~\cite{repository},
+\begin{center}
+\url{https://github.com/once-ere/gq}
+\end{center}
+which holds the source code of all programs, the records of their executions and their complete
+outputs, from which every number, table and figure of this article is produced by a program.
+
+% =============================================================================
+\section*{AI use disclosure}
+% =============================================================================
+
+The text of this article, the programs that produce its numbers, tables and figures, and the
+Supplemental Material were drafted by an artificial-intelligence assistant, Claude, made by Anthropic
+[version: to be completed by the author], working on the author's computer. The author directed the
+work in writing: he posed the problem in eight items, supplied the algebraic setting and the
+hypothesis that defines the dark spinor, defined the structure of the gauge group, prescribed the
+three methods for the condensate, and set the rules of the work, among them that no number may be
+written that is not the output of a program, that every program is executed and its execution
+recorded, and that every error is recorded together with its correction. Within these rules the
+assistant proposed the compact gauge group, the two potentials and the benchmark values, carried
+out the derivations and wrote the programs. Its output was verified in three ways: every equation
+that a program can check was checked in exact or symbolic arithmetic ($\gqnum{nckexact}{i0}$ checks,
+Appendix~\ref{app:checks}); every number was computed by at least two programs written
+independently, in different programming languages and with different numerical methods, wherever
+that was possible (the exceptions are named in the text); and every number of this article is put
+into the text by a program that reads it from the recorded output. The records, including the
+record of the errors made on the way, are public (see Data availability). The author has reviewed
+the article and is responsible for its content.

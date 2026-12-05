@@ -26,7 +26,8 @@ If[$InstallationDirectory =!= "/Applications/Wolfram.app/Contents",
    METHOD: NDSolve with Method -> "IDA" (the backward differentiation solver of the SUNDIALS library), from
    redshift 99 to today, for the displacement and the height that the Rust program found for a present equation
    of state -0.82; the present equation of state and the present Hubble rate are compared with the Rust program.
-   OUTPUT: reports/darkenergy/results_wolfram.tsv; figures/fig_axial_potential, fig_dark_energy_w,
+   OUTPUT: reports/darkenergy/results_wolfram.tsv; reports/darkenergy/wz_points_wolfram.tsv (the points of the
+           curves of the equation of state: F, z, w_de); figures/fig_axial_potential, fig_dark_energy_w,
            fig_w0_wa, fig_axial_start (each .pdf and .png)
    RUN (after the Rust program, whose tables it reads):
         code/scripts/wolfram_run.sh code/wolfram/darkenergy.wls   (from the top folder of the repository)
@@ -73,6 +74,9 @@ Do[Module[{c = SelectFirst[table, Abs[#[[1]] - ff] < 10^-9 && Abs[#[[2]] + 0.82]
    compare["II. F = " <> ToString[ff] <> ": w_0", wOf[ff, c[[4]], 0., th[0.], y[0.]], c[[5]], 2.*10^-6];
    compare["II. F = " <> ToString[ff] <> ": h^2 today", h2of[ff, c[[4]], 0., th[0.], y[0.]], 1., 2.*10^-6];
    AppendTo[curvesOwn, Table[{zz, wOf[ff, c[[4]], -Log[1 + zz], th[-Log[1 + zz]], y[-Log[1 + zz]]]}, {zz, {0., 0.5, 1., 2.}}]]], {ff, fs}];
+(* the points of the curves, for the figures (also read by the figure program of the manuscript) *)
+Export["reports/darkenergy/wz_points_wolfram.tsv", Join[{{"F", "z", "w_de"}},
+   Flatten[Table[{fs[[ii]], pt[[1]], ToString[pt[[2]], InputForm]}, {ii, Length[fs]}, {pt, curvesOwn[[ii]]}], 1]], "TSV"];
 ok = worst <= 1.;
 Print["AGREES WITH THE RUST PROGRAM: ", ok];
 Export["reports/darkenergy/results_wolfram.tsv", Join[{{"quantity", "value"}}, Map[{#[[1]], ToString[#[[2]], InputForm]} &, rows],

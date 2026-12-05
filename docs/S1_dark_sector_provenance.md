@@ -1,6 +1,6 @@
 # Provenance of the document "The dark spinor, its gauge group, its potential, and the two symmetry breakings"
 Author: PROJECT gq (prepared for Patrick Lee Nash, Ph.D.)
-Date: 5 December 2026, version 2
+Date: 5 December 2026, version 3
 
 ## 0. What this file is
 
@@ -18,7 +18,7 @@ output it speaks of is printed in Section 6.
 |:--|:--|
 | title | The dark spinor, its gauge group, its potential, and the two symmetry breakings |
 | what it answers | items [1], [2] and [3] of the task of PROJECT gq, as far as they concern flat space-time (Section 2 of this file states the items) |
-| version described here | version 4, of 5 December 2026 |
+| version described here | version 5, of 5 December 2026 |
 | author of the task and of its rules | Patrick Lee Nash, Ph.D. |
 | writer of the text and of the programs | the assistant of PROJECT gq, an artificial-intelligence model (Claude, made by Anthropic), working on the author's computer at his request |
 | how the three versions are made | the Markdown file is written by hand; the LaTeX file is made from it by the program `md2tex.py` of the project; the PDF file is made from the LaTeX file by pdfLaTeX, run by `latexmk` |
@@ -31,12 +31,12 @@ content stays the same.
 
 <!-- GQ:HASH docs/S1_dark_sector.md docs/S1_dark_sector.tex reports/dark/algebra_wolfram.tsv reports/dark/first_breaking_rust.tsv reports/dark/first_breaking_python.tsv reports/dark/first_breaking_wolfram.tsv reports/dark/potential_rust.tsv -->
 ```
-docs/S1_dark_sector.md   (78698 bytes)
-    sha256 ceea2eb25f036b52fb872f3c06481ae017e5804f39ef7206b334c1d868a5d8a9
-docs/S1_dark_sector.tex   (84814 bytes)
-    sha256 485a5c057591d9f8c503652b7bcfd3b6d49bad6327bd95b0331ce18f0feecd76
+docs/S1_dark_sector.md   (79151 bytes)
+    sha256 e8acfa90cf78366e9314c09eb678f3e5ab26210693b1dee007be21e64b2e7a5d
+docs/S1_dark_sector.tex   (85268 bytes)
+    sha256 59477d715030f165d786d25e5c6c66acef64eda627f9ce96b83298880c7502ae
 reports/dark/algebra_wolfram.tsv   (1560 bytes)
-    sha256 018cb0e11e4b81a3217443b0d1d90f46db66922ceabdddc605077ae3f9e1625a
+    sha256 9aff9f7a6419a4e293e53292240d7d8d0737796919dc11ab63e295460d26fbb8
 reports/dark/first_breaking_rust.tsv   (647 bytes)
     sha256 11edb00394bcc86e20234af071db4952c42a6b892844023ac05a7620ad080630
 reports/dark/first_breaking_python.tsv   (459 bytes)
@@ -79,7 +79,7 @@ mechanism. If the author meant a different reading, the document must be revised
 **The group XXX.** In another item the task names "the gauge fields of XXX", and on 5 December 2026 its author defined
 XXX: the whole gauge group is ${\rm SL}(2,\mathbb C)$ combined, as a semidirect product, with XXX. Version 4 of the document
 states what this means for the gauge group chosen in it (XXX is the group of the translations together with the
-compact group) and proves it with exact numbers (check G1).
+compact group) and proves it with exact numbers (check X1).
 
 ## 3. Inputs
 
@@ -137,7 +137,7 @@ Sections 6.3, 6.4 and 6.5, which use three different numerical methods.
 | the Lagrangian and the table of charges | 3 | definitions |
 | $V_{\rm ds}$ is invariant under the compact group, under Lorentz transformations and under reflection | 4 | argued by hand in the text; not checked by a program |
 | the Hubbard-Stratonovich replacement | 4 | completing the square, by hand in the text |
-| the gauge group is ${\rm SL}(2,\mathbb C)$ combined, as a semidirect product, with the group XXX of the task; XXX is the translations together with the compact group; ${\rm SL}(2,\mathbb C)$ is not a normal subgroup | 3 | check G1 (exact group elements as $9\times9$ matrices: product law, normal subgroup, unique factorization, action of ${\rm SL}(2,\mathbb C)$) |
+| the gauge group is ${\rm SL}(2,\mathbb C)$ combined, as a semidirect product, with the group XXX of the task; XXX is the translations together with the compact group; ${\rm SL}(2,\mathbb C)$ is not a normal subgroup | 3 | check X1 (exact group elements as $9\times9$ matrices: product law, normal subgroup, unique factorization, action of ${\rm SL}(2,\mathbb C)$) |
 | the determinant of the Dirac operator is $(k^2-m_{\rm ds}^2-\upsilon^2)^4$ | 5.1 | check B1, exact |
 | the formula for $V(\upsilon)$ | 5.1 | derived by hand; evaluated by three programs that agree (the Rust program compares Simpson's rule with the closed form of the integral) |
 | the gap equation and the formula for $G_{\rm crit}$ | 5.2 | derived by hand; the three programs find the minimum of $V$ at the root of the gap equation and the same $G_{\rm crit}$ to 14 digits |
@@ -211,9 +211,9 @@ here; the execution records of this section were written by it. No program may r
 File `code/scripts/run_all.sh`:
 
 ```
-lines    97
-bytes    6361
-sha256   9de3a223404cd5705109a8cfae76dc05c11f5b5ddad220314b876eef645c7390
+lines    108
+bytes    7350
+sha256   37fa04e6149ded123e0697d05f178bc979b94662638a73dd815ce29fc0c7706e
 ```
 
 ~~~~
@@ -240,11 +240,16 @@ sha256   9de3a223404cd5705109a8cfae76dc05c11f5b5ddad220314b876eef645c7390
 # and the files they are run from, as found at the time of the run.
 #
 # USE (from any folder):   code/scripts/run_all.sh
-# The order matters in four places: superfluid_wolfram reads the table written
+# The order matters in five places: superfluid_wolfram reads the table written
 # by superfluid_rust; gravity_python and gravity_wolfram read the results
 # written by gravity_rust; darkenergy_python and darkenergy_wolfram read the
 # results written by darkenergy_rust; modes_python and modes_wolfram read the
-# results written by modes_rust.
+# results written by modes_rust; and the four programs of the manuscript come
+# last, in this order: manuscript_numbers reads the result tables of all other
+# programs and writes the registry of the numbers of the manuscript,
+# manuscript_figures reads the result tables and that registry and draws the
+# eleven figures, manuscript_make puts the numbers into the text, and
+# manuscript_symbols lists every letter of that text (for rule 8).
 # -----------------------------------------------------------------------------
 set -uo pipefail
 root="$(cd "$(dirname "$0")/../.." && pwd)"; cd "$root"
@@ -282,7 +287,7 @@ run() {
   return 0
 }
 # compile the Rust programs (not timed as runs)
-for c in lord_check dark_breaking superfluid eos gravity darkenergy modes; do
+for c in lord_check dark_breaking superfluid eos gravity darkenergy modes algebra_check; do
   (cd "code/rust/$c" && timeout -k 10 360 cargo build --release -q) || { echo "build failed: $c"; fail=1; }
 done
 W="code/scripts/wolfram_run.sh"
@@ -312,6 +317,12 @@ run darkenergy_wolfram      Wolfram "$W code/wolfram/darkenergy.wls"
 run modes_rust              Rust    "cd code/rust/modes && timeout -k 10 360 cargo run --release -q"
 run modes_python            Python  "timeout -k 10 360 python3 code/python/modes.py"
 run modes_wolfram           Wolfram "$W code/wolfram/modes.wls"
+run manuscript_algebra_rust Rust    "cd code/rust/algebra_check && timeout -k 10 360 cargo run --release -q"
+run manuscript_algebra_wolfram Wolfram "$W code/wolfram/check_manuscript_algebra.wls"
+run manuscript_numbers_python Python "timeout -k 10 360 python3 code/python/manuscript_numbers.py"
+run manuscript_figures_wolfram Wolfram "$W code/wolfram/manuscript_figures.wls"
+run manuscript_make_python  Python  "timeout -k 10 360 python3 code/python/manuscript_make.py"
+run manuscript_symbols_python Python "timeout -k 10 360 python3 code/python/manuscript_symbols.py"
 echo "table: $tsv"
 exit $fail
 ~~~~
@@ -373,7 +384,7 @@ File `code/wolfram/check_dark_sector.wls`:
 ```
 lines    165
 bytes    13516
-sha256   21c19cf15ad1070e622d4fc7cee93c76db002264e39ffe4e83aa44a439ae5b2a
+sha256   eaab46775e0773177a760a8f2771c616c5a45a01798247d814c3db0a46028f76
 ```
 
 ~~~~
@@ -429,7 +440,7 @@ If[$InstallationDirectory =!= "/Applications/Wolfram.app/Contents",
          antisymmetric spin state (up down - down up) has total spin 0 (sigma_1.sigma_2 = -3, (S_1 + S_2)^2 = 0);
          the symmetric state (up down + down up) has total spin 1 (sigma_1.sigma_2 = +1, (S_1 + S_2)^2 = 2).
          So the pair operator contains the two spin orders with OPPOSITE signs: it is the spin singlet.
-     G1  the structure of the gauge group, and the factor that the task calls XXX.  An element of
+     X1  the structure of the gauge group, and the factor that the task calls XXX.  An element of
          G_gq = [SU(2)_I x U(1)_N] x ISL(2,C) is a triple (M, a, U): M a complex 2x2 matrix of determinant 1,
          a a translation (four real numbers), U a unitary 2x2 matrix (an SU(2) matrix times a phase), with
          the product (M1, a1, U1)(M2, a2, U2) = (M1 M2, L(M1) a2 + a1, U1 U2), L(M) the Lorentz matrix of M.
@@ -517,7 +528,7 @@ Module[{m, u, k0, k1, k2, k3, Mop, Dk, det, A, th, R, newM, t1, P, Msq},
   record["B4", "the iota=3 pair is invariant under the axial rotation (pairing compatible with the first breaking)",
    If[zeroQ[Simplify[Transpose[R] . P . R - P]], "verified", "FAILS"]]];
 
-(* ---- G1: the gauge group as SL(2,C) x| XXX ---- *)
+(* ---- X1: the gauge group as SL(2,C) x| XXX ---- *)
 Module[{sig = Join[{s0}, s], eta = DiagonalMatrix[{1, -1, -1, -1}], lor, elem, slc, uni, m1, m2, a1, a2, u1, u2, g1, g2, nn, hh, conj, l1},
   lor[m_] := Table[(1/2) Tr[sig[[mu]] . m . sig[[nu]] . ConjugateTranspose[m]], {mu, 4}, {nu, 4}];       (* the Lorentz matrix of M *)
   (* the triple (M, a, U) as a 9x9 matrix: the 5x5 matrix of x -> L(M) x + a, then M, then U *)
@@ -530,7 +541,7 @@ Module[{sig = Join[{s0}, s], eta = DiagonalMatrix[{1, -1, -1, -1}], lor, elem, s
   g1 = elem[m1, a1, u1]; g2 = elem[m2, a2, u2]; l1 = lor[m1];
   nn = elem[s0, a2, u2]; hh = elem[m1, {0, 0, 0, 0}, s0];
   conj = g1 . nn . Inverse[g1];
-  record["G1", "gauge group: (1,a,U) is a normal subgroup (translations and compact group = the task's XXX); every element is uniquely (1,a,U)(M,0,1); SL(2,C) Lorentz-transforms the translations; SL(2,C) is not normal: G_gq = SL(2,C) x| XXX",
+  record["X1", "gauge group: (1,a,U) is a normal subgroup (translations and compact group = the task's XXX); every element is uniquely (1,a,U)(M,0,1); SL(2,C) Lorentz-transforms the translations; SL(2,C) is not normal: G_gq = SL(2,C) x| XXX",
    If[zeroQ[Det[m1] - 1] && zeroQ[Det[m2] - 1] && zeroQ[ConjugateTranspose[u1] . u1 - s0] && zeroQ[ConjugateTranspose[u2] . u2 - s0] &&
       zeroQ[Im[l1]] && zeroQ[Transpose[l1] . eta . l1 - eta] &&                                        (* L(M) is a real Lorentz matrix *)
       zeroQ[g1 . g2 - elem[m1 . m2, l1 . a2 + a1, u1 . u2]] &&                                         (* the product law *)
@@ -552,11 +563,11 @@ Execution record of the program `dark_algebra_wolfram`:
 program         dark_algebra_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/check_dark_sector.wls
-started (UTC)   2026-12-05T05:29:13Z
+started (UTC)   2026-12-05T07:05:25Z
 run time        2 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    12
-output sha256   09a550df04dd8e792c385880dab597b25572297eea5c76e8ffc4d2b94f2f0b8d
+output sha256   d9ae752f075183f70c0afa18deeb85db844d1d205da0bee22fea5c868ab6c0dc
 ```
 
 Complete output of this execution (standard output and error output):
@@ -572,7 +583,7 @@ B2   verified  [T3, gammaCh(x)tau3] = 0, [T1, .] != 0, [T2, .] != 0  (SU(2)_I ->
 B3   verified  an axial rotation exp(+-i theta gammaCh tau3/2), tan theta = upsilon/m, turns Mop into sqrt(m^2+upsilon^2) 1_8
 B3b  verified  the rotated T1 is cos(theta) T1 +- sin(theta) gammaCh(x)tau2/2: a vector-axial mixture
 B4   verified  the iota=3 pair is invariant under the axial rotation (pairing compatible with the first breaking)
-G1   verified  gauge group: (1,a,U) is a normal subgroup (translations and compact group = the task's XXX); every element is uniquely (1,a,U)(M,0,1); SL(2,C) Lorentz-transforms the translations; SL(2,C) is not normal: G_gq = SL(2,C) x| XXX
+X1   verified  gauge group: (1,a,U) is a normal subgroup (translations and compact group = the task's XXX); every element is uniquely (1,a,U)(M,0,1); SL(2,C) Lorentz-transforms the translations; SL(2,C) is not normal: G_gq = SL(2,C) x| XXX
 written reports/dark/algebra_wolfram.tsv
 ~~~~
 <!-- GQ:END -->
@@ -784,7 +795,7 @@ Execution record of the program `dark_breaking_rust`:
 program         dark_breaking_rust
 language        Rust
 command         cd code/rust/dark_breaking && timeout -k 10 360 cargo run --release -q
-started (UTC)   2026-12-05T05:29:15Z
+started (UTC)   2026-12-05T07:05:27Z
 run time        0 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    15
@@ -938,7 +949,7 @@ Execution record of the program `dark_breaking_python`:
 program         dark_breaking_python
 language        Python
 command         timeout -k 10 360 python3 code/python/dark_breaking.py
-started (UTC)   2026-12-05T05:29:15Z
+started (UTC)   2026-12-05T07:05:27Z
 run time        0 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    11
@@ -1040,7 +1051,7 @@ Execution record of the program `dark_breaking_wolfram`:
 program         dark_breaking_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/dark_breaking.wls
-started (UTC)   2026-12-05T05:29:15Z
+started (UTC)   2026-12-05T07:05:27Z
 run time        7 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    13
@@ -1919,7 +1930,8 @@ if __name__ == "__main__":
 | 5 December 2026 | version 1 of the document sent the reader to other documents of the project in four places, which the rules of the project forbid | version 2 states in place what is needed and mentions no other document; it prints the programs and their outputs in an appendix |
 | 5 December 2026 | the message of the kernel at the writing of the PNG file (Section 6.5) | explained in Section 6.5; the figure was inspected |
 | 5 December 2026 | version 1 said that the formula for $f$ was "taken from the literature", which could be read as "looked up" | version 2 says that it was written from knowledge of the literature and not looked up |
-| 5 December 2026 | the author of the task defined the placeholder XXX of the task (the gauge group with ${\rm SL}(2,\mathbb C)$ taken out) and ordered the correction of the project's wrong reading (XXX = the compact group) before anything else. The document itself had not used the wrong reading, but it had not stated the structure of the gauge group that the definition refers to | version 4 of the document adds the paragraph on XXX in its Section 3 and the exact check G1 |
+| 5 December 2026 | the author of the task defined the placeholder XXX of the task (the gauge group with ${\rm SL}(2,\mathbb C)$ taken out) and ordered the correction of the project's wrong reading (XXX = the compact group) before anything else. The document itself had not used the wrong reading, but it had not stated the structure of the gauge group that the definition refers to | version 4 of the document adds the paragraph on XXX in its Section 3 and the exact check that version 4 called G1 and that is called X1 from version 5 on |
+| 5 December 2026 | while the manuscript of the project was written, a search of all result tables for labels of checks that occur twice found one: the label G1 named the check of the structure of the gauge group in the program of this document and also the first of the six checks G1 to G6 of the program that checks the spinor connection in an expanding universe | version 5 of the document and its program call the check X1; the program was run again and gives the same result for all eleven checks; no other label occurs in two programs that check different things |
 
 ## 9. How the document meets the rules of the project
 

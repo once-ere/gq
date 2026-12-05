@@ -1,0 +1,3 @@
+manuscript_make: wrote manuscript/toward_quantum_gravity.tex from 6 source parts
+manuscript_make: 584 numbers put in (506 different aliases); no decimal number is typed by hand
+manuscript_make: table of the numbers: reports/manuscript/numbers_used.tsv

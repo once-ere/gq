@@ -1,6 +1,6 @@
 # The dark spinor, its gauge group, its potential, and the two symmetry breakings
 Author: PROJECT gq (prepared for Patrick Lee Nash, Ph.D.)
-Date: 5 December 2026, version 4
+Date: 5 December 2026, version 5
 
 ## 0. What this document is
 
@@ -119,7 +119,7 @@ $\mathsf S_{\rm LL}\otimes1_2$ with $\mathsf S_{\rm LL}={\rm diag}\big((M^\dagge
 
 **The factor that the task calls XXX.** The author of the task splits the gauge group into the Lorentz group and the
 rest: the whole gauge group is ${\rm SL}(2,\mathbb C)$ combined, as a semidirect product, with a group that he calls XXX. For the
-group chosen here this fixes XXX (check G1, with exact numbers). Write an element of $G_{\rm gq}$ as a triple
+group chosen here this fixes XXX (check X1, with exact numbers). Write an element of $G_{\rm gq}$ as a triple
 $(M,\mathsf a,\mathsf U)$, with $(M,\mathsf a)$ in ${\rm ISL}(2,\mathbb C)$ and $\mathsf U$ a unitary $2\times2$ matrix of the compact group (a matrix of
 ${\rm SU}(2)_{\rm I}$ times a phase of ${\rm U}(1)_{\rm N}$); the product is $(M_1,\mathsf a_1,\mathsf U_1)(M_2,\mathsf a_2,\mathsf U_2)=(M_1M_2,\ \mathsf L(M_1)\mathsf a_2+\mathsf a_1,\ \mathsf U_1\mathsf U_2)$.
 Then (a) the triples $(1,\mathsf a,\mathsf U)$ form a normal subgroup; (b) every element is, in exactly one way, a product
@@ -336,7 +336,7 @@ mode). The zeugon remains massless at both stages.
 
 **Established (by exact algebra or by three agreeing programs).** The algebra of the pairs (checks P0-P2, P4); the values of
 the one-boson exchange in isospin space (check P3); the spectrum and the pattern of the first breaking (checks B1-B4); the structure of the gauge group as ${\rm SL}(2,\mathbb C)$
-combined with the group XXX of the task (check G1);
+combined with the group XXX of the task (check X1);
 the gap equation, the critical coupling and the numbers of Section 5.3; the sign of the zeugon force.
 
 **Assumed or taken from the literature.** The mean-field treatment of $V_{\rm ds}$ (fluctuations of $\Upsilon^\iota$ are neglected);
@@ -356,8 +356,9 @@ repulsion at distances below $1/m_{\mathcal Y}$ matters.
 |:--|:--|
 | programs | four programs, printed in full in Appendix A: `check_dark_sector.wls` (Wolfram Language, 11 exact checks), `dark_breaking` (Rust), `dark_breaking.py` (Python), `dark_breaking.wls` (Wolfram Language; it also draws the figure) |
 | the numbers of Section 5.3 | the three columns of the table are the outputs of the three programs of Appendix A.3, A.4 and A.5 |
-| the checks P0 to P4, B1 to B4 and G1 | the output of the program of Appendix A.2 |
-| added in version 4 (5 December 2026) | the paragraph of Section 3 on the factor that the task calls XXX, and check G1. The author of the task defined XXX on 5 December 2026 (the gauge group is ${\rm SL}(2,\mathbb C)$ combined with XXX); versions 1 to 3 of this document did not mention XXX |
+| the checks P0 to P4, B1 to B4 and X1 | the output of the program of Appendix A.2 |
+| added in version 4 (5 December 2026) | the paragraph of Section 3 on the factor that the task calls XXX, and the check of it (called G1 in version 4, X1 from version 5 on). The author of the task defined XXX on 5 December 2026 (the gauge group is ${\rm SL}(2,\mathbb C)$ combined with XXX); versions 1 to 3 of this document did not mention XXX |
+| changed in version 5 (5 December 2026) | the label of the check of the structure of the gauge group, from G1 to X1, in the text and in the program. Reason: another program of the project, which checks the spinor connection in an expanding universe, labels its six checks G1 to G6, so that the label G1 named two different checks. The check itself, its program lines and its result are unchanged |
 | the figure | drawn by the program of Appendix A.5 |
 | derived by hand in the text, not by a program | the formulas for $V(\upsilon)$, for the gap equation and for $G_{\rm crit}$ (the programs evaluate them by three different numerical methods and agree); the Coulomb law and its signs |
 | taken from the literature, not re-derived | the formula for the decay constant $f$; the absence of anomalies for vector-like gauge couplings. These, and the works listed under References, are quoted from the assistant's knowledge of the literature; of the works listed only Lord's paper was opened during this work |
@@ -474,7 +475,7 @@ exec timeout -k 10 360 "$WS" -local "$WK" -file "$1"
 ~~~~
 <!-- GQ:END -->
 
-### A.2 The exact algebra (checks P0 to P4, B1 to B4, G1): the Wolfram program `check_dark_sector.wls`
+### A.2 The exact algebra (checks P0 to P4, B1 to B4, X1): the Wolfram program `check_dark_sector.wls`
 
 The program builds the Dirac matrices, the pairing matrix and the isospin matrices as exact matrices and tests each
 statement of Sections 5 and 6 as an exact identity. It prints one line per check, with the verdict.
@@ -485,7 +486,7 @@ File `code/wolfram/check_dark_sector.wls`:
 ```
 lines    165
 bytes    13516
-sha256   21c19cf15ad1070e622d4fc7cee93c76db002264e39ffe4e83aa44a439ae5b2a
+sha256   eaab46775e0773177a760a8f2771c616c5a45a01798247d814c3db0a46028f76
 ```
 
 ~~~~
@@ -541,7 +542,7 @@ If[$InstallationDirectory =!= "/Applications/Wolfram.app/Contents",
          antisymmetric spin state (up down - down up) has total spin 0 (sigma_1.sigma_2 = -3, (S_1 + S_2)^2 = 0);
          the symmetric state (up down + down up) has total spin 1 (sigma_1.sigma_2 = +1, (S_1 + S_2)^2 = 2).
          So the pair operator contains the two spin orders with OPPOSITE signs: it is the spin singlet.
-     G1  the structure of the gauge group, and the factor that the task calls XXX.  An element of
+     X1  the structure of the gauge group, and the factor that the task calls XXX.  An element of
          G_gq = [SU(2)_I x U(1)_N] x ISL(2,C) is a triple (M, a, U): M a complex 2x2 matrix of determinant 1,
          a a translation (four real numbers), U a unitary 2x2 matrix (an SU(2) matrix times a phase), with
          the product (M1, a1, U1)(M2, a2, U2) = (M1 M2, L(M1) a2 + a1, U1 U2), L(M) the Lorentz matrix of M.
@@ -629,7 +630,7 @@ Module[{m, u, k0, k1, k2, k3, Mop, Dk, det, A, th, R, newM, t1, P, Msq},
   record["B4", "the iota=3 pair is invariant under the axial rotation (pairing compatible with the first breaking)",
    If[zeroQ[Simplify[Transpose[R] . P . R - P]], "verified", "FAILS"]]];
 
-(* ---- G1: the gauge group as SL(2,C) x| XXX ---- *)
+(* ---- X1: the gauge group as SL(2,C) x| XXX ---- *)
 Module[{sig = Join[{s0}, s], eta = DiagonalMatrix[{1, -1, -1, -1}], lor, elem, slc, uni, m1, m2, a1, a2, u1, u2, g1, g2, nn, hh, conj, l1},
   lor[m_] := Table[(1/2) Tr[sig[[mu]] . m . sig[[nu]] . ConjugateTranspose[m]], {mu, 4}, {nu, 4}];       (* the Lorentz matrix of M *)
   (* the triple (M, a, U) as a 9x9 matrix: the 5x5 matrix of x -> L(M) x + a, then M, then U *)
@@ -642,7 +643,7 @@ Module[{sig = Join[{s0}, s], eta = DiagonalMatrix[{1, -1, -1, -1}], lor, elem, s
   g1 = elem[m1, a1, u1]; g2 = elem[m2, a2, u2]; l1 = lor[m1];
   nn = elem[s0, a2, u2]; hh = elem[m1, {0, 0, 0, 0}, s0];
   conj = g1 . nn . Inverse[g1];
-  record["G1", "gauge group: (1,a,U) is a normal subgroup (translations and compact group = the task's XXX); every element is uniquely (1,a,U)(M,0,1); SL(2,C) Lorentz-transforms the translations; SL(2,C) is not normal: G_gq = SL(2,C) x| XXX",
+  record["X1", "gauge group: (1,a,U) is a normal subgroup (translations and compact group = the task's XXX); every element is uniquely (1,a,U)(M,0,1); SL(2,C) Lorentz-transforms the translations; SL(2,C) is not normal: G_gq = SL(2,C) x| XXX",
    If[zeroQ[Det[m1] - 1] && zeroQ[Det[m2] - 1] && zeroQ[ConjugateTranspose[u1] . u1 - s0] && zeroQ[ConjugateTranspose[u2] . u2 - s0] &&
       zeroQ[Im[l1]] && zeroQ[Transpose[l1] . eta . l1 - eta] &&                                        (* L(M) is a real Lorentz matrix *)
       zeroQ[g1 . g2 - elem[m1 . m2, l1 . a2 + a1, u1 . u2]] &&                                         (* the product law *)
@@ -664,11 +665,11 @@ Execution record of the program `dark_algebra_wolfram`:
 program         dark_algebra_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/check_dark_sector.wls
-started (UTC)   2026-12-05T05:29:13Z
+started (UTC)   2026-12-05T07:05:25Z
 run time        2 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    12
-output sha256   09a550df04dd8e792c385880dab597b25572297eea5c76e8ffc4d2b94f2f0b8d
+output sha256   d9ae752f075183f70c0afa18deeb85db844d1d205da0bee22fea5c868ab6c0dc
 ```
 
 Complete output of this execution (standard output and error output):
@@ -684,7 +685,7 @@ B2   verified  [T3, gammaCh(x)tau3] = 0, [T1, .] != 0, [T2, .] != 0  (SU(2)_I ->
 B3   verified  an axial rotation exp(+-i theta gammaCh tau3/2), tan theta = upsilon/m, turns Mop into sqrt(m^2+upsilon^2) 1_8
 B3b  verified  the rotated T1 is cos(theta) T1 +- sin(theta) gammaCh(x)tau2/2: a vector-axial mixture
 B4   verified  the iota=3 pair is invariant under the axial rotation (pairing compatible with the first breaking)
-G1   verified  gauge group: (1,a,U) is a normal subgroup (translations and compact group = the task's XXX); every element is uniquely (1,a,U)(M,0,1); SL(2,C) Lorentz-transforms the translations; SL(2,C) is not normal: G_gq = SL(2,C) x| XXX
+X1   verified  gauge group: (1,a,U) is a normal subgroup (translations and compact group = the task's XXX); every element is uniquely (1,a,U)(M,0,1); SL(2,C) Lorentz-transforms the translations; SL(2,C) is not normal: G_gq = SL(2,C) x| XXX
 written reports/dark/algebra_wolfram.tsv
 ~~~~
 <!-- GQ:END -->
@@ -899,7 +900,7 @@ Execution record of the program `dark_breaking_rust`:
 program         dark_breaking_rust
 language        Rust
 command         cd code/rust/dark_breaking && timeout -k 10 360 cargo run --release -q
-started (UTC)   2026-12-05T05:29:15Z
+started (UTC)   2026-12-05T07:05:27Z
 run time        0 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    15
@@ -1056,7 +1057,7 @@ Execution record of the program `dark_breaking_python`:
 program         dark_breaking_python
 language        Python
 command         timeout -k 10 360 python3 code/python/dark_breaking.py
-started (UTC)   2026-12-05T05:29:15Z
+started (UTC)   2026-12-05T07:05:27Z
 run time        0 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    11
@@ -1161,7 +1162,7 @@ Execution record of the program `dark_breaking_wolfram`:
 program         dark_breaking_wolfram
 language        Wolfram
 command         code/scripts/wolfram_run.sh code/wolfram/dark_breaking.wls
-started (UTC)   2026-12-05T05:29:15Z
+started (UTC)   2026-12-05T07:05:27Z
 run time        7 s   (limit of the project: 360 s)
 exit code       0   (0 = the program ended without error)
 output lines    13

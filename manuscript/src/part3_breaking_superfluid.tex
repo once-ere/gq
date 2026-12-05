@@ -1,0 +1,448 @@
+% =============================================================================
+%  Toward Quantum Gravity -- source, part 3: Section VI (the potential and the
+%  first symmetry breaking), Section VII (the pair of spin zero and the
+%  superfluid by three methods).
+% =============================================================================
+
+% =============================================================================
+\section{The potential and the first symmetry breaking}
+\label{sec:breaking}
+% =============================================================================
+
+\subsection{The potential}
+
+The self-interaction of the dark spinor is described by a potential with a term quadratic and a term
+quartic in its components,
+\begin{equation}
+\begin{aligned}
+\Vds&=\mds\,\bar\Psi\Psi-\frac{\GP}{2}\sum_{\iota=1}^{3}P_\iota^2,\\
+P_\iota&=\bar\Psi\,(i\gch\otimes\tau_\iota)\,\Psi,\qquad\GP>0 .
+\end{aligned}
+\label{eq:Vds}
+\end{equation}
+Here $\mds$ is a mass parameter, which may be zero, and $\GP$ a coupling of the dimension of an
+inverse squared mass. The potential is invariant under the compact group (the sum over $\iota$ is the
+square of a vector in isospin space, an \emph{isovector}, and no phase appears), under Lorentz
+transformations (each $P_\iota$ is a pseudoscalar, its square a scalar) and under space reflection. For
+$\GP>0$ the quartic term lowers the energy of states in which the densities $P_\iota$ are not zero. We
+call Eq.~\eqref{eq:Vds} \emph{version~1} of the potential; Sec.~\ref{sec:dark} introduces a second
+version.
+
+Four words are needed. \emph{Spontaneous symmetry breaking}: the equations have a symmetry that
+their state of lowest energy, the \emph{vacuum}, does not have. An \emph{order parameter} is a
+quantity that vanishes in the symmetric state and not in the broken one. In a \emph{mean-field}
+treatment a product of field operators is replaced by its average value plus a fluctuation, and the
+fluctuation is neglected. The \emph{effective potential} is the energy density of the vacuum as a
+function of the order parameter; its minimum is the vacuum.
+
+\emph{How the potential acquires the shape of a hat.} A product of four anticommuting fields has no
+minimum in the ordinary sense. The familiar shape, a maximum at the centre surrounded by a valley of
+minima, appears for the order parameter. Introduce an auxiliary isovector field $\Upsilon^\iota$ by
+the replacement, valid inside the functional integral,
+\begin{equation}
++\frac{\GP}{2}P_\iota P_\iota\ \longrightarrow\ -\frac{1}{2\GP}\Upsilon^\iota\Upsilon^\iota-\Upsilon^\iota P_\iota
+\label{eq:HSfirst}
+\end{equation}
+(complete the square: the right side is $-\tfrac{1}{2\GP}(\Upsilon^\iota+\GP P_\iota)^2+\tfrac{\GP}{2}P_\iota P_\iota$,
+and the Gaussian integral over $\Upsilon^\iota$ gives a constant). This device is the
+\emph{Hubbard-Stratonovich transformation}~\cite{Stratonovich1957,Hubbard1959}. The field
+$\Upsilon^\iota=-\GP\langle P_\iota\rangle$ is the order parameter; it is a \emph{composite scalar}: not a new
+elementary field, but the average of a product of two dark spinors. The Lagrangian is now quadratic
+in the dark spinor, with the mass matrix $\mds1_8+i\gch\otimes\Upsilon^\iota\tau_\iota$.
+
+\subsection{The effective potential and the gap equation}
+
+For a constant order parameter of magnitude $\upsilon$ pointing along the third axis of isospin space
+the Dirac operator has the determinant $(k^2-\mds^2-\upsilon^2)^4$ (check B1): both members are
+particles of the same mass $\sqrt{\mds^2+\upsilon^2}$. A Dirac field of mass $M$ contributes
+$-2\int\frac{d^4k}{(2\pi)^4}\ln(k^2+M^2)$ to the energy density of the vacuum (Euclidean
+four-momentum $k$; a standard result~\cite{PeskinSchroeder1995}). With two members, with all momenta cut off at
+$|k|\le\kmax$, and measured from $\upsilon=0$,
+\begin{equation}
+V(\upsilon)=\frac{\upsilon^2}{2\GP}-\frac{1}{2\pi^2}\int_0^{\kmax}k^3\ln\!\Big(1+\frac{\upsilon^2}{k^2+\mds^2}\Big)dk .
+\label{eq:Veff}
+\end{equation}
+The first term rises with $\upsilon$, the second falls. The condition $dV/d\upsilon=0$ gives
+$\upsilon=0$ or the \emph{gap equation}
+\begin{equation}
+\begin{aligned}
+\frac{1}{\GP}&=8\,I_1(M),\\
+I_1(M)&=\frac{1}{16\pi^2}\Big[\kmax^2-M^2\ln\!\Big(1+\frac{\kmax^2}{M^2}\Big)\Big],
+\end{aligned}
+\label{eq:gapfirst}
+\end{equation}
+with $M^2=\mds^2+\upsilon^2$, where $I_1(M)=\int\frac{d^4k}{(2\pi)^4}(k^2+M^2)^{-1}$ with the cutoff.
+The right side decreases as $M$ grows, so a solution $\upsilon_\star>0$ exists exactly when
+\begin{equation}
+\GP>G_{\mathrm{crit}}=\frac{2\pi^2}{\kmax^2-\mds^2\ln(1+\kmax^2/\mds^2)} .
+\end{equation}
+Below $G_{\mathrm{crit}}$ the minimum of $V$ is at $\upsilon=0$; above it $\upsilon=0$ is a maximum and
+the minimum is at $\upsilon_\star$: the effective potential has the shape of a hat in the
+three-dimensional space of $\Upsilon^\iota$ (Fig.~\ref{fig:first}), and the vacuum picks a
+direction, which we call the third. The gap equation fixes the mass
+\begin{equation}
+m_\star=\sqrt{\mds^2+\upsilon_\star^2}
+\end{equation}
+of both members of the dark spinor, whatever the value of $\mds$. This is the mechanism by which
+Nambu and Jona-Lasinio gave a mass to a fermion with a four-fermion
+interaction~\cite{NJL1961,Klevansky1992}; here the order parameter is an isovector of pseudoscalar
+densities.
+
+\emph{Benchmark.} All numerical results of this paper are given for one choice of the parameters,
+in units of the cutoff $\kmax$: $\mds=\gqnum{mds}{f2}\,\kmax$ and $\GP=\gqnum{GP}{i0}/\kmax^2$. Three
+programs, written independently with different numerical methods, give
+\begin{equation}
+\begin{aligned}
+G_{\mathrm{crit}}&=\gqnum{Gcrit}{f4}/\kmax^2,\\
+\upsilon_\star&=\gqnum{ups}{f6}\,\kmax,\\
+m_\star&=\gqnum{mstar}{f6}\,\kmax,\\
+V(\upsilon_\star)-V(0)&=\gqnum{Vfirst}{e4}\,\kmax^4 ,
+\end{aligned}
+\label{eq:benchfirst}
+\end{equation}
+and agree on $\upsilon_\star$ to $\gqnum{fbagree}{e1}$ (relative difference). The cutoff itself is a free
+scale; much of Sec.~\ref{sec:dark} is about the value it must have.
+
+\begin{figure}
+\includegraphics[width=\columnwidth]{figures/ms_first_breaking.pdf}
+\caption{\label{fig:first}The effective potential~\eqref{eq:Veff} of the order parameter of the first
+symmetry breaking, measured from its value at zero, for a coupling below the critical one (solid
+line: one minimum at zero, symmetric phase) and for the benchmark coupling above it (dashed line: the
+minimum, marked by the dot, lies away from zero, broken phase).}
+\end{figure}
+
+\subsection{What breaks, what survives: the custodial symmetry and the zeugon}
+
+The vacuum value $\Upsilon^\iota=(0,0,\upsilon_\star)$ is unchanged by rotations of dark isospin about
+the third axis and changed by the others (check B2):
+\begin{equation}
+\SUI\times\UN\ \longrightarrow\ \Ucust\times\UN ,
+\label{eq:firstbreaking}
+\end{equation}
+where $\Ucust$ is the group of the rotations about the third axis, generated by $T^3_{\mathrm{I}}$.
+Two generators are broken. Three standard notions describe the consequences.
+
+A \emph{Goldstone mode} is the massless wave that exists for each broken continuous symmetry: a slow
+variation, from place to place, of the direction in which the symmetry is broken. Here there are
+two, the fluctuations of $\Upsilon^1$ and $\Upsilon^2$.
+
+The \emph{Higgs mechanism}: in a gauge theory a Goldstone mode does not appear as a particle; it is
+absorbed by the gauge field of the broken generator, which thereby acquires a mass. Here
+$\mathcal{Y}^1_\mu$ and $\mathcal{Y}^2_\mu$ become massive, with a composite order parameter in the
+place of the elementary Higgs field of the Standard Model. We write
+$\mathcal{Y}^\pm_\mu=(\mathcal{Y}^1_\mu\mp i\mathcal{Y}^2_\mu)/\sqrt2$.
+
+The \emph{amplitude mode} is the fluctuation of the magnitude $\upsilon$ of the order parameter; it is
+a massive scalar particle.
+
+\emph{The zeugon.} The gauge field of the surviving group $\Ucust$ is
+\begin{equation}
+\mathcal{Z}_\mu=\mathcal{Y}^3_\mu .
+\end{equation}
+It stays massless, because a mass term $\tfrac12m_{\mathcal{Z}}^2\mathcal{Z}_\mu\mathcal{Z}^\mu$ is
+forbidden by the unbroken gauge invariance. It couples to the two members of the dark spinor with
+the opposite charges $+\tfrac12\gI$ and $-\tfrac12\gI$. We call this gauge boson the \emph{zeugon},
+from the Greek \emph{zeugos}, a yoked pair, because it is the particle that yokes two dark spinors
+together (Sec.~\ref{sec:superfluid}).
+
+\emph{In what sense the surviving symmetry is custodial.} A \emph{custodial symmetry} is a symmetry
+that survives a symmetry breaking and thereby protects a relation among masses; the best-known
+example is the approximate $\mathrm{SU}(2)$ of the Standard Model that keeps the ratio of the masses
+of the W and Z bosons fixed. Here $\Ucust$ protects two statements: the zeugon is massless, and
+$\mathcal{Y}^1_\mu$ and $\mathcal{Y}^2_\mu$ have equal masses, because a rotation of $\Ucust$ turns
+one into the other.
+
+\subsection{The collective modes and the mass of the heavy gauge bosons}
+\label{sec:modes1}
+
+The masses and the kinetic terms of the fluctuations of the order parameter follow from one
+computation. In the vacuum the propagator of the dark spinor is
+$(\gamma^\mu k_\mu\otimes1_2+\mathsf{C})/(k^2-m_\star^2)$ with
+$\mathsf{C}=\mds1_8-i\upsilon_\star\gch\otimes\tau_3$. Let $\delta\phi(x)$ be the fluctuation of one
+component of an order parameter, coupled to the dark spinor by a term
+$-\delta\phi\,\bar\Psi\mathsf{\Gamma}\Psi$ with a matrix $\mathsf{\Gamma}$. Integrating out the dark
+spinor once gives, for a fluctuation of four-momentum $\mathsf{p}$, a quadratic term whose integrand contains
+the trace
+\begin{equation}
+\begin{aligned}
+&\tr\!\big[\mathsf{\Gamma}(\gamma^\mu k_\mu+\mathsf{C})\mathsf{\Gamma}(\gamma^\mu k_\mu+\gamma^\mu\mathsf{p}_\mu+\mathsf{C})\big]\\
+&\quad=4\big[(k^2-m_\star^2)+((k+\mathsf{p})^2-m_\star^2)\big]-4\,(\mathsf{p}^2-m_{\mathrm{mode}}^2)
+\end{aligned}
+\label{eq:trace}
+\end{equation}
+with a number $m_{\mathrm{mode}}$ that depends on $\mathsf{\Gamma}$ (check A8, exact, for arbitrary
+momenta). The first bracket cancels against the gap equation~\eqref{eq:gapfirst}; what remains is
+\begin{equation}
+\mathcal{L}^{(2)}=\tfrac12\,\mathsf{Z}\,(\mathsf{p}^2-m_{\mathrm{mode}}^2)\,\delta\phi^2,\qquad
+\mathsf{Z}=4\,I_2(m_\star),
+\label{eq:modeL}
+\end{equation}
+\begin{equation}
+I_2(M)=\frac{1}{16\pi^2}\Big[\ln\!\Big(1+\frac{\kmax^2}{M^2}\Big)-\frac{\kmax^2}{\kmax^2+M^2}\Big],
+\end{equation}
+the Lagrangian of a field of mass $m_{\mathrm{mode}}$ with the kinetic term
+$\tfrac12\mathsf{Z}\,\partial_\mu\delta\phi\,\partial^\mu\delta\phi$; here
+$I_2(M)=\int\frac{d^4k}{(2\pi)^4}(k^2+M^2)^{-2}$ with the cutoff. (The step from the trace to
+Eq.~\eqref{eq:modeL} turns the time component of $k$ to the imaginary axis and shifts the
+integration variable, which a sharp cutoff permits up to terms that are small when the cutoff is
+large compared with $\mathsf{p}$.) For version~1 of the potential the result is:
+the two Goldstone modes $\delta\Upsilon^{1,2}$ ($\mathsf{\Gamma}=i\gch\otimes\tau_{1,2}$) have
+$m_{\mathrm{mode}}=0$, and the amplitude mode $\delta\Upsilon^3$ has
+\begin{equation}
+m_{\mathrm{mode}}=2\upsilon_\star=\gqnum{twoups}{f3}\,\kmax .
+\end{equation}
+The kinetic term of the Goldstone modes gives the mass of the gauge bosons that absorb them,
+\begin{equation}
+m_{\mathcal{Y}}=\gI\,\upsilon_\star\sqrt{\mathsf{Z}}=2\,\gI\,\upsilon_\star\sqrt{I_2(m_\star)}=\gqnum{mY}{f4}\,\gI\,\kmax .
+\label{eq:mY}
+\end{equation}
+Its value depends on how the momentum integral is cut off, so it is an estimate.
+
+\subsection{What is established in this section}
+
+By exact computation: the spectrum and the pattern of the breaking (checks B1 to B4), the
+trace~\eqref{eq:trace} and the masses of the modes (check A8). By three agreeing programs: the
+numbers~\eqref{eq:benchfirst}. Assumed: the mean-field treatment (the fluctuations of
+$\Upsilon^\iota$ are neglected beyond their quadratic term); the sharp cutoff, which makes the
+four-fermion theory an effective description for momenta below $\kmax$; and that $\gI$ is small
+enough for the gauge theory of $\SUI$ to be weakly coupled at the scale $m_{\mathcal{Y}}$.
+
+% =============================================================================
+\section{The pair of spin zero and its condensation into a superfluid}
+\label{sec:superfluid}
+% =============================================================================
+
+\subsection{Which pairs of spin zero exist}
+
+A pair of dark spinors is described by an operator
+$\Psi^{\mathsf{T}}\mathsf{P}\,\Psi=\sum_{a,b}\mathsf{P}_{ab}\Psi_a\Psi_b$ with an $8\times8$ matrix
+$\mathsf{P}$. Because the components anticommute, only the antisymmetric part of $\mathsf{P}$
+contributes. A pair has \emph{spin zero} ($S=0$) if the operator is unchanged by Lorentz
+transformations; this requires $\mathsf{P}=\Sing\otimes(\text{a }2\times2\text{ matrix})$ with the
+pairing matrix~\eqref{eq:Sing}, or the same with $C_{\LL}$. Since $\Sing$ is antisymmetric, the
+$2\times2$ matrix must be symmetric: it is one of $\ELL\tau_1$, $\ELL\tau_2$, $\ELL\tau_3$, which
+turn into each other under dark isospin as the components of a vector. The fourth possibility,
+$\ELL$ itself, is antisymmetric; $\Sing\otimes\ELL$ is then symmetric, and its pair vanishes
+identically (check P1). \emph{A pair of spin zero of the dark spinor is necessarily an isovector of
+dark isospin}; the isospin \emph{singlet} (a combination unchanged by all rotations of isospin)
+does not exist.
+
+The pair that matters is
+\begin{equation}
+\hat{\mathcal{K}}=\Psi^{\mathsf{T}}\big(\Sing\otimes\ELL\tau_3\big)\Psi=-2\,\psi^{(+)\mathsf{T}}\,\Sing\,\psi^{(-)} ,
+\label{eq:pair}
+\end{equation}
+which joins a member $(+)$ to a member $(-)$ (because $\ELL\tau_3=-\sigma_1$). It is a Lorentz
+scalar, it has $T^3_{\mathrm{I}}=0$ and dark fermion number $N_{\mathrm{f}}=2$ (check P2), and it is
+compatible with the first breaking (check B4). For two slow particles, whose Dirac spinors have the
+form $(\zeta,\zeta)/\sqrt2$ with a two-component spinor $\zeta=(\zeta_\uparrow,\zeta_\downarrow)$,
+\begin{equation}
+\psi^{(+)\mathsf{T}}\,\Sing\,\psi^{(-)}=-\big(\zeta^{(+)}_\uparrow\zeta^{(-)}_\downarrow-\zeta^{(+)}_\downarrow\zeta^{(-)}_\uparrow\big):
+\end{equation}
+the pair is antisymmetric in the two spins, which is the state of total spin zero, the spin
+\emph{singlet} (check P4).
+
+\subsection{Why the zeugon binds this pair, and why the first breaking is needed}
+
+The exchange of one massless vector boson between two slow particles with the charges $q_1$, $q_2$
+gives the potential energy $+q_1q_2/(4\pi r)$ at the distance $r$: like charges repel, unlike charges
+attract (Coulomb's law). The members $(+)$ and $(-)$ have the zeugon charges $\pm\tfrac12\gI$, and both
+have the charge $\gN$ of dark fermion number. At distances larger than $1/m_{\mathcal{Y}}$,
+\begin{equation}
+V_{(+)(-)}(r)=-\frac{\gI^2}{16\pi r}+\frac{\gN^2}{4\pi r} :
+\label{eq:coulomb}
+\end{equation}
+the zeugon attracts the pair $(+)(-)$, the boson of dark fermion number repels it, and the net force
+is attractive exactly when $\gN<\gI/2$. Two members of the same kind are repelled by both bosons.
+The zeugon thus selects the pair~\eqref{eq:pair}.
+
+The first symmetry breaking is what makes this possible. For two particles in the doublet of an
+unbroken $\SUI$ the product $q_1q_2$ is replaced by $\gI^2$ times the operator
+$\sum_\iota\tfrac12\tau_\iota\otimes\tfrac12\tau_\iota$ on the four isospin states of the two
+particles, one term for each gauge boson. This operator has the value $+\tfrac14$ on the three
+symmetric states (the isovector) and $-\tfrac34$ on the antisymmetric state. A pair of spin zero is
+necessarily an isovector, so the three gauge bosons of unbroken dark isospin together \emph{repel}
+it. The term $\iota=3$ alone, the zeugon, has the value $-\tfrac14$ on the state made of one member
+$(+)$ and one member $(-)$ (check P3). The first breaking gives the mass $m_{\mathcal{Y}}$ to the
+other two bosons, so that their repulsion is cut off at the distance $1/m_{\mathcal{Y}}$, and leaves
+the zeugon massless, so that its attraction reaches to all distances. \emph{By keeping the zeugon
+massless while its two partners become heavy, the custodial symmetry turns the net force on the pair
+of spin zero from repulsive to attractive.} This is the reason for the sequence of two symmetry
+breakings: first $\SUI\to\Ucust$, which creates the zeugon; then the condensation of the pairs that
+the zeugon binds, which breaks $\UN$.
+The pair has the zeugon charge zero, so its condensate leaves the custodial symmetry unbroken.
+A superfluid whose pairs are bound by the gauge boson of a custodial symmetry that it does not break
+is called in this paper a \emph{custodial superfluid}.
+
+\subsection{The pairing model}
+
+At a non-zero density of dark fermion number the dark spinors fill all states up to the \emph{Fermi
+momentum} $\kF=\sqrt{\muN^2-m_\star^2}$, where $\muN$ is the \emph{chemical potential} (the energy
+needed to add one dark spinor). An attraction between fermions at a Fermi surface, however weak,
+binds them into \emph{Cooper pairs}: pairs of opposite momenta and, here, of spin zero. A pair of
+fermions is a boson, and bosons can all occupy the same state; a state in which a macroscopic number
+of pairs does so is a \emph{condensate}. This two-step process, by which fermions that the Pauli
+principle keeps apart condense after forming pairs, is what we mean by \emph{Fermi-Dirac
+condensation}. The condensate is a \emph{superfluid} if the phase symmetry that it breaks, here
+$\UN$, is a global symmetry, and a \emph{superconductor} if it is a gauge symmetry.
+
+We model the attraction in the channel~\eqref{eq:pair} by the \emph{reduced pairing interaction} of
+Bardeen, Cooper and Schrieffer~\cite{BCS1957}. With the operators $\hat c^{(\pm)}_{\vec{k},s}$ that
+remove a particle of the member $(\pm)$ with momentum $\vec{k}$ and spin component
+$s=\uparrow,\downarrow$,
+\begin{equation}
+\begin{aligned}
+\hat H={}&\sum_{\vec{k},s,\pm}\xi^-_k\,\hat c^{(\pm)\dagger}_{\vec{k},s}\hat c^{(\pm)}_{\vec{k},s}
++(\text{antiparticles, with }\xi^+_k)\\
+&-\frac{\Gpair}{\Vol}\,\hat P^\dagger\hat P ,\\
+\hat P={}&\sum_{\vec{k}}\Big(\hat c^{(-)}_{-\vec{k},\downarrow}\hat c^{(+)}_{\vec{k},\uparrow}
+-\hat c^{(-)}_{-\vec{k},\uparrow}\hat c^{(+)}_{\vec{k},\downarrow}\Big),
+\end{aligned}
+\label{eq:BCS}
+\end{equation}
+where $\epsilon_k=\sqrt{k^2+m_\star^2}$, $\xi^\mp_k=\epsilon_k\mp\muN$, the momenta run up to $\kmax$,
+$\Vol$ is the volume, and $\Gpair>0$ is the \emph{pairing coupling}. The relative minus sign in
+$\hat P$ is the spin singlet. The value of $\Gpair$ that the exchange of zeugons provides is
+computed in Sec.~\ref{sec:zeugon}; here it is a parameter, with the benchmark values
+\begin{equation}
+\muN=\gqnum{muN}{f1}\,\kmax,\qquad\Gpair=\gqnum{Gpair}{i0}/\kmax^2 ,
+\end{equation}
+for which $\kF=\gqnum{kF}{f4}\,\kmax$.
+
+\subsection{Three methods}
+
+The \emph{pair field} $\Delta$ is the order parameter of the condensate: $\Gpair$ times the average of
+the pair operator per volume. We write $\int_k=\frac{1}{2\pi^2}\int_0^{\kmax}k^2\,dk$ and
+\begin{equation}
+E^\mp_k=\sqrt{(\xi^\mp_k)^2+|\Delta|^2} .
+\end{equation}
+$E^-_k$ is the energy of a \emph{quasi-particle}, the elementary fermionic excitation of the
+condensate, a mixture of a particle and a missing particle; the smallest quasi-particle energy is
+the \emph{gap}. For $\muN>m_\star$ the gap equals $|\Delta|$.
+
+\emph{(a) Hubbard and Stratonovich (HS).} The quartic term is rewritten with an auxiliary complex
+field, exactly as in Eq.~\eqref{eq:HSfirst}:
+$-\frac{\Gpair}{\Vol}\hat P^\dagger\hat P\to\frac{\Vol}{\Gpair}|\Delta|^2-\Delta^*\hat P-\Delta\hat P^\dagger$.
+For a constant $\Delta$ the Hamiltonian is quadratic; each pair of states
+$(\vec{k},s;-\vec{k},-s)$ is a two-level problem with the energies $\pm E^-_k$ (worked out in
+Appendix~\ref{app:examples}), and the energy of its ground state changes from $-|\xi^-_k|$ to $-E^-_k$.
+Summing over the two pairs per momentum, for particles and antiparticles,
+\begin{equation}
+V^{\mathrm{HS}}_{\mathrm{eff}}(|\Delta|)=\frac{|\Delta|^2}{\Gpair}-2\int_k\Big[(E^-_k-|\xi^-_k|)+(E^+_k-\xi^+_k)\Big].
+\label{eq:VHS}
+\end{equation}
+Its stationary points obey $\Delta=0$ or the gap equation
+\begin{equation}
+\frac{1}{\Gpair}=\int_k\Big[\frac{1}{E^-_k}+\frac{1}{E^+_k}\Big].
+\label{eq:gap}
+\end{equation}
+
+\emph{(b) Cornwall, Jackiw and Tomboulis (CJT).} The effective action of
+Ref.~\cite{CJT1974} is a functional of the full propagator of the fermions, including its
+\emph{anomalous} part $\langle\hat c\hat c\rangle$; it is stationary at the true propagator and is the
+sum of a one-loop part and of the two-particle-irreducible diagrams. With the latter at lowest
+order and a trial propagator whose anomalous part is that of a gap $\Delta$, the effective action per
+unit volume and time is minus the variational energy
+\begin{equation}
+\begin{aligned}
+V^{\mathrm{CJT}}_{\mathrm{eff}}(|\Delta|)={}&2\int_k\Big[\xi^-_k\Big(1-\frac{\xi^-_k}{E^-_k}\Big)-(\xi^-_k-|\xi^-_k|)\\
+&+\xi^+_k\Big(1-\frac{\xi^+_k}{E^+_k}\Big)\Big]-\Gpair\,\chi^2,\\
+\chi={}&\int_k\Big[\frac{|\Delta|}{E^-_k}+\frac{|\Delta|}{E^+_k}\Big].
+\end{aligned}
+\label{eq:VCJT}
+\end{equation}
+(In the trial state each pair state is occupied with the probability $\tfrac12(1-\xi/E)$, so its
+kinetic energy is $\xi(1-\xi/E)$; the pair amplitude is $|\Delta|/(2E)$; two pairs per momentum give
+the \emph{anomalous density} $\chi$, and the interaction energy is $-\Gpair\chi^2$.) Stationarity
+gives $|\Delta|=\Gpair\chi$, which is Eq.~\eqref{eq:gap} again.
+
+\emph{(c) Kohn and Sham (KS).} In the scheme of density-functional theory~\cite{KohnSham1965},
+extended to superconductors~\cite{OGK1988}, the interacting system at a given density $\nN$ is
+replaced by non-interacting quasi-particles moving in a pairing potential $\Delta_{\mathrm{KS}}$,
+with a chemical potential $\mu_{\mathrm{KS}}$ adjusted so that their density is $\nN$. The pairing
+potential is minus the derivative of the exchange-correlation energy with respect to the complex
+conjugate of the anomalous density; for the reduced interaction that energy is $-\Gpair\chi^*\chi$
+per volume, so
+\begin{equation}
+\begin{aligned}
+\Delta_{\mathrm{KS}}&=\Gpair\,\chi[\Delta_{\mathrm{KS}},\mu_{\mathrm{KS}}],\\
+\nN&=2\int_k\Big[\Big(1-\frac{\xi^-_k}{E^-_k}\Big)-\Big(1-\frac{\xi^+_k}{E^+_k}\Big)\Big],
+\end{aligned}
+\label{eq:KS}
+\end{equation}
+solved by iteration. Its effective potential $V^{\mathrm{KS}}_{\mathrm{eff}}$ is the energy at fixed
+density, measured from the unpaired state at the same density.
+
+\subsection{Results: ground state, first excited state, gap}
+
+Table~\ref{tab:superfluid} gives the results for the benchmark. The three methods describe the same
+state: they agree on the gap to $\gqnum{dHSCJT}{e1}$, and the Hubbard-Stratonovich and
+Cornwall-Jackiw-Tomboulis energies agree to $\gqnum{dVHSCJT}{e1}\,\kmax^4$. The \emph{ground state}
+is the condensate; its energy density lies $\gqnum{VHS}{ae3}\,\kmax^4$ below the unpaired state at the
+same chemical potential. The \emph{first excited state} is obtained by breaking one pair into two
+quasi-particles and costs twice the gap. At this order the three methods are three formulations of
+one mean-field theory, which is why they agree; the agreement checks the formulas and the programs,
+and differences between the methods would appear at the next order (fluctuations of $\Delta$ in HS,
+higher diagrams in CJT, a better functional in KS), which we have not computed.
+Figure~\ref{fig:potentials} shows the three effective potentials: each has a maximum at $\Delta=0$ and
+its minimum at the same value of the pair field, the shape that breaks the phase symmetry $\UN$.
+
+\begin{table}
+\caption{\label{tab:superfluid}The superfluid of pairs of dark spinors at the benchmark
+($\muN=\gqnum{muN}{f1}$, $\Gpair=\gqnum{Gpair}{i0}$, $m_\star=\gqnum{mstar}{f6}$), in units of the
+cutoff $\kmax$. HS: Hubbard-Stratonovich; CJT: Cornwall-Jackiw-Tomboulis; KS: Kohn-Sham.}
+\begin{ruledtabular}
+\begin{tabular}{p{0.62\columnwidth}l}
+Quantity & Value \\
+\hline
+Gap $\Delta_0$, HS (root of the gap equation) & $\gqnum{gapHS}{f10}$ \\
+Gap $\Delta_0$, CJT (minimum of $V^{\mathrm{CJT}}_{\mathrm{eff}}$) & $\gqnum{gapCJT}{f10}$ \\
+Gap $\Delta_0$, KS ($\gqnum{KSiter}{i0}$ iterations at fixed density) & $\gqnum{gapKS}{f10}$ \\
+Ground state, $V^{\mathrm{HS}}_{\mathrm{eff}}(\Delta_0)=V^{\mathrm{CJT}}_{\mathrm{eff}}(\Delta_0)$ & $\gqnum{VHS}{e7}$ \\
+Ground state, $V^{\mathrm{KS}}_{\mathrm{eff}}(\Delta_0)$ (fixed density) & $\gqnum{VKS}{e7}$ \\
+First excited state (one broken pair), $2\Delta_0$ & $\gqnum{firstexc}{f10}$ \\
+Density $\nN$ & $\gqnum{nN}{f10}$ \\
+Density of the unpaired state at the same $\muN$ & $\gqnum{nNormal}{f10}$ \\
+$d\nN/d\muN$ & $\gqnum{dndmu}{f6}$ \\
+Speed of the phase mode $c_{\mathrm{s}}$ (Sec.~\ref{sec:dynamics}) & $\gqnum{cs}{f4}$ \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\begin{figure}
+\includegraphics[width=\columnwidth]{figures/ms_superfluid_potentials.pdf}
+\caption{\label{fig:potentials}The three effective potentials of the pair field for the benchmark.
+Solid: Hubbard-Stratonovich, Eq.~\eqref{eq:VHS}; dashed: Cornwall-Jackiw-Tomboulis,
+Eq.~\eqref{eq:VCJT} (both at fixed chemical potential; they touch at the stationary point, marked by
+the dot); dash-dotted: Kohn-Sham (at fixed density). All three have their minimum at the same pair
+field and a maximum at zero.}
+\end{figure}
+
+\emph{Changing the potential until all three methods give a superfluid.} The potential~\eqref{eq:Vds}
+has no attraction in the pair channel: with it alone $\Gpair=0$, and none of the three methods gives
+a superfluid. The pairing interaction is the change of the potential, and its strength was raised
+step by step (Table~\ref{tab:recursion}). In exact mathematics a Fermi surface makes the right side
+of Eq.~\eqref{eq:gap} grow like $\ln(1/|\Delta|)$, so a solution exists for every $\Gpair>0$; for
+small couplings it is exponentially small, and gaps below $10^{-5}\kmax$ are not resolved by the
+numerical integration of these three programs (Sec.~\ref{sec:zeugon} treats them analytically).
+
+\begin{table}
+\caption{\label{tab:recursion}The gap $\Delta_0/\kmax$ found by the three methods as the pairing
+coupling is raised, for $\muN=\gqnum{muN}{f1}\,\kmax$.}
+\begin{ruledtabular}
+\begin{tabular}{llll}
+$\Gpair\kmax^2$ & HS & CJT & KS \\
+\hline
+\gqtable{recursion}
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\subsection{What is established in this section}
+
+By exact computation: the algebra of the pairs and the values of the one-boson exchange in isospin
+space (checks P0 to P4). By three agreeing programs, each with its own numerical method: the numbers of
+Tables~\ref{tab:superfluid} and~\ref{tab:recursion}. Assumed: the reduced pairing interaction with a
+constant coupling and a sharp cutoff, at zero temperature; the lowest order of each of the three
+methods. Taken from the literature: Coulomb's law for one-boson exchange; the Kohn-Sham scheme for
+superconductors.
