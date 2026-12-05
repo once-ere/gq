@@ -1,0 +1,44 @@
+REPORT of the separate reviewer (rule E5) on PART 2 OF 7 of HANDOFF_GPT_6_2_Sol.md
+Files read: the TEXT (part2.txt) and the LEDGER (part2.ledger.txt, 3 claims: HG-10, HG-15, HG-42). Nothing else.
+Part 2 holds Sections 3 and 4. No claim tag in square brackets stands in this part; it names HG-10, HG-15 and HG-42 only in short form (round brackets or "on the ground of claim ...").
+
+=== Section 3.1 and 3.2 ===
+Records (~~~~ blocks, LEFT OUT places) and statements about messages/times: outside the audit. No finding.
+
+=== Section 3.3 ===
+3.3 point 2: "on the ground of claim HG-10 (Section 7.1): that set is a normal subgroup, every element of the gauge group is uniquely a product of one of its elements and an element of ${\rm SL}(2,\mathbb C)$, and ${\rm SL}(2,\mathbb C)$ is not a normal subgroup."
+  (e) checked: the short form matches the text of HG-10 and says nothing more. No finding of category (e).
+  (b) on HG-10 itself (the claim behind the short form): "The elements $(1,\mathsf t,U)$ form a normal subgroup" - the only evidence in two languages (E11) is ONE conjugation of ONE translation (1,0,0,0) by ONE boost; it involves no element of the compact group U and no general element. The general statement "normal subgroup" rests on X1 alone (Wolfram, one language). Acceptable for a positive statement, but E11 must not be read as a test of normality in general.
+  (c) checked: the negative part "SL(2,C) ... is not a normal subgroup" is covered in two languages (E11 Wolfram and E11 Rust, counterexample (M,(-9/8,0,0,-15/8),1)), plus X1. No finding of category (c).
+
+=== Section 3.4 ===
+3.4 point 2: "Under dark isospin the pair of the project is one of three pairs that form an isovector (claim HG-42, Section 7.3)."
+  (e) The short form says more than HG-42. HG-42 says only that the three matrices E_LL tau_iota turn into each other like a vector ("the three pairs form an isovector"). It does not say that THE PAIR OF THE PROJECT is one of these three pairs. That identification is in no claim cited here. (P2, under HG-15, speaks of "the iota=3 pair", but HG-15 is not cited at this place, and its text does not say that either.)
+  (b) on HG-42 itself: the claim holds "under a rotation U of dark isospin", i.e. for every U. E10 names only one rotation, M(v) for v = 3/5 e0 + 4/5 e2 (cos = -7/25, sin = 24/25 about the second axis). The entry does not show that the law U^T(E tau)U = R E tau was tested for a general U and not only for this one. Also, E10 speaks of "E tau_iota", the claim of "E_LL tau_iota"; the entry does not show that E is E_LL.
+3.4 point 3: "The pair of the project carries the dark fermion number two (claim HG-15)."
+  (e) checked: the short form takes only the first half of HG-15. No finding of (e).
+  (b) on HG-15 itself: P2 tests "the iota=3 pair has ... fermion number 2". The entry does not show that the pair of the project IS the iota=3 pair, nor that "fermion number" in P2 is the DARK fermion number. Likewise P4 tests psi_+^T Sing psi_-; the entry does not show that this bilinear is the pair of the project.
+3.4 point 1: "Reading A, which the assistant took: the zeugon is the gauge boson of the custodial ${\rm U}(1)$, that symmetry stays unbroken, and "protects the mass" means that the zeugon stays without a mass."
+  (a)/(c) "that symmetry stays unbroken" and "the zeugon stays without a mass" are statements of physics about the model the assistant used (negative ones: unbroken, without mass). They carry no tag, no NOT COMPUTED, and are not stated as ASSUMED; the NOT COMPUTED of the next sentence covers only "the range of the force". The section's own words "it states no result" do not make them definitions.
+3.4 point 1 with point 3 (f) possible tension: Reading A keeps the custodial U(1) unbroken and the zeugon massless, while point 3 reports that the documents of the stopped model call the condensate "a superfluid with respect to the zeugon" (which presupposes a condensate that breaks that symmetry). Point 3 attributes this to frozen documents and marks it NOT COMPUTED, so not a strict self-contradiction, but the text does not note the conflict.
+3.4 point 5: "it assumed that all of them gravitate because the dark spinor does. That assumption is NOT COMPUTED."
+  (a) minor: the premise "the dark spinor does [gravitate]" is stated as a fact inside the reason; it carries no tag. NOT COMPUTED covers "that assumption" (that the other fields gravitate), not clearly the premise.
+3.4 point 4: "the structure of that gauge group is claim HG-10 (Section 7.1)" - (e) checked, no finding. The construction (direct product of cg with SL(2,C) and translations) is a choice/definition.
+3.4 point 7: "In the reading of the assistant the normal subgroup is XXX, and ${\rm SL}(2,\mathbb C)$ is not a normal subgroup (claim HG-10)."
+  (e) minor: "THE normal subgroup" reads as if XXX were the only normal subgroup; HG-10 says only that (1,t,U) is a normal subgroup. Otherwise covered by HG-10.
+
+=== Section 4 ===
+Rules of conduct, statements about the computer, the programs, the repository and the build gate (4.1 to 4.11): outside the audit. 4.6 ("the letter $\Lambda$ is the cosmological constant only", cutoff symbol $\mathsf k_{\max}$) is a convention of notation, a definition. No finding.
+
+=== Summary by category ===
+(a) 3.4 point 1 ("that symmetry stays unbroken", "the zeugon stays without a mass", untagged physics inside Reading A); 3.4 point 5 minor (premise "the dark spinor does" gravitate, untagged).
+(b) HG-15: no evidence that the pair of the project is the iota=3 pair / the bilinear psi_+^T Sing psi_-, nor that P2's "fermion number" is the dark fermion number. HG-42: evidence names one rotation only (v = 3/5 e0 + 4/5 e2), claim is for every U; E vs E_LL not shown. HG-10: normality in general rests on X1 (Wolfram) alone; E11 is a single instance (acceptable for a positive part).
+(c) 3.4 point 1: negatives "unbroken", "without a mass" with no check in any language. HG-10's negative part is covered in two languages: no finding there.
+(d) No clear finding; at most 3.4 point 1, where a section declared to "state no result" carries physics statements (reported under (a)/(c)).
+(e) 3.4 point 2: short form of HG-42 adds that the pair of the project is one of the three pairs. 3.4 point 7 minor: "the normal subgroup" vs "a normal subgroup".
+(f) Only a possible tension between 3.4 point 1 (custodial U(1) unbroken, zeugon massless) and 3.4 point 3 (condensate called a superfluid with respect to the zeugon, attributed to frozen documents, NOT COMPUTED). No strict self-contradiction found.
+
+Claims examined and found fully covered: HG-10 (all three short forms in 3.3 point 2, 3.4 point 4, 3.4 point 7; the two-language rule for its negative part is met).
+Claims examined with gaps: HG-15 (identification of the project's pair), HG-42 (general U; identification in the short form).
+Claims for which there was no time: none.
+END OF REPORT

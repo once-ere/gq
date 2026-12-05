@@ -1,0 +1,5 @@
+The rows of the claims ledger (claims/LEDGER.tsv) for the claims that part 1 of 1 of the document provenance/timeouts/HANDOFF_T3_reviewers.md contains or names: 0 claims.
+Each claim: its name, its status, its text as it stands in the document, its evidence, the commit that holds the evidence,
+and what each cited check tests, in the words of the program that made the check.
+
+This part contains and names no claim of the ledger.

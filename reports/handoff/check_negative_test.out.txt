@@ -1,15 +1,18 @@
-TEST OF THE CHECKS: a copy of the handoff with five deliberate changes (one word of the task changed in the
-quotation of Section 2.1, one number changed in the last digit, one word of message 11 changed, one word of
-chat message E changed, one word of the HARD RULES of Section 1.1 changed).
-Expected: H2, H3, H4, H8 and H9 fail; the others are verified.
-H1: verified  (the task: 19904 characters, 301 lines; replaced: 6 multiplication signs, 1 Greek word, 1 dash; nothing else differs)
-H2: FAILS  (16 later messages, each identical to the record, in order, with its time)
-H3: FAILS  (the three passages quoted in Section 2.1 are uninterrupted parts of the task)
-H4: FAILS  (17 quoted numbers and the quoted output of pair_cutoff agree with the result tables; DIFFERENCES: [('3.8633', '3.8633')])
-H5: verified  (41 programs, all with the exit code 0; started 2026-12-05T13:47:00Z to 2026-12-05T13:52:06Z; sum of the seconds 306)
-H6: verified  (60 commits, from the first one to 87c6caf: each line identical to the history (identifier, time in UTC, subject), none missing)
-H7: verified  (33 documents, all tracked documents except the handoff and its provenance file: version and number of pages as in the files; each has .md, .tex and .pdf)
-H8: FAILS  (25 messages of the owner in the chat of the project: 1 is the task, 16 are printed among the messages that reached the assistant, 8 did not reach it and are printed unchanged, in order, with their times)
-H9: FAILS  (the HARD RULES of Section 1.1 are the file NEW HARD RULES.md: 127 lines, identical)
-FAILED: H2, H3, H4, H8, H9
-exit code 1
+TEST OF THE CHECKS OF THE HANDOFF: one deliberate fault at a time; the check that is aimed at must fail.
+H1   stopped  one word of the task in Section 3.1; checks that failed: H1
+H2   stopped  one word of message 11; checks that failed: H2, H8
+H3   stopped  one word of a passage quoted in Section 2.1; checks that failed: H3
+H4   stopped  the last digit of a number in a result table; checks that failed: H4
+H5   stopped  the seconds of a program in the table of Section 6.4; checks that failed: H5
+H6   stopped  the time of a commit in Section 6.5; checks that failed: H6
+H7   stopped  the number of pages of a document in Section 6.3; checks that failed: H7
+H8   stopped  one word of chat message E; checks that failed: H8
+H9   stopped  one word of the HARD RULES in Section 1.1; checks that failed: H9
+H10  stopped  a name of a file in code font that does not exist; checks that failed: H10
+H11  stopped  a number of Section 6.1; checks that failed: H11
+H12  stopped  a script missing in the table of the folders; checks that failed: H12
+H13  stopped  the number of the input files in Section 5.2; checks that failed: H13
+H14  stopped  the range of the names of a check in the table of Section 8.1; checks that failed: H14
+H15  stopped  the name of the one check of a statement marked NOT COMPUTED; checks that failed: H15
+after the test, with the files restored, the last line of the checking program: ALL CHECKS VERIFIED
+EVERY FAULT WAS STOPPED BY ITS CHECK: True

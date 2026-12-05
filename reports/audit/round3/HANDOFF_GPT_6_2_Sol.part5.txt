@@ -1,0 +1,111 @@
+PART 5 OF 7 of the document HANDOFF_GPT_6_2_Sol.md, as it is printed (for the separate reviewers of hard rule E5 of PROJECT gq).
+Written by code/python/audit_parts.py. Long records and the rows of inventory tables are left out; each such place is marked.
+==============================================================================================================
+**7.8 The forces between two dark spinors of spin zero (provenance note D3).**
+The field of definite mass, $\hat\Psi_\star$, is defined by
+$\hat\Psi_{\rm ds}=\exp(-\tfrac i2\theta_\star\gamma^{\rm ch}\otimes\tau_3)\hat\Psi_\star$ with the mixing angle
+$\theta_\star$, which is defined by $\cos\theta_\star=m_{\rm ds}/m_\star$ and $\sin\theta_\star=\upsilon_\star/m_\star$.
+$\vec k$ and $\vec k'$ are the relative momenta of two pair states, $\vec p$ is a transferred momentum and $p$ its
+length.
+In terms of $\hat\Psi_\star$ the dark spinor has the mass $m_\star$, and the currents of the heavy bosons
+are mixtures of a vector current and an axial current,
+$\gamma^\mu(\cos\theta_\star\tau_1/2-\sin\theta_\star\gamma^{\rm ch}\tau_2/2)$ and
+$\gamma^\mu(\cos\theta_\star\tau_2/2+\sin\theta_\star\gamma^{\rm ch}\tau_1/2)$. [HG-29: checks F1, B3, B3b; in Wolfram]
+NOT COMPUTED to the standard of rule E4: that the current of the zeugon and the pairing matrix are the same
+in terms of $\hat\Psi_\star$ as in terms of $\hat\Psi_{\rm ds}$. One check in one language says so: F1 (Wolfram),
+with the verdict verified.
+Between two pair states with the momenta $\vec k$ and $\vec k'$ the matrix element $M$ of the potential is
+$M/G_{\rm P}=-\tfrac12[(1+2\sin^2\theta_\star)m_\star^2/(\epsilon_k\epsilon_{k'})-1-3\vec k\cdot\vec k'/(\epsilon_k\epsilon_{k'})]$ for
+the pair of the project and $M/G_{\rm P}=-[\sin^2\theta_\star-\cos^2\theta_\star+m_\star^2/(\epsilon_k\epsilon_{k'})]$ for a
+pair of two like members (Wolfram, Rust, Python); the Wolfram checks turn these into the pairing couplings
+$G^{\rm ds}_{\rm pair}=-M/2=\tfrac14G_{\rm P}[(1+2\sin^2\theta_\star)m_\star^2/(\epsilon_k\epsilon_{k'})-1-3\vec k\cdot\vec k'/(\epsilon_k\epsilon_{k'})]$
+and $G^{\rm ds}_{\rm like}=-M/4=\tfrac14G_{\rm P}[\sin^2\theta_\star-\cos^2\theta_\star+m_\star^2/(\epsilon_k\epsilon_{k'})]$. [HG-30: checks F3, F4, N2, N3, Q1, Q2; in Python, Rust, Wolfram]
+At the benchmark, the rows `G_P` $=30$ and `mu_N (benchmark)` $=0.6$ of its table, the Rust program and
+the Python program print for these two couplings: for slow
+particles $14.7956$ for the pair of the project and $14.7956$ for a pair of two like members; for two momenta of
+the size of the Fermi momentum $3.8633$ for the pair of the project and $11.1181$ for a pair of two like members,
+and $7.2548$ in the row `V_ds at the Fermi surface: like members minus pair of the project`. The Rust program prints
+the same value $3.8633$ in the row `the same from explicit states, pair of the project (q perpendicular to k): -M/2`,
+and it prints $-7.1692$ in the row `V_ds, pair of the project, at the Fermi surface, forward (q = k)` and $14.8958$ in the row
+`V_ds, pair of the project, at the Fermi surface, backward (q = -k)`. [HG-31: numbers from forces_python.tsv, forces_rust.tsv; in Python, Rust]
+For slow particles of spin zero, one member of each kind, the static force of the gauge bosons is, as a
+function of the transferred momentum,
+$-\frac{g_{\rm I}^2}{4p^2}+\frac{g_{\rm I}^2(1+\sin^2\theta_\star)}{2(p^2+m_{\mathcal Y}^2)}+\frac{g_{\rm I}^2\sin^2\theta_\star}{2m_{\mathcal Y}^2}$;
+its first two terms are the Fourier transform of
+$-\frac{g_{\rm I}^2}{16\pi r}[1-2(1+\sin^2\theta_\star)e^{-m_{\mathcal Y}r}]$; and between a member $(+)$ and a member
+$(-)$ at rest the potential $V_{\rm ds}$ gives the matrix element $-G_{\rm P}\sin^2\theta_\star$ in the state of
+spin zero. At the benchmark the Rust programs print $3.9727$ for $2(1+\sin^2\theta_\star)$, $105.56$ for the third
+term of the force, and $-29.59$ for $-G_{\rm P}\sin^2\theta_\star$. [HG-32: checks F7, W6, U7, W3; numbers from forces_rust.tsv, spin1_forces_rust.tsv; in Rust, Wolfram]
+In the space of dark isospin the zeugon has the factor $+\tfrac14$ between two like members and $-\tfrac14$
+in the pair of the project; and between two like members the density-density part of its exchange has the sign
+opposite to its sign in the pair of the project (the checks call it repulsive there). [HG-33: checks P3, F5, Q4; in Python, Wolfram]
+NOT COMPUTED: the sum of all forces in the channel of two like members at the density of the benchmark. The
+programs give for that channel the coupling of the potential (claim HG-31) and the sign of the zeugon (claim
+HG-33), each by itself.
+
+**7.9 Spin one, and the states with orbital angular momentum (provenance note D4).**
+$\alpha_{\mathcal Z}=g_{\rm I}^2/(16\pi)$; $\mathsf{Ten}=3(\vec\sigma_{(+)}\cdot\vec r)(\vec\sigma_{(-)}\cdot\vec r)/r^2-\vec\sigma_{(+)}\cdot\vec\sigma_{(-)}$
+is the tensor operator of the two spins, with the Pauli matrices $\vec\sigma_{(\pm)}$ of the two members;
+$E_{\rm Ry}=\alpha_{\mathcal Z}^2m_\star/4$ is the unit of energy of the programs of the bound pairs, which the
+documents call the Rydberg energy of the pair. $r_{\rm c}$ is the radius of a hard core: those programs solve for
+two slow particles outside a sphere of this radius, on which the wave function is nought. States are named as in
+spectroscopy: ${}^3{\rm P}_0$ has total spin one, orbital angular momentum one and total angular momentum zero;
+the programs call the pair of spin one without orbital angular momentum, together with the state of spin one
+and orbital angular momentum two to which the tensor operator couples it, the state ${}^3{\rm S}_1$-${}^3{\rm D}_1$.
+On the state of spin one without orbital angular momentum the tensor operator gives $\sqrt8$ times a
+state of spin one with orbital angular momentum two, and on that state $\sqrt8$ times the first minus twice the
+second. [HG-45: check U9; in Wolfram]
+It is an assumption of the programs of the bound pairs and of the document that belongs to them that a
+hard core of the radius $r_{\rm c}$ can stand for the momentum cutoff of the model. [HG-43: assumed]
+For two particles at rest, one member $(+)$ and one member $(-)$, the potential gives the matrix element
+$-G_{\rm P}\sin^2\theta_\star$ and the zeugon the factor $-\tfrac14$ in each of the four spin states: the state of
+spin zero and the three states of spin one. [HG-34: checks W3, W4, J2, H2; in Python, Rust, Wolfram]
+In the states of spin one the heavy bosons give the central term
+$+(\alpha_{\mathcal Z}/r)(\tfrac43\sin^2\theta_\star-2\cos^2\theta_\star)e^{-m_{\mathcal Y}r}$, the contact term
+$\frac{1}{6f^2}\delta^3(\vec r)$ and the tensor force $V_{\rm ten}(r)\,\mathsf{Ten}$ with
+$V_{\rm ten}=-\tfrac23\sin^2\theta_\star(\alpha_{\mathcal Z}/r)(1+3/(m_{\mathcal Y}r)+3/(m_{\mathcal Y}r)^2)e^{-m_{\mathcal Y}r}$,
+for which $V_{\rm ten}r^3$ tends to $-[1/(2f^2)]/(4\pi)$ at short distance. At the benchmark the Rust program
+prints $1.2879$ for $\tfrac43\sin^2\theta_\star-2\cos^2\theta_\star$, $35.19$ for $1/(6f^2)$, $105.56$ for
+$1/(2f^2)$, and $8.4003$ for $[1/(2f^2)]/(4\pi)$. [HG-35: checks U8, W6; numbers from spin1_forces_rust.tsv; in Rust, Wolfram]
+The strength of the central term of the heavy bosons for spin zero, $2(1+\sin^2\theta_\star)$, minus that
+for spin one, $\tfrac43\sin^2\theta_\star-2\cos^2\theta_\star$, is $2+\tfrac23\sin^2\theta_\star+2\cos^2\theta_\star$. [HG-36: checks U8, U7; in Wolfram]
+For every gauge coupling and every radius of the hard core of its tables the Rust program of the bound
+pairs finds the pair of spin one, with the central force alone, bound more strongly than the pair of spin zero,
+and it finds that the tensor force increases the binding energy; the Python program reproduces the binding
+energies of the Rust program for spin zero and for spin one with the same hard core. [HG-37: checks K6, V6; in Python, Rust]
+On the states of spin one with orbital angular momentum one the tensor operator has the value $-4$ for
+total angular momentum zero and $+2$ for total angular momentum one. [HG-38: check W11; in Wolfram]
+For $g_{\rm I}=0.5$ the Rust program prints in the row
+`g_I = 0.5: radius of the hard core at which the states 3P0 and 3S1-3D1 are bound equally (units of 1/k_max)` the
+radius $1.417$, and the Python program prints the binding energy of ${}^3{\rm P}_0$ minus that of the pair of spin
+one, in units of $E_{\rm Ry}$, at $0.999999$ and at $1.000001$ times that radius: $0.0729$ and $-0.0727$. For
+$g_{\rm I}=1$ and the hard core of the radius $1/\mathsf k_{\max}$ the Rust program prints the binding energies, in
+units of $E_{\rm Ry}$: $0.9226$ for spin zero, $1.3356$ for spin one with the tensor force, and $15152.2$ for the
+state ${}^3{\rm P}_0$; the binding energy of ${}^3{\rm P}_0$ divided by $m_\star$ is $1.50$ there, and $0.105$ for the
+radius 1.3 in the same unit. [HG-39: numbers from bound_python.tsv, bound_rust.tsv; in Python, Rust]
+
+**7.10 The requirements of the task, and what was computed.** The last column gives the judgment of the assistant.
+These judgments are NOT COMPUTED: a check tests none of them; each rests on the claims that its row
+names. The owner's ruling is in Section 2.4.
+
+| requirement of the task | what the repository holds | judgment of the assistant |
+|:--|:--|:--|
+| item [3]: the zeugon must mediate the pairing | the pairing strength of the exchange of one zeugon alone, for the gauge couplings of a table and for very strong coupling (claim HG-28), and the comparison of the last with the strength 12 that was put in by hand (claim HG-44); a gap equation with all the forces of the model was not set up (Section 8.4) | not shown |
+| items [3], [4]: the pairs that condense have spin zero | two slow particles, with a hard core in the place of the cutoff (assumption HG-43): the pair of spin one bound more strongly than the pair of spin zero (claim HG-37), and for small cores the state ${}^3{\rm P}_0$ more strongly still (claim HG-39); the couplings of the potential in two channels of spin zero (claim HG-31) | not shown; the two-body comparisons that were computed go against the pair of spin zero |
+| item [5]: change the potential until all three methods admit the superfluid of pairs of spin zero | the recursion was made on the strength of the reduced interaction (claim HG-18), not on the potential | not done as prescribed |
+| items [3], [6]: a viable identification of dark matter and dark energy with the new fields, or else a new model | first potential and superfluid: the two differences of energy densities of claim HG-21; second potential: the modes of claim HG-23, examined in the document on dark matter and dark energy; the superfluid of these documents is that of the reduced interaction (claims HG-17 and HG-18) | without a basis as long as the superfluid rests on an interaction put in by hand |
+| item [3]: the custodial ${\rm U}(1)$ protects the mass of the zeugon, which appears by a Higgs mechanism | the model takes the zeugon to be the gauge field of the rotations about the third axis (Section 7.2); the documents give the other two bosons the mass of claim HG-14; whether the task means this is open (Section 3.4, point 1) | open |
+| item [8]: the manuscript | it describes this model and calls the pair of the project an assumption | must not be submitted |
+
+**7.11 A conjecture of the assistant on the cause.** NOT COMPUTED, and offered only as a conjecture for the
+successor to test: that the pair of spin one is bound more strongly than the pair of spin zero (claim HG-37) because
+the gauge group ${\rm SU}(2)$ acts on one doublet. The steps of the conjecture, each of which would have to be
+computed: (1) whether, for two identical fermions without orbital angular momentum, total spin zero goes with the
+three symmetric states of dark isospin, an isovector, and total spin one with the antisymmetric state, an
+isosinglet; (2) whether the factors of claim HG-16 then mean that the gauge force of dark isospin as a whole repels
+the pair of spin zero and attracts the pair of spin one; (3) whether the heavy bosons supply, at the mixing angle
+nought, the difference between the zeugon alone and that whole force; (4) whether the sign of the expression of
+claim HG-36 carries this over to every mixing angle; (5) whether a change of the numbers of the potential would then
+leave the order of the two pairs in place. If the conjecture holds, a model that is to give the pair of spin zero by
+its own forces would need another group, another content of the dark spinor, or a potential that itself decides
+the spin of the pair (Section 12).

@@ -1,0 +1,35 @@
+PROJECT gq: record of a separate reviewer (hard rule E5), taken from the record of the session by
+code/python/audit_extract.py; the brief and the report are unchanged.
+
+reviewer (name given by the application): a8e76d7e4c08fdea9
+short description given at the start:      E5 second read part 2
+started:                                   2026-12-05T16:23:53 UTC
+report arrived:                            2026-12-05T16:26:12 UTC
+seconds from the start to the report:      139
+
+============================== THE BRIEF ==============================
+
+You are a separate reviewer for PROJECT gq. First read the file /Users/nsh/Developer/github/gq/code/audit/brief_E5.txt and follow it exactly. Your three files:
+TEXT = /Users/nsh/Developer/github/gq/reports/audit/round2/HANDOFF_GPT_6_2_Sol.part2.txt
+LEDGER = /Users/nsh/Developer/github/gq/reports/audit/round2/HANDOFF_GPT_6_2_Sol.part2.ledger.txt
+REPORT = /Users/nsh/Developer/github/gq/reports/audit/round2/HANDOFF_GPT_6_2_Sol.part2.report.txt
+You have 360 seconds from now; a timer will stop you without warning. Read nothing but the brief, TEXT and LEDGER. Write to REPORT early and often, as the brief says.
+
+============================== THE REPORT =============================
+
+done
+
+The full review is in /Users/nsh/Developer/github/gq/reports/audit/round2/HANDOFF_GPT_6_2_Sol.part2.report.txt, which ends with the END OF REPORT line. I read only the brief, the text file and the ledger file.
+
+Part 2 covers Sections 3 and 4. It has no claim tags of its own. It mentions HG-10, HG-15 and HG-42 only in short form.
+
+Findings:
+- **(e), Section 3.4 point 2:** the short form "(claim HG-42)" claims more than HG-42 does. It says the project's pair is one of the three isovector pairs, but HG-42 never identifies the project's pair.
+- **(b), HG-42:** the claim is for every isospin rotation U. Check E10 names only one rotation (v = 3/5 e0 + 4/5 e2). The entry also never shows that E is E_LL.
+- **(b), HG-15:** check P2 tests "the iota=3 pair" and "fermion number 2". Nothing shows that the project's pair is that pair, or that this is the dark fermion number. The same identification gap applies to P4's bilinear.
+- **(a)/(c), Section 3.4 point 1 (Reading A):** "that symmetry stays unbroken" and "the zeugon stays without a mass" are untagged negative physics statements. The NOT COMPUTED in the next sentence covers only the range of the force.
+- **(a), minor, Section 3.4 point 5:** the premise that the dark spinor gravitates has no tag.
+- **(e), minor, Section 3.4 point 7:** the text says "the normal subgroup is XXX", but HG-10 says only "a normal subgroup".
+- **(f), possible:** Reading A keeps the zeugon massless and the custodial U(1) unbroken. Point 3 reports that the frozen documents call the condensate "a superfluid with respect to the zeugon". Point 3 marks that NOT COMPUTED, so this is a tension rather than a strict contradiction.
+
+Fully covered: HG-10. All three of its short forms match the claim. Its negative part ("SL(2,C) is not a normal subgroup") has checks in two languages (E11 in Wolfram and in Rust). Its general normality rests on X1 in Wolfram only, which is acceptable for a positive statement. HG-15 and HG-42 have the gaps above. I examined all three claims; none was left for lack of time.

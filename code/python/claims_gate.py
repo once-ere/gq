@@ -136,7 +136,7 @@ NEGATIVE_INSIDE = re.compile(
     r"negligible|massless|unbound)\b", re.IGNORECASE)
 NAMES_WITH_NUMBERS = re.compile(
     r"(GPT|REVTeX|[Ff]able|Python|WolframScript|Mathematica|macOS|Darwin|rustc|cargo|pdfTeX|latexmk|Latexmk|version|Version)[ -]?\d+(?:\.\d+)*"
-    r"|Sections? \d+(?:\.\d+)*(?:(?:,| and| to|, and) \d+(?:\.\d+)*)*|\b\d{1,2}:\d\d(?::\d\d(?:\.\d+)?)?\b|\b[0-9a-f]{7,40}\b")
+    r"|(?:Sections?|Definitions?|Theorems?|Lemmas?|Tables?|Figures?) \d+(?:\.\d+)*(?:(?:,| and| to|, and)(?: its)?(?: Theorem| Definition)? \d+(?:\.\d+)*)*|\b\d{1,2}:\d\d(?::\d\d(?:\.\d+)?)?\b|\b[0-9a-f]{7,40}\b")
 
 
 class GateError(Exception):
@@ -468,7 +468,27 @@ def render(doc: Path, spans: list[dict], rows: dict[str, dict[str, str]]) -> str
         if kind != "c":
             return body.strip()
         return body.strip() + tag_of({"id": m.group(1)[2:]}, rows[m.group(1)[2:]])
-    return SPAN.sub(repl, full)
+    # replace the marks outside listings and code only: a listing may print a program whose text contains the
+    # marks themselves (as the listing of this program does)
+    out, block, fenced = [], [], None
+    for line in full.split("\n"):
+        st = line.strip()
+        opening = fenced is None and (st == FENCE or st.startswith("```"))
+        closing = fenced is not None and ((fenced == FENCE and st == FENCE) or (fenced == "```" and st.startswith("```")))
+        if opening:
+            out.append(SPAN.sub(repl, "\n".join(block))) if block else None
+            block = []
+            fenced = FENCE if st == FENCE else "```"
+            out.append(line)
+        elif closing:
+            out.extend(block); block = []
+            fenced = None
+            out.append(line)
+        else:
+            block.append(line)
+    if block:
+        out.append(SPAN.sub(repl, "\n".join(block)) if fenced is None else "\n".join(block))
+    return "\n".join(out)
 
 
 def main() -> int:

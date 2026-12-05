@@ -1,0 +1,13 @@
+PASS  T1 the working folder is /Users/nsh/Developer/github/gq
+PASS  T2 the 30 input files are present, ignored, and not in the repository
+PASS  T3 no prompt file and no file of download/ is in the repository
+PASS  T4 check_wolfram_lock: only /Applications/WolframScript.app and /Applications/Wolfram.app can be started
+PASS  T5 every Wolfram program tests its kernel; no program names a path inside a folder Documents
+FAIL  T6; no .tex: HANDOFF_GPT_6_2_Sol_INSTRUCTIONS.md; no .pdf: HANDOFF_GPT_6_2_Sol_INSTRUCTIONS.md
+FAIL  T7; the gate fails for HANDOFF_GPT_6_2_Sol_INSTRUCTIONS.md; the gate fails for HANDOFF_GPT_6_2_Sol_provenance.md
+PASS  T8 every document under the rules has its provenance file
+FAIL  T9; no report of a reviewer for HANDOFF_GPT_6_2_Sol_INSTRUCTIONS.md; no report of a reviewer for HANDOFF_GPT_6_2_Sol_provenance.md; no report of a reviewer for provenance/timeouts/HANDOFF_T3_reviewers.md; no report of a reviewer for provenance/timeouts/T3_reviewers.md
+PASS  T10 every row of the claims ledger names a document that exists
+FAIL  T11 uncommitted changes: [ M HANDOFF_GPT_6_2_Sol.md  M HANDOFF_GPT_6_2_Sol.pdf  M HANDOFF_GPT_6_2_Sol.tex A  HANDOFF_GPT_6_2_Sol_FIRST_MESSAGE.txt AM HANDOFF_GPT_6_2_Sol_INSTRUCTIONS.md]; commits not pushed: 0
+PASS  T12 the folder download/2/ exists (27 files)
+SOME TESTS FAIL

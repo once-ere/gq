@@ -1,0 +1,119 @@
+PART 3 OF 7 of the document HANDOFF_GPT_6_2_Sol.md, as it is printed (for the separate reviewers of hard rule E5 of PROJECT gq).
+Written by code/python/audit_parts.py. Long records and the rows of inventory tables are left out; each such place is marked.
+==============================================================================================================
+## 5. The computer, the folder, the repository, the tools, the input files
+
+**5.1 Where.** Computer: a Mac of the owner with the name M5MAX (Apple silicon). Folder:
+`/Users/nsh/Developer/github/gq`. Repository: `https://github.com/once-ere/gq.git`, public, branch `main`. The tools,
+as recorded by the last run of the programs:
+
+<!-- GQ:TOOLS -->
+[LEFT OUT OF THIS COPY: a record of 27 lines that the document prints here unchanged (a text of the owner, a file of the repository or the output of a program). A record is not a statement of the document.]
+<!-- GQ:END -->
+
+**5.2 The input files.** The owner placed 30 files at the top of the folder as the inputs of the project. The MASTER
+provenance counts them as 28 items, because it lists each of the two context files once for its `.md` and `.tex`
+forms together and once for its `.pdf` form; the table below uses its numbers. Rule C6 says that they often
+use the same symbol for different objects. The MASTER provenance of the repository (`docs/MASTER_provenance`,
+version 11 by its date line, 29 pages; a later line of the same file still says version 10) identifies the symbols of every one of these files and lists every collision; its registry of
+unique symbols was used in all documents. The file `provenance/input_files.sha256` holds the SHA-256 fingerprints of the 30 files, and that of the file
+`prompt_gq.txt` as it was on 4 December 2026; the owner has changed that file since.
+
+| # | file | what it is |
+|:--|:--|:--|
+[LEFT OUT OF THIS COPY: the 20 rows of this table, which is a list of files or of programs.]
+
+The year and the volume of files 4 and 5 are read from scans and were not confirmed. Also at the top of the folder, and not in the repository: five text files whose names begin with `prompt` (`prompt_gq.txt` holds a longer form of
+the task together with the history of the earlier project; the assistant did not use the other four for its work),
+and a folder `download` with the owner's own copies of files that were sent to him (Section 4.10). No prompt
+file, no notebook and no context file was ever committed. Two PDF files of the folder `download` were taken into
+the commit 7ab2b1e by mistake and removed again by the next commit, 4efec34, 41 seconds later; they are still in
+the history (Section 13, question 2).
+
+**5.3 The space-time M31 and the context of the author.** Item [1] of the task places the dark spinor "on M31". The author's
+context is file 11 of the table above, with its worked examples in file 12.
+The author's context defines M31 as the real four-dimensional vector space of the Hermitian
+bi-quaternions, and it states that the matrix of a point is $x^\mu\sigma_\mu$, a Hermitian matrix, and that every
+Hermitian $2\times2$ matrix is the matrix of exactly one point. [HG-02: cited: the author's context, input file context_M31.pdf (34 pages), Definition 7.1 and Theorem 7.2, page 13 and 14]
+In this file: a bi-quaternion is a quaternion with complex coefficients, $\mathbf e_0$ is the unit and
+$\mathbf e_1,\mathbf e_2,\mathbf e_3$ are the quaternion units; $M_{\rm LL}$ is the map that gives each bi-quaternion its
+$2\times2$ matrix, with $M_{\rm LL}(\mathbf e_0)=\sigma_0$ and $M_{\rm LL}(\mathbf e_j)=-i\sigma_j$, where $\sigma_\mu$ are
+the Pauli matrices and $\sigma_0$ is the unit matrix; the Hermitian conjugate $x^\dagger$ of a bi-quaternion $x$ is the
+bi-quaternion whose matrix is the Hermitian conjugate of the matrix of $x$; a point of M31 is a bi-quaternion $x$ with
+$x^\dagger=x$, and its coordinates $x^\mu$ are the real numbers with
+$x=x^0\mathbf e_0+i(x^1\mathbf e_1+x^2\mathbf e_2+x^3\mathbf e_3)$, so that its matrix is $x^\mu\sigma_\mu$; $N_{\rm LL}$ is
+the norm of a bi-quaternion; $\eta={\rm diag}(1,-1,-1,-1)$ is the Minkowski metric; a unit bi-quaternion
+$\mathbf g$ has the norm one, and $\mathbf g^\dagger$ is its Hermitian conjugate.
+For a point $x$ of M31 with symbols for its coordinates the norm, the interval $\eta_{\mu\nu}x^\mu x^\nu$
+and the determinant of the matrix of the point are equal; and for unit bi-quaternions $\mathbf g$ and points drawn at
+random (with rational coefficients in the Wolfram program, from a fixed pseudo-random sequence in the Rust program)
+the map $x\to\mathbf g\,x\,\mathbf g^\dagger$ keeps M31 and the interval, its matrix $\mathsf L$ in the coordinates obeys
+$\mathsf L^{\mathsf T}\eta\,\mathsf L=\eta$, and the matrix $M_{\rm LL}(\mathbf g)$ has the determinant one. [HG-01: checks E3, E2; in Rust, Wolfram]
+The same context defines a "super-loop" and its "spinor charges", and it gives the spinor charges of
+the Lorentz super-loop the real dimension 8. [HG-03: cited: the author's context, input file context_M31.pdf (34 pages), Definitions 6.1 and 6.4, page 10 and 11] Item [8] of the task asks for worked examples of these objects,
+and the manuscript of the repository contains them. A successor reads files 11 and 12 itself before anything else:
+they are the author's definitions.
+
+## 6. The state of the repository at the stop
+
+**6.1 Numbers.** Before the commit that added version 1 of this file the repository stood at commit c67f7e5
+(5 December 2026, 13:54:20 UTC): 56 commits, 426 tracked files. Commit e2fad89 (14:38:54 UTC) added version 1 of
+this file with its provenance file, its programs and their outputs (the outputs of its checks, the record of the
+owner's messages, the list of its letters), the new versions of the two records, and the unfinished
+program of Section 6.6; later commits added version 2 with the provenance note D5, the rule file of Section 1.1
+with its provenance file, the build gate of Section 4.11, and version 3 before its audit. The commit that contains
+this version also holds the note T3 with its handoff note (incident 18 of Section 9), the briefs and reports of
+the reviewers, and the instructions for the owner on the use of this file. Of the 426 files at the stop: 16 Python programs, 19 Wolfram programs, 11 Rust programs
+(crates), 6 shell scripts, 31 documents in three forms each (the manuscript is one of them), 30 figures in two forms each, the folder of the
+files of the manuscript to upload, and the outputs and execution records of the programs under `reports/`.
+
+**6.2 The folders,** as they are in the commit that contains this version. The folder `claims/` and, inside
+`provenance/` and `reports/`, the folders `handoff_parts/`, `handoff/` and `audit/` were added after the stop.
+
+| folder | content |
+|:--|:--|
+| top | `HANDOFF` and `TASK_RECORD` (the earlier handoff file and the task record, each as `.md`, `.tex`, `.pdf`); this file `HANDOFF_GPT_6_2_Sol` and its provenance file; the instructions for the owner on the use of this file, `HANDOFF_GPT_6_2_Sol_INSTRUCTIONS`, with their provenance file and with the text of a first message to the successor (`HANDOFF_GPT_6_2_Sol_FIRST_MESSAGE.txt`); the rule file `NEW HARD RULES` (`.md`, `.tex`, `.pdf`) and its provenance file `NEW_HARD_RULES_provenance`; `LICENSE`; and, not in the repository: the list of ignored files `.gitignore`, the owner's input files, and his folder `download/` |
+| `docs/` | the MASTER provenance and the seven supplementary documents S1, S4, S5, S6, S7, S8, S9, each with its own provenance file |
+| `manuscript/` | the manuscript "Toward Quantum Gravity" (`.tex`, `.pdf`, `.md`, `.bib`), its six source parts in `src/`, its provenance file, the cover letter and the submission information with their provenance files, and the folder `submission/` with the files to upload |
+| `code/rust/`, `code/python/`, `code/wolfram/` | the programs; every Rust crate declares its own workspace |
+| `code/scripts/` | `run_all.sh`, `build_all.sh`, `build_doc.sh`, `build_manuscript.sh`, `build_rules_file.sh`, `wolfram_run.sh`, `check_wolfram_lock.sh`, `check_turnover.sh` |
+| `claims/` | the claims ledger `LEDGER.tsv`, the list of the frozen documents `LEGACY.txt`, and the list `RECORDS.txt` of the files that hold the owner's words unchanged (Section 4.11) |
+| `figures/` | 30 figures as `.pdf` and `.png`; the 13 figures of the manuscript have names that begin with `ms_` |
+| `reports/` | the result tables of the programs by subject, the execution records in `reports/runs/` (one record and one saved output per program), the lists of letters in `reports/symbols/`, the records of this handoff in `reports/handoff/` (the messages of the owner as the programs took them from the record of the session, and the outputs of the checks), and the briefs and reports of the reviewers in `reports/audit/` |
+| `provenance/` | the deviation notes D1 to D5, the notes T1 to T3 on runs that exceeded the time limit with their handoff notes, the fingerprints of the input files, and in `handoff_parts/` the parts of the text of this file |
+
+**6.3 The documents.** Every document exists as `.md` (the master), `.tex` and `.pdf`. The table shows the documents
+as they are now. At the stop there were 31; the two records at the top were brought to their present versions
+together with this file (their new parts say that the owner stopped the work); the provenance note D5 was added
+with version 2 of this file, the provenance file of the rule file after that, and the note T3 with its handoff
+note with this version. This file, its provenance file, the instructions for the owner on its use with their
+provenance file, and the rule file are not in the table. The last column says which documents are frozen
+(Section 4.11): those were written before the rules E1 to E6.
+
+| file (each exists as `.md`, `.tex` and `.pdf`) | what it is | version | pages | frozen |
+|:--|:--|:--|:--|:--|
+[LEFT OUT OF THIS COPY: the 35 rows of this table, which is a list of files or of programs.]
+
+**6.4 The programs.** The script `code/scripts/run_all.sh` runs these 41 programs in this order and records each
+execution. The table shows the last run, of 5 December 2026, 13:47:00 to 13:52:07 UTC (after the stop order, see
+Section 2.6): every program ended with the exit code 0. Of the 41 programs 19 are written in the Wolfram Language,
+11 in Rust and 11 in Python.
+
+| # | name of the execution record | language | program | seconds |
+|:--|:--|:--|:--|:--|
+[LEFT OUT OF THIS COPY: the 41 rows of this table, which is a list of files or of programs.]
+
+The commands have three forms: `code/scripts/wolfram_run.sh FILE.wls` for a Wolfram program; `timeout -k 10 360 python3
+FILE.py` for a Python program; and, inside the folder of a Rust crate, `timeout -k 10 360 cargo run --release -q`.
+
+**6.5 The commits,** oldest first (short identifier, time in UTC, first line of the message). The last ones added
+the versions 1 and 2 of this file, the rule file, the build gate, and version 3 of this file before its audit.
+The commit that contains this version of the file follows after the last line:
+
+[LEFT OUT OF THIS COPY: a record of 62 lines that the document prints here unchanged (a text of the owner, a file of the repository or the output of a program). A record is not a statement of the document.]
+
+**6.6 What is in the repository but unfinished.** The Rust program `code/rust/pair_cutoff` with its three output
+tables `reports/pair/cutoff_rust.tsv`, `cutoff_kernel_rust.tsv` and `cutoff_table_rust.tsv`. It was written and run
+during the last hour, in part after the stop order. It is not run by `run_all.sh`, no document uses it, and its
+output is not confirmed by a second program (Section 8.3). It was committed together with this file so that nothing
+that exists is hidden.

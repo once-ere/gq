@@ -1,0 +1,192 @@
+PART 1 OF 1 of the document provenance/timeouts/HANDOFF_T3_reviewers.md, as it is printed (for the separate reviewers of hard rule E5 of PROJECT gq).
+Written by code/python/audit_parts.py. Long records and the rows of inventory tables are left out; each such place is marked.
+==============================================================================================================
+# Handoff T3: the stage "audit by separate reviewers" after two reviewers ran longer than 360 seconds
+Author: PROJECT gq (for Patrick Lee Nash, Ph.D.)
+Date: 5 December 2026, version 1
+
+## 1. What this file is, and the state of the stage
+
+Two of the HARD RULES of the owner of PROJECT gq, in his words:
+
+> A5. The 360 second limit. If any agent or stage takes more than 360 seconds to complete, then: (a) stop this
+> process; (b) write a provenance note stating the text of the command and why it is important; (c) write a named
+> handoff markdown file for possibly continuing the stage; (d) notify the user of this problem; (e) continue other
+> stages and do not stop.
+
+> E5. An independent audit pass. After each document, a separate reviewer with no access to the author's reasoning
+> reads only the text and the ledger and tries to find any statement without a check. The author does not audit
+> their own work.
+
+On 5 December 2026 two reviewers that the assistant had started under rule E5 ran longer than the limit of rule A5
+(953 seconds and 789 seconds). The first delivered its report; the second was stopped without one. The provenance
+note of rule A5 (b) is the file `T3_reviewers.md` in the same folder as this file. This file is the handoff file of
+rule A5 (c): it says how the stage is carried out so that the limit is kept, and how anyone can continue or repeat
+it. It is complete in itself.
+
+**Who is who.** *The owner*: Patrick Lee Nash, Ph.D. *The assistant*: Claude, the AI system that does the work of
+the project and wrote this file. *An agent*: a fresh session of an AI system that is started for one piece of work
+and knows only the written brief that it is given. *A reviewer*: an agent that carries out rule E5. *The ledger*:
+the file `claims/LEDGER.tsv` of the repository; it has one row for every statement of physics of the documents of
+the project, with the status of the statement, the checks that test it, and the commit that holds those checks.
+*The build gate*: the program `code/python/claims_gate.py`, which tests the claims of a document against the ledger
+and writes the printed text, in which every claim is followed by its name and its checks in square brackets.
+*The record of the session*: the file in which the application that runs the assistant keeps every message, every
+start of an agent and every answer of a tool, with the times; it lies outside the repository.
+
+**The state of the stage.**
+
+The stage has no end: rule E5 demands a reading after each document. When this file was written, the form
+described here had been used once, for the handoff for GPT 6.2 Sol: ten reviewers, seven for the text against the
+ledger and three for the facts about the repository, all within the limit (between 85 and 208 seconds). The
+reports of all reviewers are in the folder `reports/audit/` of the repository; what was done about each finding is
+recorded in the provenance file of the document that was read. Every later document of the project, and every
+later version of a document whose text changes in more than wording, is read in the same way.
+
+## 2. How the stage is carried out
+
+All commands are given from the top folder of the repository, `/Users/nsh/Developer/github/gq`. The programs need
+Python 3.10 or later and its standard library only.
+
+**Step 1. Cut the document into parts.** Write a small text file that names the places where the parts begin, and
+run the program that cuts:
+
+```
+python3 code/python/audit_parts.py DOCUMENT.md reports/audit/NAME.parts.txt reports/audit
+```
+
+In the text file a line "PART text" gives the beginning of the line of the document at which a part starts, and a
+line "INVENTORY text" gives the beginning of the head row of a table that is only a list of files or of programs
+and whose rows are left out. The program first runs the build gate; if the gate fails, nothing is written. It
+writes for part K the files `NAME.partK.txt` (the printed text of the part; records of more than six lines, such as
+texts of the owner and listings of files, are replaced by a line that says how many lines were left out) and
+`NAME.partK.ledger.txt` (the rows of the ledger for the claims that the part contains or names). A part should have
+fewer than about 300 lines of text and fewer than about 20 claims. As an example, the file that cuts the handoff
+for GPT 6.2 Sol into seven parts:
+
+<!-- GQ:FILE reports/audit/HANDOFF_GPT_6_2_Sol.parts.txt -->
+File `reports/audit/HANDOFF_GPT_6_2_Sol.parts.txt`:
+
+```
+lines    13
+bytes    804
+sha256   4c0e697f8429b2b56c6a29c6c3fcb3643122e170b3d877225ace8f19f2797313
+```
+
+[LEFT OUT OF THIS COPY: a record of 13 lines that the document prints here unchanged (a text of the owner, a file of the repository or the output of a program). A record is not a statement of the document.]
+<!-- GQ:END -->
+
+**Step 2. Start one reviewer for each part, and a timer.** Each reviewer is started with a message of this form,
+with the three names of files of its part filled in:
+
+[LEFT OUT OF THIS COPY: a record of 7 lines that the document prints here unchanged (a text of the owner, a file of the repository or the output of a program). A record is not a statement of the document.]
+
+The standing brief that the message names:
+
+<!-- GQ:FILE code/audit/brief_E5.txt -->
+File `code/audit/brief_E5.txt`:
+
+```
+lines    62
+bytes    5077
+sha256   c60ac1948c3c0989be8bfce82a9dece1d25398fd9f3495c079f457d857a02a2d
+```
+
+[LEFT OUT OF THIS COPY: a record of 62 lines that the document prints here unchanged (a text of the owner, a file of the repository or the output of a program). A record is not a statement of the document.]
+<!-- GQ:END -->
+
+In the same step a timer of 345 seconds is started. The assistant starts it as a command that runs in the
+background and reports when it ends:
+
+```
+python3 -c "import time; time.sleep(345)"
+```
+
+**Step 3. When the timer ends, stop every reviewer that is still at work.** What such a reviewer has written to
+its REPORT file by then counts as its report. Its part is then cut into two and read again by new reviewers.
+
+**Step 4. Reviewers for the facts about the repository.** What a document says about the repository (names of
+files, commits, numbers, what a script does) is outside rule E5 in the narrow sense, and a reviewer of step 2 is
+told to leave it aside. It is tested by a program where that is possible. Where the owner orders a check of a
+document against the repository, further reviewers are started in the same way, with the same timer, with this
+standing brief, which limits them to commands that only read and to the folder of the project:
+
+<!-- GQ:FILE code/audit/brief_facts.txt -->
+File `code/audit/brief_facts.txt`:
+
+```
+lines    43
+bytes    3554
+sha256   a518ea7d0a00e220b36a9c41710cd82876d0cc3a736501c3bda52b6ec7338e5f
+```
+
+[LEFT OUT OF THIS COPY: a record of 43 lines that the document prints here unchanged (a text of the owner, a file of the repository or the output of a program). A record is not a statement of the document.]
+<!-- GQ:END -->
+
+**Step 5. Keep the records.** For each reviewer the program
+
+```
+python3 code/python/audit_extract.py RECORD AGENT reports/audit/NAME.partK.record.txt
+```
+
+writes the time of the start, the brief, the time of the report or of the stop, the number of seconds, and the
+answer of the reviewer, taken from the record of the session (RECORD is the file of that record, AGENT the name
+that the application gave to the reviewer). The REPORT files that the reviewers wrote themselves stay in
+`reports/audit/` as they are.
+
+**Step 6. Settle the findings.** Every finding is either corrected in the document or answered with the reason why
+the text stands. The list of the findings with what was done about each belongs in the provenance file of the
+document. After the corrections the document is built again (the build gate runs first), and the parts whose text
+was changed in more than wording are read again in the same way.
+
+## 3. What to watch for
+
+1. *The limit holds for every agent,* and it is the task of whoever starts an agent to measure the time. A brief
+   that names the limit is not enough: the first two reviewers of this project did not stop by themselves.
+2. *A reviewer must write as it goes.* A reviewer that composes one long answer at the end loses everything when it
+   is stopped. The standing briefs therefore demand a first block in the REPORT file as soon as the two files are
+   read.
+3. *A reviewer of rule E5 sees the text and the ledger and nothing else.* It must not be given the repository, the
+   provenance files, or any explanation by the author. A reviewer for the facts sees the repository, but not the
+   author's account of how the document was made.
+4. *On the computer of the owner* a reviewer with access to the repository must be told in its brief: to work only
+   inside the folder of the project; never to run the command `wolframscript` or a Wolfram program; to run only
+   commands that read; and never to open the owner's input files at the top of the folder.
+5. *The author does not audit the author's work.* The assistant may reject a finding only with a reason that it
+   writes down next to the finding.
+
+## 4. The programs
+
+The program that cuts a document into parts:
+
+<!-- GQ:FILE code/python/audit_parts.py -->
+File `code/python/audit_parts.py`:
+
+```
+lines    136
+bytes    7856
+sha256   199a02460b920c3cddc4f7cb122896375faafdd2f9f707b37838344f243c0cac
+```
+
+[LEFT OUT OF THIS COPY: a record of 136 lines that the document prints here unchanged (a text of the owner, a file of the repository or the output of a program). A record is not a statement of the document.]
+<!-- GQ:END -->
+
+The program that takes the brief, the times and the report of a reviewer from the record of the session:
+
+<!-- GQ:FILE code/python/audit_extract.py -->
+File `code/python/audit_extract.py`:
+
+```
+lines    118
+bytes    6503
+sha256   0be66d15dab1250c73698467f6c9579af461e41b4c41fbf79839e849cbaf2f38
+```
+
+[LEFT OUT OF THIS COPY: a record of 118 lines that the document prints here unchanged (a text of the owner, a file of the repository or the output of a program). A record is not a statement of the document.]
+<!-- GQ:END -->
+
+The files of this handoff, with their sizes and SHA-256 fingerprints:
+
+<!-- GQ:HASH code/python/audit_parts.py code/python/audit_extract.py code/audit/brief_E5.txt code/audit/brief_facts.txt reports/audit/HANDOFF_GPT_6_2_Sol.parts.txt -->
+[LEFT OUT OF THIS COPY: a record of 10 lines that the document prints here unchanged (a text of the owner, a file of the repository or the output of a program). A record is not a statement of the document.]
+<!-- GQ:END -->

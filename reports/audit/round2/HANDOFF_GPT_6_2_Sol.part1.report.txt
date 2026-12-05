@@ -1,0 +1,106 @@
+REPORT OF THE SEPARATE REVIEWER (rule E5) on HANDOFF_GPT_6_2_Sol.md, part 1 of 7
+Read: TEXT (Sections 0, 1.1, 1.2, 2.1 to 2.7) and LEDGER (14 claims), once each, nothing else.
+General remark: the only square-bracket tag in this part is the example "[HG-16: check P3]" of Section 0. Every other claim
+is named only in round brackets (short forms). The findings are therefore mostly of the kinds (a), (c), (e), (f).
+
+=== BLOCK 1: Sections 0, 1.1, 1.2 ===
+F1. Section 1.2, point 2: "No computation of the repository shows that the forces of the model that it had built give the
+    superfluid of pairs of spin zero that the task requires" -- (a)/(c). A negative statement; none of the claims named in the
+    brackets (HG-31, HG-37, HG-39, HG-44) tests that absence; no checks in two languages; not marked NOT COMPUTED.
+F2. Section 1.2, point 2: "every comparison that was computed went against the pair of spin zero (claims HG-31, HG-37, HG-39
+    and HG-44; Section 2.2)" -- (e). HG-31 itself contains a tie (slow particles: 14.7956 and 14.7956) and a case in which the
+    pair of the project has the larger number (backward, q = -k: 14.8958 against 11.1181 for two like members); HG-31 compares
+    the pair of the project with another pair of spin zero (two like members) and only the part of V_ds. HG-44 is not a
+    comparison of pair states at all. HG-37 and HG-39 hold only with the hard core of the assumption HG-43. "every ... went
+    against the pair of spin zero" says more than the four claims.
+F3. Section 1.2, point 4: "the model of 5 December does not meet the task" -- (a)/(c). A negative statement with no claim name
+    and no check; it rests on "the ruling of the owner" and "the judgment of the assistant"; not marked NOT COMPUTED.
+F4. Section 1.2, point 2 against the Conclusion of Section 2.2 -- (f). Point 2 counts HG-44 among "every comparison that was
+    computed"; the Conclusion says "The comparisons that were computed are those of points 3, 4 and 5" and lists HG-44
+    (point 2) separately, not as a comparison.
+Section 0 and Section 1.1: no finding (conventions, records, statements about the document). The example tag
+    [HG-16: check P3] has an entry, and P3 covers the text of HG-16.
+
+=== BLOCK 2: Sections 2.1, 2.2 ===
+Section 2.1: no finding (text of the task and its reading; records).
+F5. Section 2.2, point 1: "the numbers of the superfluid were computed with the last value, 12 (claim HG-17)" -- (e).
+    HG-17 shows only that the row G_pair of the Rust table holds 12; neither HG-17 nor HG-18 shows that 12 is the LAST value
+    of the recursion. Likewise "through seven values (claim HG-18)": HG-18 names seven rows but does not exclude others.
+F6. Section 2.2, point 3: "Three programs give the coupling that the potential provides to the pair of the project and to a
+    pair of two like members (claim HG-30, Section 7.8)" -- (e)/(b), minor. By the ledger the Rust checks N2, N3 and the
+    Python checks Q1, Q2 test the matrix element M/G_P; only the Wolfram checks F3, F4 give the coupling (G = -M/2 for the
+    pair of the project, G = -M/4 for like members). The step from M to the coupling is in one program only.
+F7. Section 2.2, point 3: "at the Fermi momentum of the benchmark the number for a pair of two like members is the larger
+    one (claim HG-31)" -- (e). HG-31 gives for the pair of the project at the Fermi momentum 3.8633 (right angle), -7.1692
+    (forward) and 14.8958 (backward). The like-member number 11.1181 is larger than the first two only; the backward number
+    of the pair of the project is larger. The short form drops the condition "at a right angle".
+F8. Section 2.2, point 3: "Between two like members the zeugon repels (claim HG-33)" -- (b) for HG-33. Evidence: P3 gives
+    only the isospin factor +1/4; F5 says only that "the density-density term" has the opposite sign between like members;
+    Q4 checks only the density-density factor. F5 names a current-current part for the pair of the project, but no check
+    gives the current-current part, or the sign of the total, between like members. "the zeugon repels" is not covered.
+F9. Section 2.2, point 4: "One member $(+)$ and one member $(-)$ can also have total spin one." -- (a), minor. A statement of
+    physics without a tag (HG-34 implies it, but is named only for "the forces that enter").
+F10. Section 2.2, point 4: "In every case of the tables of the programs the pair of spin one is bound more strongly than the
+    pair of spin zero (claim HG-37, ...)" -- (e), minor. HG-37 says "of its tables" (Rust; K6 is Rust); V6 (Python) checks only
+    that binding energies agree. The point does not say that every one of these cases uses the hard core of assumption
+    HG-43; point 5 then presents the hard core as new ("The programs put a hard core in the place of the cutoff").
+F11. Section 2.2, point 5: "Below a certain radius of the core the state ${}^3{\rm P}_0$ is bound more strongly than the pair
+    of spin one, and above it less strongly (claim HG-39, Section 7.9)." -- (e). HG-39 gives the radius of equal binding only
+    for g_I = 0.5 (1.417) and g_I = 4 (1.473), the sign of the difference only at 0.999999 and 1.000001 times that radius for
+    g_I = 0.5, and single points for g_I = 1 (r_c = 1 and 1.3). It does not show a single crossing for every coupling, nor the
+    order over the whole range below and above. The short form states it in general.
+F12. Section 2.2, Conclusion: "in each of them a state other than the pair of spin zero comes out ahead (claims HG-31, HG-37
+    and HG-39)" -- (e) and (f). For point 3 the same section says "The sum of the forces in that channel was not computed"
+    and "Between two like members the zeugon repels": only the part of V_ds was compared, so no state "comes out ahead".
+    And by point 4 ("Only pairs of spin zero had been compared") the pair of two like members of point 3 is itself a pair of
+    spin zero, not "a state other than the pair of spin zero". HG-31 also has the tie and the backward number (F2, F7).
+F13. Section 2.2, Conclusion: "No computation of the repository shows that the forces of the model give the superfluid of
+    pairs of spin zero." -- (a)/(c), as F1.
+F14. Section 2.2: "The five points below name those claims and add nothing to them." (and Section 0: "the short form asserts
+    nothing beyond it") -- (f). F5, F7, F10, F11 and F12 show that the points add to the claims.
+F15. Section 2.2, opening: "in the model a first symmetry breaking is meant to leave one gauge boson of dark isospin, called
+    the zeugon, without a mass and to give a mass to the other two" -- (d), borderline. Placed among definitions, it states a
+    mass pattern of the model; hedged by "is meant to" and "(Section 7.2 says how far this is computed)"; no claim name.
+
+=== BLOCK 3: Sections 2.3 to 2.7 ===
+F16. Section 2.3: "after point 4 had shown that the premise of the first message was false" -- (a)/(e). The premise is "The
+    forces of the model select the pair of the project only at low density". Calling it false is a statement of physics with
+    no claim name; HG-37 holds only for bound pairs with a hard core in the place of the cutoff (assumption HG-43), so it does
+    not show what the forces of the model, with its own cutoff, select.
+F17. Section 2.5, point 1: "when it had concluded that the first potential cannot supply dark energy" -- (a)/(c). A negative
+    statement of physics with no claim name and no check; "(Section 7.6 says what that conclusion rests on)" names no claim;
+    reported as a conclusion of the assistant but not marked NOT COMPUTED.
+F18. Section 2.5, point 2: "and so the recursion had never tested the model" -- (c), borderline (it may count as a statement
+    about what a program does). A negative statement without checks.
+Sections 2.4, 2.6, 2.7: no finding (records; statements about the work, times, commits; rules).
+
+=== BLOCK 4: LEDGER entries, part by part (b), and negatives (c) ===
+L1. HG-44: status COMPUTED, but no check; the evidence is two numbers from two different tables (modes/results_rust.tsv,
+    row "III. largest G_zeugon for any g_I ...: 1/(2 dn/dmu)", and superfluid/results_rust.tsv, row G_pair). Nothing shows
+    that G_zeugon and G_pair are the same quantity in the same normalization, so the comparison "is smaller than" itself is
+    not tested. -- (b)
+L2. HG-18: the parts "with the gap by the three methods" and "its last column" have no evidence; only the column
+    all_three_above_1e-4 and one cell of the column G_pair are named. -- (b)
+L3. HG-17: mu_N = 0.6 and G_pair = 12 are shown only for the Rust table; for "the Python program and the Wolfram program print
+    the same value" nothing shows that those programs used the same interaction (same mu_N and G_pair). -- (b)
+L4. HG-33: see F8 (only the density-density part and the isospin factor are tested; "repels" is about the whole). -- (b)
+L5. HG-30: see F6 (Rust and Python test M, not the coupling). -- (b), minor
+L6. HG-36: that 2(1+sin^2) is the strength "for spin zero" rests on U7's reference to check F7, which the entry does not
+    cite (W6 has the spin-zero form but is cited only in HG-35). -- (b), minor
+(c) in the ledger: no claim of the 14 is negative in its own words. The implied "the same in all four spin states" (HG-34)
+    has Wolfram, Python and Rust; the equal slow-particle numbers of HG-31 have Rust and Python. No finding.
+
+SUMMARY BY CATEGORY
+(a): F1, F3, F9, F13, F16, F17
+(b): F8/L4, L1, L2, L3, F6/L5, L6
+(c): F1, F3, F13, F17, F18 (borderline)
+(d): F15 (borderline); no text marked NOT COMPUTED in this part, so no other (d)
+(e): F2, F5, F6, F7, F10, F11, F12, F16
+(f): F4, F12, F14
+
+Claims examined and found fully covered (their own text against their evidence): HG-16, HG-28, HG-31, HG-34, HG-35, HG-37,
+HG-39, HG-43 (ASSUMED, stated as an assumption in Section 2.2 point 5). Note: HG-31, HG-37, HG-39 are covered as claims, but
+their short forms in this part say more (F2, F7, F10, F11, F12).
+Claims examined and NOT fully covered: HG-17 (L3), HG-18 (L2), HG-30 (L5, minor), HG-33 (L4), HG-36 (L6, minor), HG-44 (L1).
+Claims for which there was no time: none.
+END OF REPORT

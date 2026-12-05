@@ -1,0 +1,55 @@
+REPORT OF THE SEPARATE REVIEWER (rule E5) on HANDOFF_GPT_6_2_Sol.md, part 6 of 7
+Read: TEXT (Sections 8.1 to 8.4, 9, 10) and LEDGER (22 claims) once, completely. Nothing else read.
+
+=== Section 8.1 ===
+No finding in (a)-(f): the text is about programs and the inventory table; outside the audit.
+
+=== Section 8.2 ===
+- 8.2, "The coupling to gravity (Section 7.5) was derived for the model of 5 December; its formulas contain the fields of that model, and for a new model they have to be derived again." -- (a), weak: a statement about the content of the formulas of Section 7.5 (model dependence), no tag. May be read as a statement about how the work was made.
+
+=== Section 8.3 ===
+- 8.3 item 2, "NOT COMPUTED: ... why the forces of short range might bind less for particles of any speed than the treatment for slow particles suggests: an identity for the divergence of the axial current might limit the part of the force of the heavy bosons that grows with the square of the transferred momentum." -- (d): the hedged idea presupposes as facts (i) that the force of the heavy bosons has a part that grows with the square of the transferred momentum, (ii) that an identity for the divergence of the axial current exists, (iii) that the slow-particle treatment shows binding by the short-range forces. None of these carries a tag.
+- 8.3 item 4, "is a function of $\vec k+\vec k'$" [HG-41] -- (c): this says the force does not depend on k-k' separately (a "without influence" statement). The entry names only J4, in Python; no second language.
+- 8.3 item 4, J4 "says" "verified largest deviation 2.81e-06 ... (deviation at the lower speed)" -- (b), weak: the check is numerical with a deviation of order 1e-6 at a finite speed; the text states the dependence on k+k' and the signs as exact for slow particles. The entry shows no limit or extrapolation to zero speed.
+- 8.3 item 4, "NOT COMPUTED: a part of this force of first order in the speed, which would connect even wave functions with odd ones." -- (d): marked NOT COMPUTED but asserts that such a first-order part exists and that it couples even to odd wave functions. No tag for either.
+- 8.3 item 5, "The number that the documents call the mass of the heavy bosons (claim HG-14)" -- (e): HG-14 gives two numbers, f(m_star) = 0.0688227 and m_Y/g_I = 0.0683523 (a ratio to the coupling, not a mass). Its entry says nothing about a one-loop approximation, which the short form attaches to it ("one loop for the first").
+- 8.3 item 5, "the pairing strength from the exchange of the zeugon (claim HG-28) ... a static and screened exchange for the second" -- (e): HG-28's text and evidence (rows of results_rust.tsv, zeugon_rust.tsv, results_python.tsv) say nothing about a static and screened exchange.
+- 8.3 item 5, "the masses of the collective modes (claim HG-23)" -- (e), weak: HG-23 gives the squared masses of three kinds of modes, and only "for the second potential". The short form says "the collective modes" with no restriction. A8 also lists two Goldstone modes, which HG-23 does not contain.
+- 8.3 items 1, 3, 6, 7, 8: no finding. Item 1 describes a program, and the rest are hedged or about documents.
+
+=== Section 8.4 ===
+- 8.4, "The condensate that the forces of the model produce, in any pair channel" -- (a), weak: the phrase presupposes that the forces of the model produce a condensate. No tag, and not in NOT COMPUTED form (the heading "Not done at all" is not the marker).
+
+=== Section 9 ===
+- 9, incident 10, "The sentence that the forces select the pair of the project at low density ...; claim HG-37 contradicts it" -- (e): HG-37 is about the binding energies of two-body bound states (spin one, central force alone, bound more strongly than spin zero; the tensor force increases the binding), "for every gauge coupling and every radius of the hard core of its tables". It says nothing about density or about which pair the forces select. So the short form claims a negative physics result (the forces do not select the pair of the project at low density) that the claim does not contain. The step from binding energy to selection at low density is not covered by K6 or V6.
+- 9, incident 13, "and although every comparison that was computed went against the pair of spin zero" -- (a): a physics result in plain words (every computed comparison disfavours spin zero) with no tag and no claim named in round brackets.
+- 9, incident 9, "the coupling of claim HG-30 contradicts it": covered. F3 says "not zero" (Wolfram), and N2, Q1 confirm the formula in Rust and Python. No finding.
+- 9, incident 5, "(first taken from memory; the checked form is claim HG-19)": consistent with HG-19 (T4, T5). No finding.
+- 9, incident 6, "(the computed number is the first one of claim HG-27)": consistent (0.0155133). No finding.
+- All other incident text is about how the work was done; outside the audit.
+- (f) in Sections 8 and 9: no contradiction found.
+
+=== Section 10 ===
+- 10, definitions, "$S$ (a $2\times2$ matrix of determinant 1, a change of representation; in the documents it is $S_{\rm Lord}$)" -- (d), with a possible (f): this is given as a definition of Lord's own letter, but it asserts a fact about Lord's paper (that his S is unimodular), with no citation or page. HG-61 says Lord's text at (4.2) allows any linearly independent Hermitian set, and its check S4-2 calls determinant one a "Needed restriction". So "determinant 1" may be the project's restriction, not Lord's definition.
+- 10 item 2, HG-50 "$\gamma^\mu_{\rm Lord}=\gamma^\mu_{\rm LL}$ and $\gamma^5_{\rm Lord}=-\gamma^{\rm ch}_{\rm LL}$" -- (c), strict reading ("the same"): an identity with only D5, in Wolfram. No second language.
+- 10 item 3, HG-51 "=", "equals Lord's $(S_{\rm Lord}^\dagger)^{-1}$" -- (c), strict: identities with only D2, D3, D7 (Wolfram). Also (b), weak: "the turning of the canonical frame of M31": D3 says only "the canonical frame"; "of M31" is not in the check's words.
+- 10 item 3, HG-52 "His spinor connection is minus the spinor connection of the project" -- (c), strict: an identity with only C0 (Wolfram).
+- 10 item 4, HG-55 "the Wolfram check gives `a_abc -> ...`" -- (c), strict: the corrected law (4.16) is an exact identity (zero residual) resting on S4-9 alone, in Wolfram. No Rust check exists for (4.16).
+- 10 item 4, HG-58 "Equation (4.38) is printed with the free index $\mu$ on its left side and $\rho$ on its right side" -- (b): a statement about the content of Lord's paper, with status COMPUTED. S4-23 only records the typo; it cannot test what is printed, and no page is cited. The ledger's verdict label "FAILS as printed; holds after correction" does not match a "says" that shows no test. One language.
+- 10 item 4, HG-61 "The text at (4.2) allows any linearly independent set of Hermitian matrices as local Pauli matrices." -- (b): a statement about Lord's text, with status COMPUTED. S4-2 and R1 restate it but do not test it, and no page is cited. The rest of HG-61 is covered in Rust and Wolfram.
+- 10 item 4, HG-62 "(4.30), (4.31)" -- (b), weak: R5 tests (4.31) only, so (4.30) rests on Wolfram alone.
+- 10 item 4, HG-57 "(4.21) to (4.23)" -- (b), weak: R11 tests (4.23) only.
+- 10 item 4, HG-59 "the spinor curvature of (4.47), (4.48)" -- (b), weak: R17 tests (4.48) only. The negative "no such k" is in Wolfram (S4-31) and Rust (R17, best k 0.492588 with residual 7.10e-2), so (c) is satisfied.
+- 10 item 4, HG-54 "with the transformed `gamma_bc`" -- (b), weak: only S4-16 states the transformed gamma_bc; R7 does not.
+- 10 item 4, HG-60 "fails as printed and holds with the opposite sign" -- (b), weak: the S4-30 "says" gives only the corrected form, "exact at x = 0", and states neither the printed form nor its failure. So "fails as printed" rests on R14 (Rust) and the verdict label alone.
+- 10 item 4, general, applies to HG-53, HG-54, HG-55, HG-56, HG-57, HG-59, HG-60, HG-62 -- (b), weak: the parts that say what Lord printed ("where $1/g$ and `S d_a S^-1` are printed", "printed are $g$ and $\tfrac12$", "(4.48) is printed with $\tfrac12$", "the printed term has the opposite sign ...") rest on the checks' own transcriptions of the paper. The ledger gives no page of Lord's paper for them.
+- 10 item 5, "The result of the project on torsion is claim HG-19": no finding.
+
+=== Categories with no finding ===
+(f): no definite contradiction found. The only tension (Lord's S as determinant 1 against HG-61 / S4-2) is reported under (d) above.
+
+=== Claims examined and found fully covered ===
+HG-49 (cited, pages 433 and 434); HG-53 and HG-56 (Rust and Wolfram; only the general weak note on printed forms applies); HG-19; HG-27; HG-30; HG-14, HG-23, HG-28 and HG-37 as claims (their short forms in this part have (e) findings above).
+Covered in content but with findings above: HG-41, HG-50, HG-51, HG-52, HG-54, HG-55, HG-57, HG-58, HG-59, HG-60, HG-61, HG-62.
+Claims for which there was no time: none. All 22 were examined.
+END OF REPORT

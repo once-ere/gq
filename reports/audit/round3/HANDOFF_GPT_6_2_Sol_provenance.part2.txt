@@ -1,0 +1,404 @@
+PART 2 OF 2 of the document HANDOFF_GPT_6_2_Sol_provenance.md, as it is printed (for the separate reviewers of hard rule E5 of PROJECT gq).
+Written by code/python/audit_parts.py. Long records and the rows of inventory tables are left out; each such place is marked.
+==============================================================================================================
+## 9. The times of Section 2.6 of the handoff, and their sources
+
+| time (UTC, 5 December 2026) | event | source |
+|:--|:--|:--|
+| 13:45:09 | the stop order is written and put into the queue of the session | the record of the session: the time of the message and the entry "enqueue" of that second |
+| 13:46:58 | the assistant starts the run of all programs | the record of the session: the command of the assistant |
+| 13:47:00 to 13:52:07 | the 41 programs run | `reports/runs/RUNS.tsv`: first program started 13:47:00, last one started 13:52:06 and ran 1 second |
+| 13:48 to 13:54 | the assistant writes on the unfinished program and runs it twice | the record of the session: the commands of the assistant; the time 13:54:00 of the three output tables in the folder |
+| 13:54:20 | commit c67f7e5 | the history of the repository |
+| 13:55:38 | a list of stages that still shows new work | the thread |
+| 13:56:15 | the owner asks for the status | the record of the session |
+| 13:56:41 | the stop order is delivered to the assistant | the record of the session: the entries "dequeue" of 13:56:41 and 13:56:44 |
+| 13:59:31 | the owner repeats the order | the record of the session |
+| 14:01:02 | the assistant answers that the stages are stopped | the thread |
+
+From 13:45:09 to 13:56:41 are 11 minutes and 32 seconds. That the assistant ran no program and changed no document
+after 13:56:41 except for the handoff was verified by listing every action of the assistant in the record of the
+session between 13:44 and 14:06 UTC: after the list of stages of 13:55:38 the next action is the answer of 14:01:02.
+
+## 10. The letters of the mathematics (rule C6)
+
+Rule C6 demands one meaning for one symbol. The program `code/python/manuscript_symbols.py` of the repository lists
+every letter of the mathematics of a document. It has a fixed list of the documents that it reads; so that it did
+not have to be changed and all programs run again, its functions were called directly for the handoff:
+
+[LEFT OUT OF THIS COPY: a record of 9 lines that the document prints here unchanged (a text of the owner, a file of the repository or the output of a program). A record is not a statement of the document.]
+
+The assistant read the list of each version. For version 1 two uses of letters were removed after the first reading
+(the Greek word of item [3] had been set as mathematics; the total spin had been written with the letter that Lord's
+paper uses for a matrix). What remains are the letters of the registry of the project, and the letters of Lord's
+own print in Section 10 of the handoff, which the rule of the project allows where a printed formula of his paper is
+named. The table of the symbols in Section 15 of the handoff was shortened for version 3 to the symbols that the
+file still uses; version 4 added the letters of the new claims (among them $\mathsf R$ for a rotation matrix and the
+sans-serif $\mathsf A$ and $\mathsf t$ for an element of ${\rm SL}(2,\mathbb C)$ and a translation, chosen so that no
+letter of the registry is used twice). The list as it stands:
+
+<!-- GQ:FILE reports/symbols/HANDOFF_GPT_6_2_Sol.txt -->
+File `reports/symbols/HANDOFF_GPT_6_2_Sol.txt`:
+
+```
+lines    127
+bytes    7031
+sha256   bdd3e99f2b609244e548c8185eba481724eb9acb1b9098e1926f7de2a20a7325
+```
+
+[LEFT OUT OF THIS COPY: a record of 127 lines that the document prints here unchanged (a text of the owner, a file of the repository or the output of a program). A record is not a statement of the document.]
+<!-- GQ:END -->
+
+## 11. The tools
+
+<!-- GQ:TOOLS -->
+[LEFT OUT OF THIS COPY: a record of 27 lines that the document prints here unchanged (a text of the owner, a file of the repository or the output of a program). A record is not a statement of the document.]
+<!-- GQ:END -->
+
+## 12. The build, and what was looked at
+
+The commands (from the top folder of the repository):
+
+```
+git ls-files | wc -l
+git log --oneline | wc -l
+python3 code/python/handoff_assemble.py HANDOFF_GPT_6_2_Sol.md
+python3 code/python/handoff_ledger.py HANDOFF_GPT_6_2_Sol.md
+code/scripts/build_doc.sh HANDOFF_GPT_6_2_Sol.md HANDOFF_GPT_6_2_Sol_provenance.md
+python3 code/python/handoff_check.py
+```
+
+The script `build_doc.sh` fills the marked blocks, runs the build gate, turns the text that the gate writes into
+LaTeX and compiles it under the time limit of 360 seconds; each build took a few seconds. The page count of
+each build is printed by the script; the build of version 4 that was committed had 56 pages and four warnings of
+lines that are a few points too wide, all of them in tables of file names. The assistant looked at the pages of
+Sections 0 to 2, 7 and 16 of the PDF as images after the last build.
+
+Neither a program that computes a result of the project nor any Wolfram program was run for the handoff. The
+program that lists the letters of the documents (`manuscript_symbols.py`, one of the 41 programs of the repository)
+was run twice in full for version 1, before the assistant saw that it reads a fixed list of documents (Section 10);
+those runs left every tracked file as it was, and the recorded execution of that program of 13:52 UTC stands as
+it was in the execution records.
+
+## 13. What was changed in other files together with the handoff
+
+1. `HANDOFF.md`, the earlier handoff file: version 9 (in the commit of version 1 of the handoff). A new Section 0
+   says that the owner stopped the work and why; its Section 5.6 and item 9 of its Section 8 are marked as
+   withdrawn.
+2. `TASK_RECORD.md`, the task record: versions 9 and 10 (a new first row of its status table, the decisions 26 to
+   29, and a mark at item 6 of its open questions, which the owner has answered).
+3. The unfinished program `code/rust/pair_cutoff` and its three output tables were added to the repository, so that
+   nothing that exists is hidden. They are used by none of the documents.
+4. The provenance note D5 (`provenance/deviations/`), with version 2.
+5. For version 3: the build gate `code/python/claims_gate.py` and the ledger `claims/LEDGER.tsv`; the list
+   `claims/LEGACY.txt` of the documents that were written before the rules E1 to E6 and are frozen (among them the
+   two records of points 1 and 2 and the notes D1 to D5); the scripts `build_doc.sh` and `build_all.sh`, which now run
+   the gate before every build; the folder `reports/audit/` with the reports of the reviewer.
+6. Outside the repository: lines in the local list of ignored files of the folder, so that the PDF files of the
+   handoff and of the rule file at the top of the folder can be committed; and, by the owner's message 13, copies of
+   the PDF files that the assistant has offered him in his folder `download/2/`.
+7. For version 4: the gate learned a new test (a text in code font in a claim must stand in its evidence) and
+   counts a number that two programs print as evidence in two languages; the checking program grew from nine to
+   fifteen checks; the build scripts `build_doc.sh` and `build_rules_file.sh` send the kill signal 10 seconds after
+   the stop signal, like the other scripts; the script `build_manuscript.sh` refuses to build the frozen manuscript;
+   the programs `audit_parts.py` and `audit_extract.py` and the two standing briefs of the reviewers were written;
+   the notes T3 and HANDOFF_T3 were written (incident 18 of the handoff); and the instructions for the owner on the
+   use of the handoff, with their provenance file, the text of the first message and the script
+   `check_turnover.sh`, were written in the same commit.
+8. One fault of handling: while testing the assembling program the assistant let it write one file into the
+   temporary folder of the system, outside the folder of the project. It deleted that file at once. Nothing else
+   outside the folder of the project and the assistant's own scratch folder was written.
+
+## 14. Limits
+
+1. The record of the session is outside the repository, and only the application and the assistant can read it.
+   What was taken from it is kept in the two data files of Section 4. That these agree with what the owner wrote can
+   be confirmed by him alone.
+2. The handoff contains the messages of the owner that reached the assistant, and those that stood in the chat of
+   the project when the assistant last read it (the time is printed in Section 3.2 of the handoff). A message that he wrote to the coordinator later, and
+   that was left there, is missing from it. Whether he has written about the project in any other place is unknown
+   to the assistant.
+3. The messages of the assistant that Section 2.3 of the handoff quotes were copied by hand from the thread; no
+   program compares them.
+4. The claims of the handoff are claims about the stopped model, with the evidence that its programs recorded
+   before the handoff. The assistant matched each sentence to the checks whose recorded descriptions cover it and
+   to the rows of the tables; it ran none of those programs again. Section 8 says what the reviewers found in that
+   matching, and what was done.
+5. Section 2.5 of the handoff is the assistant's own account of its conduct. The owner judges it otherwise, and his
+   judgment is printed in the handoff in his words (message 12).
+6. Sections 3.4 and 12 of the handoff contain observations and ideas of the assistant; the ideas of Section 12 are
+   marked NOT COMPUTED there.
+7. The build gate finds formulas, numbers and certain wordings outside the marks, and it tests that numbers and
+   quoted texts stand in the evidence. It cannot tell whether the words of a claim say exactly what a check tests;
+   the reviewers of Section 8 are the safeguard against that, and their two readings show how much it is needed.
+8. The times are those of the records. They depend on the clocks of the computer and of the application.
+
+## 15. What the versions 2 to 4 changed
+
+**Version 2** (commit e5059aa, 14:45 UTC). Version 1 of the handoff (commit e2fad89, 14:38:54 UTC) said in its Section 0
+that it contains every later message of the owner word for word, and version 1 of this file said that the assistant
+knew of none that had failed to reach it. Neither sentence had been checked against the chat of the project. One
+minute after the commit the assistant read that chat in full and found six messages of the owner that had been
+left there. Version 2 printed them, recorded the incident (number 15 of Section 9 of the handoff; provenance note
+D5), and added the check H8.
+
+**Version 3.** With his messages 14 to 16 the owner made the rules E1 to E6 and adopted the HARD RULES in the form
+of sections A to E. Version 3 prints these rules (Section 1.1) and names the rules by their new names. It is
+itself written under the rules E1 to E6: Sections 7 and 10, which version 2 had taken over from the earlier handoff
+file with no names of checks, were written anew as claims with rows in the ledger, shorter than before; statements
+that no check supports are marked NOT COMPUTED or were left out; the build gate was written and run; and a separate
+reviewer read the result. Version 3 also prints the owner's messages 14 to 16 and two more messages of his from the
+chat (G and H).
+
+**Version 4.** Version 3 was pushed before it had been read by a reviewer (commit fcea655). With message 17 the owner
+ordered that the handoff be checked and that all problems be fixed. Version 4 is the result of two readings by
+separate reviewers (Section 8), of five new checks by program (H10 to H14, Section 6; H15 came with the second
+reading), and of the corrections that followed: every claim of Sections 5.3, 7, 8.3 and 10 was cut back to what its
+checks and the rows of its tables record, and its numbers were taken from every table that prints them; statements
+with a check in one language only that deny something or give something the value nought were marked NOT COMPUTED;
+the summaries of Sections 1.2, 2.2 and 7.10 were rewritten so that they say no more than the claims they name; the
+ideas of Sections 7.11 and 12 were written as questions; five facts about the repository were corrected; the order
+of message 17 was added as message 17; and incidents 16 to 18 were added.
+
+## Appendix: the reports of the reviewers, word for word
+
+Each report is the file that the reviewer wrote. The parts of the text that the reports name are the parts of
+version 4 before the corrections of the second and third readings.
+
+**First reading, part 1 (Sections 0 to 2):**
+
+<!-- GQ:FILE reports/audit/HANDOFF_GPT_6_2_Sol.part1.report.txt -->
+File `reports/audit/HANDOFF_GPT_6_2_Sol.part1.report.txt`:
+
+```
+lines    83
+bytes    7301
+sha256   fcce89c62aa5b1ee43ca52ba59db8c5e65f27ff5150e8586daa688ce4744971f
+```
+
+[LEFT OUT OF THIS COPY: a record of 83 lines that the document prints here unchanged (a text of the owner, a file of the repository or the output of a program). A record is not a statement of the document.]
+<!-- GQ:END -->
+
+**First reading, part 2 (Sections 3 and 4):**
+
+<!-- GQ:FILE reports/audit/HANDOFF_GPT_6_2_Sol.part2.report.txt -->
+File `reports/audit/HANDOFF_GPT_6_2_Sol.part2.report.txt`:
+
+```
+lines    104
+bytes    8308
+sha256   a1212c7c544c13c48da95013620f1987b01c945533d92edda0db2821967203fe
+```
+
+[LEFT OUT OF THIS COPY: a record of 104 lines that the document prints here unchanged (a text of the owner, a file of the repository or the output of a program). A record is not a statement of the document.]
+<!-- GQ:END -->
+
+**First reading, part 3 (Sections 5 and 6):**
+
+<!-- GQ:FILE reports/audit/HANDOFF_GPT_6_2_Sol.part3.report.txt -->
+File `reports/audit/HANDOFF_GPT_6_2_Sol.part3.report.txt`:
+
+```
+lines    70
+bytes    4998
+sha256   b84198db9d8de7923e8f23a8c5aac90a78d84d69428924ec44656f13c4b8ddbd
+```
+
+[LEFT OUT OF THIS COPY: a record of 70 lines that the document prints here unchanged (a text of the owner, a file of the repository or the output of a program). A record is not a statement of the document.]
+<!-- GQ:END -->
+
+**First reading, part 4 (Sections 7.1 to 7.7):**
+
+<!-- GQ:FILE reports/audit/HANDOFF_GPT_6_2_Sol.part4.report.txt -->
+File `reports/audit/HANDOFF_GPT_6_2_Sol.part4.report.txt`:
+
+```
+lines    37
+bytes    6786
+sha256   4a34755e2b792c5d691db248792db6e8aa6e25f47024f13523aedb1c26d515f2
+```
+
+[LEFT OUT OF THIS COPY: a record of 37 lines that the document prints here unchanged (a text of the owner, a file of the repository or the output of a program). A record is not a statement of the document.]
+<!-- GQ:END -->
+
+**First reading, part 5 (Sections 7.8 to 7.11):**
+
+<!-- GQ:FILE reports/audit/HANDOFF_GPT_6_2_Sol.part5.report.txt -->
+File `reports/audit/HANDOFF_GPT_6_2_Sol.part5.report.txt`:
+
+```
+lines    105
+bytes    9204
+sha256   0b1d4e2b9637c15c753ec7db47cc300dc8253aad7c276bd86f6e6fd96e5a75d4
+```
+
+[LEFT OUT OF THIS COPY: a record of 105 lines that the document prints here unchanged (a text of the owner, a file of the repository or the output of a program). A record is not a statement of the document.]
+<!-- GQ:END -->
+
+**First reading, part 6 (Sections 8 to 10):**
+
+<!-- GQ:FILE reports/audit/HANDOFF_GPT_6_2_Sol.part6.report.txt -->
+File `reports/audit/HANDOFF_GPT_6_2_Sol.part6.report.txt`:
+
+```
+lines    56
+bytes    8933
+sha256   87974bdf222818e7869b4b79862efbc050fdb8cdc0ce77af07a9b51d91f58d3d
+```
+
+[LEFT OUT OF THIS COPY: a record of 56 lines that the document prints here unchanged (a text of the owner, a file of the repository or the output of a program). A record is not a statement of the document.]
+<!-- GQ:END -->
+
+**First reading, part 7 (Sections 11 to 16):**
+
+<!-- GQ:FILE reports/audit/HANDOFF_GPT_6_2_Sol.part7.report.txt -->
+File `reports/audit/HANDOFF_GPT_6_2_Sol.part7.report.txt`:
+
+```
+lines    135
+bytes    11772
+sha256   74fb00ff40c709465b38f570a956d2be4c94da76468b78180f7362b13bf81967
+```
+
+[LEFT OUT OF THIS COPY: a record of 135 lines that the document prints here unchanged (a text of the owner, a file of the repository or the output of a program). A record is not a statement of the document.]
+<!-- GQ:END -->
+
+**First reading, facts A (Section 4):**
+
+<!-- GQ:FILE reports/audit/HANDOFF_GPT_6_2_Sol.factsA.report.txt -->
+File `reports/audit/HANDOFF_GPT_6_2_Sol.factsA.report.txt`:
+
+```
+lines    79
+bytes    6949
+sha256   13d9c4dc785ffbaa51a7dd27f1b6016ccb2b63abb7ace6569d11816af6cd3e4d
+```
+
+[LEFT OUT OF THIS COPY: a record of 79 lines that the document prints here unchanged (a text of the owner, a file of the repository or the output of a program). A record is not a statement of the document.]
+<!-- GQ:END -->
+
+**First reading, facts B (Sections 5 and 6):**
+
+<!-- GQ:FILE reports/audit/HANDOFF_GPT_6_2_Sol.factsB.report.txt -->
+File `reports/audit/HANDOFF_GPT_6_2_Sol.factsB.report.txt`:
+
+```
+lines    76
+bytes    13087
+sha256   1c6f93c743cbe33580139067701f5f53e6c49ef8f77b5f714594567be39f4fc8
+```
+
+[LEFT OUT OF THIS COPY: a record of 76 lines that the document prints here unchanged (a text of the owner, a file of the repository or the output of a program). A record is not a statement of the document.]
+<!-- GQ:END -->
+
+**First reading, facts C (Sections 14 and 16):**
+
+<!-- GQ:FILE reports/audit/HANDOFF_GPT_6_2_Sol.factsC.report.txt -->
+File `reports/audit/HANDOFF_GPT_6_2_Sol.factsC.report.txt`:
+
+```
+lines    67
+bytes    5878
+sha256   0b62efaca89a67668557b44a6439b98b75f6f4891af8be0498833654bda06e05
+```
+
+[LEFT OUT OF THIS COPY: a record of 67 lines that the document prints here unchanged (a text of the owner, a file of the repository or the output of a program). A record is not a statement of the document.]
+<!-- GQ:END -->
+
+**Second reading, part 1:**
+
+<!-- GQ:FILE reports/audit/round2/HANDOFF_GPT_6_2_Sol.part1.report.txt -->
+File `reports/audit/round2/HANDOFF_GPT_6_2_Sol.part1.report.txt`:
+
+```
+lines    106
+bytes    10168
+sha256   715e0a37b63e9398c0b7cac0e52005d0b3a42f333935fda29c1265afb84a9418
+```
+
+[LEFT OUT OF THIS COPY: a record of 106 lines that the document prints here unchanged (a text of the owner, a file of the repository or the output of a program). A record is not a statement of the document.]
+<!-- GQ:END -->
+
+**Second reading, part 2:**
+
+<!-- GQ:FILE reports/audit/round2/HANDOFF_GPT_6_2_Sol.part2.report.txt -->
+File `reports/audit/round2/HANDOFF_GPT_6_2_Sol.part2.report.txt`:
+
+```
+lines    44
+bytes    6927
+sha256   972e26af5f048d38f5c324bcd82441e051f02fc7be0a28bb512b035ea1364075
+```
+
+[LEFT OUT OF THIS COPY: a record of 44 lines that the document prints here unchanged (a text of the owner, a file of the repository or the output of a program). A record is not a statement of the document.]
+<!-- GQ:END -->
+
+**Second reading, part 3:**
+
+<!-- GQ:FILE reports/audit/round2/HANDOFF_GPT_6_2_Sol.part3.report.txt -->
+File `reports/audit/round2/HANDOFF_GPT_6_2_Sol.part3.report.txt`:
+
+```
+lines    68
+bytes    5793
+sha256   0713577c7c11685a92e6560bfed330481eebb50fcd851c70fad77fc60d310ad2
+```
+
+[LEFT OUT OF THIS COPY: a record of 68 lines that the document prints here unchanged (a text of the owner, a file of the repository or the output of a program). A record is not a statement of the document.]
+<!-- GQ:END -->
+
+**Second reading, part 4:**
+
+<!-- GQ:FILE reports/audit/round2/HANDOFF_GPT_6_2_Sol.part4.report.txt -->
+File `reports/audit/round2/HANDOFF_GPT_6_2_Sol.part4.report.txt`:
+
+```
+lines    57
+bytes    8604
+sha256   884b3afe257e8d851805d3a80f21bdfcc2a6d0a123c2701f065d2cd0e441cecf
+```
+
+[LEFT OUT OF THIS COPY: a record of 57 lines that the document prints here unchanged (a text of the owner, a file of the repository or the output of a program). A record is not a statement of the document.]
+<!-- GQ:END -->
+
+**Second reading, part 5:**
+
+<!-- GQ:FILE reports/audit/round2/HANDOFF_GPT_6_2_Sol.part5.report.txt -->
+File `reports/audit/round2/HANDOFF_GPT_6_2_Sol.part5.report.txt`:
+
+```
+lines    34
+bytes    5887
+sha256   cbbf94649eda0bccc9fb910cf6d54c2ba6a19ddfa0b502415003e78feaaf4aa3
+```
+
+[LEFT OUT OF THIS COPY: a record of 34 lines that the document prints here unchanged (a text of the owner, a file of the repository or the output of a program). A record is not a statement of the document.]
+<!-- GQ:END -->
+
+**Second reading, part 6:**
+
+<!-- GQ:FILE reports/audit/round2/HANDOFF_GPT_6_2_Sol.part6.report.txt -->
+File `reports/audit/round2/HANDOFF_GPT_6_2_Sol.part6.report.txt`:
+
+```
+lines    55
+bytes    8945
+sha256   ebeba816f82c18ea4041313699d8ee6445a906cbefebeca95f2f6bd1d2674939
+```
+
+[LEFT OUT OF THIS COPY: a record of 55 lines that the document prints here unchanged (a text of the owner, a file of the repository or the output of a program). A record is not a statement of the document.]
+<!-- GQ:END -->
+
+**Second reading, part 7:**
+
+<!-- GQ:FILE reports/audit/round2/HANDOFF_GPT_6_2_Sol.part7.report.txt -->
+File `reports/audit/round2/HANDOFF_GPT_6_2_Sol.part7.report.txt`:
+
+```
+lines    55
+bytes    8244
+sha256   a0f42849e94fa7dd1d9e9be25edce6586eec926bdf1cda57be7758a111bb5d0d
+```
+
+[LEFT OUT OF THIS COPY: a record of 55 lines that the document prints here unchanged (a text of the owner, a file of the repository or the output of a program). A record is not a statement of the document.]
+<!-- GQ:END -->

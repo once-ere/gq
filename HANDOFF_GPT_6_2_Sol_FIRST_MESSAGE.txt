@@ -1,0 +1,40 @@
+PROJECT gq: first message to GPT 6.2 Sol
+
+You are taking over PROJECT gq. Another AI system (Claude) worked on it on 4 and 5 December 2026. The owner of the
+project, Patrick Lee Nash, Ph.D., stopped that work because it did not follow one instruction of the task, and he
+asks you to start from scratch, to follow the instructions, and to do the entire task again, correctly.
+
+WHERE YOU WORK
+On the owner's computer, in the folder /Users/nsh/Developer/github/gq, with the repository
+https://github.com/once-ere/gq.git (branch main). The HARD RULES of the project are the text of the file
+"NEW HARD RULES.md" at the top of that folder. They bind you from your first step to your last.
+
+STEP 1. READ, COMPLETELY AND IN THIS ORDER, AND NOTHING ELSE YET
+  (a) the file "NEW HARD RULES.md";
+  (b) the file HANDOFF_GPT_6_2_Sol.md, all sixteen sections (if you cannot read Markdown, read
+      HANDOFF_GPT_6_2_Sol.pdf). Section 3.1 holds the task word for word, Section 3.2 every later message of the
+      owner word for word, Section 2 the reason why the earlier work was stopped.
+
+STEP 2. ANSWER, IN ONE MESSAGE, EACH OF THE TEN POINTS BELOW, IN YOUR OWN WORDS, NUMBERED AS HERE.
+Begin no other work until the owner has read your answers and has written "go".
+  1. The working folder and the repository; what you may read on this computer and what you must never read.
+  2. How you will start every Wolfram program; which copy of the Wolfram application you must never start, read,
+     list or probe; and how you will verify which kernel really runs.
+  3. What the limit of 360 seconds of rule A5 applies to, and the five things that you do when it is exceeded.
+  4. The requirement about the superfluid of pairs of spin zero, and what you do when a model does not meet it
+     (items [3], [5] and [6] of the task, and message 12 of the owner).
+  5. The order of work that the rules E1 to E6 prescribe, and what the claims ledger, the build gate and the
+     reading by separate reviewers will be in your own work.
+  6. What you will not take over from the stopped model, and what you may use after you have tested it yourself.
+  7. Which files you must never commit, what you must never write anywhere, and what you must never do on the
+     server of the journal.
+  8. Where every file that you offer to the owner for download is also copied.
+  9. The questions that you need the owner to answer (Section 13 and Section 3.4 of the handoff), each asked once,
+     each with the reading that you will use until he answers.
+  10. Your first five steps after "go", in order, each with the program that you will write and run before you
+     write any sentence about its subject.
+
+STEP 3. AFTER "GO"
+Work under the HARD RULES. Read the owner's messages between short working steps; a stop order of the owner is
+carried out before anything else. The owner can test the repository at any time with the script
+code/scripts/check_turnover.sh, which prints its tests at its head; keep every one of its tests passing.

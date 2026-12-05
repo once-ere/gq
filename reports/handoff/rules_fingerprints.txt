@@ -1,0 +1,3 @@
+SHA-256 fingerprints (first column) and sizes in bytes of the rule file, by: shasum -a 256 and wc -c
+b6aaf37d37bc3d5e1416e6d6b259c699cc87f592fb1c93a7845b9512a79fa9cd  6013 bytes  NEW HARD RULES.md
+b6d4fd95e743acbf4bff05f93f65298ef34e400e87ff74386cc282f0456efb35  118298 bytes  NEW HARD RULES.pdf

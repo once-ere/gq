@@ -31,16 +31,16 @@ earlier messages, name them by the numbers of their first form (0 to 10, and 11 
 1. **The task is the owner's text of Section 3.1, and it holds word for word.** Where this file and the owner's text
    differ, his text holds. His later messages (Section 3.2) change or sharpen it and hold as well. The rules in
    force are those of Section 1.1.
-2. **The work was stopped because the assistant did not follow one instruction of the task** (Section 2). No
-   computation of the repository shows that the forces of the model that it had built give the superfluid of pairs
-   of spin zero that the task requires, and every comparison that was computed went against the pair of spin zero
-   (claims HG-31, HG-37, HG-39 and HG-44; Section 2.2). The task
+2. **The work was stopped because the assistant did not follow one instruction of the task** (Section 2). The
+   superfluid of pairs of spin zero that the task requires was computed with a pairing interaction that was put in
+   by hand (claims HG-17 and HG-18), and the two-body comparisons that were computed with the forces of the model
+   put states of spin one above the pair of spin zero in binding energy (claims HG-37 and HG-39; Section 2.2). The task
    prescribes a new potential $V_{\rm ds}$, a new gauge group, or both, in that case. The assistant kept the model,
    called the required property an assumption, asked the owner to choose, and went on working on the failing model.
 3. **The superfluid of pairs of spin zero is a requirement of the task. It is not an option, and it must never be
    weakened to an assumption.** The owner said so again in message 12.
-4. **By the ruling of the owner (Section 2.4), and by the judgment of the assistant (Section 7.10), the model of
-   5 December does not meet the task.** The successor must not continue it as it stands. Its
+4. **The owner has ruled that the model of 5 December had to be changed** (Section 2.4). The successor must not
+   continue it as it stands. Its
    documents and its manuscript must not be submitted and must not be quoted as results of a model that meets the
    task.
 5. **Rules B1 and E1 to E6: no made-up answer.** A number or a statement of physics enters a document only after a
@@ -118,13 +118,14 @@ result.
 
 1. **"protects the mass" of the zeugon.** Item [3] says that the custodial ${\rm U}(1)$ "protects the mass of a new,
    undiscovered, spin-1 vector gauge boson that appears via a 'Higgs Mechanism' after spontaneous symmetry breaking".
-   Reading A, which the assistant took: the zeugon is the gauge boson of the custodial ${\rm U}(1)$, that symmetry
-   stays unbroken, and "protects the mass" means that the zeugon stays without a mass. Reading B: the zeugon is one
-   of the bosons that receive a mass by the Higgs mechanism, and the custodial symmetry is to protect that mass.
+   Reading A, which the assistant took: the zeugon is the gauge boson of the custodial ${\rm U}(1)$, and the words are
+   a demand that this symmetry stay unbroken and that the zeugon stay without a mass. Reading B: the zeugon is one of
+   the bosons that receive a mass by the Higgs mechanism, and the custodial symmetry is to protect that mass. What is
+   computed about the masses of the gauge bosons in the model of 5 December is said in Section 7.2.
    [[n]]What either reading implies for the range of the force of the zeugon is NOT COMPUTED in this file.[[/n]]
 2. **"singlet (S = 0)".** The assistant read "S = 0" as total spin zero of the pair, and "singlet" as the spin singlet.
-   Under dark isospin the pair of the project is one of three pairs that form an isovector (claim HG-42,
-   Section 7.3). Whether "singlet" also demands a singlet of the gauge group was not asked.
+   The pair of the project is the pair 3 of Section 7.3, one of the three pairs that turn into each other under
+   rotations of dark isospin like the components of a vector (claim HG-42). Whether "singlet" also demands a singlet of the gauge group was not asked.
 3. **"superfluid or a superconductor".** The pair of the project carries the dark fermion number two (claim HG-15).
    The documents of the stopped model call its condensate a superfluid with respect to the zeugon and a
    superconductor with respect to the gauge field of dark fermion number. [[n]]Neither of the two properties is
@@ -135,14 +136,14 @@ result.
    example that the task itself names, the group of twistors SU(2,2), was not examined.
 5. **The incomplete sentence** "that have acquired a gravitational interactionn via", which stands in items [3] and
    [6] and in message 9. The assistant read it together with the bracket before it: it took the fields in question
-   to be the superfluid, the Goldstone bosons and the zeugon, and it assumed that all of them gravitate because the
-   dark spinor does. [[n]]That assumption is NOT COMPUTED.[[/n]]
+   to be the superfluid, the Goldstone bosons and the zeugon; item [1] of the task demands that the dark spinor
+   interacts with gravity. [[n]]That these fields gravitate because the dark spinor does is NOT COMPUTED.[[/n]]
 6. **The title.** Item [8] names the manuscript 'Quantum Gravity' in its first paragraph and prescribes the title
    "Toward Quantum Gravity" in its list of requirements. The assistant used the second.
 7. **The definition of XXX** (Section 3.3, point 2). In message 2 the owner writes XXX as the gauge group divided
    by ${\rm SL}(2,\mathbb C)$, and the gauge group as ${\rm SL}(2,\mathbb C)$, the sign "\rtimes" and XXX, in this
-   order. In the reading of the assistant the normal subgroup is XXX, and ${\rm SL}(2,\mathbb C)$ is not a normal
-   subgroup (claim HG-10). Whether this is what his two formulas mean was not asked.
+   order. In the reading of the assistant XXX is the normal subgroup of claim HG-10, the elements $(1,\mathsf t,U)$,
+   and ${\rm SL}(2,\mathbb C)$ is not a normal subgroup (claim HG-10). Whether this is what his two formulas mean was not asked.
 
 === S16 ===
 ## 16. How this file was made

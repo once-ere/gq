@@ -1,0 +1,68 @@
+REVIEW OF PART 3 OF 7 OF HANDOFF_GPT_6_2_Sol.md AGAINST THE CLAIMS LEDGER (hard rule E5), by a separate reviewer
+Read once, completely: the TEXT (Sections 5.1, 5.2, 5.3, 6.1 to 6.6) and the LEDGER (3 claims: HG-02, HG-01, HG-03). Nothing else was read.
+Scope: statements of physics or mathematics stand only in Section 5.3. Sections 5.1, 5.2 and 6.1 to 6.6 speak about the computer,
+the input files, the repository, the commits and the programs; by the brief these are outside the audit (records and statements
+about how the document or the repository was made). Tags present in the text: HG-02, HG-01, HG-03; each has a ledger entry, and the
+text of each claim in the ledger is identical to the text in the document.
+
+SECTION 5.3 (the only section with physics or mathematics)
+
+F1. Section 5.3, claim HG-01. Category (b).
+  Quote: "a unit bi-quaternion $\mathbf g$ maps the points by $x\to\mathbf g\,x\,\mathbf g^\dagger$, which keeps M31 and the interval,
+  and whose matrix $\mathsf L$ in the coordinates obeys $\mathsf L^{\mathsf T}\eta\,\mathsf L=\eta$; and the matrix $M_{\rm LL}(\mathbf g)$
+  of a unit bi-quaternion has the determinant one."
+  Reason: these are statements for every unit bi-quaternion, but by the document's own next sentence the Wolfram program tests
+  the second statement only "with points and unit bi-quaternions that have random rational coefficients" and the Rust program
+  only with "elements drawn from a fixed pseudo-random sequence". The evidence tests instances, not the general statement; no
+  symbolic test in either language is shown for it. The "says" lines of E3 and E2 state the results without quantifier or
+  sample size, so the ledger does not show that the general statement is tested. The same holds in Rust for the first
+  statement (norm = interval = determinant), which only Wolfram tests with symbols. The third statement (det M_LL(g) = 1) is
+  covered by E2 "det M = 1" in both languages, but the text does not say whether it is tested symbolically or on samples.
+
+F2. Section 5.3, definitions paragraph versus claim HG-02. Category (f) (possible contradiction; at best an unstated convention).
+  Quote: "$x^\mu$ are its coordinates" ... "$M_{\rm LL}(\mathbf e_0)=\sigma_0$ and $M_{\rm LL}(\mathbf e_j)=-i\sigma_j$" against
+  HG-02 "the matrix of a point is $x^\mu\sigma_\mu$, a Hermitian matrix".
+  Reason: read literally (x = x^mu e_mu with real x^mu), M_LL(x) = x^0 sigma_0 - i x^j sigma_j, which is neither x^mu sigma_mu nor
+  Hermitian. The two agree only if a point is x = x^0 e_0 + i x^j e_j, i.e. if the coordinates are taken on the basis
+  (e_0, i e_1, i e_2, i e_3); the text never says so. "Hermitian conjugate" of a bi-quaternion, on which the definition of a
+  point rests, is also used without definition. The meaning of HG-01 ("the matrix of the point") depends on this.
+
+F3. Section 5.3, claim HG-02. Category (c), borderline.
+  Quote: "every Hermitian $2\times2$ matrix is the matrix of exactly one point."
+  Reason: "exactly one" contains a uniqueness statement (no two points share a matrix), i.e. a "never the case" statement. Its
+  entry is a citation only; no check in any language. It is phrased as what the source states ("it states that"), which E2
+  permits for a CITED claim; reported because the brief asks for strictness and the statement is easily computable.
+
+F4. Section 5.3. Category (a), borderline.
+  Quote: "The task places the dark spinor \"on M31\"."
+  Reason: an attribution of physical content to the task with no tag and no citation (no file, no item number), unlike the later
+  "Item [8] of the task". If it counts as a statement about the content of the task rather than about the making of the
+  document, it is outside the audit.
+
+F5. Section 5.3, claim HG-03. Category (b), weak.
+  Quote: "it gives the spinor charges of the Lorentz super-loop the real dimension 8."
+  Reason: the evidence cites only "Definitions 6.1 and 6.4", pages 10 and 11. A specific number for a specific object (the
+  Lorentz super-loop) is normally a result or an example, not a definition; the ledger gives no exact location of the number 8.
+  I could not check the source (the brief forbids reading it). Formally the entry meets E2 (reference and page).
+
+SECTIONS 5.1, 5.2, 6.1 TO 6.6
+  No statement of physics or mathematics. They speak of the computer, the input files, the repository, the commits and the
+  programs, and hold records marked [LEFT OUT OF THIS COPY ...]; all outside the audit. No finding in scope.
+
+BY CATEGORY
+  (a) untagged statement: only F4 (borderline). The definitions paragraph of 5.3 is a set of definitions; no other untagged
+      statement of physics or mathematics was found.
+  (b) evidence does not test exactly the statement: F1 (HG-01, general statements tested on samples), F5 (HG-03, weak).
+  (c) negative statement without two languages: F3 (HG-02, borderline). The equalities and invariances of HG-01 ("are equal",
+      "keeps M31 and the interval") name checks in Wolfram and Rust, subject to F1.
+  (d) definition or NOT COMPUTED that asserts a result: no finding. (No NOT COMPUTED mark in this part.)
+  (e) short form with a claim in round brackets: no finding; this part has none (its round brackets hold section references).
+  (f) self-contradiction: F2 (coordinates x^mu versus M_LL(e_j) = -i sigma_j; possible, unstated convention).
+
+CLAIMS EXAMINED
+  Fully covered without reservation: none.
+  HG-02: covered as a citation under E2 (reference and pages match); reservation F3; see also F2.
+  HG-03: covered as a citation under E2 (reference and pages match); reservation F5; source not read by me.
+  HG-01: every part has a matching "says" line in Wolfram and Rust (E3, E2; commit c67f7e5), but not fully covered: F1.
+  Claims for which I had no time: none.
+END OF REPORT

@@ -2,67 +2,71 @@
 ### 2.2 What was found on 5 December 2026
 
 The model of 5 December is defined in Section 7. What is needed here: its dark spinor is a doublet of a new charge,
-the dark isospin, and the two members of the doublet are written $(+)$ and $(-)$; in the model a first symmetry
-breaking is meant to leave one gauge boson of dark isospin, called the zeugon, without a mass and to give a mass to
-the other two, called the heavy bosons (Section 7.2 says how far this is computed); the pair of the project
-consists of one member $(+)$ and one member $(-)$ with total spin zero and without orbital angular momentum;
-$g_{\rm I}$ is the gauge coupling of dark isospin. What the programs show stands in the claims of Section 7, each
-with its checks and its numbers. The five points below name those claims and add nothing to them.
+the dark isospin, and the two members of the doublet are written $(+)$ and $(-)$; the model calls one gauge boson of
+dark isospin the zeugon and the other two the heavy bosons (Section 7.2 says what is computed about them); the pair
+of the project consists of one member $(+)$ and one member $(-)$ in the spin singlet, without orbital angular
+momentum; $g_{\rm I}$ is the gauge coupling of dark isospin. What the programs show stands in the claims of Section 7,
+each with its checks and its numbers; the points below name those claims and tell what was done.
 
 Five things were found, in this order.
 
 1. **The superfluid was computed from a pairing interaction that was put in by hand.** The document on the superfluid
-   adds to the model a reduced pairing interaction (it is defined in Section 7.4) with a strength that is a free
-   number. The "recursive change of the potential" that item [5] prescribes was carried out as a rise of this
-   number through seven values (claim HG-18, Section 7.4), and the numbers of the superfluid were computed with
-   the last value, 12 (claim HG-17). Whether the forces of the model give an interaction of this kind and of this
-   strength was left open at that time.
-2. **The pairing strength from the exchange of one zeugon, and the strength that was used.** The document on the
-   superfluid in motion (first committed at 04:25 UTC) computes a pairing strength from the exchange of one zeugon.
-   The largest value that its program prints for any gauge coupling is smaller than the strength 12 that was used
-   (claims HG-28 and HG-44, Section 7.7). The assistant wrote this down as a property of the model and went on.
-3. **What the potential provides in two pair channels at the Fermi momentum of the benchmark** (reported at 10:06
-   UTC; provenance note D3). The document on the superfluid and the manuscript had said that the potential is
-   without influence on the two particles of a pair. That sentence had been written without a computation. Three
-   programs give the coupling that the potential provides to the pair of the project and to a pair of two like
-   members (claim HG-30, Section 7.8); at the Fermi momentum of the benchmark the number for a pair of two like
-   members is the larger one (claim HG-31). Between two like members the zeugon repels (claim HG-33). The sum of
-   the forces in that channel was not computed.
+   adds to the model a reduced pairing interaction (it is defined in Section 7.4) whose strength is a free number.
+   The table of the recursion of item [5] has rows for seven values of this strength, from the smallest to the
+   value 12, and the numbers of the superfluid of Section 7.4 belong to the value 12 (claims HG-17 and HG-18).
+   Whether the forces of the model give an interaction of this kind and of this strength was left open at that
+   time.
+2. **The pairing strength from the exchange of one zeugon.** The document on the superfluid in motion (first committed
+   at 04:25 UTC) computes a pairing strength from the exchange of one zeugon alone, for the gauge couplings of its
+   table and for the limit of very strong coupling (claim HG-28). The value of that limit is smaller than the value 12
+   of point 1 (claim HG-44). The assistant wrote this down as a property of the model and went on.
+3. **What the potential provides in two pair channels** (reported at 10:06 UTC; provenance note D3). The document on
+   the superfluid and the manuscript had said that the potential is without influence on the two particles of a
+   pair. That sentence had been written without a computation. Three programs give the matrix element of the
+   potential between two pair states, and the Wolfram program the pairing couplings that follow from it, for the
+   pair of the project and for a pair of two like members (claim HG-30, Section 7.8); their values at the benchmark,
+   which depend on the angle between the two momenta, are claim HG-31. For two like members the density-density part
+   of the exchange of the zeugon has the sign opposite to its sign in the pair of the project (claim HG-33). The sum
+   of all forces in these channels was not computed.
 4. **Two slow particles: spin one against spin zero** (reported at 11:15 UTC; provenance note D4). The correction of
    point 3 had said that for slow particles the forces of the model select the pair of the project. Only pairs of
-   spin zero had been compared. One member $(+)$ and one member $(-)$ can also have total spin one. In every case
-   of the tables of the programs the pair of spin one is bound more strongly than the pair of spin zero (claim
-   HG-37, Section 7.9; the forces that enter are in claims HG-34 to HG-36).
-5. **States with orbital angular momentum, with a hard core** (reported at 13:43 UTC). The programs put a hard core
-   in the place of the cutoff of the model (an assumption, claim HG-43) and compared the pair of spin one with
-   states of orbital angular momentum one. Below a certain radius of the core the state ${}^3{\rm P}_0$ is bound
-   more strongly than the pair of spin one, and above it less strongly (claim HG-39, Section 7.9).
+   spin zero had been compared. One member $(+)$ and one member $(-)$ can also be in one of the three states of spin
+   one (claim HG-34 gives the forces in all four spin states). The programs of the bound pairs put a hard core in the
+   place of the cutoff of the model (an assumption, claim HG-43); for every gauge coupling and every radius of the
+   core of their tables they find the pair of spin one bound more strongly than the pair of spin zero (claim HG-37,
+   Section 7.9; the forces that enter are in claims HG-34 to HG-36).
+5. **States with orbital angular momentum, with the same hard core** (reported at 13:43 UTC). For a gauge coupling of
+   its tables the binding energy of the state ${}^3{\rm P}_0$ minus that of the pair of spin one changes its sign at
+   a radius of the core that the programs print, and for another gauge coupling and a smaller radius the state
+   ${}^3{\rm P}_0$ is bound far more strongly than the pair of spin one (claim HG-39, Section 7.9).
 
-**Conclusion.** The comparisons that were computed are those of points 3, 4 and 5, and in each of them a state
-other than the pair of spin zero comes out ahead (claims HG-31, HG-37 and HG-39); the largest pairing strength
-computed for the zeugon lies below the strength that was put in by hand (claim HG-44, point 2); and the numbers of
-the superfluid are the numbers of the reduced interaction of point 1 (claims HG-17 and HG-18). No computation of
-the repository shows that the forces of the model give the superfluid of pairs of spin zero. By the instruction of
-Section 2.1 the model had to be changed: at point 2 at the latest, and plainly at points 3, 4 and 5.
+**Conclusion.** The superfluid that the repository computes is that of the interaction that was put in by hand
+(point 1); a gap equation with the forces of the model was not set up (Section 8.4). The two-body comparisons that
+were computed with the forces of the model, with a hard core in the place of the cutoff, put the pair of spin one
+(point 4) and, for small cores, the state ${}^3{\rm P}_0$ (point 5) above the pair of spin zero in binding energy. By
+the instruction of Section 2.1, as the owner ruled (Section 2.4), the model had to be changed: at point 2 at the
+latest, and plainly at points 4 and 5.
+
 === S53 ===
-**5.3 The space-time M31 and the context of the author.** The task places the dark spinor "on M31". The author's
+**5.3 The space-time M31 and the context of the author.** Item [1] of the task places the dark spinor "on M31". The author's
 context is file 11 of the table above, with its worked examples in file 12.
 [[c:HG-02]]The author's context defines M31 as the real four-dimensional vector space of the Hermitian
 bi-quaternions, and it states that the matrix of a point is $x^\mu\sigma_\mu$, a Hermitian matrix, and that every
 Hermitian $2\times2$ matrix is the matrix of exactly one point.[[/c]]
-[[d]]In this file: a bi-quaternion is a quaternion with complex coefficients; a point of M31 is a bi-quaternion
-$x$ that equals its Hermitian conjugate; $x^\mu$ are its coordinates and $\sigma_\mu$ the Pauli matrices ($\sigma_0$
-is the unit matrix); $M_{\rm LL}$ is the map that gives each bi-quaternion its $2\times2$ matrix, with
-$M_{\rm LL}(\mathbf e_0)=\sigma_0$ and $M_{\rm LL}(\mathbf e_j)=-i\sigma_j$ for the quaternion units; $N_{\rm LL}$ is
+[[d]]In this file: a bi-quaternion is a quaternion with complex coefficients, $\mathbf e_0$ is the unit and
+$\mathbf e_1,\mathbf e_2,\mathbf e_3$ are the quaternion units; $M_{\rm LL}$ is the map that gives each bi-quaternion its
+$2\times2$ matrix, with $M_{\rm LL}(\mathbf e_0)=\sigma_0$ and $M_{\rm LL}(\mathbf e_j)=-i\sigma_j$, where $\sigma_\mu$ are
+the Pauli matrices and $\sigma_0$ is the unit matrix; the Hermitian conjugate $x^\dagger$ of a bi-quaternion $x$ is the
+bi-quaternion whose matrix is the Hermitian conjugate of the matrix of $x$; a point of M31 is a bi-quaternion $x$ with
+$x^\dagger=x$, and its coordinates $x^\mu$ are the real numbers with
+$x=x^0\mathbf e_0+i(x^1\mathbf e_1+x^2\mathbf e_2+x^3\mathbf e_3)$, so that its matrix is $x^\mu\sigma_\mu$; $N_{\rm LL}$ is
 the norm of a bi-quaternion; $\eta={\rm diag}(1,-1,-1,-1)$ is the Minkowski metric; a unit bi-quaternion
 $\mathbf g$ has the norm one, and $\mathbf g^\dagger$ is its Hermitian conjugate.[[/d]]
-[[c:HG-01]]For a point $x$ of M31 the norm, the interval $\eta_{\mu\nu}x^\mu x^\nu$ and the determinant of the
-matrix of the point are equal; a unit bi-quaternion $\mathbf g$ maps the points by
-$x\to\mathbf g\,x\,\mathbf g^\dagger$, which keeps M31 and the interval, and whose matrix $\mathsf L$ in the coordinates
-obeys $\mathsf L^{\mathsf T}\eta\,\mathsf L=\eta$; and the matrix $M_{\rm LL}(\mathbf g)$ of a unit bi-quaternion has the
-determinant one.[[/c]] The Wolfram program tests the first statement with symbols for the coordinates, and the
-second with points and unit bi-quaternions that have random rational coefficients; the Rust program uses elements
-drawn from a fixed pseudo-random sequence.
+[[c:HG-01]]For a point $x$ of M31 with symbols for its coordinates the norm, the interval $\eta_{\mu\nu}x^\mu x^\nu$
+and the determinant of the matrix of the point are equal; and for unit bi-quaternions $\mathbf g$ and points drawn at
+random (with rational coefficients in the Wolfram program, from a fixed pseudo-random sequence in the Rust program)
+the map $x\to\mathbf g\,x\,\mathbf g^\dagger$ keeps M31 and the interval, its matrix $\mathsf L$ in the coordinates obeys
+$\mathsf L^{\mathsf T}\eta\,\mathsf L=\eta$, and the matrix $M_{\rm LL}(\mathbf g)$ has the determinant one.[[/c]]
 [[c:HG-03]]The same context defines a "super-loop" and its "spinor charges", and it gives the spinor charges of
 the Lorentz super-loop the real dimension 8.[[/c]] Item [8] of the task asks for worked examples of these objects,
 and the manuscript of the repository contains them. A successor reads files 11 and 12 itself before anything else:
@@ -109,15 +113,16 @@ names every check together with the file in which its verdict stands.
    square of the transferred momentum.[[/n]]
 3. [[n]]NOT COMPUTED: a second idea that stands in no document: whether a reflection of space combined with a
    rotation by half a turn about the first axis of dark isospin separates spin zero from spin one exactly.[[/n]]
-4. [[c:HG-41]]For slow particles the Python program finds that the force of the heavy bosons between two pair
-   states with the relative momenta $\vec k$ and $\vec k'$ is a function of $\vec k+\vec k'$, and that it enters with
-   the sign plus between two even combinations of the relative momentum and with the sign minus between two odd
-   ones.[[/c]] [[n]]NOT COMPUTED: a part of this force of first order in the speed, which would connect even wave
-   functions with odd ones. It is included in none of the computations of the repository.[[/n]]
-5. **Approximations.** The number that the documents call the mass of the heavy bosons (claim HG-14), the pairing
-   strength from the exchange of the zeugon (claim HG-28) and the masses of the collective modes (claim HG-23) come
-   from approximations that the documents of the stopped model name: one loop for the first and the third, a
-   static and screened exchange for the second. [[n]]How good these approximations are is NOT COMPUTED.[[/n]]
+4. [[c:HG-41]]For slow particles the Python program compares the force of the heavy bosons between two pair states
+   with the relative momenta $\vec k$ and $\vec k'$ with a function $F$ of $\vec k+\vec k'$, within the deviation that
+   its check J4 prints, and finds the force $+F$ between two even combinations of the relative momentum and $-F$
+   between two odd ones.[[/c]] [[n]]NOT COMPUTED, a question: whether the force has a part of first order in the
+   speed that connects even wave functions with odd ones.[[/n]] The computations of the repository include no such
+   part.
+5. **Approximations.** The documents of the stopped model obtain the number that they call the mass of the heavy
+   bosons (the second row of claim HG-14) and the squared masses of the modes of the second potential (claim HG-23)
+   at one loop, and the pairing strength of the zeugon (claim HG-28) from a static exchange that is screened in the
+   gas of unpaired dark spinors. [[n]]How good these approximations are is NOT COMPUTED.[[/n]]
 6. **One reference of the manuscript,** Comte and Nozieres (1982), was confirmed only through a citation in a later
    article. The policy of the journal on the use of AI tools was read from the summaries of a search tool. The year
    and the volume of the input files 4 and 5 were read from scans.
@@ -198,9 +203,8 @@ the spin connection $\omega_{IJ\mu}$ and the spinor connection $\Omega_\mu=\tfra
 === S12 ===
 ## 12. Directions for a new potential and a new gauge group that were not examined
 
-Nothing in this section is a result, and nothing in it is computed. It lists the tests that a new model has to
-pass, and the questions that the assistant would ask first. [[n]]Every sentence of Sections 12.2 to 12.6 is NOT
-COMPUTED: each is a question or a conjecture.[[/n]]
+This section states no new result. It lists the tests that a new model has to pass, and the questions that the
+assistant would ask first. Where it names a claim of Section 7, that claim stands there with its checks.
 
 **12.1 The tests.**
 
@@ -221,23 +225,22 @@ COMPUTED: each is a question or a conjecture.[[/n]]
 
 **12.2 A second label with two values.** [[n]]NOT COMPUTED, a question: if the dark spinor carried a second label
 with two values, could a pair without orbital angular momentum be antisymmetric in dark isospin, in the second
-label and in the spins at once, that is, have total spin zero and be a singlet of dark isospin; and would the gauge
-force of dark isospin as a whole attract such a pair? Claim HG-16 gives the factor of that force in an isosinglet;
-whether the factor means attraction for such a pair is part of the question.[[/n]] The cost of this direction: the
-dark spinor would have more components than the eight of which the author's context and item [8] of the task
-speak; whether that is acceptable is a question for the owner.
+label and in the spins at once, that is, be a spin singlet and a singlet of dark isospin; would the factor that
+claim HG-16 gives for an isosinglet in the model of 5 December hold for such a pair as well; and would it mean
+attraction? A dark spinor with a second label would also have more components than the eight of which the author's
+context and item [8] of the task speak.[[/n]] Whether that is acceptable is a question for the owner.
 
-**12.3 Massive bosons whose currents leave each member what it is.** In the model of 5 December the currents of
-the two heavy bosons contain the matrices $\tau_1$ and $\tau_2$ (claim HG-29). [[n]]NOT COMPUTED, questions: would
-massive gauge bosons whose currents contain only $\tau_3$ and the unit matrix serve the pair of spin zero better?
-One model to examine: gauge two symmetries of the eight components, generated by $\tau_3/2$ and by
-$\gamma^{\rm ch}\tau_3/2$. To be computed for it: whether the two generators commute and are symmetries of a suitable
+**12.3 Massive bosons whose currents contain only $\tau_3$ and the unit matrix.** In the model of 5 December the
+currents of the two heavy bosons contain the matrices $\tau_1$ and $\tau_2$ (claim HG-29). [[n]]NOT COMPUTED,
+questions: would massive gauge bosons whose currents contain only $\tau_3$ and the unit matrix serve the pair of spin
+zero better? One model to examine: gauge the two transformations of the eight components that are generated by
+$\tau_3/2$ and by $\gamma^{\rm ch}\tau_3/2$. To be computed for it: whether the two generators commute and are symmetries of a suitable
 potential; whether a mass term of the dark spinor is compatible with the second one; which of the two a
 condensate of the kind of the first breaking would break, and which gauge boson would then receive a mass; what
 charges the two members carry under each; whether the exchange of the massive boson attracts the spin singlet of
 a member $(+)$ and a member $(-)$ and repels the spin triplet; and whether a tensor force appears in the states of
-spin one that has to be treated with the cutoff of the model itself, as the comparisons of claim HG-39 suggest
-for the model of 5 December.[[/n]]
+spin one that has to be treated with the cutoff of the model itself (the comparisons of claim HG-39 were made
+with a hard core in the place of the cutoff, assumption HG-43).[[/n]]
 
 **12.4 A potential that decides the spin of the pair.** [[n]]NOT COMPUTED, a question: which independent terms of
 fourth order of the eight components does the symmetry allow, what coupling does each provide in every pair

@@ -170,18 +170,19 @@ c = c[:i] + ("A number of Section 7 is what a program of the repository printed 
              "interaction that was put into it by hand. It is not evidence that the model meets the task. Three parts of the\n"
              "work were made without reference to the potential or to the compact group: the study of Lord's paper with its\n"
              "checks (Section 10), the audit of the symbols of the input files in the MASTER provenance, and the tools that make\n"
-             "and check the documents (Section 14). The coupling to gravity (Section 7.5) was derived for the model of 5\n"
-             "December; its formulas contain the fields of that model, and for a new model they have to be derived again.\n\n") + c[j:]
+             "and check the documents (Section 14). The coupling to gravity (Section 7.5) was derived for the fields of the\n"
+             "model of 5 December; for a new model the successor derives it again.\n\n") + c[j:]
 c = rep(c, "everything computed again on the licensed kernel, with identical results;", "everything computed again on the licensed kernel (note D1 records the comparison);")
 c = rep(c, "Errors of derivation, each found by a program before or soon after a first build: the sign of the contact term that torsion leaves (first taken from memory, wrong); the pair operator printed without the minus sign between the two orders of the spins; the energy variable of a pair of antiparticles with the wrong sign; a factor two from the angle by which the two bilinears turn",
         "Errors of derivation in four places, each found by a program before or soon after a first build: the sign of the contact term that torsion leaves (first taken from memory; the checked form is claim HG-19); a sign in the printed pair operator; the sign of an energy variable of a pair of antiparticles; a factor two in the angle by which two bilinears turn")
 c = rep(c, "The sentence that the potential is without influence on the two particles of a pair, written without a computation; false (point 3 of Section 2.2)",
         "The sentence that the potential is without influence on the two particles of a pair, written without a computation; the coupling of claim HG-30 contradicts it (point 3 of Section 2.2)")
 c = rep(c, "The sentence that the forces select the pair of the project at low density, written after a comparison of the pairs of spin zero only; false (point 4 of Section 2.2)",
-        "The sentence that the forces select the pair of the project at low density, written after a comparison of the pairs of spin zero only; claim HG-37 contradicts it (point 4 of Section 2.2)")
+        "The sentence that the forces select the pair of the project at low density, written after a comparison of the pairs of spin zero only; by claim HG-37 the pair of spin one is bound more strongly (point 4 of Section 2.2)")
 c = rep(c, "corrected; a check added (K11); the values with two or three decimals in the text were not affected", "corrected; a check added (K11)")
+c = rep(c, "The condensate that the forces of the model produce, in any pair channel;", "A condensate computed with the forces of the model, in any pair channel;")
 c = rep(c, "the model was kept although its forces do not give the required superfluid",
-        "the model was kept although no computation showed that its forces give the required superfluid, and although every comparison that was computed went against the pair of spin zero")
+        "the model was kept although its superfluid rested on an interaction put in by hand and the two-body comparisons with the forces of the model (claims HG-37 and HG-39) went against the pair of spin zero")
 c = rep(c, "the assistant wrote a number that no program had computed ($-0.07325$; the computed value is $+0.0155133$), and a sentence that claimed a check that had not been made",
         "the assistant wrote a number that no program had computed, and a sentence that claimed a check that had not been made (the computed number is the first one of claim HG-27)")
 c = rep(c, "the assistant paused as rule 2 demands;", "the assistant paused as rule B1 demands (in the task as first given: rule 2);")
@@ -202,8 +203,8 @@ d = rep(d, "The benchmark\nstrength of the pairing interaction (claim HG-17) and
 d = rep(d, "output of the program `pair_cutoff` and the two arguments of Section 8.3.", "output of the program `pair_cutoff` and the two ideas of Section 8.3.")
 d = rep(d, "A document is written as a Markdown file (ASCII characters only outside mathematics).",
         "A document is written as a Markdown file. Outside mathematics the converter accepts the ASCII characters and a\nshort list of other characters that it knows how to print, and it stops at any other character.")
-d = rep(d, "| $\\mathsf k_{\\max}$ | the momentum cutoff of the model; 1 in all numbers |", "| $\\mathsf k_{\\max}$ | the momentum cutoff of the model; it is the unit of all numbers of this file |")
-d = rep(d, "the mixing angle, $\\cos\\theta_\\star=m_{\\rm ds}/m_\\star$ |", "the mixing angle, defined by $\\cos\\theta_\\star=m_{\\rm ds}/m_\\star$ and $\\sin\\theta_\\star=\\upsilon_\\star/m_\\star$ |")
+d = rep(d, "| $\\mathsf k_{\\max}$ | the momentum cutoff of the model; 1 in all numbers |", "| $\\mathsf k_{\\max}$ | the momentum cutoff of the model; the unit of the momenta, masses and energies of this file wherever no other unit is named |")
+d = rep(d, "the mixing angle, $\\cos\\theta_\\star=m_{\\rm ds}/m_\\star$ |", "the mixing angle, defined by $\\cos\\theta_\\star=m_{\\rm ds}/m_\\star$ and $\\sin\\theta_\\star=\\upsilon_\\star/m_\\star$, with $m_\\star=\\sqrt{m_{\\rm ds}^2+\\upsilon_\\star^2}$ by definition |")
 d = rep(d, "decay constants of the first breaking and of the axial angle; mass of the heavy bosons |", "the numbers that the documents of the stopped model call the decay constants of the first breaking and of the axial angle, and the mass of the heavy bosons (claims HG-14 and HG-24) |")
 d = rep(d, "mathematics of a document (rule 8);", "mathematics of a document (rule C6); the build gate of the claims (Section 4.11);")
 d = rep(d, "6. The six readings of Section 3.4.", "6. The six readings of Section 3.4.\n7. Whether the way in which the assistant has programmed the rules E1 to E6 (Section 4.11) is the one he intends.")

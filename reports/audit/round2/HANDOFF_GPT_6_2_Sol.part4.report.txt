@@ -1,0 +1,57 @@
+REPORT of the separate reviewer (rule E5) on HANDOFF_GPT_6_2_Sol.md, part 4 of 7 (Section 7.1 to 7.7).
+Read: TEXT and LEDGER, once, completely. LEDGER has 17 entries; every tag in TEXT (HG-10, 11, 13, 14, 15, 42, 16, 17, 18, 19, 20, 21, 23, 24, 27, 28, 44) has an entry, and the languages named in each tag match the entry. No tag without an entry.
+
+--- Section 7.1 ---
+F1. 7.1, HG-10, "every element of the gauge group is uniquely a product ... and SL(2,C) ... is not a normal subgroup" -- covered. The negative part ("is not a normal subgroup") has a counterexample in two languages (E11 Rust and Wolfram). Note for strictness: E11 tests the normality of (1,t,U) only by ONE conjugation of ONE translation by ONE boost, and does not test the compact part U at all; the general statement (and U) rests on X1 in Wolfram alone. Accepted as covered (positive statement), but the two-language support is for an example only.
+F2. 7.1, "The model gives it ... none of the charges of the Standard Model" -- negative, untagged; accepted as model set-up (definition/assumption, "as item [1] of the task prescribes"). No finding.
+Category (e) for 7.1: none.
+
+--- Section 7.2 ---
+F3. 7.2, HG-11, "With this mass matrix both members of the doublet have the mass sqrt(m_ds^2+upsilon^2)." -- (c), strict reading: the claim says the two members have THE SAME mass (no splitting); that is a "the same" statement in the sense of E4, and the entry names one check in one language only (B1, Wolfram).
+F4. 7.2, "The group of the rotations about the third axis of dark isospin is written U(1)_cust. The model calls its gauge field the zeugon ... and it calls the fields Y^1 and Y^2 the heavy bosons." -- (d): presented as a naming, but "heavy" (and "cust", custodial = the symmetry that remains) asserts as a result that Y^1, Y^2 are massive and that the third rotation survives the breaking; the text itself marks both NOT COMPUTED (B2 one language; "That the two heavy bosons have the mass m_Y, and that the zeugon has none, is NOT COMPUTED").
+F5. 7.2, HG-13 -- covered (each number, both programs, rows named; G_crit row of Python is "G_crit(m_ds) from the formula").
+F6. 7.2, HG-14 -- covered. Minor: the text says the two programs print a row `m_Y / g_I`; in Rust the row is named `m_Y / g_I = (upsilon_star/m_star) f` (the convention of Section 7 says code font is quoted word for word). Not a physics gap.
+F7. 7.2, "The documents of the stopped model call ... the second, multiplied by the gauge coupling g_I, the mass m_Y of the two heavy bosons." -- attribution, followed at once by NOT COMPUTED; no finding.
+
+--- Section 7.3 ---
+F8. 7.3, HG-15, "... one member (+) and one member (-), which has total spin zero." -- (c): "total spin zero" gives a quantity the value nought; the entry names checks in one language only (P2, P4, Wolfram). -- (f): this contradicts the convention stated at the head of Section 7 ("A statement that ... gives something the value nought, is made only where two programs in two languages show it").
+F9. 7.3, HG-42, "Under a rotation U of dark isospin ... U^T(E_LL tau_iota)U = R E_LL tau_iota' ... the three pairs form an isovector." -- (b), strict: the "says" text of E10 (both languages) names one particular element, M(v) for v = 3/5 e0 + 4/5 e2, a rotation about the second axis with cos = -7/25, sin = 24/25. It does not show that the identity was tested for every rotation U, as the claim states ("Under a rotation U").
+F10. 7.3, "The same operator with tau_1 or tau_2 in the place of tau_3 gives two further pairs." -- (a)/(d), minor: presented as a definition, but it implies that these bilinears do not vanish identically (needs the antisymmetry of Sing x E tau_iota, which E10 tests); the sentence carries no tag.
+F11. 7.3, NOT COMPUTED paragraph ("carries no charge of the zeugon") -- correctly marked. Note: it follows from HG-42 if HG-42 holds for all U; no contradiction.
+F12. 7.3, HG-16 -- covered (P3 Wolfram gives all four numbers; E10 Rust+Wolfram gives +1/4, -3/4, -1/4). "+1/4 between two like members" rests on P3 (Wolfram) alone; positive number, so E4 does not apply.
+Category (e) in 7.3: none.
+
+--- Section 7.4 ---
+F13. 7.4, HG-17, "For this interaction, with the rows mu_N = 0.6 and G_pair = 12 of its table, ... the Python program and the Wolfram program print the same value." -- (b): the evidence for mu_N = 0.6 and G_pair = 12 is the Rust table only; that the Python and Wolfram programs ran with the same mu_N and G_pair is not covered by any evidence row. All printed numbers themselves are covered.
+F14. 7.4, HG-17, "the row `V_HS(Delta_0)`, -1.1537e-4" -- covered; minor: in Rust the row is named "ground state: V_HS(Delta_0) (condensation energy density)", and "first excited state" is 2 min_k E_- in Rust but 2 Delta_0 in Python/Wolfram (different quantities with equal numbers; text calls both "the first excited state").
+F15. 7.4, HG-18, "with the gap by the three methods" -- (b): no evidence row names a gap column of recursion_rust.tsv; only G_pair = 0.5 and the column all_three_above_1e-4 are cited. Also "its last column" is not shown by the evidence.
+F16. 7.4, HG-18, "holds 0 in the rows of the values 0.5 and 2" -- (c), strict: in physics terms this says that for G_pair = 0.5 and 2 NOT all three methods give a gap above 1e-4 (a negative statement); evidence in one language only (Rust).
+F17. 7.4, "This is how the recursion of item [5] of the task was carried out: on a number that had been put in by hand." -- history of the work; outside audit.
+
+--- Section 7.5 ---
+F18. 7.5, "The programs of the static balls give masses in the unit M_Pl^3/k_max^2." -- (a), borderline: a statement on the physical unit of the masses of the balls, untagged; no evidence row shows the unit. (If read as "what a program does", outside audit.)
+F19. 7.5, HG-19, "When the torsion is eliminated from the action of gravitation with the dark spinor, the contact term +3/16 kappa_E J_ax J_ax remains" -- covered for the coefficient and sign (T5: LAMBDA4 = +(3/16) kappa). (b), minor: T4/T5 do not say that their kappa is 8 pi G_Newton as defined in the text, nor that the spinor is the eight-component isospin doublet ("with the dark spinor").
+F20. 7.5, HG-20 -- covered.
+
+--- Section 7.6 ---
+F21. 7.6, HG-21, "For the first potential the programs print two differences of energy densities with the sign minus: ... and the row `V_HS(Delta_0)` of the superfluid" -- (b): the evidence covers the two numbers, but not that V_HS(Delta_0) belongs to "the first potential"; Section 7.4 says the superfluid's interaction is the reduced pairing interaction with G_pair "put in by hand", not the first potential. Nor does any row show that V_HS(Delta_0) is a difference (only the Rust row name says "condensation energy density").
+F22. 7.6, NOT COMPUTED conclusion ("gives no candidate for dark energy") -- correctly marked.
+F23. 7.6, HG-23, "4m_ds^2 (the axial mode)" -- (b), minor: A8 says "mu^2 = 4 m^2"; that A8's m is m_ds is not shown. Otherwise covered (4 upsilon^2, 4 M^2, propagator).
+F24. 7.6, NOT COMPUTED paragraph (Goldstone modes, no mixing) -- correctly marked; no finding.
+F25. 7.6, HG-24 -- covered.
+
+--- Section 7.7 ---
+F26. 7.7, HG-27 -- covered.
+F27. 7.7, HG-28, "its table of the gap that belongs to this strength holds 4x10^-24 in the row of g_I = 1" -- (b), minor: the evidence is row '1', column 'gap' of zeugon_rust.tsv; nothing shows that the key '1' is g_I = 1. Other numbers covered.
+F28. 7.7, HG-44, "The largest pairing strength that the program prints for the zeugon, 9.79, is smaller than the strength 12 of the reduced interaction" -- (b): the evidence gives two numbers only. Not covered: (i) that 9.79 is the largest G_zeugon the program prints (only one row is cited); (ii) that G_zeugon and G_pair are the same kind of quantity with the same normalization, without which "smaller than" is no physics statement. No check tests the comparison.
+
+--- Categories with no finding ---
+(e) short forms with a claim in round brackets: none in this part (no "(claim HG-..)" short form appears).
+(f) besides F8: none found.
+
+--- Summary ---
+Findings by category: (a) F10 (minor), F18 (borderline); (b) F9, F13, F15, F19 (minor), F21, F23 (minor), F27 (minor), F28; (c) F3, F8, F16; (d) F4, F10; (e) none; (f) F8.
+Claims examined and found fully covered: HG-10 (with the note in F1), HG-13, HG-14, HG-16, HG-20, HG-24, HG-27.
+Claims examined with findings: HG-11 (F3), HG-15 (F8), HG-42 (F9), HG-17 (F13), HG-18 (F15, F16), HG-19 (F19), HG-21 (F21), HG-23 (F23), HG-28 (F27), HG-44 (F28).
+Claims for which there was no time: none.
+END OF REPORT

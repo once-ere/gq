@@ -1,0 +1,34 @@
+REPORT OF THE SEPARATE REVIEWER (rule E5), part 5 of 7 of HANDOFF_GPT_6_2_Sol.md
+Files read: brief_E5.txt, HANDOFF_GPT_6_2_Sol.part5.txt (TEXT, sections 7.8-7.11), HANDOFF_GPT_6_2_Sol.part5.ledger.txt (LEDGER, 19 claims).
+All tags in TEXT have a LEDGER entry (HG-29..HG-39, HG-43); the claims named in round brackets (HG-14, 16, 18, 21, 23, 28, 44) have entries too.
+
+SECTION 7.8
+- 7.8, "Between two like members the zeugon repels, with the factor $+\tfrac14$ where it has $-\tfrac14$ in the pair of the project." [HG-33] -- (b). P3 gives only the isospin factor; F5 and Q4 show the repulsion for the density-density term alone. F5 gives the current-current term only for the pair of the project ("both parts attract"); no cited check gives the sign of the current-current term between two like members. "the zeugon repels", with no limit stated, is therefore covered only for its density-density part (or for slow particles).
+- 7.8, "NOT COMPUTED to the standard of rule E4: that the current of the zeugon and the pairing matrix are the same ... One check in one language says so: F1 (Wolfram), with the verdict verified." -- (d)/(c). It is marked NOT COMPUTED but still asserts the sameness and gives it a verified verdict. The negative "the same" has one language only (F1, Wolfram), and the statement has no ledger row, so its status is not recorded. The disclosure is honest, but the statement stands as a one-language result.
+- 7.8, HG-30, tag "in Python, Rust, Wolfram" -- (b), minor. N2, N3, Q1 and Q2 (Rust, Python) test only M/G_P. The step from M to the pairing couplings in the claim (G = -M/2 for the pair of the project, G = -M/4 for like members, which gives the prefactors 1/4 G_P) appears only in F3 and F4 (Wolfram). The formulas for G themselves are therefore checked in Wolfram alone, and the tag overstates the number of languages.
+- 7.8, "The field of definite mass, $\hat\Psi_\star$, is defined by ..." -- definition with an embedded result ("of definite mass", and m_star^2 = m_ds^2 + upsilon_star^2 implied by cos/sin). Covered by HG-29 (F1, B3), so no finding.
+- HG-29: covered (F1 gives the mass m_star and both currents, B3b the vector-axial mixture). Only remark: F1's words do not say in which direction R acts (Psi_ds = R Psi_star or the reverse).
+- HG-31: covered in every number. The statement "3.8633 belongs to two momenta at a right angle" is covered by the Rust row "the same from explicit states ... (q perpendicular to k)".
+- HG-32: covered (W6 spin zero, F7 force, U7 Fourier transform, W3 -G_P s^2, all three numbers have rows).
+- The closing NOT COMPUTED (sum of forces among like members): correctly marked, and its short forms (HG-31, HG-33) match their claims.
+
+SECTION 7.9
+- 7.9, "the pair of spin one is the coupled state ${}^3{\rm S}_1$-${}^3{\rm D}_1$" -- (d). It is written as a naming, but it asserts a result: that the tensor force couples 3S1 with 3D1. No cited check tests this. W11 treats only L=1 (and the coupling of P with F at J=2).
+- (a): no untagged physics statement found. The sentences about E_Ry, r_c and what the programs solve are definitions or statements about programs.
+- (c): HG-34 ("in each of the four spin states") has checks in Wolfram, Python and Rust. No other negative claim in 7.9.
+- HG-34, HG-35, HG-36, HG-37, HG-38, HG-39: each part matches the "says" lines and the named rows. HG-43 is correctly marked assumed.
+
+SECTION 7.10
+- 7.10, row items [3],[6]: "all of it for the superfluid of the interaction that was put in by hand (claim HG-18)" -- (e). HG-18 only lists the rows of the recursion table. It says nothing about HG-21 or HG-23. The first number of HG-21, "V(upsilon_star) - V(0)", is a row of the first-breaking tables, not of the superfluid. HG-23 (A8) is a one-loop mode computation with no G_pair in its words. So the short form says more than the claims, and something else.
+- 7.10, row item [3]: "not met", resting on "(claim HG-28)" and "(claim HG-44)" -- (f). HG-44 compares the zeugon's 9.79 with 12, but HG-18, named in this same table, has all three methods giving a gap already from G_pair = 4 on. The named claims therefore do not carry the judgment "not met" for strong coupling (9.79 > 4), so the table's own sentence "each rests on the claims that its row names" fails for this row.
+- 7.10, row item [5]: "was raised (claim HG-18)" -- (e), minor. HG-18 states the table rows, not that a strength was raised; the history part is outside the audit.
+- Other short forms (HG-14, HG-21 as two differences, HG-23 modes, HG-31, HG-37, HG-39) match their claims. The judgments are correctly marked NOT COMPUTED.
+SECTION 7.11
+- 7.11, "that the forces of the model prefer the pair of spin one" -- (d)/(f). Inside the NOT COMPUTED conjecture, the preference itself is stated as a fact. Per the definition in 7.9, "the pair of spin one" is 3S1-3D1, yet HG-39 shows 3P0 bound more strongly than it below r_c of about 1.417/1.473 (15152.2 against 1.3356 E_Ry at g_I = 1, r_c = 1/k_max). Within the text's own definition the statement is contradicted for small hard cores.
+- 7.11, "If the conjecture holds, a change of the numbers of the potential would leave the preference in place" -- (d). This consequence does not follow from the conjecture, which is about the gauge forces only. The potential is channel-dependent at finite momenta (HG-30, HG-31), so the sentence asserts an untested result.
+- Short forms HG-16 and HG-36 in 7.11 match their claims.
+SUMMARY
+Fully covered: HG-29, HG-31, HG-32, HG-34, HG-35, HG-36, HG-37, HG-38, HG-39, HG-43 (assumed); the short forms of HG-14, HG-16, HG-21 (as two differences), HG-23, HG-28, HG-44.
+Partly covered: HG-33 (current-current part for like members), HG-30 (the G formulas in Wolfram only, despite the tag).
+No time for: none; all 19 ledger claims examined, the ones named only in round brackets just against their short forms.
+END OF REPORT

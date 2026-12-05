@@ -1,0 +1,7 @@
+part1: report of 1 lines after 320 seconds; written: reports/audit/round2/HANDOFF_GPT_6_2_Sol.part1.record.txt
+part2: report of 16 lines after 139 seconds; written: reports/audit/round2/HANDOFF_GPT_6_2_Sol.part2.record.txt
+part3: report of 1 lines after 174 seconds; written: reports/audit/round2/HANDOFF_GPT_6_2_Sol.part3.record.txt
+part4: report of 1 lines after 202 seconds; written: reports/audit/round2/HANDOFF_GPT_6_2_Sol.part4.record.txt
+part5: report of 1 lines after 197 seconds; written: reports/audit/round2/HANDOFF_GPT_6_2_Sol.part5.record.txt
+part6: report of 1 lines after 256 seconds; written: reports/audit/round2/HANDOFF_GPT_6_2_Sol.part6.record.txt
+part7: report of 1 lines after 210 seconds; written: reports/audit/round2/HANDOFF_GPT_6_2_Sol.part7.record.txt

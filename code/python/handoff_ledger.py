@@ -96,7 +96,8 @@ E = {
  "HG-29": ("COMPUTED", [chk("F1", PW), chk("B3", AW), chk("B3b", AW)]),
  "HG-30": ("COMPUTED", [chk("F3", PW), chk("F4", PW), chk("N2", run("pair_forces_rust")), chk("N3", run("pair_forces_rust")),
                         chk("Q1", run("pair_forces_python")), chk("Q2", run("pair_forces_python"))]),
- "HG-31": ("COMPUTED", nums("14.7956", "%.4f", (FR, "V_ds, pair of the project, coupling for slow particles: G_P s^2/2"),
+ "HG-31": ("COMPUTED", nums("30", "%.0f", (FR, "G_P")) + nums("0.6", "%.1f", (FR, "mu_N (benchmark)"))
+                       + nums("14.7956", "%.4f", (FR, "V_ds, pair of the project, coupling for slow particles: G_P s^2/2"),
                             (FR, "V_ds, pair of like members, coupling for slow particles"),
                             (FRP, "V_ds, pair of the project, coupling for slow particles (|k| = |q| = 0.0001)"),
                             (FRP, "V_ds, pair of like members, coupling for slow particles (|k| = |q| = 0.0001)"))
@@ -123,8 +124,9 @@ E = {
  "HG-36": ("COMPUTED", [chk("U8", BW), chk("U7", BW)]),
  "HG-37": ("COMPUTED", [chk("K6", run("pair_bound_rust")), chk("V6", run("pair_bound_python"))]),
  "HG-38": ("COMPUTED", [chk("W11", SW)]),
- "HG-39": ("COMPUTED", [num("1.417", "%.3f", BR, "g_I = 0.5" + EQ), num("1.473", "%.3f", BR, "g_I = 4" + EQ),
+ "HG-39": ("COMPUTED", [num("1.417", "%.3f", BR, "g_I = 0.5" + EQ),
                         num("0.0729", "%.4f", BRP, NEAR % "0.999999"), num("-0.0727", "%.4f", BRP, NEAR % "1.000001"),
+                        par("0.999999", "a factor that stands in the name of a row of the table"),
                         num("0.9226", "%.4f", BR, "g_I = 1, hard core 1/k_max: spin zero: E_b/E_Ry"),
                         num("1.3356", "%.4f", BR, "g_I = 1, hard core 1/k_max: spin one with the tensor force: E_b/E_Ry")]
                        + nums("15152.2", "%.1f", (BR, "g_I = 1, hard core 1/k_max: state 3P0: E_b/E_Ry"), (BRP, "g_I = 1, hard core 1/k_max: state 3P0: E_b/E_Ry"))
@@ -134,6 +136,7 @@ E = {
                           par("1.000001", "a factor that stands in the name of a row of the table"),
                           par("1.3", "a radius of the hard core that stands in the name of a row of the table")]),
  "HG-41": ("COMPUTED", [chk("J4", run("pair_spin1_python"))]),
+ "HG-45": ("COMPUTED", [chk("U9", BW)]),
  "HG-42": ("COMPUTED", [chk("E10", EW), chk("E10", ER)]),
  "HG-43": ("ASSUMED", []),
  "HG-44": ("COMPUTED", [num("9.79", "%.2f", MO, "III. largest G_zeugon for any g_I (limit of very strong coupling): 1/(2 dn/dmu)"), num("12", "%.0f", SF, "G_pair")]),
