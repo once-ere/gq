@@ -103,6 +103,13 @@ SOURCES = {
     "pf": "reports/pair/forces_rust.tsv",
     "pfpy": "reports/pair/forces_python.tsv",
     "ck_pair": "reports/pair/checks_wolfram.tsv",
+    "ps": "reports/pair/spin1_forces_rust.tsv",
+    "pspy": "reports/pair/spin1_forces_python.tsv",
+    "ck_spin": "reports/pair/spin1_checks_wolfram.tsv",
+    "pb": "reports/pair/bound_rust.tsv",
+    "pbpy": "reports/pair/bound_python.tsv",
+    "pbwl": "reports/pair/bound_wolfram.tsv",
+    "ck_bound": "reports/pair/bound_checks_wolfram.tsv",
 }
 
 REGISTRY: dict[str, dict] = {}
@@ -461,9 +468,12 @@ N("ncklordrust", "ck_lordrust")
 N("nckalgebra", "ck_algebra")
 N("nckalgebrarust", "ck_algebrarust")
 N("nckpair", "ck_pair")
+N("nckspin", "ck_spin")
+X("nckspinexact", "nckspin-1", "the exact checks W1 to W8 and W10 of the forces in all four spin states (the tenth row of the table, W9, is a comparison of numbers and is not counted as an exact check)")
+N("nckbound", "ck_bound")
 X("nckgravity", "nckcoupling+nckflrw+nckmetrics+ncktorsion", "the number of exact checks of the coupling to gravity")
 X("ncklord", "ncklordA+ncklordB", "the number of exact checks of Lord's Sections 1 and 4")
-X("nckexact", "nckdark+nckaxial+nckcoupling+nckflrw+nckmetrics+ncktorsion+ncklordA+ncklordB+nckdict+nckmodes+nckalgebra+nckpair", "the number of all exact checks made with the Wolfram Language")
+X("nckexact", "nckdark+nckaxial+nckcoupling+nckflrw+nckmetrics+ncktorsion+ncklordA+ncklordB+nckdict+nckmodes+nckalgebra+nckpair+nckspinexact+nckbound", "the number of all exact checks made with the Wolfram Language")
 
 # ---- the forces in the pair channels (programs pair_forces) -------------------
 Q("sinsq", "pf", "sine squared")
@@ -484,6 +494,32 @@ Q("GdsHalf", "pf", "half of the difference of the two couplings of V_ds at the F
 M("pairdevrust", "pf", "check N", ")")
 M("pairdevpy", "pfpy", "check Q", ")")
 X("pairdev", "max(pairdevrust,pairdevpy)", "the largest deviation of the two numerical programs from the closed forms of the pair forces")
+
+# ---- the bound pairs of two slow dark spinors, spin zero and spin one (programs pair_spin1 and pair_bound) ----
+Q("YstrengthOne", "ps", "spin one: central Yukawa term of the heavy bosons in units of the zeugon attraction, (4/3) s^2 - 2 c^2")
+Q("YcontactOne", "ps", "spin one: contact term of the heavy bosons, 1/(6 f^2)")
+X("YcontactDiff", "Ycontact-YcontactOne", "the contact term of the heavy bosons in the state of spin zero minus that in the states of spin one, 1/(2 f^2) - 1/(6 f^2)")
+Q("TenShort", "ps", "spin one: coefficient of the tensor force at short distance, 1/(2 f^2)/(4 pi)")
+M("spindevrust", "ps", "check H", ")")
+M("spindevpy", "pspy", "check J", ")")
+X("spindev", "max(spindevrust,spindevpy)", "the largest deviation in the checks of the two numerical programs on the forces in the four spin states (the largest is the difference of the two programs for moving particles)")
+Q("rBohr", "pb", "Bohr radius times g_I^2: 32 pi/m_star")
+Q("ERyd", "pb", "Rydberg energy divided by g_I^4: m_star/(1024 pi^2)")
+Q("pbOneFreeZero", "pb", "g_I = 1: ground state: E_b/E_Ry")
+for _g, _gv in (("One", "1"), ("Two", "2")):
+    for _c, _cv in (("A", "1"), ("B", "2"), ("C", "3")):
+        _tag = f"g_I = {_gv}, hard core {_cv}/k_max: "
+        Q(f"pb{_g}{_c}Zero", "pb", _tag + "spin zero: E_b/E_Ry")
+        Q(f"pb{_g}{_c}Cen", "pb", _tag + "spin one, central force only: E_b/E_Ry")
+        Q(f"pb{_g}{_c}Ten", "pb", _tag + "spin one with the tensor force: E_b/E_Ry")
+X("pbOneATenAdd", "pbOneATen-pbOneACen", "what the tensor force adds to the binding energy of the pair of spin one for g_I = 1 and a hard core of the radius 1/k_max, in Rydberg energies")
+X("pbOneCTenAdd", "pbOneCTen-pbOneCCen", "the same for a hard core of the radius 3/k_max")
+Q("rcritOne", "pb", "g_I = 1: spin one: radius of the hard core below which the forces of short range alone bind the pair (units of 1/k_max)")
+Q("benchrBone", "pb", "g_I = 1: (density of the benchmark) x r_B^3")
+M("bounddevpy", "pbpy", "check V", "Rust program")
+Q("bounddevwlone", "pbwl", "one state: largest difference of a binding energy from the Rust program")
+Q("bounddevwltwo", "pbwl", "spin one with the tensor force: largest difference of a binding energy from the Rust program")
+X("bounddev", "max(bounddevpy,bounddevwlone,bounddevwltwo)", "the largest difference of a binding energy between the three programs of the bound pairs")
 
 
 # ---- the tables of the manuscript ---------------------------------------------
@@ -521,6 +557,11 @@ TABLES["quint"] = [
           _cell("q" + f + w + "v", "f4"), _cell("q" + f + w + "wz", "f4"), _cell("q" + f + w + "wa", "f4"), _cell("q" + f + w + "th", "f3"),
           _cell("q" + f + w + "m", "s4")])
     for f in ("A", "B", "C", "D", "E") for w in ("a", "b", "c", "d")
+]
+
+TABLES["pairspin"] = [
+    _row(["$" + gv + "$", "$" + cv + "$", _cell("pb" + g + c + "Zero", "f3"), _cell("pb" + g + c + "Cen", "f3"), _cell("pb" + g + c + "Ten", "f3")])
+    for g, gv in (("One", "1"), ("Two", "2")) for c, cv in (("A", "1"), ("B", "2"), ("C", "3"))
 ]
 
 # ===========================================================================

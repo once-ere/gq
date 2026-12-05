@@ -21,18 +21,22 @@
 # and the files they are run from, as found at the time of the run.
 #
 # USE (from any folder):   code/scripts/run_all.sh
-# The order matters in six places: superfluid_wolfram reads the table written
+# The order matters in eight places: superfluid_wolfram reads the table written
 # by superfluid_rust; gravity_python and gravity_wolfram read the results
 # written by gravity_rust; darkenergy_python and darkenergy_wolfram read the
 # results written by darkenergy_rust; modes_python and modes_wolfram read the
 # results written by modes_rust; pair_forces_rust and pair_forces_python read
 # the tables of the first breaking (written by dark_breaking_rust and
 # dark_breaking_python), and pair_forces_python compares itself with the table
-# written by pair_forces_rust; and the four programs of the manuscript come
+# written by pair_forces_rust; pair_spin1_python and pair_spin1_wolfram compare
+# themselves with the table written by pair_spin1_rust (which reads the table of
+# dark_breaking_rust); pair_bound_python and pair_bound_wolfram compare
+# themselves with the tables written by pair_bound_rust, and pair_bound_wolfram
+# draws its figures from them; and the four programs of the manuscript come
 # last, in this order: manuscript_numbers reads the result tables of all other
 # programs and writes the registry of the numbers of the manuscript,
 # manuscript_figures reads the result tables and that registry and draws the
-# eleven figures, manuscript_make puts the numbers into the text, and
+# twelve figures, manuscript_make puts the numbers into the text, and
 # manuscript_symbols lists every letter of that text and of the other documents
 # (for rule 8).
 # -----------------------------------------------------------------------------
@@ -72,7 +76,7 @@ run() {
   return 0
 }
 # compile the Rust programs (not timed as runs)
-for c in lord_check dark_breaking superfluid eos gravity darkenergy modes pair_forces algebra_check; do
+for c in lord_check dark_breaking superfluid eos gravity darkenergy modes pair_forces pair_spin1 pair_bound algebra_check; do
   (cd "code/rust/$c" && timeout -k 10 360 cargo build --release -q) || { echo "build failed: $c"; fail=1; }
 done
 W="code/scripts/wolfram_run.sh"
@@ -105,6 +109,12 @@ run modes_wolfram           Wolfram "$W code/wolfram/modes.wls"
 run pair_forces_wolfram     Wolfram "$W code/wolfram/check_pair_forces.wls"
 run pair_forces_rust        Rust    "cd code/rust/pair_forces && timeout -k 10 360 cargo run --release -q"
 run pair_forces_python      Python  "timeout -k 10 360 python3 code/python/pair_forces.py"
+run pair_spin1_rust         Rust    "cd code/rust/pair_spin1 && timeout -k 10 360 cargo run --release -q"
+run pair_spin1_python       Python  "timeout -k 10 360 python3 code/python/pair_spin1.py"
+run pair_spin1_wolfram      Wolfram "$W code/wolfram/check_pair_spin1.wls"
+run pair_bound_rust         Rust    "cd code/rust/pair_bound && timeout -k 10 360 cargo run --release -q"
+run pair_bound_python       Python  "timeout -k 10 360 python3 code/python/pair_bound.py"
+run pair_bound_wolfram      Wolfram "$W code/wolfram/pair_bound.wls"
 run manuscript_algebra_rust Rust    "cd code/rust/algebra_check && timeout -k 10 360 cargo run --release -q"
 run manuscript_algebra_wolfram Wolfram "$W code/wolfram/check_manuscript_algebra.wls"
 run manuscript_numbers_python Python "timeout -k 10 360 python3 code/python/manuscript_numbers.py"

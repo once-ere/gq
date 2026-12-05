@@ -11,4 +11,5 @@ written figures/ms_ball_profile.pdf and .png
 written figures/ms_dark_energy_w.pdf and .png
 written figures/ms_w0_wa.pdf and .png
 written figures/ms_axial_start.pdf and .png
-ALL ELEVEN FIGURES WRITTEN
+written figures/ms_pair_spin.pdf and .png
+ALL TWELVE FIGURES WRITTEN

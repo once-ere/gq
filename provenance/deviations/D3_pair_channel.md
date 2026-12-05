@@ -1,6 +1,6 @@
 # Provenance note D3: a sentence about the potential of the dark spinor that the assistant wrote without computing it, and that is false
 Author: PROJECT gq (for Patrick Lee Nash, Ph.D.)
-Date: 5 December 2026, version 1
+Date: 5 December 2026, version 2 (version 2 adds Section 10, which corrects a sentence of Sections 6 and 8)
 
 ## 1. The rule
 
@@ -198,3 +198,31 @@ stop the remaining stages. It reported the present fault to the owner at 10:06 U
 finished, and it did not pause. This is a reading of two instructions that pull in different directions, and it is
 stated here as a reading, so that the owner can overrule it. What the assistant holds back until he decides is
 everything that would change the model or the conclusions of the manuscript beyond the corrections of Section 7.
+
+## 10. A correction of this note (added on 5 December 2026, version 2)
+
+This note contains a sentence that is itself false. Section 6, point 3, says: "The statement of the project that
+"the zeugon selects the pair" is true at low density." Section 8 offers, as the first way forward, to add "the
+regime in which the model's own forces produce exactly this pair: low density". Both were written after a comparison
+of the three pairs of spin zero only: the pair of the project and the two pairs of like members.
+
+A member $(+)$ and a member $(-)$ without orbital angular momentum can also be in one of three states of total spin
+one; call this the *pair of spin one*. Later on the same day three programs computed the forces between two slow
+particles in all four spin states (exact algebra, explicit spinors, and the anticommutation rules of the fermion
+operators; their numbers agree to $3.2\times10^{-13}$). The potential $V_{\rm ds}$ and the zeugon act alike in all four states.
+The two heavy bosons do not: up to the distance $1/m_{\mathcal Y}$ they repel the pair of spin one with the strength
+$\tfrac43\sin^2\theta_\star-2\cos^2\theta_\star=1.2879$ in units of the zeugon's attraction, where they repel the pair of the project with
+$2(1+\sin^2\theta_\star)=3.9727$; and their repulsion of zero range is $1/(6f^2)=35.19$ for the pair of spin one, where it is
+$1/(2f^2)=105.56$ for the pair of the project. The difference of the two strengths is $2+\tfrac23\sin^2\theta_\star+2\cos^2\theta_\star$,
+positive for every mixing angle. For every wave function without orbital angular momentum the energy is therefore
+lower in the state of spin one, and the pair of spin one is bound more strongly than the pair of the project.
+
+**What stands** of point 3 of Section 6: for slow particles the potential does not distinguish the three pairs of
+spin zero, and among them the zeugon selects the pair of the project. **What does not stand:** that the forces of
+the model select the pair of the project at low density. They select a pair of one member $(+)$ and one member
+$(-)$, and between its two spin states the heavy bosons decide for spin one. The first and the second way forward
+of Section 8 therefore no longer do what they were meant to do, and the question of that section was put to the
+owner again with this correction.
+
+Sections 1 to 9 are left as they were written, as the record of what the assistant believed when it wrote them. The
+fault of this section has its own provenance note in the repository, `provenance/deviations/D4_spin_one_pair`.

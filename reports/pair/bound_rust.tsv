@@ -382,6 +382,24 @@ g_I = 1.5: spin one: radius of the hard core below which the forces of short ran
 g_I = 2: spin one: radius of the hard core below which the forces of short range alone bind the pair (units of 1/k_max)	8.742312535641e-1
 g_I = 3: spin one: radius of the hard core below which the forces of short range alone bind the pair (units of 1/k_max)	8.314450702140e-1
 g_I = 4: spin one: radius of the hard core below which the forces of short range alone bind the pair (units of 1/k_max)	7.922824386605e-1
+g_I = 1, hard core 0.9/k_max: spin one with the tensor force: E_b/E_Ry	5.931001969685e1
+g_I = 1, hard core 0.9/k_max: spin one with the tensor force: E_b	2.513751599328e-3
+g_I = 1, hard core 0.9/k_max: spin one with the tensor force: E_b divided by m_star	5.868516989781e-3
+g_I = 1, hard core 0.8/k_max: spin one with the tensor force: E_b/E_Ry	1.090835073263e3
+g_I = 1, hard core 0.8/k_max: spin one with the tensor force: E_b	4.623313942624e-2
+g_I = 1, hard core 0.8/k_max: spin one with the tensor force: E_b divided by m_star	1.079342781070e-1
+g_I = 1, hard core 0.7/k_max: spin one with the tensor force: E_b/E_Ry	5.716119304345e3
+g_I = 1, hard core 0.7/k_max: spin one with the tensor force: E_b	2.422677334570e-1
+g_I = 1, hard core 0.7/k_max: spin one with the tensor force: E_b divided by m_star	5.655898181221e-1
+g_I = 2, hard core 0.9/k_max: spin one with the tensor force: E_b/E_Ry	6.016358968335e0
+g_I = 2, hard core 0.9/k_max: spin one with the tensor force: E_b	4.079885875900e-3
+g_I = 2, hard core 0.9/k_max: spin one with the tensor force: E_b divided by m_star	9.524759560764e-3
+g_I = 2, hard core 0.8/k_max: spin one with the tensor force: E_b/E_Ry	6.372144014538e1
+g_I = 2, hard core 0.8/k_max: spin one with the tensor force: E_b	4.321155120721e-2
+g_I = 2, hard core 0.8/k_max: spin one with the tensor force: E_b divided by m_star	1.008801834207e-1
+g_I = 2, hard core 0.7/k_max: spin one with the tensor force: E_b/E_Ry	3.417827275502e2
+g_I = 2, hard core 0.7/k_max: spin one with the tensor force: E_b	2.317738236860e-1
+g_I = 2, hard core 0.7/k_max: spin one with the tensor force: E_b divided by m_star	5.410911016233e-1
 check K3: largest difference of the two extrapolated values of an eigenvalue, or change by a larger outer radius	1.666e-11
 benchmark: Fermi momentum k_F	4.201432069710e-1
 benchmark: density of the unpaired gas, 2 k_F^3/(3 pi^2)	5.009576740764e-3

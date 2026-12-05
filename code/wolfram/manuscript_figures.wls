@@ -6,7 +6,7 @@
 If[$InstallationDirectory =!= "/Applications/Wolfram.app/Contents",
   Print["STOP: this is not the kernel of /Applications/Wolfram.app. Start the program with code/scripts/wolfram_run.sh"]; Exit[3]];
 (* ===========================================================================
-   manuscript_figures.wls -- PROJECT gq, item [8]: the eleven figures of the manuscript "Toward Quantum
+   manuscript_figures.wls -- PROJECT gq, item [8]: the twelve figures of the manuscript "Toward Quantum
    Gravity", at the width of one column of Physical Review D (246 points), with lettering of 8 points.
 
    THIS PROGRAM COMPUTES NOTHING NEW.  Every curve and every point is read from a result table that another
@@ -20,6 +20,7 @@ If[$InstallationDirectory =!= "/Applications/Wolfram.app/Contents",
 
    figure file                       prediction shown                                  tables read
    ms_first_breaking                 the first symmetry breaking                       reports/dark/potential_rust.tsv, first_breaking_rust.tsv
+   ms_pair_spin                      the bound pairs of spin zero and of spin one      reports/pair/bound_core_scan_rust.tsv, bound_rust.tsv
    ms_superfluid_potentials          the superfluid by three methods                   reports/superfluid/potentials_rust.tsv, results_rust.tsv
    ms_amplitude_kernel               the amplitude mode at twice the gap               reports/modes/kernel_rust.tsv, results_rust.tsv
    ms_gap_oscillation                the motion after a small disturbance              reports/modes/quench_rust.tsv, results_rust.tsv
@@ -195,4 +196,16 @@ fig = ListLogLogPlot[startTracks, Joined -> True, PlotStyle -> fourStyles, PlotM
    PlotLegends -> legend[fourStyles, (Row[{"present ", Subscript[it["w"], "de"], " = ", ToString[NumberForm[#, {3, 2}]]}] &) /@ Reverse[targets], {0.7, 0.3}],
    GridLines -> {{1.}, None}, GridLinesStyle -> Directive[GrayLevel[0.5], AbsoluteDashing[{3, 3}]], common];
 save["ms_axial_start", fig];
-Print["ALL ELEVEN FIGURES WRITTEN"];
+
+(* ---- 12. the bound pairs of two slow dark spinors: spin zero and spin one ---- *)
+cs = table["reports/pair/bound_core_scan_rust.tsv"];        (* g_I, radius of the hard core, E_b/E_Ry: spin zero, spin one central, spin one with the tensor force *)
+pb = quantities["reports/pair/bound_rust.tsv"];
+csOne = Select[cs, Abs[#[[1]] - 1] < 10^-9 &];
+rcrit = pb["g_I = 1: spin one: radius of the hard core below which the forces of short range alone bind the pair (units of 1/k_max)"];
+fig = Show[
+   ListLinePlot[{csOne[[All, {2, 3}]], csOne[[All, {2, 4}]], csOne[[All, {2, 5}]]}, PlotStyle -> {solid, dashed, dotdash}, PlotRange -> {{0.8, 4.05}, {0.8, 1.7}},
+    FrameLabel -> {lab[Row[{"radius of the hard core  (units 1/", kmaxS, ")"}]], lab[Row[{"binding energy  ", Subscript[it["E"], "b"], " / ", Subscript[it["E"], "Ry"]}]]},
+    PlotLegends -> legend[{solid, dashed, dotdash}, {"spin zero", "spin one, central force only", "spin one, with the tensor force"}, {0.62, 0.74}], common],
+   Graphics[{GrayLevel[0.3], AbsoluteThickness[0.9], AbsoluteDashing[{1.5, 2.5}], Line[{{rcrit, 0.8}, {rcrit, 1.7}}]}]];
+save["ms_pair_spin", fig];
+Print["ALL TWELVE FIGURES WRITTEN"];

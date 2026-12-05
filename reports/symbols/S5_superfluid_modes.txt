@@ -22,7 +22,7 @@ Greek omega, base: \omega_{\rm osc}^2 [11]   \omega_{\rm osc} [7]   \omega_{\rm 
 Greek omega, script: e^{-i\omega_{\rm osc}t} [1]
 Greek pi, base: \pi [6]   \pi^2 [3]
 Greek Psi, base: \Psi [1]
-Greek theta, base: \theta_\star [13]
+Greek theta, base: \theta_\star [15]
 Greek upsilon, base: \upsilon_\star [2]   \upsilon_\star^2 [1]
 Greek varphi, base: \varphi_\Delta [7]   \delta\varphi_\Delta [1]
 Greek varphi, script: e^{i\varphi_\Delta} [1]

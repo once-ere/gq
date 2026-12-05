@@ -209,9 +209,9 @@ eigen[gam_, sig_, core_, level_] := Module[{rhoM = If[level == 0, 1.2, 5.], grid
    pos = Flatten[Position[Sign[Most[vals]] Sign[Rest[vals]], -1]];
    e /. FindRoot[mismatch[e, gam, sig, core, rhoM], {e, grid[[pos[[level + 1]]]], grid[[pos[[level + 1]] + 1]]}, Method -> "Brent", AccuracyGoal -> 9, PrecisionGoal -> 9]];
 
-rows = {}; worst = 0.;
+rows = {}; worst = 0.; worstOne = 0.;
 compare[name_, value_, reference_, tol_] := Module[{diff = Abs[value - reference]},
-   worst = Max[worst, diff/tol]; AppendTo[rows, {name, value}]; AppendTo[rows, {name <> ": difference from the Rust program", diff}];
+   worst = Max[worst, diff/tol]; If[tol < 10.^-7, worstOne = Max[worstOne, diff]]; AppendTo[rows, {name, value}]; AppendTo[rows, {name <> ": difference from the Rust program", diff}];
    Print[StringPadRight[name, 82], StringPadRight[ToString[NumberForm[value, {12, 10}]], 16], " difference from the Rust program: ", ToString[diff, InputForm]]];
 Print[];
 Print["PART 2. The binding energy with the solver IDA (in units of the Rydberg energy)"];
@@ -281,7 +281,9 @@ Do[Module[{g = gg, rc = rr, sig, tag, core, e0, e1, e2},
    compare[tag <> "spin one with the tensor force: E_b/E_Ry", e2, rustB[tag <> "spin one with the tensor force: E_b/E_Ry"], 10.^-6]],
   {gg, {0.5, 1, 1.5, 2, 3, 4}}, {rr, {1, 1.5, 2, 3}}];
 Print["largest difference of a binding energy of the coupled problem from the Rust program: ", ToString[worst2, InputForm]];
+Print["largest difference of a binding energy of one state (all cases above that are not coupled) from the Rust program: ", ToString[worstOne, InputForm]];
 AppendTo[rows, {"spin one with the tensor force: largest difference of a binding energy from the Rust program", worst2}];
+AppendTo[rows, {"one state: largest difference of a binding energy from the Rust program", worstOne}];
 allok = worst <= 1. && AllTrue[results, #[[3]] === "verified" &];
 Print["ALL EXACT CHECKS VERIFIED AND AGREES WITH THE RUST PROGRAM (one state: to 2 x 10^-8; two coupled states: to 10^-6): ", allok];
 Export["reports/pair/bound_wolfram.tsv", Join[{{"quantity", "value"}}, Map[{#[[1]], ToString[#[[2]], InputForm]} &, rows],
@@ -324,18 +326,22 @@ fig3 = Show[
 Export["figures/fig_pair_binding.pdf", fig3]; Export["figures/fig_pair_binding.png", fig3, ImageResolution -> 200];
 (* figure 4: the binding energies of the two spin states as functions of the radius of the hard core *)
 cs = numeric[Import["reports/pair/bound_core_scan_rust.tsv", "TSV"]];          (* g_I, core in units of 1/k_max, eps spin zero, eps spin one central, eps spin one tensor *)
+(* the two panels stand side by side and are printed at about half their size, so their lettering is larger than in the other figures *)
+big[s_] := Style[s, 19, Black, FontFamily -> "Helvetica"];
+bigStyles = {Directive[blue, AbsoluteThickness[2.6]], Directive[verm, AbsoluteThickness[2.6], Dashing[{0.03, 0.02}]], Directive[green, AbsoluteThickness[2.6], Dashing[{0.045, 0.015, 0.008, 0.015}]]};
 panel[g_, withLegend_] := Module[{d = Select[cs, Abs[#[[1]] - g] < 10^-9 &], rstar, entries},
    rstar = rustB["g_I = " <> ToString[g] <> ": spin one: radius of the hard core below which the forces of short range alone bind the pair (units of 1/k_max)"];
    (* the legend is drawn by hand inside the first panel, so that both panels keep the same size *)
-   entries = {{"spin zero", 1.9}, {"spin one, central force only", 1.77}, {"spin one, with the tensor force", 1.64}};
+   entries = {{"spin zero", 1.9}, {"spin one, central force", 1.75}, {"spin one, tensor force", 1.6}};
    Show[
-    ListLinePlot[{d[[All, {2, 3}]], d[[All, {2, 4}]], d[[All, {2, 5}]]}, PlotStyle -> styles, PlotRange -> {{0.8, 4.05}, {0.7, 2.05}},
-     FrameLabel -> {lab[Row[{"radius of the hard core  (units of 1/", Subscript[it["k"], "max"], ")"}]], lab[Row[{"binding energy  ", eBs, " / ", eRys}]]},
-     PlotLabel -> lab[Row[{gI, " = ", g}]],
-     Frame -> True, LabelStyle -> Directive[Black, 12], ImageSize -> 470, ImagePadding -> {{70, 12}, {56, 26}}, AspectRatio -> 0.72],
-    Graphics[{GrayLevel[0.4], AbsoluteThickness[1], Dotted, Line[{{rstar, 0.7}, {rstar, 2.05}}]}],
-    If[withLegend, Graphics[Table[{styles[[j]], Line[{{1.75, entries[[j, 2]]}, {2.15, entries[[j, 2]]}}], Text[lab[entries[[j, 1]]], {2.25, entries[[j, 2]]}, {-1, 0}]}, {j, 3}]], Graphics[{}]]]];
-fig4 = GraphicsRow[{panel[1, True], panel[2, False]}, ImageSize -> 960, Spacings -> 10];
+    ListLinePlot[{d[[All, {2, 3}]], d[[All, {2, 4}]], d[[All, {2, 5}]]}, PlotStyle -> bigStyles, PlotRange -> {{0.8, 4.05}, {0.7, 2.05}},
+     FrameLabel -> {big[Row[{"radius of the core  (units 1/", Subscript[it["k"], "max"], ")"}]], big[Row[{"binding energy  ", eBs, " / ", eRys}]]},
+     PlotLabel -> big[Row[{gI, " = ", g}]],
+     Frame -> True, FrameStyle -> Directive[Black, AbsoluteThickness[1.1]], LabelStyle -> Directive[Black, 18, FontFamily -> "Helvetica"], ImageSize -> 480,
+     ImagePadding -> {{92, 14}, {76, 40}}, AspectRatio -> 0.8],
+    Graphics[{GrayLevel[0.4], AbsoluteThickness[1.6], Dotted, Line[{{rstar, 0.7}, {rstar, 2.05}}]}],
+    If[withLegend, Graphics[Table[{bigStyles[[j]], Line[{{1.3, entries[[j, 2]]}, {1.75, entries[[j, 2]]}}], Text[big[entries[[j, 1]]], {1.85, entries[[j, 2]]}, {-1, 0}]}, {j, 3}]], Graphics[{}]]]];
+fig4 = GraphicsRow[{panel[1, True], panel[2, False]}, ImageSize -> 980, Spacings -> 10];
 Export["figures/fig_pair_spin.pdf", fig4]; Export["figures/fig_pair_spin.png", fig4, ImageResolution -> 200];
 Print["written figures/fig_pair_potential, fig_pair_density, fig_pair_binding, fig_pair_spin (.pdf and .png)"];
 If[! allok, Exit[1]];

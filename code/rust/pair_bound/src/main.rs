@@ -360,6 +360,12 @@ fn count_coupled(p: &Coupled, eps: f64, dt: f64, rho_max: f64) -> usize {
         let qa = rho * rho * (vc + eps) + 0.25;
         let qb = rho * rho * root8 * vt;
         let qd = rho * rho * (vc - 2.0 * vt + eps) + 6.25;
+        // Far outside, for a large trial binding energy, dt^2 Q/12 approaches 1 and the recurrence loses its
+        // meaning.  There both solutions only grow (Q is huge and positive), no further bound state can be
+        // counted, and the count ends.  (For the binding energies of the tables this point is never reached.)
+        if h2 * qa.max(qd) > 0.5 {
+            break;
+        }
         // 1 - T and its inverse
         let (ta, tb, td) = (1.0 - h2 * qa, -h2 * qb, 1.0 - h2 * qd);
         let det = ta * td - tb * tb;
@@ -720,6 +726,23 @@ fn main() {
         let rstar = critical_core(gamma1, ten, sigma, h) * rb;
         println!("g_I = {:<4} critical radius of the core = {:.6} / k_max", g, rstar);
         rows.push((format!("g_I = {}: spin one: radius of the hard core below which the forces of short range alone bind the pair (units of 1/k_max)", g), format!("{:.12e}", rstar)));
+    }
+
+    // below the critical radius: the lowest state for three smaller cores, to show where the treatment for slow particles ends
+    println!();
+    println!("Below the critical radius: the lowest state of the pair of spin one (zeugon switched on)");
+    for &g in [1.0_f64, 2.0].iter() {
+        let sigma = sigma_g / g;
+        let rb = rb_g2 / (g * g);
+        let ery = ery_g4 * g.powi(4);
+        for &rc in [0.9_f64, 0.8, 0.7].iter() {
+            let (e, _, _) = eigen_coupled(&Coupled { gamma: gamma1, ten, sigma, core: rc / rb, zeugon: 1.0 }, 0, h);
+            println!("g_I = {:<4} core {:.1}/k_max:  E_b/E_Ry = {:>14.4}   E_b = {:.6} k_max = {:.4} m_star", g, rc, e, e * ery, e * ery / m);
+            let tag = format!("g_I = {}, hard core {}/k_max: spin one with the tensor force: ", g, rc);
+            rows.push((format!("{}E_b/E_Ry", tag), format!("{:.12e}", e)));
+            rows.push((format!("{}E_b", tag), format!("{:.12e}", e * ery)));
+            rows.push((format!("{}E_b divided by m_star", tag), format!("{:.12e}", e * ery / m)));
+        }
     }
 
     println!();

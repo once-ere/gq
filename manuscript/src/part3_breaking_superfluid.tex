@@ -227,6 +227,14 @@ identically (check P1). \emph{A pair of spin zero of the dark spinor is necessar
 dark isospin}; the isospin \emph{singlet} (a combination unchanged by all rotations of isospin)
 does not exist.
 
+For a pair of spin one the singlet does exist. The matrices
+$\Sing\,\gch\gamma^0\gamma^j\otimes\ELL$ ($j=1,2,3$; $\gch\gamma^0\gamma^j$ is twice the spin matrix
+of a Dirac particle) are antisymmetric, their pairs are the three states of spin one of a member
+$(+)$ and a member $(-)$ at rest, and they are unchanged by every transformation of dark isospin
+(check W10). A condensate of such pairs would single out a direction of space. We build on the pair
+of spin zero for that reason. It is a choice: Sec.~\ref{sec:boundpairs} shows that the forces of the
+model bind the pair of spin one more strongly.
+
 The pair that matters is
 \begin{equation}
 \hat{\mathcal{K}}=\Psi^{\mathsf{T}}\big(\Sing\otimes\ELL\tau_3\big)\Psi=-2\,\psi^{(+)\mathsf{T}}\,\Sing\,\psi^{(-)} ,
@@ -261,7 +269,8 @@ The first symmetry breaking is what makes this possible. For two particles in th
 unbroken $\SUI$ the product $q_1q_2$ is replaced by $\gI^2$ times the operator
 $\sum_\iota\tfrac12\tau_\iota\otimes\tfrac12\tau_\iota$ on the four isospin states of the two
 particles, one term for each gauge boson. This operator has the value $+\tfrac14$ on the three
-symmetric states (the isovector) and $-\tfrac34$ on the antisymmetric state. A pair of spin zero is
+symmetric states (the isovector) and $-\tfrac34$ on the antisymmetric state (which, without orbital
+angular momentum, is a pair of spin one). A pair of spin zero is
 necessarily an isovector, so the three gauge bosons of unbroken dark isospin together \emph{repel}
 it. The term $\iota=3$ alone, the zeugon, has the value $-\tfrac14$ on the state made of one member
 $(+)$ and one member $(-)$ (check P3). The first breaking gives the mass $m_{\mathcal{Y}}$ to the
@@ -311,12 +320,128 @@ contact term, of the strength $\GP\sin^2\theta_\star=\gqnum{GPsinsq}{f2}/\kmax^2
 the potential; it is the same between two like members in the state of spin zero (check F7). (The
 delta functions stand for forces that the model cuts off at the momentum $\kmax$.)
 
-\emph{When the zeugon selects the pair.} For slow particles the potential does not distinguish the
-three pairs of spin zero, and beyond $\gqnum{Yrange}{f2}/m_{\mathcal{Y}}$ the zeugon is the only gauge
-boson of dark isospin that acts: it attracts the pair~\eqref{eq:pair} and repels the two pairs of
-like members. The statement that the zeugon selects the pair therefore holds for slow particles at
-large distances, that is, at low density. For fast particles, as in a dense gas, the potential and
-the heavy bosons decide as well; Sec.~\ref{sec:zeugon} gives the numbers.
+\emph{When the zeugon selects the pair among the pairs of spin zero.} For slow particles the
+potential does not distinguish the three pairs of spin zero, and beyond
+$\gqnum{Yrange}{f2}/m_{\mathcal{Y}}$ the zeugon is the only gauge boson of dark isospin that acts: it
+attracts the pair~\eqref{eq:pair} and repels the two pairs of like members. Among the pairs of spin
+zero the zeugon therefore selects the pair~\eqref{eq:pair} for slow particles at large distances,
+that is, at low density. For fast particles, as in a dense gas, the potential and the heavy bosons
+decide as well; Sec.~\ref{sec:zeugon} gives the numbers. And the pair of spin zero is not the only
+pair of a member $(+)$ and a member $(-)$.
+
+\subsection{Two slow dark spinors: the bound pairs of spin zero and of spin one}
+\label{sec:boundpairs}
+
+A member $(+)$ and a member $(-)$ without orbital angular momentum have four states of their two
+spins: the state of spin zero, which is the pair~\eqref{eq:pair}, and three states of spin one. (Two
+like members have the state of spin zero only, by the exclusion principle.) We computed the forces
+between two slow particles in all four states, in exact algebra (checks W1 to W10) and by two
+numerical programs, which agree with it and with each other to $\gqnum{spindev}{e1}$. The potential
+gives the same contact attraction in all four states, and the zeugon the same attraction. The heavy
+bosons do not. In the states of spin one Eq.~\eqref{eq:shortforce} is replaced by
+\begin{equation}
+\begin{aligned}
+V_{(+)(-)}(r)={}&-\frac{\gI^2}{16\pi r}\Big[1-\big(\tfrac43\sin^2\theta_\star-2\cos^2\theta_\star\big)\,e^{-m_{\mathcal{Y}}r}\Big]\\
+&+\frac{\gN^2}{4\pi r}+\Big[\frac{\gI^2\sin^2\theta_\star}{6\,m_{\mathcal{Y}}^2}-\GP\sin^2\theta_\star\Big]\delta^3(\vec{r})\\
+&+V_{\mathrm{ten}}(r)\,\mathsf{Ten} ,\\
+V_{\mathrm{ten}}(r)={}&-\frac{\gI^2\sin^2\theta_\star}{24\pi r}\Big(1+\frac{3}{m_{\mathcal{Y}}r}+\frac{3}{(m_{\mathcal{Y}}r)^2}\Big)e^{-m_{\mathcal{Y}}r} ,
+\end{aligned}
+\label{eq:spinone}
+\end{equation}
+with the \emph{tensor operator}
+$\mathsf{Ten}=3(\vec\sigma_{(+)}\cdot\vec{r})(\vec\sigma_{(-)}\cdot\vec{r})/r^2-\vec\sigma_{(+)}\cdot\vec\sigma_{(-)}$
+of the two spins ($\vec\sigma_{(\pm)}$: the Pauli matrices that act on the spin of the member
+$(\pm)$). The repulsion by the heavy bosons now has the strength
+$\tfrac43\sin^2\theta_\star-2\cos^2\theta_\star=\gqnum{YstrengthOne}{f2}$ in place of
+$\gqnum{Ystrength}{f2}$, and their contact term is $\gqnum{YcontactOne}{f1}/\kmax^2$ in place of
+$\gqnum{Ycontact}{f1}/\kmax^2$. The difference of the two strengths,
+$2+\tfrac23\sin^2\theta_\star+2\cos^2\theta_\star$, is positive for every mixing angle. The reason is
+the exclusion principle: without orbital angular momentum the pair of spin zero is symmetric and
+the pair of spin one antisymmetric in the dark-isospin labels of the two particles, and the heavy
+bosons, which turn a member $(+)$ into a member $(-)$, act with opposite signs in the two cases.
+The tensor operator has the average zero over the directions of $\vec{r}$: it does nothing in a state
+without orbital angular momentum taken by itself, and it mixes in a state with orbital angular
+momentum two (check W8). At distances well below $1/m_{\mathcal{Y}}$ the tensor force grows like the
+inverse cube of the distance, $V_{\mathrm{ten}}\to-\gqnum{TenShort}{f2}/(\kmax^2r^3)$ whatever $\gI$
+is. It has the form of the force that the exchange of a pion produces between two nucleons, and the
+pair of spin one is the counterpart, in this model, of the deuteron.
+
+\emph{The pair of spin one lies lower.} For every wave function without orbital angular momentum the
+energy is lower in the state of spin one than in the state of spin zero, because the zeugon and the
+potential act alike and the heavy bosons repel less. By the variational principle the lowest energy
+is then lower as well, and the tensor force can only lower it further. \emph{For every gauge
+coupling and every mixing angle, among the states without orbital angular momentum, the lowest
+state of a slow member $(+)$ and a slow member $(-)$ is a pair of spin one.} States with orbital
+angular momentum were not computed. In them the force of the heavy bosons has the opposite sign,
+because it is an exchange force; in the state of spin one with orbital angular momentum one and
+total angular momentum zero the tensor operator has the value $-4$, so that the tensor force
+attracts there twice as strongly, and for a small core that state may lie lower still.
+
+\emph{Numbers.} The natural units are the Bohr radius and the Rydberg energy of the pair,
+\begin{equation}
+\begin{aligned}
+r_{\mathrm{B}}&=\frac{32\pi}{\gI^2m_\star}=\frac{\gqnum{rBohr}{f1}}{\gI^2\,\kmax},\\
+E_{\mathrm{Ry}}&=\frac{\gI^4m_\star}{1024\pi^2}=\gqnum{ERyd}{e3}\,\gI^4\,\kmax ,
+\end{aligned}
+\label{eq:bohr}
+\end{equation}
+the size and the binding energy that the pair would have if the zeugon alone acted (we set $\gN=0$
+here). The forces of zero range, and the tensor force at short distance, belong to distances of
+about $1/\kmax$, where the model is cut off. We let a hard core of the radius $r_{\mathrm{c}}$ stand
+for the cutoff, in both spin states alike, and solve the wave equation of Schroedinger for the relative
+motion (for spin one, two coupled equations for the parts with orbital angular momentum zero and
+two) by three programs with three methods, which agree to $\gqnum{bounddev}{e1}$.
+Table~\ref{tab:pairspin} and Fig.~\ref{fig:pairspin} give the binding energy $E_{\mathrm{b}}$.
+
+\begin{table}
+\caption{\label{tab:pairspin}The binding energy $E_{\mathrm{b}}/E_{\mathrm{Ry}}$ of a slow member $(+)$
+and a slow member $(-)$ held together by the zeugon, in the state of spin zero and in the states of
+spin one, for a hard core of the radius $r_{\mathrm{c}}$. Fourth column: without the tensor force,
+which gives a lower bound for the pair of spin one. Fifth column: with the tensor force.}
+\begin{ruledtabular}
+\begin{tabular}{ccccc}
+$\gI$ & $r_{\mathrm{c}}\kmax$ & spin zero & spin one, central & spin one \\
+\hline
+\gqtable{pairspin}
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\begin{figure}
+\includegraphics[width=\columnwidth]{figures/ms_pair_spin.pdf}
+\caption{\label{fig:pairspin}The binding energy of a slow member $(+)$ and a slow member $(-)$ for
+$\gI=1$, in units of the Rydberg energy~\eqref{eq:bohr}, as a function of the radius of the hard core
+that stands for the cutoff: the pair of spin zero (solid), the pair of spin one with the central
+force only (dashed) and with the tensor force (dash-dotted). Dotted vertical line: the radius below
+which the forces of short range alone bind the pair of spin one.}
+\end{figure}
+
+Three things follow. (a)~The zeugon binds the two members for every coupling that we tried. With the
+zeugon alone the binding energy would be one Rydberg energy; the heavy bosons reduce it, for the
+pair of spin zero at $\gI=1$ without a core to $\gqnum{pbOneFreeZero}{f3}$. (b)~In every case the
+pair of spin one is bound more strongly than the pair of spin zero. (c)~How much more depends on
+the radius of the core. For $\gI=1$ the tensor force adds $\gqnum{pbOneCTenAdd}{f3}$ Rydberg energies
+for $r_{\mathrm{c}}=3/\kmax$ and $\gqnum{pbOneATenAdd}{f3}$ for $r_{\mathrm{c}}=1/\kmax$, and for
+$r_{\mathrm{c}}<\gqnum{rcritOne}{f2}/\kmax$ the forces of short range bind the pair of spin one by
+themselves, in a state of the size of the core that a treatment for slow particles cannot describe.
+The binding energy of the pair of spin one is therefore an estimate. That it exceeds the binding
+energy of the pair of spin zero is not an estimate.
+
+\emph{Low density.} When the pairs do not overlap, $\nN r_{\mathrm{B}}^3\ll1$, the three methods of
+the following subsections lead to the equation of one pair. With a pairing coupling that depends on
+the momenta, the gap equation for a small pair field and $\muN<m_\star$ is the equation of
+Schroedinger of the pair with the energy $-2(m_\star-\muN)$ (check U6). Pairs appear at
+$\muN=m_\star-\tfrac12E_{\mathrm{b}}$, and the gap, the smallest energy of a quasi-particle, is
+$\tfrac12E_{\mathrm{b}}$. The benchmark of this paper is far from that regime: for $\gI=1$ its
+density is $\gqnum{benchrBone}{e1}$ times $1/r_{\mathrm{B}}^3$.
+
+\emph{What this means for the model.} The superfluid of this paper is a condensate of pairs of spin
+zero. The forces of the model do not select that pair: for slow particles they bind the pair of
+spin one more strongly, and at the density of the benchmark the potential favours pairs of like
+members (Sec.~\ref{sec:zeugon}). A condensate of pairs of spin one would break $\UN$, as the
+superfluid of this paper does, and leave the custodial symmetry unbroken, because the pair of spin
+one carries no charge of dark isospin; but its order parameter is a vector, and we have not worked
+it out. That the pair of spin zero condenses is an assumption of the pairing model that follows.
 
 \subsection{The pairing model}
 
@@ -347,8 +472,9 @@ $s=\uparrow,\downarrow$,
 where $\epsilon_k=\sqrt{k^2+m_\star^2}$, $\xi^\mp_k=\epsilon_k\mp\muN$, the momenta run up to $\kmax$,
 $\Vol$ is the volume, and $\Gpair>0$ is the \emph{pairing coupling}. The relative minus sign in
 $\hat P$ is the spin singlet. $\Gpair$ stands for the total of all forces in this channel, taken to
-be the same for all momenta. What the forces of the model contribute to it is computed in
-Sec.~\ref{sec:zeugon}; here it is a parameter, with the benchmark values
+be the same for all momenta. The model contains the pair of spin zero only. What the forces of the
+model contribute to $\Gpair$ is computed in Sec.~\ref{sec:zeugon}; here it is a parameter, with the
+benchmark values
 \begin{equation}
 \muN=\gqnum{muN}{f1}\,\kmax,\qquad\Gpair=\gqnum{Gpair}{i0}/\kmax^2 ,
 \end{equation}
@@ -487,8 +613,14 @@ $\Gpair\kmax^2$ & HS & CJT & KS \\
 \subsection{What is established in this section}
 
 By exact computation: the algebra of the pairs and the values of the one-boson exchange in isospin
-space (checks P0 to P4). By three agreeing programs, each with its own numerical method: the numbers of
-Tables~\ref{tab:superfluid} and~\ref{tab:recursion}. Assumed: the reduced pairing interaction with a
+space (checks P0 to P4); the forces between two slow dark spinors in all states of their spins
+(checks F1 to F8 and W1 to W10, with numerical programs that confirm them); the equations of the
+bound pair (checks U1 to U9). By an argument: that, without orbital angular momentum, the lowest
+pair of a member $(+)$ and a member $(-)$ has spin one. By three agreeing programs, each with its own numerical method: the numbers of
+Tables~\ref{tab:pairspin}, \ref{tab:superfluid} and~\ref{tab:recursion}. Assumed: that the pair of
+spin zero is the pair that condenses; the reduced pairing interaction with a
 constant coupling and a sharp cutoff, at zero temperature; the lowest order of each of the three
-methods. Taken from the literature: Coulomb's law for one-boson exchange; the Kohn-Sham scheme for
+methods. Estimates: the binding energies of Table~\ref{tab:pairspin}, which depend on the hard core
+that stands for the cutoff; for the pair of spin one beyond its lower bound they depend on it
+strongly. Taken from the literature: Coulomb's law for one-boson exchange; the Kohn-Sham scheme for
 superconductors.

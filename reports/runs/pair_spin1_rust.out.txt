@@ -1,0 +1,41 @@
+PART 1. Checks
+H1   verified  largest deviation  1.55e-15   spinors: normalized states of positive energy; pair wave functions equal to (2 eps/(eps+m)) Lam(k) Phi_n Lam(-k)^T
+H2   verified  largest deviation  1.22e-15   particles at rest: V_ds -s^2 and zeugon -1/4 in all four spin states; heavy bosons T = +c^2/2 (spin zero), -c^2/2 (spin one), S_ij as in check W5
+H3   verified  largest deviation  2.44e-15   spin zero, moving particles: the closed forms F3, F5 and F6 of check_pair_forces.wls
+
+PART 2. The benchmark of the project: all quantities at three pairs of momenta
+m_star                                                                                      0.428345287865
+cosine of the mixing angle, m_ds/m_star                                                     0.116728259693
+sine of the mixing angle, upsilon_star/m_star                                               0.993163890498
+case 1: k = [0.1, -0.2, 0.3], q = [0.25, 0.15, -0.1]
+   <0|0>: vds  -0.583568445715  zrho  -0.186838192401  yt   0.130488372965
+   <1|1>: vds  -0.974779692092  zrho  -0.181835848178  yt   0.099278841771
+   <2|2>: vds  -0.565414033349  zrho  -0.184719295503  yt   0.012818723435
+   <3|3>: vds  -0.699249752885  zrho  -0.183408637628  yt  -0.004865586764
+case 2: k = [0.0, 0.0, 0.4], q = [0.4, 0.0, 0.0]
+   <0|0>: vds  -0.293990270339  zrho  -0.191772393430  yt   0.120094438551
+   <1|1>: vds  -0.720917067513  zrho  -0.182718900815  yt  -0.004979267873
+   <2|2>: vds  -0.287643234549  zrho  -0.191772393430  yt   0.109642469835
+   <3|3>: vds  -0.720917067513  zrho  -0.182718900815  yt  -0.004979267873
+case 3: k = [0.3, 0.4, 0.5], q = [-0.6, 0.2, 0.7]
+   <0|0>: vds   0.619407883602  zrho  -0.188258522208  yt   0.124942274769
+   <1|1>: vds   0.651342480822  zrho  -0.160461170131  yt  -0.095375529415
+   <2|2>: vds   0.231801705589  zrho  -0.178540167755  yt   0.095084660119
+   <3|3>: vds  -0.927130977746  zrho  -0.165034513403  yt   0.114321022244
+
+PART 3. Slow particles: the strengths in the state of spin zero and in the states of spin one
+sine squared of the mixing angle                                                            0.986374513389
+spin zero: Yukawa repulsion of the heavy bosons in units of the zeugon attraction, 2 (1 + s^2)      3.972749026778
+spin one: central Yukawa term of the heavy bosons in units of the zeugon attraction, (4/3) s^2 - 2 c^2      1.287915044631
+ratio of the two (spin one over spin zero)                                                  0.324187366468
+spin zero: contact term of the heavy bosons, 1/(2 f^2)                                    105.561617436744
+spin one: contact term of the heavy bosons, 1/(6 f^2)                                      35.187205812248
+contact term of V_ds in all four spin states, -G_P s^2                                    -29.591235401675
+spin zero: sum of the contact terms, 1/(2 f^2) - G_P s^2                                   75.970382035069
+spin one: sum of the contact terms, 1/(6 f^2) - G_P s^2                                     5.595970410573
+spin one: strength of the tensor force in units of the zeugon attraction, (4/3) s^2         1.315166017852
+spin one: coefficient of the tensor force at short distance, 1/(2 f^2)/(4 pi)               8.400326607917
+difference of the Yukawa strengths, spin zero minus spin one: 2 + (2/3) s^2 + 2 c^2         2.684833982148
+
+written reports/pair/spin1_forces_rust.tsv
+ALL CHECKS VERIFIED

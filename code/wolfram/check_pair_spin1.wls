@@ -8,9 +8,9 @@ If[$InstallationDirectory =!= "/Applications/Wolfram.app/Contents",
 (* ===========================================================================
    check_pair_spin1.wls  --  PROJECT gq: the forces between a member (+) and a
    member (-) of the dark spinor in the state of SPIN ONE, after the first
-   symmetry breaking.  Exact (symbolic) algebra, checks W1 to W8; and one
-   numerical comparison with the Rust program pair_spin1 for moving particles,
-   check W9.
+   symmetry breaking.  Exact (symbolic) algebra, checks W1 to W8 and W10; and
+   one numerical comparison with the Rust program pair_spin1 for moving
+   particles, check W9.
 
    WHY THIS PROGRAM EXISTS.  Until 5 December 2026 the documents of the project
    examined only pairs of spin zero: the pair of the project (one member (+),
@@ -90,6 +90,14 @@ If[$InstallationDirectory =!= "/Applications/Wolfram.app/Contents",
          real and imaginary parts), computed here with the projectors, agree with the numbers of the Rust program
          pair_spin1 (explicit spinors) to 10^-10.  The Rust program must have run before; the mass and the mixing
          angle are read from its table, so that both programs use exactly the same numbers.
+     W10 the pair matrix of spin one:  P1_a = (Sing.Sig_a) (x) E  with the antisymmetric 2x2 matrix E = {{0,1},{-1,0}}
+         on the dark-isospin label (the pair is Psi^T P1_a Psi).  P1_a is antisymmetric, as a pair matrix of
+         anticommuting fields must be.  It is unchanged by every transformation of dark isospin: for each of the
+         three generators,  (1 (x) tau_iota)^T P1_a + P1_a (1 (x) tau_iota) = 0 ; so the pair of spin one carries no
+         charge of the zeugon and none of the heavy bosons.  (The pair matrix of spin zero, Sing (x) E tau_3, obeys
+         this for tau_3 only.)  It is unchanged by the rotation R of check F1 of check_pair_forces.wls that leads
+         to the field of mass m_star:  R^T P1_a R = P1_a.  And between two particles at rest it gives the three
+         states of spin one:  Lam(0)^T (Sing.Sig_a) Lam(0) = -sqrt2 conj(Phi1_a).
    RUN: code/scripts/wolfram_run.sh code/wolfram/check_pair_spin1.wls   (from the top folder of the repository)
    OUTPUT: reports/pair/spin1_checks_wolfram.tsv  (columns: id, what, verdict)
    =========================================================================== *)
@@ -269,6 +277,20 @@ Module[{file = "reports/pair/spin1_forces_rust.tsv", rust, mN, cN, sN, cases, wo
    Print["W9: ", count, " numbers compared with the Rust program; largest difference ", ToString[N[worst], InputForm]];
    record["W9", "moving particles, benchmark, three pairs of momenta, 4 x 4 spin states, five quantities (" <> ToString[count] <> " numbers): the projector computation agrees with the Rust program pair_spin1 to 10^-10",
     ok[worst < 10^-10]]]];
+
+(* ---- W10: the pair matrix of spin one ---- *)
+Module[{e2 = {{0, 1}, {-1, 0}}, p1, p0, gen, rr, okA, okB, okC, okD, okE},
+  p1 = Table[kp[sing . sig[[a]], e2], {a, 3}];
+  p0 = kp[sing, e2 . sg[[3]]];
+  gen = Table[kp[i4, sg[[n]]], {n, 3}];
+  okA = And @@ Table[zeroQ[Transpose[p1[[a]]] + p1[[a]]], {a, 3}] && zeroQ[Transpose[p0] + p0];
+  okB = And @@ Flatten[Table[zeroQ[Transpose[gen[[n]]] . p1[[a]] + p1[[a]] . gen[[n]]], {a, 3}, {n, 3}]];
+  okC = zeroQ[Transpose[gen[[3]]] . p0 + p0 . gen[[3]]] && ! zeroQ[Transpose[gen[[1]]] . p0 + p0 . gen[[1]]] && ! zeroQ[Transpose[gen[[2]]] . p0 + p0 . gen[[2]]];
+  rr = Cos[th/2] i8 - I Sin[th/2] kp[gCh, sg[[3]]];
+  okD = And @@ Table[zeroQ[Transpose[rr] . p1[[a]] . rr - p1[[a]]], {a, 3}];
+  okE = And @@ Table[zeroQ[Transpose[lam0] . sing . sig[[a]] . lam0 + Sqrt[2] Conjugate[phi1[[a]]]], {a, 3}];
+  record["W10", "pair matrix of spin one, P1_a = (Sing.Sig_a) (x) E: antisymmetric; unchanged by all three generators of dark isospin (no charge of the zeugon, none of the heavy bosons), whereas the pair matrix of spin zero is unchanged by tau_3 only; unchanged by the rotation to the field of mass m_star; between two particles at rest it gives the three states of spin one, Lam(0)^T (Sing.Sig_a) Lam(0) = -sqrt2 conj(Phi1_a)",
+   ok[okA && okB && okC && okD && okE]]];
 
 If[! DirectoryQ["reports/pair"], CreateDirectory["reports/pair"]];
 Export["reports/pair/spin1_checks_wolfram.tsv", Prepend[results, {"id", "what", "verdict"}], "TSV"];

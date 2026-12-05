@@ -1,0 +1,34 @@
+The letters of the mathematics of the document docs/S9_pair_bound_state_provenance.md
+27 letters; 44 forms at the base level, 4 forms inside subscripts and superscripts.
+Each entry: the form, and in brackets how often it occurs.
+'base': the letter with what stands in front of it and behind it.
+'script': the letter stands inside the subscript or superscript shown.
+
+Greek alpha, base: \alpha_{\mathcal Z} [2]   \alpha_{\mathcal Z}^2 [1]
+Greek chi, base: \chi_k [1]
+Greek Delta, base: \Delta_k [1]
+Greek delta, base: \delta^3 [3]
+Greek kappa, base: \kappa_{\rm E} [3]
+Greek mu, base: \mu_{\rm N} [1]
+Greek pi, base: \pi [6]
+Greek sigma, base: \vec\sigma_{(+)} [5]   \vec\sigma_{(-)} [5]
+Greek theta, base: \theta_\star [7]
+Greek upsilon, base: \upsilon_\star [4]
+Greek varrho, base: \varrho [1]
+sign hbar, base: \hbar [1]
+italic c, base: c [1]
+italic E, base: E'_{\rm b} [1]   E_{\rm Ry} [1]   E_{\rm b} [1]
+italic f, base: f [4]   f^2 [1]
+italic G, base: G_{\rm P} [1]   G_{\rm pair} [1]
+italic g, base: g_{\rm I} [6]   g_{\rm I}^2 [1]
+italic k, base: \vec k [1]   \vec k' [1]
+italic k, script: \Delta_k [1]   \chi_k [1]
+italic M, base: M_{\rm Pl}^2 [3]   M_{\rm Pl} [1]
+italic m, base: m_\star [8]   m_{\mathcal Y} [3]
+italic n, base: n_{\rm N} [1]
+italic r, base: \vec r [6]   r [2]   r^3 [2]   r^2 [1]   r_{\rm B} [1]   r_{\rm c} [1]
+italic V, base: V_{\rm c} [3]   V_{\rm ds} [1]   V_{\rm ten} [1]
+mathsf k, base: \mathsf k_{\max} [8]   \mathsf k_{\max}^2 [2]   \mathsf k_{\rm F} [1]
+mathcal Y, script: m_{\mathcal Y} [3]
+mathcal Z, script: \alpha_{\mathcal Z} [3]
+word Ten, base: \mathsf{Ten} [2]

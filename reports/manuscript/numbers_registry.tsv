@@ -681,9 +681,12 @@ ncklordrust	1.700000000000e+01	N	reports/lord/checks_rust.tsv, number of rows
 nckalgebra	1.300000000000e+01	N	reports/manuscript/algebra_wolfram.tsv, number of rows
 nckalgebrarust	1.300000000000e+01	N	reports/manuscript/algebra_rust.tsv, number of rows
 nckpair	8.000000000000e+00	N	reports/pair/checks_wolfram.tsv, number of rows
+nckspin	1.000000000000e+01	N	reports/pair/spin1_checks_wolfram.tsv, number of rows
+nckspinexact	9.000000000000e+00	X	arithmetic: nckspin-1   (the exact checks W1 to W8 and W10 of the forces in all four spin states (the tenth row of the table, W9, is a comparison of numbers and is not counted as an exact check))
+nckbound	9.000000000000e+00	N	reports/pair/bound_checks_wolfram.tsv, number of rows
 nckgravity	3.900000000000e+01	X	arithmetic: nckcoupling+nckflrw+nckmetrics+ncktorsion   (the number of exact checks of the coupling to gravity)
 ncklord	4.400000000000e+01	X	arithmetic: ncklordA+ncklordB   (the number of exact checks of Lord's Sections 1 and 4)
-nckexact	1.430000000000e+02	X	arithmetic: nckdark+nckaxial+nckcoupling+nckflrw+nckmetrics+ncktorsion+ncklordA+ncklordB+nckdict+nckmodes+nckalgebra+nckpair   (the number of all exact checks made with the Wolfram Language)
+nckexact	1.610000000000e+02	X	arithmetic: nckdark+nckaxial+nckcoupling+nckflrw+nckmetrics+ncktorsion+ncklordA+ncklordB+nckdict+nckmodes+nckalgebra+nckpair+nckspinexact+nckbound   (the number of all exact checks made with the Wolfram Language)
 sinsq	9.863745133892e-01	Q	"reports/pair/forces_rust.tsv, row ""sine squared"""
 Ystrength	3.972749026778e+00	Q	"reports/pair/forces_rust.tsv, row ""heavy bosons, slow particles: strength of their Yukawa repulsion in units of the zeugon attraction, 2(1+s^2)"""
 Yrange	1.379458305136e+00	Q	"reports/pair/forces_rust.tsv, row ""gauge bosons, slow particles: the zeugon wins beyond the distance ln(2(1+s^2)) / m_Y; ln(2(1+s^2))"""
@@ -702,3 +705,39 @@ GdsHalf	3.627398732999e+00	Q	"reports/pair/forces_rust.tsv, row ""half of the di
 pairdevrust	1.060000000000e-14	M	"reports/pair/forces_rust.tsv, largest absolute value of the rows that begin with ""check N"" and end with "")"""
 pairdevpy	1.776000000000e-15	M	"reports/pair/forces_python.tsv, largest absolute value of the rows that begin with ""check Q"" and end with "")"""
 pairdev	1.060000000000e-14	X	arithmetic: max(pairdevrust,pairdevpy)   (the largest deviation of the two numerical programs from the closed forms of the pair forces)
+YstrengthOne	1.287915044631e+00	Q	"reports/pair/spin1_forces_rust.tsv, row ""spin one: central Yukawa term of the heavy bosons in units of the zeugon attraction, (4/3) s^2 - 2 c^2"""
+YcontactOne	3.518720581225e+01	Q	"reports/pair/spin1_forces_rust.tsv, row ""spin one: contact term of the heavy bosons, 1/(6 f^2)"""
+YcontactDiff	7.037441162445e+01	X	arithmetic: Ycontact-YcontactOne   (the contact term of the heavy bosons in the state of spin zero minus that in the states of spin one, 1/(2 f^2) - 1/(6 f^2))
+TenShort	8.400326607917e+00	Q	"reports/pair/spin1_forces_rust.tsv, row ""spin one: coefficient of the tensor force at short distance, 1/(2 f^2)/(4 pi)"""
+spindevrust	2.442000000000e-15	M	"reports/pair/spin1_forces_rust.tsv, largest absolute value of the rows that begin with ""check H"" and end with "")"""
+spindevpy	3.197000000000e-13	M	"reports/pair/spin1_forces_python.tsv, largest absolute value of the rows that begin with ""check J"" and end with "")"""
+spindev	3.197000000000e-13	X	arithmetic: max(spindevrust,spindevpy)   (the largest deviation in the checks of the two numerical programs on the forces in the four spin states (the largest is the difference of the two programs for moving particles))
+rBohr	2.346960915946e+02	Q	"reports/pair/bound_rust.tsv, row ""Bohr radius times g_I^2: 32 pi/m_star"""
+ERyd	4.238325349033e-05	Q	"reports/pair/bound_rust.tsv, row ""Rydberg energy divided by g_I^4: m_star/(1024 pi^2)"""
+pbOneFreeZero	9.286248250146e-01	Q	"reports/pair/bound_rust.tsv, row ""g_I = 1: ground state: E_b/E_Ry"""
+pbOneAZero	9.225603964740e-01	Q	"reports/pair/bound_rust.tsv, row ""g_I = 1, hard core 1/k_max: spin zero: E_b/E_Ry"""
+pbOneACen	9.602571919668e-01	Q	"reports/pair/bound_rust.tsv, row ""g_I = 1, hard core 1/k_max: spin one, central force only: E_b/E_Ry"""
+pbOneATen	1.335573749903e+00	Q	"reports/pair/bound_rust.tsv, row ""g_I = 1, hard core 1/k_max: spin one with the tensor force: E_b/E_Ry"""
+pbOneBZero	9.160018547427e-01	Q	"reports/pair/bound_rust.tsv, row ""g_I = 1, hard core 2/k_max: spin zero: E_b/E_Ry"""
+pbOneBCen	9.490753374161e-01	Q	"reports/pair/bound_rust.tsv, row ""g_I = 1, hard core 2/k_max: spin one, central force only: E_b/E_Ry"""
+pbOneBTen	9.702338573811e-01	Q	"reports/pair/bound_rust.tsv, row ""g_I = 1, hard core 2/k_max: spin one with the tensor force: E_b/E_Ry"""
+pbOneCZero	9.091425360881e-01	Q	"reports/pair/bound_rust.tsv, row ""g_I = 1, hard core 3/k_max: spin zero: E_b/E_Ry"""
+pbOneCCen	9.382203217622e-01	Q	"reports/pair/bound_rust.tsv, row ""g_I = 1, hard core 3/k_max: spin one, central force only: E_b/E_Ry"""
+pbOneCTen	9.482952981077e-01	Q	"reports/pair/bound_rust.tsv, row ""g_I = 1, hard core 3/k_max: spin one with the tensor force: E_b/E_Ry"""
+pbTwoAZero	8.122725256313e-01	Q	"reports/pair/bound_rust.tsv, row ""g_I = 2, hard core 1/k_max: spin zero: E_b/E_Ry"""
+pbTwoACen	8.869821449720e-01	Q	"reports/pair/bound_rust.tsv, row ""g_I = 2, hard core 1/k_max: spin one, central force only: E_b/E_Ry"""
+pbTwoATen	1.498013631718e+00	Q	"reports/pair/bound_rust.tsv, row ""g_I = 2, hard core 1/k_max: spin one with the tensor force: E_b/E_Ry"""
+pbTwoBZero	7.991814153428e-01	Q	"reports/pair/bound_rust.tsv, row ""g_I = 2, hard core 2/k_max: spin zero: E_b/E_Ry"""
+pbTwoBCen	8.576683393318e-01	Q	"reports/pair/bound_rust.tsv, row ""g_I = 2, hard core 2/k_max: spin one, central force only: E_b/E_Ry"""
+pbTwoBTen	8.941777212321e-01	Q	"reports/pair/bound_rust.tsv, row ""g_I = 2, hard core 2/k_max: spin one with the tensor force: E_b/E_Ry"""
+pbTwoCZero	7.845904861025e-01	Q	"reports/pair/bound_rust.tsv, row ""g_I = 2, hard core 3/k_max: spin zero: E_b/E_Ry"""
+pbTwoCCen	8.303789382812e-01	Q	"reports/pair/bound_rust.tsv, row ""g_I = 2, hard core 3/k_max: spin one, central force only: E_b/E_Ry"""
+pbTwoCTen	8.445624601281e-01	Q	"reports/pair/bound_rust.tsv, row ""g_I = 2, hard core 3/k_max: spin one with the tensor force: E_b/E_Ry"""
+pbOneATenAdd	3.753165579362e-01	X	arithmetic: pbOneATen-pbOneACen   (what the tensor force adds to the binding energy of the pair of spin one for g_I = 1 and a hard core of the radius 1/k_max, in Rydberg energies)
+pbOneCTenAdd	1.007497634550e-02	X	arithmetic: pbOneCTen-pbOneCCen   (the same for a hard core of the radius 3/k_max)
+rcritOne	9.179417587121e-01	Q	"reports/pair/bound_rust.tsv, row ""g_I = 1: spin one: radius of the hard core below which the forces of short range alone bind the pair (units of 1/k_max)"""
+benchrBone	6.476175448315e+04	Q	"reports/pair/bound_rust.tsv, row ""g_I = 1: (density of the benchmark) x r_B^3"""
+bounddevpy	6.064000000000e-09	M	"reports/pair/bound_python.tsv, largest absolute value of the rows that begin with ""check V"" and end with ""Rust program"""
+bounddevwlone	1.724051901242e-09	Q	"reports/pair/bound_wolfram.tsv, row ""one state: largest difference of a binding energy from the Rust program"""
+bounddevwltwo	3.045844909622e-09	Q	"reports/pair/bound_wolfram.tsv, row ""spin one with the tensor force: largest difference of a binding energy from the Rust program"""
+bounddev	6.064000000000e-09	X	arithmetic: max(bounddevpy,bounddevwlone,bounddevwltwo)   (the largest difference of a binding energy between the three programs of the bound pairs)

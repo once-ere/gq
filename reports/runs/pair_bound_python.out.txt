@@ -1,0 +1,106 @@
+THE PAIR OF TWO DARK SPINORS AS A BOUND STATE: variational computation
+
+gamma = 2 (1 + sin^2 theta_star)                                                                       3.9727490267
+sigma times g_I                                                                                       16.0420092737
+contact strength V_c = 1/(2 f^2) - G_P sin^2 theta_star                                               75.9703821357
+scattering length of the contact terms, kinetic energy q^2/m_star: r_c                                 0.9777239550
+V1  verified  hydrogen: eps = 1.00000000000000 (exact 1), 0.25000000000000 (exact 1/4); largest error 0.00e+00
+
+g_I = 0.5  sigma =  32.0840
+          ground state: E_b/E_Ry                     N = 48: 0.9765542261   N = 72: 0.9765542261   N = 96: 0.9765542261
+          next state of the same kind: E_b/E_Ry      N = 48: 0.2470445842   N = 72: 0.2470445842   N = 96: 0.2470445842
+          ground state with the hard core: E_b/E_Ry  N = 48: 0.9741040592   N = 72: 0.9741040686   N = 96: 0.9741040716
+          ground state: mean radius in units of r_B   1.53599558
+g_I = 1    sigma =  16.0420
+          ground state: E_b/E_Ry                     N = 48: 0.9286248251   N = 72: 0.9286248251   N = 96: 0.9286248251
+          next state of the same kind: E_b/E_Ry      N = 48: 0.2408438896   N = 72: 0.2408438896   N = 96: 0.2408438896
+          ground state with the hard core: E_b/E_Ry  N = 48: 0.9227019233   N = 72: 0.9227019305   N = 96: 0.9227019318
+          ground state: mean radius in units of r_B   1.61512595
+g_I = 1.5  sigma =  10.6947
+          ground state: E_b/E_Ry                     N = 48: 0.8749753223   N = 72: 0.8749753223   N = 96: 0.8749753223
+          next state of the same kind: E_b/E_Ry      N = 48: 0.2336329963   N = 72: 0.2336329963   N = 96: 0.2336329963
+          ground state with the hard core: E_b/E_Ry  N = 48: 0.8664463201   N = 72: 0.8664463217   N = 96: 0.8664463218
+          ground state: mean radius in units of r_B   1.71380454
+g_I = 2    sigma =   8.0210
+          ground state: E_b/E_Ry                     N = 48: 0.8227870721   N = 72: 0.8227870721   N = 96: 0.8227870721
+          next state of the same kind: E_b/E_Ry      N = 48: 0.2263208041   N = 72: 0.2263208041   N = 96: 0.2263208041
+          ground state with the hard core: E_b/E_Ry  N = 48: 0.8125403553   N = 72: 0.8125403555   N = 96: 0.8125403555
+          ground state: mean radius in units of r_B   1.82195799
+g_I = 3    sigma =   5.3473
+          ground state: E_b/E_Ry                     N = 48: 0.7305873659   N = 72: 0.7305873659   N = 96: 0.7305873659
+          next state of the same kind: E_b/E_Ry      N = 48: 0.2125967411   N = 72: 0.2125967412   N = 96: 0.2125967412
+          ground state with the hard core: E_b/E_Ry  N = 48: 0.7185579902   N = 72: 0.7185579902   N = 96: 0.7185579902
+          ground state: mean radius in units of r_B   2.05030968
+g_I = 4    sigma =   4.0105
+          ground state: E_b/E_Ry                     N = 48: 0.6553054294   N = 72: 0.6553054295   N = 96: 0.6553054295
+          next state of the same kind: E_b/E_Ry      N = 48: 0.2005138184   N = 72: 0.2005138186   N = 96: 0.2005138186
+          ground state with the hard core: E_b/E_Ry  N = 48: 0.6425326165   N = 72: 0.6425326166   N = 96: 0.6425326166
+          ground state: mean radius in units of r_B   2.28392300
+
+V2  verified  the binding energy never falls when the basis grows (largest fall 0.0e+00); last change at most 2.98e-09
+V3  verified  largest difference from the Rust program 2.37e-09; largest excess over it 2.95e-10
+
+THE PAIR OF SPIN ONE
+spin one: gamma_1 = (4/3) sin^2 theta_star - 2 cos^2 theta_star                                        1.2879150445
+spin one: strength (4/3) sin^2 theta_star of the tensor force                                          1.3151660178
+spin one: contact strength V_c1 = 1/(6 f^2) - G_P sin^2 theta_star                                     5.5959704450
+spin one: scattering length of the contact terms, kinetic energy q^2/m_star                            0.1700927846
+V4  verified  method B, hydrogen with a hard core of radius 0.001: eps = 0.996064100782, Rust program 0.996064100778, difference 3.72e-12
+
+Spin one, central force only (method A)
+g_I = 0.5 
+          ground state: E_b/E_Ry                     N = 48: 0.9915893231   N = 72: 0.9915893231   N = 96: 0.9915893231
+          next state of the same kind: E_b/E_Ry      N = 48: 0.2489464163   N = 72: 0.2489464163   N = 96: 0.2489464163
+          ground state with the hard core: E_b/E_Ry  N = 48: 0.9909876081   N = 72: 0.9909876081   N = 96: 0.9909876081
+g_I = 1   
+          ground state: E_b/E_Ry                     N = 48: 0.9717436013   N = 72: 0.9717436013   N = 96: 0.9717436013
+          next state of the same kind: E_b/E_Ry      N = 48: 0.2464426139   N = 72: 0.2464426139   N = 96: 0.2464426139
+          ground state with the hard core: E_b/E_Ry  N = 48: 0.9697715795   N = 72: 0.9697715796   N = 96: 0.9697715796
+g_I = 1.5 
+          ground state: E_b/E_Ry                     N = 48: 0.9461740157   N = 72: 0.9461740157   N = 96: 0.9461740157
+          next state of the same kind: E_b/E_Ry      N = 48: 0.2431793379   N = 72: 0.2431793379   N = 96: 0.2431793379
+          ground state with the hard core: E_b/E_Ry  N = 48: 0.9425196212   N = 72: 0.9425196213   N = 96: 0.9425196213
+g_I = 2   
+          ground state: E_b/E_Ry                     N = 48: 0.9181736222   N = 72: 0.9181736222   N = 96: 0.9181736222
+          next state of the same kind: E_b/E_Ry      N = 48: 0.2395560881   N = 72: 0.2395560881   N = 96: 0.2395560881
+          ground state with the hard core: E_b/E_Ry  N = 48: 0.9127674006   N = 72: 0.9127674007   N = 96: 0.9127674007
+g_I = 3   
+          ground state: E_b/E_Ry                     N = 48: 0.8613590492   N = 72: 0.8613590492   N = 96: 0.8613590492
+          next state of the same kind: E_b/E_Ry      N = 48: 0.2320345137   N = 72: 0.2320345137   N = 96: 0.2320345137
+          ground state with the hard core: E_b/E_Ry  N = 48: 0.8526456932   N = 72: 0.8526456932   N = 96: 0.8526456932
+g_I = 4   
+          ground state: E_b/E_Ry                     N = 48: 0.8079356361   N = 72: 0.8079356361   N = 96: 0.8079356361
+          next state of the same kind: E_b/E_Ry      N = 48: 0.2247348601   N = 72: 0.2247348601   N = 96: 0.2247348601
+          ground state with the hard core: E_b/E_Ry  N = 48: 0.7963767522   N = 72: 0.7963767522   N = 96: 0.7963767522
+V5  verified  spin one, central force only: largest difference from the Rust program 2.33e-10; largest excess over it 2.33e-10; last change with the size of the basis 3.04e-11
+
+Spin zero and spin one with the same hard core (radius in units of 1/k_max), method B; E_b/E_Ry
+g_I   core       spin zero    spin one, central     spin one, tensor   the same, coarser grid   tensor, next state
+0.5   1        0.974047422          0.988064608          1.107445543              1.107445542          0.262878384
+0.5   1.5      0.972768604          0.986315103          1.000305774              1.000305773          0.250039673
+0.5   2        0.971477744          0.984574738          0.992659887              0.992659887          0.249081071
+0.5   3        0.968867714          0.981122108          0.985448223              0.985448223          0.248171454
+1     1        0.922560397          0.960257192          1.335573745              1.335573741          0.287061900
+1     1.5      0.919327239          0.954625930          0.993893560              0.993893560          0.249252376
+1     2        0.916001855          0.949075338          0.970233857              0.970233857          0.246248319
+1     3        0.909142536          0.938220322          0.948295298              0.948295298          0.243410325
+1.5   1        0.866233658          0.924999310          1.482150848              1.482150843          0.300811215
+1.5   1.5      0.861303857          0.914751148          0.976017230              0.976017230          0.247037242
+1.5   2        0.856119798          0.904750648          0.935873330              0.935873330          0.241819372
+1.5   3        0.845192344          0.885498477          0.898825026              0.898825026          0.236846642
+2     1        0.812272526          0.886982145          1.498013627              1.498013623          0.302380888
+2     1.5      0.805965654          0.872071714          0.947559282              0.947559282          0.243447167
+2     2        0.799181416          0.857668340          0.894177721              0.894177721          0.236281604
+2     3        0.784590486          0.830378938          0.844562460              0.844562460          0.229323344
+3     1        0.718211266          0.811381001          1.353375454              1.353375451          0.289471559
+3     1.5      0.709788939          0.788033458          0.871498657              0.871498657          0.233414671
+3     2        0.700344189          0.765928633          0.803220447              0.803220447          0.223488105
+3     3        0.679402374          0.725347795          0.737487630              0.737487630          0.213340183
+4     1        0.642128237          0.741850961          1.171254925              1.171254923          0.271164408
+4     1.5      0.632026863          0.711639419          0.787989513              0.787989513          0.221565022
+4     2        0.620317715          0.683600955          0.715500132              0.715500132          0.210070247
+4     3        0.593950295          0.633685588          0.642502154              0.642502154          0.197669442
+V6  verified  spin zero and spin one with the same hard core: largest difference from the Rust program 6.06e-09; largest excess over it 2.86e-10; no value falls on the finer grid (largest fall 0.0e+00)
+
+written reports/pair/bound_python.tsv
+ALL CHECKS VERIFIED

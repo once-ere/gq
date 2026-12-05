@@ -1,23 +1,24 @@
-703 aliases; table: reports/manuscript/numbers_registry.tsv
+742 aliases; table: reports/manuscript/numbers_registry.tsv
 manuscript_make: wrote manuscript/toward_quantum_gravity.tex from 6 source parts
-manuscript_make: 603 numbers put in (522 different aliases); no decimal number is typed by hand
+manuscript_make: 641 numbers put in (555 different aliases); no decimal number is typed by hand
 manuscript_make: table of the numbers: reports/manuscript/numbers_used.tsv
-build_manuscript: manuscript/toward_quantum_gravity.pdf (40 pages, 0 overfull-box warnings)
-tex2md: wrote manuscript/toward_quantum_gravity.md: 13 sections, 4 appendices, 134 displayed equations, 11 figures, 12 tables, 52 references; all 116 labels have the numbers that LaTeX gave them
-manuscript_submission: wrote manuscript/submission/toward_quantum_gravity.tex (list of references put in) and 11 figures:
+build_manuscript: manuscript/toward_quantum_gravity.pdf (41 pages, 0 overfull-box warnings)
+tex2md: wrote manuscript/toward_quantum_gravity.md: 13 sections, 4 appendices, 136 displayed equations, 12 figures, 13 tables, 52 references; all 121 labels have the numbers that LaTeX gave them
+manuscript_submission: wrote manuscript/submission/toward_quantum_gravity.tex (list of references put in) and 12 figures:
     fig01.pdf  <-  figures/ms_first_breaking.pdf
-    fig02.pdf  <-  figures/ms_superfluid_potentials.pdf
-    fig03.pdf  <-  figures/ms_amplitude_kernel.pdf
-    fig04.pdf  <-  figures/ms_gap_oscillation.pdf
-    fig05.pdf  <-  figures/ms_zeugon_pairing.pdf
-    fig06.pdf  <-  figures/ms_flrw_superfluid.pdf
-    fig07.pdf  <-  figures/ms_mass_radius.pdf
-    fig08.pdf  <-  figures/ms_ball_profile.pdf
-    fig09.pdf  <-  figures/ms_dark_energy_w.pdf
-    fig10.pdf  <-  figures/ms_w0_wa.pdf
-    fig11.pdf  <-  figures/ms_axial_start.pdf
+    fig02.pdf  <-  figures/ms_pair_spin.pdf
+    fig03.pdf  <-  figures/ms_superfluid_potentials.pdf
+    fig04.pdf  <-  figures/ms_amplitude_kernel.pdf
+    fig05.pdf  <-  figures/ms_gap_oscillation.pdf
+    fig06.pdf  <-  figures/ms_zeugon_pairing.pdf
+    fig07.pdf  <-  figures/ms_flrw_superfluid.pdf
+    fig08.pdf  <-  figures/ms_mass_radius.pdf
+    fig09.pdf  <-  figures/ms_ball_profile.pdf
+    fig10.pdf  <-  figures/ms_dark_energy_w.pdf
+    fig11.pdf  <-  figures/ms_w0_wa.pdf
+    fig12.pdf  <-  figures/ms_axial_start.pdf
 manuscript_submission: table of the files: reports/manuscript/submission_files.tsv
-build_manuscript: manuscript/submission compiles by itself (40 pages, the same as the manuscript); files:
+build_manuscript: manuscript/submission compiles by itself (41 pages, the same as the manuscript); files:
     fig01.pdf
     fig02.pdf
     fig03.pdf
@@ -29,4 +30,5 @@ build_manuscript: manuscript/submission compiles by itself (40 pages, the same a
     fig09.pdf
     fig10.pdf
     fig11.pdf
+    fig12.pdf
     toward_quantum_gravity.tex

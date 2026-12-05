@@ -1,6 +1,6 @@
 # MASTER provenance of PROJECT gq: the symbols of the input files, their identification, and the unique symbols of gq
 Author: PROJECT gq (prepared for Patrick Lee Nash, Ph.D.)
-Date: 5 December 2026, version 9 (version 9 adds the symbols of the forces between two dark spinors in the pair channels, which were computed after a fault of the project that this file records in Section 8; version 8 completes the survey of the letters: the program that lists them had a gap, which is closed; the manuscript was surveyed again, and the six earlier documents of the project, their provenance files and their figures were brought into line with the registry; version 7 adds the symbols of the manuscript "Toward Quantum Gravity" and removes the collisions that a survey of every letter of the manuscript found; version 6 adds the symbols of the motion of the superfluid in time and removes three collisions of the project with itself; version 5 puts in the author's definition of the group XXX of the task; version 1 of 4 December 2026; versions 2 and 3 added the symbols of the study of Lord's paper, of the dark sector and of the superfluid; version 4 adds the symbols of the gravity stage and of the dark energy stage, separates the Planck mass from the reduced Planck mass, and no longer mentions other documents)
+Date: 5 December 2026, version 10 (version 10 adds the symbols of the bound pair of two slow dark spinors and of its two spin states, and records in Section 8 a second fault of the project in the same matter; version 9 adds the symbols of the forces between two dark spinors in the pair channels, which were computed after a fault of the project that this file records in Section 8; version 8 completes the survey of the letters: the program that lists them had a gap, which is closed; the manuscript was surveyed again, and the six earlier documents of the project, their provenance files and their figures were brought into line with the registry; version 7 adds the symbols of the manuscript "Toward Quantum Gravity" and removes the collisions that a survey of every letter of the manuscript found; version 6 adds the symbols of the motion of the superfluid in time and removes three collisions of the project with itself; version 5 puts in the author's definition of the group XXX of the task; version 1 of 4 December 2026; versions 2 and 3 added the symbols of the study of Lord's paper, of the dark sector and of the superfluid; version 4 adds the symbols of the gravity stage and of the dark energy stage, separates the Planck mass from the reduced Planck mass, and no longer mentions other documents)
 
 ## 0. What this file is, and how to read it
 
@@ -25,7 +25,7 @@ ambiguity, and that the solution be proved by a MASTER provenance. This file is 
 input file (for example "in the notebook `4+4.nb`, $\tau[A]$ is a real $8\times8$ matrix"), the description says what the
 symbol means there; it does not ask the reader to open that file.
 
-**Version.** This is version 8. The registry of Section 2 contains every symbol that gq has fixed so far. Each later stage
+**Version.** This is version 10. The registry of Section 2 contains every symbol that gq has fixed so far. Each later stage
 of the project that needs a new symbol adds it here first, checks it against Section 6, and raises the version number.
 A symbol that is not in this registry may not be used in a gq document.
 
@@ -73,7 +73,7 @@ $\varepsilon_{{\rm LC}\,0123}=-1$. (Lord 1971 uses a symbol with the *lower* val
 **The cutoff and the cosmological constant** are different symbols: the cosmological constant is $\Lambda$; a momentum
 cutoff is $\mathsf k_{\max}$. The letter $\Lambda$ never denotes a cutoff or a Lorentz matrix in gq.
 
-## 2. The registry of the unique symbols of PROJECT gq (version 9)
+## 2. The registry of the unique symbols of PROJECT gq (version 10)
 
 Each row gives the symbol and its one meaning in gq. Symbols marked "context" in a heading are taken over, with the
 same meaning, from the author's context file on M31 (Section 5.11); they are defined here again, because this file
@@ -254,6 +254,16 @@ must be complete in itself.
 | $\epsilon_{k'}$; $\vec r$, $r$; $V_{(+)(-)}(r)$ | the energy $\sqrt{k'^2+m_\star^2}$ at a second momentum $\vec k'$; the vector from one dark spinor to another and its length; the potential energy of a member $(+)$ and a member $(-)$ at that distance (version 9) |
 | $\vert\vec k\rangle$, $\vert0\rangle$ | the normalized state of one pair with its first particle at the momentum $\vec k$ and its second at $-\vec k$; the state without particles (version 9) |
 | $\mathsf Q$, $\mathsf Q_{(1)}$, $\mathsf Q_{(2)}$ | an $8\times8$ matrix that stands between $\hat\Psi_\star^\dagger$ and $\hat\Psi_\star$ in a density of the dark spinor; the same matrix acting on the first and on the second of two particles (version 9; the italic $O$ is not used for it, because $O(\cdot)$ is the order sign) |
+| $r_{\rm B}$, $E_{\rm Ry}$, $\varrho$ | the Bohr radius $2/(\alpha_{\mathcal Z}m_\star)$ and the Rydberg energy $\alpha_{\mathcal Z}^2m_\star/4=1/(m_\star r_{\rm B}^2)$ of a pair of one member $(+)$ and one member $(-)$ that the zeugon holds together; the distance of the two in units of the Bohr radius, $\varrho=r/r_{\rm B}$ (the letter $r$ is also the radial coordinate of a static space-time, Section 2.4; both are distances from a centre, and the two never meet in one formula) (version 10) |
+| $\mathsf u(\varrho)$, $\mathsf d(\varrho)$ | the radial functions of such a pair (the distance times the wave function of the relative motion): of its part without orbital angular momentum, and of its part with orbital angular momentum two, which occurs for spin one only (version 10) |
+| $E_{\rm b}$, $E'_{\rm b}$ | the binding energy of a pair of two dark spinors in its lowest state, and in its next state without orbital angular momentum (version 10) |
+| $r_{\rm c}$ | the radius of a hard core between two dark spinors; in particular the scattering length of their contact terms ($V_{\rm c}$, the strength of a contact potential, is in Section 2.7) (version 10) |
+| $\mathsf q$ | the magnitude of the momentum that one of two particles transfers to the other (sans-serif; the italic $q_1$, $q_2$ are charges) (version 10) |
+| $V_{(+)(+)}(r)$ | the potential energy of two like members of the dark spinor at the distance $r$ (version 10) |
+| $\mathsf{Ten}$, $V_{\rm ten}(r)$ | the tensor operator $3(\vec\sigma_{(+)}\cdot\vec r)(\vec\sigma_{(-)}\cdot\vec r)/r^2-\vec\sigma_{(+)}\cdot\vec\sigma_{(-)}$ of a slow member $(+)$ and a slow member $(-)$ at the relative position $\vec r$ ($\vec\sigma_{(\pm)}$: the Pauli matrices that act on the spin of the member $(\pm)$, Section 2.4; $\mathsf{Ten}$ is a name of several letters in sans-serif, like $\mathsf{Sing}$); the function of the distance that multiplies it in the potential energy of a member $(+)$ and a member $(-)$ in the states of spin one (version 10) |
+| $v_{\rm cen}(\varrho)$, $v_{\rm ten}(\varrho)$ | in the two coupled radial equations of the pair of spin one: its central potential energy $-(2/\varrho)[1-(\tfrac43\sin^2\theta_\star-2\cos^2\theta_\star)e^{-m_{\mathcal Y}r_{\rm B}\varrho}]$ and the function $V_{\rm ten}/E_{\rm Ry}$, both in units of the Rydberg energy (italic $v$ with a roman label, like the Kohn-Sham potential $v_{\rm KS}$; the italic $v^\mu$ is a vector and the sans-serif $\mathsf v$ the potential of the axial angle) (version 10) |
+| $G_{\rm pair}(\vec k,\vec k')$, $\Delta_k$, $\chi_k$ | the pairing coupling, the pair field and the pair amplitude when the force has a range and they depend on the momenta; the constant $G_{\rm pair}$, the pair field $\Delta$ and the anomalous density $\chi$ of the rows below are the case of a force of zero range. With them $E^-_k$ is $\sqrt{(\xi^-_k)^2+\Delta_k^2}$ (version 10) |
+| $\hat c^{(\pm)}_{\vec k,s}$, $\hat P_{\vec k}$ | the operator that removes a particle of the member $(\pm)$ with the momentum $\vec k$ and the spin component $s$; the operator $\hat c^{(-)}_{-\vec k,\downarrow}\hat c^{(+)}_{\vec k,\uparrow}-\hat c^{(-)}_{-\vec k,\uparrow}\hat c^{(+)}_{\vec k,\downarrow}$ that removes a pair of spin zero with the momenta $\vec k$, $-\vec k$; the pair operator $\hat P$ of the pairing model is their sum over the momenta (version 10) |
 | $\mathsf D_{\rm F}$, $C_{\rm wc}$ | the density of states of one fermion mode at the Fermi surface, $\mathsf k_{\rm F}\mu_{\rm N}/(2\pi^2)$; the constant of the gap equation at weak coupling, $1/G_{\rm pair}=2\mathsf D_{\rm F}\ln(1/\Delta_0)+C_{\rm wc}$ (version 6) |
 | $f$ | the decay constant of the first breaking, which fixes $m_{\mathcal Y}=g_{\rm I}(\upsilon_\star/m_\star)f$ (version 2) |
 | $\hat{\mathcal K}$ | the spin-zero pair operator $\hat\Psi^{\mathsf T}_{\rm ds}(\mathsf{Sing}\otimes\mathsf E_{\rm LL}\tau_3)\hat\Psi_{\rm ds}$ |
@@ -838,6 +848,23 @@ the registry gives it.
    the provenance note `provenance/deviations/D3_pair_channel` of the repository; the symbols that the computation
    needed are in Section 2.5. Whether the benchmark or the potential is to be changed is the author's decision and
    has not been taken.
+8. **A second fault in the same matter, which corrects point 7 (version 10).** Point 7 as it stood in version 9, and
+   the documents corrected on that occasion, said that at low density the zeugon selects the pair of the project.
+   That sentence was written after an examination of the pairs of spin zero only. A member $(+)$ and a member $(-)$
+   without orbital angular momentum have four spin states: one of spin zero (the pair of the project) and three of
+   spin one. Three programs computed the forces in all four on 5 December 2026. The zeugon and the potential act
+   alike in all four. The two heavy gauge bosons repel the pair of spin one with the strength
+   $\tfrac43\sin^2\theta_\star-2\cos^2\theta_\star=1.2879$ in units of the zeugon's attraction, where they repel the pair of
+   spin zero with $2(1+\sin^2\theta_\star)=3.9727$; the difference is $2+\tfrac23\sin^2\theta_\star+2\cos^2\theta_\star$, which is positive
+   for every mixing angle; and they add a tensor force in the states of spin one. The pair of spin one is
+   therefore bound more strongly than the pair of spin zero. What stands of point 7: among the pairs of spin zero
+   the zeugon selects, for slow particles, the pair of one member $(+)$ and one member $(-)$; and the requirement of
+   item [3] of the task, that the new gauge boson mediates the pairing, is met at low density in the sense that the
+   zeugon binds a member $(+)$ and a member $(-)$. What does not stand: that the forces of the model select the
+   pair of spin zero. They prefer the pair of spin one at low density, and, as far as they are computed, pairs of
+   like members at the density of the benchmark. The account is the provenance note
+   `provenance/deviations/D4_spin_one_pair` of the repository; the symbols are in Section 2.5. What follows for the
+   model is the author's decision and has not been taken.
 
 ## 9. Record of how this file was made
 
@@ -850,6 +877,7 @@ the registry gives it.
 | occurrence lists | `python3 code/python/audit_symbols.py` (Python 3.15.2, standard library), output in `build/symbol_audit/` (not committed, because it quotes the input files) |
 | fingerprints | `shasum -a 256`, in `provenance/input_files.sha256` |
 | this document | written by hand in Markdown; converted by `code/python/md2tex.py` and compiled by `code/scripts/build_doc.sh` (latexmk 4.88, pdfTeX of TeX Live 2026) |
+| version 10 | 5 December 2026: ten rows added to Section 2.5 (the units of a pair held by the zeugon, $r_{\rm B}$, $E_{\rm Ry}$, $\varrho$; its radial functions $\mathsf u$, $\mathsf d$; its binding energies; the radius $r_{\rm c}$ of a hard core; the momentum transferred $\mathsf q$; the potential energy of two like members; the tensor operator $\mathsf{Ten}$ and its function $V_{\rm ten}$; the two functions $v_{\rm cen}$, $v_{\rm ten}$ of the radial equations; the pairing coupling, the pair field and the pair amplitude as functions of the momenta; the operators that remove one particle and one pair); point 8 added to Section 8. Before the rows were written the registry was searched for each new letter. The sans-serif $\mathsf w$, the letter that the programs use for the second radial function, is taken (the weight of a pair state), so that function is $\mathsf d$ in the documents. No letter was given to the strengths of the forces of the heavy bosons (the sans-serif $\mathsf c$, which was considered, is a ratio of the dark-energy analysis): they are written out as $2(1+\sin^2\theta_\star)$ and $\tfrac43\sin^2\theta_\star-2\cos^2\theta_\star$ |
 | version 9 | 5 December 2026: six rows added to Section 2.5 (the mixing angle $\theta_\star$, the dark spinor in the mass basis $\hat\Psi_\star$, the two pairing couplings $G^{\rm ds}_{\rm pair}$ and $G^{\rm ds}_{\rm like}$ that the potential provides, the distance and the potential energy of two dark spinors, the two state symbols, the matrix $\mathsf Q$ of a density); point 7 added to Section 8. In the first draft of the new passages a bare $G$ stood for a coupling and an italic $O$ for a matrix; the list of the letters showed both, and they were replaced before anything was committed. The lists of the letters of the changed documents were made again and read; no letter of the new passages stands for a second thing |
 | version 8 | 5 December 2026: the program `manuscript_symbols.py` had a gap (it did not list an italic letter next to another letter, nor a letter inside a subscript or superscript); the gap was closed, the manuscript surveyed again (six more places removed), and the six earlier documents, their provenance files and their figures brought into line; new rows in Sections 2.1, 2.4, 2.5, 2.6 and 2.7; open point 6 of Section 8 closed (end of Section 6) |
 | version 7 | 5 December 2026: the symbols of the manuscript added (Section 2.7); every letter of the mathematics of the manuscript listed by the program `manuscript_symbols.py` and read; seventeen kinds of collision of the project with itself found and removed in the manuscript (end of Section 6); one open point added (Section 8, item 6) |

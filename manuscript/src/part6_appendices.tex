@@ -532,7 +532,12 @@ $G^{\mathrm{torsion}}_{\mathrm{pair}}$: the quantities of Sec.~\ref{sec:zeugon}.
 $\theta_\star$: the mixing angle of the first breaking, Eq.~\eqref{eq:mixing}.\\
 $G^{\mathrm{ds}}_{\mathrm{pair}}$, $G^{\mathrm{ds}}_{\mathrm{like}}$: the pairing couplings that the
 potential provides to the pair of the two unlike members and to a pair of two like members,
-Eq.~\eqref{eq:Gds}; $\vec{r}$: the vector from one particle to the other.
+Eq.~\eqref{eq:Gds}; $\vec{r}$: the vector from one particle to the other.\\
+$\mathsf{Ten}$, $V_{\mathrm{ten}}(r)$: the tensor operator of two spins and the function of the
+distance that multiplies it, Eq.~\eqref{eq:spinone}.\\
+$r_{\mathrm{B}}$, $E_{\mathrm{Ry}}$; $E_{\mathrm{b}}$; $r_{\mathrm{c}}$: the Bohr radius and the
+Rydberg energy of a pair held by the zeugon, Eq.~\eqref{eq:bohr}; the binding energy of a pair; the
+radius of a hard core.
 
 \subsection{Dark matter and dark energy}
 
@@ -786,7 +791,7 @@ library~\cite{SUNDIALS2005}; no Runge-Kutta method was used.
 \caption{\label{tab:checks}The exact checks, by label. In all there are $\gqnum{nckexact}{i0}$ exact
 checks; $\gqnum{ncklordrust}{i0}$ of those of Ref.~\cite{Lord1971} and all $\gqnum{nckalgebrarust}{i0}$
 of the family E were repeated by a second program in another language, and the formulas of the
-family F were confirmed numerically by two further programs.}
+families F and W were confirmed numerically by two further programs each.}
 \begin{ruledtabular}
 \begin{tabular}{p{0.21\textwidth}p{0.07\textwidth}p{0.65\textwidth}}
 Labels & Number & What is checked \\
@@ -800,6 +805,8 @@ G1 to G6; M1A to M6 with M4b & $\gqnum{nckflrw}{i0}$, $\gqnum{nckmetrics}{i0}$ &
 T0a to T7 & $\gqnum{ncktorsion}{i0}$ & the conventions of Einstein's equations; the elimination of torsion; the contact term and its sign; its vacuum expectation value and spin structure (Secs.~\ref{sec:torsion}, \ref{sec:zeugon}, \ref{sec:dark}) \\
 L1 to L10 & $\gqnum{nckmodes}{i0}$ & the equations of motion of the pair field, their linear form, the kernels and the Lagrangian of slow changes (Sec.~\ref{sec:dynamics}) \\
 F1 to F8 & $\gqnum{nckpair}{i0}$ & the forces of the potential, of the zeugon and of the heavy bosons between two dark spinors in the channels of a pair of spin zero (Secs.~\ref{sec:superfluid}, \ref{sec:zeugon}) \\
+W1 to W8, W10 & $\gqnum{nckspinexact}{i0}$ & the same forces between a member $(+)$ and a member $(-)$ at rest in all four states of their spins; the tensor operator; the pair matrices of spin one (Sec.~\ref{sec:boundpairs}) \\
+U1 to U9 & $\gqnum{nckbound}{i0}$ & the equations of the bound pair in its units, their limits, the two coupled equations of the pair of spin one, the expansions for low density (Sec.~\ref{sec:boundpairs}); U4 with numbers of 40 digits \\
 A1 to A9 with A2s & $\gqnum{nckaxial}{i0}$ & the axial symmetry, the mass spectrum, the potential of the angle, the collective modes, the oscillating field (Secs.~\ref{sec:modes1}, \ref{sec:dark}) \\
 \end{tabular}
 \end{ruledtabular}
@@ -810,7 +817,11 @@ $\gqnum{fbagree}{e1}$. The superfluid: three methods in one program agree on the
 $\gqnum{dHSCJT}{e1}$, and three programs agree on it to $\gqnum{sfagree}{e1}$. The motion of the pair
 field: three programs with three methods agree to $\gqnum{smallmax}{e1}$. The balls: three programs
 agree to $\gqnum{ballagree}{e1}$. The expansion histories with the axial mode: three programs agree to
-$\gqnum{pywmax}{e1}$ in the present equation of state.
+$\gqnum{pywmax}{e1}$ in the present equation of state. The forces between two dark spinors: two
+numerical programs agree with the closed forms of the family F to $\gqnum{pairdev}{e1}$; for the
+four spin states of the family W, two numerical programs and the algebra program (its check W9, a
+comparison of numbers for moving particles) agree to $\gqnum{spindev}{e1}$. The bound pairs: three
+programs with three methods agree on the binding energies to $\gqnum{bounddev}{e1}$.
 
 \emph{What the checks do not establish.} An exact check proves what it is given, not that its
 premise is right. The physical assumptions (the mean field, the sharp cutoff, the pairing model, the

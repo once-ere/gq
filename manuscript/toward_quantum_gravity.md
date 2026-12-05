@@ -23,17 +23,18 @@ printed relations are corrected here by exact computer algebra. With a Lagrangia
 Cartan, and torsion leaves the contact term
 $+\tfrac{3}{16}\kappa_{\mathrm{E}}\,\mathcal{J}_{\mathrm{ax}}^{I}\,\mathcal{J}_{\mathrm{ax}\,I}$. A quartic
 self-interaction breaks $\mathrm{SU}(2)_{\mathrm{I}}$ to a custodial $\mathrm{U}(1)$ whose massless gauge boson, the
-zeugon, attracts the two members of the doublet; for slow particles it is the force that selects their pair of spin
-zero. The condensation of such pairs into a superfluid is treated, in a model with one pairing coupling, by the
-methods of Hubbard and Stratonovich, of Cornwall, Jackiw and Tomboulis, and of Kohn and Sham, which agree. The forces
-of the model in the pair channels are computed; at the density of our benchmark the self-interaction itself favours
-pairs of like members, and the pair of the two unlike members is there an assumption. We compute the motion of the
-pair field, the masses given to the gauge bosons, the expanding universe filled with the superfluid, and static balls
-with the largest mass $1.24\,M_{\mathrm{Pl}}^3/\mathsf{k}_{\max}^2$ ($\mathsf{k}_{\max}$: the momentum cutoff). All
-vacuum energies of the first potential are negative. A second potential has a light axial mode of twice the mass
-parameter of the dark spinor; for a cutoff near the Planck mass it acts as thawing dark energy, compatible with the
-surveys of 2026 at stated costs. The gravitational field itself is not quantized here; what is classical and what is
-quantum is stated for every result.
+zeugon, attracts the two members of the doublet and binds them. The condensation of their pairs of spin zero into a
+superfluid is treated, in a model with one pairing coupling, by the methods of Hubbard and Stratonovich, of Cornwall,
+Jackiw and Tomboulis, and of Kohn and Sham, which agree. The forces of the model between two dark spinors are
+computed. They do not select the pair of spin zero: for slow particles a pair of spin one is bound more strongly, and
+at the density of our benchmark the self-interaction favours pairs of like members. That the pair of spin zero
+condenses is an assumption. We compute the motion of the pair field, the masses given to the gauge bosons, the
+expanding universe filled with the superfluid, and static balls with the largest mass
+$1.24\,M_{\mathrm{Pl}}^3/\mathsf{k}_{\max}^2$ ($\mathsf{k}_{\max}$: the momentum cutoff). All vacuum energies of the
+first potential are negative. A second potential has a light axial mode of twice the mass parameter of the dark
+spinor; for a cutoff near the Planck mass it acts as thawing dark energy, compatible with the surveys of 2026 at
+stated costs. The gravitational field itself is not quantized here; what is classical and what is quantum is stated
+for every result.
 
 ## Contents
 
@@ -71,10 +72,11 @@ quantum is stated for every result.
 - VII. The pair of spin zero and its condensation into a superfluid
   - A. Which pairs of spin zero exist
   - B. Why the zeugon binds this pair, and why the first breaking is needed
-  - C. The pairing model
-  - D. Three methods
-  - E. Results: ground state, first excited state, gap
-  - F. What is established in this section
+  - C. Two slow dark spinors: the bound pairs of spin zero and of spin one
+  - D. The pairing model
+  - E. Three methods
+  - F. Results: ground state, first excited state, gap
+  - G. What is established in this section
 - VIII. The effective Lagrangians and the motion of the pair field
   - A. The effective Lagrangians and their kinetic and potential parts
   - B. The field equation of the pair field in time
@@ -167,13 +169,15 @@ all gauge fields, the field equation in a curved space-time, the square of its D
 tensor, the equations of Einstein and Cartan, and the contact interaction that torsion leaves behind, with its sign
 derived by computer algebra. (iv) Section VI shows that a quartic self-interaction of the dark spinor breaks dark
 isospin spontaneously to a subgroup $\mathrm{U}(1)_{\mathrm{cust}}$, whose gauge boson, the *zeugon*, stays massless.
-(v) Sections VII to IX show that the zeugon attracts exactly the pair of spin zero made of the two members of the
-doublet, and that for slow particles it is the force that selects this pair; treat the condensation of these pairs
-into a superfluid by three methods, in a model with one pairing coupling; derive the field equation of the pair field
-in time; and compute what the forces of the model contribute to that coupling. The answer is stated plainly: at the
-density of our benchmark the zeugon's part is far smaller than the benchmark coupling, the self-interaction of the
-dark spinor contributes more than the zeugon and favours pairs of like members, and the two heavy gauge bosons act
-against the pair of unlike members; that this pair condenses at that density is an assumption of the model. (vi)
+(v) Sections VII to IX show that the zeugon attracts the two members of the doublet and that, among the pairs of spin
+zero, it is for slow particles the force that selects their pair; treat the condensation of these pairs into a
+superfluid by three methods, in a model with one pairing coupling; derive the field equation of the pair field in
+time; and compute what the forces of the model do between two dark spinors. The answer is stated plainly. For slow
+particles the zeugon binds the two members, but their pair of spin one is bound more strongly than their pair of spin
+zero, because the two heavy gauge bosons repel it less. At the density of our benchmark the zeugon's part is far
+smaller than the benchmark coupling, the self-interaction of the dark spinor contributes more than the zeugon and
+favours pairs of like members, and the two heavy gauge bosons act against the pair of unlike members. That the pair of
+spin zero condenses is an assumption of the model, which its forces, as far as they are computed, do not support. (vi)
 Section X solves Einstein's equations for the superfluid in the expanding universe and for static balls. (vii) Section
 XI examines every field of the model as a candidate for dark matter and for dark energy. (viii) Section XII states
 what is classical and what is quantum in each result, and what a quantum theory of gravitation would have to add.
@@ -1090,6 +1094,14 @@ itself, is antisymmetric; $\mathsf{Sing}\otimes\mathsf{E}_{\mathrm{LL}}$ is then
 identically (check P1). *A pair of spin zero of the dark spinor is necessarily an isovector of dark isospin*; the
 isospin *singlet* (a combination unchanged by all rotations of isospin) does not exist.
 
+For a pair of spin one the singlet does exist. The matrices
+$\mathsf{Sing}\,\gamma^{\mathrm{ch}}\gamma^0\gamma^j\otimes\mathsf{E}_{\mathrm{LL}}$ ($j=1,2,3$;
+$\gamma^{\mathrm{ch}}\gamma^0\gamma^j$ is twice the spin matrix of a Dirac particle) are antisymmetric, their pairs
+are the three states of spin one of a member $(+)$ and a member $(-)$ at rest, and they are unchanged by every
+transformation of dark isospin (check W10). A condensate of such pairs would single out a direction of space. We build
+on the pair of spin zero for that reason. It is a choice: Sec. VII C shows that the forces of the model bind the pair
+of spin one more strongly.
+
 The pair that matters is
 
 $$\hat{\mathcal{K}}=\Psi^{\mathsf{T}}\big(\mathsf{Sing}\otimes\mathsf{E}_{\mathrm{LL}}\tau_3\big)\Psi=-2\,\psi^{(+)\mathsf{T}}\,\mathsf{Sing}\,\psi^{(-)} , \tag{74}$$
@@ -1121,17 +1133,18 @@ The first symmetry breaking is what makes this possible. For two particles in th
 $\mathrm{SU}(2)_{\mathrm{I}}$ the product $q_1q_2$ is replaced by $g_{\mathrm{I}}^2$ times the operator
 $\sum_\iota\tfrac12\tau_\iota\otimes\tfrac12\tau_\iota$ on the four isospin states of the two particles, one term for
 each gauge boson. This operator has the value $+\tfrac14$ on the three symmetric states (the isovector) and
-$-\tfrac34$ on the antisymmetric state. A pair of spin zero is necessarily an isovector, so the three gauge bosons of
-unbroken dark isospin together *repel* it. The term $\iota=3$ alone, the zeugon, has the value $-\tfrac14$ on the
-state made of one member $(+)$ and one member $(-)$ (check P3). The first breaking gives the mass $m_{\mathcal{Y}}$ to
-the other two bosons, so that their repulsion is cut off at the distance $1/m_{\mathcal{Y}}$, and leaves the zeugon
-massless, so that its attraction reaches to all distances. *By keeping the zeugon massless while its two partners
-become heavy, the custodial symmetry turns the net force on the pair of spin zero from repulsive to attractive at
-large distances.* This is the reason for the sequence of two symmetry breakings: first
-$\mathrm{SU}(2)_{\mathrm{I}}\to\mathrm{U}(1)_{\mathrm{cust}}$, which creates the zeugon; then the condensation of the
-pairs that the zeugon binds, which breaks $\mathrm{U}(1)_{\mathrm{N}}$. The pair has the zeugon charge zero, so its
-condensate leaves the custodial symmetry unbroken. A superfluid whose pairs are bound by the gauge boson of a
-custodial symmetry that it does not break is called in this paper a *custodial superfluid*.
+$-\tfrac34$ on the antisymmetric state (which, without orbital angular momentum, is a pair of spin one). A pair of
+spin zero is necessarily an isovector, so the three gauge bosons of unbroken dark isospin together *repel* it. The
+term $\iota=3$ alone, the zeugon, has the value $-\tfrac14$ on the state made of one member $(+)$ and one member $(-)$
+(check P3). The first breaking gives the mass $m_{\mathcal{Y}}$ to the other two bosons, so that their repulsion is
+cut off at the distance $1/m_{\mathcal{Y}}$, and leaves the zeugon massless, so that its attraction reaches to all
+distances. *By keeping the zeugon massless while its two partners become heavy, the custodial symmetry turns the net
+force on the pair of spin zero from repulsive to attractive at large distances.* This is the reason for the sequence
+of two symmetry breakings: first $\mathrm{SU}(2)_{\mathrm{I}}\to\mathrm{U}(1)_{\mathrm{cust}}$, which creates the
+zeugon; then the condensation of the pairs that the zeugon binds, which breaks $\mathrm{U}(1)_{\mathrm{N}}$. The pair
+has the zeugon charge zero, so its condensate leaves the custodial symmetry unbroken. A superfluid whose pairs are
+bound by the gauge boson of a custodial symmetry that it does not break is called in this paper a *custodial
+superfluid*.
 
 *The forces at short distance.* Coulomb's law for charges is the complete answer for the zeugon and for the boson of
 dark fermion number. For the two heavy bosons, and for the potential (60) itself, more must be said. The particles of
@@ -1161,13 +1174,106 @@ The second contact term, of the strength $G_{\mathrm{P}}\sin^2\theta_\star=29.59
 attraction by the potential; it is the same between two like members in the state of spin zero (check F7). (The delta
 functions stand for forces that the model cuts off at the momentum $\mathsf{k}_{\max}$.)
 
-*When the zeugon selects the pair.* For slow particles the potential does not distinguish the three pairs of spin
-zero, and beyond $1.38/m_{\mathcal{Y}}$ the zeugon is the only gauge boson of dark isospin that acts: it attracts the
-pair (74) and repels the two pairs of like members. The statement that the zeugon selects the pair therefore holds for
-slow particles at large distances, that is, at low density. For fast particles, as in a dense gas, the potential and
-the heavy bosons decide as well; Sec. IX gives the numbers.
+*When the zeugon selects the pair among the pairs of spin zero.* For slow particles the potential does not distinguish
+the three pairs of spin zero, and beyond $1.38/m_{\mathcal{Y}}$ the zeugon is the only gauge boson of dark isospin
+that acts: it attracts the pair (74) and repels the two pairs of like members. Among the pairs of spin zero the zeugon
+therefore selects the pair (74) for slow particles at large distances, that is, at low density. For fast particles, as
+in a dense gas, the potential and the heavy bosons decide as well; Sec. IX gives the numbers. And the pair of spin
+zero is not the only pair of a member $(+)$ and a member $(-)$.
 
-### C. The pairing model
+### C. Two slow dark spinors: the bound pairs of spin zero and of spin one
+
+A member $(+)$ and a member $(-)$ without orbital angular momentum have four states of their two spins: the state of
+spin zero, which is the pair (74), and three states of spin one. (Two like members have the state of spin zero only,
+by the exclusion principle.) We computed the forces between two slow particles in all four states, in exact algebra
+(checks W1 to W10) and by two numerical programs, which agree with it and with each other to $3\times10^{-13}$. The
+potential gives the same contact attraction in all four states, and the zeugon the same attraction. The heavy bosons
+do not. In the states of spin one Eq. (78) is replaced by
+
+$$\begin{aligned} V_{(+)(-)}(r)={}&-\frac{g_{\mathrm{I}}^2}{16\pi r}\Big[1-\big(\tfrac43\sin^2\theta_\star-2\cos^2\theta_\star\big)\,e^{-m_{\mathcal{Y}}r}\Big]\\ &+\frac{g_{\mathrm{N}}^2}{4\pi r}+\Big[\frac{g_{\mathrm{I}}^2\sin^2\theta_\star}{6\,m_{\mathcal{Y}}^2}-G_{\mathrm{P}}\sin^2\theta_\star\Big]\delta^3(\vec{r})\\ &+V_{\mathrm{ten}}(r)\,\mathsf{Ten} ,\\ V_{\mathrm{ten}}(r)={}&-\frac{g_{\mathrm{I}}^2\sin^2\theta_\star}{24\pi r}\Big(1+\frac{3}{m_{\mathcal{Y}}r}+\frac{3}{(m_{\mathcal{Y}}r)^2}\Big)e^{-m_{\mathcal{Y}}r} , \end{aligned} \tag{79}$$
+
+with the *tensor operator*
+$\mathsf{Ten}=3(\vec\sigma_{(+)}\cdot\vec{r})(\vec\sigma_{(-)}\cdot\vec{r})/r^2-\vec\sigma_{(+)}\cdot\vec\sigma_{(-)}$
+of the two spins ($\vec\sigma_{(\pm)}$: the Pauli matrices that act on the spin of the member $(\pm)$). The repulsion
+by the heavy bosons now has the strength $\tfrac43\sin^2\theta_\star-2\cos^2\theta_\star=1.29$ in place of $3.97$, and
+their contact term is $35.2/\mathsf{k}_{\max}^2$ in place of $105.6/\mathsf{k}_{\max}^2$. The difference of the two
+strengths, $2+\tfrac23\sin^2\theta_\star+2\cos^2\theta_\star$, is positive for every mixing angle. The reason is the
+exclusion principle: without orbital angular momentum the pair of spin zero is symmetric and the pair of spin one
+antisymmetric in the dark-isospin labels of the two particles, and the heavy bosons, which turn a member $(+)$ into a
+member $(-)$, act with opposite signs in the two cases. The tensor operator has the average zero over the directions
+of $\vec{r}$: it does nothing in a state without orbital angular momentum taken by itself, and it mixes in a state
+with orbital angular momentum two (check W8). At distances well below $1/m_{\mathcal{Y}}$ the tensor force grows like
+the inverse cube of the distance, $V_{\mathrm{ten}}\to-8.40/(\mathsf{k}_{\max}^2r^3)$ whatever $g_{\mathrm{I}}$ is. It
+has the form of the force that the exchange of a pion produces between two nucleons, and the pair of spin one is the
+counterpart, in this model, of the deuteron.
+
+*The pair of spin one lies lower.* For every wave function without orbital angular momentum the energy is lower in the
+state of spin one than in the state of spin zero, because the zeugon and the potential act alike and the heavy bosons
+repel less. By the variational principle the lowest energy is then lower as well, and the tensor force can only lower
+it further. *For every gauge coupling and every mixing angle, among the states without orbital angular momentum, the
+lowest state of a slow member $(+)$ and a slow member $(-)$ is a pair of spin one.* States with orbital angular
+momentum were not computed. In them the force of the heavy bosons has the opposite sign, because it is an exchange
+force; in the state of spin one with orbital angular momentum one and total angular momentum zero the tensor operator
+has the value $-4$, so that the tensor force attracts there twice as strongly, and for a small core that state may lie
+lower still.
+
+*Numbers.* The natural units are the Bohr radius and the Rydberg energy of the pair,
+
+$$\begin{aligned} r_{\mathrm{B}}&=\frac{32\pi}{g_{\mathrm{I}}^2m_\star}=\frac{234.7}{g_{\mathrm{I}}^2\,\mathsf{k}_{\max}},\\ E_{\mathrm{Ry}}&=\frac{g_{\mathrm{I}}^4m_\star}{1024\pi^2}=4.24\times10^{-5}\,g_{\mathrm{I}}^4\,\mathsf{k}_{\max} , \end{aligned} \tag{80}$$
+
+the size and the binding energy that the pair would have if the zeugon alone acted (we set $g_{\mathrm{N}}=0$ here).
+The forces of zero range, and the tensor force at short distance, belong to distances of about $1/\mathsf{k}_{\max}$,
+where the model is cut off. We let a hard core of the radius $r_{\mathrm{c}}$ stand for the cutoff, in both spin
+states alike, and solve the wave equation of Schroedinger for the relative motion (for spin one, two coupled equations
+for the parts with orbital angular momentum zero and two) by three programs with three methods, which agree to
+$6\times10^{-9}$. Table III and Fig. 2 give the binding energy $E_{\mathrm{b}}$.
+
+**Table III.** The binding energy $E_{\mathrm{b}}/E_{\mathrm{Ry}}$ of a slow member $(+)$ and a slow member $(-)$ held
+together by the zeugon, in the state of spin zero and in the states of spin one, for a hard core of the radius
+$r_{\mathrm{c}}$. Fourth column: without the tensor force, which gives a lower bound for the pair of spin one. Fifth
+column: with the tensor force.
+
+| $g_{\mathrm{I}}$ | $r_{\mathrm{c}}\mathsf{k}_{\max}$ | spin zero | spin one, central | spin one |
+|---|---|---|---|---|
+| $1$ | $1$ | $0.923$ | $0.960$ | $1.336$ |
+| $1$ | $2$ | $0.916$ | $0.949$ | $0.970$ |
+| $1$ | $3$ | $0.909$ | $0.938$ | $0.948$ |
+| $2$ | $1$ | $0.812$ | $0.887$ | $1.498$ |
+| $2$ | $2$ | $0.799$ | $0.858$ | $0.894$ |
+| $2$ | $3$ | $0.785$ | $0.830$ | $0.845$ |
+
+![Figure 2](../figures/ms_pair_spin.png)
+
+**Figure 2.** The binding energy of a slow member $(+)$ and a slow member $(-)$ for $g_{\mathrm{I}}=1$, in units of
+the Rydberg energy (80), as a function of the radius of the hard core that stands for the cutoff: the pair of spin
+zero (solid), the pair of spin one with the central force only (dashed) and with the tensor force (dash-dotted).
+Dotted vertical line: the radius below which the forces of short range alone bind the pair of spin one.
+
+Three things follow. (a) The zeugon binds the two members for every coupling that we tried. With the zeugon alone the
+binding energy would be one Rydberg energy; the heavy bosons reduce it, for the pair of spin zero at
+$g_{\mathrm{I}}=1$ without a core to $0.929$. (b) In every case the pair of spin one is bound more strongly than the
+pair of spin zero. (c) How much more depends on the radius of the core. For $g_{\mathrm{I}}=1$ the tensor force adds
+$0.010$ Rydberg energies for $r_{\mathrm{c}}=3/\mathsf{k}_{\max}$ and $0.375$ for
+$r_{\mathrm{c}}=1/\mathsf{k}_{\max}$, and for $r_{\mathrm{c}}\lt 0.92/\mathsf{k}_{\max}$ the forces of short range
+bind the pair of spin one by themselves, in a state of the size of the core that a treatment for slow particles cannot
+describe. The binding energy of the pair of spin one is therefore an estimate. That it exceeds the binding energy of
+the pair of spin zero is not an estimate.
+
+*Low density.* When the pairs do not overlap, $n_{\mathrm{N}} r_{\mathrm{B}}^3\ll1$, the three methods of the
+following subsections lead to the equation of one pair. With a pairing coupling that depends on the momenta, the gap
+equation for a small pair field and $\mu_{\mathrm{N}}\lt m_\star$ is the equation of Schroedinger of the pair with the
+energy $-2(m_\star-\mu_{\mathrm{N}})$ (check U6). Pairs appear at $\mu_{\mathrm{N}}=m_\star-\tfrac12E_{\mathrm{b}}$,
+and the gap, the smallest energy of a quasi-particle, is $\tfrac12E_{\mathrm{b}}$. The benchmark of this paper is far
+from that regime: for $g_{\mathrm{I}}=1$ its density is $6\times10^{4}$ times $1/r_{\mathrm{B}}^3$.
+
+*What this means for the model.* The superfluid of this paper is a condensate of pairs of spin zero. The forces of the
+model do not select that pair: for slow particles they bind the pair of spin one more strongly, and at the density of
+the benchmark the potential favours pairs of like members (Sec. IX). A condensate of pairs of spin one would break
+$\mathrm{U}(1)_{\mathrm{N}}$, as the superfluid of this paper does, and leave the custodial symmetry unbroken, because
+the pair of spin one carries no charge of dark isospin; but its order parameter is a vector, and we have not worked it
+out. That the pair of spin zero condenses is an assumption of the pairing model that follows.
+
+### D. The pairing model
 
 At a non-zero density of dark fermion number the dark spinors fill all states up to the *Fermi momentum*
 $\mathsf{k}_{\mathrm{F}}=\sqrt{\mu_{\mathrm{N}}^2-m_\star^2}$, where $\mu_{\mathrm{N}}$ is the *chemical potential*
@@ -1182,24 +1288,24 @@ We model the attraction in the channel (74) by the *reduced pairing interaction*
 [18]. With the operators $\hat c^{(\pm)}_{\vec{k},s}$ that remove a particle of the member $(\pm)$ with momentum
 $\vec{k}$ and spin component $s=\uparrow,\downarrow$,
 
-$$\begin{aligned} \hat H={}&\sum_{\vec{k},s,\pm}\xi^-_k\,\hat c^{(\pm)\dagger}_{\vec{k},s}\hat c^{(\pm)}_{\vec{k},s} +(\text{antiparticles, with }\xi^+_k)\\ &-\frac{G_{\mathrm{pair}}}{\mathrm{Vol}}\,\hat P^\dagger\hat P ,\\ \hat P={}&\sum_{\vec{k}}\Big(\hat c^{(-)}_{-\vec{k},\downarrow}\hat c^{(+)}_{\vec{k},\uparrow} -\hat c^{(-)}_{-\vec{k},\uparrow}\hat c^{(+)}_{\vec{k},\downarrow}\Big), \end{aligned} \tag{79}$$
+$$\begin{aligned} \hat H={}&\sum_{\vec{k},s,\pm}\xi^-_k\,\hat c^{(\pm)\dagger}_{\vec{k},s}\hat c^{(\pm)}_{\vec{k},s} +(\text{antiparticles, with }\xi^+_k)\\ &-\frac{G_{\mathrm{pair}}}{\mathrm{Vol}}\,\hat P^\dagger\hat P ,\\ \hat P={}&\sum_{\vec{k}}\Big(\hat c^{(-)}_{-\vec{k},\downarrow}\hat c^{(+)}_{\vec{k},\uparrow} -\hat c^{(-)}_{-\vec{k},\uparrow}\hat c^{(+)}_{\vec{k},\downarrow}\Big), \end{aligned} \tag{81}$$
 
 where $\epsilon_k=\sqrt{k^2+m_\star^2}$, $\xi^\mp_k=\epsilon_k\mp\mu_{\mathrm{N}}$, the momenta run up to
 $\mathsf{k}_{\max}$, $\mathrm{Vol}$ is the volume, and $G_{\mathrm{pair}}\gt 0$ is the *pairing coupling*. The
 relative minus sign in $\hat P$ is the spin singlet. $G_{\mathrm{pair}}$ stands for the total of all forces in this
-channel, taken to be the same for all momenta. What the forces of the model contribute to it is computed in Sec. IX;
-here it is a parameter, with the benchmark values
+channel, taken to be the same for all momenta. The model contains the pair of spin zero only. What the forces of the
+model contribute to $G_{\mathrm{pair}}$ is computed in Sec. IX; here it is a parameter, with the benchmark values
 
-$$\mu_{\mathrm{N}}=0.6\,\mathsf{k}_{\max},\qquadG_{\mathrm{pair}}=12/\mathsf{k}_{\max}^2 , \tag{80}$$
+$$\mu_{\mathrm{N}}=0.6\,\mathsf{k}_{\max},\qquadG_{\mathrm{pair}}=12/\mathsf{k}_{\max}^2 , \tag{82}$$
 
 for which $\mathsf{k}_{\mathrm{F}}=0.4201\,\mathsf{k}_{\max}$.
 
-### D. Three methods
+### E. Three methods
 
 The *pair field* $\Delta$ is the order parameter of the condensate: $G_{\mathrm{pair}}$ times the average of the pair
 operator per volume. We write $\int_k=\frac{1}{2\pi^2}\int_0^{\mathsf{k}_{\max}}k^2\,dk$ and
 
-$$E^\mp_k=\sqrt{(\xi^\mp_k)^2+|\Delta|^2} . \tag{81}$$
+$$E^\mp_k=\sqrt{(\xi^\mp_k)^2+|\Delta|^2} . \tag{83}$$
 
 $E^-_k$ is the energy of a *quasi-particle*, the elementary fermionic excitation of the condensate, a mixture of a
 particle and a missing particle; the smallest quasi-particle energy is the *gap*. For $\mu_{\mathrm{N}}\gt m_\star$
@@ -1212,11 +1318,11 @@ For a constant $\Delta$ the Hamiltonian is quadratic; each pair of states $(\vec
 problem with the energies $\pm E^-_k$ (worked out in Appendix C), and the energy of its ground state changes from
 $-|\xi^-_k|$ to $-E^-_k$. Summing over the two pairs per momentum, for particles and antiparticles,
 
-$$V^{\mathrm{HS}}_{\mathrm{eff}}(|\Delta|)=\frac{|\Delta|^2}{G_{\mathrm{pair}}}-2\int_k\Big[(E^-_k-|\xi^-_k|)+(E^+_k-\xi^+_k)\Big]. \tag{82}$$
+$$V^{\mathrm{HS}}_{\mathrm{eff}}(|\Delta|)=\frac{|\Delta|^2}{G_{\mathrm{pair}}}-2\int_k\Big[(E^-_k-|\xi^-_k|)+(E^+_k-\xi^+_k)\Big]. \tag{84}$$
 
 Its stationary points obey $\Delta=0$ or the gap equation
 
-$$\frac{1}{G_{\mathrm{pair}}}=\int_k\Big[\frac{1}{E^-_k}+\frac{1}{E^+_k}\Big]. \tag{83}$$
+$$\frac{1}{G_{\mathrm{pair}}}=\int_k\Big[\frac{1}{E^-_k}+\frac{1}{E^+_k}\Big]. \tag{85}$$
 
 *(b) Cornwall, Jackiw and Tomboulis (CJT).* The effective action of Ref. [19] is a functional of the full propagator
 of the fermions, including its *anomalous* part $\langle\hat c\hat c\rangle$; it is stationary at the true propagator
@@ -1224,12 +1330,12 @@ and is the sum of a one-loop part and of the two-particle-irreducible diagrams. 
 trial propagator whose anomalous part is that of a gap $\Delta$, the effective action per unit volume and time is
 minus the variational energy
 
-$$\begin{aligned} V^{\mathrm{CJT}}_{\mathrm{eff}}(|\Delta|)={}&2\int_k\Big[\xi^-_k\Big(1-\frac{\xi^-_k}{E^-_k}\Big)-(\xi^-_k-|\xi^-_k|)\\ &+\xi^+_k\Big(1-\frac{\xi^+_k}{E^+_k}\Big)\Big]-G_{\mathrm{pair}}\,\chi^2,\\ \chi={}&\int_k\Big[\frac{|\Delta|}{E^-_k}+\frac{|\Delta|}{E^+_k}\Big]. \end{aligned} \tag{84}$$
+$$\begin{aligned} V^{\mathrm{CJT}}_{\mathrm{eff}}(|\Delta|)={}&2\int_k\Big[\xi^-_k\Big(1-\frac{\xi^-_k}{E^-_k}\Big)-(\xi^-_k-|\xi^-_k|)\\ &+\xi^+_k\Big(1-\frac{\xi^+_k}{E^+_k}\Big)\Big]-G_{\mathrm{pair}}\,\chi^2,\\ \chi={}&\int_k\Big[\frac{|\Delta|}{E^-_k}+\frac{|\Delta|}{E^+_k}\Big]. \end{aligned} \tag{86}$$
 
 (In the trial state each pair state is occupied with the probability $\tfrac12(1-\xi/E)$, so its kinetic energy is
 $\xi(1-\xi/E)$; the pair amplitude is $|\Delta|/(2E)$; two pairs per momentum give the *anomalous density* $\chi$, and
 the interaction energy is $-G_{\mathrm{pair}}\chi^2$.) Stationarity gives $|\Delta|=G_{\mathrm{pair}}\chi$, which is
-Eq. (83) again.
+Eq. (85) again.
 
 *(c) Kohn and Sham (KS).* In the scheme of density-functional theory [20], extended to superconductors [21], the
 interacting system at a given density $n_{\mathrm{N}}$ is replaced by non-interacting quasi-particles moving in a
@@ -1238,25 +1344,25 @@ is $n_{\mathrm{N}}$. The pairing potential is minus the derivative of the exchan
 the complex conjugate of the anomalous density; for the reduced interaction that energy is
 $-G_{\mathrm{pair}}\chi^*\chi$ per volume, so
 
-$$\begin{aligned} \Delta_{\mathrm{KS}}&=G_{\mathrm{pair}}\,\chi[\Delta_{\mathrm{KS}},\mu_{\mathrm{KS}}],\\ n_{\mathrm{N}}&=2\int_k\Big[\Big(1-\frac{\xi^-_k}{E^-_k}\Big)-\Big(1-\frac{\xi^+_k}{E^+_k}\Big)\Big], \end{aligned} \tag{85}$$
+$$\begin{aligned} \Delta_{\mathrm{KS}}&=G_{\mathrm{pair}}\,\chi[\Delta_{\mathrm{KS}},\mu_{\mathrm{KS}}],\\ n_{\mathrm{N}}&=2\int_k\Big[\Big(1-\frac{\xi^-_k}{E^-_k}\Big)-\Big(1-\frac{\xi^+_k}{E^+_k}\Big)\Big], \end{aligned} \tag{87}$$
 
 solved by iteration. Its effective potential $V^{\mathrm{KS}}_{\mathrm{eff}}$ is the energy at fixed density, measured
 from the unpaired state at the same density.
 
-### E. Results: ground state, first excited state, gap
+### F. Results: ground state, first excited state, gap
 
-Table III gives the results for the benchmark. The three methods describe the same state: they agree on the gap to
+Table IV gives the results for the benchmark. The three methods describe the same state: they agree on the gap to
 $3\times10^{-9}$, and the Hubbard-Stratonovich and Cornwall-Jackiw-Tomboulis energies agree to
 $5\times10^{-18}\,\mathsf{k}_{\max}^4$. The *ground state* is the condensate; its energy density lies
 $1.15\times10^{-4}\,\mathsf{k}_{\max}^4$ below the unpaired state at the same chemical potential. The *first excited
 state* is obtained by breaking one pair into two quasi-particles and costs twice the gap. At this order the three
 methods are three formulations of one mean-field theory, which is why they agree; the agreement checks the formulas
 and the programs, and differences between the methods would appear at the next order (fluctuations of $\Delta$ in HS,
-higher diagrams in CJT, a better functional in KS), which we have not computed. Figure 2 shows the three effective
+higher diagrams in CJT, a better functional in KS), which we have not computed. Figure 3 shows the three effective
 potentials: each has a maximum at $\Delta=0$ and its minimum at the same value of the pair field, the shape that
 breaks the phase symmetry $\mathrm{U}(1)_{\mathrm{N}}$.
 
-**Table III.** The superfluid of pairs of dark spinors at the benchmark ($\mu_{\mathrm{N}}=0.6$,
+**Table IV.** The superfluid of pairs of dark spinors at the benchmark ($\mu_{\mathrm{N}}=0.6$,
 $G_{\mathrm{pair}}=12$, $m_\star=0.428345$), in units of the cutoff $\mathsf{k}_{\max}$. HS: Hubbard-Stratonovich;
 CJT: Cornwall-Jackiw-Tomboulis; KS: Kohn-Sham.
 
@@ -1273,22 +1379,22 @@ CJT: Cornwall-Jackiw-Tomboulis; KS: Kohn-Sham.
 | $dn_{\mathrm{N}}/d\mu_{\mathrm{N}}$ | $0.070693$ |
 | Speed of the phase mode $c_{\mathrm{s}}$ (Sec. VIII) | $0.4074$ |
 
-![Figure 2](../figures/ms_superfluid_potentials.png)
+![Figure 3](../figures/ms_superfluid_potentials.png)
 
-**Figure 2.** The three effective potentials of the pair field for the benchmark. Solid: Hubbard-Stratonovich, Eq.
-(82); dashed: Cornwall-Jackiw-Tomboulis, Eq. (84) (both at fixed chemical potential; they touch at the stationary
+**Figure 3.** The three effective potentials of the pair field for the benchmark. Solid: Hubbard-Stratonovich, Eq.
+(84); dashed: Cornwall-Jackiw-Tomboulis, Eq. (86) (both at fixed chemical potential; they touch at the stationary
 point, marked by the dot); dash-dotted: Kohn-Sham (at fixed density). All three have their minimum at the same pair
 field and a maximum at zero.
 
 *Changing the potential until all three methods give a superfluid.* The change of the potential is, in our model, the
-reduced pairing interaction (79); its strength was raised step by step (Table IV). (The potential (60) is itself a
-force in the pair channels; Eq. (104) of Sec. IX gives the coupling that it provides, which depends on the momenta and
-is part of the total $G_{\mathrm{pair}}$.) In exact mathematics a Fermi surface makes the right side of Eq. (83) grow
+reduced pairing interaction (81); its strength was raised step by step (Table V). (The potential (60) is itself a
+force in the pair channels; Eq. (106) of Sec. IX gives the coupling that it provides, which depends on the momenta and
+is part of the total $G_{\mathrm{pair}}$.) In exact mathematics a Fermi surface makes the right side of Eq. (85) grow
 like $\ln(1/|\Delta|)$, so a solution exists for every $G_{\mathrm{pair}}\gt 0$; for small couplings it is
 exponentially small, and gaps below $10^{-5}\mathsf{k}_{\max}$ are not resolved by the numerical integration of these
 three programs (Sec. IX treats them analytically).
 
-**Table IV.** The gap $\Delta_0/\mathsf{k}_{\max}$ found by the three methods as the pairing coupling is raised, for
+**Table V.** The gap $\Delta_0/\mathsf{k}_{\max}$ found by the three methods as the pairing coupling is raised, for
 $\mu_{\mathrm{N}}=0.6\,\mathsf{k}_{\max}$.
 
 | $G_{\mathrm{pair}}\mathsf{k}_{\max}^2$ | HS | CJT | KS |
@@ -1299,13 +1405,17 @@ $\mu_{\mathrm{N}}=0.6\,\mathsf{k}_{\max}$.
 | $10$ | $4.966\times10^{-2}$ | $4.966\times10^{-2}$ | $4.966\times10^{-2}$ |
 | $12$ | $9.437\times10^{-2}$ | $9.437\times10^{-2}$ | $9.437\times10^{-2}$ |
 
-### F. What is established in this section
+### G. What is established in this section
 
 By exact computation: the algebra of the pairs and the values of the one-boson exchange in isospin space (checks P0 to
-P4). By three agreeing programs, each with its own numerical method: the numbers of Tables III and IV. Assumed: the
-reduced pairing interaction with a constant coupling and a sharp cutoff, at zero temperature; the lowest order of each
-of the three methods. Taken from the literature: Coulomb's law for one-boson exchange; the Kohn-Sham scheme for
-superconductors.
+P4); the forces between two slow dark spinors in all states of their spins (checks F1 to F8 and W1 to W10, with
+numerical programs that confirm them); the equations of the bound pair (checks U1 to U9). By an argument: that,
+without orbital angular momentum, the lowest pair of a member $(+)$ and a member $(-)$ has spin one. By three agreeing
+programs, each with its own numerical method: the numbers of Tables III, IV and V. Assumed: that the pair of spin zero
+is the pair that condenses; the reduced pairing interaction with a constant coupling and a sharp cutoff, at zero
+temperature; the lowest order of each of the three methods. Estimates: the binding energies of Table III, which depend
+on the hard core that stands for the cutoff; for the pair of spin one beyond its lower bound they depend on it
+strongly. Taken from the literature: Coulomb's law for one-boson exchange; the Kohn-Sham scheme for superconductors.
 
 ## VIII. The effective Lagrangians and the motion of the pair field
 
@@ -1314,15 +1424,15 @@ superconductors.
 Write the pair field as $\Delta(x)=|\Delta(x)|\,e^{i\varphi_\Delta(x)}$. For each of the three methods X (HS, CJT, KS)
 the effective Lagrangian of the superfluid, to second order in slow changes, is
 
-$$\mathcal{L}^{\mathrm{X}}=\mathcal{L}^{\mathrm{X}}_{\mathrm{kin}}+\mathcal{L}^{\mathrm{X}}_{\mathrm{pot}},\qquad \mathcal{L}^{\mathrm{X}}_{\mathrm{pot}}=-V^{\mathrm{X}}_{\mathrm{eff}}(|\Delta|), \tag{86}$$
+$$\mathcal{L}^{\mathrm{X}}=\mathcal{L}^{\mathrm{X}}_{\mathrm{kin}}+\mathcal{L}^{\mathrm{X}}_{\mathrm{pot}},\qquad \mathcal{L}^{\mathrm{X}}_{\mathrm{pot}}=-V^{\mathrm{X}}_{\mathrm{eff}}(|\Delta|), \tag{88}$$
 
-$$\begin{aligned} \mathcal{L}^{\mathrm{X}}_{\mathrm{kin}}={}&\tfrac12\,\mathsf{Z}_{\mathrm{amp}}\,(\partial_t|\Delta|)^2 +\Delta_0^2\,\mathsf{J}(0)\,(\partial_t\varphi_\Delta)^2\\ &-2\Delta_0\,\mathsf{X}(0)\,\delta|\Delta|\,\partial_t\varphi_\Delta -\frac{n_{\mathrm{N}}}{2\mu_{\mathrm{N}}}\Big(\frac{\nabla\varphi_\Delta}{2}\Big)^2 , \end{aligned} \tag{87}$$
+$$\begin{aligned} \mathcal{L}^{\mathrm{X}}_{\mathrm{kin}}={}&\tfrac12\,\mathsf{Z}_{\mathrm{amp}}\,(\partial_t|\Delta|)^2 +\Delta_0^2\,\mathsf{J}(0)\,(\partial_t\varphi_\Delta)^2\\ &-2\Delta_0\,\mathsf{X}(0)\,\delta|\Delta|\,\partial_t\varphi_\Delta -\frac{n_{\mathrm{N}}}{2\mu_{\mathrm{N}}}\Big(\frac{\nabla\varphi_\Delta}{2}\Big)^2 , \end{aligned} \tag{89}$$
 
 with $\delta|\Delta|=|\Delta|-\Delta_0$ and three numbers $\mathsf{Z}_{\mathrm{amp}}$, $\mathsf{J}(0)$,
 $\mathsf{X}(0)$ that are defined and computed below. The *potential part* is the effective potential of Sec. VII; it
 differs between the methods away from its minimum and agrees at it. The *kinetic part* is the same for the three
 methods, because at this order they are formulations of one mean-field theory. The rest of this section derives Eq.
-(87) and shows where it fails.
+(89) and shows where it fails.
 
 *The phase.* A pair has dark fermion number two, so a rotation of the phase,
 $\varphi_\Delta\to\varphi_\Delta+2\alpha_{\mathrm{g}}$, is a transformation of $\mathrm{U}(1)_{\mathrm{N}}$, and a
@@ -1333,12 +1443,12 @@ $[(\mu_{\mathrm{N}}-\tfrac12\partial_t\varphi_\Delta)^2-(\tfrac12\nabla\varphi_\
 second order with $dP_{\mathrm{E}}/d\mu_{\mathrm{N}}=n_{\mathrm{N}}$, and with the amplitude at its equilibrium value
 for the given phase, gives
 
-$$\mathcal{L}_{\mathrm{phase}}=\frac12\frac{dn_{\mathrm{N}}}{d\mu_{\mathrm{N}}}\Big(\frac{\partial_t\varphi_\Delta}{2}\Big)^2-\frac{n_{\mathrm{N}}}{2\mu_{\mathrm{N}}}\Big(\frac{\nabla\varphi_\Delta}{2}\Big)^2 . \tag{88}$$
+$$\mathcal{L}_{\mathrm{phase}}=\frac12\frac{dn_{\mathrm{N}}}{d\mu_{\mathrm{N}}}\Big(\frac{\partial_t\varphi_\Delta}{2}\Big)^2-\frac{n_{\mathrm{N}}}{2\mu_{\mathrm{N}}}\Big(\frac{\nabla\varphi_\Delta}{2}\Big)^2 . \tag{90}$$
 
 Its field equation is a wave equation for the *phase mode*, the Goldstone mode of the second symmetry breaking and the
 sound wave of the superfluid, with the speed
 
-$$c_{\mathrm{s}}^2=\frac{n_{\mathrm{N}}}{\mu_{\mathrm{N}}\,dn_{\mathrm{N}}/d\mu_{\mathrm{N}}}=0.1659,\qquad c_{\mathrm{s}}=0.407 \tag{89}$$
+$$c_{\mathrm{s}}^2=\frac{n_{\mathrm{N}}}{\mu_{\mathrm{N}}\,dn_{\mathrm{N}}/d\mu_{\mathrm{N}}}=0.1659,\qquad c_{\mathrm{s}}=0.407 \tag{91}$$
 
 in units of the speed of light. The two coefficients are
 $\tfrac18dn_{\mathrm{N}}/d\mu_{\mathrm{N}}=8.84\times10^{-3}\,\mathsf{k}_{\max}^2$ and
@@ -1354,7 +1464,7 @@ such a two-state system is a spin one-half. Following Anderson [23] define for e
 $\vec{\mathsf{s}}_\ell=(\mathsf{s}_{\ell,1},\mathsf{s}_{\ell,2},\mathsf{s}_{\ell,3})$, a vector of length $\tfrac12$,
 by
 
-$$\begin{aligned} \mathsf{s}_{\ell,1}-i\,\mathsf{s}_{\ell,2}&=\text{the pair amplitude of the state }\ell,\\ \mathsf{s}_{\ell,3}&=\begin{cases}(\text{occupation})-\tfrac12&\text{(particles)},\\[2pt] \tfrac12-(\text{occupation})&\text{(antiparticles)},\end{cases}\\ \xi_\ell&=\begin{cases}\epsilon_k-\mu_{\mathrm{N}}&\text{(particles)},\\[2pt] -(\epsilon_k+\mu_{\mathrm{N}})&\text{(antiparticles)}.\end{cases} \end{aligned} \tag{90}$$
+$$\begin{aligned} \mathsf{s}_{\ell,1}-i\,\mathsf{s}_{\ell,2}&=\text{the pair amplitude of the state }\ell,\\ \mathsf{s}_{\ell,3}&=\begin{cases}(\text{occupation})-\tfrac12&\text{(particles)},\\[2pt] \tfrac12-(\text{occupation})&\text{(antiparticles)},\end{cases}\\ \xi_\ell&=\begin{cases}\epsilon_k-\mu_{\mathrm{N}}&\text{(particles)},\\[2pt] -(\epsilon_k+\mu_{\mathrm{N}})&\text{(antiparticles)}.\end{cases} \end{aligned} \tag{92}$$
 
 The opposite definition for antiparticles is forced by the dark fermion number: creating a pair of antiparticles
 lowers it by two, exactly as removing a pair of particles does, so only with this definition do both kinds of pairs
@@ -1366,20 +1476,20 @@ the same quantity over both kinds of pairs (the factor two counts the two spin o
 $\sum_\ell\mathsf{w}_\ell\,2\xi_\ell\mathsf{s}_{\ell,3}-|\Delta|^2/G_{\mathrm{pair}}$, the pair field
 $\Delta=\Delta_1+i\Delta_2$ is
 
-$$\Delta_1=G_{\mathrm{pair}}\sum_\ell\mathsf{w}_\ell\,\mathsf{s}_{\ell,1},\qquad \Delta_2=-G_{\mathrm{pair}}\sum_\ell\mathsf{w}_\ell\,\mathsf{s}_{\ell,2} , \tag{91}$$
+$$\Delta_1=G_{\mathrm{pair}}\sum_\ell\mathsf{w}_\ell\,\mathsf{s}_{\ell,1},\qquad \Delta_2=-G_{\mathrm{pair}}\sum_\ell\mathsf{w}_\ell\,\mathsf{s}_{\ell,2} , \tag{93}$$
 
 and each pseudospin turns about its own vector $\vec{\mathsf{b}}_\ell$:
 
-$$\frac{d\vec{\mathsf{s}}_\ell}{dt}=\vec{\mathsf{s}}_\ell\times\vec{\mathsf{b}}_\ell,\qquad \vec{\mathsf{b}}_\ell=(2\Delta_1,\,-2\Delta_2,\,-2\xi_\ell) . \tag{92}$$
+$$\frac{d\vec{\mathsf{s}}_\ell}{dt}=\vec{\mathsf{s}}_\ell\times\vec{\mathsf{b}}_\ell,\qquad \vec{\mathsf{b}}_\ell=(2\Delta_1,\,-2\Delta_2,\,-2\xi_\ell) . \tag{94}$$
 
-Equations (91) and (92) are a closed system: *the field equation of a uniform pair field in time*, exact in the mean
+Equations (93) and (94) are a closed system: *the field equation of a uniform pair field in time*, exact in the mean
 field. It is not a differential equation for $\Delta(t)$ alone; the pair field at one time depends on the whole
 earlier history of all the pairs, which the pseudospins carry. It conserves the length of every pseudospin and the
 dark fermion number (check L1).
 
 *The static case.* The pseudospins do not move if each is parallel to its vector,
 $\vec{\mathsf{s}}_\ell=(\Delta_0/(2E_\ell),0,-\xi_\ell/(2E_\ell))$ with $E_\ell=\sqrt{\xi_\ell^2+\Delta_0^2}$, and
-then Eq. (91) reads $1/G_{\mathrm{pair}}=\sum_\ell\mathsf{w}_\ell/(2E_\ell)$, which is the gap equation (83). *The
+then Eq. (93) reads $1/G_{\mathrm{pair}}=\sum_\ell\mathsf{w}_\ell/(2E_\ell)$, which is the gap equation (85). *The
 static field equation is the gap equation*, the condition $dV^{\mathrm{X}}_{\mathrm{eff}}/d|\Delta|=0$ of each of the
 three methods.
 
@@ -1388,14 +1498,14 @@ three methods.
 Let the pair field differ from its ground-state value by a small amount,
 $\Delta=\Delta_0+\delta\Delta_1+i\,\delta\Delta_2$, oscillating with the frequency $\omega_{\mathrm{osc}}$. To first
 order $\delta\Delta_1$ is a change of the size of the pair field (the *amplitude channel*) and
-$\delta\Delta_2=\Delta_0\,\delta\varphi_\Delta$ a change of its phase (the *phase channel*). Linearizing Eq. (92) and
+$\delta\Delta_2=\Delta_0\,\delta\varphi_\Delta$ a change of its phase (the *phase channel*). Linearizing Eq. (94) and
 using the gap equation (checks L3, L4) gives
 
-$$\begin{aligned} \mathsf{K}_{11}\,\delta\Delta_1+\mathsf{K}_{12}\,\delta\Delta_2&=0,\\ -\mathsf{K}_{12}\,\delta\Delta_1+\mathsf{K}_{22}\,\delta\Delta_2&=0, \end{aligned} \tag{93}$$
+$$\begin{aligned} \mathsf{K}_{11}\,\delta\Delta_1+\mathsf{K}_{12}\,\delta\Delta_2&=0,\\ -\mathsf{K}_{12}\,\delta\Delta_1+\mathsf{K}_{22}\,\delta\Delta_2&=0, \end{aligned} \tag{95}$$
 
-$$\mathsf{K}_{11}=(4\Delta_0^2-\omega_{\mathrm{osc}}^2)\,\mathsf{J},\quad \mathsf{K}_{22}=-\omega_{\mathrm{osc}}^2\,\mathsf{J},\quad \mathsf{K}_{12}=-i\,\omega_{\mathrm{osc}}\,\mathsf{X}, \tag{94}$$
+$$\mathsf{K}_{11}=(4\Delta_0^2-\omega_{\mathrm{osc}}^2)\,\mathsf{J},\quad \mathsf{K}_{22}=-\omega_{\mathrm{osc}}^2\,\mathsf{J},\quad \mathsf{K}_{12}=-i\,\omega_{\mathrm{osc}}\,\mathsf{X}, \tag{96}$$
 
-$$\begin{aligned} \mathsf{J}(\omega_{\mathrm{osc}})&=\sum_\ell\frac{\mathsf{w}_\ell}{2E_\ell\,(4E_\ell^2-\omega_{\mathrm{osc}}^2)},\\ \mathsf{X}(\omega_{\mathrm{osc}})&=\sum_\ell\frac{\mathsf{w}_\ell\,\xi_\ell}{E_\ell\,(4E_\ell^2-\omega_{\mathrm{osc}}^2)} . \end{aligned} \tag{95}$$
+$$\begin{aligned} \mathsf{J}(\omega_{\mathrm{osc}})&=\sum_\ell\frac{\mathsf{w}_\ell}{2E_\ell\,(4E_\ell^2-\omega_{\mathrm{osc}}^2)},\\ \mathsf{X}(\omega_{\mathrm{osc}})&=\sum_\ell\frac{\mathsf{w}_\ell\,\xi_\ell}{E_\ell\,(4E_\ell^2-\omega_{\mathrm{osc}}^2)} . \end{aligned} \tag{97}$$
 
 A *collective mode* is a frequency at which these equations have a solution. Three things can be read off.
 
@@ -1418,49 +1528,49 @@ positive below the threshold: the only true mode below $2\Delta_0$ is the phase 
 
 *A check of the whole construction.* Eliminating the amplitude at low frequency gives the kinetic coefficient of the
 phase, $\Delta_0^2\mathsf{J}(0)+\mathsf{X}(0)^2/(4\mathsf{J}(0))$ per unit of $(\partial_t\varphi_\Delta)^2$; by Eq.
-(88) it must equal $\tfrac18dn_{\mathrm{N}}/d\mu_{\mathrm{N}}$. Computed independently, the two are $0.0088366490$ and
-$0.0088366487$; they agree to $3\times10^{-8}$. (With the opposite sign for antiparticles in Eq. (90) the two numbers
+(90) it must equal $\tfrac18dn_{\mathrm{N}}/d\mu_{\mathrm{N}}$. Computed independently, the two are $0.0088366490$ and
+$0.0088366487$; they agree to $3\times10^{-8}$. (With the opposite sign for antiparticles in Eq. (92) the two numbers
 do not agree; this check exposed that error in a first version of our programs.)
 
 *The kinetic term of the amplitude.* At low frequency
 $\mathsf{K}_{11}=\tfrac12V''_{\mathrm{eff}}-\tfrac12\mathsf{Z}_{\mathrm{amp}}\,\omega_{\mathrm{osc}}^2+\dots$ with
 
-$$\tfrac12V''_{\mathrm{eff}}=\Delta_0^2\sum_\ell\frac{\mathsf{w}_\ell}{2E_\ell^3},\qquad \mathsf{Z}_{\mathrm{amp}}=\sum_\ell\frac{\mathsf{w}_\ell\,\xi_\ell^2}{4E_\ell^5}, \tag{96}$$
+$$\tfrac12V''_{\mathrm{eff}}=\Delta_0^2\sum_\ell\frac{\mathsf{w}_\ell}{2E_\ell^3},\qquad \mathsf{Z}_{\mathrm{amp}}=\sum_\ell\frac{\mathsf{w}_\ell\,\xi_\ell^2}{4E_\ell^5}, \tag{98}$$
 
 where $V''_{\mathrm{eff}}$ is the curvature (the second derivative with respect to $|\Delta|$) of the effective
 potential at its minimum, the same for the three methods (checks L5, L6). For a slowly changing amplitude this is the
 field equation of the local Lagrangian
 $\tfrac12\mathsf{Z}_{\mathrm{amp}}(\partial_t|\Delta|)^2-V^{\mathrm{X}}_{\mathrm{eff}}(|\Delta|)$, which gives the
-first term of Eq. (87); the second and third terms are the low-frequency forms of $\mathsf{K}_{22}$ and
-$\mathsf{K}_{12}$, and the Euler-Lagrange equations of Eq. (87) are the linear field equations with the low-frequency
+first term of Eq. (89); the second and third terms are the low-frequency forms of $\mathsf{K}_{22}$ and
+$\mathsf{K}_{12}$, and the Euler-Lagrange equations of Eq. (89) are the linear field equations with the low-frequency
 kernels (check L10, which also fixes the sign of the third term). For the benchmark,
 
-$$\begin{aligned} \tfrac12V''_{\mathrm{eff}}&=0.026140\,\mathsf{k}_{\max}^2,&\mathsf{Z}_{\mathrm{amp}}&=0.5017,\\ \mathsf{J}(0)&=0.73378,&\mathsf{X}(0)&=+0.082193\,\mathsf{k}_{\max} . \end{aligned} \tag{97}$$
+$$\begin{aligned} \tfrac12V''_{\mathrm{eff}}&=0.026140\,\mathsf{k}_{\max}^2,&\mathsf{Z}_{\mathrm{amp}}&=0.5017,\\ \mathsf{J}(0)&=0.73378,&\mathsf{X}(0)&=+0.082193\,\mathsf{k}_{\max} . \end{aligned} \tag{99}$$
 
-The third term of Eq. (87) says that a phase that turns in time changes the size of the pair field, which is the
+The third term of Eq. (89) says that a phase that turns in time changes the size of the pair field, which is the
 statement that the gap depends on the chemical potential:
 $d\Delta_0/d\mu_{\mathrm{N}}=\mathsf{X}(0)/(2\Delta_0\mathsf{J}(0))$. Computed from the kernels and, independently,
 from the gap equation at two neighbouring chemical potentials, this derivative is $0.59347304$ and $0.59347302$.
 
 *A local Lagrangian gives the wrong amplitude mode.* The local Lagrangian would let the amplitude oscillate at the
 frequency $\sqrt{V''_{\mathrm{eff}}/\mathsf{Z}_{\mathrm{amp}}}=3.42\,\Delta_0$; the exact kernel has its zero at
-$2\Delta_0$ (Fig. 3). This is not a defect of the numbers: for a constant density of states the two sums can be done
+$2\Delta_0$ (Fig. 4). This is not a defect of the numbers: for a constant density of states the two sums can be done
 by hand, and the ratio is $\sqrt{12}$ for every weak coupling (check L7). The kernel is not a smooth function of the
 frequency near the threshold, so a power series in the frequency, which is what a local Lagrangian is, cannot reach
-it. *The kinetic term of the amplitude in Eq. (87) is correct for changes that are slow compared with $1/\Delta_0$,
+it. *The kinetic term of the amplitude in Eq. (89) is correct for changes that are slow compared with $1/\Delta_0$,
 and for nothing else.* The reduced pairing interaction contains only pairs of zero total momentum, so it defines no
 gradient term of the amplitude; none is given.
 
-![Figure 3](../figures/ms_amplitude_kernel.png)
+![Figure 4](../figures/ms_amplitude_kernel.png)
 
-**Figure 3.** The kernel $\mathsf{K}_{11}$ of the amplitude channel as a function of the frequency, in units of its
-value at zero frequency. Solid: the exact kernel (94); it falls to zero at twice the gap (the dot), the pair-breaking
+**Figure 4.** The kernel $\mathsf{K}_{11}$ of the amplitude channel as a function of the frequency, in units of its
+value at zero frequency. Solid: the exact kernel (96); it falls to zero at twice the gap (the dot), the pair-breaking
 threshold. Dashed: the kernel of the local Lagrangian; it agrees at low frequency and reaches zero only at $1.71$
 times the threshold.
 
 ### D. The motion after a small disturbance
 
-The field equation (92) can be solved directly. At $t=0$ the system is in the ground state that belongs to the
+The field equation (94) can be solved directly. At $t=0$ the system is in the ground state that belongs to the
 coupling $11.8/\mathsf{k}_{\max}^2$, and from then on it moves with the benchmark coupling; the gap that belongs to
 the new coupling is $5.6$ per cent larger than the gap at the start. We use $800$ momenta and two kinds of pairs each,
 and integrate with the second-order backward differentiation formula; the step is solved exactly for each pseudospin
@@ -1469,7 +1579,7 @@ error of $2\times10^{-8}\,\mathsf{k}_{\max}$ in $|\Delta(t)|$. A smaller system 
 three different methods (backward differentiation, the trapezoidal rule, and the solver IDA of the SUNDIALS library
 [25]); they agree to $7\times10^{-11}$.
 
-The result (Fig. 4): the pair field does not settle at the gap of the new coupling. It oscillates about the slightly
+The result (Fig. 5): the pair field does not settle at the gap of the new coupling. It oscillates about the slightly
 smaller value $\Delta_\infty=0.093053\,\mathsf{k}_{\max}$ ($1.40$ per cent below the new gap); the frequency of the
 oscillation is $1.00006$ times $2\Delta_\infty$ at late times; and the oscillation dies away like a power of the time,
 $t^{-0.4988}$, not exponentially. The frequency is the pair-breaking threshold, the place of the amplitude mode found
@@ -1478,9 +1588,9 @@ singularity at the threshold: the pairs near the Fermi surface, each oscillating
 slowly fall out of step. These features are known for superconductors after a sudden small change [26-28]; here they
 are established for the present model by direct computation.
 
-![Figure 4](../figures/ms_gap_oscillation.png)
+![Figure 5](../figures/ms_gap_oscillation.png)
 
-**Figure 4.** The size of the pair field after the pairing coupling is changed from $11.8$ to $12$ (units of
+**Figure 5.** The size of the pair field after the pairing coupling is changed from $11.8$ to $12$ (units of
 $1/\mathsf{k}_{\max}^2$) at time zero. The pair field oscillates about a value slightly below the gap of the new
 coupling (dotted line), at twice that value, and the oscillation dies away like $t^{-1/2}$ (dashed lines). The fine
 ripples at the very beginning are the pairs of antiparticles, which respond at a much higher frequency.
@@ -1488,10 +1598,10 @@ ripples at the very beginning are the pairs of antiparticles, which respond at a
 ### E. What is established in this section
 
 By exact computation (checks L1 to L10): the conservation laws; the linear response and the three kernels; the
-expansions that give $V''_{\mathrm{eff}}$ and $\mathsf{Z}_{\mathrm{amp}}$; the Lagrangian (87) with its signs. By
+expansions that give $V''_{\mathrm{eff}}$ and $\mathsf{Z}_{\mathrm{amp}}$; the Lagrangian (89) with its signs. By
 agreeing programs: the benchmark numbers; the equality of the kinetic coefficient of the phase with its thermodynamic
-value; the motion of the small system. By one program with its own estimate of the error: the long run of Fig. 4.
-Taken from the literature: the form (88) of the Lagrangian of the phase. Not done: a pair field that varies in space;
+value; the motion of the small system. By one program with its own estimate of the error: the long run of Fig. 5.
+Taken from the literature: the form (90) of the Lagrangian of the phase. Not done: a pair field that varies in space;
 damping by collisions and by temperature.
 
 ## IX. The gauge bosons in the superfluid, and the strength of the pairing
@@ -1500,15 +1610,15 @@ damping by collisions and by temperature.
 
 *The boson of dark fermion number.* A pair has the charge $2g_{\mathrm{N}}$ of the gauge field $\mathcal{B}_\mu$, so
 the phase of the pair field and the gauge field can enter only in the combination
-$\tfrac12\partial_\mu\varphi_\Delta-g_{\mathrm{N}}\mathcal{B}_\mu$. Putting this into Eq. (88) and choosing the gauge
+$\tfrac12\partial_\mu\varphi_\Delta-g_{\mathrm{N}}\mathcal{B}_\mu$. Putting this into Eq. (90) and choosing the gauge
 in which the phase is zero leaves (check L9)
 
-$$\tfrac12\,g_{\mathrm{N}}^2\,\frac{dn_{\mathrm{N}}}{d\mu_{\mathrm{N}}}\,\mathcal{B}_0^2-\tfrac12\,g_{\mathrm{N}}^2\,\frac{n_{\mathrm{N}}}{\mu_{\mathrm{N}}}\,\vec{\mathcal{B}}^{\,2} : \tag{98}$$
+$$\tfrac12\,g_{\mathrm{N}}^2\,\frac{dn_{\mathrm{N}}}{d\mu_{\mathrm{N}}}\,\mathcal{B}_0^2-\tfrac12\,g_{\mathrm{N}}^2\,\frac{n_{\mathrm{N}}}{\mu_{\mathrm{N}}}\,\vec{\mathcal{B}}^{\,2} : \tag{100}$$
 
 the condensate gives the gauge boson a mass, and the phase mode is absorbed, as in the Higgs mechanism. Because the
 superfluid singles out a rest frame, the mass is different for the electric and for the magnetic part of the field:
 
-$$\begin{aligned} m_{\mathrm{el}}&=g_{\mathrm{N}}\Big(\frac{dn_{\mathrm{N}}}{d\mu_{\mathrm{N}}}\Big)^{1/2}=0.2659\,g_{\mathrm{N}}\mathsf{k}_{\max},\\ m_{\mathrm{mag}}&=g_{\mathrm{N}}\Big(\frac{n_{\mathrm{N}}}{\mu_{\mathrm{N}}}\Big)^{1/2}=0.1083\,g_{\mathrm{N}}\mathsf{k}_{\max} . \end{aligned} \tag{99}$$
+$$\begin{aligned} m_{\mathrm{el}}&=g_{\mathrm{N}}\Big(\frac{dn_{\mathrm{N}}}{d\mu_{\mathrm{N}}}\Big)^{1/2}=0.2659\,g_{\mathrm{N}}\mathsf{k}_{\max},\\ m_{\mathrm{mag}}&=g_{\mathrm{N}}\Big(\frac{n_{\mathrm{N}}}{\mu_{\mathrm{N}}}\Big)^{1/2}=0.1083\,g_{\mathrm{N}}\mathsf{k}_{\max} . \end{aligned} \tag{101}$$
 
 The magnetic mass is the *Meissner effect*: a magnetic field of $\mathcal{B}_\mu$ enters the superfluid only to the
 depth $1/m_{\mathrm{mag}}$. If $g_{\mathrm{N}}\ne0$ the condensate is a superconductor for the charge of dark fermion
@@ -1518,13 +1628,13 @@ $g_{\mathrm{N}}$ must be extremely small.
 *The zeugon.* The pair is made of a member $(+)$ and a member $(-)$ and has no zeugon charge. The condensate therefore
 gives the zeugon no mass: it stays massless at both stages of the symmetry breaking,
 
-$$\mathrm{SU}(2)_{\mathrm{I}}\times\mathrm{U}(1)_{\mathrm{N}}\ \longrightarrow\ \mathrm{U}(1)_{\mathrm{cust}}\times\mathrm{U}(1)_{\mathrm{N}}\ \longrightarrow\ \mathrm{U}(1)_{\mathrm{cust}} , \tag{100}$$
+$$\mathrm{SU}(2)_{\mathrm{I}}\times\mathrm{U}(1)_{\mathrm{N}}\ \longrightarrow\ \mathrm{U}(1)_{\mathrm{cust}}\times\mathrm{U}(1)_{\mathrm{N}}\ \longrightarrow\ \mathrm{U}(1)_{\mathrm{cust}} , \tag{102}$$
 
 the first arrow by the order parameter $\Upsilon^\iota$ and the second by the pair field. In the unpaired gas the
 zeugon force is *screened* (weakened at long range by the charges of the medium) at the distance $1/m_{\mathrm{D}}$,
 with
 
-$$\begin{aligned} m_{\mathrm{D}}^2&=\frac{g_{\mathrm{I}}^2}{4}\Big(\frac{dn_{\mathrm{N}}}{d\mu_{\mathrm{N}}}\Big)_{\mathrm{unpaired}}=\frac{g_{\mathrm{I}}^2}{4}\,\frac{2\mathsf{k}_{\mathrm{F}}\mu_{\mathrm{N}}}{\pi^2},\\ m_{\mathrm{D}}&=0.1130\,g_{\mathrm{I}}\,\mathsf{k}_{\max} . \end{aligned} \tag{101}$$
+$$\begin{aligned} m_{\mathrm{D}}^2&=\frac{g_{\mathrm{I}}^2}{4}\Big(\frac{dn_{\mathrm{N}}}{d\mu_{\mathrm{N}}}\Big)_{\mathrm{unpaired}}=\frac{g_{\mathrm{I}}^2}{4}\,\frac{2\mathsf{k}_{\mathrm{F}}\mu_{\mathrm{N}}}{\pi^2},\\ m_{\mathrm{D}}&=0.1130\,g_{\mathrm{I}}\,\mathsf{k}_{\max} . \end{aligned} \tag{103}$$
 
 ### B. How strong is the pairing that the model itself provides?
 
@@ -1535,25 +1645,25 @@ it gives the attractive potential $-(g_{\mathrm{I}}^2/4)/(|\vec{k}-\vec{k}'|^2+m
 ($\vec{k}-\vec{k}'$: the momentum transferred). For two particles on the Fermi surface the average over the scattering
 angle is $\ln(1+4\mathsf{k}_{\mathrm{F}}^2/m_{\mathrm{D}}^2)/(4\mathsf{k}_{\mathrm{F}}^2)$ (check L8). A contact
 potential $V_{\mathrm{c}}\,\delta^3(\vec{r})$ in the state of spin zero corresponds to the pairing coupling
-$-V_{\mathrm{c}}/2$ in Eq. (79): written with the operator that removes a singlet pair at one point, the potential is
+$-V_{\mathrm{c}}/2$ in Eq. (81): written with the operator that removes a singlet pair at one point, the potential is
 $V_{\mathrm{c}}\int d^3x\,\hat S^\dagger\hat S$ with
 $\hat S=(\hat\psi^{(-)}_\downarrow\hat\psi^{(+)}_\uparrow-\hat\psi^{(-)}_\uparrow\hat\psi^{(+)}_\downarrow)/\sqrt2$,
 and its part with zero total momentum of the pair is $\frac{V_{\mathrm{c}}}{2\mathrm{Vol}}\hat P^\dagger\hat P$.
 Therefore
 
-$$\begin{aligned} G_{\mathcal{Z}}&=\frac{g_{\mathrm{I}}^2}{32\,\mathsf{k}_{\mathrm{F}}^2}\,\ln\!\Big(1+\frac{4\mathsf{k}_{\mathrm{F}}^2}{m_{\mathrm{D}}^2}\Big),\\ G_{\mathcal{Z}}&\le\frac{1}{2\,(dn_{\mathrm{N}}/d\mu_{\mathrm{N}})_{\mathrm{unpaired}}}=\frac{9.79}{\mathsf{k}_{\max}^2} \end{aligned} \tag{102}$$
+$$\begin{aligned} G_{\mathcal{Z}}&=\frac{g_{\mathrm{I}}^2}{32\,\mathsf{k}_{\mathrm{F}}^2}\,\ln\!\Big(1+\frac{4\mathsf{k}_{\mathrm{F}}^2}{m_{\mathrm{D}}^2}\Big),\\ G_{\mathcal{Z}}&\le\frac{1}{2\,(dn_{\mathrm{N}}/d\mu_{\mathrm{N}})_{\mathrm{unpaired}}}=\frac{9.79}{\mathsf{k}_{\max}^2} \end{aligned} \tag{104}$$
 
 for every $g_{\mathrm{I}}$; the bound exists because a larger coupling also screens more strongly. For a small
-coupling the gap equation (83) takes the form
+coupling the gap equation (85) takes the form
 
-$$\frac{1}{G_{\mathrm{pair}}}=2\,\mathsf{D}_{\mathrm{F}}\,\ln\frac{\mathsf{k}_{\max}}{\Delta_0}+C_{\mathrm{wc}},\qquad \mathsf{D}_{\mathrm{F}}=\frac{\mathsf{k}_{\mathrm{F}}\mu_{\mathrm{N}}}{2\pi^2}, \tag{103}$$
+$$\frac{1}{G_{\mathrm{pair}}}=2\,\mathsf{D}_{\mathrm{F}}\,\ln\frac{\mathsf{k}_{\max}}{\Delta_0}+C_{\mathrm{wc}},\qquad \mathsf{D}_{\mathrm{F}}=\frac{\mathsf{k}_{\mathrm{F}}\mu_{\mathrm{N}}}{2\pi^2}, \tag{105}$$
 
 with the density of states $\mathsf{D}_{\mathrm{F}}=0.012771\,\mathsf{k}_{\max}^2$ of one fermion mode at the Fermi
 surface and the constant $C_{\mathrm{wc}}=0.023480\,\mathsf{k}_{\max}^2$ (it reproduces the full gap equation to
-$9\times10^{-7}$ at $G_{\mathrm{pair}}\mathsf{k}_{\max}^2=3$). Table V and Fig. 5 give the result.
+$9\times10^{-7}$ at $G_{\mathrm{pair}}\mathsf{k}_{\max}^2=3$). Table VI and Fig. 6 give the result.
 
-**Table V.** The pairing coupling $G_{\mathcal{Z}}$ that the exchange of one zeugon provides, Eq. (102), and the gap
-that belongs to it, Eq. (103), at the benchmark density; $\alpha_{\mathcal{Z}}=g_{\mathrm{I}}^2/(16\pi)$ is the
+**Table VI.** The pairing coupling $G_{\mathcal{Z}}$ that the exchange of one zeugon provides, Eq. (104), and the gap
+that belongs to it, Eq. (105), at the benchmark density; $\alpha_{\mathcal{Z}}=g_{\mathrm{I}}^2/(16\pi)$ is the
 strength of the zeugon force in the place where electrodynamics has the fine-structure constant.
 
 | $g_{\mathrm{I}}$ | $\alpha_{\mathcal{Z}}$ | $m_{\mathrm{D}}/\mathsf{k}_{\max}$ | $G_{\mathcal{Z}}\mathsf{k}_{\max}^2$ | Gap$/\mathsf{k}_{\max}$ |
@@ -1568,9 +1678,9 @@ strength of the zeugon force in the place where electrodynamics has the fine-str
 | $8$ | $1.27$ | $0.9041$ | $7.055$ | $1\times10^{-2}$ |
 | benchmark |  |  | $12$ | $0.0944$ |
 
-![Figure 5](../figures/ms_zeugon_pairing.png)
+![Figure 6](../figures/ms_zeugon_pairing.png)
 
-**Figure 5.** The gap of the superfluid that the exchange of one zeugon provides, as a function of the gauge coupling
+**Figure 6.** The gap of the superfluid that the exchange of one zeugon provides, as a function of the gauge coupling
 of dark isospin (logarithmic scale, benchmark density), compared with the benchmark gap. For a weak coupling the gap
 is smaller than the benchmark by many powers of ten.
 
@@ -1584,10 +1694,10 @@ the force, treats the dark spinors as slow (at the benchmark density their Fermi
 force with a range by a contact coupling. The exchange of zeugons with magnetic polarization is not cut off by static
 screening, and in the analogous problem of dense quark matter this long-range part is known to raise the gap from the
 form $\exp(-\mathrm{const}/g_{\mathrm{I}}^2)$ to the form $\exp(-\mathrm{const}'/g_{\mathrm{I}})$ [29]; so the true
-gap for a weak coupling is probably much larger than Table V says, though still small. A computation with the full
+gap for a weak coupling is probably much larger than Table VI says, though still small. A computation with the full
 zeugon propagator in the gap equation has not been done.
 
-*The heavy bosons.* Table V is the zeugon's part alone. Two dark spinors at the Fermi surface exchange momenta up to
+*The heavy bosons.* Table VI is the zeugon's part alone. Two dark spinors at the Fermi surface exchange momenta up to
 $2\mathsf{k}_{\mathrm{F}}=0.840\,\mathsf{k}_{\max}$, while
 $m_{\mathcal{Y}}=0.0684\,g_{\mathrm{I}}\,\mathsf{k}_{\max}$: for the smaller couplings of the table most of this range
 lies above $m_{\mathcal{Y}}$, where the two heavy bosons act with the full strength of Eq. (78), against the pair (74)
@@ -1598,15 +1708,15 @@ a pair (74) at the momenta $\vec{k},-\vec{k}$ and one at $\vec{k}',-\vec{k}'$, a
 members, it provides, in the convention of $G_{\mathrm{pair}}$ (checks F3 and F4; two numerical programs reproduce the
 formulas to $1\times10^{-14}$),
 
-$$\begin{aligned} G^{\mathrm{ds}}_{\mathrm{pair}}(\vec{k},\vec{k}')&=\frac{G_{\mathrm{P}}}{4}\Big[(1+2\sin^2\theta_\star)\frac{m_\star^2}{\epsilon_k\epsilon_{k'}}-1-\frac{3\,\vec{k}\cdot\vec{k}'}{\epsilon_k\epsilon_{k'}}\Big],\\ G^{\mathrm{ds}}_{\mathrm{like}}(k,k')&=\frac{G_{\mathrm{P}}}{4}\Big[\sin^2\theta_\star-\cos^2\theta_\star+\frac{m_\star^2}{\epsilon_k\epsilon_{k'}}\Big]. \end{aligned} \tag{104}$$
+$$\begin{aligned} G^{\mathrm{ds}}_{\mathrm{pair}}(\vec{k},\vec{k}')&=\frac{G_{\mathrm{P}}}{4}\Big[(1+2\sin^2\theta_\star)\frac{m_\star^2}{\epsilon_k\epsilon_{k'}}-1-\frac{3\,\vec{k}\cdot\vec{k}'}{\epsilon_k\epsilon_{k'}}\Big],\\ G^{\mathrm{ds}}_{\mathrm{like}}(k,k')&=\frac{G_{\mathrm{P}}}{4}\Big[\sin^2\theta_\star-\cos^2\theta_\star+\frac{m_\star^2}{\epsilon_k\epsilon_{k'}}\Big]. \end{aligned} \tag{106}$$
 
 (The matrix element of a force between two pair states is the difference of a direct and an exchange term; the
 densities with $\tau_1$ and $\tau_2$, which turn a member $(+)$ into a member $(-)$, act on the pair (74) through the
-exchange term and repel. The reduced interaction (79) has the matrix element $-2G_{\mathrm{pair}}/\mathrm{Vol}$
+exchange term and repel. The reduced interaction (81) has the matrix element $-2G_{\mathrm{pair}}/\mathrm{Vol}$
 between two pair states, which fixes the convention.) Averaged over the directions, the last term of the first line
-drops out. Table VI gives the values.
+drops out. Table VII gives the values.
 
-**Table VI.** The pairing coupling that the potential (60) itself provides, Eq. (104), in units of
+**Table VII.** The pairing coupling that the potential (60) itself provides, Eq. (106), in units of
 $1/\mathsf{k}_{\max}^2$, averaged over the directions, for the benchmark (positive: attraction; the benchmark coupling
 of the model is $12$). First column: slow particles. First row: the pair (74) of the two unlike members; second row: a
 pair of two like members.
@@ -1621,13 +1731,14 @@ gauge coupling the zeugon's part is not the largest of them. (b) At that density
 members more strongly than the pair (74), by $7.2548/\mathsf{k}_{\max}^2$. A pair of like members carries the charge
 of the zeugon; a condensate of such pairs would break the custodial symmetry and give the zeugon a mass. The zeugon
 attracts the pair (74) and repels the like pairs with the same strength (check F5), so it would have to provide
-$G_{\mathcal{Z}}\ge3.63/\mathsf{k}_{\max}^2$ to make the pair (74) the favoured one, a value that Table V reaches only
-where the estimate is no longer reliable; and the heavy bosons act against the pair (74) only. *That the pair of the
-two unlike members is the one that condenses at the density of the benchmark is therefore an assumption of our model
-of the superfluid, which the forces of the model, as far as they are computed, do not support.* (c) For slow
-particles, that is, at low density, the potential does not distinguish the pair channels (check F7), the heavy bosons
-do not reach as far as the zeugon, and the zeugon selects and binds the pair (74): there the custodial superfluid is
-what the forces of the model produce. That regime is not computed in this paper.
+$G_{\mathcal{Z}}\ge3.63/\mathsf{k}_{\max}^2$ to make the pair (74) the favoured one, a value that Table VI reaches
+only where the estimate is no longer reliable; and the heavy bosons act against the pair (74) only. *That the pair of
+the two unlike members is the one that condenses at the density of the benchmark is therefore an assumption of our
+model of the superfluid, which the forces of the model, as far as they are computed, do not support.* (c) For slow
+particles, that is, at low density, the potential does not distinguish the pairs (checks F7 and W3), the heavy bosons
+do not reach as far as the zeugon, and the zeugon binds a member $(+)$ and a member $(-)$. But the pair that the
+forces bind most strongly there has spin one (Sec. VII C): at low density, too, the pair (74) of spin zero is an
+assumption.
 
 *Gravitation contributes to the pairing.* For slow particles the time component of the axial current vanishes and its
 space components are the spin density (check T7). The contact term (59) then gives, between a member $(+)$ and a
@@ -1635,21 +1746,26 @@ member $(-)$, the potential $+\tfrac38\kappa_{\mathrm{E}}\,\vec\sigma_{(+)}\cdot
 The product of the two spins is $-3$ in the singlet and $+1$ in the triplet, so in the pair of spin zero torsion gives
 the *attractive* contact potential $-\tfrac98\kappa_{\mathrm{E}}\,\delta^3(\vec{r})$, that is, the pairing coupling
 
-$$\begin{aligned} G^{\mathrm{torsion}}_{\mathrm{pair}}&=\frac{9}{16}\,\kappa_{\mathrm{E}}=\frac{9\pi}{2\,M_{\mathrm{Pl}}^2},\\ G^{\mathrm{torsion}}_{\mathrm{pair}}\,\mathsf{k}_{\max}^2&=14.1\,\Big(\frac{\mathsf{k}_{\max}}{M_{\mathrm{Pl}}}\Big)^2 . \end{aligned} \tag{105}$$
+$$\begin{aligned} G^{\mathrm{torsion}}_{\mathrm{pair}}&=\frac{9}{16}\,\kappa_{\mathrm{E}}=\frac{9\pi}{2\,M_{\mathrm{Pl}}^2},\\ G^{\mathrm{torsion}}_{\mathrm{pair}}\,\mathsf{k}_{\max}^2&=14.1\,\Big(\frac{\mathsf{k}_{\max}}{M_{\mathrm{Pl}}}\Big)^2 . \end{aligned} \tag{107}$$
 
 It is negligible for a low cutoff and reaches the benchmark value $12$ for $\mathsf{k}_{\max}=0.92\,M_{\mathrm{Pl}}$.
-This is an estimate (slow particles; a factor of order one is uncertain). Newtonian attraction also helps, in the
-proportion $(m_\star/M_{\mathrm{Pl}})^2$ to the zeugon force, but it acts in every channel alike and does not select
-the pair of spin zero.
+This is an estimate (slow particles; a factor of order one is uncertain). In the states of spin one the same term is
+the repulsion $+\tfrac38\kappa_{\mathrm{E}}\,\delta^3(\vec{r})$: torsion prefers the pair of spin zero to the pair of
+spin one of Sec. VII C, but only with the strength of gravitation; against the heavy bosons, whose contact terms alone
+prefer the pair of spin one by $70.4/\mathsf{k}_{\max}^2$, its preference of $12\pi/M_{\mathrm{Pl}}^2$ would count
+only for a cutoff above the Planck mass. Newtonian attraction also helps, in the proportion
+$(m_\star/M_{\mathrm{Pl}})^2$ to the zeugon force, but it acts in every channel alike and does not select the pair of
+spin zero.
 
 ### C. What is established in this section
 
 By exact computation: the mass terms of $\mathcal{B}_\mu$ (check L9), the angular average (check L8), the spin
 structure of the torsion term (checks T5, T7), and the forces of the potential, of the zeugon and of the heavy bosons
-between two dark spinors in the pair channels (checks F1 to F8, repeated numerically by two programs). By the
-programs: the numbers of Tables V and VI. *Estimates, not results:* the pairing strength from zeugon exchange and from
-torsion, and the gaps that follow. Argued, not computed: that the static screening of the zeugon disappears in the
-superfluid, where the two members of a pair cannot move apart without breaking the pair.
+between two dark spinors in the pair channels (checks F1 to F8, repeated numerically by two programs; for the states
+of spin one, checks W1 to W10 of Sec. VII C). By the programs: the numbers of Tables VI and VII. *Estimates, not
+results:* the pairing strength from zeugon exchange and from torsion, and the gaps that follow. Argued, not computed:
+that the static screening of the zeugon disappears in the superfluid, where the two members of a pair cannot move
+apart without breaking the pair.
 
 ## X. The gravitating condensate
 
@@ -1662,9 +1778,9 @@ phase in a curved space-time, the pressure evaluated at the local chemical poten
 $\tfrac12(g^{\mu\nu}\partial_\mu\varphi_\Delta\partial_\nu\varphi_\Delta)^{1/2}$, by varying the metric.) The
 *equation of state* is the relation between pressure and energy density,
 
-$$\begin{aligned} P_{\mathrm{E}}&=4\int_k\max(\mu_{\mathrm{N}}-\epsilon_k,\,0)-V^{\mathrm{HS}}_{\mathrm{eff}}(\Delta_0),\\ n_{\mathrm{N}}&=\frac{dP_{\mathrm{E}}}{d\mu_{\mathrm{N}}},\qquad\rho_{\mathrm{E}}=\mu_{\mathrm{N}}n_{\mathrm{N}}-P_{\mathrm{E}},\qquad w_{\mathrm{E}}=\frac{P_{\mathrm{E}}}{\rho_{\mathrm{E}}}, \end{aligned} \tag{106}$$
+$$\begin{aligned} P_{\mathrm{E}}&=4\int_k\max(\mu_{\mathrm{N}}-\epsilon_k,\,0)-V^{\mathrm{HS}}_{\mathrm{eff}}(\Delta_0),\\ n_{\mathrm{N}}&=\frac{dP_{\mathrm{E}}}{d\mu_{\mathrm{N}}},\qquad\rho_{\mathrm{E}}=\mu_{\mathrm{N}}n_{\mathrm{N}}-P_{\mathrm{E}},\qquad w_{\mathrm{E}}=\frac{P_{\mathrm{E}}}{\rho_{\mathrm{E}}}, \end{aligned} \tag{108}$$
 
-with the gap $\Delta_0(\mu_{\mathrm{N}})$ from Eq. (83) and the potential (82). The first term of $P_{\mathrm{E}}$ is
+with the gap $\Delta_0(\mu_{\mathrm{N}})$ from Eq. (85) and the potential (84). The first term of $P_{\mathrm{E}}$ is
 the pressure of the unpaired gas of the four fermion modes (two members, two spin states); the second is the
 condensation energy. The ratio $w_{\mathrm{E}}$ is positive and tends to zero when the fluid is dilute.
 
@@ -1676,24 +1792,24 @@ distances are proportional, and the Hubble rate $H_{\mathrm{FL}}=\dot a_{\mathrm
 tetrad $\mathfrak{e}^0{}_t=1$, $\mathfrak{e}^j{}_j=a_{\mathrm{FL}}$ the spinor connection (44) is $\Omega_t=0$,
 $\Omega_j=\tfrac12\dot a_{\mathrm{FL}}\gamma^0\gamma^j$, and the Dirac operator is
 
-$$\gamma^\mu(\partial_\mu+\Omega_\mu)=\gamma^0\Big(\partial_t+\tfrac32H_{\mathrm{FL}}\Big)+\frac{1}{a_{\mathrm{FL}}}\gamma^j\partial_j \tag{107}$$
+$$\gamma^\mu(\partial_\mu+\Omega_\mu)=\gamma^0\Big(\partial_t+\tfrac32H_{\mathrm{FL}}\Big)+\frac{1}{a_{\mathrm{FL}}}\gamma^j\partial_j \tag{109}$$
 
 (checks G1 to G4). The term $\tfrac32H_{\mathrm{FL}}$ dilutes the field: $\Psi\propto a_{\mathrm{FL}}^{-3/2}$, so that
 the number of dark spinors in a volume that expands with the universe is constant. Einstein's equations (55) become
 (check M3)
 
-$$3H_{\mathrm{FL}}^2=\kappa_{\mathrm{E}}\,\rho_{\mathrm{E}},\qquad \dot\rho_{\mathrm{E}}=-3H_{\mathrm{FL}}(\rho_{\mathrm{E}}+P_{\mathrm{E}}) . \tag{108}$$
+$$3H_{\mathrm{FL}}^2=\kappa_{\mathrm{E}}\,\rho_{\mathrm{E}},\qquad \dot\rho_{\mathrm{E}}=-3H_{\mathrm{FL}}(\rho_{\mathrm{E}}+P_{\mathrm{E}}) . \tag{110}$$
 
 At zero temperature the dark fermion number in a comoving volume is conserved, $n_{\mathrm{N}} a_{\mathrm{FL}}^3=$
-constant. With Eq. (108) this determines the history without solving a differential equation: the chemical potential
+constant. With Eq. (110) this determines the history without solving a differential equation: the chemical potential
 labels the epoch,
 
-$$\begin{aligned} a_{\mathrm{FL}}(\mu_{\mathrm{N}})&=\Big(\frac{n_{\mathrm{N}}(\mu_{\mathrm{ref}})}{n_{\mathrm{N}}(\mu_{\mathrm{N}})}\Big)^{1/3},\\ t(\mu_{\mathrm{N}})&=\int_{n_{\mathrm{N}}(\mu_{\mathrm{N}})}^{n_{\mathrm{N}}(\mu_{\mathrm{ref}})}\frac{dn_{\mathrm{N}}}{3\,n_{\mathrm{N}}\sqrt{\kappa_{\mathrm{E}}\rho_{\mathrm{E}}/3}} , \end{aligned} \tag{109}$$
+$$\begin{aligned} a_{\mathrm{FL}}(\mu_{\mathrm{N}})&=\Big(\frac{n_{\mathrm{N}}(\mu_{\mathrm{ref}})}{n_{\mathrm{N}}(\mu_{\mathrm{N}})}\Big)^{1/3},\\ t(\mu_{\mathrm{N}})&=\int_{n_{\mathrm{N}}(\mu_{\mathrm{N}})}^{n_{\mathrm{N}}(\mu_{\mathrm{ref}})}\frac{dn_{\mathrm{N}}}{3\,n_{\mathrm{N}}\sqrt{\kappa_{\mathrm{E}}\rho_{\mathrm{E}}/3}} , \end{aligned} \tag{111}$$
 
 with $a_{\mathrm{FL}}=1$ and $t=0$ at the benchmark $\mu_{\mathrm{ref}}=0.6\,\mathsf{k}_{\max}$. (The integral is
 $\int dt$ with $dt=da_{\mathrm{FL}}/(a_{\mathrm{FL}}H_{\mathrm{FL}})$ and
 $da_{\mathrm{FL}}/a_{\mathrm{FL}}=-dn_{\mathrm{N}}/(3n_{\mathrm{N}})$; the energy density in it is the one that
-belongs to the density $n_{\mathrm{N}}$ of the integration.) Table VII and Fig. 6 give the result. While the universe
+belongs to the density $n_{\mathrm{N}}$ of the integration.) Table VIII and Fig. 7 give the result. While the universe
 expands by a factor of ten, $w_{\mathrm{E}}$ falls from $0.26$ to $0.006$ and keeps falling: at low density the
 superfluid is a non-relativistic Fermi gas, with
 $w_{\mathrm{E}}\approx\mathsf{k}_{\mathrm{F}}^2/(5m_\star^2)\propto a_{\mathrm{FL}}^{-2}$. At late times the expansion
@@ -1701,7 +1817,7 @@ is that of a universe filled with cold matter (between the two latest epochs of 
 times the value for exact cold matter). The expansion always decelerates: *the superfluid is a candidate for dark
 matter, not for dark energy.* The gap falls with the density, but at zero temperature it never vanishes.
 
-**Table VII.** The universe filled with the superfluid of pairs of dark spinors. $\mu_{\mathrm{N}}$ and $\Delta_0$ in
+**Table VIII.** The universe filled with the superfluid of pairs of dark spinors. $\mu_{\mathrm{N}}$ and $\Delta_0$ in
 units of $\mathsf{k}_{\max}$; the time $t$ in units of $1/(\sqrt{\kappa_{\mathrm{E}}}\,\mathsf{k}_{\max}^2)$ and the
 Hubble rate in units of $\sqrt{\kappa_{\mathrm{E}}}\,\mathsf{k}_{\max}^2$ (for $\mathsf{k}_{\max}=1$ GeV the unit of
 time is $1.60\times10^{-6}$ s); $c_{\mathrm{s}}$ is the speed of sound.
@@ -1716,9 +1832,9 @@ time is $1.60\times10^{-6}$ s); $c_{\mathrm{s}}$ is the speed of sound.
 | $0.45$ | $3.3703$ | $105.1$ | $0.005202$ | $0.00303$ | $0.0191$ | $0.0297$ |
 | $0.435$ | $6.2060$ | $298.5$ | $0.002060$ | $0.000136$ | $0.00613$ | $0.0101$ |
 
-![Figure 6](../figures/ms_flrw_superfluid.png)
+![Figure 7](../figures/ms_flrw_superfluid.png)
 
-**Figure 6.** The equation of state $w_{\mathrm{E}}$ (solid line) and the squared speed of sound (dashed line) of the
+**Figure 7.** The equation of state $w_{\mathrm{E}}$ (solid line) and the squared speed of sound (dashed line) of the
 superfluid of pairs of dark spinors as the universe expands; the scale factor is one at the benchmark chemical
 potential. Dots: values computed independently by a second program. Both fall toward zero: the superfluid becomes
 cold, pressureless matter.
@@ -1727,31 +1843,31 @@ cold, pressureless matter.
 
 For a static, spherically symmetric space-time,
 
-$$\begin{aligned} ds^2={}&e^{2\Phi_{\mathrm{gr}}(r)}dt^2-\frac{dr^2}{1-2G_{\mathrm{Newton}} m_{\mathrm{gr}}(r)/r}\\ &-r^2\,(\text{line element of the unit sphere}), \end{aligned} \tag{110}$$
+$$\begin{aligned} ds^2={}&e^{2\Phi_{\mathrm{gr}}(r)}dt^2-\frac{dr^2}{1-2G_{\mathrm{Newton}} m_{\mathrm{gr}}(r)/r}\\ &-r^2\,(\text{line element of the unit sphere}), \end{aligned} \tag{112}$$
 
 Einstein's equations for a perfect fluid at rest are the equations of *hydrostatic equilibrium* of Tolman, Oppenheimer
 and Volkoff [30-32] (check M6),
 
-$$\begin{aligned} m_{\mathrm{gr}}'&=4\pi r^2\rho_{\mathrm{E}},\qquad \Phi_{\mathrm{gr}}'=\frac{G_{\mathrm{Newton}}\,(m_{\mathrm{gr}}+4\pi r^3P_{\mathrm{E}})}{r\,(r-2G_{\mathrm{Newton}} m_{\mathrm{gr}})},\\ P_{\mathrm{E}}'&=-(\rho_{\mathrm{E}}+P_{\mathrm{E}})\,\Phi_{\mathrm{gr}}' \end{aligned} \tag{111}$$
+$$\begin{aligned} m_{\mathrm{gr}}'&=4\pi r^2\rho_{\mathrm{E}},\qquad \Phi_{\mathrm{gr}}'=\frac{G_{\mathrm{Newton}}\,(m_{\mathrm{gr}}+4\pi r^3P_{\mathrm{E}})}{r\,(r-2G_{\mathrm{Newton}} m_{\mathrm{gr}})},\\ P_{\mathrm{E}}'&=-(\rho_{\mathrm{E}}+P_{\mathrm{E}})\,\Phi_{\mathrm{gr}}' \end{aligned} \tag{113}$$
 
 (a prime is $d/dr$; $m_{\mathrm{gr}}(r)$ is the mass inside the radius $r$). At zero temperature
 $dP_{\mathrm{E}}=n_{\mathrm{N}} d\mu_{\mathrm{N}}$ and
 $\rho_{\mathrm{E}}+P_{\mathrm{E}}=\mu_{\mathrm{N}}n_{\mathrm{N}}$, so the last equation is
 $\mu_{\mathrm{N}}'=-\mu_{\mathrm{N}}\Phi_{\mathrm{gr}}'$:
 
-$$\mu_{\mathrm{N}}(r)\,e^{\Phi_{\mathrm{gr}}(r)}=\text{constant} . \tag{112}$$
+$$\mu_{\mathrm{N}}(r)\,e^{\Phi_{\mathrm{gr}}(r)}=\text{constant} . \tag{114}$$
 
 The local chemical potential is the redshifted value of one constant. It is largest at the centre and falls to
 $m_\star$ at the surface, where the density vanishes; the gap follows it, $\Delta_0(r)=\Delta_0(\mu_{\mathrm{N}}(r))$.
 In the units $M_{\mathrm{Pl}}/\mathsf{k}_{\max}^2$ for lengths and $M_{\mathrm{Pl}}^3/\mathsf{k}_{\max}^2$ for masses
 the equations contain no parameter: one family of solutions, labelled by the central chemical potential
-$\mu_{\mathrm{c}}$, serves for every cutoff (Table VIII, Figs. 7 and 8).
+$\mu_{\mathrm{c}}$, serves for every cutoff (Table IX, Figs. 8 and 9).
 
-**Table VIII.** Static balls of the superfluid of pairs of dark spinors. $\mu_{\mathrm{c}}$: central chemical
-potential, in units of $\mathsf{k}_{\max}$; $\rho_{\mathrm{E}}(0)$: central energy density, in $\mathsf{k}_{\max}^4$;
-radius $R_{\mathrm{ball}}$ in $M_{\mathrm{Pl}}/\mathsf{k}_{\max}^2$; masses in
-$M_{\mathrm{Pl}}^3/\mathsf{k}_{\max}^2$; $e^{\Phi_{\mathrm{gr}}(0)}$: the redshift factor between the centre and
-infinity. "Unpaired": the same particles without the pairing interaction.
+**Table IX.** Static balls of the superfluid of pairs of dark spinors. $\mu_{\mathrm{c}}$: central chemical potential,
+in units of $\mathsf{k}_{\max}$; $\rho_{\mathrm{E}}(0)$: central energy density, in $\mathsf{k}_{\max}^4$; radius
+$R_{\mathrm{ball}}$ in $M_{\mathrm{Pl}}/\mathsf{k}_{\max}^2$; masses in $M_{\mathrm{Pl}}^3/\mathsf{k}_{\max}^2$;
+$e^{\Phi_{\mathrm{gr}}(0)}$: the redshift factor between the centre and infinity. "Unpaired": the same particles
+without the pairing interaction.
 
 | $\mu_{\mathrm{c}}$ | $\rho_{\mathrm{E}}(0)$ | $R_{\mathrm{ball}}$ | $M_{\mathrm{ball}}$ | $2G_{\mathrm{Newton}} M_{\mathrm{ball}}/R_{\mathrm{ball}}$ | $e^{\Phi_{\mathrm{gr}}(0)}$ | $M_{\mathrm{ball}}$, unpaired |
 |---|---|---|---|---|---|---|
@@ -1764,21 +1880,21 @@ infinity. "Unpaired": the same particles without the pairing interaction.
 | $0.70$ | $9.05\times10^{-3}$ | $7.9737$ | $1.0844$ | $0.2720$ | $0.5221$ | $1.3132$ |
 | $0.80$ | $1.62\times10^{-2}$ | $6.7818$ | $0.9908$ | $0.2922$ | $0.4505$ | $1.1683$ |
 
-![Figure 7](../figures/ms_mass_radius.png)
+![Figure 8](../figures/ms_mass_radius.png)
 
-**Figure 7.** Mass against radius for balls of the superfluid of pairs of dark spinors (solid line) and of the
+**Figure 8.** Mass against radius for balls of the superfluid of pairs of dark spinors (solid line) and of the
 unpaired gas of the same particles (dashed line), each in hydrostatic equilibrium. The open circles mark the largest
 masses. Dots: three balls computed independently with the solver IDA.
 
-![Figure 8](../figures/ms_ball_profile.png)
+![Figure 9](../figures/ms_ball_profile.png)
 
-**Figure 8.** The inside of the ball with the central chemical potential $0.6\,\mathsf{k}_{\max}$: the gap (solid),
+**Figure 9.** The inside of the ball with the central chemical potential $0.6\,\mathsf{k}_{\max}$: the gap (solid),
 the energy density (dashed) and the mass enclosed (dash-dotted), each as a fraction of its central or total value. The
 gap is largest at the centre and vanishes at the surface.
 
 *Results.* (i) There is a largest mass,
 
-$$M_{\max}=1.2407\,\frac{M_{\mathrm{Pl}}^3}{\mathsf{k}_{\max}^2},\qquad R_{\mathrm{ball}}=13.486\,\frac{M_{\mathrm{Pl}}}{\mathsf{k}_{\max}^2}, \tag{113}$$
+$$M_{\max}=1.2407\,\frac{M_{\mathrm{Pl}}^3}{\mathsf{k}_{\max}^2},\qquad R_{\mathrm{ball}}=13.486\,\frac{M_{\mathrm{Pl}}}{\mathsf{k}_{\max}^2}, \tag{115}$$
 
 reached at the central chemical potential $\mu_{\mathrm{c}}=0.5301\,\mathsf{k}_{\max}$, where the ratio
 $2G_{\mathrm{Newton}} M_{\mathrm{ball}}/R_{\mathrm{ball}}$ is $0.184$; balls of higher central density are unstable by
@@ -1786,7 +1902,7 @@ the standard criterion for such sequences, which we quote and do not prove. For 
 mass is $2.02$ solar masses and its radius $32.5$ km; both scale as $1/\mathsf{k}_{\max}^2$. (ii) The pairing lowers
 the largest mass: for the unpaired gas it is $1.4809$ in the same units, and with the pairing it is $16.2$ per cent
 smaller. At a given chemical potential the condensate holds more particles and more energy, and the pressure does not
-grow in proportion. (iii) The gap is a function of position: in the ball of Fig. 8 it has half its central value at
+grow in proportion. (iii) The gap is a function of position: in the ball of Fig. 9 it has half its central value at
 $0.381$ of the radius, and the redshift factor between the centre and infinity is $0.625$.
 
 *Checks of the numerical work.* Three programs with different methods (backward differentiation, the trapezoidal rule,
@@ -1833,7 +1949,7 @@ and an exact trace (check T6),
 $\langle\mathcal{J}_{\mathrm{ax}}^{I}\,\mathcal{J}_{\mathrm{ax}\,I}\rangle=+32\,m_\star^2I_1(m_\star)^2$, and with the
 gap equation (63) the energy density of the vacuum is shifted by
 
-$$\begin{aligned} \delta\rho_{\mathrm{vac}}&=-\frac{3}{16}\kappa_{\mathrm{E}}\cdot32\,m_\star^2I_1^2=-\frac{3}{32}\,\kappa_{\mathrm{E}}\,\frac{m_\star^2}{G_{\mathrm{P}}^2}\\ &=-1.9\times10^{-5}\,\kappa_{\mathrm{E}}\,\mathsf{k}_{\max}^6 \end{aligned} \tag{114}$$
+$$\begin{aligned} \delta\rho_{\mathrm{vac}}&=-\frac{3}{16}\kappa_{\mathrm{E}}\cdot32\,m_\star^2I_1^2=-\frac{3}{32}\,\kappa_{\mathrm{E}}\,\frac{m_\star^2}{G_{\mathrm{P}}^2}\\ &=-1.9\times10^{-5}\,\kappa_{\mathrm{E}}\,\mathsf{k}_{\max}^6 \end{aligned} \tag{116}$$
 
 for the benchmark (first order in $\kappa_{\mathrm{E}}$; an estimate, dependent on the cutoff).
 
@@ -1848,7 +1964,7 @@ light. *Version 1 has no candidate for dark energy.*
 ### C. Version 1: candidates for dark matter
 
 *(a) The cold gas of dark spinors.* As the universe expands, the equation of state of the gas of dark spinors, paired
-or not, tends to zero like $\mathsf{k}_{\mathrm{F}}^2/(5m_\star^2)$ (Table VII). At the density of the dark matter
+or not, tends to zero like $\mathsf{k}_{\mathrm{F}}^2/(5m_\star^2)$ (Table VIII). At the density of the dark matter
 today it is utterly negligible: for $m_\star=1$ keV the Fermi velocity is $5\times10^{-8}$ and
 $w_{\mathrm{E}}=5\times10^{-16}$. Four conditions limit this candidate.
 
@@ -1859,7 +1975,7 @@ $M_{\mathrm{ball}}R_{\mathrm{ball}}^3=C_{\mathrm{LE}}/(G_{\mathrm{Newton}}^3m^8)
 the Lane-Emden function of index $\tfrac32$); it fits into such a galaxy only if $m_\star\ge300$ eV. This estimate
 agrees in order of magnitude with the published bound from observed galaxies, $0.13$ keV [35].
 
-*The gap at cosmic density.* In the pairing model the gap falls very fast when the density falls (Table VII), and at
+*The gap at cosmic density.* In the pairing model the gap falls very fast when the density falls (Table VIII), and at
 the density of the dark matter today it is zero for every practical purpose. *At cosmic densities the dark matter of
 this model is a cold gas of unpaired dark spinors, not a superfluid.* The superfluid exists where the density is of
 the order $\mathsf{k}_{\max}^3$: in the early universe, if the dark sector was ever that dense, and inside the balls
@@ -1873,12 +1989,12 @@ spinors are safe and light ones need a small $g_{\mathrm{I}}$. We have not deriv
 field $\mathcal{B}_\mu$. Two dark spinors repel each other with the potential $g_{\mathrm{N}}^2/(4\pi r)$ and attract
 each other by gravity with $-m_\star^2/(M_{\mathrm{Pl}}^2r)$; gravity wins only if
 
-$$g_{\mathrm{N}}\lt \sqrt{4\pi}\,\frac{m_\star}{M_{\mathrm{Pl}}} , \tag{115}$$
+$$g_{\mathrm{N}}\lt \sqrt{4\pi}\,\frac{m_\star}{M_{\mathrm{Pl}}} , \tag{117}$$
 
 which is $1\times10^{-19}$ for $\mathsf{k}_{\max}=1$ GeV and $1.5$ for $\mathsf{k}_{\max}=M_{\mathrm{Pl}}$. Moreover a
 homogeneous and isotropic universe cannot carry a net charge of a massless gauge field at all, because Gauss's law
 would demand an electric field, which would have to point in some direction. So wherever a net density of dark spinors
-is considered, $g_{\mathrm{N}}$ must be zero or below the bound (115): *dark fermion number must be, in effect, a
+is considered, $g_{\mathrm{N}}$ must be zero or below the bound (117): *dark fermion number must be, in effect, a
 global symmetry.* The condensate of pairs is then a true superfluid.
 
 The amount of dark spinors in the universe is not fixed by the model. For dark matter heavier than about one hundredth
@@ -1910,17 +2026,17 @@ zeugons in the early universe, has not been computed.
 Since version 1 has no candidate for dark energy, we change the potential. Version 2 adds the square of the scalar
 partner of each pseudoscalar density, with the same coupling:
 
-$$\begin{aligned} V_{\mathrm{ds}}^{(2)}&=m_{\mathrm{ds}}\bar\Psi\Psi-\frac{G_{\mathrm{P}}}{2}\sum_{\iota=1}^{3}\big(S_\iota^2+P_\iota^2\big),\\ S_\iota&=\bar\Psi\,(1_4\otimes\tau_\iota)\,\Psi . \end{aligned} \tag{116}$$
+$$\begin{aligned} V_{\mathrm{ds}}^{(2)}&=m_{\mathrm{ds}}\bar\Psi\Psi-\frac{G_{\mathrm{P}}}{2}\sum_{\iota=1}^{3}\big(S_\iota^2+P_\iota^2\big),\\ S_\iota&=\bar\Psi\,(1_4\otimes\tau_\iota)\,\Psi . \end{aligned} \tag{118}$$
 
 The gauge group is not changed, and no new parameter appears. The reason for this choice is one transformation, the
 *axial transformation*
 
-$$\Psi\to\exp(i\beta_{\mathrm{A}}\gamma^{\mathrm{ch}}\otimes1_2)\,\Psi . \tag{117}$$
+$$\Psi\to\exp(i\beta_{\mathrm{A}}\gamma^{\mathrm{ch}}\otimes1_2)\,\Psi . \tag{119}$$
 
 It leaves the kinetic term and the couplings to the gauge fields unchanged and turns each pair $(S_\iota,P_\iota)$
 like a vector in a plane,
 
-$$\begin{aligned} S_\iota&\to\cos(2\beta_{\mathrm{A}})\,S_\iota+\sin(2\beta_{\mathrm{A}})\,P_\iota,\\ P_\iota&\to\cos(2\beta_{\mathrm{A}})\,P_\iota-\sin(2\beta_{\mathrm{A}})\,S_\iota \end{aligned} \tag{118}$$
+$$\begin{aligned} S_\iota&\to\cos(2\beta_{\mathrm{A}})\,S_\iota+\sin(2\beta_{\mathrm{A}})\,P_\iota,\\ P_\iota&\to\cos(2\beta_{\mathrm{A}})\,P_\iota-\sin(2\beta_{\mathrm{A}})\,S_\iota \end{aligned} \tag{120}$$
 
 (check A1), *by twice the angle of the spinor*. So $S_\iota^2+P_\iota^2$ is invariant, and the mass term is not: *for
 $m_{\mathrm{ds}}=0$ the theory has an exact axial symmetry, and the mass parameter is the only term that breaks it.*
@@ -1937,7 +2053,7 @@ with a unit vector $n^\iota$, and then it does not depend on the angle $\alpha_{
 direction of the axial symmetry. For $m_{\mathrm{ds}}\gt 0$ the energy depends on the angle at the second order in
 $m_{\mathrm{ds}}$ (checks A3 to A5):
 
-$$V_2(\alpha_{\mathrm{A}})=V_2(\tfrac{\pi}{2})+8\,I_2(\upsilon_\star)\,m_{\mathrm{ds}}^2\upsilon_\star^2\cos^2\alpha_{\mathrm{A}}+O(m_{\mathrm{ds}}^4) . \tag{119}$$
+$$V_2(\alpha_{\mathrm{A}})=V_2(\tfrac{\pi}{2})+8\,I_2(\upsilon_\star)\,m_{\mathrm{ds}}^2\upsilon_\star^2\cos^2\alpha_{\mathrm{A}}+O(m_{\mathrm{ds}}^4) . \tag{121}$$
 
 The full one-loop potential confirms this formula (for $m_{\mathrm{ds}}=0.05\,\mathsf{k}_{\max}$ the two differ by
 $1.1$ per cent, and the difference falls like $m_{\mathrm{ds}}^2$). The minimum is at
@@ -1953,7 +2069,7 @@ $m_{\mathrm{mode}}=2m_{\mathrm{ds}}$, and two fluctuations $\delta\Xi^{1,2}$ wit
 A8). The first is new and light. We call it the *axial mode*: *in the one-loop approximation its mass is exactly twice
 the mass parameter of the dark spinor*,
 
-$$m_{\mathrm{A}}=2\,m_{\mathrm{ds}} . \tag{120}$$
+$$m_{\mathrm{A}}=2\,m_{\mathrm{ds}} . \tag{122}$$
 
 It vanishes with $m_{\mathrm{ds}}$, as the mass of a Goldstone mode of a slightly broken symmetry (a *pseudo-Goldstone
 mode*) must. Near the vacuum $\delta\Xi^3=-\upsilon_\star\,\delta\alpha_{\mathrm{A}}$, so by Eq. (70) the kinetic term
@@ -1962,11 +2078,11 @@ terms of the *axial angle* $\vartheta_{\mathrm{A}}=2\alpha_{\mathrm{A}}$, in whi
 $2\pi$, the field $\mathfrak{a}=f_{\mathrm{A}}\vartheta_{\mathrm{A}}$ has the standard kinetic term, with the *decay
 constant*
 
-$$f_{\mathrm{A}}=\upsilon_\star\sqrt{I_2(m_\star)}=0.034411\,\mathsf{k}_{\max}\qquad(m_{\mathrm{ds}}\ll\upsilon_\star), \tag{121}$$
+$$f_{\mathrm{A}}=\upsilon_\star\sqrt{I_2(m_\star)}=0.034411\,\mathsf{k}_{\max}\qquad(m_{\mathrm{ds}}\ll\upsilon_\star), \tag{123}$$
 
 and the Lagrangian of the axial mode is
 
-$$\mathcal{L}_{\mathrm{A}}=\tfrac12\,\partial_\mu\mathfrak{a}\,\partial^\mu\mathfrak{a} -\tfrac12V_{\mathrm{A}0}\Big[1+\cos\frac{\mathfrak{a}}{f_{\mathrm{A}}}\Big],\qquad V_{\mathrm{A}0}=8f_{\mathrm{A}}^2m_{\mathrm{ds}}^2 , \tag{122}$$
+$$\mathcal{L}_{\mathrm{A}}=\tfrac12\,\partial_\mu\mathfrak{a}\,\partial^\mu\mathfrak{a} -\tfrac12V_{\mathrm{A}0}\Big[1+\cos\frac{\mathfrak{a}}{f_{\mathrm{A}}}\Big],\qquad V_{\mathrm{A}0}=8f_{\mathrm{A}}^2m_{\mathrm{ds}}^2 , \tag{124}$$
 
 where the constant is chosen so that the energy of the true vacuum ($\vartheta_{\mathrm{A}}=\pi$) is zero. The top of
 the potential is at $\vartheta_{\mathrm{A}}=0$.
@@ -1977,15 +2093,15 @@ A field that sits away from the bottom of its potential has potential energy; if
 nearly minus its energy density, and it acts like a cosmological constant that slowly changes [40]. For the
 homogeneous axial angle in a spatially flat universe that also contains matter,
 
-$$\begin{aligned} &\ddot\vartheta_{\mathrm{A}}+3H_{\mathrm{FL}}\dot\vartheta_{\mathrm{A}}-\frac{V_{\mathrm{A}0}}{2f_{\mathrm{A}}^2}\sin\vartheta_{\mathrm{A}}=0,\\ &3\bar{M}_{\mathrm{Pl}}^2H_{\mathrm{FL}}^2=\rho_{\mathrm{mat}}+\tfrac12f_{\mathrm{A}}^2\dot\vartheta_{\mathrm{A}}^2+V_{\mathrm{A}} , \end{aligned} \tag{123}$$
+$$\begin{aligned} &\ddot\vartheta_{\mathrm{A}}+3H_{\mathrm{FL}}\dot\vartheta_{\mathrm{A}}-\frac{V_{\mathrm{A}0}}{2f_{\mathrm{A}}^2}\sin\vartheta_{\mathrm{A}}=0,\\ &3\bar{M}_{\mathrm{Pl}}^2H_{\mathrm{FL}}^2=\rho_{\mathrm{mat}}+\tfrac12f_{\mathrm{A}}^2\dot\vartheta_{\mathrm{A}}^2+V_{\mathrm{A}} , \end{aligned} \tag{125}$$
 
 with $V_{\mathrm{A}}=\tfrac12V_{\mathrm{A}0}(1+\cos\vartheta_{\mathrm{A}})$, and the equation of state of the field is
 $w_{\mathrm{de}}=(\tfrac12f_{\mathrm{A}}^2\dot\vartheta_{\mathrm{A}}^2-V_{\mathrm{A}})/(\tfrac12f_{\mathrm{A}}^2\dot\vartheta_{\mathrm{A}}^2+V_{\mathrm{A}})$.
 Only two numbers of the model enter: the decay constant in units of the reduced Planck mass,
 
-$$F_{\mathrm{A}}=\frac{f_{\mathrm{A}}}{\bar{M}_{\mathrm{Pl}}},\qquad\text{so that}\qquad\frac{\mathsf{k}_{\max}}{M_{\mathrm{Pl}}}=5.797\,F_{\mathrm{A}} \tag{124}$$
+$$F_{\mathrm{A}}=\frac{f_{\mathrm{A}}}{\bar{M}_{\mathrm{Pl}}},\qquad\text{so that}\qquad\frac{\mathsf{k}_{\max}}{M_{\mathrm{Pl}}}=5.797\,F_{\mathrm{A}} \tag{126}$$
 
-by Eq. (121), and the height of the potential in units of the critical density,
+by Eq. (123), and the height of the potential in units of the critical density,
 $\mathsf{v}_0=V_{\mathrm{A}0}/\rho_{\mathrm{crit}}$; the mass follows from
 $m_{\mathrm{A}}/H_0=\sqrt{3\mathsf{v}_0/2}/F_{\mathrm{A}}$. The computation starts at redshift $99$ with the angle at
 a small distance $\delta_{\mathrm{A}}$ from the top of its potential and with the velocity that the equations
@@ -1995,13 +2111,13 @@ $\delta_{\mathrm{A}}$. Only fields on their first way down are accepted. Three p
 methods (backward differentiation, the trapezoidal rule, the solver IDA) and agree to $7\times10^{-8}$ in
 $w_{\mathrm{de}}$ today. Radiation is left out.
 
-Table IX and Fig. 9 give the result. The axial mode behaves as dark energy of the *thawing* kind [41]:
+Table X and Fig. 10 give the result. The axial mode behaves as dark energy of the *thawing* kind [41]:
 $w_{\mathrm{de}}=-1$ in the past, rising today. Its mass must be a few times the present Hubble rate; for a cutoff at
 the Planck mass, $m_{\mathrm{A}}\approx6.1\,H_0$, that is $m_{\mathrm{ds}}\approx3.0\,H_0=4\times10^{-33}$ eV. The
 smaller the decay constant, that is, the lower the cutoff, the closer to the top of its potential the angle must have
 started.
 
-**Table IX.** Expansion histories with the axial mode as dark energy. $F_{\mathrm{A}}$: decay constant in units of the
+**Table X.** Expansion histories with the axial mode as dark energy. $F_{\mathrm{A}}$: decay constant in units of the
 reduced Planck mass; $\mathsf{k}_{\max}/M_{\mathrm{Pl}}$: the cutoff that belongs to it; $w_{\mathrm{de}}$ today: the
 chosen present equation of state; $\delta_{\mathrm{A}}$: the displacement of the axial angle from the top of its
 potential at redshift $99$ (radian); $\mathsf{v}_0$: the height of the potential in units of the critical density;
@@ -2032,9 +2148,9 @@ of the axial mode in units of the Hubble rate today.
 | $1$ | $5.797$ | $-0.82$ | $1.461$ | $1.5529$ | $-0.8304$ | $-0.2712$ | $1.769$ | $1.526$ |
 | $1$ | $5.797$ | $-0.70$ | $1.640$ | $2.1452$ | $-0.7205$ | $-0.4491$ | $2.046$ | $1.794$ |
 
-![Figure 9](../figures/ms_dark_energy_w.png)
+![Figure 10](../figures/ms_dark_energy_w.png)
 
-**Figure 9.** The equation of state of the axial mode as a function of the redshift, for five values of its decay
+**Figure 10.** The equation of state of the axial mode as a function of the redshift, for five values of its decay
 constant and the present value $-0.82$. Lines: the first program; dots: the program with the solver IDA. The field is
 held fixed by the expansion at early times (equation of state $-1$) and has begun to move only recently; the smaller
 the decay constant, the later and the faster.
@@ -2043,7 +2159,7 @@ the decay constant, the later and the faster.
 [42, 43]. The combined analysis of the Dark Energy Survey with the baryon acoustic oscillations of the Dark Energy
 Spectroscopic Instrument [44] reports $w_0=-0.84^{+0.06}_{-0.07}$, $w_a=-0.53^{+0.33}_{-0.28}$, and, with the cosmic
 microwave background added, $w_0=-0.82\pm0.05$, $w_a=-0.63^{+0.21}_{-0.18}$, a preference of $3.0$ standard deviations
-over a cosmological constant. Figure 10 shows both with the predictions. (i) The axial mode lies on the same side of
+over a cosmological constant. Figure 11 shows both with the predictions. (i) The axial mode lies on the same side of
 the cosmological constant as the observations, $w_0\gt -1$ and $w_a\lt 0$. (ii) It predicts a relation between the two
 numbers, $w_a=-\mathsf{c}\,(1+w_0)$ with $\mathsf{c}$ between $2.2$ and $2.4$ for a cutoff up to the Planck mass; the
 central values of the observations have the ratios $3.3$ and $3.5$. (iii) For a cutoff at the Planck mass and a
@@ -2055,9 +2171,9 @@ difference: the straight line of the central values gives $w_0+w_a=-1.45$ in the
 mode can never have $w_{\mathrm{de}}\lt -1$, because its kinetic energy is positive. If future data establish that the
 equation of state was below $-1$, the axial mode alone is excluded.
 
-![Figure 10](../figures/ms_w0_wa.png)
+![Figure 11](../figures/ms_w0_wa.png)
 
-**Figure 10.** The plane of the two numbers that describe the dark energy. Lines with markers: the axial mode, for
+**Figure 11.** The plane of the two numbers that describe the dark energy. Lines with markers: the axial mode, for
 five values of its decay constant; along each line the present equation of state is $-0.95$, $-0.90$, $-0.82$, $-0.70$
 (from the upper left to the lower right). Crosses: the two observational results quoted in the text, with their ranges
 of one standard deviation (grey: the two surveys alone; black: with the cosmic microwave background added). Large dot:
@@ -2068,20 +2184,20 @@ vacuum was set to zero. The model does not explain this; it is the cosmological-
 small mass parameter:* $m_{\mathrm{ds}}$ is $4\times10^{-61}$ of the cutoff. A small $m_{\mathrm{ds}}$ is at least
 protected in version 2, because for $m_{\mathrm{ds}}=0$ the theory has one symmetry more; its value is not explained.
 (3) *A cutoff near the Planck mass.* The decay constant must be a good fraction of the reduced Planck mass, which by
-Eq. (121) means a cutoff between about $0.3$ and $1$ Planck masses. At such a cutoff the description of the dark
+Eq. (123) means a cutoff between about $0.3$ and $1$ Planck masses. At such a cutoff the description of the dark
 spinor by a four-fermion interaction, and Einstein's equations themselves, are at the limit of what can be trusted.
 (4) *A starting angle near the top.* For a cutoff at the Planck mass the angle must have started within $0.02$ to
 $0.04$ radian of the top of its potential; an angle chosen at random does so with a chance of about one per cent
 ($0.011$ for the present value $-0.82$). For a cutoff of $0.58\,M_{\mathrm{Pl}}$ the chance is $3\times10^{-4}$ (Fig.
-11). The model contains nothing that would put the angle there.
+12). The model contains nothing that would put the angle there.
 
-![Figure 11](../figures/ms_axial_start.png)
+![Figure 12](../figures/ms_axial_start.png)
 
-**Figure 11.** How close to the top of its potential the axial angle must have started, as a function of the cutoff of
+**Figure 12.** How close to the top of its potential the axial angle must have started, as a function of the cutoff of
 the dark sector, for four present values of the equation of state. The vertical dashed line marks a cutoff equal to
 the Planck mass.
 
-*A coincidence worth recording.* For a cutoff at the Planck mass the torsion pairing coupling (105) is close to the
+*A coincidence worth recording.* For a cutoff at the Planck mass the torsion pairing coupling (107) is close to the
 benchmark value $12$ used for the superfluid. The same choice of the cutoff that lets the axial mode be the dark
 energy makes gravitation itself, through torsion, strong enough to pair the dark spinors at high density.
 
@@ -2093,7 +2209,7 @@ cold matter [45-47]; for the radiation era the exact solution is a Bessel functi
 $a_{\mathrm{FL}}^{-3}$ at late times (check A9). With a starting displacement $\theta_{\mathrm{i}}$ of the angle from
 the bottom, the density today in units of the critical density is
 
-$$\begin{aligned} \Omega_{\mathrm{A}}&=\frac{4\,\Gamma_{\mathrm{Euler}}(\tfrac54)^2}{3\pi}\,\Omega_{\mathrm{rad}}^{3/4}\Big(\frac{m_{\mathrm{A}}}{H_0}\Big)^{1/2}\Big(\frac{f_{\mathrm{A}}\theta_{\mathrm{i}}}{\bar{M}_{\mathrm{Pl}}}\Big)^2\\ &=3.28\times10^{-4}\,\Big(\frac{m_{\mathrm{A}}}{H_0}\Big)^{1/2}\Big(\frac{f_{\mathrm{A}}\theta_{\mathrm{i}}}{\bar{M}_{\mathrm{Pl}}}\Big)^2 , \end{aligned} \tag{125}$$
+$$\begin{aligned} \Omega_{\mathrm{A}}&=\frac{4\,\Gamma_{\mathrm{Euler}}(\tfrac54)^2}{3\pi}\,\Omega_{\mathrm{rad}}^{3/4}\Big(\frac{m_{\mathrm{A}}}{H_0}\Big)^{1/2}\Big(\frac{f_{\mathrm{A}}\theta_{\mathrm{i}}}{\bar{M}_{\mathrm{Pl}}}\Big)^2\\ &=3.28\times10^{-4}\,\Big(\frac{m_{\mathrm{A}}}{H_0}\Big)^{1/2}\Big(\frac{f_{\mathrm{A}}\theta_{\mathrm{i}}}{\bar{M}_{\mathrm{Pl}}}\Big)^2 , \end{aligned} \tag{127}$$
 
 where $\Gamma_{\mathrm{Euler}}$ is Euler's gamma function and $\Omega_{\mathrm{rad}}=9.21\times10^{-5}$ the present
 density of radiation. Dark matter of this kind [48] is limited from below in mass by the observed small structures;
@@ -2107,7 +2223,7 @@ matter, not both.*
 
 ### G. Three consistent pictures
 
-No single choice of the parameters makes every identification at once (Table X).
+No single choice of the parameters makes every identification at once (Table XI).
 
 *Picture P (cutoff at about the Planck mass).* Dark energy: the axial mode, at the four costs above. Dark radiation:
 zeugons. Dark matter: the particles of the model are then extremely heavy (the dark spinor has
@@ -2120,13 +2236,13 @@ Dark energy: not explained by a field of the model; a cosmological constant has 
 *Picture F (cutoff of a few per cent of the Planck mass).* Dark matter: the oscillating axial mode. Dark energy: not
 explained.
 
-**Table X.** Every field of the model as a candidate for dark matter and for dark energy. $w_{\mathrm{E}}$: equation
+**Table XI.** Every field of the model as a candidate for dark matter and for dark energy. $w_{\mathrm{E}}$: equation
 of state; $\xi_{\mathcal{Z}}$: temperature of the zeugons in units of that of the photons.
 
 | Field | Dark matter? | Dark energy? | Conditions, and what is missing |
 |---|---|---|---|
 | Vacuum energies (first breaking, pairing, torsion) | no | no: all negative | the zero of the energy is not fixed by the model |
-| Cold gas of dark spinors | yes, a candidate | no ($w_{\mathrm{E}}\gt 0$) | $m_\star\ge300$ eV; $g_{\mathrm{N}}$ below Eq. (115); the amount is not explained |
+| Cold gas of dark spinors | yes, a candidate | no ($w_{\mathrm{E}}\gt 0$) | $m_\star\ge300$ eV; $g_{\mathrm{N}}$ below Eq. (117); the amount is not explained |
 | Superfluid of pairs at cosmic density | not realized: the gap is negligible | no ($w_{\mathrm{E}}\gt 0$) | exists at densities of order $\mathsf{k}_{\max}^3$ only |
 | Dark balls | yes, a candidate | no | $\mathsf{k}_{\max}\ge4.5\times10^{5}$ GeV; $g_{\mathrm{N}}$ tiny; formation not studied |
 | Zeugon | no: radiation | no: radiation | dark radiation, $\xi_{\mathcal{Z}}\le0.505$ |
@@ -2143,7 +2259,7 @@ By exact or symbolic computation: the axial symmetry of version 2 and its breaki
 the mass spectrum (A2, A3); the potential of the angle (A4, A5); the masses and kinetic terms of all collective modes,
 in particular $m_{\mathrm{A}}=2m_{\mathrm{ds}}$ (A6 to A8); the oscillating field as cold matter (A9); the vacuum
 expectation value in the torsion energy (T6). By agreeing numerical programs: the energies of the two versions, the
-expansion histories of Table IX, the equation of state, the balls. Assumed: the one-loop approximation with a sharp
+expansion histories of Table X, the equation of state, the balls. Assumed: the one-loop approximation with a sharp
 cutoff; that the energy of the true vacuum is zero; a universe of matter and the axial mode only. Taken from the
 literature, from abstracts and summaries: the observational values and limits; we have not checked whether the
 assumptions of the cited analyses hold for the particles of this model. Not done: the amount of dark matter for any
@@ -2154,10 +2270,10 @@ $1/g_{\mathrm{I}}^2$ [51], and gravitation.
 
 ## XII. What is classical and what is quantum
 
-The title of this paper says "toward". Table XI states, for each object and result, whether it is classical or quantum
-in the treatment given here.
+The title of this paper says "toward". Table XII states, for each object and result, whether it is classical or
+quantum in the treatment given here.
 
-**Table XI.** What is classical and what is quantum in this paper.
+**Table XII.** What is classical and what is quantum in this paper.
 
 | Object or statement | Classical or quantum |
 |---|---|
@@ -2221,11 +2337,12 @@ part, compatibly with the surveys of 2026, at four stated costs, the heaviest of
 vacuum energy.
 
 Three limitations should be kept in mind. The condensates are computed in the mean field with a sharp cutoff. The
-superfluid is computed in a model with one pairing coupling at one density; the forces of the model itself select the
-pair of the two unlike members at low density, where the zeugon decides, but not at the density of the benchmark,
-where that pair is an assumption and the benchmark coupling is not derived. And gravitation is not quantized: this
-paper prepares the ground on the side of the matter field and of the gauge structure, and it states precisely where
-that ground ends.
+superfluid is computed in a model with one pairing coupling at one density, for pairs of spin zero; the forces of the
+model itself, as far as they are computed, do not select that pair: for slow particles they bind a pair of spin one of
+the two unlike members more strongly, and at the density of the benchmark the self-interaction favours pairs of like
+members. That the pair of spin zero condenses is an assumption, and the benchmark coupling is not derived. And
+gravitation is not quantized: this paper prepares the ground on the side of the matter field and of the gauge
+structure, and it states precisely where that ground ends.
 
 ## Data availability
 
@@ -2246,7 +2363,7 @@ gauge group, prescribed the three methods for the condensate, and set the rules 
 may be written that is not the output of a program, that every program is executed and its execution recorded, and
 that every error is recorded together with its correction. Within these rules the assistant proposed the compact gauge
 group, the two potentials and the benchmark values, carried out the derivations and wrote the programs. Its output was
-verified in three ways: every equation that a program can check was checked in exact or symbolic arithmetic ($143$
+verified in three ways: every equation that a program can check was checked in exact or symbolic arithmetic ($161$
 checks, Appendix D); every number was computed by at least two programs written independently, in different
 programming languages and with different numerical methods, wherever that was possible (the exceptions are named in
 the text); and every number of this article is put into the text by a program that reads it from the recorded output.
@@ -2724,7 +2841,7 @@ Units: $c=\hbar=1$. A roman subscript or superscript (LL, ds, I, N, A, Lord, ...
   state.
 - $\Delta_1$, $\Delta_2$: real and imaginary part of the pair field.
 - $\omega_{\mathrm{osc}}$; $\mathsf{K}_{11}$, $\mathsf{K}_{12}$, $\mathsf{K}_{22}$, $\mathsf{J}$, $\mathsf{X}$:
-  frequency; the kernels and sums of Eq. (94).
+  frequency; the kernels and sums of Eq. (96).
 - $V''_{\mathrm{eff}}$, $\mathsf{Z}_{\mathrm{amp}}$: curvature of the effective potential; kinetic coefficient of the
   amplitude.
 - $\Delta_\infty$: the late-time mean of the pair field after a disturbance.
@@ -2734,8 +2851,12 @@ Units: $c=\hbar=1$. A roman subscript or superscript (LL, ds, I, N, A, Lord, ...
   $G^{\mathrm{torsion}}_{\mathrm{pair}}$: the quantities of Sec. IX.
 - $\theta_\star$: the mixing angle of the first breaking, Eq. (77).
 - $G^{\mathrm{ds}}_{\mathrm{pair}}$, $G^{\mathrm{ds}}_{\mathrm{like}}$: the pairing couplings that the potential
-  provides to the pair of the two unlike members and to a pair of two like members, Eq. (104); $\vec{r}$: the vector
+  provides to the pair of the two unlike members and to a pair of two like members, Eq. (106); $\vec{r}$: the vector
   from one particle to the other.
+- $\mathsf{Ten}$, $V_{\mathrm{ten}}(r)$: the tensor operator of two spins and the function of the distance that
+  multiplies it, Eq. (79).
+- $r_{\mathrm{B}}$, $E_{\mathrm{Ry}}$; $E_{\mathrm{b}}$; $r_{\mathrm{c}}$: the Bohr radius and the Rydberg energy of a
+  pair held by the zeugon, Eq. (80); the binding energy of a pair; the radius of a hard core.
 
 ### 6. Dark matter and dark energy
 
@@ -2923,7 +3044,7 @@ $(-)$ with momentum $-\vec{k}$ and spin down. It is either empty or filled. In t
 $2\times2$ matrix $\bigl(\begin{smallmatrix}0&-\Delta\\-\Delta&2\xi\end{smallmatrix}\bigr)$ for a real pair field
 $\Delta$, with the eigenvalues $\xi\pm E$, $E=\sqrt{\xi^2+\Delta^2}$. In the lower state the pair state is filled with
 the probability $\tfrac12(1-\xi/E)$, and the pair amplitude is $\Delta/(2E)$. Compared with the unpaired state, whose
-energy is $\xi-|\xi|$, the energy is lowered by $E-|\xi|$; this is the integrand of Eq. (82). For the benchmark: at
+energy is $\xi-|\xi|$, the energy is lowered by $E-|\xi|$; this is the integrand of Eq. (84). For the benchmark: at
 the Fermi surface $\xi=0$, $E=\Delta_0$, the state is half filled, and breaking the pair costs
 $2\Delta_0=0.1887\,\mathsf{k}_{\max}$; at zero momentum $\xi=-0.1717\,\mathsf{k}_{\max}$,
 $E=0.1959\,\mathsf{k}_{\max}$, and the state is filled with the probability $0.938$: deep inside the Fermi sea the
@@ -2941,15 +3062,15 @@ $1.15\times10^{-4}\,\mathsf{k}_{\max}^4$ per unit volume.
 
 Every equation of this paper that can be checked by a program was checked, and every number was computed by at least
 two programs written independently, in different programming languages and with different numerical methods, wherever
-that was possible. Table XII lists the exact checks by their labels. An *exact* check is made in exact rational or
+that was possible. Table XIII lists the exact checks by their labels. An *exact* check is made in exact rational or
 symbolic arithmetic with a computer-algebra system; where the definitions leave quantities free they are drawn at
 random with a fixed seed or kept as symbols. Differential equations were integrated with the second-order backward
 differentiation formula, with the trapezoidal rule, and with the solver IDA of the SUNDIALS library [25]; no
 Runge-Kutta method was used.
 
-**Table XII.** The exact checks, by label. In all there are $143$ exact checks; $17$ of those of Ref. [1] and all $13$
-of the family E were repeated by a second program in another language, and the formulas of the family F were confirmed
-numerically by two further programs.
+**Table XIII.** The exact checks, by label. In all there are $161$ exact checks; $17$ of those of Ref. [1] and all
+$13$ of the family E were repeated by a second program in another language, and the formulas of the families F and W
+were confirmed numerically by two further programs each.
 
 | Labels | Number | What is checked |
 |---|---|---|
@@ -2962,13 +3083,19 @@ numerically by two further programs.
 | T0a to T7 | $13$ | the conventions of Einstein's equations; the elimination of torsion; the contact term and its sign; its vacuum expectation value and spin structure (Secs. V E, IX, XI) |
 | L1 to L10 | $10$ | the equations of motion of the pair field, their linear form, the kernels and the Lagrangian of slow changes (Sec. VIII) |
 | F1 to F8 | $8$ | the forces of the potential, of the zeugon and of the heavy bosons between two dark spinors in the channels of a pair of spin zero (Secs. VII, IX) |
+| W1 to W8, W10 | $9$ | the same forces between a member $(+)$ and a member $(-)$ at rest in all four states of their spins; the tensor operator; the pair matrices of spin one (Sec. VII C) |
+| U1 to U9 | $9$ | the equations of the bound pair in its units, their limits, the two coupled equations of the pair of spin one, the expansions for low density (Sec. VII C); U4 with numbers of 40 digits |
 | A1 to A9 with A2s | $10$ | the axial symmetry, the mass spectrum, the potential of the angle, the collective modes, the oscillating field (Secs. VI D, XI) |
 
 *Numerical agreements.* The first breaking: three programs agree on $\upsilon_\star$ to $2\times10^{-9}$. The
 superfluid: three methods in one program agree on the gap to $3\times10^{-9}$, and three programs agree on it to
 $3\times10^{-8}$. The motion of the pair field: three programs with three methods agree to $7\times10^{-11}$. The
 balls: three programs agree to $2\times10^{-8}$. The expansion histories with the axial mode: three programs agree to
-$7\times10^{-8}$ in the present equation of state.
+$7\times10^{-8}$ in the present equation of state. The forces between two dark spinors: two numerical programs agree
+with the closed forms of the family F to $1\times10^{-14}$; for the four spin states of the family W, two numerical
+programs and the algebra program (its check W9, a comparison of numbers for moving particles) agree to
+$3\times10^{-13}$. The bound pairs: three programs with three methods agree on the binding energies to
+$6\times10^{-9}$.
 
 *What the checks do not establish.* An exact check proves what it is given, not that its premise is right. The
 physical assumptions (the mean field, the sharp cutoff, the pairing model, the identification of the spinor charges

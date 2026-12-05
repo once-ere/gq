@@ -1,0 +1,131 @@
+U1   verified  units of the pair: with r = r_B rho, r_B = 2/(alpha_Z m_star), E_Ry = alpha_Z^2 m_star/4 the radial equation becomes -u'' - (2/rho)(1 - gamma exp(-sigma rho)) u = -eps u with eps = E_b/E_Ry, sigma = m_Y r_B; and E_Ry = 1/(m_star r_B^2)
+U2   verified  hydrogen: u = rho exp(-rho) solves the equation with eps = 1, its mean radius is 3/2; u = rho (1 - rho/2) exp(-rho/2) solves it with eps = 1/4
+U3   verified  first order in gamma: the heavy-boson term raises the energy of the hydrogen ground state by 8 gamma/(2 + sigma)^2, so eps = 1 - 8 gamma/(2 + sigma)^2
+      exact eps for rho_c = 0.0001: 0.99960083350397   for rho_c = 0.001: 0.99606410078360   Rust (rho_c = 0.001): 0.996064100778   difference: 5.204503494837809*^-12
+U4   verified  hydrogen with a hard core: rho exp(-kappa rho) U(1-1/kappa, 2, 2 kappa rho) solves the equation with eps = kappa^2; its zero at rho_c gives eps = 1 - 4 rho_c to first order (rho_c = 0.0001: difference below 10^-6); the exact value for rho_c = 0.001 agrees with the Rust program to 10^-10
+U5   verified  contact terms: Int d^3q/(2 pi)^3 m/q^2 up to k_max is m k_max/(2 pi^2); the repeated scatterings sum to V_c/(1 + V_c m k_max/(2 pi^2)); with the kinetic energy 2(sqrt(q^2+m^2) - m) the integral is [m k_max + (k_max sqrt(k_max^2+m^2) + m^2 arcsinh(k_max/m))/2]/(4 pi^2)
+U6   verified  low density (pair field D small, xi > 0): the occupation 1 - xi/E = D^2/(2 xi^2), the pair amplitude D/E = D/xi, the kinetic term 2 xi (1 - xi/E) = D^2/xi, each up to higher orders in D
+U7   verified  the Fourier transform of -(alpha_Z/r)(1 - gamma exp(-m_Y r)) is -4 pi alpha_Z [1/p^2 - gamma/(p^2 + m_Y^2)]; with alpha_Z = g_I^2/(16 pi) and gamma = 2 (1 + sin^2 theta_star) it is the force -(g_I^2/4)/p^2 + (g_I^2/2)(1 + sin^2 theta_star)/(p^2 + m_Y^2) of check F7
+U8   verified  spin one: the central term of the heavy bosons is gamma_1 (alpha_Z/r) exp(-m_Y r) with gamma_1 = (4/3) sin^2 - 2 cos^2; the tensor term is V_T Ten with V_T = -(2/3) sin^2 (alpha_Z/r)(1 + 3/(m_Y r) + 3/(m_Y r)^2) exp(-m_Y r), in the units of the pair -(4/3) sin^2 (1/rho)(1 + 3/(sigma rho) + 3/(sigma rho)^2) exp(-sigma rho); V_T r^3 -> -[1/(2 f^2)]/(4 pi) at short distance; contact term g_I^2 sin^2/(6 m_Y^2) = 1/(6 f^2); gamma_0 - gamma_1 = 2 + (2/3) sin^2 + 2 cos^2
+U9   verified  spin one, the radial equations: Laplace[(u/r) e] = (u''/r) e; Laplace[(w/r) d] = ((w'' - 6 w/r^2)/r) d for d = Ten.e/sqrt8; Ten.e = sqrt8 d and Ten.d = sqrt8 e - 2 d; hence -u''/m + V_C u + sqrt8 V_T w = E u and -(w'' - 6 w/r^2)/m + (V_C - 2 V_T) w + sqrt8 V_T u = E w
+
+PART 2. The binding energy with the solver IDA (in units of the Rydberg energy)
+hydrogen: 1.0000000002 (exact 1), 0.2500000000 (exact 1/4)
+g_I = 0.5: ground state: E_b/E_Ry                                                 0.9765542275     difference from the Rust program: 1.4543289905688539*^-9
+g_I = 0.5: next state of the same kind: E_b/E_Ry                                  0.2470445843     difference from the Rust program: 9.403425260678944*^-11
+g_I = 0.5: ground state with the hard core: E_b/E_Ry                              0.9741040753     difference from the Rust program: 1.3666132669953868*^-9
+g_I = 1: ground state: E_b/E_Ry                                                   0.9286248266     difference from the Rust program: 1.5894693339291166*^-9
+g_I = 1: next state of the same kind: E_b/E_Ry                                    0.2408438898     difference from the Rust program: 1.611450139993309*^-10
+g_I = 1: ground state with the hard core: E_b/E_Ry                                0.9227019331     difference from the Rust program: 9.690062086065154*^-10
+g_I = 1.5: ground state: E_b/E_Ry                                                 0.8749753229     difference from the Rust program: 7.562460657695169*^-10
+g_I = 1.5: next state of the same kind: E_b/E_Ry                                  0.2336329963     difference from the Rust program: 2.0988072391148194*^-11
+g_I = 1.5: ground state with the hard core: E_b/E_Ry                              0.8664463219     difference from the Rust program: 2.0071555528744511*^-10
+g_I = 2: ground state: E_b/E_Ry                                                   0.8227870734     difference from the Rust program: 1.5793381047402022*^-9
+g_I = 2: next state of the same kind: E_b/E_Ry                                    0.2263208041     difference from the Rust program: 3.2112867920375265*^-11
+g_I = 2: ground state with the hard core: E_b/E_Ry                                0.8125403554     difference from the Rust program: 1.3142642529828663*^-10
+g_I = 3: ground state: E_b/E_Ry                                                   0.7305873654     difference from the Rust program: 2.1962787144502727*^-10
+g_I = 3: next state of the same kind: E_b/E_Ry                                    0.2125967410     difference from the Rust program: 1.0487216650645337*^-10
+g_I = 3: ground state with the hard core: E_b/E_Ry                                0.7185579905     difference from the Rust program: 6.151765763462436*^-10
+g_I = 4: ground state: E_b/E_Ry                                                   0.6553054293     difference from the Rust program: 8.645717475275205*^-11
+g_I = 4: next state of the same kind: E_b/E_Ry                                    0.2005138185     difference from the Rust program: 3.679936910749859*^-11
+g_I = 4: ground state with the hard core: E_b/E_Ry                                0.6425326161     difference from the Rust program: 1.7748191805111446*^-10
+
+Spin one, central force only
+g_I = 0.5: spin one, central force only: ground state: E_b/E_Ry                   0.9915893245     difference from the Rust program: 1.3399540366165752*^-9
+g_I = 0.5: spin one, central force only: next state of the same kind: E_b/E_Ry    0.2489464163     difference from the Rust program: 8.722830791008107*^-11
+g_I = 0.5: spin one, central force only: ground state with the hard core: E_b/E_Ry0.9909876093     difference from the Rust program: 1.2581393704635957*^-9
+g_I = 1: spin one, central force only: ground state: E_b/E_Ry                     0.9717436029     difference from the Rust program: 1.7240519012418076*^-9
+g_I = 1: spin one, central force only: next state of the same kind: E_b/E_Ry      0.2464426140     difference from the Rust program: 1.0773784642204021*^-10
+g_I = 1: spin one, central force only: ground state with the hard core: E_b/E_Ry  0.9697715812     difference from the Rust program: 1.542567518164617*^-9
+g_I = 1.5: spin one, central force only: ground state: E_b/E_Ry                   0.9461740170     difference from the Rust program: 1.359225620944926*^-9
+g_I = 1.5: spin one, central force only: next state of the same kind: E_b/E_Ry    0.2431793379     difference from the Rust program: 5.0014131725006905*^-11
+g_I = 1.5: spin one, central force only: ground state with the hard core: E_b/E_Ry0.9425196227     difference from the Rust program: 1.4597689723672147*^-9
+g_I = 2: spin one, central force only: ground state: E_b/E_Ry                     0.9181736234     difference from the Rust program: 1.374234614992531*^-9
+g_I = 2: spin one, central force only: next state of the same kind: E_b/E_Ry      0.2395560881     difference from the Rust program: 1.0616219014991657*^-10
+g_I = 2: spin one, central force only: ground state with the hard core: E_b/E_Ry  0.9127674015     difference from the Rust program: 8.310400145816743*^-10
+g_I = 3: spin one, central force only: ground state: E_b/E_Ry                     0.8613590491     difference from the Rust program: 4.810585263470557*^-11
+g_I = 3: spin one, central force only: next state of the same kind: E_b/E_Ry      0.2320345137     difference from the Rust program: 1.8705426096943256*^-11
+g_I = 3: spin one, central force only: ground state with the hard core: E_b/E_Ry  0.8526456933     difference from the Rust program: 1.9924195626686014*^-10
+g_I = 4: spin one, central force only: ground state: E_b/E_Ry                     0.8079356369     difference from the Rust program: 1.036213004290687*^-9
+g_I = 4: spin one, central force only: next state of the same kind: E_b/E_Ry      0.2247348602     difference from the Rust program: 9.788869714810744*^-11
+g_I = 4: spin one, central force only: ground state with the hard core: E_b/E_Ry  0.7963767523     difference from the Rust program: 3.054020369930299*^-10
+
+Spin zero and spin one with the same hard core (radius in units of 1/k_max)
+g_I = 0.5, hard core 1/k_max: spin zero: E_b/E_Ry                                 0.9740474237     difference from the Rust program: 1.378808067720172*^-9
+g_I = 0.5, hard core 1/k_max: spin one, central force only: E_b/E_Ry              0.9880646097     difference from the Rust program: 1.3788945540937902*^-9
+g_I = 0.5, hard core 1/k_max: spin one with the tensor force: E_b/E_Ry            1.1074455440     difference from the Rust program: 1.1386414033864867*^-9
+g_I = 0.5, hard core 1.5/k_max: spin zero: E_b/E_Ry                               0.9727686051     difference from the Rust program: 1.4050731689252416*^-9
+g_I = 0.5, hard core 1.5/k_max: spin one, central force only: E_b/E_Ry            0.9863151041     difference from the Rust program: 1.3363782302988625*^-9
+g_I = 0.5, hard core 1.5/k_max: spin one with the tensor force: E_b/E_Ry          1.0003057737     difference from the Rust program: 9.663958522310168*^-11
+g_I = 0.5, hard core 2/k_max: spin zero: E_b/E_Ry                                 0.9714777452     difference from the Rust program: 1.3954486455247661*^-9
+g_I = 0.5, hard core 2/k_max: spin one, central force only: E_b/E_Ry              0.9845747393     difference from the Rust program: 1.274037320087018*^-9
+g_I = 0.5, hard core 2/k_max: spin one with the tensor force: E_b/E_Ry            0.9926598876     difference from the Rust program: 2.3352775269103176*^-10
+g_I = 0.5, hard core 3/k_max: spin zero: E_b/E_Ry                                 0.9688677153     difference from the Rust program: 1.687949224837837*^-9
+g_I = 0.5, hard core 3/k_max: spin one, central force only: E_b/E_Ry              0.9811221096     difference from the Rust program: 1.199608301583055*^-9
+g_I = 0.5, hard core 3/k_max: spin one with the tensor force: E_b/E_Ry            0.9854482235     difference from the Rust program: 2.3119051117959089*^-10
+g_I = 1, hard core 1/k_max: spin zero: E_b/E_Ry                                   0.9225603974     difference from the Rust program: 9.700240610754918*^-10
+g_I = 1, hard core 1/k_max: spin one, central force only: E_b/E_Ry                0.9602571934     difference from the Rust program: 1.4190431052441*^-9
+g_I = 1, hard core 1/k_max: spin one with the tensor force: E_b/E_Ry              1.3355737498     difference from the Rust program: 8.933542794409277*^-11
+g_I = 1, hard core 1.5/k_max: spin zero: E_b/E_Ry                                 0.9193272405     difference from the Rust program: 1.675350747021298*^-9
+g_I = 1, hard core 1.5/k_max: spin one, central force only: E_b/E_Ry              0.9546259316     difference from the Rust program: 1.3213576899318014*^-9
+g_I = 1, hard core 1.5/k_max: spin one with the tensor force: E_b/E_Ry            0.9938935598     difference from the Rust program: 1.6234646960100463*^-10
+g_I = 1, hard core 2/k_max: spin zero: E_b/E_Ry                                   0.9160018557     difference from the Rust program: 9.380498600108922*^-10
+g_I = 1, hard core 2/k_max: spin one, central force only: E_b/E_Ry                0.9490753388     difference from the Rust program: 1.4261237746282518*^-9
+g_I = 1, hard core 2/k_max: spin one with the tensor force: E_b/E_Ry              0.9702338576     difference from the Rust program: 2.1293244945042034*^-10
+g_I = 1, hard core 3/k_max: spin zero: E_b/E_Ry                                   0.9091425373     difference from the Rust program: 1.2326524245764858*^-9
+g_I = 1, hard core 3/k_max: spin one, central force only: E_b/E_Ry                0.9382203232     difference from the Rust program: 1.452243325594793*^-9
+g_I = 1, hard core 3/k_max: spin one with the tensor force: E_b/E_Ry              0.9482952981     difference from the Rust program: 4.586331314726522*^-13
+g_I = 1.5, hard core 1/k_max: spin zero: E_b/E_Ry                                 0.8662336580     difference from the Rust program: 5.493742127882228*^-10
+g_I = 1.5, hard core 1/k_max: spin one, central force only: E_b/E_Ry              0.9249993112     difference from the Rust program: 1.0638553371578041*^-9
+g_I = 1.5, hard core 1/k_max: spin one with the tensor force: E_b/E_Ry            1.4821508513     difference from the Rust program: 2.333661930364883*^-9
+g_I = 1.5, hard core 1.5/k_max: spin zero: E_b/E_Ry                               0.8613038572     difference from the Rust program: 9.754042018528253*^-11
+g_I = 1.5, hard core 1.5/k_max: spin one, central force only: E_b/E_Ry            0.9147511493     difference from the Rust program: 9.130266542811682*^-10
+g_I = 1.5, hard core 1.5/k_max: spin one with the tensor force: E_b/E_Ry          0.9760172296     difference from the Rust program: 7.310594352105682*^-10
+g_I = 1.5, hard core 2/k_max: spin zero: E_b/E_Ry                                 0.8561197995     difference from the Rust program: 1.1974456981533876*^-9
+g_I = 1.5, hard core 2/k_max: spin one, central force only: E_b/E_Ry              0.9047506485     difference from the Rust program: 8.693015196570286*^-10
+g_I = 1.5, hard core 2/k_max: spin one with the tensor force: E_b/E_Ry            0.9358733295     difference from the Rust program: 4.862804603433801*^-10
+g_I = 1.5, hard core 3/k_max: spin zero: E_b/E_Ry                                 0.8451923443     difference from the Rust program: 3.668609860341121*^-10
+g_I = 1.5, hard core 3/k_max: spin one, central force only: E_b/E_Ry              0.8854984787     difference from the Rust program: 1.505531477263844*^-9
+g_I = 1.5, hard core 3/k_max: spin one with the tensor force: E_b/E_Ry            0.8988250259     difference from the Rust program: 3.970894724147911*^-10
+g_I = 2, hard core 1/k_max: spin zero: E_b/E_Ry                                   0.8122725258     difference from the Rust program: 1.1950496148216416*^-10
+g_I = 2, hard core 1/k_max: spin one, central force only: E_b/E_Ry                0.8869821467     difference from the Rust program: 1.7123873430335834*^-9
+g_I = 2, hard core 1/k_max: spin one with the tensor force: E_b/E_Ry              1.4980136314     difference from the Rust program: 3.348545885017984*^-10
+g_I = 2, hard core 1.5/k_max: spin zero: E_b/E_Ry                                 0.8059656540     difference from the Rust program: 1.1371292796269472*^-10
+g_I = 2, hard core 1.5/k_max: spin one, central force only: E_b/E_Ry              0.8720717150     difference from the Rust program: 1.350701328561854*^-9
+g_I = 2, hard core 1.5/k_max: spin one with the tensor force: E_b/E_Ry            0.9475592807     difference from the Rust program: 1.078649725094749*^-9
+g_I = 2, hard core 2/k_max: spin zero: E_b/E_Ry                                   0.7991814155     difference from the Rust program: 1.3293666167868423*^-10
+g_I = 2, hard core 2/k_max: spin one, central force only: E_b/E_Ry                0.8576683399     difference from the Rust program: 6.130972396434231*^-10
+g_I = 2, hard core 2/k_max: spin one with the tensor force: E_b/E_Ry              0.8941777207     difference from the Rust program: 5.719043016938485*^-10
+g_I = 2, hard core 3/k_max: spin zero: E_b/E_Ry                                   0.7845904862     difference from the Rust program: 9.60308499386997*^-11
+g_I = 2, hard core 3/k_max: spin one, central force only: E_b/E_Ry                0.8303789387     difference from the Rust program: 4.0534897660648994*^-10
+g_I = 2, hard core 3/k_max: spin one with the tensor force: E_b/E_Ry              0.8445624599     difference from the Rust program: 2.07535544305415*^-10
+g_I = 3, hard core 1/k_max: spin zero: E_b/E_Ry                                   0.7182112668     difference from the Rust program: 6.215528092212708*^-10
+g_I = 3, hard core 1/k_max: spin one, central force only: E_b/E_Ry                0.8113810013     difference from the Rust program: 4.5871106912898085*^-10
+g_I = 3, hard core 1/k_max: spin one with the tensor force: E_b/E_Ry              1.3533754543     difference from the Rust program: 2.33072361410791*^-9
+g_I = 3, hard core 1.5/k_max: spin zero: E_b/E_Ry                                 0.7097889398     difference from the Rust program: 5.436047167961533*^-10
+g_I = 3, hard core 1.5/k_max: spin one, central force only: E_b/E_Ry              0.7880334590     difference from the Rust program: 9.381326826485292*^-10
+g_I = 3, hard core 1.5/k_max: spin one with the tensor force: E_b/E_Ry            0.8714986555     difference from the Rust program: 1.2070571209221725*^-9
+g_I = 3, hard core 2/k_max: spin zero: E_b/E_Ry                                   0.7003441893     difference from the Rust program: 3.144481341976757*^-10
+g_I = 3, hard core 2/k_max: spin one, central force only: E_b/E_Ry                0.7659286336     difference from the Rust program: 8.27941493142248*^-10
+g_I = 3, hard core 2/k_max: spin one with the tensor force: E_b/E_Ry              0.8032204459     difference from the Rust program: 5.443233641599932*^-10
+g_I = 3, hard core 3/k_max: spin zero: E_b/E_Ry                                   0.6794023738     difference from the Rust program: 2.8065438861801795*^-10
+g_I = 3, hard core 3/k_max: spin one, central force only: E_b/E_Ry                0.7253477946     difference from the Rust program: 1.1100487196102904*^-10
+g_I = 3, hard core 3/k_max: spin one with the tensor force: E_b/E_Ry              0.7374876295     difference from the Rust program: 2.7985969097699126*^-10
+g_I = 4, hard core 1/k_max: spin zero: E_b/E_Ry                                   0.6421282365     difference from the Rust program: 1.6739776231844417*^-10
+g_I = 4, hard core 1/k_max: spin one, central force only: E_b/E_Ry                0.7418509612     difference from the Rust program: 1.2884593392215038*^-10
+g_I = 4, hard core 1/k_max: spin one with the tensor force: E_b/E_Ry              1.1712549226     difference from the Rust program: 3.0458449096215645*^-9
+g_I = 4, hard core 1.5/k_max: spin zero: E_b/E_Ry                                 0.6320268623     difference from the Rust program: 2.682675193099726*^-10
+g_I = 4, hard core 1.5/k_max: spin one, central force only: E_b/E_Ry              0.7116394186     difference from the Rust program: 1.4415135751733033*^-10
+g_I = 4, hard core 1.5/k_max: spin one with the tensor force: E_b/E_Ry            0.7879895122     difference from the Rust program: 8.963124686900414*^-10
+g_I = 4, hard core 2/k_max: spin zero: E_b/E_Ry                                   0.6203177140     difference from the Rust program: 2.7413360470518455*^-10
+g_I = 4, hard core 2/k_max: spin one, central force only: E_b/E_Ry                0.6836009546     difference from the Rust program: 2.480331495746668*^-10
+g_I = 4, hard core 2/k_max: spin one with the tensor force: E_b/E_Ry              0.7155001311     difference from the Rust program: 4.305886758260158*^-10
+g_I = 4, hard core 3/k_max: spin zero: E_b/E_Ry                                   0.5939502946     difference from the Rust program: 3.3568048340981704*^-10
+g_I = 4, hard core 3/k_max: spin one, central force only: E_b/E_Ry                0.6336855881     difference from the Rust program: 1.572015850825892*^-10
+g_I = 4, hard core 3/k_max: spin one with the tensor force: E_b/E_Ry              0.6425021538     difference from the Rust program: 2.2344237571303438*^-10
+largest difference of a binding energy of the coupled problem from the Rust program: 3.0458449096215645*^-9
+largest difference of a binding energy of one state (all cases above that are not coupled) from the Rust program: 1.7240519012418076*^-9
+ALL EXACT CHECKS VERIFIED AND AGREES WITH THE RUST PROGRAM (one state: to 2 x 10^-8; two coupled states: to 10^-6): True
+
+RegisterFormat::interr: An internal error occurred: ImageMetadataTools could not be installed.
+written figures/fig_pair_potential, fig_pair_density, fig_pair_binding, fig_pair_spin (.pdf and .png)

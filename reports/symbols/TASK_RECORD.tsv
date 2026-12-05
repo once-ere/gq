@@ -1,6 +1,10 @@
 kind	letter	place	form	count
+Greek	alpha	base	\alpha_{\mathcal Z}	2
+Greek	alpha	base	\alpha_{\mathcal Z}^2	1
 Greek	chi	base	\chi	1
+Greek	chi	base	\chi_k	1
 Greek	Delta	base	\Delta	1
+Greek	Delta	base	\Delta_k	1
 Greek	eta	base	\eta	1
 Greek	Gamma	base	\Gamma_{\mu\nu}{}^\rho	1
 Greek	Gamma	base	\Gamma_{\rm Euler}	1
@@ -46,7 +50,7 @@ Greek	nu	script	\Gamma_{\mu\nu}	1
 Greek	nu	script	\Lambda_\nu	1
 Greek	nu	script	\sigma_\nu	1
 Greek	phi	base	\phi	1
-Greek	pi	base	\pi	1
+Greek	pi	base	\pi	2
 Greek	Psi	base	\hat\Psi_{\rm ds}	3
 Greek	Psi	base	\hat\Psi_\star	2
 Greek	psi	base	\psi_{\rm L}	1
@@ -58,12 +62,15 @@ Greek	rho	script	\gamma^{\rho\kappa}	1
 Greek	sigma	base	\sigma_0	3
 Greek	sigma	base	\sigma_\mu	2
 Greek	sigma	base	\sigma_j	2
+Greek	sigma	base	\vec\sigma_{(+)}	2
+Greek	sigma	base	\vec\sigma_{(-)}	2
 Greek	sigma	base	\bar\sigma^\mu	1
 Greek	sigma	base	\sigma^\mu	1
 Greek	sigma	base	\sigma_\nu	1
 Greek	tau	base	\tau_3	1
-Greek	theta	base	\theta_\star	4
+Greek	theta	base	\theta_\star	7
 Greek	upsilon	base	\upsilon_\star	2
+Greek	varrho	base	\varrho	1
 Greek	zeta	base	\zeta	1
 italic	a	base	a_{ab}{}^e	1
 italic	a	script	)_a	1
@@ -77,6 +84,9 @@ italic	C	base	C_{ba}{}^e	1
 italic	d	base	d	1
 italic	d	base	d_a	1
 italic	d	base	d_f	1
+italic	E	base	E'_{\rm b}	1
+italic	E	base	E_{\rm Ry}	1
+italic	E	base	E_{\rm b}	1
 italic	e	script	C_{ba}{}^e	1
 italic	e	script	\gamma^e	1
 italic	e	script	\gamma_b{}^e	1
@@ -86,8 +96,10 @@ italic	f	script	d_f	1
 italic	G	base	G^{\rm ds}_{\rm like}	1
 italic	G	base	G^{\rm ds}_{\rm pair}	1
 italic	G	base	G_{\rm P}	1
+italic	G	base	G_{\rm pair}	1
 italic	g	base	g	4
 italic	g	base	g_{\rm I}	1
+italic	g	base	g_{\rm I}^2	1
 italic	g	base	g_{\rm N}	1
 italic	I	base	I	1
 italic	i	base	i	3
@@ -95,36 +107,51 @@ italic	J	base	J	1
 italic	j	script	\sigma_j	2
 italic	j	script	\mathbf e_j	1
 italic	K	base	K	1
+italic	k	base	\vec k	1
+italic	k	base	\vec k'	1
+italic	k	script	\Delta_k	1
+italic	k	script	\chi_k	1
 italic	L	base	L	2
 italic	L	base	L_{\rm Lord}	2
 italic	L	base	L^{-1}	1
 italic	M	base	M_{\rm LL}	10
-italic	m	base	m_\star	3
+italic	m	base	m_\star	5
 italic	m	base	m_{\rm ds}	2
 italic	R	base	R	2
 italic	R	base	R^{\rm Lord}_{\mu\nu\rho\kappa}	1
+italic	r	base	\vec r	2
+italic	r	base	r	2
+italic	r	base	r_{\rm B}	2
+italic	r	base	r^2	1
+italic	r	base	r_{\rm c}	1
 italic	S	base	S_{\rm Lord}	3
 italic	S	base	S_{\rm Lord}^\dagger	1
 italic	T	base	T^3_{\rm I}	1
 italic	V	base	V_{\rm ds}	2
 italic	V	base	V''_{\rm eff}	1
 italic	V	base	V_{\rm c}	1
+italic	V	base	V_{\rm ten}	1
 mathbf	e	base	\mathbf e_0	1
 mathbf	e	base	\mathbf e_j	1
 mathbf	g	base	\mathbf g	10
 mathbf	g	base	\tilde{\mathbf g}	4
 mathbf	h	base	\mathbf h	1
 mathbf	h	base	\tilde{\mathbf h}	1
+mathsf	d	base	\mathsf d	1
 mathsf	E	base	\mathsf E_{\rm LL}	1
 mathsf	k	base	\mathsf k_{\max}	2
 mathsf	L	base	\mathsf L_{\rm LL}	2
 mathsf	p	base	\mathsf p	1
+mathsf	q	base	\mathsf q	1
 mathsf	S	base	\mathsf S_{\rm LL}	2
 mathsf	S	base	\mathsf S	1
 mathsf	S	base	\mathsf S^{-1}	1
+mathsf	u	base	\mathsf u	1
 mathcal	B	base	\mathcal B_\mu	1
 mathcal	Y	base	\mathcal Y^3_\mu	1
 mathcal	Y	base	\mathcal Y^\iota_\mu	1
 mathcal	Z	base	\mathcal Z_\mu	1
+mathcal	Z	script	\alpha_{\mathcal Z}	3
 mathbb	C	base	\mathbb C	6
 mathbb	R	base	\mathbb R^{3,1}	2
+word	Ten	base	\mathsf{Ten}	1

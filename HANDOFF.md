@@ -1,6 +1,6 @@
 # Handoff of PROJECT gq: how to continue
 Author: PROJECT gq (for Patrick Lee Nash, Ph.D.)
-Date: 5 December 2026, version 6
+Date: 5 December 2026, version 7
 
 ## 1. The first things to know
 
@@ -41,17 +41,18 @@ quote at most a short phrase.
 
 | item of the task | state | files |
 |:--|:--|:--|
-| rule 8: registry of symbols | done (version 8): the manuscript, the six earlier documents, their provenance files and their figures use the letters of the registry; a program lists every letter of each (Section 5.4) | `docs/MASTER_provenance.*`, `code/python/manuscript_symbols.py`, `reports/symbols/` |
+| rule 8: registry of symbols | done (version 10; versions 9 and 10 add the symbols of the forces between two dark spinors and of the bound pairs). Since version 8: the manuscript, the six earlier documents, their provenance files and their figures use the letters of the registry; a program lists every letter of each (Section 5.4) | `docs/MASTER_provenance.*`, `code/python/manuscript_symbols.py`, `reports/symbols/` |
 | [7](i)-(iv): Lord's paper | done, version 3, with its provenance file | `docs/S7_Lord_gauge_theory.*`, `docs/S7_Lord_gauge_theory_provenance.*` |
-| [1]-[3], first part: dark spinor, group, potential, first breaking, the pair | done, version 7 (the forces at short distance and the condition under which the zeugon selects the pair were added after the fault of note D3), with its provenance file | `docs/S1_dark_sector.*`, `docs/S1_dark_sector_provenance.*` |
-| [4], [5] first part: the superfluid by three methods | done, version 5 (corrected after the fault of note D3: its Section 5.1 gives what the potential does in the pair channels), with its provenance file | `docs/S4_superfluid.*`, `docs/S4_superfluid_provenance.*` |
+| [1]-[3], first part: dark spinor, group, potential, first breaking, the pair | done, version 8 (version 7 added the forces at short distance after the fault of note D3; version 8 adds the pairs of spin one after the fault of note D4), with its provenance file | `docs/S1_dark_sector.*`, `docs/S1_dark_sector_provenance.*` |
+| [4], [5] first part: the superfluid by three methods | done, version 6 (corrected after the faults of notes D3 and D4: its Section 5.1 gives what the potential does in the pair channels and says that the pair of spin one is bound more strongly at low density), with its provenance file | `docs/S4_superfluid.*`, `docs/S4_superfluid_provenance.*` |
 | [7](v)-(vi): coupling to gravity | done, version 3 (with the author's definition of XXX), with its provenance file | `docs/S8_gravity.*`, `docs/S8_gravity_provenance.*` |
 | [3], [6]: dark matter and dark energy | done, version 3, with its provenance file (results: Section 4.6) | `docs/S6_dark_matter_dark_energy.*`, `docs/S6_dark_matter_dark_energy_provenance.*` |
-| [5], rest | done, version 4 (the heavy bosons and the potential were added to its estimate of the pairing strength after the fault of note D3), with its provenance file (field equation of the pair field in time, amplitude mode, gauge bosons in the superfluid, strength of the pairing; results in Section 4.7) | `docs/S5_superfluid_modes.*`, `docs/S5_superfluid_modes_provenance.*` |
-| [8]: the manuscript | done and pushed (Section 5.3): manuscript, its provenance file, the folder of the files to upload, cover letter and submission information with their provenance files. Not submitted: the author does that | `manuscript/`, `reports/manuscript/` |
-| incidents | two runs exceeded 360 seconds (notes T1, T2, each with a handoff); one deviation from rule 0 (note D1); one value written without a computation, with a false statement about it (note D2), after which the assistant paused as rule 2 requires; the owner ended the pause 41 minutes later (Section 8, item 4); **one false statement about the forces in the pair channel, written without a computation (note D3; Sections 4.8, 5.6 and 8, item 9)**, reported at once and corrected without a pause, for the reason given in that note | `provenance/timeouts/`, `provenance/deviations/` |
+| [5], rest | done, version 5 (the heavy bosons and the potential were added to its estimate of the pairing strength after the fault of note D3; the sentence on the pair at low density was corrected after the fault of note D4), with its provenance file (field equation of the pair field in time, amplitude mode, gauge bosons in the superfluid, strength of the pairing; results in Section 4.7) | `docs/S5_superfluid_modes.*`, `docs/S5_superfluid_modes_provenance.*` |
+| [3], [4] at low density: the bound pairs of two slow dark spinors, spin zero and spin one | done, version 1, with its provenance file (results: Section 4.9) | `docs/S9_pair_bound_state.*`, `docs/S9_pair_bound_state_provenance.*` |
+| [8]: the manuscript | done and pushed (Section 5.3; since the fault of note D4 with a subsection on the bound pairs of both spins, a thirteenth table and a twelfth figure): manuscript, its provenance file, the folder of the files to upload, cover letter and submission information with their provenance files. Not submitted: the author does that | `manuscript/`, `reports/manuscript/` |
+| incidents | two runs exceeded 360 seconds (notes T1, T2, each with a handoff); one deviation from rule 0 (note D1); one value written without a computation, with a false statement about it (note D2), after which the assistant paused as rule 2 requires; the owner ended the pause 41 minutes later (Section 8, item 4); **one false statement about the forces in the pair channel, written without a computation (note D3; Sections 4.8, 5.6 and 8, item 9), and a second one in its correction: that the forces select the pair of the project at low density, written after a comparison of the pairs of spin zero only (note D4; Section 4.9)**, both reported at once and corrected without a pause, for the reason given in that note | `provenance/timeouts/`, `provenance/deviations/` |
 
-All 35 programs of the repository are executed by `code/scripts/run_all.sh` (about two and a half minutes), which records each
+All 41 programs of the repository are executed by `code/scripts/run_all.sh` (about three and a half minutes), which records each
 execution in `reports/runs/`. All documents are rebuilt by `code/scripts/build_all.sh`.
 
 ## 3. What must be remembered about Lord's paper
@@ -209,11 +210,47 @@ pair channel. It does. What three programs established (exact checks F1 to F8 of
   $1/(2f^2)=105.56$, $G_{\rm P}\sin^2\theta_\star=29.59$. The zeugon wins beyond $1.38/m_{\mathcal Y}$. For fast particles the factors of the zeugon and
   of the heavy bosons are in the header of the Wolfram program (checks F5, F6). The zeugon repels a pair of like
   members as strongly as it attracts the pair of the project; the heavy bosons do not act on like members.
-- *Meaning.* For slow particles (low density) the potential does not distinguish the pair channels and the zeugon
-  selects the pair of the project. At the benchmark density the potential favours like members by 7.2548, the
+- *Meaning.* For slow particles (low density) the potential does not distinguish the pairs, and among the pairs of
+  spin zero the zeugon selects the pair of the project. (It does NOT follow that the forces select the pair of the
+  project at low density: Section 4.9.) At the benchmark density the potential favours like members by 7.2548, the
   zeugon would have to provide 3.63 or more, and the heavy bosons act against the pair of the project: there the pair
   of the project is an assumption. The numbers of the superfluid (Sections 4.4, 4.7) are those of a model with one
   coupling and are not changed.
+
+**4.9 The bound pairs of two slow dark spinors: spin zero and spin one (note D4; document S9).**
+
+- *States.* A member $(+)$ and a member $(-)$ without orbital angular momentum have four spin states: spin zero (the
+  pair of the project; symmetric in the dark-isospin labels) and three of spin one (antisymmetric in the labels;
+  unchanged by all of dark isospin, so no charge of the zeugon or of the heavy bosons; pair matrices
+  $\mathsf{Sing}\,\gamma^{\rm ch}\gamma^0\gamma^j\otimes\mathsf E_{\rm LL}$). Two like members: spin zero only.
+- *Forces for slow particles* (checks W1 to W10 of `check_pair_spin1.wls`; `pair_spin1` in Rust; `pair_spin1.py`). The
+  potential ($-G_{\rm P}\sin^2\theta_\star\delta^3$) and the zeugon ($-\alpha_{\mathcal Z}/r$, $\alpha_{\mathcal Z}=g_{\rm I}^2/(16\pi)$) act alike in all four states. Heavy bosons, spin
+  zero: $+(\alpha_{\mathcal Z}/r)\,2(1+\sin^2\theta_\star)e^{-m_{\mathcal Y}r}+\frac{1}{2f^2}\delta^3$ ($3.9727$; $105.56$). Spin one:
+  $+(\alpha_{\mathcal Z}/r)(\tfrac43\sin^2\theta_\star-2\cos^2\theta_\star)e^{-m_{\mathcal Y}r}+\frac{1}{6f^2}\delta^3+V_{\rm ten}(r)\mathsf{Ten}$ ($1.2879$; $35.19$), with
+  $V_{\rm ten}=-\tfrac23\sin^2\theta_\star(\alpha_{\mathcal Z}/r)(1+3/(m_{\mathcal Y}r)+3/(m_{\mathcal Y}r)^2)e^{-m_{\mathcal Y}r}\to-8.400/r^3$ at short distance (the form of pion
+  exchange). The difference of the two strengths, $2+\tfrac23\sin^2\theta_\star+2\cos^2\theta_\star$, is positive for every mixing angle.
+- *Consequence.* Among the states without orbital angular momentum, the lowest state of a slow member $(+)$ and a slow
+  member $(-)$ has spin one (variational argument; confirmed in every case computed).
+- *States with orbital angular momentum one: NOT YET COMPUTED, DO THIS NEXT.* For odd orbital angular momentum the force
+  of the heavy bosons changes sign (exchange force). Spin one, orbital angular momentum one, total angular momentum
+  zero: the tensor operator is $-4$ and the sign is reversed, so the tensor force there is $4V_{\rm ten}$, an attraction
+  $-33.6/r^3$ at short distance against the centrifugal $2/(m_\star r^2)$. A scratch run (not a program of the repository, so
+  no number of it may be quoted in a document) indicates that the forces of short range alone bind this state for
+  a hard core below about $1.4/\mathsf k_{\max}$, that is, before the state without orbital angular momentum (critical core $0.918$),
+  and that for larger cores all states with orbital angular momentum one are bound by about a quarter of a Rydberg
+  energy. To do: the single-channel problems for the four states with orbital angular momentum one in the three
+  programs `pair_bound`, exact checks of the tensor values, and a section in document S9.
+- *Numbers* (three programs `pair_bound` with three methods, agreement $6.1\times10^{-9}$; units: Bohr radius $234.70/g_{\rm I}^2$,
+  Rydberg energy $4.2383\times10^{-5}g_{\rm I}^4$). $g_{\rm I}=1$: spin zero 0.9286 (0.9227 with the hard core 0.978 of its contact terms);
+  spin one with the central force alone 0.9717 (a lower bound); with the tensor force and a hard core of 3, 2, 1.5, 1
+  cutoff lengths: 0.948, 0.970, 0.994, 1.336; below a core of 0.918 the forces of short range alone bind the pair
+  of spin one (0.046 $\mathsf k_{\max}$ at 0.8, 0.24 $\mathsf k_{\max}$ at 0.7): the treatment for slow particles ends there.
+- *Low density of many pairs.* For a coupling that depends on the momenta, the gap equation at small pair field and
+  $\mu_{\rm N}<m_\star$ is the Schroedinger equation of the pair with the energy $-2(m_\star-\mu_{\rm N})$: pairs appear at
+  $\mu_{\rm N}=m_\star-E_{\rm b}/2$, the gap is $E_{\rm b}/2$. The benchmark density is $6.5\times10^4/r_{\rm B}^3$ for $g_{\rm I}=1$: far from this regime.
+- *Torsion* prefers spin zero ($-9\pi/M_{\rm Pl}^2$ against $+3\pi/M_{\rm Pl}^2$ at contact), with the strength of gravitation.
+- *Not done:* the two-body problem and the gap equation with the momentum cutoff of the model in place of the hard
+  core (Section 5.6); the condensate of pairs of spin one.
 
 ## 5. What remains, in order
 
@@ -274,26 +311,28 @@ provenance file prints the list of the letters of its document). Four things to 
 **5.5 Housekeeping.** Done: MASTER provenance version 8; this file and the task record up to date.
 
 **5.6 The stage in progress (5 December 2026): what the forces of the model themselves give.** The author's order in
-force: "push everything you have to repo NOW , then continue all stages and do not stop". After the corrections of
-note D3 the next two computations are, in this order:
+force: "push everything you have to repo NOW , then continue all stages and do not stop". Done: the forces in all
+pairs of spin zero (note D3, Section 4.8); the forces in the pair of spin one and the bound pairs of both spins for
+slow particles (note D4, Section 4.9, document S9). Next, in this order:
 
-1. *The pair as a bound state at low density.* Two slow dark spinors, one of each kind, with the potential of Section
-   4.8 in the Schroedinger equation of their relative motion (reduced mass $m_\star/2$). In units of the Bohr radius
-   $32\pi/(g_{\rm I}^2m_\star)=234.70/g_{\rm I}^2$ and of the Rydberg energy $m_\star g_{\rm I}^4/(1024\pi^2)$ the radial equation has one parameter
-   besides $\sin^2\theta_\star$: the mass of the heavy bosons times the Bohr radius, $16.042/g_{\rm I}$ (numbers: output of the Rust
-   program `pair_forces`); the contact terms are of short range and enter through the value of the wave function at
-   the origin. Wanted: binding energy and size for several $g_{\rm I}$, by
-   three programs with three methods (no Runge-Kutta method), and what the three methods (HS, CJT, KS) of item [4]
-   say in the limit of low density, where the gap equation with the number equation becomes this two-body equation.
-   This is the regime in which the zeugon mediates the pairing, as item [3] of the task demands.
+1. *The two-body problem with the cutoff of the model.* In place of the hard core: the momenta of the particles
+   limited to $\mathsf k_{\max}$, as everywhere in the model, and the forces for particles of any speed (for spin zero the closed
+   forms F3 to F6 exist; for spin one the three programs `pair_spin1` give the matrix elements at any momenta, and
+   they agree to $3\times10^{-13}$). The equation is the linear gap equation of Section 4.9 with the kinetic energy
+   $2(\epsilon_k-m_\star)$; partial waves: orbital angular momentum zero for spin zero, zero and two for spin one. This
+   settles the binding energy of the pair of spin one within the model, which the hard core cannot.
 2. *The dense gas at the benchmark.* The gap equation with a coupling that depends on the momenta,
-   $\Delta(k)=\int_{k'}G(k,k')\Delta(k')/E_{k'}$, for the pair of the project and for like pairs, with the forces of Section 4.8
-   and screening. Known in advance: the long-range magnetic part of the zeugon exchange needs the dependence on the
-   frequency (an equation of the type of Eliashberg); the exchange of the collective modes of the first breaking
-   between two dark spinors (the repeated action of the quartic term) is not in the lowest order and may change the
-   picture.
+   $\Delta_k=\int_{k'}G_{\rm pair}(\vec k,\vec k')\Delta_{k'}/E^-_{k'}$, for the pair of the project, for pairs of like members and for the pair of spin
+   one, with the forces of Sections 4.8 and 4.9 and screening. Known in advance: the long-range magnetic part of the
+   zeugon exchange needs the dependence on the frequency (an equation of the type of Eliashberg); the exchange of
+   the collective modes of the first breaking between two dark spinors (the repeated action of the quartic term) is
+   not in the lowest order and may change the picture (its part without a spin matrix does not distinguish the two
+   spin states).
+3. *Lesson of notes D3 and D4.* Before writing that the forces "select" anything: list every term of the Lagrangian
+   and every state of the two particles (kinds, total spin, orbital angular momentum), and say in the document which
+   were examined.
 
-Both go into a new document with its provenance file. Symbols are registered in the MASTER provenance first.
+New symbols are registered in the MASTER provenance first.
 
 ## 6. Commands
 
@@ -365,11 +404,12 @@ program: `run_all.sh`, then `build_all.sh`, then commit and push.
    manuscript. The author had not answered; the work is within rule 8 of his task.)
 8. Whether he wants a permanent mark (a tag or a release) on the version of the repository that belongs to the
    submitted manuscript. The assistant has not created one.
-9. **What to do about the pair that condenses (asked on 5 December 2026, after the fault of note D3; Section 4.8).**
-   The forces of the model select the pair of the project at low density only; at the benchmark density it is an
-   assumption. Three ways: (a) keep the benchmark as a model with that stated assumption and add the low-density
-   regime (what the corrected documents say; the assistant works on it, Section 5.6); (b) move the benchmark of the
-   whole project to low density and compute the superfluid, its modes, the dark-matter analysis, the gravitating
-   condensate and the manuscript again; (c) change the potential, as the task allows, so that its own forces favour
-   the pair of the project at the benchmark density, and compute everything again. Not answered yet. Do not change
-   the model, the benchmark or the conclusions of the manuscript beyond the corrections of note D3 before he answers.
+9. **What to do about the pair that condenses (asked on 5 December 2026 after the fault of note D3, and again after
+   the fault of note D4; Sections 4.8 and 4.9).** The forces of the model, as far as they are computed, do not
+   select the pair of spin zero on which the project is built: at the benchmark density the potential favours pairs
+   of like members, and at low density the pair of spin one is bound more strongly. Three ways: (a) keep the
+   superfluid of pairs of spin zero as a model with that stated assumption (what the corrected documents say); (b)
+   take the pair of spin one as the pair of the project and work out its condensate (a vector order parameter);
+   (c) change the model so that its forces favour the pair of spin zero (items [3] and [5] of the task allow a new
+   potential or a new gauge group). Not answered yet. Do not change the model, the benchmark or the conclusions of
+   the manuscript beyond the corrections of notes D3 and D4 before he answers.

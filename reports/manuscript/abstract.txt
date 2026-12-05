@@ -11,14 +11,15 @@ printed relations are corrected here by exact computer algebra. With a Lagrangia
 Cartan, and torsion leaves the contact term
 $+\tfrac{3}{16}\kappa_{\mathrm{E}}\,\mathcal{J}_{\mathrm{ax}}^{I}\,\mathcal{J}_{\mathrm{ax}\,I}$. A quartic
 self-interaction breaks $\mathrm{SU}(2)_{\mathrm{I}}$ to a custodial $\mathrm{U}(1)$ whose massless gauge boson, the
-zeugon, attracts the two members of the doublet; for slow particles it is the force that selects their pair of spin
-zero. The condensation of such pairs into a superfluid is treated, in a model with one pairing coupling, by the
-methods of Hubbard and Stratonovich, of Cornwall, Jackiw and Tomboulis, and of Kohn and Sham, which agree. The forces
-of the model in the pair channels are computed; at the density of our benchmark the self-interaction itself favours
-pairs of like members, and the pair of the two unlike members is there an assumption. We compute the motion of the
-pair field, the masses given to the gauge bosons, the expanding universe filled with the superfluid, and static balls
-with the largest mass $1.24\,M_{\mathrm{Pl}}^3/\mathsf{k}_{\max}^2$ ($\mathsf{k}_{\max}$: the momentum cutoff). All
-vacuum energies of the first potential are negative. A second potential has a light axial mode of twice the mass
-parameter of the dark spinor; for a cutoff near the Planck mass it acts as thawing dark energy, compatible with the
-surveys of 2026 at stated costs. The gravitational field itself is not quantized here; what is classical and what is
-quantum is stated for every result.
+zeugon, attracts the two members of the doublet and binds them. The condensation of their pairs of spin zero into a
+superfluid is treated, in a model with one pairing coupling, by the methods of Hubbard and Stratonovich, of Cornwall,
+Jackiw and Tomboulis, and of Kohn and Sham, which agree. The forces of the model between two dark spinors are
+computed. They do not select the pair of spin zero: for slow particles a pair of spin one is bound more strongly, and
+at the density of our benchmark the self-interaction favours pairs of like members. That the pair of spin zero
+condenses is an assumption. We compute the motion of the pair field, the masses given to the gauge bosons, the
+expanding universe filled with the superfluid, and static balls with the largest mass
+$1.24\,M_{\mathrm{Pl}}^3/\mathsf{k}_{\max}^2$ ($\mathsf{k}_{\max}$: the momentum cutoff). All vacuum energies of the
+first potential are negative. A second potential has a light axial mode of twice the mass parameter of the dark
+spinor; for a cutoff near the Planck mass it acts as thawing dark energy, compatible with the surveys of 2026 at
+stated costs. The gravitational field itself is not quantized here; what is classical and what is quantum is stated
+for every result.

@@ -218,4 +218,5 @@
 "g_I = 4, hard core 3/k_max: spin one with the tensor force: E_b/E_Ry"	"0.6425021537748576"
 "g_I = 4, hard core 3/k_max: spin one with the tensor force: E_b/E_Ry: difference from the Rust program"	"2.2344237571303438*^-10"
 "spin one with the tensor force: largest difference of a binding energy from the Rust program"	"3.0458449096215645*^-9"
+"one state: largest difference of a binding energy from the Rust program"	"1.7240519012418076*^-9"
 "all exact checks verified and agreement with the Rust values (1 = yes)"	"1"
