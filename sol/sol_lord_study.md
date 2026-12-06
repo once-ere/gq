@@ -29,6 +29,10 @@ This is a partial re-derivation with independent programs. The primary source is
 
 [[c:SRD-LBIANCHI]]The checked cyclic identity for the conventions above is $\sum_{\rm cyc} R^{\rm L}_{\mu\nu\rho}{}^\sigma=\sum_{\rm cyc}(D_\mu T^{\rm L}_{\nu\rho}{}^\sigma+T^{\rm L}_{\mu\nu}{}^\lambda T^{\rm L}_{\rho\lambda}{}^\sigma)$. The two nonzero-test families distinguish it from the opposite right-hand sign printed in (4.51).[[/c]]
 
+[[c:SRD-L450]]The differential identity (4.50) holds exactly as printed in these conventions: the cyclic covariant derivative of Lord's curvature equals minus the cyclic contraction of his torsion with the curvature, verified on the polynomial family at an exact rational point and on an independent constant torsionful family in exact rational arithmetic, where the opposite sign fails in both.[[/c]]
+
+[[c:SRD-L416]]The finite Lorentz transformation (4.16) of the potentials holds in the corrected form: with the position-dependent Clifford frame of a determinant-one shear and the combined spinor action of a boost composed with a quarter-turn, exactly one lower-index contraction convention reproduces the projected conjugated tensor part, and the inhomogeneous term carries the coefficient $-1/(4g_{\rm L})$ with the transformed derivation acting on $L$. The printed coefficient and derivative order fail, in exact algebra and in an independent numerical construction.[[/c]]
+
 [[d]]Let $\omega_{ab\mu}$ be the metric Lorentz connection with both frame indices lowered, let $\Omega_\mu=\omega_{ab\mu}\gamma^a\gamma^b/4$, and write the spin derivative as $\partial_\mu+\Omega_\mu$. Thus the dictionary for the spinor-connection sign is $\Gamma^{\rm L}_\mu=-\Omega_\mu$. A tetrad $e^a{}_\mu$ is an invertible matrix of local covectors, with metric $g_{\mu\nu}=\eta_{ab}e^a{}_\mu e^b{}_\nu$ and inverse frame $e_a{}^\mu$.[[/d]]
 
 [[c:SRD-LSPIN]]For the tested metric-compatible families the spin curvature of $\partial+\Omega$ is the vector curvature lowered on its frame indices and contracted with $\gamma^a\gamma^b/4$. With the corrected vector-connection normalization, the extra factor of two printed in (4.48) gives a mismatch. In the constant sectional curvature sample, its contraction in the square of the torsion-free slashed derivative gives $-R/4$, where $R=g^{\mu\nu}R^\rho{}_{\mu\rho\nu}$ is the Ricci scalar with the metric convention defined above.[[/c]]
@@ -50,12 +54,12 @@ This is a partial re-derivation with independent programs. The primary source is
 | Printed material | Independent coverage in this study |
 |:--|:--|
 | (4.1)--(4.5) | Chiral-frame dictionary and a fixed-metric counterexample. |
-| (4.6)--(4.16) | Non-coordinate bracket and the connection sign in the fixed-frame gauge transformation. [[n]]NOT COMPUTED: every component of the finite Lorentz rotation with transformed derivation, including the full potential transformation in (4.16).[[/n]] |
+| (4.6)--(4.16) | Non-coordinate bracket, the connection sign in the fixed-frame gauge transformation, and the full finite potential transformation (4.16) in its corrected form. |
 | (4.17)--(4.25) | Clifford projection in (4.19)--(4.20). [[n]]NOT COMPUTED: a line-by-line audit of the finite frame-change trace and volume-form steps.[[/n]] |
 | (4.26)--(4.29) | [[n]]NOT COMPUTED: the spin-one and spin-two Bargmann--Wigner tensor equivalences.[[/n]] |
 | (4.30)--(4.32) | Direct tests of the spinor derivative and bivector coefficient. |
 | (4.33)--(4.44) | Coordinate shear and special metric-connection checks. [[n]]NOT COMPUTED: every tetrad index conversion and the general affine transformation law.[[/n]] |
-| (4.45)--(4.51) | Selected covector commutator, spin lift and cyclic torsion checks. [[n]]NOT COMPUTED: the full differential Bianchi relation (4.50) and every spinor Hessian index step.[[/n]] |
+| (4.45)--(4.51) | Covector commutator, spin lift, the cyclic torsion identity, and the differential identity (4.50), which holds as printed. [[n]]NOT COMPUTED: every spinor Hessian index step.[[/n]] |
 | Section 5 | Source attribution (printed p. 442): Lord treats setting torsion to zero as essential to his proposal. [[n]]NOT COMPUTED: a re-derivation of the paper's full interacting spin-two system.[[/n]] |
 
-To reproduce the exact algebra, use the project's guarded Wolfram launcher for `sol/gravity.wls` and `sol/lord_torsion.wls` from the restart root. Run the independent sample check with `python3 sol/independent.py`. The programs print the verdict of each test.
+To reproduce the exact algebra, use the project's guarded Wolfram launcher for `sol/gravity.wls`, `sol/lord_torsion.wls` and `sol/lord_rest.wls` from the project root. Run the independent sample checks with `python3 sol/independent.py` and `python3 sol/lord_rest.py`. The programs print the verdict of each test.

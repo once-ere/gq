@@ -22,7 +22,7 @@ OUTPUT_1 = {
     "A": "axial_wolfram",
 }
 # Check outputs of the continuation stage (check ids SR2-*).
-EVIDENCE_2 = "bf2665bf21802402374e6b36159f677e01f4cd0e"
+EVIDENCE_2 = "117a7a8a5112fad848b7948b0aa01d9d046508bf"
 OUTPUT_2 = {
     "V": "relativistic_python", "X": "relativistic_wolfram",
     "S": "screening_python", "R": "screening_rust",
@@ -30,6 +30,10 @@ OUTPUT_2 = {
     "G": "sourced_gravity_wolfram", "F": "sourced_gravity_python",
     "Q": "sound_python", "Y": "sound_wolfram",
     "T": "maxmass_python", "Z": "maxmass_wolfram",
+    "N": "cusp_python", "O": "cusp_wolfram",
+    "L": "lord_rest_wolfram", "P": "lord_rest_python",
+    "D": "dynamic_python", "E": "dynamic_rust",
+    "A": "relic_python", "B": "relic_wolfram",
 }
 
 SCALARS_1 = "sol/results/scalars.tsv"
@@ -68,6 +72,8 @@ DOCS = {
         "LPROJ": ("G4 I3", []), "LPOT": ("G5 I4", []), "LHESS": ("L1 L3", []),
         "LBIANCHI": ("L2 I7", []), "LSPIN": ("L6 I8 G9", []),
         "LFRAMEOPS": ("L4 L5", []), "LFRW": ("G7", []), "LSTATIC": ("G8 I6", []),
+        "L450": ("2:L7 P50", []),
+        "L416": ("2:L8 L9 L9b L10 P16", []),
     }),
     "sol/sol_continuation_report.md": ("SRD2-", "SR2-", EVIDENCE_2, OUTPUT_2, {
         "REL": ("V1 V2 V3 V4 V5 V6 X1 X2 X3",
@@ -101,6 +107,15 @@ DOCS = {
                     [num("0.1637", "%.4f", SCALARS_2, "peak_mass"),
                      num("0.3182", "%.4f", SCALARS_2, "peak_central_density"),
                      num("0.4289", "%.4f", SCALARS_2, "peak_compactness")]),
+        "CUSP": ("N1 N2 N3 O1 O2", []),
+        "DYN": ("D1 D2 D3 D4 D5 E1d E2d E3d",
+                [num("1.0417", "%.4f", "sol/results/dynamic_values.tsv",
+                     "first_matsubara_eigenvalue"),
+                 num("0.0417", "%.4f", "sol/results/dynamic_values.tsv",
+                     "dynamic_sensitivity")]),
+        "RELIC": ("A1r A2r A3r B1r B2r",
+                  [num("4.72", "%.3g", "sol/results/relic_values.tsv",
+                       "viable_mass_gev")]),
     }),
 }
 
@@ -137,10 +152,16 @@ def main():
                 raise ValueError(f"Duplicate claim: {identifier}")
             known.add(identifier)
             ids, extras = mapping[identifier.removeprefix(claim_prefix)]
-            keys, details = zip(*(checked_evidence(short, check_prefix, evidence, output_map)
+            # Each ledger row has one evidence revision for all its check IDs.
+            if ids.startswith("2:"):
+                ids = ids[2:]
+                check_set = ("SR2-", EVIDENCE_2, OUTPUT_2)
+            else:
+                check_set = (check_prefix, evidence, output_map)
+            keys, details = zip(*(checked_evidence(short, *check_set)
                                   for short in ids.split()))
             pending.append((identifier, document, "COMPUTED",
-                            " ;; ".join([*keys, *extras]), evidence,
+                            " ;; ".join([*keys, *extras]), check_set[1],
                             sha16(span["text"]), span["text"], " / ".join(details)))
     with LEDGER.open("w", encoding="utf-8", newline="") as stream:
         stream.writelines([lines[0], *preserved])

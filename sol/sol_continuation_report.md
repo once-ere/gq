@@ -1,7 +1,7 @@
 # Continuation of the restart calculation: relativistic bounds, screening, collective response, and sourced gravity
 Author: PROJECT gq
 
-This is a research report, not a submission manuscript. It extends the committed restart calculation of the dark-spinor pairing requirement with four further computed stages and states exactly what each verifies. The spin-zero superfluid is a requirement of the project; these stages test whether the earlier static conclusion survives relativistic corrections and medium screening, what the condensed phase's zero-momentum response contains, and how the dilute paired fluid gravitates.
+This is a research report, not a submission manuscript. It extends the restart calculation of the dark-spinor pairing requirement with tests of relativistic corrections, medium screening, collective dynamics, sourced gravity, and thermal freeze-out. The spin-zero superfluid remains a requirement of the project.
 
 ## 1. Model, units and committed starting point
 
@@ -29,7 +29,7 @@ with $f$ the Fermi function at temperature $\mathcal T$; its $q\to0$ limit is th
 
 [[c:SRD2-SCRORD]]At the screened onset the singlet kernel exceeds the triplet kernel entrywise by at least $0.3591$, stays positive everywhere, and the Perron bound on the triplet channel stays below threshold: screening does not change which channel condenses, in both implementations.[[/c]]
 
-[[n]]NOT COMPUTED: dynamic screening and Landau damping, vertex corrections, screening by the condensate itself below the onset, and the feedback of the gap on the polarization. The equal static screening of the neutral and charged vectors rests on the degenerate-flavor charge sums stated in the definition and is not separately computed.[[/n]]
+The first-frequency extension is tested in Section 7. [[n]]NOT COMPUTED: Landau damping, vertex corrections, screening by the condensate itself below the onset, and the feedback of the gap on the polarization. The equal static screening of the neutral and charged vectors rests on the degenerate-flavor charge sums stated in the definition and is not separately computed.[[/n]]
 
 ## 4. The zero-momentum collective response at the condensed saddle
 
@@ -59,7 +59,7 @@ with $f$ the Fermi function at temperature $\mathcal T$; its $q\to0$ limit is th
 
 [[d]]The committed dilute equation of state of the condensed pairs is energy density $\rho=m_{\rm B}n+\lambda_{\rm B}n^2$ and pressure $P=\lambda_{\rm B}n^2$ for pair density $n$, rest energy $m_{\rm B}$ and quartic coefficient $\lambda_{\rm B}$, so that $\rho=\rho_{\rm m}+P$ with rest-mass density $\rho_{\rm m}=m_{\rm B}n$ and $P=K\rho_{\rm m}^2$, $K=\lambda_{\rm B}/m_{\rm B}^2$. The gravity programs use geometric units: Newton's constant and $K$ equal one, and for the expansion the reduced-Planck Friedmann constraint $H^2=\rho/3$ with scale factor $a_{\rm sc}$ and $A=m_{\rm B}n_0$, $B=\lambda_{\rm B}n_0^2$ at unit scale factor.[[/d]]
 
-[[c:SRD2-FLRW]]With the pair number conserved, the continuity equation holds exactly as an algebraic identity, the acceleration equation follows exactly from the Friedmann constraint, and the flat sourced expansion has the closed form $a_{\rm sc}^3=(3A/4)(t+c)^2-B/A$; the IDA integration matches this closed form to one part in $10^9$, and an independent implicit-trapezoid integration matches it with its error falling fourfold under step halving: verified second-order convergence to the exact solution.[[/c]]
+[[c:SRD2-FLRW]]With the pair number conserved, the continuity equation holds exactly as an algebraic identity, the acceleration equation follows exactly from the Friedmann constraint, and the flat sourced expansion has the closed form $a_{\rm sc}^3=(3A/4)(t+c)^2-B/A$. At unit $A$ and $B$, Wolfram IDA and the independent pure-Rust CVODE integration both match the closed form to below a billionth in absolute scale factor on the sampled grid. Tightening the CVODE tolerance reduces the maximum sampled error.[[/c]]
 
 [[c:SRD2-EOSW]]The pair-fluid pressure-to-density ratio is $w=B/(Aa_{\rm sc}^3+B)$: the recorded check evaluates it exactly at twice the unit scale, above four fifths at half the unit scale, and below one percent at ten times it.[[/c]] The stiff small-volume regime of this formula lies where the quartic dominates the rest term. [[n]]NOT COMPUTED: the validity of the dilute equation of state in that stiff regime; the formula is a property of the assumed form there, not a derived prediction.[[/n]]
 
@@ -69,27 +69,51 @@ with $f$ the Fermi function at temperature $\mathcal T$; its $q\to0$ limit is th
 
 [[c:SRD2-STRONG]]At one hundred times the weak central density the relativistic integration gives the radius $1.2198$, deviating measurably from the density-independent Newtonian radius while remaining outside its own horizon, with the two implementations agreeing to one part in ten thousand.[[/c]]
 
-[[c:SRD2-MAXMASS]]Across central rest-mass densities spanning four decades the gravitational mass of the static sphere rises and then falls: the curve peaks at the mass $0.1637$ in geometric units, at the central density $0.3182$ and compactness $0.4289$, with the two independent integrations agreeing on the peak mass to one part in ten thousand and the peak location stable under halving the integration steps. At the peak the central quartic-to-rest pressure ratio is about one third, so the peak characterizes the extrapolated fluid rather than the dilute matched regime.[[/c]] By the standard static turning-point criterion for one-parameter families, the computed peak would mark the onset of instability of the falling branch.
+[[c:SRD2-MAXMASS]]Across central rest-mass densities spanning four decades the gravitational mass of the static sphere rises and then falls: the curve peaks at the mass $0.1637$ in geometric units, at the central density $0.3182$ and compactness $0.4289$, with the two independent integrations agreeing on the peak mass to one part in ten thousand and the peak location stable under tighter CVODE tolerances. At the peak the central quartic-to-rest pressure ratio is about one third, so the peak characterizes the extrapolated fluid rather than the dilute matched regime.[[/c]]
 
 ![Mass of the static pair-fluid spheres against the central density.](sol/figures/mass_curve.pdf)
 
-[[n]]NOT COMPUTED: the applicability conditions of the static turning-point criterion for this fluid, stability of the rising branch beyond that criterion, the microscopic equation of state at the central densities of the peak, rotation, accretion, and any observational comparison.[[/n]]
+[[c:SRD2-CUSP]]The computed central densities of the gravitational-mass and proper rest-mass maxima agree within two parts in ten thousand in the sampled CVODE curve with quadratic peak fits, and within one part in a million in the Wolfram IDA integration with direct peak searches. In the CVODE grid every sampled configuration has gravitational mass below its proper rest-mass count.[[/c]]
 
-## 7. What these stages establish, and what remains
+[[n]]NOT COMPUTED: the dynamical pulsation spectrum behind the turning-point criterion, the microscopic equation of state at the central densities of the peak, rotation, accretion, and any observational comparison.[[/n]]
+
+## 7. The medium at nonzero frequency transfer
+
+[[d]]The committed screened onset used the static polarization at every momentum transfer. The exchanged boson also carries bosonic Matsubara frequency transfers $\nu_n=2\pi n\mathcal T$. Two scales separate exactly at the benchmark: in the boson propagator the retardation enters physical squared-momentum units suppressed by $(\mathsf k_{\max}/m)^2$, while in the polarization the fermion energies are of the same order as $\nu_n$. The imaginary-frequency polarization obeys the one-dimensional reduction with the regularized logarithm $\ln[((k+q/2)^2+(\nu/q)^2)/((k-q/2)^2+(\nu/q)^2)]$, which reduces to the committed static form at $\nu=0$.[[/d]]
+
+[[c:SRD2-DYN]]At zero frequency the dynamic reduction reproduces the committed static polarization to machine precision, and at each sampled momentum transfer it decreases across the sampled Matsubara frequencies. At the first Matsubara frequency the neutral propagator's retardation share of its squared mass is below ten to the minus sixteen. At the screened onset the static pair eigenvalue is one to numerical precision. In both implementations the first-Matsubara kernel instead gives $1.0417$, a sensitivity of $0.0417$ at that frequency, and its singlet kernel exceeds the triplet entrywise.[[/c]]
+
+[[n]]NOT COMPUTED: the full frequency-matrix gap equation across all Matsubara transfers, vertex corrections, and real-frequency damping.[[/n]]
+
+## 8. A conditional relic benchmark
+
+[[d]]The dark fermions annihilate to two neutral vectors through t- and u-channel fermion exchange with the vertex coupling $g/2$. The freeze-out stage solves $dY/dx=-(\lambda/x^2)(Y^2-Y_{\rm eq}^2)$ with $x=m/T$, $\lambda=s(m)\,\sigma v/H(m)$ in the standard radiation background, and $Y_{\rm eq}=0.145\,(g_\chi/g_s)x^{3/2}e^{-x}$. Here $Y$ is number density divided by entropy density, $s(m)$ and $H(m)$ are the entropy density and Hubble rate at $T=m$, and $\sigma v$ is the annihilation cross section times relative velocity. CVODE evolves $Y$; Wolfram IDA independently evolves its logarithm for the same equation and initial equilibrium condition. Stated inputs, not results: thermal contact with a bath of fixed effective degrees of freedom $g_s=g_*=61.75$, one Dirac flavor $g_\chi=4$, no asymmetry, the Planck mass, the present entropy density and the critical density, and the two-neutral-vector channel only. Masses are in GeV with the benchmark ratios fixed.[[/d]]
+
+[[c:SRD2-RELIC]]The spinor machinery passes the Dirac equation and transversality checks to machine rounding. The cross-section times relative velocity approaches a constant at small velocity, and the exact-algebra threshold computation reproduces the independent numerical construction at both sampled vector-to-fermion mass ratios. Under the stated inputs the CVODE calculation matches the target abundance at the fermion mass $4.72$ GeV with the two-neutral-vector channel alone. Tightening its integration tolerance changes the yield by less than one part in a million, and independent Wolfram IDA integration at the CVODE mass also reproduces the target within one part in a million.[[/c]]
+
+[[n]]NOT COMPUTED: the charged-vector and scalar annihilation channels, the dark-sector temperature relative to the photon bath, the sensitivity to the chosen degrees of freedom, any asymmetric component, and direct, indirect or structure-formation constraints at this mass.[[/n]]
+
+## 9. What these stages establish, and what remains
 
 | Question | Computed answer | Outstanding |
 |:--|:--|:--|
 | Do relativistic tree kinematics change the channel ordering? | Bounded far below every channel margin (claim SRD2-REL). | [[n]]NOT COMPUTED: loop and crossed topologies.[[/n]] |
-| Does medium screening remove the spin-zero onset? | The onset survives with the singlet dominant (claims SRD2-SCRTC, SRD2-SCRORD). | [[n]]NOT COMPUTED: dynamic screening and condensate feedback.[[/n]] |
+| Does static screening remove the spin-zero onset? | The onset survives with the singlet dominant (claims SRD2-SCRTC, SRD2-SCRORD). | [[n]]NOT COMPUTED: condensate feedback.[[/n]] |
 | What does the zero-momentum response contain? | The Goldstone zero alone on the sampled sub-threshold window; the decoupled amplitude crossing is removed by the coupling (claims SRD2-GOLD, SRD2-NOMODE, SRD2-DECOUP). | [[n]]NOT COMPUTED: damping beyond the collisionless truncation.[[/n]] |
 | Does the condensate carry sound? | A linear Goldstone branch, with the speed matching the projected action at leading order and improving toward the dilute limit (claims SRD2-SOUND, SRD2-SOUNDTREND). | [[n]]NOT COMPUTED: beyond-leading-order speed coefficients and damping.[[/n]] |
-| How does the dilute paired fluid gravitate? | Exact-form expansion and Lane-Emden spheres verified in two integrations; the mass curve peaks at a computed turning point (claims SRD2-FLRW, SRD2-SPHERE, SRD2-STRONG, SRD2-MAXMASS). | [[n]]NOT COMPUTED: the microscopic equation of state at peak densities, rotation, observations.[[/n]] |
+| How does the dilute paired fluid gravitate? | Exact-form expansion and Lane-Emden spheres verified in two integrations; the mass and rest-mass curves peak at nearly the same density (claims SRD2-FLRW, SRD2-SPHERE, SRD2-STRONG, SRD2-MAXMASS, SRD2-CUSP). | [[n]]NOT COMPUTED: the microscopic equation of state at peak densities, rotation, observations.[[/n]] |
+| What changes at the first Matsubara transfer? | The pair eigenvalue is larger than for the static kernel, and the ordering is unchanged (claim SRD2-DYN). | [[n]]NOT COMPUTED: the full frequency-matrix gap equation.[[/n]] |
+| Can the dark fermions be a thermal relic? | Under the stated cosmological inputs the benchmark coupling matches the observed abundance near five GeV (claim SRD2-RELIC). | [[n]]NOT COMPUTED: further channels, dark-sector temperature, observational constraints.[[/n]] |
 
-## 8. Reproduction
+## 10. Reproduction
 
-Run from the restart worktree root on the project computer, with the project's guarded Wolfram launcher. Each command finishes within the stage time limit.
+Run from the project root. Use `/Applications/WolframScript.app` and `/Applications/Wolfram.app` through the
+guarded launcher, with IDA in Wolfram NDSolve for differential equations. The Python stages use the owner's
+pure-Rust CVODE from <https://github.com/once-ere/rustSolveIt_macos-silicon_SUNDIALS_7_8_0.git>, pinned by the build
+script. RK4 is prohibited for these calculations.
 
 ~~~~
+bash sol/build_sundials.sh
 python3 sol/relativistic.py
 code/scripts/wolfram_run.sh sol/relativistic.wls
 python3 sol/screening.py
@@ -102,6 +126,12 @@ python3 sol/sound.py
 code/scripts/wolfram_run.sh sol/sound.wls
 python3 sol/maxmass.py
 code/scripts/wolfram_run.sh sol/maxmass.wls
+python3 sol/cusp.py
+code/scripts/wolfram_run.sh sol/cusp.wls
+python3 sol/dynamic.py
+rustc --edition=2021 -O sol/dynamic.rs -o build/sol-bin/dynamic && build/sol-bin/dynamic
+python3 sol/relic.py
+code/scripts/wolfram_run.sh sol/relic.wls
 python3 sol/summarize2.py
 code/scripts/wolfram_run.sh sol/figures2.wls
 ~~~~
