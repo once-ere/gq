@@ -1,4 +1,4 @@
 kernel	/Applications/Wolfram.app/Contents
 id	verdict	detail
 SR2-B1r	verified	Exact threshold sigma v agrees with the independent Python construction at both mass ratios: 4.064054696910208279728484728956`10.*^-8 and 3.868253166207644930579845929653`10.*^-8 per squared fermion mass
-SR2-B2r	verified	IDA freeze-out at the Python solution mass gives Omega h^2 = 0.1211331452011776, matching the observed target within one percent
+SR2-B2r	verified	IDA freeze-out at the CVODE solution mass gives Omega h^2 = 0.11999999341711677, matching the target within one part per million

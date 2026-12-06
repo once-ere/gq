@@ -29,7 +29,7 @@ massPeak = rc /. Last[FindMaximum[massOf[rc], {rc, 0.3, 0.25, 0.4},
 numberPeak = rc /. Last[FindMaximum[numberOf[rc], {rc, 0.3, 0.25, 0.4},
  AccuracyGoal -> 7, PrecisionGoal -> 7]];
 separation = Abs[massPeak - numberPeak]/massPeak;
-check["SR2-O1", separation < 10^-3,
+check["SR2-O1", separation < 10^-6,
  StringJoin["IDA mass and rest-mass-count peaks sit at ",
   ToString[massPeak, InputForm], " and ", ToString[numberPeak, InputForm],
   ": coincident within ", ToString[separation, InputForm]]];

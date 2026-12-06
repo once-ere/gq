@@ -38,7 +38,7 @@ def main():
            f"The quadratic-fit mass peak sits at central density {mass_peak:.6g}, "
            f"consistent with the committed golden-section value")
     separation = abs(mass_peak - number_peak) / mass_peak
-    report("SR2-N2", separation < 5e-3,
+    report("SR2-N2", separation < 2e-4,
            f"The particle-number peak sits at {number_peak:.6g}: the mass and "
            f"number extrema coincide within {separation:.3g} relative, the "
            f"structural premise of the static turning-point criterion")

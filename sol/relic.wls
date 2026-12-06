@@ -46,28 +46,32 @@ sigmaV[r_] := Module[{bigM = r m, kOut, total, p1},
 
 gsq = (8/5) 8 Pi^2 64/10^6;
 vertex4 = (gsq/4)^2;
-benchmark = N[vertex4 sigmaV[8/10^6], 10];
+benchmarkExact = vertex4 sigmaV[8/10^6];
+benchmark = N[benchmarkExact, 10];
 heavy = N[vertex4 sigmaV[3/10], 10];
-check["SR2-B1r", Abs[benchmark/4.0640547*^-8 - 1] < 10^-6 &&
-  Abs[heavy/3.8682544*^-8 - 1] < 10^-6,
+pythonValues = Association[Rule @@@ Rest[Import["sol/results/relic_values.tsv", "TSV"]]];
+check["SR2-B1r", Abs[benchmark/pythonValues["sigma_v_threshold_coefficient"] - 1] < 10^-6 &&
+  Abs[heavy/pythonValues["sigma_v_heavy_ratio_point"] - 1] < 10^-6,
  StringJoin["Exact threshold sigma v agrees with the independent Python ",
   "construction at both mass ratios: ", ToString[benchmark, InputForm], " and ",
   ToString[heavy, InputForm], " per squared fermion mass"]];
 
-(* Freeze-out by IDA at the Python solution mass, with the same stated inputs. *)
-gStar = 247/4; gChi = 4; planck = 1.221*^19;
-mStar = 4.716;
-sv = benchmark/mStar^2;
+(* Integrate Log[Y] to resolve the late yield with machine-arithmetic IDA. *)
+gStar = 247/4; gChi = 4; planck = 1221 10^16;
+mStar = Rationalize[pythonValues["viable_mass_gev"], 0];
+sv = benchmarkExact/mStar^2;
 lam = Sqrt[Pi/45] planck mStar sv Sqrt[gStar];
-aeq = 0.145 gChi/gStar;
+aeq = (145/1000) gChi/gStar;
 yeq[x_] := aeq x^(3/2) Exp[-x];
-sol = NDSolveValue[{yy'[x] == -(lam/x^2) (yy[x]^2 - yeq[x]^2),
-  yy[1] == yeq[1]}, yy, {x, 1, 1000},
+sol = NDSolveValue[{logY'[x] == -(lam/x^2) (Exp[logY[x]] - yeq[x]) (1 + yeq[x] Exp[-logY[x]]),
+  logY[1] == Log[yeq[1]]}, logY, {x, 1, 1000},
  Method -> {"TimeIntegration" -> "IDA"},
- AccuracyGoal -> 12, PrecisionGoal -> 12, MaxSteps -> 10^6];
-omega = 2.744*^8 mStar sol[1000];
-check["SR2-B2r", Abs[omega/0.12 - 1] < 0.01,
- StringJoin["IDA freeze-out at the Python solution mass gives Omega h^2 = ",
-  ToString[omega, InputForm],
-  ", matching the observed target within one percent"]];
+ AccuracyGoal -> 11, PrecisionGoal -> 11, StartingStepSize -> 10^-10, MaxSteps -> 10^6];
+If[!MatchQ[sol, _InterpolatingFunction] || sol["Domain"][[1, 2]] < 1000,
+ Print["IDA did not reach the freeze-out endpoint"]; Exit[1]];
+omega = 2744 10^5 mStar Exp[sol[1000]];
+check["SR2-B2r", Abs[omega/(12/100) - 1] < 10^-6,
+ StringJoin["IDA freeze-out at the CVODE solution mass gives Omega h^2 = ",
+  ToString[N[omega], InputForm],
+  ", matching the target within one part per million"]];
 Exit[0];

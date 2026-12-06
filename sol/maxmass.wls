@@ -33,7 +33,7 @@ check["SR2-Z1", Abs[massPeak/0.163728 - 1] < 10^-4 &&
  StringJoin["IDA mass curve peaks at mass ", ToString[massPeak, InputForm],
   ", central density ", ToString[rc /. peak[[2]], InputForm], ", radius ",
   ToString[radiusPeak, InputForm],
-  ": agreeing with the independent implicit-trapezoid values"]];
+  ": consistent with the reference values; compare with CVODE via summarize2.py"]];
 check["SR2-Z2", massOf[0.1] < massPeak && massOf[0.9] < massPeak,
  StringJoin["The mass falls on both sides of the peak: ",
   ToString[massOf[0.1], InputForm], " and ", ToString[massOf[0.9], InputForm],

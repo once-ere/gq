@@ -29,10 +29,13 @@ def main():
     threshold = float(row("modes_values", "pair_breaking_threshold")[0])
     crossing_wolfram = field("modes_wolfram", "SR2-W6", "at")
     weak = field("sourced_gravity_python", "SR2-F2", "radius")
+    weak_mass = field("sourced_gravity_python", "SR2-F2", "mass")
     strong = field("sourced_gravity_python", "SR2-F3", "radius")
+    strong_mass = field("sourced_gravity_python", "SR2-F3", "mass")
     wolfram_values = row("sourced_gravity_wolfram", "values")[0]
-    w_weak, _, w_strong, _ = (float(v) for v in
-                              wolfram_values.strip("{}").replace("*^", "e").split(","))
+    w_weak, w_weak_mass, w_strong, w_strong_mass = (
+        float(v) for v in wolfram_values.strip("{}").replace("*^", "e").split(",")
+    )
     sound = float(row("sound_values", "sound_speed_extrapolated")[0])
     sound_predicted = float(row("sound_values", "sound_speed_predicted")[0])
     sound_difference = float(row("sound_values", "sound_relative_difference")[0])
@@ -40,15 +43,22 @@ def main():
     sound_wolfram = field("sound_wolfram", "SR2-Y2", "Extrapolated sound speed")
     peak_mass = float(row("maxmass_values", "peak_mass")[0])
     peak_density = float(row("maxmass_values", "peak_central_density")[0])
+    peak_radius = float(row("maxmass_values", "peak_radius")[0])
     peak_compactness = float(row("maxmass_values", "peak_compactness")[0])
     mass_wolfram = field("maxmass_wolfram", "SR2-Z1", "peaks at mass")
+    density_wolfram = field("maxmass_wolfram", "SR2-Z1", "central density")
+    radius_wolfram = field("maxmass_wolfram", "SR2-Z1", "radius")
     comparisons = {
         "Python/Rust screened Tc": (tc, tc_rust, 6e-4 * tc),
         "Python/Wolfram decoupled crossing": (crossing, crossing_wolfram, 2e-4 * crossing),
-        "Python/Wolfram weak sphere radius": (weak, w_weak, 1e-4),
-        "Python/Wolfram strong sphere radius": (strong, w_strong, 1e-4),
+        "CVODE/IDA weak sphere radius": (weak, w_weak, 1e-5 * w_weak),
+        "CVODE/IDA weak sphere mass": (weak_mass, w_weak_mass, 1e-5 * w_weak_mass),
+        "CVODE/IDA strong sphere radius": (strong, w_strong, 1e-5 * w_strong),
+        "CVODE/IDA strong sphere mass": (strong_mass, w_strong_mass, 1e-5 * w_strong_mass),
         "Python/Wolfram sound speed": (sound, sound_wolfram, 1e-3 * sound),
-        "Python/Wolfram peak mass": (peak_mass, mass_wolfram, 1e-4 * peak_mass),
+        "CVODE/IDA peak mass": (peak_mass, mass_wolfram, 1e-4 * mass_wolfram),
+        "CVODE/IDA peak radius": (peak_radius, radius_wolfram, 1e-4 * radius_wolfram),
+        "CVODE/IDA peak density": (peak_density, density_wolfram, 1e-4 * density_wolfram),
     }
     for label, (a, b, tolerance) in comparisons.items():
         if abs(a - b) > tolerance:
