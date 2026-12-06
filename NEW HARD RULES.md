@@ -124,4 +124,20 @@ work.
 E6. Checks come before text. The order is always program, then verified output,
 then sentence, never the reverse.
 
+## F. Solvers (added by the owner on 5 December 2026)
+
+F1. Use "/Applications/WolframScript.app" and "/Applications/Wolfram.app".
+
+F2. Never use any sophomoric integrator such as the Runge-Kutta 4th order
+(RK4) solver in any calculation.
+
+F3. INSTEAD always use IDA inside the Wolfram function NDSolve, and use the
+pure rust version of cvode/IDA (or some other applicable SUNDIALS algorithm)
+found on the owner's repo
+https://github.com/once-ere/rustSolveIt_macos-silicon_SUNDIALS_7_8_0.git
+for executable pure rust code and python code.
+
+F4. Remember, use CVODE and/or IDA integrators (two integrators of the library
+SUNDIALS). CVODE instead of RK4 always.
+
 # END OF HARD RULES
