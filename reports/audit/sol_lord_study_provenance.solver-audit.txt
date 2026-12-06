@@ -1,0 +1,7 @@
+Independent Rule E5 review at a63fbaf; separate read-only GPT 6.2 Sol chat.
+Scope: method paragraph for (4.50) and (4.16), with their ledger entries.
+Reviewer disposition: pass with clarification. The numeric (4.16) test
+compares corrected and printed potentials at one shear point, rather than
+a separate coefficient-by-coefficient calibration.
+
+Author disposition: corrected the method wording to state the scope.

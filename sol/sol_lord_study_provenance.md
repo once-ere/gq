@@ -18,7 +18,7 @@ One Wolfram program uses a symbolic determinant-one two-by-two shear family and 
 The additional checks of the differential and finite transformations test, respectively, a polynomial torsionful
 family at an exact rational point and a position-dependent frame with a boost and a quarter-turn. The constant
 torsionful Python family independently distinguishes the differential identity's sign, and the independent Python
-shear check compares the finite transformation coefficients numerically.
+shear check compares the corrected and printed transformed potentials at one sampled point.
 
 To reproduce, start in the project root. Use only `/Applications/WolframScript.app` and `/Applications/Wolfram.app`
 through the guarded launcher. These are algebraic checks; the project's differential-equation rule is IDA in
@@ -36,6 +36,6 @@ timeout -k 5 340 code/scripts/build_doc.sh sol/sol_lord_study.md
 ~~~~
 
 The original checks use `39150b2a9afd835a76e791f5e4d68a6d3b21c16e`. The two new sets use
-`117a7a8a5112fad848b7948b0aa01d9d046508bf`. Coverage is the explicitly tested families or counterexamples.
+`62a8c43a1dbcdd726c35c60cce9a187438f0df82`. Coverage is the explicitly tested families or counterexamples.
 [[n]]NOT COMPUTED: the spin-one and spin-two Bargmann--Wigner equivalences, the general affine transformation
 and the interacting spinor-condensate source. A checked vacuum metric is not a sourced solution.[[/n]]

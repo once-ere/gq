@@ -1,0 +1,15 @@
+Independent Rule E5 review at a63fbaf; separate read-only GPT 6.2 Sol chat.
+Scope: methods accompanying the continuation Sections 6--9 and ledger.
+Reviewer disposition: revise. Findings, summarized by the author:
+
+1. Describe the sampled coupled signs and the decoupled crossing, rather
+   than saying that the two methods exclude a root.
+2. Separate CVODE quadratic peak fits from IDA direct searches. The
+   binding check covers the CVODE grid and one IDA point. Coincident
+   peaks do not themselves establish a first law or dynamical stability.
+3. Describe the relic comparison as the threshold observable at two
+   ratios; IDA uses the same physical inputs and the CVODE-selected mass.
+
+Author disposition: all three descriptions narrowed. The separate
+radial dynamics calculation is documented as new evidence, not an
+inference from the static cusp.

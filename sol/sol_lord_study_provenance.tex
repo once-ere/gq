@@ -38,7 +38,7 @@ The paper was read in the authorized project folder through its local text layer
 \addcontentsline{toc}{section}{2. Execution design}
 One Wolfram program uses a symbolic determinant-one two-by-two shear family and explicitly transforms the Clifford basis and connection. It also computes the Einstein tensors from the torsion-free Christoffel construction. A second Wolfram program uses polynomial metric-compatible connections with torsion to test curvature and cyclic identities. The independent Python program uses a different constant metric-compatible family for the curvature and cyclic checks, a separate simple shear for the representation-change sign, and exact rational radial points for the static vacuum check.
 
-The additional checks of the differential and finite transformations test, respectively, a polynomial torsionful family at an exact rational point and a position-dependent frame with a boost and a quarter-turn. The constant torsionful Python family independently distinguishes the differential identity's sign, and the independent Python shear check compares the finite transformation coefficients numerically.
+The additional checks of the differential and finite transformations test, respectively, a polynomial torsionful family at an exact rational point and a position-dependent frame with a boost and a quarter-turn. The constant torsionful Python family independently distinguishes the differential identity's sign, and the independent Python shear check compares the corrected and printed transformed potentials at one sampled point.
 
 To reproduce, start in the project root. Use only \texttt{/\allowbreak{}Applications/\allowbreak{}WolframScript.app} and \texttt{/\allowbreak{}Applications/\allowbreak{}Wolfram.app} through the guarded launcher. These are algebraic checks; the project's differential-equation rule is IDA in Wolfram NDSolve and the owner's pure-Rust CVODE or IDA for Rust and Python, never RK4.
 
@@ -52,6 +52,6 @@ timeout -k 5 340 python3 sol/lord_rest.py
 python3 code/python/claims_gate.py sol/sol_lord_study.md
 timeout -k 5 340 code/scripts/build_doc.sh sol/sol_lord_study.md
 \end{GQListing}
-The original checks use \texttt{39150b2a9afd835a76e791f5e4d68a6d3b21c16e}. The two new sets use \texttt{117a7a8a5112fad848b7948b0aa01d9d046508bf}. Coverage is the explicitly tested families or counterexamples. NOT COMPUTED: the spin-one and spin-two Bargmann--Wigner equivalences, the general affine transformation and the interacting spinor-condensate source. A checked vacuum metric is not a sourced solution.
+The original checks use \texttt{39150b2a9afd835a76e791f5e4d68a6d3b21c16e}. The two new sets use \texttt{62a8c43a1dbcdd726c35c60cce9a187438f0df82}. Coverage is the explicitly tested families or counterexamples. NOT COMPUTED: the spin-one and spin-two Bargmann--Wigner equivalences, the general affine transformation and the interacting spinor-condensate source. A checked vacuum metric is not a sourced solution.
 
 \end{document}

@@ -37,11 +37,11 @@ The first-frequency extension is tested in Section 7. [[n]]NOT COMPUTED: Landau 
 
 [[c:SRD2-GOLD]]The static phase-channel operator has a null direction to saddle precision while the same operator at three tenths of the pair-breaking threshold is regular by more than three orders of magnitude, in both implementations: the Goldstone zero of the projected global phase symmetry sits at zero frequency.[[/c]]
 
-[[c:SRD2-NOMODE]]The coupled amplitude-phase determinant keeps one sign at the sampled frequencies up to $0.9975$ of the pair-breaking threshold in both implementations, with its recorded magnitude floor agreeing between them: within this projected zero-momentum collisionless linearization, no sign-crossing collective zero beyond the Goldstone appears on the sampled sub-threshold window. A zero of even multiplicity, or one between sample points, is excluded only to the resolution of the scan.[[/c]]
+[[c:SRD2-NOMODE]]The coupled amplitude-phase determinant keeps one sign at the sampled nonzero frequencies up to $0.9975$ of the pair-breaking threshold in both implementations, with its recorded magnitude floor agreeing between them. The scan detected no additional sign change on that grid.[[/c]]
 
-[[c:SRD2-DECOUP]]The amplitude channel artificially decoupled from the phase does cross once below threshold, at $\omega=0.0320$ against the threshold $0.0330$, with the two implementations agreeing on the crossing to two parts in ten thousand: the amplitude-phase coupling is what removes the sub-threshold crossing.[[/c]]
+[[c:SRD2-DECOUP]]For the amplitude channel artificially decoupled from the phase, both implementations detect a crossing below threshold, at $\omega=0.0320$ against the threshold $0.0330$, with agreement on the crossing to two parts in ten thousand.[[/c]]
 
-[[n]]NOT COMPUTED: damping beyond the collisionless approximation, and the response of the full relativistic theory rather than the projected pairing truncation.[[/n]]
+[[n]]NOT COMPUTED: zeros between sample points or without a sign change, damping beyond the collisionless approximation, and the full relativistic response.[[/n]]
 
 ## 5. The Goldstone branch at finite momentum, against the sound prediction
 
@@ -61,9 +61,9 @@ The first-frequency extension is tested in Section 7. [[n]]NOT COMPUTED: Landau 
 
 [[c:SRD2-FLRW]]With the pair number conserved, the continuity equation holds exactly as an algebraic identity, the acceleration equation follows exactly from the Friedmann constraint, and the flat sourced expansion has the closed form $a_{\rm sc}^3=(3A/4)(t+c)^2-B/A$. At unit $A$ and $B$, Wolfram IDA and the independent pure-Rust CVODE integration both match the closed form to below a billionth in absolute scale factor on the sampled grid. Tightening the CVODE tolerance reduces the maximum sampled error.[[/c]]
 
-[[c:SRD2-EOSW]]The pair-fluid pressure-to-density ratio is $w=B/(Aa_{\rm sc}^3+B)$: the recorded check evaluates it exactly at twice the unit scale, above four fifths at half the unit scale, and below one percent at ten times it.[[/c]] The stiff small-volume regime of this formula lies where the quartic dominates the rest term. [[n]]NOT COMPUTED: the validity of the dilute equation of state in that stiff regime; the formula is a property of the assumed form there, not a derived prediction.[[/n]]
+[[c:SRD2-EOSW]]The pair-fluid pressure-to-density ratio is $w=B/(Aa_{\rm sc}^3+B)$. At unit $A$ and $B$ the recorded check evaluates it exactly at twice the unit scale, above four fifths at half the unit scale, and below one percent at ten times it.[[/c]] The stiff small-volume regime of this formula lies where the quartic dominates the rest term. [[n]]NOT COMPUTED: the validity of the dilute equation of state in that stiff regime; the formula is a property of the assumed form there, not a derived prediction.[[/n]]
 
-[[c:SRD2-SPHERE]]The static sphere of this fluid in the weak-field regime reproduces the exact index-one Lane-Emden solution: the computed radius $1.2530$ matches $\sqrt{\pi/2}$ and the computed mass matches $4\pi^2\rho_{\rm c}/(2\pi)^{3/2}$, each to better than one part in a thousand, in two independent integrations.[[/c]]
+[[c:SRD2-SPHERE]]At the weak-field benchmark the computed surface radius $1.2530$ matches the index-one Lane-Emden value $\sqrt{\pi/2}$ and the computed total mass matches $4\pi^2\rho_{\rm c}/(2\pi)^{3/2}$, each to better than one part in a thousand in two independent integrations.[[/c]]
 
 ![Computed sphere profile against the exact Lane-Emden solution.](sol/figures/sphere_profile.pdf)
 
@@ -75,21 +75,37 @@ The first-frequency extension is tested in Section 7. [[n]]NOT COMPUTED: Landau 
 
 [[c:SRD2-CUSP]]The computed central densities of the gravitational-mass and proper rest-mass maxima agree within two parts in ten thousand in the sampled CVODE curve with quadratic peak fits, and within one part in a million in the Wolfram IDA integration with direct peak searches. In the CVODE grid every sampled configuration has gravitational mass below its proper rest-mass count.[[/c]]
 
-[[n]]NOT COMPUTED: the dynamical pulsation spectrum behind the turning-point criterion, the microscopic equation of state at the central densities of the peak, rotation, accretion, and any observational comparison.[[/n]]
+### 6.1 Radial pulsations of the extrapolated fluid
+
+[[d]]For a spherical perturbation write $\delta r(t,r)=e^{i\omega t}\delta r(r)$, where $\delta r$ is the material radial displacement, $\omega$ is its frequency, and $t$ is time measured by the exterior Schwarzschild clock. The fluid has areal radius $r$, interior mass $m(r)$, rest density $\rho_{\rm m}(r)$ and pressure $P=\rho_{\rm m}^2$. Write $e^{-2\ell}=1-2m/r$ for the radial metric inverse and $e^\Phi$ for the lapse. For radial adiabatic changes in this barotrope $\Gamma_1=(\rho+P)(dP/d\rho)/P=2$. Define $\zeta=r^2e^{-\Phi}\delta r$, $B_r=\Gamma_1P e^{\ell+3\Phi}/r^2$, $D_r=(\rho+P)e^{3\ell+\Phi}/r^2$, and $C_r=e^{\ell+3\Phi}[P'^2/(\rho+P)-4P'/r-8\pi e^{2\ell}P(\rho+P)]/r^2$, with primes denoting radial derivatives. The linear adiabatic problem is $(B_r\zeta')'+(C_r+\omega^2D_r)\zeta=0$, with $\zeta$ proportional to $r^3$ near the center and material pressure perturbation zero at the surface. Equivalently it is a first-order system for $\delta r/r$ and the material pressure perturbation. Numerically the surface is approached by lowering the density threshold; the lapse normalization uses the exterior metric there. The standard radial-fluid formulation is credited to K. D. Kokkotas and J. Ruoff, Astron. Astrophys. 366, 565 (2001).[[/d]]
+
+[[c:SRD2-RADIAL]]At the two sampled central densities on opposite sides of the mass maximum, the squared frequency of the nodeless radial branch is positive on the lower-density side and negative on the higher-density side; the one-node overtone has positive squared frequency at both samples. CVODE displacement-flux shooting and Wolfram IDA displacement-pressure shooting give the same sampled node counts and agree on the squared frequencies to better than one part in ten thousand. The zero-frequency root is at central density $0.31824$, within one part in ten thousand of the independently located mass maximum for the extrapolated fluid.[[/c]]
+
+![Radial fundamental and first overtone squared frequencies; points are computed, not an interpolated spectrum.](sol/figures/radial_modes.pdf)
+
+[[n]]NOT COMPUTED: the rest of the pulsation spectrum, the microscopic equation of state at the peak densities, rotation, accretion, and observational tests.[[/n]]
 
 ## 7. The medium at nonzero frequency transfer
 
 [[d]]The committed screened onset used the static polarization at every momentum transfer. The exchanged boson also carries bosonic Matsubara frequency transfers $\nu_n=2\pi n\mathcal T$. Two scales separate exactly at the benchmark: in the boson propagator the retardation enters physical squared-momentum units suppressed by $(\mathsf k_{\max}/m)^2$, while in the polarization the fermion energies are of the same order as $\nu_n$. The imaginary-frequency polarization obeys the one-dimensional reduction with the regularized logarithm $\ln[((k+q/2)^2+(\nu/q)^2)/((k-q/2)^2+(\nu/q)^2)]$, which reduces to the committed static form at $\nu=0$.[[/d]]
 
-[[c:SRD2-DYN]]At zero frequency the dynamic reduction reproduces the committed static polarization to machine precision, and at each sampled momentum transfer it decreases across the sampled Matsubara frequencies. At the first Matsubara frequency the neutral propagator's retardation share of its squared mass is below ten to the minus sixteen. At the screened onset the static pair eigenvalue is one to numerical precision. In both implementations the first-Matsubara kernel instead gives $1.0417$, a sensitivity of $0.0417$ at that frequency, and its singlet kernel exceeds the triplet entrywise.[[/c]]
+[[c:SRD2-DYN]]At zero frequency the dynamic reduction reproduces the static polarization to floating-point rounding at the sampled momentum transfers. At those transfers the polarization decreases over the sampled Matsubara frequencies. At the first Matsubara frequency the neutral propagator's retardation share of its squared mass is below ten to the minus sixteen. The static root is close to one at the screened onset; replacing the entire static kernel by the first-transfer kernel instead gives about $1.0417$, a shift of about $0.0417$, with singlet higher than triplet entrywise on both computed grids.[[/c]]
 
-[[n]]NOT COMPUTED: the full frequency-matrix gap equation across all Matsubara transfers, vertex corrections, and real-frequency damping.[[/n]]
+### 7.1 Linearized frequency-coupled gap equation
+
+[[d]]Let $V_j(p,k)$ be the angularly averaged spin-singlet attraction with transfer frequency $2\pi j\mathcal T$, including the screened denominators and their Euclidean retardation term. Positive fermion frequencies are $\omega_m=(2m+1)\pi\mathcal T$ for $m\ge0$. Reflection of the negative frequencies gives even and odd operators with blocks $V_{|n-m|}\pm V_{n+m+1}$ and right weights $\mathcal T k^2 w_k/(\omega_m^2+\xi_k^2)$ for radial quadrature weight $w_k$. The leading eigenvalue reaches one at a linear instability of the normal state in this channel. Multiplying by the square root of the weights makes the operator symmetric. The even principal matrix gives a lower bound on the largest eigenvalue on the same radial grid. The exact scalar sum over positive frequencies is $\tanh(\xi_k/(2\mathcal T))/(4\xi_k)$ before the radial measure. If $S$ and $U$ are the sums of radial-frequency weights in the retained block and its tail and $b$ bounds the absolute attraction, the tail diagonal and off-diagonal operator norms are bounded by $2bU$ and $2b\sqrt{SU}$. The top eigenvalue of the resulting symmetric two-by-two comparison matrix gives the upper bound. The odd core is bounded by the spread of the sampled single-transfer attractions, since its blocks take their difference.[[/d]]
+
+[[c:SRD2-FREQUENCY]]For the frequency-coupled projected equation, the even singlet has a principal-matrix eigenvalue above one at $\mathcal T=0.011$. At $\mathcal T=0.0135$ its upper bound including all Matsubara frequencies is below one. Both quadrature implementations give these threshold verdicts on both tested resolutions. The odd-singlet and triplet bounds are below one at both temperatures.[[/c]]
+
+![Lower and upper eigenvalue bounds at the two temperatures on the finer Python radial grid.](sol/figures/pair_frequency_bounds.pdf)
+
+[[n]]NOT COMPUTED: a unique crossing temperature or rigorous momentum-continuum error bars, nonlinear pair fields with frequency dependence, vertex corrections, and real-frequency damping.[[/n]]
 
 ## 8. A conditional relic benchmark
 
 [[d]]The dark fermions annihilate to two neutral vectors through t- and u-channel fermion exchange with the vertex coupling $g/2$. The freeze-out stage solves $dY/dx=-(\lambda/x^2)(Y^2-Y_{\rm eq}^2)$ with $x=m/T$, $\lambda=s(m)\,\sigma v/H(m)$ in the standard radiation background, and $Y_{\rm eq}=0.145\,(g_\chi/g_s)x^{3/2}e^{-x}$. Here $Y$ is number density divided by entropy density, $s(m)$ and $H(m)$ are the entropy density and Hubble rate at $T=m$, and $\sigma v$ is the annihilation cross section times relative velocity. CVODE evolves $Y$; Wolfram IDA independently evolves its logarithm for the same equation and initial equilibrium condition. Stated inputs, not results: thermal contact with a bath of fixed effective degrees of freedom $g_s=g_*=61.75$, one Dirac flavor $g_\chi=4$, no asymmetry, the Planck mass, the present entropy density and the critical density, and the two-neutral-vector channel only. Masses are in GeV with the benchmark ratios fixed.[[/d]]
 
-[[c:SRD2-RELIC]]The spinor machinery passes the Dirac equation and transversality checks to machine rounding. The cross-section times relative velocity approaches a constant at small velocity, and the exact-algebra threshold computation reproduces the independent numerical construction at both sampled vector-to-fermion mass ratios. Under the stated inputs the CVODE calculation matches the target abundance at the fermion mass $4.72$ GeV with the two-neutral-vector channel alone. Tightening its integration tolerance changes the yield by less than one part in a million, and independent Wolfram IDA integration at the CVODE mass also reproduces the target within one part in a million.[[/c]]
+[[c:SRD2-RELIC]]The spinor machinery passes the Dirac equation and transversality checks to machine rounding. The cross-section times relative velocity approaches a constant at small velocity, and its exact-algebra threshold value agrees with the independent numerical threshold extrapolation at both sampled vector-to-fermion mass ratios. Under the stated inputs the CVODE calculation matches the target abundance at the fermion mass $4.72$ GeV with the two-neutral-vector channel alone. Tightening the integration tolerance changes the yield by less than one part in a million relative, and Wolfram IDA reproduces the target within one part in a million at that same mass.[[/c]]
 
 [[n]]NOT COMPUTED: the charged-vector and scalar annihilation channels, the dark-sector temperature relative to the photon bath, the sensitivity to the chosen degrees of freedom, any asymmetric component, and direct, indirect or structure-formation constraints at this mass.[[/n]]
 
@@ -99,10 +115,10 @@ The first-frequency extension is tested in Section 7. [[n]]NOT COMPUTED: Landau 
 |:--|:--|:--|
 | Do relativistic tree kinematics change the channel ordering? | Bounded far below every channel margin (claim SRD2-REL). | [[n]]NOT COMPUTED: loop and crossed topologies.[[/n]] |
 | Does static screening remove the spin-zero onset? | The onset survives with the singlet dominant (claims SRD2-SCRTC, SRD2-SCRORD). | [[n]]NOT COMPUTED: condensate feedback.[[/n]] |
-| What does the zero-momentum response contain? | The Goldstone zero alone on the sampled sub-threshold window; the decoupled amplitude crossing is removed by the coupling (claims SRD2-GOLD, SRD2-NOMODE, SRD2-DECOUP). | [[n]]NOT COMPUTED: damping beyond the collisionless truncation.[[/n]] |
-| Does the condensate carry sound? | A linear Goldstone branch, with the speed matching the projected action at leading order and improving toward the dilute limit (claims SRD2-SOUND, SRD2-SOUNDTREND). | [[n]]NOT COMPUTED: beyond-leading-order speed coefficients and damping.[[/n]] |
-| How does the dilute paired fluid gravitate? | Exact-form expansion and Lane-Emden spheres verified in two integrations; the mass and rest-mass curves peak at nearly the same density (claims SRD2-FLRW, SRD2-SPHERE, SRD2-STRONG, SRD2-MAXMASS, SRD2-CUSP). | [[n]]NOT COMPUTED: the microscopic equation of state at peak densities, rotation, observations.[[/n]] |
-| What changes at the first Matsubara transfer? | The pair eigenvalue is larger than for the static kernel, and the ordering is unchanged (claim SRD2-DYN). | [[n]]NOT COMPUTED: the full frequency-matrix gap equation.[[/n]] |
+| What does the zero-momentum response contain? | Goldstone null direction; single-signed coupled samples and a detected decoupled crossing (claims SRD2-GOLD, SRD2-NOMODE, SRD2-DECOUP). | [[n]]NOT COMPUTED: intervening roots and damping.[[/n]] |
+| Does the condensate carry sound? | An approximately linear branch on the sampled momenta, with smaller disagreement from the leading prediction at one thinner point (claims SRD2-SOUND, SRD2-SOUNDTREND). | [[n]]NOT COMPUTED: beyond-leading-order speed coefficients and damping.[[/n]] |
+| How does the paired fluid gravitate? | The weak-field radius and mass agree with Lane-Emden; the extrapolated fluid's fundamental radial mode changes sign across its mass peak (claims SRD2-SPHERE, SRD2-MAXMASS, SRD2-RADIAL). | [[n]]NOT COMPUTED: the microscopic equation of state at peak densities, rotation, observations.[[/n]] |
+| What changes with Matsubara frequency transfer? | The first-transfer test changes the kernel and the full frequency-coupled equation brackets an even-singlet crossing (claims SRD2-DYN, SRD2-FREQUENCY). | [[n]]NOT COMPUTED: the nonlinear frequency-dependent gap and real-frequency damping.[[/n]] |
 | Can the dark fermions be a thermal relic? | Under the stated cosmological inputs the benchmark coupling matches the observed abundance near five GeV (claim SRD2-RELIC). | [[n]]NOT COMPUTED: further channels, dark-sector temperature, observational constraints.[[/n]] |
 
 ## 10. Reproduction
@@ -126,10 +142,15 @@ python3 sol/sound.py
 code/scripts/wolfram_run.sh sol/sound.wls
 python3 sol/maxmass.py
 code/scripts/wolfram_run.sh sol/maxmass.wls
+python3 sol/radial_modes.py
+code/scripts/wolfram_run.sh sol/radial_modes.wls
 python3 sol/cusp.py
 code/scripts/wolfram_run.sh sol/cusp.wls
 python3 sol/dynamic.py
 rustc --edition=2021 -O sol/dynamic.rs -o build/sol-bin/dynamic && build/sol-bin/dynamic
+python3 sol/pair_frequency.py
+rustc --edition=2021 -O sol/pair_frequency.rs -o build/sol-bin/pair_frequency
+build/sol-bin/pair_frequency
 python3 sol/relic.py
 code/scripts/wolfram_run.sh sol/relic.wls
 python3 sol/summarize2.py

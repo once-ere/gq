@@ -22,7 +22,7 @@ OUTPUT_1 = {
     "A": "axial_wolfram",
 }
 # Check outputs of the continuation stage (check ids SR2-*).
-EVIDENCE_2 = "117a7a8a5112fad848b7948b0aa01d9d046508bf"
+EVIDENCE_2 = "62a8c43a1dbcdd726c35c60cce9a187438f0df82"
 OUTPUT_2 = {
     "V": "relativistic_python", "X": "relativistic_wolfram",
     "S": "screening_python", "R": "screening_rust",
@@ -34,6 +34,8 @@ OUTPUT_2 = {
     "L": "lord_rest_wolfram", "P": "lord_rest_python",
     "D": "dynamic_python", "E": "dynamic_rust",
     "A": "relic_python", "B": "relic_wolfram",
+    "J": "radial_python", "I": "radial_wolfram",
+    "K": "pair_frequency_python", "Kr1": "pair_frequency_rust", "Kr2": "pair_frequency_rust",
 }
 
 SCALARS_1 = "sol/results/scalars.tsv"
@@ -108,11 +110,16 @@ DOCS = {
                      num("0.3182", "%.4f", SCALARS_2, "peak_central_density"),
                      num("0.4289", "%.4f", SCALARS_2, "peak_compactness")]),
         "CUSP": ("N1 N2 N3 O1 O2", []),
+        "RADIAL": ("J1 J2 J3 Ir1 Ir2",
+                   [num("0.31824", "%.5f", "sol/results/radial_values.tsv", "critical_density")]),
         "DYN": ("D1 D2 D3 D4 D5 E1d E2d E3d",
                 [num("1.0417", "%.4f", "sol/results/dynamic_values.tsv",
                      "first_matsubara_eigenvalue"),
                  num("0.0417", "%.4f", "sol/results/dynamic_values.tsv",
                      "dynamic_sensitivity")]),
+        "FREQUENCY": ("K1 K2 K3 Kr1 Kr2",
+                      ["num|0.011|%.3f|sol/results/pair_frequency_values.tsv|0.011|temperature",
+                       "num|0.0135|%.4f|sol/results/pair_frequency_values.tsv|0.0135|temperature"]),
         "RELIC": ("A1r A2r A3r B1r B2r",
                   [num("4.72", "%.3g", "sol/results/relic_values.tsv",
                        "viable_mass_gev")]),
@@ -121,7 +128,8 @@ DOCS = {
 
 
 def checked_evidence(short, check_prefix, evidence, output_map):
-    name = "axial_python" if (check_prefix, short) == ("SR-", "A4") else output_map[short[0]]
+    name = ("axial_python" if (check_prefix, short) == ("SR-", "A4")
+            else output_map.get(short, output_map[short[0]]))
     path = f"sol/results/{name}.tsv"
     full_id = check_prefix + short
     contents = subprocess.check_output(["git", "show", f"{evidence}:{path}"], text=True)
@@ -156,6 +164,8 @@ def main():
             if ids.startswith("2:"):
                 ids = ids[2:]
                 check_set = ("SR2-", EVIDENCE_2, OUTPUT_2)
+            elif identifier == "SRD-AXION":
+                check_set = (check_prefix, EVIDENCE_2, output_map)
             else:
                 check_set = (check_prefix, evidence, output_map)
             keys, details = zip(*(checked_evidence(short, *check_set)

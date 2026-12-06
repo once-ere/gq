@@ -1,0 +1,24 @@
+Independent Rule E5 review at a63fbaf; separate read-only GPT 6.2 Sol chat.
+Scope: continuation Sections 6--9 and corresponding ledger rows. No execution.
+Reviewer disposition: revisions required. Findings, summarized by the author:
+
+1. A sign-definite grid and decoupled crossing do not exclude intervening
+   or even-multiplicity roots. The summary must not assert that the coupled
+   mode was eliminated.
+2. The thinner sound comparison has one Python sample, not an independently
+   tested dilute-limit trend.
+3. Lane-Emden comparisons at the weak-field point are for radius and mass,
+   not a whole-profile match. The peak is from an extrapolated EOS.
+4. Record the compared variable and sample grid for the absolute FLRW
+   errors; the EOS ratio samples are for the unit-A,B benchmark.
+5. Zero-transfer polarization agreement to rounding and static eigenvalues
+   close to unity are different metrics. First-transfer substitution
+   is not a full frequency calculation.
+6. Identify the freeze-out drift as relative; IDA checks abundance at the
+   CVODE-selected mass. The amplitude comparison is at threshold only.
+
+Author disposition: scoped the claims and recap to their test grids,
+corrected metric names in the programs, and pushed the new checks at
+62a8c43 before revising the report. The new radial shooting and all-
+frequency results extend the earlier benchmarks; they do not replace
+the independent review of those earlier paragraphs.

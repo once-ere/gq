@@ -53,9 +53,9 @@ For the metric-connection samples, the covector Hessian obeys $[D_\mu,D_\nu]v_\r
 
 The checked cyclic identity for the conventions above is $\sum_{\rm cyc} R^{\rm L}_{\mu\nu\rho}{}^\sigma=\sum_{\rm cyc}(D_\mu T^{\rm L}_{\nu\rho}{}^\sigma+T^{\rm L}_{\mu\nu}{}^\lambda T^{\rm L}_{\rho\lambda}{}^\sigma)$. The two nonzero-test families distinguish it from the opposite right-hand sign printed in (4.51). [SRD-LBIANCHI: checks "SR-L2" of lord\_torsion\_wolfram.tsv, "SR-I7" of independent\_python.tsv; in Python, Wolfram]
 
-The differential identity (4.50) holds exactly as printed in these conventions: the cyclic covariant derivative of Lord's curvature equals minus the cyclic contraction of his torsion with the curvature, verified on the polynomial family at an exact rational point and on an independent constant torsionful family in exact rational arithmetic, where the opposite sign fails in both. [SRD-L450: checks SR2-L7, SR2-P50; in Python, Wolfram]
+The printed minus sign of the differential identity (4.50) passes two exact tests in these conventions: one rational point of the polynomial connection and an independent constant torsionful connection. In both, the cyclic covariant derivative of Lord's curvature equals minus the cyclic contraction of his torsion with the curvature, and the opposite sign fails. [SRD-L450: checks SR2-L7, SR2-P50; in Python, Wolfram]
 
-The finite Lorentz transformation (4.16) of the potentials holds in the corrected form: with the position-dependent Clifford frame of a determinant-one shear and the combined spinor action of a boost composed with a quarter-turn, exactly one lower-index contraction convention reproduces the projected conjugated tensor part, and the inhomogeneous term carries the coefficient $-1/(4g_{\rm L})$ with the transformed derivation acting on $L$. The printed coefficient and derivative order fail, in exact algebra and in an independent numerical construction. [SRD-L416: checks SR2-L8, SR2-L9, SR2-L9b, SR2-L10, SR2-P16; in Python, Wolfram]
+For the position-dependent Clifford frame of a determinant-one shear and the spinor action of a boost composed with a quarter-turn, one of the tested lower-index contractions reproduces the projected conjugated tensor part. The corrected (4.16), with coefficient $-1/(4g_{\rm L})$ and the transformed derivation acting on $L$, passes the exact rational-point test and matches at the independently sampled numerical shear point. The unmodified printed combination fails in both tests. [SRD-L416: checks SR2-L8, SR2-L9, SR2-L9b, SR2-L10, SR2-P16; in Python, Wolfram]
 
 Let $\omega_{ab\mu}$ be the metric Lorentz connection with both frame indices lowered, let $\Omega_\mu=\omega_{ab\mu}\gamma^a\gamma^b/4$, and write the spin derivative as $\partial_\mu+\Omega_\mu$. Thus the dictionary for the spinor-connection sign is $\Gamma^{\rm L}_\mu=-\Omega_\mu$. A tetrad $e^a{}_\mu$ is an invertible matrix of local covectors, with metric $g_{\mu\nu}=\eta_{ab}e^a{}_\mu e^b{}_\nu$ and inverse frame $e_a{}^\mu$.
 
@@ -76,17 +76,17 @@ NOT COMPUTED: the curved-space stress tensor of the interacting condensate, the 
 \section*{5. Coverage of the printed argument}
 \addcontentsline{toc}{section}{5. Coverage of the printed argument}
 {\small
-\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr 0.184\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.816\linewidth-2\tabcolsep\relax}}
+\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr 0.182\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.818\linewidth-2\tabcolsep\relax}}
 \toprule
 \textbf{Printed material} & \textbf{Independent coverage in this study} \\
 \midrule\endhead
 {}(4.1)-\allowbreak{}-\allowbreak{}(4.5) & Chiral-\allowbreak{}frame dictionary and a fixed-\allowbreak{}metric counterexample. \\
-{}(4.6)-\allowbreak{}-\allowbreak{}(4.16) & Non-\allowbreak{}coordinate bracket, the connection sign in the fixed-\allowbreak{}frame gauge transformation, and the full finite potential transformation (4.16) in its corrected form. \\
+{}(4.6)-\allowbreak{}-\allowbreak{}(4.16) & Non-\allowbreak{}coordinate bracket, the connection sign in the fixed-\allowbreak{}frame gauge transformation, and sampled tests of the corrected finite potential transformation (claim SRD-\allowbreak{}L416). \\
 {}(4.17)-\allowbreak{}-\allowbreak{}(4.25) & Clifford projection in (4.19)-\allowbreak{}-\allowbreak{}(4.20). NOT COMPUTED: a line-\allowbreak{}by-\allowbreak{}line audit of the finite frame-\allowbreak{}change trace and volume-\allowbreak{}form steps. \\
 {}(4.26)-\allowbreak{}-\allowbreak{}(4.29) & NOT COMPUTED: the spin-\allowbreak{}one and spin-\allowbreak{}two Bargmann-\allowbreak{}-\allowbreak{}Wigner tensor equivalences. \\
 {}(4.30)-\allowbreak{}-\allowbreak{}(4.32) & Direct tests of the spinor derivative and bivector coefficient. \\
 {}(4.33)-\allowbreak{}-\allowbreak{}(4.44) & Coordinate shear and special metric-\allowbreak{}connection checks. NOT COMPUTED: every tetrad index conversion and the general affine transformation law. \\
-{}(4.45)-\allowbreak{}-\allowbreak{}(4.51) & Covector commutator, spin lift, the cyclic torsion identity, and the differential identity (4.50), which holds as printed. NOT COMPUTED: every spinor Hessian index step. \\
+{}(4.45)-\allowbreak{}-\allowbreak{}(4.51) & Covector commutator, spin lift, the cyclic torsion identity, and two exact tests of the printed differential-\allowbreak{}identity sign (claim SRD-\allowbreak{}L450). NOT COMPUTED: every spinor Hessian index step. \\
 {}Section 5 & Source attribution (printed p. 442): Lord treats setting torsion to zero as essential to his proposal. NOT COMPUTED: a re-\allowbreak{}derivation of the paper's full interacting spin-\allowbreak{}two system. \\
 \bottomrule
 \end{longtable}}
