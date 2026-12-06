@@ -1,0 +1,4 @@
+kernel	/Applications/Wolfram.app/Contents
+id	verdict	detail
+SR2-Ir1	verified	IDA pressure-displacement shooting gives squared frequencies {0.15175774992124053, -0.21121084048502195, 1.870885127586094, 2.399174257644601} with sampled node counts 0, 0, 1, 1
+SR2-Ir2	verified	IDA and CVODE frequencies and critical density agree to 1.093205608260206*^-7 relative; IDA critical density 0.3182422208786011

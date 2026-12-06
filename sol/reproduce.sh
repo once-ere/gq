@@ -6,7 +6,7 @@ export PYTHONDONTWRITEBYTECODE=1
 mkdir -p sol/results sol/figures build/sol-bin
 timeout -k 5 340 code/scripts/check_wolfram_lock.sh
 for stage in model gravity lord_torsion condensate axial figures relativistic modes sourced_gravity \
-    figures2 sound maxmass cusp lord_rest relic; do
+    figures2 sound maxmass cusp lord_rest relic radial_modes; do
   file="sol/$stage.wls"
   if [ "$(head -c 2 "$file")" = '#!' ] ||
      ! grep -Fq 'If[$InstallationDirectory =!= "/Applications/Wolfram.app/Contents"' "$file"; then
@@ -46,6 +46,8 @@ timeout -k 5 340 python3 sol/sound.py > sol/results/sound_python.tsv
 timeout -k 5 340 code/scripts/wolfram_run.sh sol/sound.wls > sol/results/sound_wolfram.tsv
 timeout -k 5 340 python3 sol/maxmass.py > sol/results/maxmass_python.tsv
 timeout -k 5 340 code/scripts/wolfram_run.sh sol/maxmass.wls > sol/results/maxmass_wolfram.tsv
+timeout -k 5 340 python3 sol/radial_modes.py > sol/results/radial_python.tsv
+timeout -k 5 340 code/scripts/wolfram_run.sh sol/radial_modes.wls > sol/results/radial_wolfram.tsv
 timeout -k 5 340 python3 sol/cusp.py > sol/results/cusp_python.tsv
 timeout -k 5 340 code/scripts/wolfram_run.sh sol/cusp.wls > sol/results/cusp_wolfram.tsv
 timeout -k 5 340 code/scripts/wolfram_run.sh sol/lord_rest.wls > sol/results/lord_rest_wolfram.tsv

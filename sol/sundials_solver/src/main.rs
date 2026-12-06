@@ -10,8 +10,15 @@ const SURFACE_FRACTION: f64 = 1e-6;
 #[derive(Clone, Copy)]
 enum Problem {
     Flrw,
+    Axial,
     Sphere {
         central: f64,
+        profile: bool,
+    },
+    Radial {
+        central: f64,
+        frequency_parameter: f64,
+        surface_fraction: f64,
         profile: bool,
     },
     FreezeOut {
@@ -43,7 +50,14 @@ fn rhs(t: f64, state: &N_Vector, rate: &N_Vector, data: &mut Option<Box<dyn Any>
             }
             dy[0] = a * ((a.powi(-3) + a.powi(-6)) / 3.0).sqrt();
         }
-        Problem::Sphere { .. } => {
+        Problem::Axial => {
+            let (angle, speed) = (y[0], y[1]);
+            let potential = 1.09 * (1.0 - angle.cos());
+            let hubble = ((0.9 * (-3.0 * t).exp() + speed * speed / 2.0 + potential) / 3.0).sqrt();
+            dy[0] = speed / hubble;
+            dy[1] = -3.0 * speed - 1.09 * angle.sin() / hubble;
+        }
+        Problem::Sphere { .. } | Problem::Radial { .. } => {
             let (rho, mass) = (y[0], y[1]);
             let metric = 1.0 - 2.0 * mass / t;
             if metric <= 0.0 {
@@ -53,7 +67,28 @@ fn rhs(t: f64, state: &N_Vector, rate: &N_Vector, data: &mut Option<Box<dyn Any>
             let pressure = rho * rho;
             dy[0] = -(1.0 + 2.0 * rho) * (mass + area * t * pressure) / (2.0 * t * t * metric);
             dy[1] = area * (rho + pressure);
-            dy[2] = area * rho / metric.sqrt();
+            if let Problem::Radial {
+                frequency_parameter,
+                ..
+            } = problem(data)
+            {
+                // Chandrasekhar form: zeta' = flux/P; flux' = -(Q + omega^2 W) zeta.
+                let e_lambda = 1.0 / metric.sqrt();
+                let e_phi = 1.0 / (1.0 + 2.0 * rho);
+                let enthalpy = rho + 2.0 * pressure;
+                let p_prime = 2.0 * rho * dy[0];
+                let common = e_lambda * e_phi.powi(3) / (t * t);
+                let p_coefficient = 2.0 * pressure * common;
+                let q_coefficient = common
+                    * (p_prime * p_prime / enthalpy
+                        - 4.0 * p_prime / t
+                        - 8.0 * PI * pressure * enthalpy / metric);
+                let w_coefficient = enthalpy * e_lambda.powi(3) * e_phi / (t * t);
+                dy[2] = y[3] / p_coefficient;
+                dy[3] = -(q_coefficient + frequency_parameter * w_coefficient) * y[2];
+            } else {
+                dy[2] = area * rho / metric.sqrt();
+            }
         }
         Problem::FreezeOut {
             lambda, prefactor, ..
@@ -66,11 +101,16 @@ fn rhs(t: f64, state: &N_Vector, rate: &N_Vector, data: &mut Option<Box<dyn Any>
 }
 
 fn surface(_r: f64, y: &N_Vector, out: &mut [f64], data: &mut Option<Box<dyn Any>>) -> i32 {
-    let Problem::Sphere { central, .. } = problem(data) else {
-        return -1;
+    let target = match problem(data) {
+        Problem::Sphere { central, .. } => central * SURFACE_FRACTION,
+        Problem::Radial {
+            central,
+            surface_fraction,
+            ..
+        } => central * surface_fraction,
+        _ => return -1,
     };
-    // Match the surface threshold used by the independent Wolfram IDA calculation.
-    out[0] = NV_DATA_S(y)[0] - SURFACE_FRACTION * central;
+    out[0] = NV_DATA_S(y)[0] - target;
     0
 }
 
@@ -85,6 +125,7 @@ fn checked(call: &str, code: i32) -> Result<(), String> {
 fn solve(system: Problem, rtol: f64) -> Result<Vec<Vec<f64>>, String> {
     let (start, end, initial, atol, intervals) = match system {
         Problem::Flrw => (0.0, 20.0, vec![1.0], rtol * 0.01, 40),
+        Problem::Axial => (0.03_f64.ln(), 0.0, vec![2.9, 0.0], rtol * 0.01, 100),
         Problem::Sphere { central, profile } => (
             START_RADIUS,
             END_RADIUS,
@@ -92,11 +133,24 @@ fn solve(system: Problem, rtol: f64) -> Result<Vec<Vec<f64>>, String> {
             rtol * central * 0.01,
             if profile { 3200 } else { 1 },
         ),
+        Problem::Radial {
+            central, profile, ..
+        } => {
+            // The regular center has zeta ~ r^3 and finite pulsation flux.
+            let center_flux = 6.0 * central * central / (1.0 + 2.0 * central).powi(3);
+            (
+                START_RADIUS,
+                END_RADIUS,
+                vec![central, 0.0, START_RADIUS.powi(3), center_flux],
+                rtol * central * 0.01,
+                if profile { 3200 } else { 1 },
+            )
+        }
         Problem::FreezeOut { prefactor, end, .. } => {
             (1.0, end, vec![equilibrium(1.0, prefactor)], rtol * 1e-10, 1)
         }
     };
-    let sphere = matches!(system, Problem::Sphere { .. });
+    let sphere = matches!(system, Problem::Sphere { .. } | Problem::Radial { .. });
     let mut ctx = None;
     checked(
         "SUNContext_Create",
@@ -152,14 +206,23 @@ fn solve(system: Problem, rtol: f64) -> Result<Vec<Vec<f64>>, String> {
     Ok(rows)
 }
 
-fn positive(text: &str) -> Result<f64, String> {
+fn finite(text: &str) -> Result<f64, String> {
     let value: f64 = text
         .parse()
         .map_err(|_| format!("expected a number, got {text:?}"))?;
-    if value.is_finite() && value > 0.0 {
+    if value.is_finite() {
         Ok(value)
     } else {
-        Err(format!("expected a finite positive number, got {text:?}"))
+        Err(format!("expected a finite number, got {text:?}"))
+    }
+}
+
+fn positive(text: &str) -> Result<f64, String> {
+    let value = finite(text)?;
+    if value > 0.0 {
+        Ok(value)
+    } else {
+        Err(format!("expected a positive number, got {text:?}"))
     }
 }
 
@@ -168,6 +231,7 @@ fn run() -> Result<(), String> {
     let args: Vec<_> = args.iter().map(String::as_str).collect();
     let (system, tolerance) = match args.as_slice() {
         ["flrw", tol] => (Problem::Flrw, positive(tol)?),
+        ["axial", tol] => (Problem::Axial, positive(tol)?),
         ["sphere", central, tol] | ["sphere", central, tol, "profile"] => (
             Problem::Sphere {
                 central: positive(central)?,
@@ -175,6 +239,22 @@ fn run() -> Result<(), String> {
             },
             positive(tol)?,
         ),
+        ["radial", central, omega, limit, tol]
+        | ["radial", central, omega, limit, tol, "profile"] => {
+            let surface_fraction = positive(limit)?;
+            if surface_fraction >= 1.0 {
+                return Err("surface fraction must be below one".into());
+            }
+            (
+                Problem::Radial {
+                    central: positive(central)?,
+                    frequency_parameter: finite(omega)?,
+                    surface_fraction,
+                    profile: args.len() == 6,
+                },
+                positive(tol)?,
+            )
+        }
         ["freeze-out", lambda, prefactor, end, tol] => {
             let end = positive(end)?;
             if end <= 1.0 {
@@ -191,7 +271,8 @@ fn run() -> Result<(), String> {
         }
         _ => {
             return Err(
-                "usage: sundials_solver flrw RTOL | sphere CENTRAL RTOL [profile] \
+                "usage: sundials_solver (flrw|axial) RTOL | sphere CENTRAL RTOL [profile] \
+                         | radial CENTRAL OMEGA2 SURFACE_FRACTION RTOL [profile] \
                          | freeze-out LAMBDA EQUILIBRIUM_PREFACTOR X_END RTOL"
                     .into(),
             )

@@ -1,0 +1,4 @@
+id	verdict	detail
+SR2-J1	verified	Exterior-time fundamental squared frequencies 0.151757733 and -0.211210836 on either side of the mass peak; first overtones 1.87088519 and 2.39917431 are positive; sampled node counts zero and one
+SR2-J2	verified	Reducing the surface density cutoff and tightening CVODE tolerances changes all four squared frequencies by at most 3.43e-05 relative
+SR2-J3	verified	Zero-frequency shooting root at central density 0.318242222 agrees with the separately maximized mass curve to 1.29e-05 relative

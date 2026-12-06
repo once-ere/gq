@@ -47,4 +47,14 @@ store["sound_branch", ListLinePlot[{predictedLine, branchPoints},
   "Branch frequency (cutoff squared / fermion mass)"},
  PlotLegends -> {"Leading projected-action slope", "Measured Goldstone branch"},
  PlotRange -> All, ImageSize -> 440]];
+
+radial = Association[Rule @@@ Rest[Import["sol/results/radial_values.tsv", "TSV"]]];
+store["radial_modes", ListPlot[{
+  {{0.2, radial["fundamental_low"]}, {radial["critical_density"], 0}, {0.45, radial["fundamental_high"]}},
+  {{0.2, radial["overtone_low"]}, {0.45, radial["overtone_high"]}}},
+ Frame -> True, FrameLabel -> {"Central rest-mass density (geometric units)",
+  "Exterior-time squared frequency"},
+ GridLines -> {None, {0}}, PlotMarkers -> Automatic,
+ PlotLegends -> {"Fundamental and zero-mode test", "First overtone"},
+ PlotRange -> All, ImageSize -> 440]];
 Exit[0];
