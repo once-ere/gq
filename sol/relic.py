@@ -18,9 +18,10 @@ channels only increase the cross-section). Units: the fermion mass in GeV with t
 benchmark ratios M_Z/m = 8e-6 and the committed gauge coupling.
 """
 
-from math import exp, log, pi, sqrt
+from math import pi, sqrt
 
 from pairing import report
+from sundials import solve
 
 G_SQUARED = 1.6 * 8 * pi**2 * 64 * 1e-6  # committed benchmark: g^2 = 8 pi^2 a_Z s_Z^2 kmax/m
 VERTEX = sqrt(G_SQUARED) / 2             # neutral-vector vertex g * t_3
@@ -162,28 +163,12 @@ def sigma_v(m, mass_ratio, velocity, angular_points=24):
     return sigma * v_rel * VERTEX**4
 
 
-def freeze_out(lam, x_end=1000.0, steps=40000):
-    """Backward-Euler solve with the exact positive root at every step.
-
-    The equation is extremely stiff before freeze-out (lam is of order 10^12),
-    so each implicit step solves A g^2 + g - (y + A yeq'^2) = 0 exactly with
-    A = dx lam / x'^2, whose positive root keeps the solution on the
-    equilibrium manifold without any explicit stiff term.
-    """
-    a_eq = 0.145 * G_CHI / G_STAR
-
-    def yeq(x):
-        return a_eq * x ** 1.5 * exp(-x) if x < 600 else 0.0
-
-    x, y = 1.0, yeq(1.0)
-    dx = (x_end - 1.0) / steps
-    for _ in range(steps):
-        x_next = x + dx
-        a = dx * lam / x_next**2
-        b = y + a * yeq(x_next) ** 2
-        y = 2 * b / (1 + sqrt(1 + 4 * a * b))
-        x = x_next
-    return y
+def freeze_out(lam, tolerance=1e-9):
+    """Return the CVODE yield at x = 1000 for the stiff freeze-out equation."""
+    (_, yield_at_end), = solve(2, "freeze-out", lam, 0.145 * G_CHI / G_STAR, 1000, tolerance)
+    if yield_at_end <= 0:
+        raise ArithmeticError(f"Nonpositive CVODE freeze-out yield for lambda = {lam}")
+    return yield_at_end
 
 
 def main():
@@ -233,16 +218,15 @@ def main():
         else:
             hi = mid
     m_star = sqrt(lo * hi)
-    # Step-halving control of the stiff integrator at the solution.
+    # Tolerance control of the stiff integrator at the solution.
     sv_star = threshold / m_star**2
     lam_star = sqrt(pi / 45) * PLANCK * m_star * sv_star * G_STAR / sqrt(G_STAR)
-    drift = abs(freeze_out(lam_star, steps=80000) / freeze_out(lam_star) - 1)
-    report("SR2-A3r", 0.1 < m_star < 1000 and drift < 2e-3,
+    drift = abs(freeze_out(lam_star, tolerance=1e-11) / freeze_out(lam_star) - 1)
+    report("SR2-A3r", 0.1 < m_star < 1000 and drift < 1e-6,
            f"Under the stated thermal inputs the benchmark coupling matches the "
            f"observed abundance at the fermion mass {m_star:.4g} GeV with the "
-           f"two-neutral-vector channel alone (step-halving moves the yield by "
-           f"{drift:.2g}); additional channels raise the cross-section and this "
-           f"mass")
+           f"two-neutral-vector channel alone (tightening CVODE tolerances "
+           f"moves the yield by {drift:.2g})")
     with open("sol/results/relic_values.tsv", "w", encoding="ascii") as stream:
         print("quantity\tvalue", file=stream)
         print(f"sigma_v_threshold_coefficient\t{threshold:.10g}", file=stream)

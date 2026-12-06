@@ -1,5 +1,5 @@
 id	verdict	detail
 SR2-T1	verified	The mass of the pair-fluid sphere rises and then falls across the scanned central densities: an interior maximum exists on [0.0001, 1]
-SR2-T2	verified	Maximum mass 0.163728 at central rest-mass density 0.318203, radius 0.763541, compactness 2M/R = 0.428864
-SR2-T3	verified	Halving the integration steps moves the peak mass and density by at most 4.19e-09 relative
+SR2-T2	verified	Maximum mass 0.163728 at central rest-mass density 0.318246, radius 0.763511, compactness 2M/R = 0.428881
+SR2-T3	verified	Tightening the CVODE tolerances moves the peak mass, radius and density by at most 1.23e-07 relative
 SR2-T4	verified	At the peak the central quartic-to-rest pressure ratio is 0.318: the maximum lies outside the dilute matching regime and characterizes the extrapolated fluid

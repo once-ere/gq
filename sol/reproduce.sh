@@ -5,7 +5,8 @@ export PYTHONDONTWRITEBYTECODE=1
 
 mkdir -p sol/results sol/figures build/sol-bin
 timeout -k 5 340 code/scripts/check_wolfram_lock.sh
-for stage in model gravity lord_torsion condensate axial figures relativistic modes sourced_gravity figures2 sound maxmass; do
+for stage in model gravity lord_torsion condensate axial figures relativistic modes sourced_gravity \
+    figures2 sound maxmass cusp lord_rest relic; do
   file="sol/$stage.wls"
   if [ "$(head -c 2 "$file")" = '#!' ] ||
      ! grep -Fq 'If[$InstallationDirectory =!= "/Applications/Wolfram.app/Contents"' "$file"; then
@@ -14,6 +15,7 @@ for stage in model gravity lord_torsion condensate axial figures relativistic mo
   fi
 done
 
+timeout -k 5 340 bash sol/build_sundials.sh
 timeout -k 5 340 python3 sol/source_inventory.py > sol/results/source_inventory.tsv
 timeout -k 5 340 code/scripts/wolfram_run.sh sol/model.wls > sol/results/model_wolfram.tsv
 timeout -k 5 340 python3 sol/pairing.py > sol/results/pairing_python.tsv
@@ -44,6 +46,15 @@ timeout -k 5 340 python3 sol/sound.py > sol/results/sound_python.tsv
 timeout -k 5 340 code/scripts/wolfram_run.sh sol/sound.wls > sol/results/sound_wolfram.tsv
 timeout -k 5 340 python3 sol/maxmass.py > sol/results/maxmass_python.tsv
 timeout -k 5 340 code/scripts/wolfram_run.sh sol/maxmass.wls > sol/results/maxmass_wolfram.tsv
+timeout -k 5 340 python3 sol/cusp.py > sol/results/cusp_python.tsv
+timeout -k 5 340 code/scripts/wolfram_run.sh sol/cusp.wls > sol/results/cusp_wolfram.tsv
+timeout -k 5 340 code/scripts/wolfram_run.sh sol/lord_rest.wls > sol/results/lord_rest_wolfram.tsv
+timeout -k 5 340 python3 sol/lord_rest.py > sol/results/lord_rest_python.tsv
+timeout -k 5 340 python3 sol/dynamic.py > sol/results/dynamic_python.tsv
+timeout -k 5 340 rustc --edition=2021 -D warnings -O sol/dynamic.rs -o build/sol-bin/dynamic
+timeout -k 5 340 build/sol-bin/dynamic > sol/results/dynamic_rust.tsv
+timeout -k 5 340 python3 sol/relic.py > sol/results/relic_python.tsv
+timeout -k 5 340 code/scripts/wolfram_run.sh sol/relic.wls > sol/results/relic_wolfram.tsv
 timeout -k 5 340 python3 sol/summarize2.py > sol/results/scalars_continuation.tsv
 timeout -k 5 340 code/scripts/wolfram_run.sh sol/figures2.wls
 

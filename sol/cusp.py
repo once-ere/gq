@@ -10,44 +10,8 @@ so the rest-mass count N = integral of 4 pi r^2 rhoM / sqrt(1 - 2 m(r)/r) dr ove
 proper volume serves as the conserved number in those units.
 """
 
-from math import pi, sqrt
-
 from pairing import report
-from sourced_gravity import trapezoid_step
-
-
-def star(central, steps):
-    """Radius, gravitational mass and proper rest-mass count of one configuration."""
-
-    def derivative(r, state):
-        y, mass, _ = state
-        if y <= 0:
-            return [0.0, 0.0, 0.0]
-        metric = 1 - 2 * mass / r
-        return [-(1 + 2 * y) * (mass + 4 * pi * r**3 * y * y) / (2 * r * r * metric),
-                4 * pi * (y + y * y) * r * r,
-                4 * pi * y * r * r / sqrt(metric)]
-
-    state, r = [central, 0.0, 0.0], 1e-8
-    dr = 1.4 / steps
-    while state[0] > 1e-6 * central:
-        step = dr
-        candidate = None
-        while step > dr / 2**24:
-            try:
-                attempt = trapezoid_step(state, r, step, derivative)
-            except ArithmeticError:
-                step /= 2
-                continue
-            if attempt[0] > 0:
-                candidate = attempt
-                break
-            step /= 2
-        if candidate is None:
-            break
-        state = candidate
-        r += step
-    return r, state[1], state[2]
+from sourced_gravity import sphere
 
 
 def peak(values, densities):
@@ -65,7 +29,7 @@ def peak(values, densities):
 def main():
     print("id\tverdict\tdetail")
     densities = [0.22 + 0.02 * j for j in range(11)]  # brackets the committed peak
-    rows = [star(rho, 16000) for rho in densities]
+    rows = [sphere(rho, 1e-11) for rho in densities]
     masses = [m for _, m, _ in rows]
     numbers = [n for _, _, n in rows]
     mass_peak = peak(masses, densities)

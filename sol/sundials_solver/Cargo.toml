@@ -1,0 +1,9 @@
+[package]
+name = "sundials_solver"
+version = "0.1.0"
+edition = "2021"
+
+[workspace]
+
+[dependencies]
+cvode_rs = { path = "../../build/rustSolveIt/sundials_rs/crates/cvode_rs" }
