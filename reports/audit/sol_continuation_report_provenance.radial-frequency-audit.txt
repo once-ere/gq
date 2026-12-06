@@ -1,0 +1,6 @@
+Independent Rule E5 review at 82a4e01; separate read-only GPT 6.2 Sol chat.
+Scope: radial and frequency method paragraphs and associated ledger rows.
+No material finding. The method distinguishes the analytic frequency
+tail from numerical momentum and angle quadrature, says that normal
+self-energy feedback is omitted, and describes the sampled nodes and
+surface-cutoff refinement. No calculations were rerun by the reviewer.

@@ -63,7 +63,17 @@ The star is complex conjugation.[[/d]]
 $i\partial_t b=-\nabla^2 b/4-(e+2\mu)b+2\lambda_{\rm B}|b|^2b$.
 Linearizing its phase and density perturbations about a nonzero uniform stationary amplitude, $2\lambda_{\rm B}n_{\rm B}=e+2\mu$, gives $\omega^2=\epsilon_{\mathbf Q}(\epsilon_{\mathbf Q}+4\lambda_{\rm B}n_{\rm B})$, where $\mathbf Q$ is the total dimensionless momentum, $\epsilon_{\mathbf Q}=|\mathbf Q|^2/4$, $n_{\rm B}=|b|^2$ is the canonical pair density and $\omega$ is the mode frequency. Both the symbolic and numerical matrices give zero frequency at zero momentum.[[/c]]
 
-[[n]]NOT COMPUTED: separate dynamical matching of the three full actions, including normal self-energies and higher derivative terms; quantitative control of the pole expansion at the finite benchmark chemical potential; the global ground state of the relativistic theory; and its amplitude-mode spectrum. The tested stationarity prescriptions share an interaction and a truncation.[[/n]]
+### 3.1 Kinetic and potential parts in three projected variables
+
+[[d]]For this comparison use the vacuum pole, $\mu=-e/2$, and retain only its radial profile $u_{\rm B}$. Let $d_0$ be its real auxiliary amplitude, $A$ its integrated anomalous amplitude, $P_0=\int dp\,p^2u_{\rm B}^2/D_p$ the pole susceptibility, and $a_{\rm eff}=A/P_0$ the density-variable amplitude. The HS field is $d_0$; CJT and KS both use $a_{\rm eff}$ after converting to the same normalization. Define $s=\omega-|\mathbf Q|^2/4$ and $\Pi(s)=\int dp\,p^2u_{\rm B}^2/(D_p-s)$, where $\omega$ is frequency measured from the vacuum pole. Kinetic inverse kernels before multiplying the field by $\sqrt{Z_{\rm pair}}$ are $2(P_0-\Pi)$ for HS and $2P_0^2(\Pi^{-1}-P_0^{-1})$ for the CJT inverse response. The KS kinetic kernel is the stationary quadratic orbital cost $2\int dp\,p^2(D_p-s)|f_p|^2-2A^2/P_0$, divided by $a_{\rm eff}^2$, for orbital pair amplitudes $f_p$ constrained by $\int dp\,p^2u_{\rm B}f_p=A$.[[/d]]
+
+[[d]]For the static potential let $W(d_0)=\int dp\,p^2[\sqrt{(D_p/2)^2+d_0^2u_{\rm B}^2}-D_p/2]$. The HS energy is $2(P_0d_0^2-W(d_0))$. The CJT energy is $2(2jA-W(j)-A^2/P_0)$, with source $j$ chosen by $W'(j)=2A$. The pairing-only KS energy is $2(\int dp\,p^2 D_p n_p-A^2/P_0)$, where $n_p$ is the upper-component occupation in the paired lower-energy state of the two-level Hamiltonian with off-diagonal element $-ju_{\rm B}$. These expressions keep the pair channel of the quasifree theory; the one-profile projection excludes other fluctuation directions.[[/d]]
+
+[[c:SRD-ACTIONS]]The three projected inverse kernels give the same positive temporal pole residue and the canonical spatial gradient coefficient one quarter to the stated finite-difference accuracy. The separately evaluated HS loop, CJT Legendre and KS orbital static energies approach the same positive canonical quartic over the tested small-amplitude sequences. Python, Rust and Wolfram all reproduce these matches. The kinetic and potential terms therefore reduce to the given leading local pair action at the vacuum pole in this projection.[[/c]]
+
+![Relative deviation of the three sampled potential energies from the leading canonical quartic.](sol/figures/projected_actions.pdf)
+
+[[n]]NOT COMPUTED: dynamical matching beyond the one-profile projection, normal self-energies, higher derivative terms and the globally lowest relativistic state.[[/n]]
 
 ## 4. Matter and acceleration screens
 
@@ -75,7 +85,7 @@ Linearizing its phase and density perturbations about a nonzero uniform stationa
 
 [[d]]A different potential variation tests an independent gauge-singlet complex scalar $S_{\rm A}$ with radial potential $\lambda_{\rm A}(|S_{\rm A}|^2-f_{\rm A}^2/2)^2$, where $\lambda_{\rm A}>0$ and $f_{\rm A}$ is an angular normalization scale. In the frozen-radius approximation set $S_{\rm A}=(f_{\rm A}/\sqrt2)e^{i\theta_{\rm A}}$ and add a tilt proportional to $1-\cos\theta_{\rm A}$. For this benchmark choose $f_{\rm A}$ equal to the reduced Planck mass $(8\pi G_{\rm N})^{-1/2}$, where $G_{\rm N}$ is Newton's constant. Use a reference Hubble rate to normalize time and divide densities by that rate squared times the reduced Planck mass squared. Let $a_{\rm sc}$ be the flat cosmological scale factor normalized to one today, $N_{\rm sc}=\log a_{\rm sc}$, and $u_{\rm A}$ the proper-time velocity of $\theta_{\rm A}$ in the normalized time. The chosen inputs are matter density $\rho_{\rm m}=9 e^{-3N_{\rm sc}}/10$ and angular potential $U_{\rm A}=109(1-\cos\theta_{\rm A})/100$, with $\theta_{\rm A}=29/10$ and $u_{\rm A}=0$ at $a_{\rm sc}=3/100$.[[/d]]
 
-[[c:SRD-AXION]]The frozen-radius evolution uses $H_{\rm sc}^2=(\rho_{\rm m}+\rho_{\rm A})/3$, with $\rho_{\rm A}=u_{\rm A}^2/2+U_{\rm A}$, $P_{\rm A}=u_{\rm A}^2/2-U_{\rm A}$ and $H_{\rm sc}$ the expansion rate in the specified units. It integrates $d\theta_{\rm A}/dN_{\rm sc}=u_{\rm A}/H_{\rm sc}$ and $du_{\rm A}/dN_{\rm sc}=-3u_{\rm A}-(dU_{\rm A}/d\theta_{\rm A})/H_{\rm sc}$. Both Wolfram IDA and independent pure-Rust CVODE support acceleration at unit scale factor. The IDA values there are $w_{\rm A}=-0.99724$ and $\rho_{\rm A}/(\rho_{\rm A}+\rho_{\rm m})=0.70400$.[[/c]]
+[[c:SRD-AXION]]The frozen-radius evolution uses $H_{\rm sc}^2=(\rho_{\rm m}+\rho_{\rm A})/3$, with $\rho_{\rm A}=u_{\rm A}^2/2+U_{\rm A}$, $P_{\rm A}=u_{\rm A}^2/2-U_{\rm A}$ and $H_{\rm sc}$ the expansion rate in the specified units. It integrates $d\theta_{\rm A}/dN_{\rm sc}=u_{\rm A}/H_{\rm sc}$ and $du_{\rm A}/dN_{\rm sc}=-3u_{\rm A}-(dU_{\rm A}/d\theta_{\rm A})/H_{\rm sc}$. Wolfram IDA finds acceleration at unit scale factor, and independent pure-Rust CVODE agrees there for the same frozen-radius benchmark. The IDA values are $w_{\rm A}=-0.99724$ and $\rho_{\rm A}/(\rho_{\rm A}+\rho_{\rm m})=0.70400$.[[/c]]
 
 ![Pressure-to-density history of the conditional scalar benchmark.](sol/figures/scalar_expansion.pdf)
 
@@ -89,9 +99,12 @@ Linearizing its phase and density perturbations about a nonzero uniform stationa
 
 ## 5. Reproduction
 
-Run from the restart worktree root on the project computer. The programs use the model's relative momentum interval, and no data from the stopped model.
+Run from the primary project checkout. Use `/Applications/WolframScript.app` and `/Applications/Wolfram.app`
+through the project launcher, IDA in Wolfram NDSolve, and the owner's pinned CVODE for the Python integration.
+RK4 is prohibited. The programs use the model's relative momentum interval.
 
 ~~~~
+bash sol/build_sundials.sh
 mkdir -p build/sol-bin
 python3 sol/pairing.py
 rustc --edition=2021 -O sol/pairing.rs -o build/sol-bin/pairing

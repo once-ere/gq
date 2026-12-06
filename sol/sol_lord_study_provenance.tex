@@ -40,6 +40,8 @@ One Wolfram program uses a symbolic determinant-one two-by-two shear family and 
 
 The additional checks of the differential and finite transformations test, respectively, a polynomial torsionful family at an exact rational point and a position-dependent frame with a boost and a quarter-turn. The constant torsionful Python family independently distinguishes the differential identity's sign, and the independent Python shear check compares the corrected and printed transformed potentials at one sampled point.
 
+The twisted Dirac-square checks use different spin representations, non-Abelian internal field configurations, and spinor samples in flat expanding spacetime. Wolfram directly applies the symbolic Dirac operator twice and then evaluates exactly; Python builds the local derivatives and geometric connection at its sample. Both separately evaluate the covariant Laplacian, curvature contraction, and internal field strength. The phase-fluid source check compares the derivative of the determinant-weighted pressure to the predicted stress contraction. Wolfram differentiates symbolically in the mixed metric parameters; Python varies one mixed direction numerically. The free-plane-wave stress normalization check concerns a free on-shell sample, not the interacting spinor stress.
+
 To reproduce, start in the project root. Use only \texttt{/\allowbreak{}Applications/\allowbreak{}WolframScript.app} and \texttt{/\allowbreak{}Applications/\allowbreak{}Wolfram.app} through the guarded launcher. These are algebraic checks; the project's differential-equation rule is IDA in Wolfram NDSolve and the owner's pure-Rust CVODE or IDA for Rust and Python, never RK4.
 
 \begin{GQListing}
@@ -49,9 +51,11 @@ timeout -k 5 340 code/scripts/wolfram_run.sh sol/lord_torsion.wls
 timeout -k 5 340 python3 sol/independent.py
 timeout -k 5 340 code/scripts/wolfram_run.sh sol/lord_rest.wls
 timeout -k 5 340 python3 sol/lord_rest.py
+timeout -k 5 340 code/scripts/wolfram_run.sh sol/coupled_source.wls
+timeout -k 5 340 python3 sol/coupled_source.py
 python3 code/python/claims_gate.py sol/sol_lord_study.md
 timeout -k 5 340 code/scripts/build_doc.sh sol/sol_lord_study.md
 \end{GQListing}
-The original checks use \texttt{39150b2a9afd835a76e791f5e4d68a6d3b21c16e}. The two new sets use \texttt{62a8c43a1dbcdd726c35c60cce9a187438f0df82}. Coverage is the explicitly tested families or counterexamples. NOT COMPUTED: the spin-one and spin-two Bargmann--Wigner equivalences, the general affine transformation and the interacting spinor-condensate source. A checked vacuum metric is not a sourced solution.
+The original checks use \texttt{39150b2a9afd835a76e791f5e4d68a6d3b21c16e}. The two new sets use \texttt{ba06d3b4471b69b1c99120698d08c2cae6cb64b8}, which also holds the coupled-source checks. Coverage is the explicitly tested families or counterexamples. NOT COMPUTED: the spin-one and spin-two Bargmann--Wigner equivalences, the general affine transformation and the interacting spinor-condensate source. A checked vacuum metric is not a sourced solution.
 
 \end{document}

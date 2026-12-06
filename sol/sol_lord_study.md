@@ -47,7 +47,19 @@ This is a partial re-derivation with independent programs. The primary source is
 
 [[c:SRD-LSTATIC]]For the vacuum static example the metric in $(t,r,\theta,\phi)$ coordinates is ${\rm diag}(f,-1/f,-r^2,-r^2\sin^2\theta)$, with $f=1-2M_{\rm geom}/r$ and exterior radius $r>2M_{\rm geom}$. $M_{\rm geom}$ is the mass in length units, and $\theta,\phi$ are spherical angles. The general symbolic Ricci tensor is zero in this exterior; independently the radial Ricci combinations are zero at three rational exterior points.[[/c]]
 
-[[n]]NOT COMPUTED: the curved-space stress tensor of the interacting condensate, the torsion contribution to its binding, a sourced static solution for the dark fluid, and a full curved-space operator check with the dark internal fields turned on. These metrics are tests of conventions rather than gravitating solutions for the new pair.[[/n]]
+### 4.1 Internal gauge curvature and the source action
+
+[[d]]Write $\mathcal A_\mu=-ig_{\rm d}A^j_\mu\tau_j/2$ for the internal connection and $D_\mu=\partial_\mu+\Omega_\mu+\mathcal A_\mu$ for the product spin and internal derivative. The two connection terms act on different factors of the spinor's vector space. For local internal rotation $U$ and frame lift $S$, the product $SU$ acts on the spinor and the transformed connection is $\mathcal K'_\mu=SU\,\mathcal K_\mu(SU)^{-1}-(\partial_\mu(SU))(SU)^{-1}$ for $\mathcal K_\mu=\Omega_\mu+\mathcal A_\mu$. The minimally coupled equation for spinor $\Psi_{\rm d}$ of mass $m$ is $(i\not D-m)\Psi_{\rm d}=\delta V_{\rm int}/\delta\bar\Psi_{\rm d}$ for a local singlet interaction energy $V_{\rm int}$. Define $\gamma^\mu=e_a{}^\mu\gamma^a$, $\gamma^{\mu\nu}=[\gamma^\mu,\gamma^\nu]/2$, and $\mathcal F_{\mu\nu}=\partial_\mu\mathcal A_\nu-\partial_\nu\mathcal A_\mu+[\mathcal A_\mu,\mathcal A_\nu]$. Write $D^2=g^{\mu\nu}(D_\mu D_\nu-\Gamma_{\nu\mu}{}^\sigma D_\sigma)$, where the subtraction differentiates the covector index of the inner derivative.[[/d]]
+
+[[c:SRD-LCOUP]]For torsion-free flat FLRW with time-dependent scale factors and non-Abelian internal fields, the direct squared Dirac operator on the two tested spinor samples agrees with $D^2-R/4+\gamma^{\mu\nu}\mathcal F_{\mu\nu}/2$. An exact rational calculation and an independent floating-point calculation use different backgrounds and spinor samples. Dropping the gauge-curvature term gives a nonzero residual in each.[[/c]]
+
+[[d]]The free on-shell symmetric spinor stress in flat spacetime is $T_{\mu\nu}^{\rm D}=(i/4)\bar\Psi_{\rm d}(\gamma_\mu\overleftrightarrow{\partial_\nu}+\gamma_\nu\overleftrightarrow{\partial_\mu})\Psi_{\rm d}$, where the double arrow subtracts the derivative acting on the left. The separate low-density pair-fluid source uses a real phase $\varphi$, its timelike gradient $q_\mu=\partial_\mu\varphi$, and $X=\sqrt{g^{\mu\nu}q_\mu q_\nu}$. For $X>m_{\rm B}$, the pressure action is $\int d^4x\sqrt{-g}\,P(X)$ with $P(X)=(X-m_{\rm B})^2/(4\lambda_{\rm B})$, positive quartic $\lambda_{\rm B}$ and pair rest energy $m_{\rm B}$. Define $u_\mu=q_\mu/X$ as the unit flow covector and $n=P'(X)$ as the rest pair number density. Varying $\varphi$ gives $\nabla_\mu(nu^\mu)=0$. With gravitational action $-\int d^4x\sqrt{-g}\,R/(16\pi G_{\rm N})$ in the metric convention used here, the effective Einstein source equation is $G_{\mu\nu}=8\pi G_{\rm N}T_{\mu\nu}$, where $G_{\rm N}$ is Newton's constant.[[/d]]
+
+[[c:SRD-LFREE]]For the sampled free plane wave with $\bar u u=2m$, the symmetric spinor stress gives $2p_\mu p_\nu$ in a numerical Dirac spinor check, where $p_\mu$ is the wave's covariant momentum.[[/c]]
+
+[[c:SRD-LFLUID]]Differentiating the pair-fluid pressure action with respect to the inverse metric reproduces $T_{\mu\nu}=(\rho+P)u_\mu u_\nu-Pg_{\mu\nu}$ in two mixed-metric tests. The Legendre relation $\rho=Xn-P$ gives $\rho=m_{\rm B}n+\lambda_{\rm B}n^2$ and $P=\lambda_{\rm B}n^2$, the form of the effective pair source used for static spheres and homogeneous expansion.[[/c]]
+
+[[n]]NOT COMPUTED: the metric variation of the full microscopic interacting spinor and scalar sector, a propagating torsion contribution to pair binding, and the consistency of the pair-fluid truncation at high density. The pressure-action source is a classical fluid model matched to a projected quantum pair calculation, not an interacting quantum stress expectation value.[[/n]]
 
 ## 5. Coverage of the printed argument
 
@@ -62,4 +74,6 @@ This is a partial re-derivation with independent programs. The primary source is
 | (4.45)--(4.51) | Covector commutator, spin lift, the cyclic torsion identity, and two exact tests of the printed differential-identity sign (claim SRD-L450). [[n]]NOT COMPUTED: every spinor Hessian index step.[[/n]] |
 | Section 5 | Source attribution (printed p. 442): Lord treats setting torsion to zero as essential to his proposal. [[n]]NOT COMPUTED: a re-derivation of the paper's full interacting spin-two system.[[/n]] |
 
-To reproduce the exact algebra, use the project's guarded Wolfram launcher for `sol/gravity.wls`, `sol/lord_torsion.wls` and `sol/lord_rest.wls` from the project root. Run the independent sample checks with `python3 sol/independent.py` and `python3 sol/lord_rest.py`. The programs print the verdict of each test.
+To reproduce the algebra, use the guarded launcher for `sol/gravity.wls`, `sol/lord_torsion.wls`,
+`sol/lord_rest.wls` and `sol/coupled_source.wls` from the project root. Run the independent
+Python samples with `python3 sol/independent.py`, `python3 sol/lord_rest.py` and `python3 sol/coupled_source.py`.

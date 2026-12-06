@@ -20,9 +20,10 @@ OUTPUT_1 = {
     "I": "independent_python", "P": "pairing_python", "R": "pairing_rust",
     "C": "condensation_python", "E": "effective_python", "W": "condensate_wolfram",
     "A": "axial_wolfram",
+    "PA1": "effective_python", "PA2": "effective_python",
 }
 # Check outputs of the continuation stage (check ids SR2-*).
-EVIDENCE_2 = "62a8c43a1dbcdd726c35c60cce9a187438f0df82"
+EVIDENCE_2 = "ba06d3b4471b69b1c99120698d08c2cae6cb64b8"
 OUTPUT_2 = {
     "V": "relativistic_python", "X": "relativistic_wolfram",
     "S": "screening_python", "R": "screening_rust",
@@ -36,6 +37,10 @@ OUTPUT_2 = {
     "A": "relic_python", "B": "relic_wolfram",
     "J": "radial_python", "I": "radial_wolfram",
     "K": "pair_frequency_python", "Kr1": "pair_frequency_rust", "Kr2": "pair_frequency_rust",
+    "U": "coupled_source_python", "H": "coupled_source_wolfram",
+    "La1": "relic_population_python", "La2": "relic_population_python",
+    "La3": "relic_population_python", "Ob1": "relic_population_wolfram",
+    "Ob2": "relic_population_wolfram",
 }
 
 SCALARS_1 = "sol/results/scalars.tsv"
@@ -63,6 +68,7 @@ DOCS = {
                  num("0.0330", "%.4f", SCALARS_1, "sampled_pair_breaking_threshold")]),
         "LOCAL": ("E1 E2 E3 E6 W2 W3 R6",
                   [num("1.779", "%.3f", SCALARS_1, "canonical_quartic")]),
+        "ACTIONS": ("PA1 PA2 W4a W5a R7a", []),
         "EOS": ("E4 R6 W3", []),
         "SPLIT": ("A1 E5", []),
         "AXION": ("A2 A4",
@@ -76,6 +82,9 @@ DOCS = {
         "LFRAMEOPS": ("L4 L5", []), "LFRW": ("G7", []), "LSTATIC": ("G8 I6", []),
         "L450": ("2:L7 P50", []),
         "L416": ("2:L8 L9 L9b L10 P16", []),
+        "LCOUP": ("2:U1 H1s", []),
+        "LFLUID": ("2:U2 H2s", []),
+        "LFREE": ("2:U3", []),
     }),
     "sol/sol_continuation_report.md": ("SRD2-", "SR2-", EVIDENCE_2, OUTPUT_2, {
         "REL": ("V1 V2 V3 V4 V5 V6 X1 X2 X3",
@@ -123,6 +132,7 @@ DOCS = {
         "RELIC": ("A1r A2r A3r B1r B2r",
                   [num("4.72", "%.3g", "sol/results/relic_values.tsv",
                        "viable_mass_gev")]),
+        "POPULATION": ("La1 La2 La3 Ob1 Ob2", []),
     }),
 }
 
@@ -164,7 +174,7 @@ def main():
             if ids.startswith("2:"):
                 ids = ids[2:]
                 check_set = ("SR2-", EVIDENCE_2, OUTPUT_2)
-            elif identifier == "SRD-AXION":
+            elif identifier in {"SRD-AXION", "SRD-ACTIONS"}:
                 check_set = (check_prefix, EVIDENCE_2, output_map)
             else:
                 check_set = (check_prefix, evidence, output_map)

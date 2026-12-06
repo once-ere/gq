@@ -1,0 +1,13 @@
+Independent Rule E5 review at 82a4e01; separate read-only GPT 6.2 Sol chat.
+Scope: Sections 6.1 and 7.1 and corresponding ledger rows.
+No numerical conflict with the check descriptions. The reviewer noted
+that mode labels are supported by sampled node counts at two densities,
+not by a traced continuous branch. Define the energy density used in the
+radial coefficients. In the frequency argument, state reciprocity and
+the similarity transformation, specify the dispersion and triplet
+kernel, and multiply the odd-core entrywise spread by retained weight
+when bounding the operator norm. The threshold results are on radial
+quadrature grids and do not establish uniqueness or a continuum bound.
+
+Author disposition: clarified each definition, norm and limitation,
+and limited the radial claim to the sampled modes and zero-mode root.

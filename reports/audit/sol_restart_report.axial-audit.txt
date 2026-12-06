@@ -1,0 +1,6 @@
+Independent Rule E5 review at 82a4e01; separate read-only GPT 6.2 Sol chat.
+Scope: SRD-AXION and the corresponding ledger row. The numerical IDA
+values agree with the evidence. Distinguish the direct IDA acceleration
+test from the CVODE agreement with that result at unit scale factor.
+
+Author disposition: adopted the narrower wording.

@@ -1,0 +1,5 @@
+Independent Rule E5 review at 82a4e01; separate read-only GPT 6.2 Sol chat.
+Scope: the description of the axial calculation and the axial claim's
+ledger row. The independent CVODE computation corroborates the IDA
+benchmark at unit scale; the two codes share the frozen-radius inputs.
+The review did not rerun either calculation.
