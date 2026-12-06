@@ -1,0 +1,4 @@
+id	verdict	detail
+SR2-E1d	verified	The polarization decreases monotonically along the first Matsubara frequencies at every sampled transfer
+SR2-E2d	verified	Static eigenvalue at the committed onset 0.999989, first-Matsubara 1.041708: sensitivity 0.0417
+SR2-E3d	verified	Singlet exceeds triplet entrywise by at least 0.355593 on the first-Matsubara kernel
