@@ -29,7 +29,7 @@ store["mass_curve", ListLogLinearPlot[massCurve, Joined -> True,
  PlotStyle -> {Black, Thick}, Frame -> True,
  FrameLabel -> {"Central rest-mass density (geometric units)",
   "Gravitational mass (geometric units)"},
- PlotLegends -> {"Static pair-fluid spheres; the peak is the stability turning point"},
+ PlotLegends -> {"Mass of static pair-fluid spheres"},
  PlotRange -> All, ImageSize -> 440]];
 
 soundData = Rest[Import["sol/results/sound_values.tsv", "TSV"]];
@@ -57,4 +57,12 @@ store["radial_modes", ListPlot[{
  GridLines -> {None, {0}}, PlotMarkers -> Automatic,
  PlotLegends -> {"Fundamental and zero-mode test", "First overtone"},
  PlotRange -> All, ImageSize -> 440]];
+
+intervals = curve["sol/results/pair_frequency_values.tsv", {1, 2, 3}];
+store["pair_frequency_bounds", ListPlot[{intervals[[All, {1, 2}]], intervals[[All, {1, 3}]]},
+ Frame -> True, FrameLabel -> {"Scaled temperature", "Leading even-singlet eigenvalue"},
+ GridLines -> {None, {1}}, PlotMarkers -> Automatic, PlotRange -> All,
+ PlotLegends -> {"Finite core lower bound", "Infinite-frequency upper bound"},
+ Epilog -> {Gray, (Line[{{#[[1]], #[[2]]}, {#[[1]], #[[3]]}}] & /@ intervals)},
+ ImageSize -> 440]];
 Exit[0];

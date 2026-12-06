@@ -2,5 +2,5 @@ id	verdict	detail
 SR2-D1	verified	At zero frequency the dynamic polarization reduction reproduces the committed static one exactly (largest relative deviation 2.22e-16)
 SR2-D2	verified	The polarization decreases monotonically along the first Matsubara frequencies at every sampled momentum transfer: nonzero-frequency transfers are screened less than static ones
 SR2-D3	verified	The boson-propagator retardation enters squared-mass units suppressed by (kmax/m)^2: its share of the neutral squared mass at the first Matsubara frequency is 4.04e-17
-SR2-D4	verified	At the committed screened onset the static eigenvalue is 1 and the first-Matsubara kernel raises it to 1.04172: the static treatment is the conservative end, and the dynamic sensitivity on the first frequency is 0.04172
+SR2-D4	verified	At the committed screened onset the static eigenvalue is 1 and the first-Matsubara kernel raises it to 1.04172; the sensitivity to replacing the entire static kernel by the first-transfer kernel is 0.04172
 SR2-D5	verified	The singlet kernel exceeds the triplet entrywise by at least 0.35556 on the first-Matsubara kernel as well: the channel ordering is insensitive to this dynamic correction

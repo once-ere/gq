@@ -55,6 +55,9 @@ timeout -k 5 340 python3 sol/lord_rest.py > sol/results/lord_rest_python.tsv
 timeout -k 5 340 python3 sol/dynamic.py > sol/results/dynamic_python.tsv
 timeout -k 5 340 rustc --edition=2021 -D warnings -O sol/dynamic.rs -o build/sol-bin/dynamic
 timeout -k 5 340 build/sol-bin/dynamic > sol/results/dynamic_rust.tsv
+timeout -k 5 340 python3 sol/pair_frequency.py > sol/results/pair_frequency_python.tsv
+timeout -k 5 340 rustc --edition=2021 -D warnings -O sol/pair_frequency.rs -o build/sol-bin/pair_frequency
+timeout -k 5 340 build/sol-bin/pair_frequency > sol/results/pair_frequency_rust.tsv
 timeout -k 5 340 python3 sol/relic.py > sol/results/relic_python.tsv
 timeout -k 5 340 code/scripts/wolfram_run.sh sol/relic.wls > sol/results/relic_wolfram.tsv
 timeout -k 5 340 python3 sol/summarize2.py > sol/results/scalars_continuation.tsv

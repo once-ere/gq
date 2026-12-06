@@ -226,7 +226,7 @@ def main():
            f"Under the stated thermal inputs the benchmark coupling matches the "
            f"observed abundance at the fermion mass {m_star:.4g} GeV with the "
            f"two-neutral-vector channel alone (tightening CVODE tolerances "
-           f"moves the yield by {drift:.2g})")
+           f"moves the yield by {drift:.2g} relative)")
     with open("sol/results/relic_values.tsv", "w", encoding="ascii") as stream:
         print("quantity\tvalue", file=stream)
         print(f"sigma_v_threshold_coefficient\t{threshold:.10g}", file=stream)

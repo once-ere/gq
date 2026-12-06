@@ -1,0 +1,4 @@
+id	verdict	detail
+SR2-K1	verified	Static all-frequency root 0.99991635 at the committed static onset; constant-transfer finite matrix reproduces the summed-weight root to 0
+SR2-K2	verified	T=0.011: even singlet interval [1.009152, 1.0272885], odd-singlet and triplet upper bounds 0.32449021, 0.93584946; the coarser grids give the same threshold verdict
+SR2-K3	verified	T=0.0135: even singlet interval [0.9781041, 0.99301409], odd-singlet and triplet upper bounds 0.31595976, 0.91257449; the coarser grids give the same threshold verdict

@@ -1,0 +1,3 @@
+id	verdict	detail
+SR2-Kr1	verified	T=0.011: even singlet interval [1.00914686, 1.02728091], odd-singlet and triplet upper bounds 0.32433652, 0.93584977; same threshold verdict on the coarser grid
+SR2-Kr2	verified	T=0.0135: even singlet interval [0.97809728, 0.99300530], odd-singlet and triplet upper bounds 0.31582809, 0.91257510; same threshold verdict on the coarser grid

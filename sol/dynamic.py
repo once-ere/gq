@@ -13,10 +13,8 @@ reduction as the static one with the regularized logarithm
                                                /((k-q/2)^2 + (nu/q)^2)],
 
 which reduces to the committed static form at nu = 0 and decreases monotonically in
-nu. Less screening at nonzero frequency means a stronger kernel there, so the static
-onset is the conservative end: the pair eigenvalue at the committed screened onset
-temperature, evaluated with the first-Matsubara kernel, brackets the dynamic
-sensitivity from above on that frequency.
+nu. Holding the transfer fixed at the first Matsubara frequency tests the
+kernel change; it does not solve the frequency-coupled eigenproblem.
 """
 
 from math import log, pi
@@ -61,7 +59,6 @@ def main():
 
     # Consistency at zero frequency against the committed static reduction, and
     # monotone decrease of the polarization in the Matsubara frequency.
-    pass
     checks = []
     for q in (0.05, 0.2, 0.6, 1.5):
         static = chi0_static(q, tc, radial_grid(q / 2 if q / 2 < 1.5 else None))
@@ -83,7 +80,7 @@ def main():
 
     # The propagator retardation scale, recorded explicitly.
     retardation = (nu1 * 1e-6) ** 2 / 64  # (nu kmax/m)^2 against s_Z^2
-    report("SR2-D3", retardation < 1e-15,
+    report("SR2-D3", retardation < 1e-16,
            f"The boson-propagator retardation enters squared-mass units suppressed "
            f"by (kmax/m)^2: its share of the neutral squared mass at the first "
            f"Matsubara frequency is {retardation:.3g}")
@@ -100,8 +97,8 @@ def main():
     report("SR2-D4", abs(r_static - 1) < 2e-3 and r_dynamic > r_static,
            f"At the committed screened onset the static eigenvalue is "
            f"{r_static:.6g} and the first-Matsubara kernel raises it to "
-           f"{r_dynamic:.6g}: the static treatment is the conservative end, and "
-           f"the dynamic sensitivity on the first frequency is "
+           f"{r_dynamic:.6g}; the sensitivity to replacing the entire static "
+           f"kernel by the first-transfer kernel is "
            f"{r_dynamic - r_static:.4g}")
     entrywise = min(s - t for rs, rt in zip(dynamic_singlet, dynamic_triplet)
                     for s, t in zip(rs, rt))

@@ -2,16 +2,16 @@
 // dependencies. Mirrors sol/screening.py: finite-temperature static polarization by
 // the exact one-dimensional reduction, added to both vector propagators, and the
 // self-consistent pairing onset with the singlet-versus-triplet comparison.
-const AZ: f64 = 1.6;
-const MZ2: f64 = 64.0;
-const MW2: f64 = 576.0;
-const AW: f64 = AZ * MZ2 / MW2;
-const REP: f64 = 6.0 * AW;
+pub(crate) const AZ: f64 = 1.6;
+pub(crate) const MZ2: f64 = 64.0;
+pub(crate) const MW2: f64 = 576.0;
+pub(crate) const AW: f64 = AZ * MZ2 / MW2;
+pub(crate) const REP: f64 = 6.0 * AW;
 const PF: f64 = 0.1;
-const MU: f64 = PF * PF / 2.0;
-const PI: f64 = std::f64::consts::PI;
+pub(crate) const MU: f64 = PF * PF / 2.0;
+pub(crate) const PI: f64 = std::f64::consts::PI;
 
-fn occupation(k: f64, temperature: f64) -> f64 {
+pub(crate) fn occupation(k: f64, temperature: f64) -> f64 {
     let x = (k * k / 2.0 - MU) / temperature;
     if x > 500.0 {
         0.0
@@ -45,7 +45,7 @@ fn chi0(q: f64, temperature: f64) -> f64 {
     total / (PI * PI * q)
 }
 
-fn polarization_table(temperature: f64, points: usize) -> Vec<(f64, f64)> {
+pub(crate) fn polarization_table(temperature: f64, points: usize) -> Vec<(f64, f64)> {
     // g^2 (mass/cutoff) = 8 pi^2 a_Z s_Z^2; summed squared charge is 1/2.
     let scale = AZ * 8.0 * PI * PI * MZ2 * 0.5;
     (0..points)
@@ -88,7 +88,7 @@ fn kernels(p: &[f64], table: &[(f64, f64)], angular: usize) -> (Vec<f64>, Vec<f6
     (singlet, triplet)
 }
 
-fn thermal_weight(p: &[f64], temperature: f64) -> Vec<f64> {
+pub(crate) fn thermal_weight(p: &[f64], temperature: f64) -> Vec<f64> {
     p.iter()
         .map(|&k| {
             let xi = (k * k - PF * PF) / 2.0;
@@ -102,7 +102,7 @@ fn thermal_weight(p: &[f64], temperature: f64) -> Vec<f64> {
         .collect()
 }
 
-fn radius(kernel: &[f64], weight: &[f64]) -> f64 {
+pub(crate) fn radius(kernel: &[f64], weight: &[f64]) -> f64 {
     let n = weight.len();
     let mut x = vec![1.0; n];
     for _ in 0..200 {

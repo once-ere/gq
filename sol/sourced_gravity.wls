@@ -33,7 +33,8 @@ numeric = NDSolveValue[{a1'[t] == Sqrt[(1/a1[t]^3 + 1/a1[t]^6)/3] a1[t],
  AccuracyGoal -> 12, PrecisionGoal -> 12];
 flrwError = Max[Table[Abs[numeric[t] - aClosed[t, 1, 1]], {t, 0, 20, 1/2}]];
 check["SR2-G2", flrwError < 10^-9,
- StringJoin["IDA integration of the sourced flat FLRW matches the closed form a^3 = (3A/4)(t+c)^2 - B/A to ", ToString[flrwError, InputForm]]];
+ StringJoin["IDA integration of the sourced flat FLRW matches the closed form a^3 = (3A/4)(t+c)^2 - B/A: maximum absolute scale-factor error ",
+   ToString[flrwError, InputForm], " at unit A and B, sampled every half time unit from 0 through 20"]];
 wExact[a_] := 1/(a^3 + 1);
 check["SR2-G3", Abs[press[t]/rho[t] /. {n0 -> 1, mB -> 1, lam -> 1,
    ascale[t] -> 2}] == wExact[2] && N[wExact[1/2]] > 8/10 && N[wExact[10]] < 10^-2,
