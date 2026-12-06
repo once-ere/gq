@@ -1,0 +1,4 @@
+id	verdict	detail
+SR2-A1r	verified	Dirac equation residuals of both spinor types and the transversality of all massive polarizations hold to 2.78e-17
+SR2-A2r	verified	sigma v approaches a constant at small velocity (s-wave): threshold value 4.0640547e-08 / m^2 at the benchmark mass ratio, and 3.8682544e-08 / m^2 at vector mass 0.3 m for the exact-algebra twin
+SR2-A3r	verified	Under the stated thermal inputs the benchmark coupling matches the observed abundance at the fermion mass 4.716 GeV with the two-neutral-vector channel alone (step-halving moves the yield by 0.0011); additional channels raise the cross-section and this mass
