@@ -43,14 +43,14 @@ The file is complete in itself, as rule C3 demands. It contains the task word fo
 \addcontentsline{toc}{section}{1. What to know first}
 \subsection*{1.1 The HARD RULES in force}
 \addcontentsline{toc}{subsection}{1.1 The HARD RULES in force}
-On 5 December 2026 at 15:12:21 UTC the owner adopted the following set of HARD RULES, in five sections A to E (message 16 of Section 3.2). It replaces the rules 0 to 10 with which the task begins (Section 3.1) and the list of the rules 0 to 16 of his message 15. The text is printed from the file \texttt{NEW HARD RULES.md} of the repository, which a program wrote from the records, unchanged.
+On 5 December 2026 at 15:12:21 UTC the owner adopted sections A to E (message 16 of Section 3.2), replacing the rules 0 to 10 of the task and 0 to 16 of his message 15. The owner later added Section F on solvers. The rules in force, including that addition, are printed from the file \texttt{NEW HARD RULES.md}.
 
 File \texttt{NEW HARD RULES.md}:
 
 \begin{Verbatim}[fontsize=\small,frame=single,breaklines=true,breakanywhere=true]
-lines    127
-bytes    6013
-sha256   b6aaf37d37bc3d5e1416e6d6b259c699cc87f592fb1c93a7845b9512a79fa9cd
+lines    143
+bytes    6672
+sha256   f8bc4cb991a4454505823b7a086b4ebe2921fc6fd6888a6c9d47ff2b4adef066
 \end{Verbatim}
 \begin{GQListing}
 # HARD RULES
@@ -179,9 +179,27 @@ work.
 E6. Checks come before text. The order is always program, then verified output,
 then sentence, never the reverse.
 
+## F. Solvers (added by the owner on 5 December 2026)
+
+F1. Use "/Applications/WolframScript.app" and "/Applications/Wolfram.app".
+
+F2. Never use any sophomoric integrator such as the Runge-Kutta 4th order
+(RK4) solver in any calculation.
+
+F3. INSTEAD always use IDA inside the Wolfram function NDSolve, and use the
+pure rust version of cvode/IDA (or some other applicable SUNDIALS algorithm)
+found on the owner's repo
+https://github.com/once-ere/rustSolveIt_macos-silicon_SUNDIALS_7_8_0.git
+for executable pure rust code and python code.
+
+F4. Remember, use CVODE and/or IDA integrators (two integrators of the library
+SUNDIALS). CVODE instead of RK4 always.
+
 # END OF HARD RULES
 \end{GQListing}
-In this file the rules are named as in that text (A1 to E6). The documents of the stopped model, and the owner's earlier messages, name them by the numbers of their first form (0 to 10, and 11 to 16 for the rules E1 to E6).
+In this file the rules are named as in that text (A1 through F4). The documents of the stopped model, and the owner's earlier messages, name them by the numbers of their first form (0 to 10, and 11 to 16 for the rules E1 to E6).
+
+This handoff records the original turnover. After a session limit, use Section 9 of \texttt{HANDOFF\_\allowbreak{}GPT\_\allowbreak{}6\_\allowbreak{}2\_\allowbreak{}Sol\_\allowbreak{}INSTRUCTIONS.md} to continue from the successor's pushed work.
 
 \subsection*{1.2 Twelve points}
 \addcontentsline{toc}{subsection}{1.2 Twelve points}
@@ -924,9 +942,9 @@ These rules come from the task, from the later messages of the owner, and from t
 
 \textbf{4.4 The journal.} In the words of the task: "Never log in to the APS server and never submit anything: the author does that himself." The site of the journal answers automated access with a check; do not try to pass it.
 
-\textbf{4.5 Nothing is downloaded or installed without the owner's permission.} The Python on this computer has no numerical packages. The programs of the repository use the standard library of Python and the standard library of Rust only.
+\textbf{4.5 Downloads and installation require the owner's permission.} Section F authorizes the pure-Rust SUNDIALS source identified below. The Python programs can call a compiled Rust solver without adding Python packages.
 
-\textbf{4.6 Standing preferences of the owner} (from the longer form of the task in the file \texttt{prompt\_\allowbreak{}gq.txt} at the top of the folder): for differential equations the solvers of the SUNDIALS family (in the Wolfram Language, the method IDA of the function NDSolve), never the classical Runge-Kutta method of fourth order; the letter $\Lambda$ is the cosmological constant only, and the momentum cutoff has another symbol (in this project $\mathsf k_{\max}$).
+\textbf{4.6 Solver requirement (Section F).} Start the two \texttt{/\allowbreak{}Applications} Wolfram applications as prescribed above and use IDA inside Wolfram NDSolve. For a differential-equation calculation in Rust or Python, use CVODE, IDA, or another applicable SUNDIALS algorithm from the owner's pure-Rust source: <https://github.com/once-ere/rustSolveIt\_macos-silicon\_SUNDIALS\_7\_8\_0.git>. RK4 is prohibited. Use $\Lambda$ for the cosmological constant and $\mathsf k_{\max}$ for the momentum cutoff.
 
 \textbf{4.7 The repository.} Push after every object (rule A2). Never rewrite the history unless the owner says so (Section 13, question 2).
 

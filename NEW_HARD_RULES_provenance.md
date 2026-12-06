@@ -26,9 +26,9 @@ from that record, unchanged. Times are in Coordinated Universal Time (UTC) on 5 
 File `NEW HARD RULES.md`:
 
 ```
-lines    127
-bytes    6013
-sha256   b6aaf37d37bc3d5e1416e6d6b259c699cc87f592fb1c93a7845b9512a79fa9cd
+lines    143
+bytes    6672
+sha256   f8bc4cb991a4454505823b7a086b4ebe2921fc6fd6888a6c9d47ff2b4adef066
 ```
 
 ~~~~
@@ -158,6 +158,22 @@ work.
 E6. Checks come before text. The order is always program, then verified output,
 then sentence, never the reverse.
 
+## F. Solvers (added by the owner on 5 December 2026)
+
+F1. Use "/Applications/WolframScript.app" and "/Applications/Wolfram.app".
+
+F2. Never use any sophomoric integrator such as the Runge-Kutta 4th order
+(RK4) solver in any calculation.
+
+F3. INSTEAD always use IDA inside the Wolfram function NDSolve, and use the
+pure rust version of cvode/IDA (or some other applicable SUNDIALS algorithm)
+found on the owner's repo
+https://github.com/once-ere/rustSolveIt_macos-silicon_SUNDIALS_7_8_0.git
+for executable pure rust code and python code.
+
+F4. Remember, use CVODE and/or IDA integrators (two integrators of the library
+SUNDIALS). CVODE instead of RK4 always.
+
 # END OF HARD RULES
 ~~~~
 <!-- GQ:END -->
@@ -262,9 +278,9 @@ two places of the record, not the work of two authors. The program, complete:
 File `code/python/rules_file.py`:
 
 ```
-lines    89
-bytes    4396
-sha256   c5b3ef15fc6a717d933f957cea207a625e60ab688c0361d80d5cf4f6498ef556
+lines    90
+bytes    4511
+sha256   30f3146d709466acf17812ac55e3e7cb5b35f76064aac18f9b104b159151087c
 ```
 
 ~~~~
@@ -286,7 +302,8 @@ WHY THIS PROGRAM EXISTS
              application returned it, with the marks " [old ...]" at the ends of the rules removed.
 
 USE
-    python3 code/python/rules_file.py SESSION_RECORD.jsonl "NEW HARD RULES.md"
+    python3 code/python/rules_file.py SESSION_RECORD.jsonl build/original_hard_rules.md
+    This reproduces sections A through E only. Keep the historical output separate from the active rules.
     The record lies outside the repository, in the folder in which the application keeps the
     assistant's sessions.  Python 3.10 or later, standard library only.
 """
@@ -917,3 +934,29 @@ Version 1 (commit 87c6caf) stated numbers, times and facts of the history of the
 some of its sentences went beyond what the records show. A separate reviewer found 26 such places (Section 6).
 Version 2 prints the rules, the order, a program that prints the facts about the file, the owner's messages and the
 build from their sources, and the reports of the reviewers with what was done about each finding.
+
+## 10. What version 3 added: the solver rules of section F
+
+On 5 December 2026 the owner gave the following order (spacing normalized for the listing):
+
+~~~~
+ADD this to HARD RULES and ALL instructions NOW:
+
+Use "/Applications/WolframScript.app" and "/Applications/Wolfram.app".
+
+Never use any sophomoric integrator such as the Runge-Kutta 4th order (RK4) solver in any calculation.
+
+INSTEAD always use IDA inside the Wolfram function NDSolve, and
+use the pure rust version of cvode/IDA (or some other applicable SUNDIALS algorithm)
+found on my repo https://github.com/once-ere/rustSolveIt_macos-silicon_SUNDIALS_7_8_0.git
+for executable pure rust code  and python code .
+Remember, use CVODE and/or IDA integrators
+(two integrators of the library SUNDIALS).
+CVODE instead of RK4
+~~~~
+
+Section F records this direction as rules F1 through F4. The owner's follow-up repeats the direction and ends
+with "CVODE instead of RK4 always," which is the wording retained in F4. The rule file's LaTeX and PDF editions
+are made by the same build script as before; the fingerprint script records the Markdown and PDF versions.
+The original extraction from the session record covers A through E only; write it to a separate file when
+reproducing that historical version, not over the active rules.

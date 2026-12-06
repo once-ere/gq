@@ -16,7 +16,8 @@ WHY THIS PROGRAM EXISTS
              application returned it, with the marks " [old ...]" at the ends of the rules removed.
 
 USE
-    python3 code/python/rules_file.py SESSION_RECORD.jsonl "NEW HARD RULES.md"
+    python3 code/python/rules_file.py SESSION_RECORD.jsonl build/original_hard_rules.md
+    This reproduces sections A through E only. Keep the historical output separate from the active rules.
     The record lies outside the repository, in the folder in which the application keeps the
     assistant's sessions.  Python 3.10 or later, standard library only.
 """

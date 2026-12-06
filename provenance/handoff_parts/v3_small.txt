@@ -15,16 +15,18 @@ how all of this is done.
 
 ### 1.1 The HARD RULES in force
 
-On 5 December 2026 at 15:12:21 UTC the owner adopted the following set of HARD RULES, in five sections A to E (message
-16 of Section 3.2). It replaces the rules 0 to 10 with which the task begins (Section 3.1) and the list of the rules
-0 to 16 of his message 15. The text is printed from the file `NEW HARD RULES.md` of the repository, which a program
-wrote from the records, unchanged.
+On 5 December 2026 at 15:12:21 UTC the owner adopted sections A to E (message 16 of Section 3.2), replacing
+the rules 0 to 10 of the task and 0 to 16 of his message 15. The owner later added Section F on solvers.
+The rules in force, including that addition, are printed from the file `NEW HARD RULES.md`.
 
 <!-- GQ:FILE NEW HARD RULES.md -->
 <!-- GQ:END -->
 
-In this file the rules are named as in that text (A1 to E6). The documents of the stopped model, and the owner's
+In this file the rules are named as in that text (A1 through F4). The documents of the stopped model, and the owner's
 earlier messages, name them by the numbers of their first form (0 to 10, and 11 to 16 for the rules E1 to E6).
+
+This handoff records the original turnover. After a session limit, use Section 9 of
+`HANDOFF_GPT_6_2_Sol_INSTRUCTIONS.md` to continue from the successor's pushed work.
 
 ### 1.2 Twelve points
 

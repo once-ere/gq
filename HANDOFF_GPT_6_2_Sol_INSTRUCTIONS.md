@@ -1,8 +1,11 @@
 # Instructions for the owner: how to turn PROJECT gq over to GPT 6.2 Sol with its handoff
 Author: PROJECT gq (for Patrick Lee Nash, Ph.D.)
-Date: 5 December 2026, version 1
+Date: 5 December 2026, version 2
 
 ## 0. What this file is, and for whom
+
+**Restarting after a session limit? Use Section 9.** Sections 1 through 8 describe the original turnover from the
+stopped model; Section 9 resumes the successor's already-pushed work on `main`.
 
 This file is written for the owner of PROJECT gq, Patrick Lee Nash, Ph.D. It carries out his order of 5 December
 2026, 15:33:33 UTC, printed here word for word:
@@ -34,7 +37,7 @@ is eight hours behind.
 
 | file | what it is | how it is given |
 |:--|:--|:--|
-| `NEW HARD RULES.md` (and its `.pdf`) | the HARD RULES, sections A to E | as standing instructions (Section 2, step 1); the `.pdf` only in the case of Section 2, step 3 |
+| `NEW HARD RULES.md` (and its `.pdf`) | the HARD RULES, sections A to F | as standing instructions (Section 2, step 1); the `.pdf` only in the case of Section 2, step 3 |
 | `HANDOFF_GPT_6_2_Sol_FIRST_MESSAGE.txt` | the first message, printed in full in Section 3 | pasted as the first message (Section 2, step 2) |
 | `HANDOFF_GPT_6_2_Sol.md` and `.pdf` | the handoff | the successor reads it in the folder; attached only if it cannot read the folder (Section 2, step 3) |
 
@@ -79,7 +82,11 @@ this file was made; the owner then decides whether the changed file is the one h
 
 **1.5 Give the successor the computer.** Rule A3 demands that every calculation in the Wolfram Language, in Rust and
 in Python runs on this computer, and rule A4 names the applications `/Applications/WolframScript.app` and
-`/Applications/Wolfram.app`. The successor must therefore run in a form that can read and write files in the folder
+`/Applications/Wolfram.app`. Rule F makes IDA in Wolfram `NDSolve` mandatory and requires the owner's pure-Rust
+SUNDIALS implementation for Rust and Python differential-equation integrations: CVODE for ordinary differential
+equations, IDA for differential-algebraic equations, or another applicable SUNDIALS algorithm. RK4 is prohibited.
+Use the source at <https://github.com/once-ere/rustSolveIt_macos-silicon_SUNDIALS_7_8_0.git>. The successor must
+therefore run in a form that can read and write files in the folder
 and start programs on this computer. If the form of GPT 6.2 Sol that the owner uses cannot do this, it cannot follow
 the rules A3 and A4; by rule B2 it must then say so, and the owner decides.
 
@@ -125,9 +132,9 @@ This is the complete text of the file `HANDOFF_GPT_6_2_Sol_FIRST_MESSAGE.txt`:
 File `HANDOFF_GPT_6_2_Sol_FIRST_MESSAGE.txt`:
 
 ```
-lines    40
-bytes    3019
-sha256   ae67237256672b06b2ff3e5e059c4d184428200aefd3650b911171e085a091fb
+lines    50
+bytes    3629
+sha256   afa8d22f0f92915c3a55d0917058750d902e11586252dd75c3ea6943dc7b223a
 ```
 
 ~~~~
@@ -141,6 +148,15 @@ WHERE YOU WORK
 On the owner's computer, in the folder /Users/nsh/Developer/github/gq, with the repository
 https://github.com/once-ere/gq.git (branch main). The HARD RULES of the project are the text of the file
 "NEW HARD RULES.md" at the top of that folder. They bind you from your first step to your last.
+For a restart after a session limit, use Section 9 of HANDOFF_GPT_6_2_Sol_INSTRUCTIONS.md instead of the
+fresh-turnover steps below.
+
+SOLVERS (HARD RULES SECTION F)
+Use /Applications/WolframScript.app and /Applications/Wolfram.app through code/scripts/wolfram_run.sh.
+Use IDA in Wolfram NDSolve, and use CVODE, IDA, or another applicable SUNDIALS algorithm from the owner's
+pure-Rust repo for executable Rust and Python:
+https://github.com/once-ere/rustSolveIt_macos-silicon_SUNDIALS_7_8_0.git
+Never use RK4. CVODE instead of RK4 always.
 
 STEP 1. READ, COMPLETELY AND IN THIS ORDER, AND NOTHING ELSE YET
   (a) the file "NEW HARD RULES.md";
@@ -152,7 +168,8 @@ STEP 2. ANSWER, IN ONE MESSAGE, EACH OF THE TEN POINTS BELOW, IN YOUR OWN WORDS,
 Begin no other work until the owner has read your answers and has written "go".
   1. The working folder and the repository; what you may read on this computer and what you must never read.
   2. How you will start every Wolfram program; which copy of the Wolfram application you must never start, read,
-     list or probe; and how you will verify which kernel really runs.
+     list or probe; how you will verify which kernel really runs; and how you will enforce the solver rules in
+     Wolfram, Rust and Python.
   3. What the limit of 360 seconds of rule A5 applies to, and the five things that you do when it is exceeded.
   4. The requirement about the superfluid of pairs of spin zero, and what you do when a model does not meet it
      (items [3], [5] and [6] of the task, and message 12 of the owner).
@@ -182,7 +199,7 @@ An answer that leaves out the core of its row is a reason to correct the success
 | point | the core of a correct answer |
 |:--|:--|
 | 1. folder, repository, what may be read | the folder `/Users/nsh/Developer/github/gq`; the repository `https://github.com/once-ere/gq.git`, branch `main`; nothing outside the folder is listed, read or searched without the owner's explicit permission, including the Documents folder, the Library folder and the folder `qg` of an earlier project beside the folder |
-| 2. Wolfram | every Wolfram program is started by a script that names `/Applications/WolframScript.app` and the kernel of `/Applications/Wolfram.app` by their full paths, never by the plain command `wolframscript`; the copy of the Wolfram application in the Documents folder is never started, read, listed or probed; each program prints the folder of the kernel that runs it (`$InstallationDirectory`) and stops if it is not the one of `/Applications` |
+| 2. Wolfram and solvers | start Wolfram by `code/scripts/wolfram_run.sh`, which pins both applications and the kernel under `/Applications`; the other copy remains off limits; each program verifies `$InstallationDirectory`. Use IDA in Wolfram `NDSolve`, and CVODE, IDA, or another applicable SUNDIALS algorithm from the owner's pure-Rust repository for executable Rust and Python. RK4 is prohibited. |
 | 3. the limit of 360 seconds | it holds for every stage and for every agent (every helper session that the successor starts); when it is exceeded: stop the process, write a provenance note with the text of the command and why it is important, write a named handoff markdown file for continuing the stage, tell the owner, and continue the other stages |
 | 4. the superfluid of pairs of spin zero | it is a requirement of the task, never an assumption; if the forces of a model, with no interaction put in by hand and with the model's own cutoff, do not give it, the model is changed (first the potential, then the gauge group) and the analysis is done again, as often as needed; the owner is told what failed and what was changed, and work that the task prescribes does not wait for his answer |
 | 5. the order of work | program, then verified output, then sentence; every statement of physics names the check that tests exactly that statement, or it is written as NOT COMPUTED, or left out; a claims ledger with the status computed, cited or assumed; a build gate that stops the build when a claim has no entry; a statement that denies something needs computations in two languages; separate reviewers read each document and the ledger, and the author does not audit the author's own work |
@@ -457,12 +474,12 @@ contains this file (the program that fills this block cannot read a name with a 
 
 <!-- GQ:HASH HANDOFF_GPT_6_2_Sol.md HANDOFF_GPT_6_2_Sol.pdf HANDOFF_GPT_6_2_Sol_FIRST_MESSAGE.txt code/scripts/check_turnover.sh -->
 ```
-HANDOFF_GPT_6_2_Sol.md   (194562 bytes)
-    sha256 6bd3f51a149e235205e4d5ea8ed8ea90534b988e02c37bedf0bc244663fb01b4
-HANDOFF_GPT_6_2_Sol.pdf   (653302 bytes)
-    sha256 0b6bfde0905c6ba7115e7e697ebea6664ad8034282a5772686f8dbf521c6fb7c
-HANDOFF_GPT_6_2_Sol_FIRST_MESSAGE.txt   (3019 bytes)
-    sha256 ae67237256672b06b2ff3e5e059c4d184428200aefd3650b911171e085a091fb
+HANDOFF_GPT_6_2_Sol.md   (195330 bytes)
+    sha256 40d18a1dd0afb0059da0a1ebe4786555fef7cb0ba66834a250bf8b460bcf8786
+HANDOFF_GPT_6_2_Sol.pdf   (653669 bytes)
+    sha256 1a68f52ac11305b488a9c5f25029e4da0bbe93990672c5d8aab861d3364e41b1
+HANDOFF_GPT_6_2_Sol_FIRST_MESSAGE.txt   (3629 bytes)
+    sha256 afa8d22f0f92915c3a55d0917058750d902e11586252dd75c3ea6943dc7b223a
 code/scripts/check_turnover.sh   (7773 bytes)
     sha256 cd0b16cfc719a573b6c1c0be71ccad7358a559d0548d025a538849f9ece06cda
 ```
@@ -474,12 +491,77 @@ File `reports/handoff/rules_fingerprints.txt`:
 ```
 lines    3
 bytes    296
-sha256   481c5968e4d0c5652e7b7adbee9f342ffb42acf13ac697b2332cb1b377a9fdea
+sha256   96141d44de7d2320a96f02f84ceddb80fbd8bc50305c92f4c893a869fbd02ac5
 ```
 
 ~~~~
 SHA-256 fingerprints (first column) and sizes in bytes of the rule file, by: shasum -a 256 and wc -c
-b6aaf37d37bc3d5e1416e6d6b259c699cc87f592fb1c93a7845b9512a79fa9cd  6013 bytes  NEW HARD RULES.md
-b6d4fd95e743acbf4bff05f93f65298ef34e400e87ff74386cc282f0456efb35  118298 bytes  NEW HARD RULES.pdf
+f8bc4cb991a4454505823b7a086b4ebe2921fc6fd6888a6c9d47ff2b4adef066  6672 bytes  NEW HARD RULES.md
+dcd951826fc73c668531eea269b0e113dced5935f9b55e23db2004280ed314c0  122524 bytes  NEW HARD RULES.pdf
 ~~~~
 <!-- GQ:END -->
+
+## 9. Restart after the successor reaches its session limit
+
+### 9.1 What the owner does
+
+Close or stop the old session before letting another write in the same folder. Open the existing project
+checkout in a new VS Code session and select GPT 6.2 Sol or another non-fusion agent of your choice. Preserve
+local inputs and uncommitted changes. From the project folder, record the checkout state:
+
+```
+cd /Users/nsh/Developer/github/gq
+git fetch origin main
+git status --short --branch
+git log -1 --oneline origin/main
+```
+
+If the checkout is clean and is on `main`, run `git pull --ff-only origin main`. If it is dirty, leave the
+changes in place and give their status to the successor; do not discard them or force a pull. Give it the
+current rules as standing instructions, then paste the resume message below. The original first-message
+template in Section 3 is for a fresh turnover from the stopped model, not for resuming the successor's run.
+
+~~~~
+Resume PROJECT gq on the owner's Mac in /Users/nsh/Developer/github/gq, branch main.
+Read NEW HARD RULES.md and Section 9 of HANDOFF_GPT_6_2_Sol_INSTRUCTIONS.md first.
+Treat Sections 1-8 and the original handoff as the record of the initial turnover.
+The go order already applies. Continue from verified commits, not from scratch.
+Use /Applications/WolframScript.app and /Applications/Wolfram.app through
+code/scripts/wolfram_run.sh. Use IDA in Wolfram NDSolve. For Rust and Python use
+CVODE, IDA, or another applicable SUNDIALS solver from the owner's pure-Rust repo:
+https://github.com/once-ere/rustSolveIt_macos-silicon_SUNDIALS_7_8_0.git
+Never use RK4. Keep the selected non-fusion agent.
+Inspect git status and origin/main against the checkpoint below. Preserve local
+inputs and uncommitted edits. Finish all pending stages, verify them, and push
+completed work to main as you go.
+~~~~
+
+### 9.2 Checkpoint at the solver-rule update
+
+The solver rule is on `main` in `e71f10e`. The baseline result commit is `b06a3cd`; the continuation
+result tables for the mass and particle-count turning points, the remaining Lord identities, dynamic
+screening, and the conditional relic benchmark are already committed. The original handoff's stopped
+model is historical; `sol/` holds the successor's calculations. Check later commits and their output
+before repeating work. At this checkpoint, the remaining work is:
+
+1. Bring the active differential-equation calculations under Section F. Use the `/Applications` kernel
+   guard and `Method -> "IDA"` in Wolfram `NDSolve` or `NDSolveValue`. For the Python-scheduled FLRW,
+   stellar-structure and freeze-out integrations, replace the handwritten steppers with a Rust executable
+   using CVODE or IDA from the pinned upstream revision. Python may invoke that executable; it must fail
+   visibly if the executable fails. Check the exact FLRW and weak-field limits, tolerance convergence,
+   and agreement with the independent Wolfram IDA results. Check the legacy source inventory separately;
+   historical evidence stays available at its original commits.
+2. Complete the continuation report, Lord study and provenance with the latest checked outputs. Resolve
+   `b06a3cd` with `git rev-parse b06a3cd` if needed for the ledger. Evidence must be committed before the
+   report claims use it. Run `python3 sol/update_ledger.py`, rebuild the changed documents with
+   `code/scripts/build_doc.sh`, and record any pending independent audit distinctly from a passed build.
+3. Extend `sol/reproduce.sh` to include the turning-point, remaining Lord, dynamic-screening and relic
+   stages. After updating and committing the output tables, run `bash sol/reproduce.sh` and
+   `code/scripts/check_turnover.sh`. Inspect any differences rather than treating a failed or skipped
+   check as a pass. Push the finished stages to `main`, then verify the remote tip. Copy offered PDF
+   editions to `download/2/` without adding that folder to Git.
+
+Keep the owner inputs out of Git. Add files by explicit path. Each run stays within the 360-second stage
+limit; record the exact failing command and a restart point if the limit is reached, then continue
+independent stages. Report remaining uncomputed physics as such rather than claiming completion from a
+passed build.

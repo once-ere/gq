@@ -1,6 +1,6 @@
 # Provenance of the file "Instructions for the owner: how to turn PROJECT gq over to GPT 6.2 Sol with its handoff"
 Author: PROJECT gq (for Patrick Lee Nash, Ph.D.)
-Date: 5 December 2026, version 1
+Date: 5 December 2026, version 2
 
 ## 1. What this file is
 
@@ -19,16 +19,17 @@ rule E5 demands; it sees nothing of the assistant's work except the files that i
 session*: the file in which the application that runs the assistant keeps every message and every answer of a
 tool, with the times. Times are in Coordinated Universal Time (UTC).
 
-**The rules.** The instructions and this file name the HARD RULES of the project by their letters and numbers (A1 to
-E6). Their complete text, from the file `NEW HARD RULES.md`:
+**The rules.** The instructions and this file name the HARD RULES of the project by their letters and numbers
+(A1 through F4). The owner added Section F after the original turnover. Their complete text, from the
+file `NEW HARD RULES.md`:
 
 <!-- GQ:FILE NEW HARD RULES.md -->
 File `NEW HARD RULES.md`:
 
 ```
-lines    127
-bytes    6013
-sha256   b6aaf37d37bc3d5e1416e6d6b259c699cc87f592fb1c93a7845b9512a79fa9cd
+lines    143
+bytes    6672
+sha256   f8bc4cb991a4454505823b7a086b4ebe2921fc6fd6888a6c9d47ff2b4adef066
 ```
 
 ~~~~
@@ -157,6 +158,22 @@ work.
 
 E6. Checks come before text. The order is always program, then verified output,
 then sentence, never the reverse.
+
+## F. Solvers (added by the owner on 5 December 2026)
+
+F1. Use "/Applications/WolframScript.app" and "/Applications/Wolfram.app".
+
+F2. Never use any sophomoric integrator such as the Runge-Kutta 4th order
+(RK4) solver in any calculation.
+
+F3. INSTEAD always use IDA inside the Wolfram function NDSolve, and use the
+pure rust version of cvode/IDA (or some other applicable SUNDIALS algorithm)
+found on the owner's repo
+https://github.com/once-ere/rustSolveIt_macos-silicon_SUNDIALS_7_8_0.git
+for executable pure rust code and python code.
+
+F4. Remember, use CVODE and/or IDA integrators (two integrators of the library
+SUNDIALS). CVODE instead of RK4 always.
 
 # END OF HARD RULES
 ~~~~
@@ -578,3 +595,13 @@ timeout
 4. The test of the handed-over files rests on their SHA-256 fingerprints at the commit that contains the
    instructions. A later change of a file changes its fingerprint; Section 1.4 of the instructions says what the
    owner then does.
+
+## 10. Solver update and session-limit restart
+
+Section F carries the owner's solver direction. It is reproduced in the current handoff, owner instructions
+and first message. Section 9 of the instructions distinguishes a resumed session from the original turnover.
+Its baseline names the committed solver-rule update and the committed continuation evidence; it does not
+require unpushed work or session logs. Later commits supersede the checkpoint for any stage they complete.
+
+For the current editions, the build script embeds the active rules, the first message and the fingerprints before
+running the claims gate and compiling the PDFs. The review above describes the original turnover instructions.

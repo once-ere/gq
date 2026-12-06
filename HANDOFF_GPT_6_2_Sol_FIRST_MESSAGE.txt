@@ -8,6 +8,15 @@ WHERE YOU WORK
 On the owner's computer, in the folder /Users/nsh/Developer/github/gq, with the repository
 https://github.com/once-ere/gq.git (branch main). The HARD RULES of the project are the text of the file
 "NEW HARD RULES.md" at the top of that folder. They bind you from your first step to your last.
+For a restart after a session limit, use Section 9 of HANDOFF_GPT_6_2_Sol_INSTRUCTIONS.md instead of the
+fresh-turnover steps below.
+
+SOLVERS (HARD RULES SECTION F)
+Use /Applications/WolframScript.app and /Applications/Wolfram.app through code/scripts/wolfram_run.sh.
+Use IDA in Wolfram NDSolve, and use CVODE, IDA, or another applicable SUNDIALS algorithm from the owner's
+pure-Rust repo for executable Rust and Python:
+https://github.com/once-ere/rustSolveIt_macos-silicon_SUNDIALS_7_8_0.git
+Never use RK4. CVODE instead of RK4 always.
 
 STEP 1. READ, COMPLETELY AND IN THIS ORDER, AND NOTHING ELSE YET
   (a) the file "NEW HARD RULES.md";
@@ -19,7 +28,8 @@ STEP 2. ANSWER, IN ONE MESSAGE, EACH OF THE TEN POINTS BELOW, IN YOUR OWN WORDS,
 Begin no other work until the owner has read your answers and has written "go".
   1. The working folder and the repository; what you may read on this computer and what you must never read.
   2. How you will start every Wolfram program; which copy of the Wolfram application you must never start, read,
-     list or probe; and how you will verify which kernel really runs.
+     list or probe; how you will verify which kernel really runs; and how you will enforce the solver rules in
+     Wolfram, Rust and Python.
   3. What the limit of 360 seconds of rule A5 applies to, and the five things that you do when it is exceeded.
   4. The requirement about the superfluid of pairs of spin zero, and what you do when a model does not meet it
      (items [3], [5] and [6] of the task, and message 12 of the owner).

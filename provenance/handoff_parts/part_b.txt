@@ -133,14 +133,14 @@ task forbids writing the author's postal address or his e-mail address anywhere.
 **4.4 The journal.** In the words of the task: "Never log in to the APS server and never submit anything: the author
 does that himself." The site of the journal answers automated access with a check; do not try to pass it.
 
-**4.5 Nothing is downloaded or installed without the owner's permission.** The Python on this computer has no
-numerical packages. The programs of the repository use the standard library of Python and the standard library of
-Rust only.
+**4.5 Downloads and installation require the owner's permission.** Section F authorizes the pure-Rust SUNDIALS
+source identified below. The Python programs can call a compiled Rust solver without adding Python packages.
 
-**4.6 Standing preferences of the owner** (from the longer form of the task in the file `prompt_gq.txt` at the top of
-the folder): for differential equations the solvers of the SUNDIALS family (in the Wolfram Language, the method IDA
-of the function NDSolve), never the classical Runge-Kutta method of fourth order; the letter $\Lambda$ is the
-cosmological constant only, and the momentum cutoff has another symbol (in this project $\mathsf k_{\max}$).
+**4.6 Solver requirement (Section F).** Start the two `/Applications` Wolfram applications as prescribed above and use IDA
+inside Wolfram NDSolve. For a differential-equation calculation in Rust or Python, use CVODE, IDA, or another
+applicable SUNDIALS algorithm from the owner's pure-Rust source:
+<https://github.com/once-ere/rustSolveIt_macos-silicon_SUNDIALS_7_8_0.git>. RK4 is prohibited.
+Use $\Lambda$ for the cosmological constant and $\mathsf k_{\max}$ for the momentum cutoff.
 
 **4.7 The repository.** Push after every object (rule 5). Never rewrite the history unless the owner says so
 (Section 13, question 2).
