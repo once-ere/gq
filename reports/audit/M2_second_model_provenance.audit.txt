@@ -1,0 +1,31 @@
+Independent Rule E5 review of the second-model provenance at a63fbaf
+
+Reviewer: the separate read-only GPT 6.2 Sol reviewer of the corresponding
+main report. These are the review findings summarized by the author.
+Scope: prose outside fenced source/output listings, plus the main
+document's ledger rows. No execution, source verification, or review of
+unpublished input supplied by the owner.
+
+Disposition: scientific sign-off withheld. The main document's 63-row
+inventory matches the text. The provenance has no assigned ledger rows.
+
+* Sections 1--3: distinguish run chronology from the common evidence
+  pointer. Only the 50 computed rows name cd44e83. M2-05 tests invariance,
+  not the archived version's cosmological exclusion.
+* Section 4: inventory correspondence is not a gate execution or proof
+  of every formula. Some substantive claims occur in definitions,
+  captions and untagged interpretations. Source-access claims are not
+  checks of a publication's conclusions.
+* Section 5: document the tested residual and its metric, not a uniform
+  agreement threshold without all-case records. The free-gas maximum is
+  scoped; Q5 does not test the index used in the dilute comparison. The
+  bound-state examples do not establish grid-wide dominance or pairing.
+  Update claims about the Q-series run inventory when revising the study.
+* Sections 6--8: earlier reviewer launches were not completed reports.
+  Preserve review scopes, dispositions and unresolved findings; treat
+  unverified prose as archival, not validated physics.
+
+Author disposition: documented the completed review and lack of sign-off,
+marked the previous reproduction commands as historical, and preserved
+the underlying documents and evidence. The outstanding physics findings
+remain with the archived alternate candidate.

@@ -114,15 +114,19 @@ Each case is also recorded in the head of the program concerned.
 
 ## 6. The reviewers
 
-Rule E5: two separate reviewers were started on 5 December 2026, one for Part I and one for Part IV of the document,
-each with the text, the ledger and the check tables, and with the instruction not to open the owner's input files.
-Their findings and how each was settled are recorded in Section 6 of version 2 of this file, which follows their
-reports.
+The original record describes reviewer launches. A later separate read-only audit compared the reader-facing
+parts of the main document and this provenance to the main document's claims ledger. It confirmed the
+tagged-claim inventory and withheld scientific sign-off on both documents. No assignments under this
+provenance's own name appeared in the ledger. The audit findings are retained as a review record, and
+the older candidate is kept as an archive rather than used as evidence for the active Sol model.
 
 ## 7. How to rebuild
 
-From the top folder of the repository: run the four programs with `code/scripts/run_one.sh` (Appendix A.3), each
-under the time limit of 360 seconds:
+The commands below record the original run, including pre-Section-F steppers, and are historical.
+For a document-only rebuild, use `code/scripts/build_doc.sh docs/M2_second_model.md` against the preserved
+evidence. For active differential-equation calculations, start `/Applications/WolframScript.app` and
+`/Applications/Wolfram.app` through the guarded launcher and use IDA in Wolfram NDSolve. Use the owner's
+pure-Rust CVODE or IDA in Rust and Python; RK4 is prohibited.
 
 ```
 code/scripts/run_one.sh model2v2_dark_rust Rust "cd code/rust/model2_dark && cargo build --release -q && ./target/release/model2_dark"
@@ -138,9 +142,9 @@ the PDF.
 
 ## 8. Limits
 
-The document contains Parts I and IV only; Parts II, III and V are being written. The statements marked NOT COMPUTED
-in the document are the limits of its results. The reviewers check the words of the claims against the checks; a
-passing gate is necessary and far from sufficient.
+The archived document contains Parts I and IV. Parts II, III and V are outside the scope of this record.
+The independent reviewer also found substantive unsupported conclusions beyond the passages marked
+NOT COMPUTED. A passing claims gate and the existence of this review are distinct from scientific sign-off.
 
 ## Appendix A. Files printed in this provenance
 

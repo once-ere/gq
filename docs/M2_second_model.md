@@ -4,13 +4,18 @@ Date: 5 December 2026
 
 ## 0. What this document is
 
+**Archive status: independent review completed; scientific sign-off withheld.** This is the earlier
+second-model record, rather than the active Sol candidate. The review identified unsupported claims
+about the symmetry, stability, dark-matter and dark-energy interpretations, as well as a possible
+phase convention mismatch. The computations and original claims below are preserved as a record of
+that work. They are unsuitable as validated predictions of the active model.
+
 This document presents the second model of the dark spinor of PROJECT gq; its computations and its text are by the
 assistant of the project (an artificial-intelligence model), working for the author. The owner of the project asked on
 5 December 2026 for a new potential and, if needed, a new gauge group, with the spin-zero superfluid kept as a
 requirement, and for the whole analysis to be done again, correctly. This version of the document contains
 Part I (the model and its vacuum) and Part IV (dark matter and dark energy). Parts II (forces and pairs), III (the
-superfluid by the three methods CJT, HS and KS) and V (gravity) are being written; their computations for Parts II
-and III are finished and recorded in the repository, and they will be added to this file.
+superfluid by the three methods CJT, HS and KS) and V (gravity) are outside this archived edition and its review.
 
 **How to read the claims.** Every statement of physics or mathematics in this document is a *claim*: in the
 printed text it is followed by the names of the program checks that test it, or of the publication it is taken
