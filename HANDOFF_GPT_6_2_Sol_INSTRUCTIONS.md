@@ -560,7 +560,9 @@ any changed result tables and compare regenerated figures by their rendered cont
 timestamp alone is not a changed result. Check the turnover status against the committed workspace.
 
 The claims gate and numerical reproduction passed; that does not attest to a new independent review of
-the added report material. Check later audit records before resuming review. Remaining uncomputed work
+the added report material. At this checkpoint the turnover script passes every check except T9: the older
+second-model document `docs/M2_second_model.md` and its provenance still lack separate review records.
+That omission predates the solver migration. Check later audit records before resuming review. Remaining uncomputed work
 includes the full frequency-matrix gap equation, loop corrections, dynamical stellar pulsations, and
 additional relic channels and observational constraints. The checked benchmarks are not a finished manuscript.
 
