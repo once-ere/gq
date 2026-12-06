@@ -47,4 +47,33 @@ restEnergy = pairMass nn + lam nn^2;
 check["SR-W3", Simplify[D[staticOrder, nn] /. nn -> chem/(2 lam), lam > 0] == 0 &&
  Expand[nn D[restEnergy, nn] - restEnergy] == lam nn^2,
  "The uniform projected-action saddle satisfies 2 lambda n=chemical shift; n times the EOS energy derivative minus the energy is the quartic pressure"];
+
+(* Compare the projected quadratic actions in a common pole normalization. *)
+den = grid^2 + b;
+p0 = Total[radial wave^2/den];
+forms[s_?NumericQ] := Module[{cost = den - s, bubble, constrained},
+ bubble = Total[radial wave^2/cost];
+ constrained = p0 wave/(bubble cost);
+ 2 {p0 - bubble, p0^2/bubble - p0, Total[radial cost constrained^2] - p0}];
+step = b/10000;
+slopes = (forms[-step] - forms[step])/(2 step residue);
+gradients = forms[-step]/(4 step residue);
+check["SR-W4a", Max[Abs[slopes - 1]] < 10^-6 && Max[Abs[gradients - 1/4]] < 10^-4,
+ StringJoin["Projected HS, CJT and constrained KS time/space coefficients agree after normalization; ",
+  "max errors ", ToString[Max[Abs[slopes - 1]], InputForm], " relative in pole slope and ",
+  ToString[Max[Abs[gradients - 1/4]], InputForm], " absolute in gradient coefficient"]];
+
+energy[data_?NumericQ] := Sqrt[(den/2)^2 + data^2 wave^2];
+loop[data_?NumericQ] := Total[radial data^2 wave^2/(energy[data] + den/2)];
+anomalous[data_?NumericQ] := Total[radial data wave^2/(2 energy[data])];
+potentials[amp_?NumericQ] := Module[{target = p0 amp, src, v},
+ src = source /. FindRoot[anomalous[source] == target, {source, amp, amp 1.001},
+   AccuracyGoal -> 14, PrecisionGoal -> 14];
+ v = src wave/(energy[src] + den/2);
+ 2 {p0 amp^2 - loop[amp], 2 src target - loop[src] - target^2/p0,
+     Total[radial den v^2/(1 + v^2)] - target^2/p0}/(quartic (residue amp^2)^2)];
+differences = (Max[Abs[potentials[b #] - 1]] &) /@ {0.005, 0.01, 0.02};
+check["SR-W5a", Max[differences] < 2 10^-3 && First[differences] < Last[differences]/8,
+ StringJoin["Three projected static potentials converge to the same canonical quartic: fractional errors ",
+  ToString[differences, InputForm]]];
 Exit[0];

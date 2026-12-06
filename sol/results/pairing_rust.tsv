@@ -5,3 +5,4 @@ SR-R3	verified	Without the contact, opposite triplet threshold=1.938800281821; a
 SR-R4	verified	Midpoint refinement 192 to 384 nodes, maximal change in binding or Tc=0.000000012359
 SR-R5	verified	Three quasifree stationarity routes agree; gap at cutoff=0.015685466799, sampled two-quasiparticle threshold=0.032997786541, grand potential=-0.000009839205
 SR-R6	verified	Pole weight=10.281623405815, canonical quartic=1.779259488595, dilute paired EOS w=8.896297443e-17
+SR-R7a	verified	For three projected forms, largest relative pole-slope error=1.505e-9, absolute gradient error=7.450e-6, relative static-quartic error=2.512e-4.

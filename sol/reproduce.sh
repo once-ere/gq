@@ -6,7 +6,7 @@ export PYTHONDONTWRITEBYTECODE=1
 mkdir -p sol/results sol/figures build/sol-bin
 timeout -k 5 340 code/scripts/check_wolfram_lock.sh
 for stage in model gravity lord_torsion condensate axial figures relativistic modes sourced_gravity \
-    figures2 sound maxmass cusp lord_rest relic radial_modes; do
+    figures2 sound maxmass cusp lord_rest relic radial_modes coupled_source relic_population; do
   file="sol/$stage.wls"
   if [ "$(head -c 2 "$file")" = '#!' ] ||
      ! grep -Fq 'If[$InstallationDirectory =!= "/Applications/Wolfram.app/Contents"' "$file"; then
@@ -25,6 +25,8 @@ timeout -k 5 340 python3 sol/condensation.py sol/results/condensate_curve.tsv > 
 timeout -k 5 340 code/scripts/wolfram_run.sh sol/condensate.wls > sol/results/condensate_wolfram.tsv
 timeout -k 5 340 python3 sol/effective.py > sol/results/effective_python.tsv
 timeout -k 5 340 code/scripts/wolfram_run.sh sol/gravity.wls > sol/results/gravity_wolfram.tsv
+timeout -k 5 340 python3 sol/coupled_source.py > sol/results/coupled_source_python.tsv
+timeout -k 5 340 code/scripts/wolfram_run.sh sol/coupled_source.wls > sol/results/coupled_source_wolfram.tsv
 timeout -k 5 340 code/scripts/wolfram_run.sh sol/lord_torsion.wls > sol/results/lord_torsion_wolfram.tsv
 timeout -k 5 340 python3 sol/independent.py > sol/results/independent_python.tsv
 timeout -k 5 340 code/scripts/wolfram_run.sh sol/axial.wls > sol/results/axial_wolfram.tsv
@@ -60,6 +62,8 @@ timeout -k 5 340 rustc --edition=2021 -D warnings -O sol/pair_frequency.rs -o bu
 timeout -k 5 340 build/sol-bin/pair_frequency > sol/results/pair_frequency_rust.tsv
 timeout -k 5 340 python3 sol/relic.py > sol/results/relic_python.tsv
 timeout -k 5 340 code/scripts/wolfram_run.sh sol/relic.wls > sol/results/relic_wolfram.tsv
+timeout -k 5 340 python3 sol/relic_population.py > sol/results/relic_population_python.tsv
+timeout -k 5 340 code/scripts/wolfram_run.sh sol/relic_population.wls > sol/results/relic_population_wolfram.tsv
 timeout -k 5 340 python3 sol/summarize2.py > sol/results/scalars_continuation.tsv
 timeout -k 5 340 code/scripts/wolfram_run.sh sol/figures2.wls
 

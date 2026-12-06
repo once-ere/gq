@@ -5,6 +5,70 @@ from math import pi, sqrt
 from pairing import benchmark, kernels, matvec, report
 
 
+def projected_actions(binding, measure, field, denominator, residue, contact):
+    """Compare three projected one-pair actions in the same vacuum normalization."""
+    pole = sum(w * u * u / b for w, u, b in zip(measure, field, denominator))
+
+    def quadratic(shift):
+        propagators = [b - shift for b in denominator]
+        susceptibility = sum(w * u * u / b for w, u, b in zip(measure, field, propagators))
+        hs = 2 * (pole - susceptibility)
+        cjt = 2 * pole**2 * (1 / susceptibility - 1 / pole)
+        orbitals = [pole * u / (susceptibility * b) for u, b in zip(field, propagators)]
+        ks = 2 * (sum(w * b * f * f for w, b, f in zip(measure, propagators, orbitals)) - pole)
+        return hs, cjt, ks
+
+    h = binding / 10000
+    forward, backward = quadratic(h), quadratic(-h)
+    kinetic_error = max(abs((y - x) / (2 * h * residue) - 1) for x, y in zip(forward, backward))
+    q = sqrt(4 * h)
+    gradient_error = max(abs(k / (q*q * residue) - 0.25) for k in quadratic(-q*q/4))
+    report("SR-PA1", kinetic_error < 1e-6 and gradient_error < 1e-4,
+           f"Projected HS auxiliary, CJT response-inverse and KS constrained quadratic forms "
+           f"give the same positive pole slope (max fractional error {kinetic_error:.3g}) "
+           f"and canonical gradient coefficient one quarter (max absolute error {gradient_error:.3g})")
+
+    def free(source):
+        energy, response, occupied = 0.0, 0.0, 0.0
+        for w, u, b in zip(measure, field, denominator):
+            gap, xi = source * u, b / 2
+            e = sqrt(xi * xi + gap * gap)
+            ratio = gap / (e + xi)
+            energy += w * gap * ratio
+            response += w * u * gap / (2 * e)
+            occupied += w * b * ratio**2 / (1 + ratio**2)
+        return energy, response, occupied
+
+    errors = []
+    with open("sol/results/projected_actions.tsv", "w", encoding="ascii") as out:
+        print("canonical_density\ths_ratio\tcjt_ratio\tks_ratio", file=out)
+        for ratio in (0.0025, 0.005, 0.01, 0.02):
+            amplitude = ratio * binding
+            target = pole * amplitude
+            low, high = amplitude, 2 * amplitude
+            if not free(low)[1] < target < free(high)[1]:
+                raise ArithmeticError("Constrained anomalous density not bracketed")
+            for _ in range(45):
+                source = (low + high) / 2
+                if free(source)[1] < target:
+                    low = source
+                else:
+                    high = source
+            source = (low + high) / 2
+            energy, _, occupied = free(source)
+            hs = 2 * (pole * amplitude**2 - free(amplitude)[0])
+            cjt = 2 * (2 * source * target - energy - target**2 / pole)
+            ks = 2 * (occupied - target**2 / pole)
+            density = residue * amplitude**2
+            normalized = tuple(value / (contact * density**2) for value in (hs, cjt, ks))
+            errors.append(max(abs(value - 1) for value in normalized))
+            print("\t".join(f"{value:.12g}" for value in (density, *normalized)), file=out)
+    report("SR-PA2", max(errors) < 2e-3 and errors[0] < errors[-1] / 10,
+           f"HS loop energy, CJT Legendre energy and KS occupied-orbital energy approach "
+           f"the same positive canonical quartic; worst difference {max(errors):.3g} relative "
+           f"over four amplitudes, smallest-amplitude difference {errors[0]:.3g}")
+
+
 def main():
     print("id\tverdict\tdetail")
     _, binding, _, _, _, grid = benchmark(64)
@@ -70,6 +134,7 @@ def main():
         if abs(square - epsilon*(epsilon + 4*contact*density)) > 1e-17 or (momentum == 0 and square != 0):
             raise ArithmeticError("Bogoliubov dispersion consistency check failed")
     report("SR-E6", True, "Canonical pair-mode matrix has the checked sound dispersion, with exact zero frequency at zero momentum")
+    projected_actions(binding, measure, field, denominators, residue, contact)
 
 
 if __name__ == "__main__":

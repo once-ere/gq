@@ -1,0 +1,4 @@
+id	verdict	detail
+SR2-La1	verified	On-shell association into a bound dimer plus a real zeugon requires center-of-mass momentum 2828.43 cutoff units, beyond the regulated collision states
+SR2-La2	verified	Unpaired number densities at the assumed mean and halo mass densities are 2.89e-28 and 6.86e-23 of the screened onset benchmark density for four fermion states
+SR2-La3	verified	Even assigning all illustrative halo mass density to preformed ideal pairs, the Bose critical temperature is 4.35e-24 times the Maxwell temperature at the assumed RMS speed

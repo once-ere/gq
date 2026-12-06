@@ -1,0 +1,4 @@
+kernel	/Applications/Wolfram.app/Contents
+id	verdict	detail
+SR2-Ob1	verified	Exact threshold: the regulated states cannot emit one real zeugon in association, required relative momentum/cutoff 2828.4299502964345
+SR2-Ob2	verified	Both density ratios and the ideal-pair temperature ratio pass the conditional dilution tests; Python and Wolfram values agree to 4.796163466380676*^-12 relative

@@ -16,4 +16,10 @@ baseline = ({#[[1]], -1} &) /@ state;
 store["scalar_expansion", ListLinePlot[{state, baseline}, PlotStyle -> {{Black, Thick}, {GrayLevel[0.4], Dashed}},
  Frame -> True, FrameLabel -> {"Scale factor (unit today)", "Scalar pressure / energy density"},
  PlotLegends -> {"Scalar benchmark", "Vacuum reference"}, PlotRange -> All, ImageSize -> 440]];
+quartics = Table[({#[[1]], 10^6 (#[[2]] - 1)} &) /@
+  curve["sol/results/projected_actions.tsv", {1, method}], {method, 2, 4}];
+store["projected_actions", ListLogLinearPlot[quartics, Joined -> True, PlotMarkers -> Automatic,
+ Frame -> True, FrameLabel -> {"Canonical pair density", "Deviation from leading quartic (parts per million)"},
+ PlotLegends -> {"HS loop", "CJT anomalous density", "KS orbitals"},
+ PlotRange -> All, ImageSize -> 440]];
 Exit[0];

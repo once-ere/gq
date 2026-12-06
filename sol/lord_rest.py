@@ -24,7 +24,8 @@ def rot(a, b):
 
 
 def add(x, y, s=1):
-    return [[x[i][j] + s * y[i][j] for j in range(4)] for i in range(4)]
+    return [[a + s * b for a, b in zip(row_x, row_y, strict=True)]
+            for row_x, row_y in zip(x, y, strict=True)]
 
 
 def bianchi():

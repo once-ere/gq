@@ -76,7 +76,83 @@ fn projection(kernel: &[f64], weights: &[f64], factors: &[f64]) -> Vec<f64> {
         .collect()
 }
 
-fn mean_field(kernel: &[f64], p: &[f64], binding: f64) -> [f64; 6] {
+fn matched_actions(w: &[f64], wave: &[f64], den: &[f64], e: f64, z: f64, quartic: f64) -> [f64; 3] {
+    let rows = || w.iter().zip(wave).zip(den);
+    let pair = |shift| {
+        rows()
+            .map(|((&w, &u), &b)| w * u * u / (b - shift))
+            .sum::<f64>()
+    };
+    let p0 = pair(0.0);
+    let quadratic = |shift| {
+        let pi = pair(shift);
+        let cost = rows()
+            .map(|((&w, &u), &b)| {
+                let f = p0 * u / (pi * (b - shift));
+                w * (b - shift) * f * f
+            })
+            .sum::<f64>();
+        [
+            2.0 * (p0 - pi),
+            2.0 * p0 * (p0 / pi - 1.0),
+            2.0 * (cost - p0),
+        ]
+    };
+    let delta = e * 1e-4;
+    let time_error = quadratic(-delta)
+        .iter()
+        .zip(quadratic(delta))
+        .map(|(low, high)| ((low - high) / (2.0 * delta * z) - 1.0).abs())
+        .fold(0.0, f64::max);
+    let space_error = quadratic(-delta)
+        .iter()
+        .map(|k| (k / (4.0 * delta * z) - 0.25).abs())
+        .fold(0.0, f64::max);
+    let free = |source: f64| -> (f64, f64, f64) {
+        rows().fold(
+            (0.0, 0.0, 0.0),
+            |(loop_e, anomalous, kinetic), ((&w, &u), &b)| {
+                let gap = source * u;
+                let qp = gap.hypot(b / 2.0);
+                let half_angle = gap / (qp + b / 2.0);
+                (
+                    loop_e + w * gap * half_angle,
+                    anomalous + w * u * gap / (2.0 * qp),
+                    kinetic + w * b * half_angle.powi(2) / (1.0 + half_angle.powi(2)),
+                )
+            },
+        )
+    };
+    let potential_error = |field: f64| {
+        let density = p0 * field;
+        let (mut low, mut high) = (field, field * 2.0);
+        assert!(free(low).1 < density && free(high).1 > density);
+        for _ in 0..44 {
+            let mid = (low + high) * 0.5;
+            if free(mid).1 < density {
+                low = mid;
+            } else {
+                high = mid;
+            }
+        }
+        let source = (low + high) * 0.5;
+        let (loop_e, _, kinetic) = free(source);
+        let canonical = (z * field * field).powi(2) * quartic;
+        [
+            p0 * field * field - free(field).0,
+            2.0 * source * density - loop_e - density * density / p0,
+            kinetic - density * density / p0,
+        ]
+        .iter()
+        .map(|v| (2.0 * v / canonical - 1.0).abs())
+        .fold(0.0, f64::max)
+    };
+    let coarse = potential_error(e * 0.02);
+    assert!(potential_error(e * 0.005) < coarse / 8.0);
+    [time_error, space_error, coarse]
+}
+
+fn mean_field(kernel: &[f64], p: &[f64], binding: f64) -> [f64; 9] {
     let weight: Vec<_> = p.iter().map(|q| q * q / p.len() as f64).collect();
     let xi: Vec<_> = p.iter().map(|q| q * q / 2.0 + binding / 4.0).collect();
     let stationary = |route: usize| {
@@ -169,6 +245,8 @@ fn mean_field(kernel: &[f64], p: &[f64], binding: f64) -> [f64; 6] {
     let pressure = quartic * dilute * dilute;
     let density = rest * dilute + pressure;
     assert!(density > 3.0 * pressure && pressure > 0.0);
+    let [time_error, space_error, action_error] =
+        matched_actions(&weight, &pole, &denominator, binding, z, quartic);
     [
         gap_at_cutoff,
         threshold,
@@ -176,10 +254,13 @@ fn mean_field(kernel: &[f64], p: &[f64], binding: f64) -> [f64; 6] {
         z,
         quartic,
         pressure / density,
+        time_error,
+        space_error,
+        action_error,
     ]
 }
 
-fn run(n: usize) -> ([f64; 7], [f64; 6]) {
+fn run(n: usize) -> ([f64; 7], [f64; 9]) {
     let p: Vec<_> = (0..n).map(|i| (i as f64 + 0.5) / n as f64).collect();
     let mut s = Vec::with_capacity(n * n);
     let mut t = Vec::with_capacity(n * n);
@@ -230,8 +311,10 @@ fn run(n: usize) -> ([f64; 7], [f64; 6]) {
 
 fn main() {
     println!("id\tverdict\tdetail");
-    let ([b, tc, s, t, t0, thermal_s, thermal_t], [gap, threshold, grand, z, quartic, w]) =
-        run(384);
+    let (
+        [b, tc, s, t, t0, thermal_s, thermal_t],
+        [gap, threshold, grand, z, quartic, w, time_error, space_error, action_error],
+    ) = run(384);
     let (coarse, coarse_field) = run(192);
     let angular_bound = AZ / MZ2 + 2.0 * AW / MW2;
     let like_bound = 4.0 * AZ / MZ2;
@@ -253,4 +336,6 @@ fn main() {
     println!("SR-R5\tverified\tThree quasifree stationarity routes agree; gap at cutoff={gap:.12}, sampled two-quasiparticle threshold={threshold:.12}, grand potential={grand:.12}");
     assert!(z > 0.0 && quartic > 0.0 && w > 0.0);
     println!("SR-R6\tverified\tPole weight={z:.12}, canonical quartic={quartic:.12}, dilute paired EOS w={w:.9e}");
+    assert!(time_error < 1e-6 && space_error < 1e-4 && action_error < 2e-3);
+    println!("SR-R7a\tverified\tFor three projected forms, largest relative pole-slope error={time_error:.3e}, absolute gradient error={space_error:.3e}, relative static-quartic error={action_error:.3e}.");
 }

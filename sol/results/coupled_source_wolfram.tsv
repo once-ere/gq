@@ -1,0 +1,4 @@
+kernel	/Applications/Wolfram.app/Contents
+id	verdict	detail
+SR2-H1s	verified	Exact FLRW sample of the twisted Dirac square gives the covariant Laplacian minus R/4 plus gauge curvature, and the gauge term is nonzero
+SR2-H2s	verified	Independent exact action differentiation verifies the perfect-fluid stress for a mixed metric and the barotropic Legendre identity

@@ -1,0 +1,4 @@
+id	verdict	detail
+SR2-U1	verified	Direct twisted Dirac square on a curved FLRW spinor sample agrees with the covariant Laplacian minus R/4 plus the non-Abelian term to 3.55e-15; omitting gauge curvature leaves residual 6.42
+SR2-U2	verified	Variation of the phase-fluid pressure action with a mixed metric gives the perfect-fluid stress contraction within 1.39e-12; Legendre EOS residual 2.22e-16
+SR2-U3	verified	Free on-shell Dirac plane wave checks the symmetric stress normalization 2 p_mu p_nu with residual 8.88e-16

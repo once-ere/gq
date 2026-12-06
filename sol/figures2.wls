@@ -65,4 +65,13 @@ store["pair_frequency_bounds", ListPlot[{intervals[[All, {1, 2}]], intervals[[Al
  PlotLegends -> {"Finite core lower bound", "Infinite-frequency upper bound"},
  Epilog -> {Gray, (Line[{{#[[1]], #[[2]]}, {#[[1]], #[[3]]}}] & /@ intervals)},
  ImageSize -> 440]];
+
+pop = Association[Rule @@@ Rest[Import["sol/results/relic_population_values.tsv", "TSV"]]];
+popPoints = {{1, pop["mean_density_over_onset"]}, {2, pop["halo_density_over_onset"]},
+ {3, pop["halo_pair_tc_over_temperature"]}};
+store["relic_dilution", ListLogPlot[popPoints, Frame -> True, PlotMarkers -> Automatic,
+ FrameLabel -> {"Conditional density and temperature tests", "Computed ratio"},
+ FrameTicks -> {{Automatic, None}, {{{1, "Mean / onset"}, {2, "Halo / onset"},
+   {3, "Bose Tc / halo T"}}, None}},
+ PlotRange -> {{0.7, 3.3}, All}, ImageSize -> 440]];
 Exit[0];
