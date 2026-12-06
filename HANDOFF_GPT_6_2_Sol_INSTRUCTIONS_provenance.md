@@ -600,8 +600,10 @@ timeout
 
 Section F carries the owner's solver direction. It is reproduced in the current handoff, owner instructions
 and first message. Section 9 of the instructions distinguishes a resumed session from the original turnover.
-Its baseline names the committed solver-rule update and the committed continuation evidence; it does not
+Its baseline names the committed solver rule, CVODE and IDA evidence, and updated reports. It does not
 require unpushed work or session logs. Later commits supersede the checkpoint for any stage they complete.
+The original handoff's historical inventory is checked against the turnover snapshot, while its embedded
+rules are checked against the current HARD RULES.
 
 For the current editions, the build script embeds the active rules, the first message and the fingerprints before
 running the claims gate and compiling the PDFs. The review above describes the original turnover instructions.

@@ -20,11 +20,11 @@ WHY THIS PROGRAM EXISTS
           the tables as they stand in the commit of the evidence; this check makes it against the
           files as they are now.)  It also tests that the three tables of the unfinished program
           pair_cutoff exist and that the handoff says that it states none of their numbers;
-      H5  the table of the programs (Section 6.4) with the execution records reports/runs/RUNS.tsv:
+      H5  the table of the programs (Section 6.4) with the archived execution records reports/runs/RUNS.tsv:
           41 programs, each with the exit code 0, in the same order, with the same seconds;
       H6  the list of commits (Section 6.5) with the history of the repository: the list is the
           history from the first commit to the last commit listed, without a gap;
-      H7  the table of the documents (Section 6.3) with the files: every tracked document except
+      H7  the table of the documents (Section 6.3) with the archived files: every tracked document except
           the handoff itself, the instructions for its use (each with its provenance file) and the
           rule file has a row; version and number of pages agree; the last column says "yes" exactly
           for the documents on the list claims/LEGACY.txt (the frozen ones);
@@ -48,7 +48,7 @@ WHY THIS PROGRAM EXISTS
       H11 the numbers of Section 6.1 (commits, tracked files, programs by language, shell scripts,
           documents, figures at the stop; the times of two commits) with the repository at the
           commit of the stop;
-      H12 the table of the folders (Section 6.2) with the repository: the scripts named are exactly
+      H12 the table of the folders (Section 6.2) with the archived repository: the scripts named are exactly
           the scripts that exist; every folder and every file at the top is named; the folders said
           to be added after the stop are absent at the commit of the stop; the numbers of figures;
       H13 the input files (Section 5.2): the list of fingerprints has 30 entries for input files and
@@ -92,6 +92,7 @@ CHAT = Path("reports/handoff/owner_chat_messages.json")
 NOT_REACHED = "**Messages of the owner that did not reach the assistant.**"
 RULES_MARK = "[here the text of the HARD RULES 0 to 16 follows, exactly as in message 15 from its second line to its last line]"
 RULES_FILE = Path("NEW HARD RULES.md")
+TURNOVER_SNAPSHOT = "ed2888b4675a11d13b072b8cc91c89896fcbfe4a"
 FENCE = "~~~~"
 GREEK = "\u03b6\u03b5\u1fe6\u03b3\u03bf\u03c2"      # the Greek word of item [3], as the owner wrote it
 
@@ -101,6 +102,16 @@ results: list[tuple[str, bool, str]] = []
 def verdict(label: str, ok: bool, note: str) -> None:
     results.append((label, ok, note))
     print(f"{label}: {'verified' if ok else 'FAILS'}  ({note})")
+
+
+def turnover_file(path: str) -> bytes:
+    return subprocess.check_output(["git", "show", f"{TURNOVER_SNAPSHOT}:{path}"])
+
+
+def turnover_paths() -> list[str]:
+    return subprocess.check_output(
+        ["git", "ls-tree", "-r", "-z", "--name-only", TURNOVER_SNAPSHOT], text=True
+    ).rstrip("\0").split("\0")
 
 
 def section(lines: list[str], start: str, stop: str) -> list[str]:
@@ -217,8 +228,8 @@ def main() -> int:
             + ("" if not bad else f"; DIFFERENCES: {bad}"))
 
     # H5 ------------------------------------------------------------------------------------------
-    with open("reports/runs/RUNS.tsv", encoding="utf-8") as f:
-        runs = list(csv.DictReader(f, delimiter="\t"))
+    snapshot = turnover_paths()
+    runs = list(csv.DictReader(turnover_file("reports/runs/RUNS.tsv").decode().splitlines(), delimiter="\t"))
     sec64 = section(lines, "**6.4 The programs.**", "**6.5 ")
     rows = [ln for ln in sec64 if re.match(r"\| \d+ \| `", ln)]
     ok = len(runs) == len(rows) == 41 and all(r["exit_code"] == "0" for r in runs)
@@ -243,22 +254,22 @@ def main() -> int:
     # H7 ------------------------------------------------------------------------------------------
     sec63 = section(lines, "**6.3 The documents.**", "**6.4 ")
     rows = [ln for ln in sec63 if ln.startswith("| `")]
-    tracked = [f.strip('"')[:-3] for f in subprocess.run(["git", "ls-files", "*.md"], capture_output=True, text=True).stdout.split("\n")
-               if f and not f.startswith("HANDOFF_GPT_6_2_Sol") and "NEW HARD RULES" not in f]
-    frozen = {ln.strip() for ln in Path("claims/LEGACY.txt").read_text(encoding="utf-8").split("\n")
+    tracked = [f[:-3] for f in snapshot
+               if f.endswith(".md") and not f.startswith("HANDOFF_GPT_6_2_Sol") and f != RULES_FILE.name]
+    frozen = {ln.strip() for ln in turnover_file("claims/LEGACY.txt").decode().splitlines()
               if ln.strip() and not ln.startswith("#")}
     ok = [ln.strip("|").split("|")[0].strip().strip("`") for ln in rows] == tracked
     for ln in rows:
         cells = [c.strip() for c in ln.strip("|").split("|")]
         base = cells[0].strip("`")
-        info = subprocess.run(["pdfinfo", base + ".pdf"], capture_output=True, text=True).stdout
+        info = subprocess.check_output(["pdfinfo", "-"], input=turnover_file(base + ".pdf")).decode()
         m = re.search(r"Pages:\s+(\d+)", info)
-        head = Path(base + ".md").read_text(encoding="utf-8").split("\n")[:6]
+        head = turnover_file(base + ".md").decode().splitlines()[:6]
         ver = next((mm.group(1) for h in head for mm in [re.search(r"version (\d+)", h)] if mm), None)
         if base == "manuscript/toward_quantum_gravity":
             ver = "-"
         ok = ok and m is not None and cells[3] == m.group(1) and cells[2] == (ver or "1") \
-            and Path(base + ".tex").exists() and cells[4] == ("yes" if base + ".md" in frozen else "no")
+            and base + ".tex" in snapshot and cells[4] == ("yes" if base + ".md" in frozen else "no")
     n_frozen = sum(1 for ln in rows if ln.rstrip().endswith("| yes |"))
     verdict("H7", ok, f"{len(rows)} documents, all tracked documents except the handoff, the instructions for its use "
             "(each with its provenance file) and the rule file: version and number of pages as in the files; each has "
@@ -446,15 +457,15 @@ def main() -> int:
     rows62 = {c[0].strip(): c[1].strip() for c in (ln.strip("|").split("|", 1) for ln in sec62 if ln.startswith("| ") and not ln.startswith("| folder"))}
     bad = []
     scripts_named = sorted(re.findall(r"`([^`]+\.sh)`", rows62.get("`code/scripts/`", "")))
-    scripts_real = sorted(Path(f).name for f in tracked_all if f.startswith("code/scripts/"))
+    scripts_real = sorted(Path(f).name for f in snapshot if f.startswith("code/scripts/"))
     if scripts_named != scripts_real:
         bad.append(("scripts", scripts_named, scripts_real))
-    top_folders = sorted({Path(f).parts[0] for f in tracked_all if "/" in f})
+    top_folders = sorted({Path(f).parts[0] for f in snapshot if "/" in f})
     named_folders = sorted({mm.rstrip("/").split("/")[0] for key in rows62 for mm in re.findall(r"`([^`]+)`", key)})
     if named_folders != top_folders:
         bad.append(("folders at the top", named_folders, top_folders))
     top_named = set(re.findall(r"`([^`]+)`", rows62.get("top", "")))
-    for f in tracked_all:
+    for f in snapshot:
         if "/" in f:
             continue
         base = re.sub(r"\.(md|tex|pdf)$", "", f)
@@ -462,16 +473,16 @@ def main() -> int:
         if not (base in top_named or f in top_named or base + "_provenance" in top_named):
             bad.append(("a file at the top is not named", f))
     for d in ("claims", "provenance/handoff_parts", "reports/handoff", "reports/audit"):
-        if any(f.startswith(d + "/") for f in tree) or not any(f.startswith(d + "/") for f in tracked_all):
+        if any(f.startswith(d + "/") for f in tree) or not any(f.startswith(d + "/") for f in snapshot):
             bad.append(("folder said to be added after the stop", d))
-    figs_pdf = [f for f in tracked_all if f.startswith("figures/") and f.endswith(".pdf")]
-    figs_png = [f for f in tracked_all if f.startswith("figures/") and f.endswith(".png")]
+    figs_pdf = [f for f in snapshot if f.startswith("figures/") and f.endswith(".pdf")]
+    figs_png = [f for f in snapshot if f.startswith("figures/") and f.endswith(".png")]
     n_ms = sum(1 for f in figs_pdf if Path(f).name.startswith("ms_"))
     if f"{len(figs_pdf)} figures as" not in rows62.get("`figures/`", "") or len(figs_pdf) != len(figs_png) \
             or f"the {n_ms} figures of the manuscript" not in rows62.get("`figures/`", ""):
         bad.append(("figures", len(figs_pdf), len(figs_png), n_ms))
     for note in ["deviations/D%d_" % k for k in range(1, 6)] + ["timeouts/T%d_" % k for k in range(1, 4)] + ["timeouts/HANDOFF_T%d_" % k for k in range(1, 4)]:
-        if not any(f.startswith("provenance/" + note) and f.endswith(".md") for f in tracked_all):
+        if not any(f.startswith("provenance/" + note) and f.endswith(".md") for f in snapshot):
             bad.append(("note missing", note))
     verdict("H12", not bad, f"the table of the folders: {len(scripts_real)} scripts, {len(top_folders)} folders at the top, every file at the top named, "
             f"4 folders added after the stop, {len(figs_pdf)} figures in two forms ({n_ms} of the manuscript), the notes D1 to D5 and T1 to T3"

@@ -40,6 +40,7 @@ USE (from the top folder of the repository)
 """
 import csv, json, re, subprocess, sys
 from pathlib import Path
+from handoff_check import TURNOVER_SNAPSHOT, turnover_file, turnover_paths
 sp = Path("provenance/handoff_parts"); data = Path("reports/handoff"); out = Path(sys.argv[1])
 FENCE = "~~~~"
 def rd(n): return (sp / n.replace(".md", ".txt")).read_text(encoding="utf-8")
@@ -142,7 +143,7 @@ i, j = cut(b, "**5.3 The space-time M31 and the context of the author.**", "## 6
 b = b[:i] + B["S53"] + "\n" + b[j:]
 b = rep(b, "31 documents in three forms each, 30 figures in two forms each, the manuscript with its\nfolder of files to upload,",
         "31 documents in three forms each (the manuscript is one of them), 30 figures in two forms each, the folder of the\nfiles of the manuscript to upload,")
-b = rep(b, "**6.2 The folders.**\n", "**6.2 The folders,** as they are in the commit that contains this version. The folder `claims/` and, inside\n`provenance/` and `reports/`, the folders `handoff_parts/`, `handoff/` and `audit/` were added after the stop.\n")
+b = rep(b, "**6.2 The folders.**\n", "**6.2 The folders,** at the original turnover snapshot ed2888b. The folder `claims/` and, inside\n`provenance/` and `reports/`, the folders `handoff_parts/`, `handoff/` and `audit/` were added after the stop.\n")
 b = rep(b, "| top | `HANDOFF` and `TASK_RECORD` (the earlier handoff file and the task record, each as `.md`, `.tex`, `.pdf`), this file and its provenance file, `LICENSE`; and, not in the repository:",
         "| top | `HANDOFF` and `TASK_RECORD` (the earlier handoff file and the task record, each as `.md`, `.tex`, `.pdf`); this file `HANDOFF_GPT_6_2_Sol` and its provenance file; the instructions for the owner on the use of this file, `HANDOFF_GPT_6_2_Sol_INSTRUCTIONS`, with their provenance file and with the text of a first message to the successor (`HANDOFF_GPT_6_2_Sol_FIRST_MESSAGE.txt`); the rule file `NEW HARD RULES` (`.md`, `.tex`, `.pdf`) and its provenance file `NEW_HARD_RULES_provenance`; `LICENSE`; and, not in the repository:")
 b = rep(b, "| `code/scripts/` | `run_all.sh`, `build_all.sh`, `build_doc.sh`, `build_manuscript.sh`, `wolfram_run.sh`, `check_wolfram_lock.sh` |",
@@ -156,7 +157,8 @@ b = rep(b, "this file with its provenance file and its programs, the new version
         "this file with its provenance file, its programs and their outputs (the outputs of its checks, the record of the\nowner's messages, the list of its letters), the new versions of the two records, and the unfinished\nprogram of Section 6.6; later commits added version 2 with the provenance note D5, the rule file of Section 1.1\nwith its provenance file, the build gate of Section 4.11, and version 3 before its audit. The commit that contains\nthis version also holds the note T3 with its handoff note (incident 18 of Section 9), the briefs and reports of\nthe reviewers, and the instructions for the owner on the use of this file.")
 b = rep(b, "At the stop there were 31; the two records at the top were brought to their present versions\ntogether with this file (their new parts say that the owner stopped the work), and the provenance note D5 was\nadded with version 2 of this file. This file and its provenance file are not in the table.",
         "At the stop there were 31; the two records at the top were brought to their present versions\ntogether with this file (their new parts say that the owner stopped the work); the provenance note D5 was added\nwith version 2 of this file, the provenance file of the rule file after that, and the note T3 with its handoff\nnote with this version. This file, its provenance file, the instructions for the owner on its use with their\nprovenance file, and the rule file are not in the table. The last column says which documents are frozen\n(Section 4.11): those were written before the rules E1 to E6.")
-b = rep(b, "The last one added\nversion 1 of this file:", "The last ones added\nthe versions 1 and 2 of this file, the rule file, the build gate, and version 3 of this file before its audit.\nThe commit that contains this version of the file follows after the last line:")
+b = rep(b, "as they are now. At the stop there were 31;", "at that snapshot. At the stop there were 31;")
+b = rep(b, "The last one added\nversion 1 of this file:", "The last ones added\nthe versions 1 and 2 of this file, the rule file, the build gate, and version 3 of this file before its audit.\nThe original turnover snapshot follows after the last line:")
 
 # ---------------------------------------------------------------- part c (Sections 7 to 9)
 i, j = cut(c, "## 7. The model of 5 December, its results, and where it fails the task", "## 8. What is verified, and what is not")
@@ -281,25 +283,24 @@ assert len(extra) == 8, "the text of Section 3.2 says that eight chat messages w
 b = rep(b, "@@CHATREAD@@", (data / "chat_last_read.txt").read_text(encoding="utf-8").strip()[11:16])
 print("messages that reached the assistant:", len(later), "; chat messages not passed on:", len(extra))
 
-rows = list(csv.DictReader(open("reports/runs/RUNS.tsv", encoding="utf-8"), delimiter="\t"))
+rows = list(csv.DictReader(turnover_file("reports/runs/RUNS.tsv").decode().splitlines(), delimiter="\t"))
 lines = ["| # | name of the execution record | language | program | seconds |", "|:--|:--|:--|:--|:--|"]
 for i, r in enumerate(rows, 1):
     mm = re.search(r"(code/wolfram/\S+\.wls|code/python/\S+\.py|code/rust/\w+)", r["command"])
     lines.append(f"| {i} | `{r['name']}` | {r['language']} | `{mm.group(1)}` | {r['seconds']} |")
 prog = "\n".join(lines) + "\n\nThe commands have three forms: `code/scripts/wolfram_run.sh FILE.wls` for a Wolfram program; `timeout -k 10 360 python3\nFILE.py` for a Python program; and, inside the folder of a Rust crate, `timeout -k 10 360 cargo run --release -q`."
 b = rep(b, "@@PROGRAMS@@", prog)
-files = [f for f in subprocess.run(["git", "ls-files", "*.md"], capture_output=True, text=True, check=True).stdout.split("\n")
-         if f and not f.startswith("HANDOFF_GPT_6_2_Sol") and "NEW HARD RULES" not in f]
-frozen = {ln.strip() for ln in Path("claims/LEGACY.txt").read_text(encoding="utf-8").split("\n") if ln.strip() and not ln.startswith("#")}
+files = [f for f in turnover_paths()
+         if f.endswith(".md") and not f.startswith("HANDOFF_GPT_6_2_Sol") and f != "NEW HARD RULES.md"]
+frozen = {ln.strip() for ln in turnover_file("claims/LEGACY.txt").decode().splitlines() if ln.strip() and not ln.startswith("#")}
 lines = ["| file (each exists as `.md`, `.tex` and `.pdf`) | what it is | version | pages | frozen |", "|:--|:--|:--|:--|:--|"]
 for f in files:
-    f = f.strip('"')
-    txt = Path(f).read_text(encoding="utf-8").split("\n")
+    txt = turnover_file(f).decode().splitlines()
     title = txt[0].lstrip("# ").strip(); ver = ""
     for ln in txt[:6]:
         mm = re.search(r"version (\d+)", ln)
         if mm: ver = mm.group(1); break
-    info = subprocess.run(["pdfinfo", f[:-3] + ".pdf"], capture_output=True, text=True).stdout
+    info = subprocess.check_output(["pdfinfo", "-"], input=turnover_file(f[:-3] + ".pdf")).decode()
     mm = re.search(r"Pages:\s+(\d+)", info); pages = mm.group(1) if mm else ""
     if f == "manuscript/toward_quantum_gravity.md":
         title = "the manuscript \"Toward Quantum Gravity\" (the `.tex` file is the master; the `.md` file is made from it)"; ver = "-"
@@ -307,7 +308,7 @@ for f in files:
     if len(title) > 150: title = title[:147].rsplit(" ", 1)[0] + " ..."
     lines.append(f"| `{f[:-3]}` | {title} | {ver or '1'} | {pages} | {'yes' if f in frozen else 'no'} |")
 b = rep(b, "@@DOCUMENTS@@", "\n".join(lines))
-log = subprocess.run(["git", "log", "--reverse", "--date=format-local:%Y-%m-%d %H:%M", "--format=%h  %ad  %s"],
+log = subprocess.run(["git", "log", "--reverse", "--date=format-local:%Y-%m-%d %H:%M", "--format=%h  %ad  %s", TURNOVER_SNAPSHOT + "^"],
                      capture_output=True, text=True, check=True, env={"TZ": "UTC", "PATH": "/usr/bin:/bin:/opt/homebrew/bin"}).stdout.rstrip("\n")
 ascii_ok(log, "git log")
 b = rep(b, "@@COMMITS@@", FENCE + "\n" + log + "\n" + FENCE)

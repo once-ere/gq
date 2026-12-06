@@ -22,12 +22,10 @@ python3 code/python/handoff_ledger.py HANDOFF_GPT_6_2_Sol.md
 code/scripts/build_doc.sh HANDOFF_GPT_6_2_Sol.md
 code/scripts/rules_fingerprints.sh > /dev/null
 code/scripts/build_doc.sh HANDOFF_GPT_6_2_Sol_INSTRUCTIONS.md
-git add -A
 code/scripts/check_turnover.sh > reports/handoff/check_turnover_build.out.txt || true
 code/scripts/build_doc.sh HANDOFF_GPT_6_2_Sol_INSTRUCTIONS_provenance.md
 python3 code/python/handoff_check.py > reports/handoff/check.out.txt
 python3 code/python/claims_gate.py HANDOFF_GPT_6_2_Sol.md > reports/handoff/gate.out.txt
 code/scripts/build_doc.sh HANDOFF_GPT_6_2_Sol_provenance.md
-git add -A
 tail -1 reports/handoff/check.out.txt
 code/scripts/check_turnover.sh || true

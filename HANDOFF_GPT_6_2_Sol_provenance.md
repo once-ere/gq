@@ -32,9 +32,9 @@ two independent languages; E5, a separate reviewer audits each document; E6, the
 File `NEW HARD RULES.md`:
 
 ```
-lines    127
-bytes    6013
-sha256   b6aaf37d37bc3d5e1416e6d6b259c699cc87f592fb1c93a7845b9512a79fa9cd
+lines    143
+bytes    6672
+sha256   f8bc4cb991a4454505823b7a086b4ebe2921fc6fd6888a6c9d47ff2b4adef066
 ```
 
 ~~~~
@@ -163,6 +163,22 @@ work.
 
 E6. Checks come before text. The order is always program, then verified output,
 then sentence, never the reverse.
+
+## F. Solvers (added by the owner on 5 December 2026)
+
+F1. Use "/Applications/WolframScript.app" and "/Applications/Wolfram.app".
+
+F2. Never use any sophomoric integrator such as the Runge-Kutta 4th order
+(RK4) solver in any calculation.
+
+F3. INSTEAD always use IDA inside the Wolfram function NDSolve, and use the
+pure rust version of cvode/IDA (or some other applicable SUNDIALS algorithm)
+found on the owner's repo
+https://github.com/once-ere/rustSolveIt_macos-silicon_SUNDIALS_7_8_0.git
+for executable pure rust code and python code.
+
+F4. Remember, use CVODE and/or IDA integrators (two integrators of the library
+SUNDIALS). CVODE instead of RK4 always.
 
 # END OF HARD RULES
 ~~~~
@@ -519,9 +535,9 @@ handoff, the parts are changed and the program is run again. The program, comple
 File `code/python/handoff_assemble.py`:
 
 ```
-lines    324
-bytes    35624
-sha256   160c5a346d794bc33a7fd86565cb3cc525ed3882f9fdc8d5a3483a0f59671728
+lines    325
+bytes    35704
+sha256   9e3eeeb027f5e3ff8350854c32322467714bae9fa4a512b34fb57ea491c6cdd8
 ```
 
 ~~~~
@@ -567,6 +583,7 @@ USE (from the top folder of the repository)
 """
 import csv, json, re, subprocess, sys
 from pathlib import Path
+from handoff_check import TURNOVER_SNAPSHOT, turnover_file, turnover_paths
 sp = Path("provenance/handoff_parts"); data = Path("reports/handoff"); out = Path(sys.argv[1])
 FENCE = "~~~~"
 def rd(n): return (sp / n.replace(".md", ".txt")).read_text(encoding="utf-8")
@@ -669,7 +686,7 @@ i, j = cut(b, "**5.3 The space-time M31 and the context of the author.**", "## 6
 b = b[:i] + B["S53"] + "\n" + b[j:]
 b = rep(b, "31 documents in three forms each, 30 figures in two forms each, the manuscript with its\nfolder of files to upload,",
         "31 documents in three forms each (the manuscript is one of them), 30 figures in two forms each, the folder of the\nfiles of the manuscript to upload,")
-b = rep(b, "**6.2 The folders.**\n", "**6.2 The folders,** as they are in the commit that contains this version. The folder `claims/` and, inside\n`provenance/` and `reports/`, the folders `handoff_parts/`, `handoff/` and `audit/` were added after the stop.\n")
+b = rep(b, "**6.2 The folders.**\n", "**6.2 The folders,** at the original turnover snapshot ed2888b. The folder `claims/` and, inside\n`provenance/` and `reports/`, the folders `handoff_parts/`, `handoff/` and `audit/` were added after the stop.\n")
 b = rep(b, "| top | `HANDOFF` and `TASK_RECORD` (the earlier handoff file and the task record, each as `.md`, `.tex`, `.pdf`), this file and its provenance file, `LICENSE`; and, not in the repository:",
         "| top | `HANDOFF` and `TASK_RECORD` (the earlier handoff file and the task record, each as `.md`, `.tex`, `.pdf`); this file `HANDOFF_GPT_6_2_Sol` and its provenance file; the instructions for the owner on the use of this file, `HANDOFF_GPT_6_2_Sol_INSTRUCTIONS`, with their provenance file and with the text of a first message to the successor (`HANDOFF_GPT_6_2_Sol_FIRST_MESSAGE.txt`); the rule file `NEW HARD RULES` (`.md`, `.tex`, `.pdf`) and its provenance file `NEW_HARD_RULES_provenance`; `LICENSE`; and, not in the repository:")
 b = rep(b, "| `code/scripts/` | `run_all.sh`, `build_all.sh`, `build_doc.sh`, `build_manuscript.sh`, `wolfram_run.sh`, `check_wolfram_lock.sh` |",
@@ -683,7 +700,8 @@ b = rep(b, "this file with its provenance file and its programs, the new version
         "this file with its provenance file, its programs and their outputs (the outputs of its checks, the record of the\nowner's messages, the list of its letters), the new versions of the two records, and the unfinished\nprogram of Section 6.6; later commits added version 2 with the provenance note D5, the rule file of Section 1.1\nwith its provenance file, the build gate of Section 4.11, and version 3 before its audit. The commit that contains\nthis version also holds the note T3 with its handoff note (incident 18 of Section 9), the briefs and reports of\nthe reviewers, and the instructions for the owner on the use of this file.")
 b = rep(b, "At the stop there were 31; the two records at the top were brought to their present versions\ntogether with this file (their new parts say that the owner stopped the work), and the provenance note D5 was\nadded with version 2 of this file. This file and its provenance file are not in the table.",
         "At the stop there were 31; the two records at the top were brought to their present versions\ntogether with this file (their new parts say that the owner stopped the work); the provenance note D5 was added\nwith version 2 of this file, the provenance file of the rule file after that, and the note T3 with its handoff\nnote with this version. This file, its provenance file, the instructions for the owner on its use with their\nprovenance file, and the rule file are not in the table. The last column says which documents are frozen\n(Section 4.11): those were written before the rules E1 to E6.")
-b = rep(b, "The last one added\nversion 1 of this file:", "The last ones added\nthe versions 1 and 2 of this file, the rule file, the build gate, and version 3 of this file before its audit.\nThe commit that contains this version of the file follows after the last line:")
+b = rep(b, "as they are now. At the stop there were 31;", "at that snapshot. At the stop there were 31;")
+b = rep(b, "The last one added\nversion 1 of this file:", "The last ones added\nthe versions 1 and 2 of this file, the rule file, the build gate, and version 3 of this file before its audit.\nThe original turnover snapshot follows after the last line:")
 
 # ---------------------------------------------------------------- part c (Sections 7 to 9)
 i, j = cut(c, "## 7. The model of 5 December, its results, and where it fails the task", "## 8. What is verified, and what is not")
@@ -808,25 +826,24 @@ assert len(extra) == 8, "the text of Section 3.2 says that eight chat messages w
 b = rep(b, "@@CHATREAD@@", (data / "chat_last_read.txt").read_text(encoding="utf-8").strip()[11:16])
 print("messages that reached the assistant:", len(later), "; chat messages not passed on:", len(extra))
 
-rows = list(csv.DictReader(open("reports/runs/RUNS.tsv", encoding="utf-8"), delimiter="\t"))
+rows = list(csv.DictReader(turnover_file("reports/runs/RUNS.tsv").decode().splitlines(), delimiter="\t"))
 lines = ["| # | name of the execution record | language | program | seconds |", "|:--|:--|:--|:--|:--|"]
 for i, r in enumerate(rows, 1):
     mm = re.search(r"(code/wolfram/\S+\.wls|code/python/\S+\.py|code/rust/\w+)", r["command"])
     lines.append(f"| {i} | `{r['name']}` | {r['language']} | `{mm.group(1)}` | {r['seconds']} |")
 prog = "\n".join(lines) + "\n\nThe commands have three forms: `code/scripts/wolfram_run.sh FILE.wls` for a Wolfram program; `timeout -k 10 360 python3\nFILE.py` for a Python program; and, inside the folder of a Rust crate, `timeout -k 10 360 cargo run --release -q`."
 b = rep(b, "@@PROGRAMS@@", prog)
-files = [f for f in subprocess.run(["git", "ls-files", "*.md"], capture_output=True, text=True, check=True).stdout.split("\n")
-         if f and not f.startswith("HANDOFF_GPT_6_2_Sol") and "NEW HARD RULES" not in f]
-frozen = {ln.strip() for ln in Path("claims/LEGACY.txt").read_text(encoding="utf-8").split("\n") if ln.strip() and not ln.startswith("#")}
+files = [f for f in turnover_paths()
+         if f.endswith(".md") and not f.startswith("HANDOFF_GPT_6_2_Sol") and f != "NEW HARD RULES.md"]
+frozen = {ln.strip() for ln in turnover_file("claims/LEGACY.txt").decode().splitlines() if ln.strip() and not ln.startswith("#")}
 lines = ["| file (each exists as `.md`, `.tex` and `.pdf`) | what it is | version | pages | frozen |", "|:--|:--|:--|:--|:--|"]
 for f in files:
-    f = f.strip('"')
-    txt = Path(f).read_text(encoding="utf-8").split("\n")
+    txt = turnover_file(f).decode().splitlines()
     title = txt[0].lstrip("# ").strip(); ver = ""
     for ln in txt[:6]:
         mm = re.search(r"version (\d+)", ln)
         if mm: ver = mm.group(1); break
-    info = subprocess.run(["pdfinfo", f[:-3] + ".pdf"], capture_output=True, text=True).stdout
+    info = subprocess.check_output(["pdfinfo", "-"], input=turnover_file(f[:-3] + ".pdf")).decode()
     mm = re.search(r"Pages:\s+(\d+)", info); pages = mm.group(1) if mm else ""
     if f == "manuscript/toward_quantum_gravity.md":
         title = "the manuscript \"Toward Quantum Gravity\" (the `.tex` file is the master; the `.md` file is made from it)"; ver = "-"
@@ -834,7 +851,7 @@ for f in files:
     if len(title) > 150: title = title[:147].rsplit(" ", 1)[0] + " ..."
     lines.append(f"| `{f[:-3]}` | {title} | {ver or '1'} | {pages} | {'yes' if f in frozen else 'no'} |")
 b = rep(b, "@@DOCUMENTS@@", "\n".join(lines))
-log = subprocess.run(["git", "log", "--reverse", "--date=format-local:%Y-%m-%d %H:%M", "--format=%h  %ad  %s"],
+log = subprocess.run(["git", "log", "--reverse", "--date=format-local:%Y-%m-%d %H:%M", "--format=%h  %ad  %s", TURNOVER_SNAPSHOT + "^"],
                      capture_output=True, text=True, check=True, env={"TZ": "UTC", "PATH": "/usr/bin:/bin:/opt/homebrew/bin"}).stdout.rstrip("\n")
 ascii_ok(log, "git log")
 b = rep(b, "@@COMMITS@@", FENCE + "\n" + log + "\n" + FENCE)
@@ -874,9 +891,9 @@ program, complete:
 File `code/python/handoff_check.py`:
 
 ```
-lines    621
-bytes    41193
-sha256   785e2703584f8b8dfcfd10936702e20674f6a34e3d1164408d594d68edb39f54
+lines    632
+bytes    41496
+sha256   bd7538d2dc45debb1fd9643567555e1a3c3b9af026e04faef60e79a6febb16c5
 ```
 
 ~~~~
@@ -902,11 +919,11 @@ WHY THIS PROGRAM EXISTS
           the tables as they stand in the commit of the evidence; this check makes it against the
           files as they are now.)  It also tests that the three tables of the unfinished program
           pair_cutoff exist and that the handoff says that it states none of their numbers;
-      H5  the table of the programs (Section 6.4) with the execution records reports/runs/RUNS.tsv:
+      H5  the table of the programs (Section 6.4) with the archived execution records reports/runs/RUNS.tsv:
           41 programs, each with the exit code 0, in the same order, with the same seconds;
       H6  the list of commits (Section 6.5) with the history of the repository: the list is the
           history from the first commit to the last commit listed, without a gap;
-      H7  the table of the documents (Section 6.3) with the files: every tracked document except
+      H7  the table of the documents (Section 6.3) with the archived files: every tracked document except
           the handoff itself, the instructions for its use (each with its provenance file) and the
           rule file has a row; version and number of pages agree; the last column says "yes" exactly
           for the documents on the list claims/LEGACY.txt (the frozen ones);
@@ -930,7 +947,7 @@ WHY THIS PROGRAM EXISTS
       H11 the numbers of Section 6.1 (commits, tracked files, programs by language, shell scripts,
           documents, figures at the stop; the times of two commits) with the repository at the
           commit of the stop;
-      H12 the table of the folders (Section 6.2) with the repository: the scripts named are exactly
+      H12 the table of the folders (Section 6.2) with the archived repository: the scripts named are exactly
           the scripts that exist; every folder and every file at the top is named; the folders said
           to be added after the stop are absent at the commit of the stop; the numbers of figures;
       H13 the input files (Section 5.2): the list of fingerprints has 30 entries for input files and
@@ -974,6 +991,7 @@ CHAT = Path("reports/handoff/owner_chat_messages.json")
 NOT_REACHED = "**Messages of the owner that did not reach the assistant.**"
 RULES_MARK = "[here the text of the HARD RULES 0 to 16 follows, exactly as in message 15 from its second line to its last line]"
 RULES_FILE = Path("NEW HARD RULES.md")
+TURNOVER_SNAPSHOT = "ed2888b4675a11d13b072b8cc91c89896fcbfe4a"
 FENCE = "~~~~"
 GREEK = "\u03b6\u03b5\u1fe6\u03b3\u03bf\u03c2"      # the Greek word of item [3], as the owner wrote it
 
@@ -983,6 +1001,16 @@ results: list[tuple[str, bool, str]] = []
 def verdict(label: str, ok: bool, note: str) -> None:
     results.append((label, ok, note))
     print(f"{label}: {'verified' if ok else 'FAILS'}  ({note})")
+
+
+def turnover_file(path: str) -> bytes:
+    return subprocess.check_output(["git", "show", f"{TURNOVER_SNAPSHOT}:{path}"])
+
+
+def turnover_paths() -> list[str]:
+    return subprocess.check_output(
+        ["git", "ls-tree", "-r", "-z", "--name-only", TURNOVER_SNAPSHOT], text=True
+    ).rstrip("\0").split("\0")
 
 
 def section(lines: list[str], start: str, stop: str) -> list[str]:
@@ -1099,8 +1127,8 @@ def main() -> int:
             + ("" if not bad else f"; DIFFERENCES: {bad}"))
 
     # H5 ------------------------------------------------------------------------------------------
-    with open("reports/runs/RUNS.tsv", encoding="utf-8") as f:
-        runs = list(csv.DictReader(f, delimiter="\t"))
+    snapshot = turnover_paths()
+    runs = list(csv.DictReader(turnover_file("reports/runs/RUNS.tsv").decode().splitlines(), delimiter="\t"))
     sec64 = section(lines, "**6.4 The programs.**", "**6.5 ")
     rows = [ln for ln in sec64 if re.match(r"\| \d+ \| `", ln)]
     ok = len(runs) == len(rows) == 41 and all(r["exit_code"] == "0" for r in runs)
@@ -1125,22 +1153,22 @@ def main() -> int:
     # H7 ------------------------------------------------------------------------------------------
     sec63 = section(lines, "**6.3 The documents.**", "**6.4 ")
     rows = [ln for ln in sec63 if ln.startswith("| `")]
-    tracked = [f.strip('"')[:-3] for f in subprocess.run(["git", "ls-files", "*.md"], capture_output=True, text=True).stdout.split("\n")
-               if f and not f.startswith("HANDOFF_GPT_6_2_Sol") and "NEW HARD RULES" not in f]
-    frozen = {ln.strip() for ln in Path("claims/LEGACY.txt").read_text(encoding="utf-8").split("\n")
+    tracked = [f[:-3] for f in snapshot
+               if f.endswith(".md") and not f.startswith("HANDOFF_GPT_6_2_Sol") and f != RULES_FILE.name]
+    frozen = {ln.strip() for ln in turnover_file("claims/LEGACY.txt").decode().splitlines()
               if ln.strip() and not ln.startswith("#")}
     ok = [ln.strip("|").split("|")[0].strip().strip("`") for ln in rows] == tracked
     for ln in rows:
         cells = [c.strip() for c in ln.strip("|").split("|")]
         base = cells[0].strip("`")
-        info = subprocess.run(["pdfinfo", base + ".pdf"], capture_output=True, text=True).stdout
+        info = subprocess.check_output(["pdfinfo", "-"], input=turnover_file(base + ".pdf")).decode()
         m = re.search(r"Pages:\s+(\d+)", info)
-        head = Path(base + ".md").read_text(encoding="utf-8").split("\n")[:6]
+        head = turnover_file(base + ".md").decode().splitlines()[:6]
         ver = next((mm.group(1) for h in head for mm in [re.search(r"version (\d+)", h)] if mm), None)
         if base == "manuscript/toward_quantum_gravity":
             ver = "-"
         ok = ok and m is not None and cells[3] == m.group(1) and cells[2] == (ver or "1") \
-            and Path(base + ".tex").exists() and cells[4] == ("yes" if base + ".md" in frozen else "no")
+            and base + ".tex" in snapshot and cells[4] == ("yes" if base + ".md" in frozen else "no")
     n_frozen = sum(1 for ln in rows if ln.rstrip().endswith("| yes |"))
     verdict("H7", ok, f"{len(rows)} documents, all tracked documents except the handoff, the instructions for its use "
             "(each with its provenance file) and the rule file: version and number of pages as in the files; each has "
@@ -1328,15 +1356,15 @@ def main() -> int:
     rows62 = {c[0].strip(): c[1].strip() for c in (ln.strip("|").split("|", 1) for ln in sec62 if ln.startswith("| ") and not ln.startswith("| folder"))}
     bad = []
     scripts_named = sorted(re.findall(r"`([^`]+\.sh)`", rows62.get("`code/scripts/`", "")))
-    scripts_real = sorted(Path(f).name for f in tracked_all if f.startswith("code/scripts/"))
+    scripts_real = sorted(Path(f).name for f in snapshot if f.startswith("code/scripts/"))
     if scripts_named != scripts_real:
         bad.append(("scripts", scripts_named, scripts_real))
-    top_folders = sorted({Path(f).parts[0] for f in tracked_all if "/" in f})
+    top_folders = sorted({Path(f).parts[0] for f in snapshot if "/" in f})
     named_folders = sorted({mm.rstrip("/").split("/")[0] for key in rows62 for mm in re.findall(r"`([^`]+)`", key)})
     if named_folders != top_folders:
         bad.append(("folders at the top", named_folders, top_folders))
     top_named = set(re.findall(r"`([^`]+)`", rows62.get("top", "")))
-    for f in tracked_all:
+    for f in snapshot:
         if "/" in f:
             continue
         base = re.sub(r"\.(md|tex|pdf)$", "", f)
@@ -1344,16 +1372,16 @@ def main() -> int:
         if not (base in top_named or f in top_named or base + "_provenance" in top_named):
             bad.append(("a file at the top is not named", f))
     for d in ("claims", "provenance/handoff_parts", "reports/handoff", "reports/audit"):
-        if any(f.startswith(d + "/") for f in tree) or not any(f.startswith(d + "/") for f in tracked_all):
+        if any(f.startswith(d + "/") for f in tree) or not any(f.startswith(d + "/") for f in snapshot):
             bad.append(("folder said to be added after the stop", d))
-    figs_pdf = [f for f in tracked_all if f.startswith("figures/") and f.endswith(".pdf")]
-    figs_png = [f for f in tracked_all if f.startswith("figures/") and f.endswith(".png")]
+    figs_pdf = [f for f in snapshot if f.startswith("figures/") and f.endswith(".pdf")]
+    figs_png = [f for f in snapshot if f.startswith("figures/") and f.endswith(".png")]
     n_ms = sum(1 for f in figs_pdf if Path(f).name.startswith("ms_"))
     if f"{len(figs_pdf)} figures as" not in rows62.get("`figures/`", "") or len(figs_pdf) != len(figs_png) \
             or f"the {n_ms} figures of the manuscript" not in rows62.get("`figures/`", ""):
         bad.append(("figures", len(figs_pdf), len(figs_png), n_ms))
     for note in ["deviations/D%d_" % k for k in range(1, 6)] + ["timeouts/T%d_" % k for k in range(1, 4)] + ["timeouts/HANDOFF_T%d_" % k for k in range(1, 4)]:
-        if not any(f.startswith("provenance/" + note) and f.endswith(".md") for f in tracked_all):
+        if not any(f.startswith("provenance/" + note) and f.endswith(".md") for f in snapshot):
             bad.append(("note missing", note))
     verdict("H12", not bad, f"the table of the folders: {len(scripts_real)} scripts, {len(top_folders)} folders at the top, every file at the top named, "
             f"4 folders added after the stop, {len(figs_pdf)} figures in two forms ({n_ms} of the manuscript), the notes D1 to D5 and T1 to T3"
@@ -1516,7 +1544,7 @@ File `reports/handoff/check.out.txt`:
 ```
 lines    16
 bytes    3363
-sha256   79a19acec7a24f1d742a8adb214c5f820adbbf272bc0de3cf6164813d12bf17d
+sha256   9a68919157e47e2a84105efb473de12a51e0bf5397da77be3c66a4d303f7cb92
 ```
 
 ~~~~
@@ -1528,8 +1556,8 @@ H5: verified  (41 programs, all with the exit code 0; started 2026-12-05T13:47:0
 H6: verified  (65 commits, from the first one to da4321c: each line identical to the history (identifier, time in UTC, subject), none missing)
 H7: verified  (35 documents, all tracked documents except the handoff, the instructions for its use (each with its provenance file) and the rule file: version and number of pages as in the files; each has .md, .tex and .pdf; 32 are marked frozen, as on the list claims/LEGACY.txt)
 H8: verified  (26 messages of the owner in the chat of the project: 1 is the task, 17 are printed among the messages that reached the assistant, 8 did not reach it and are printed unchanged, in order, with their times)
-H9: verified  (the HARD RULES of Section 1.1 are the file NEW HARD RULES.md: 127 lines, identical)
-H10: verified  (262 different texts in code font: 103 path of the repository; 33 file name; 11 folder name; 7 document; 12 program; 41 execution record; 4 in the folder but not in the repository; 3 prescribed application; 1 the working folder; 47 not a name of a file; 6 commits named in the prose exist)
+H9: verified  (the HARD RULES of Section 1.1 are the file NEW HARD RULES.md: 143 lines, identical)
+H10: verified  (263 different texts in code font: 103 path of the repository; 34 file name; 11 folder name; 7 document; 12 program; 41 execution record; 4 in the folder but not in the repository; 3 prescribed application; 1 the working folder; 47 not a name of a file; 7 commits named in the prose exist)
 H11: verified  (the numbers of Section 6.1 at the commit of the stop: 56 commits, 426 tracked files, 16 Python programs, 19 Wolfram programs, 11 Rust programs (crates), 6 shell scripts, 31 documents in three forms each, 30 figures in two forms each; the times of the two commits)
 H12: verified  (the table of the folders: 10 scripts, 7 folders at the top, every file at the top named, 4 folders added after the stop, 30 figures in two forms (13 of the manuscript), the notes D1 to D5 and T1 to T3)
 H13: verified  (30 input files (the 28 items of the table): each lies at the top of the folder, none is in the repository, each SHA-256 and size as in the list of fingerprints; prompt_gq.txt differs from its fingerprint of 4 December 2026, as the section says; the fingerprint of Lord's paper printed in Section 10 is that of the file; 5 files whose names begin with prompt, none in the repository; the two version numbers and the pages of the MASTER provenance as printed; no prompt file, notebook or context file was ever committed; two files of the folder download stand in the history in the two commits named)
@@ -1628,28 +1656,28 @@ File `reports/handoff/check_negative_test.out.txt`:
 
 ```
 lines    18
-bytes    1592
-sha256   411d9a6369b54a40c542fff76a958c2b922e284ade1b00eeff11680133b56d07
+bytes    1470
+sha256   da9627eaed73d25b4739eda916d3ea5338011fc729d0d6a88f0eccea1df54cb5
 ```
 
 ~~~~
 TEST OF THE CHECKS OF THE HANDOFF: one deliberate fault at a time; the check that is aimed at must fail.
-H1   stopped  one word of the task in Section 3.1; checks that failed: H1, H7, H12
-H2   stopped  one word of message 11; checks that failed: H2, H7, H8, H12
-H3   stopped  one word of a passage quoted in Section 2.1; checks that failed: H3, H7, H12
-H4   stopped  the last digit of a number in a result table; checks that failed: H4, H7, H12
-H5   stopped  the seconds of a program in the table of Section 6.4; checks that failed: H5, H7, H12
-H6   stopped  the time of a commit in Section 6.5; checks that failed: H6, H7, H12
-H7   stopped  the number of pages of a document in Section 6.3; checks that failed: H7, H12
-H8   stopped  one word of chat message E; checks that failed: H7, H8, H12
-H9   stopped  one word of the HARD RULES in Section 1.1; checks that failed: H7, H9, H12
-H10  stopped  a name of a file in code font that does not exist; checks that failed: H7, H10, H12
-H11  stopped  a number of Section 6.1; checks that failed: H7, H11, H12
-H12  stopped  a script missing in the table of the folders; checks that failed: H7, H12
-H13  stopped  the number of the input files in Section 5.2; checks that failed: H7, H12, H13
-H14  stopped  the range of the names of a check in the table of Section 8.1; checks that failed: H7, H12, H14
-H15  stopped  the name of the one check of a statement marked NOT COMPUTED; checks that failed: H7, H12, H15
-after the test, with the files restored, the last line of the checking program: FAILED: H7, H12
+H1   stopped  one word of the task in Section 3.1; checks that failed: H1
+H2   stopped  one word of message 11; checks that failed: H2, H8
+H3   stopped  one word of a passage quoted in Section 2.1; checks that failed: H3
+H4   stopped  the last digit of a number in a result table; checks that failed: H4
+H5   stopped  the seconds of a program in the table of Section 6.4; checks that failed: H5
+H6   stopped  the time of a commit in Section 6.5; checks that failed: H6
+H7   stopped  the number of pages of a document in Section 6.3; checks that failed: H7
+H8   stopped  one word of chat message E; checks that failed: H8
+H9   stopped  one word of the HARD RULES in Section 1.1; checks that failed: H9
+H10  stopped  a name of a file in code font that does not exist; checks that failed: H10
+H11  stopped  a number of Section 6.1; checks that failed: H11
+H12  stopped  a script missing in the table of the folders; checks that failed: H12
+H13  stopped  the number of the input files in Section 5.2; checks that failed: H13
+H14  stopped  the range of the names of a check in the table of Section 8.1; checks that failed: H14
+H15  stopped  the name of the one check of a statement marked NOT COMPUTED; checks that failed: H15
+after the test, with the files restored, the last line of the checking program: ALL CHECKS VERIFIED
 EVERY FAULT WAS STOPPED BY ITS CHECK: True
 ~~~~
 <!-- GQ:END -->
@@ -3789,9 +3817,9 @@ handoff, in the order in which every printed fact is up to date; it is printed h
 File `code/scripts/build_handoff_set.sh`:
 
 ```
-lines    33
-bytes    1881
-sha256   00c6183fbc1902097382495bfd63034c3112d6f356220459cf1daf0f3152aed9
+lines    31
+bytes    1859
+sha256   426f0693f2eafb869a61fe7ad9f2b2b5f3b4ea7ca3d7b7cf44a34c4f31d10093
 ```
 
 ~~~~
@@ -3819,13 +3847,11 @@ python3 code/python/handoff_ledger.py HANDOFF_GPT_6_2_Sol.md
 code/scripts/build_doc.sh HANDOFF_GPT_6_2_Sol.md
 code/scripts/rules_fingerprints.sh > /dev/null
 code/scripts/build_doc.sh HANDOFF_GPT_6_2_Sol_INSTRUCTIONS.md
-git add -A
 code/scripts/check_turnover.sh > reports/handoff/check_turnover_build.out.txt || true
 code/scripts/build_doc.sh HANDOFF_GPT_6_2_Sol_INSTRUCTIONS_provenance.md
 python3 code/python/handoff_check.py > reports/handoff/check.out.txt
 python3 code/python/claims_gate.py HANDOFF_GPT_6_2_Sol.md > reports/handoff/gate.out.txt
 code/scripts/build_doc.sh HANDOFF_GPT_6_2_Sol_provenance.md
-git add -A
 tail -1 reports/handoff/check.out.txt
 code/scripts/check_turnover.sh || true
 ~~~~

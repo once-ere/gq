@@ -474,10 +474,10 @@ contains this file (the program that fills this block cannot read a name with a 
 
 <!-- GQ:HASH HANDOFF_GPT_6_2_Sol.md HANDOFF_GPT_6_2_Sol.pdf HANDOFF_GPT_6_2_Sol_FIRST_MESSAGE.txt code/scripts/check_turnover.sh -->
 ```
-HANDOFF_GPT_6_2_Sol.md   (195330 bytes)
-    sha256 40d18a1dd0afb0059da0a1ebe4786555fef7cb0ba66834a250bf8b460bcf8786
-HANDOFF_GPT_6_2_Sol.pdf   (653669 bytes)
-    sha256 1a68f52ac11305b488a9c5f25029e4da0bbe93990672c5d8aab861d3364e41b1
+HANDOFF_GPT_6_2_Sol.md   (195301 bytes)
+    sha256 8b6b737f3ed304ce7f1e4a26d828933d0483ff9515249cd11aad41f375b6774a
+HANDOFF_GPT_6_2_Sol.pdf   (653374 bytes)
+    sha256 3cb74d159a9b23a915e7cf1d45453515b6aca64464ef63c876cfa32e5dc01778
 HANDOFF_GPT_6_2_Sol_FIRST_MESSAGE.txt   (3629 bytes)
     sha256 afa8d22f0f92915c3a55d0917058750d902e11586252dd75c3ea6943dc7b223a
 code/scripts/check_turnover.sh   (7773 bytes)
@@ -536,30 +536,33 @@ inputs and uncommitted edits. Finish all pending stages, verify them, and push
 completed work to main as you go.
 ~~~~
 
-### 9.2 Checkpoint at the solver-rule update
+### 9.2 Checkpoint after solver verification
 
-The solver rule is on `main` in `e71f10e`. The baseline result commit is `b06a3cd`; the continuation
-result tables for the mass and particle-count turning points, the remaining Lord identities, dynamic
-screening, and the conditional relic benchmark are already committed. The original handoff's stopped
-model is historical; `sol/` holds the successor's calculations. Check later commits and their output
-before repeating work. At this checkpoint, the remaining work is:
+The active solver rule is on `main` in `e71f10e`, the independent CVODE and IDA evidence in `117a7a8`,
+and the rebuilt continuation report and Lord study in `88b0375`. The exact expansion and weak-field limits,
+mass and proper-count turning points, remaining Lord identities, first-frequency screening, and conditional
+thermal relic calculation are covered by the committed Sol pipeline. The pipeline reproduced every tracked
+result table byte-for-byte. Check `origin/main` for later verified commits before repeating work.
 
-1. Bring the active differential-equation calculations under Section F. Use the `/Applications` kernel
-   guard and `Method -> "IDA"` in Wolfram `NDSolve` or `NDSolveValue`. For the Python-scheduled FLRW,
-   stellar-structure and freeze-out integrations, replace the handwritten steppers with a Rust executable
-   using CVODE or IDA from the pinned upstream revision. Python may invoke that executable; it must fail
-   visibly if the executable fails. Check the exact FLRW and weak-field limits, tolerance convergence,
-   and agreement with the independent Wolfram IDA results. Check the legacy source inventory separately;
-   historical evidence stays available at its original commits.
-2. Complete the continuation report, Lord study and provenance with the latest checked outputs. Resolve
-   `b06a3cd` with `git rev-parse b06a3cd` if needed for the ledger. Evidence must be committed before the
-   report claims use it. Run `python3 sol/update_ledger.py`, rebuild the changed documents with
-   `code/scripts/build_doc.sh`, and record any pending independent audit distinctly from a passed build.
-3. Extend `sol/reproduce.sh` to include the turning-point, remaining Lord, dynamic-screening and relic
-   stages. After updating and committing the output tables, run `bash sol/reproduce.sh` and
-   `code/scripts/check_turnover.sh`. Inspect any differences rather than treating a failed or skipped
-   check as a pass. Push the finished stages to `main`, then verify the remote tip. Copy offered PDF
-   editions to `download/2/` without adding that folder to Git.
+From the project folder, use:
+
+```
+bash sol/reproduce.sh
+python3 sol/update_ledger.py
+code/scripts/build_doc.sh sol/sol_continuation_report.md sol/sol_lord_study.md
+code/scripts/check_turnover.sh
+```
+
+The reproduction script builds the pinned pure-Rust CVODE executable for the Python stages. It uses the
+guarded Wolfram launcher and IDA in Wolfram `NDSolve` or `NDSolveValue`. The original stopped model and its
+pre-Section-F steppers are historical evidence, not active reproduction targets. For comparisons, inspect
+any changed result tables and compare regenerated figures by their rendered content; a changed PDF
+timestamp alone is not a changed result. Check the turnover status against the committed workspace.
+
+The claims gate and numerical reproduction passed; that does not attest to a new independent review of
+the added report material. Check later audit records before resuming review. Remaining uncomputed work
+includes the full frequency-matrix gap equation, loop corrections, dynamical stellar pulsations, and
+additional relic channels and observational constraints. The checked benchmarks are not a finished manuscript.
 
 Keep the owner inputs out of Git. Add files by explicit path. Each run stays within the 360-second stage
 limit; record the exact failing command and a restart point if the limit is reached, then continue

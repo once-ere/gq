@@ -1369,7 +1369,7 @@ the reviewers, and the instructions for the owner on the use of this file. Of th
 (crates), 6 shell scripts, 31 documents in three forms each (the manuscript is one of them), 30 figures in two forms each, the folder of the
 files of the manuscript to upload, and the outputs and execution records of the programs under `reports/`.
 
-**6.2 The folders,** as they are in the commit that contains this version. The folder `claims/` and, inside
+**6.2 The folders,** at the original turnover snapshot ed2888b. The folder `claims/` and, inside
 `provenance/` and `reports/`, the folders `handoff_parts/`, `handoff/` and `audit/` were added after the stop.
 
 | folder | content |
@@ -1385,7 +1385,7 @@ files of the manuscript to upload, and the outputs and execution records of the 
 | `provenance/` | the deviation notes D1 to D5, the notes T1 to T3 on runs that exceeded the time limit with their handoff notes, the fingerprints of the input files, and in `handoff_parts/` the parts of the text of this file |
 
 **6.3 The documents.** Every document exists as `.md` (the master), `.tex` and `.pdf`. The table shows the documents
-as they are now. At the stop there were 31; the two records at the top were brought to their present versions
+at that snapshot. At the stop there were 31; the two records at the top were brought to their present versions
 together with this file (their new parts say that the owner stopped the work); the provenance note D5 was added
 with version 2 of this file, the provenance file of the rule file after that, and the note T3 with its handoff
 note with this version. This file, its provenance file, the instructions for the owner on its use with their
@@ -1484,7 +1484,7 @@ FILE.py` for a Python program; and, inside the folder of a Rust crate, `timeout 
 
 **6.5 The commits,** oldest first (short identifier, time in UTC, first line of the message). The last ones added
 the versions 1 and 2 of this file, the rule file, the build gate, and version 3 of this file before its audit.
-The commit that contains this version of the file follows after the last line:
+The original turnover snapshot follows after the last line:
 
 ~~~~
 97b64b2  2026-12-04 22:28  Initial commit
